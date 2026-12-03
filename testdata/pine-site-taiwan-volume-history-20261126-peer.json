@@ -1,0 +1,23 @@
+{
+  "observed": "2026-11-26T10:20:48.859Z",
+  "symbol": "TWSE:00662",
+  "cutoff": "2026-11-24",
+  "sql": "WITH price_rows AS (SELECT * FROM prices WHERE symbol='00662'), block_coverage AS (\n    SELECT range_agg(daterange(start_date,end_date,'[]')) AS dates FROM coverage\n    WHERE dataset='TaiwanStockBlockTrade' AND source='finmind' AND symbol IN ('','00662')\n    AND status IN ('fetched','verified')\n), block_volumes AS (\n    SELECT date, bool_and(COALESCE(payload->>'volume','') ~ '^[0-9]+$') AS valid,\n           sum(CASE WHEN payload->>'volume' ~ '^[0-9]+$' THEN (payload->>'volume')::numeric END) AS shares\n    FROM dataset_records WHERE symbol='00662' AND dataset='TaiwanStockBlockTrade' GROUP BY date\n), finmind_totals AS (\n    SELECT date,min((payload->>'Trading_Volume')::numeric) AS shares FROM dataset_records\n    WHERE symbol='00662' AND dataset='TaiwanStockPrice' AND payload->>'Trading_Volume' ~ '^[0-9]+$'\n    GROUP BY date HAVING min((payload->>'Trading_Volume')::numeric)=max((payload->>'Trading_Volume')::numeric)\n) SELECT row_to_json(t) FROM (SELECT p.date,p.open,p.high,p.low,p.close,nv.shares AS non_block_volume,\n    CASE WHEN p.market NOT IN ('twse','tpex') THEN 'source' WHEN nv.shares IS NULL THEN 'unverified' ELSE p.market||'_non_block' END AS volume_basis, p.market,p.source,p.volume AS source_volume,bc.dates @> p.date AS block_covered,bv.shares AS block_shares,ft.shares AS finmind_total FROM price_rows p  CROSS JOIN block_coverage bc LEFT JOIN block_volumes bv ON bv.date=p.date\n    LEFT JOIN finmind_totals ft ON ft.date=p.date\n    CROSS JOIN LATERAL (SELECT CASE\n        WHEN p.market NOT IN ('twse','tpex') THEN p.volume\n        WHEN NOT COALESCE(bc.dates @> p.date,false) OR bv.valid=false THEN NULL\n        WHEN (p.source='finmind' OR p.source=(p.market||'_official') AND ft.shares=p.volume) AND p.volume>=COALESCE(bv.shares,0) THEN p.volume-COALESCE(bv.shares,0)\n        WHEN p.source=(p.market||'_official') AND (COALESCE(bv.shares,0)=0 OR ft.shares=p.volume+bv.shares) THEN p.volume\n    END AS shares) nv WHERE p.date = DATE '2026-11-24' ORDER BY p.date)t",
+  "prices": [
+    {
+      "date": "2026-11-24",
+      "open": 22.88,
+      "high": 23.18,
+      "low": 22.53,
+      "close": 22.65,
+      "non_block_volume": 79228613,
+      "volume_basis": "twse_non_block",
+      "market": "twse",
+      "source": "finmind",
+      "source_volume": 79228613,
+      "block_covered": true,
+      "block_shares": null,
+      "finmind_total": 79228613
+    }
+  ]
+}

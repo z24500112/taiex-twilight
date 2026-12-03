@@ -1,0 +1,8 @@
+//@version=5
+indicator("TW volume defaults v5", format=format.volume)
+plot(volume, title="Shares")
+plot(time > 1795654800000 ? volume[1] : volume, title="Cutoff shares")
+plot(3.14159265, title="Pi")
+plot(-0.0049, title="Small negative")
+plot(999.9951, title="Near thousand")
+plot(12345.6789, title="Scaled")

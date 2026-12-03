@@ -1,0 +1,2097 @@
+{
+  "fixture": "pine-tv-taiwan-volume-format-20261127.json",
+  "fixture_sha256": "99db86ea560dde27c21b54b9475e4a881c42327b8c4dca415901f7da69e56ede",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-study.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "study",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14824197,
+            2170,
+            -1234567,
+            12345,
+            0.125
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-study.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "study",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14809875,
+            2170,
+            -1234567,
+            12345,
+            0.125
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-study.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "study",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14796951,
+            2170,
+            -1234567,
+            12345,
+            0.125
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-edges.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "edges",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14847058,
+            2170,
+            -1234567,
+            12345,
+            0.125,
+            0,
+            0.1,
+            -0.001,
+            999,
+            999.9,
+            999.995,
+            1000,
+            1001,
+            9999,
+            999995,
+            1000000,
+            999999999,
+            1000000000,
+            1000000000000
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction",
+          "Edge 0",
+          "Edge 1",
+          "Edge 2",
+          "Edge 3",
+          "Edge 4",
+          "Edge 5",
+          "Edge 6",
+          "Edge 7",
+          "Edge 8",
+          "Edge 9",
+          "Edge 10",
+          "Edge 11",
+          "Edge 12",
+          "Edge 13"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 0": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 1": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 2": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 3": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 5": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 6": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 7": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 8": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 9": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 10": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 11": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 12": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 13": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5700,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Trade price",
+          "Negative million",
+          "Ten thousand",
+          "Fraction",
+          "Edge 0",
+          "Edge 1",
+          "Edge 2",
+          "Edge 3",
+          "Edge 4",
+          "Edge 5",
+          "Edge 6",
+          "Edge 7",
+          "Edge 8",
+          "Edge 9",
+          "Edge 10",
+          "Edge 11",
+          "Edge 12",
+          "Edge 13"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Trade price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Negative million": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ten thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 0": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 1": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 2": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 3": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 5": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 6": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 7": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 8": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 9": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 10": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 11": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 12": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Edge 13": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5700,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-precision.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "precision",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14921414,
+            12345.6789,
+            12345.6789,
+            12345.6789,
+            12345.6789,
+            0.12567,
+            -0.001
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Inherit four",
+          "Zero",
+          "Two",
+          "Six",
+          "Fraction four",
+          "Tiny negative"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Inherit four": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Two": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Six": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction four": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Inherit four",
+          "Zero",
+          "Two",
+          "Six",
+          "Fraction four",
+          "Tiny negative"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Inherit four": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Two": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Six": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fraction four": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-scale.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "scale",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            14935436,
+            1234.56789,
+            1234.56789,
+            1234.56789,
+            123456.789,
+            1234567.89,
+            1.23456789,
+            1.23456789,
+            1.23456789,
+            999.995,
+            999.999999,
+            987.654321,
+            1e-7
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Scale 0",
+          "Scale 1",
+          "Scale 2",
+          "Scale 3",
+          "Scale 4",
+          "Scale 5",
+          "Scale 6",
+          "Scale 7",
+          "Scale 8",
+          "Scale 9",
+          "Scale 10",
+          "Scale 11"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 0": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 1": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 2": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 3": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 5": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 6": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 7": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 8": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 9": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 10": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 11": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Scale 0",
+          "Scale 1",
+          "Scale 2",
+          "Scale 3",
+          "Scale 4",
+          "Scale 5",
+          "Scale 6",
+          "Scale 7",
+          "Scale 8",
+          "Scale 9",
+          "Scale 10",
+          "Scale 11"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 0": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 1": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 2": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 3": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 5": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 6": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 7": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 8": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 9": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 10": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scale 11": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "default",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            15719840,
+            44449745,
+            3.14159265,
+            -0.0049,
+            999.9951,
+            12345.6789
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-default.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "default",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2165
+          },
+          "values": [
+            null,
+            null,
+            15684138,
+            44449745,
+            3.14159265,
+            -0.0049,
+            999.9951,
+            12345.6789
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-default.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "default",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2165
+          },
+          "values": [
+            null,
+            null,
+            15634123,
+            44449745,
+            3.14159265,
+            -0.0049,
+            999.9951,
+            12345.6789
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "Cutoff shares",
+          "Pi",
+          "Small negative",
+          "Near thousand",
+          "Scaled"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cutoff shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pi": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Small negative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Near thousand": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Scaled": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "peer": {
+    "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
+    "symbol": "TWSE_DLY:00981A",
+    "first": 1756774800000,
+    "last": 1795654800000,
+    "bars": 299,
+    "siteAPI": {
+      "file": "pine-site-taiwan-etf-volume-20261127-api.json",
+      "sha256": "0276f1d9a19d3cc4716e1a1fb9afe38301076412029201c6e31be597f28eea88"
+    },
+    "afterCutoff": [
+      {
+        "bar": {
+          "time": 1795741200000,
+          "open": 21.91,
+          "high": 22,
+          "low": 21.44,
+          "close": 21.65
+        },
+        "values": [
+          null,
+          null,
+          204930404,
+          619194428,
+          3.14159265,
+          -0.0049,
+          999.9951,
+          12345.6789
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "time": 1777510800000,
+        "native": {
+          "time": 1777510800000,
+          "open": 28.03,
+          "high": 28.43,
+          "low": 27.9,
+          "close": 28.28,
+          "closeTime": 1777526700000,
+          "volume": 403590810
+        },
+        "site": {
+          "time": 1777510800000,
+          "closeTime": 1777526700000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1777527239999,
+          "open": 28.03,
+          "high": 28.43,
+          "low": 27.9,
+          "close": 28.28,
+          "volume": 403590807
+        }
+      },
+      {
+        "time": 1778202000000,
+        "native": {
+          "time": 1778202000000,
+          "open": 29.42,
+          "high": 29.47,
+          "low": 28.43,
+          "close": 28.91,
+          "closeTime": 1778217900000,
+          "volume": 535264190
+        },
+        "site": {
+          "time": 1778202000000,
+          "closeTime": 1778217900000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1778218439999,
+          "open": 29.42,
+          "high": 29.47,
+          "low": 28.43,
+          "close": 28.91,
+          "volume": 535264194
+        }
+      },
+      {
+        "time": 1778806800000,
+        "native": {
+          "time": 1778806800000,
+          "open": 29.85,
+          "high": 29.85,
+          "low": 28.33,
+          "close": 28.42,
+          "closeTime": 1778822700000,
+          "volume": 462469870
+        },
+        "site": {
+          "time": 1778806800000,
+          "closeTime": 1778822700000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1778823239999,
+          "open": 29.85,
+          "high": 29.85,
+          "low": 28.33,
+          "close": 28.42,
+          "volume": 462469869
+        }
+      },
+      {
+        "time": 1780621200000,
+        "native": {
+          "time": 1780621200000,
+          "open": 30.76,
+          "high": 31.25,
+          "low": 29.75,
+          "close": 30.81,
+          "closeTime": 1780637100000,
+          "volume": 342381980
+        },
+        "site": {
+          "time": 1780621200000,
+          "closeTime": 1780637100000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1780637639999,
+          "open": 30.76,
+          "high": 31.25,
+          "low": 29.75,
+          "close": 30.81,
+          "volume": 342381984
+        }
+      },
+      {
+        "time": 1781226000000,
+        "native": {
+          "time": 1781226000000,
+          "open": 30.95,
+          "high": 31.4,
+          "low": 30.31,
+          "close": 30.6,
+          "closeTime": 1781241900000,
+          "volume": 279475640
+        },
+        "site": {
+          "time": 1781226000000,
+          "closeTime": 1781241900000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1781242439999,
+          "open": 30.95,
+          "high": 31.4,
+          "low": 30.31,
+          "close": 30.6,
+          "volume": 279475644
+        }
+      },
+      {
+        "time": 1782435600000,
+        "native": {
+          "time": 1782435600000,
+          "open": 31.17,
+          "high": 31.34,
+          "low": 29.89,
+          "close": 29.91,
+          "closeTime": 1782451500000,
+          "volume": 360201050
+        },
+        "site": {
+          "time": 1782435600000,
+          "closeTime": 1782451500000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "auctionCloseTime": 1782452039999,
+          "open": 31.17,
+          "high": 31.34,
+          "low": 29.89,
+          "close": 29.91,
+          "volume": 360201055
+        }
+      }
+    ],
+    "native": {
+      "status": "model",
+      "checks": {
+        "Shares": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Cutoff shares": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Pi": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Small negative": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Near thousand": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Scaled": {
+          "compared": 299,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        }
+      },
+      "totals": {
+        "compared": 1794,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    "site": {
+      "status": "model",
+      "checks": {
+        "Shares": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Cutoff shares": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Pi": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Small negative": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Near thousand": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        },
+        "Scaled": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756774800000
+        }
+      },
+      "totals": {
+        "compared": 1758,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  },
+  "passed": true
+}

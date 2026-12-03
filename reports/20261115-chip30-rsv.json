@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-15",
+  "feature": "30 trading-day chip cards and RSV in KD panels",
+  "frontend": {"tests_passed": 86, "production_build": "passed"},
+  "backend": {
+    "isolated_postgres": true,
+    "result": "passed",
+    "test_filter": "TestThirtyDay|TestChipHistory|TestBroker|TestInterval|TestInstitution|TestResearch.*Chip"
+  },
+  "browser": {
+    "fixture": "TestChartNavigationPreview with INSTITUTION_ROUND_PREVIEW=1",
+    "card_counts_foreign_trust_broker": [5, 5, 5],
+    "whole_lots_30_foreign_trust_broker_interval": [30, -30, 60],
+    "exact_lots_30_foreign_trust_broker_interval": [29.94, -21, 45],
+    "broker_daily_lots_30": 30,
+    "ranking_evidence": "30-day exact interval buyers +60, sellers -15, net +45 lots",
+    "pinned_keyboard": "2026-08-19 -> 2026-08-18, all three cards and KD aligned",
+    "rsv_daily": "2026-08-19: K 91.78, D 90.09, RSV 92.62",
+    "rsv_minute": "2026-11-13 11:23: K 61.32, D 65.92, RSV 56.86",
+    "kd_paths": ["#edbd77", "#83bafa", "#b99eeb"],
+    "mobile": "390x844, two columns, all chip panels scrollWidth equals clientWidth (355px)",
+    "viewport_reset": true,
+    "screenshots": ["20261115-rsv-preview-desktop.jpg", "20261115-chip30-preview-mobile.jpg", "20261115-rsv-preview-minute.jpg"]
+  },
+  "deployment": {
+    "service": "api",
+    "health": "healthy",
+    "js": "assets/index-DyHNQV30.js",
+    "css": "assets/index-Dl64hoXD.css",
+    "database_migration": false,
+    "production_ui": "Login required after localhost fixture cookie replaced browser session; interactive checks completed on isolated preview."
+  }
+}

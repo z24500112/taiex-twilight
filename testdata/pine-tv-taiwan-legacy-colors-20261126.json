@@ -1,0 +1,1192 @@
+{
+  "source": "TradingView Supercharts Pine Editor, Download chart data with UNIX timestamps, and indicator diagnostic dialogs",
+  "layout": "Pine 相容性驗證",
+  "captured_at": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "exchange_timezone": "Asia/Taipei",
+  "chart_timezone": "UTC+8",
+  "chart": "candles",
+  "currency": "TWD",
+  "dividend_adjustment": false,
+  "inputs": {},
+  "export_columns": "Original chart time, OHLCV, and named numeric probe plots. Unrelated chart layers are omitted.",
+  "before_runtime_sha256": "de1f3f5611e016d4379ddedb326e804283984770593100b7c909e9b443723e57",
+  "cases": [
+    {
+      "id": "after",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after.pine",
+      "source_sha256": "6d0075ead9f2ce79d845be1312ddc0a06bc9ed5be83fb4cfdedc9df6d0b16650",
+      "editor_fnv32_lf": "a3de9575",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "before",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-before.pine",
+      "source_sha256": "af6c1d6e2b7594505facc5b8a774e1c08a3e0e28c7d832ce286688a9b2baaabc",
+      "editor_fnv32_lf": "35acc5eb",
+      "columns": [
+        "PCR_before",
+        "PCR_before_state"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-before.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (274).csv",
+        "original_csv_sha256": "cb4cb2a75818bf1e9b476dc05099388958f30c5e50fcb84fcc5fe37b62fe473d",
+        "csv_sha256": "da7a6c7c5fc1a0b7f01bf0e0f3d3d7f400e9d3630b61006c9ed1953083d22063",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "constant",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-constant.pine",
+      "source_sha256": "6df38eed2240ba8799e08e464db1f17dd0f3663b6e2a32d53daab9829edc36ee",
+      "editor_fnv32_lf": "19eccddb",
+      "columns": [
+        "PCR_constant"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-constant.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (275).csv",
+        "original_csv_sha256": "2e4b09b107c1efb78e28669fbc916f1ffbb1c93475d9eec126cee3d0b60bdc24",
+        "csv_sha256": "c15fbfd1d04641a364c4df153dfdb9b91f459bac02102a94ed1aea36d09fdcbf",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_nl",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_nl.pine",
+      "source_sha256": "9ccf760d8cb72241c528c047045acae99dcc46e65ef918007275718d1e8cfe98",
+      "editor_fnv32_lf": "766556ed",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_hex",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hex.pine",
+      "source_sha256": "2c148050a8568103b1d892840962ae18ddd880d6acd8d69acb44fabefc9040a0",
+      "editor_fnv32_lf": "301f0f69",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_number",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_number.pine",
+      "source_sha256": "6c951464b9522ce0eb4c98b938b5c34e3241bf9f552acd0e7924c08813d5e123",
+      "editor_fnv32_lf": "c4011dbd",
+      "columns": [
+        "PCR_after_number"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_number.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (276).csv",
+        "original_csv_sha256": "9a46e92e161ff0924000dc72f75aa5308074650a41822d634cd890ebddde18de",
+        "csv_sha256": "1c399605d36174ab0232ce22f777dd86ac1a71c167e4ecaa7049d9cfac7692ab",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_v2",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_v2.pine",
+      "source_sha256": "e6350a6a19ad66e69b42abc6a4b6f74cd351b8322e2b75cc0bb126c93775ea34",
+      "editor_fnv32_lf": "d5084841",
+      "columns": [
+        "PCR_after_v2"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_v2.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (277).csv",
+        "original_csv_sha256": "a936bc08906e4fdf2928cb62b0b59e66b2c97725c18313c0e7393d8a8ae76740",
+        "csv_sha256": "1405c8655a4593de75cb80a7682047a21477ab8ec6c7cb02adae66e953b23b96",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_v3.pine",
+      "source_sha256": "29bd25b7e9f2392f5368976172554502edd9c623ad98ff7a52f63f560ca7ec08",
+      "editor_fnv32_lf": "129148ef",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Assertion failed: Incorrect hex color",
+        "native_dialog": "Compilation error Assertion failed: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_v5",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_v5.pine",
+      "source_sha256": "80840ca68fd876e365ced81654515bfcf99b8c43e24d94ecb39a72a96f4031ad",
+      "editor_fnv32_lf": "73607107",
+      "columns": [
+        "PCR_after_v5"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_v5.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (278).csv",
+        "original_csv_sha256": "26c76414e1b318017bd9198ac4a0a819211128eedcff97281629d4146ce99e39",
+        "csv_sha256": "020de9b430ec270b97d6e5bc796673d45e089e7d8b04dee6bffb7642cdf7f5f5",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_v6",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_v6.pine",
+      "source_sha256": "6cbf3a0035e1b4ee13ffd83093edddae7fef506cf3bf7838c257128a6b330224",
+      "editor_fnv32_lf": "36bfba61",
+      "columns": [
+        "PCR_after_v6"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_v6.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (279).csv",
+        "original_csv_sha256": "2d7987e68462d37fa595c10ec3d402618f0aede4ef77cc81e1bad222141151b6",
+        "csv_sha256": "4ef9c1bd2be0152cd874a1b641263b80b094098efe8775e3a4b9a3d40046c84f",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_global",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_global.pine",
+      "source_sha256": "089e3721a85330fb0f0244705411a6b06dabc909ecbf0a99d46267a84b5a5478",
+      "editor_fnv32_lf": "371a05de",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_series",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_series.pine",
+      "source_sha256": "ba1975557f9bb80429333f6182fd2a7a8d5ea1d69c5d680df6bd8ddff868969b",
+      "editor_fnv32_lf": "9501195c",
+      "columns": [
+        "PCR_after_series",
+        "PCR_after_series_state"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_series.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (280).csv",
+        "original_csv_sha256": "069dfc13670f2354d776cbf5d7e3eaca67ddfa67b9ff6afd76f80bec2cc9efe4",
+        "csv_sha256": "51ab047f0648cd3239639f64f5943153d8636ed21528f23625a21ac178dd38ce",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_unused",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_unused.pine",
+      "source_sha256": "dc5a2ad7b70aa5ce889d82a3ebe4537131ee75baf1034acd810d65cde0471759",
+      "editor_fnv32_lf": "ca0a0f37",
+      "columns": [
+        "PCR_after_unused"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_unused.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (281).csv",
+        "original_csv_sha256": "85fffa1de1663339a1dfb80f34b8614ece2935cc535fb6409cfe0d1b9af9dacf",
+        "csv_sha256": "b9e84d530a87be679c9dd09d8b03ba7943907bdc498abcae31c77d7a622c7cc2",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "before_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-before_v3.pine",
+      "source_sha256": "181234b70d28a081f86f8184b65597f4b744bd5b8929e12de8c06643d3fecadc",
+      "editor_fnv32_lf": "b5574ebc",
+      "columns": [
+        "PCR_before_v3",
+        "PCR_before_v3_state"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-before_v3.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (282).csv",
+        "original_csv_sha256": "470cea385dd13d054fcdc4af6c390303d27fd6b48790583dc77dde86d5537a12",
+        "csv_sha256": "4a8ca675d509432eeec17b715806ea520de4c4b5a1a9dc73a56382adf19f0250",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_var",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_var.pine",
+      "source_sha256": "a36de3993c810b155a77266df3563d516e9f6f7a1b74f506dcc862d49e3bfcd1",
+      "editor_fnv32_lf": "da896d84",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_expr",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_expr.pine",
+      "source_sha256": "6e7982719e258dd772c0136398197a8fe556e392d7fd2cf506b22b6ace6337d4",
+      "editor_fnv32_lf": "cf0491d7",
+      "columns": [
+        "PCR_after_expr"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_expr.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (283).csv",
+        "original_csv_sha256": "91148cb4d55b377c6dae6dc3d79ae03d653bdfb07c2180995cb82ec44edd72dd",
+        "csv_sha256": "ceee94ca645f6e32fb51d225f8f169f5fd9562fd7da5a68cb2e0700cb8142d44",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_copy",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_copy.pine",
+      "source_sha256": "048d542481e4f295012a11417f3aa8b6e128f1c82c007167df0168dbe758d884",
+      "editor_fnv32_lf": "cf410f8e",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_bg",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_bg.pine",
+      "source_sha256": "c8927013685879928ab3ecfb112be028d77110291eaff684fc64ec867062addb",
+      "editor_fnv32_lf": "073a2b62",
+      "columns": [
+        "PCR_after_bg"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_bg.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (284).csv",
+        "original_csv_sha256": "f77e87e0c6e707f8f1416792ad1899830dc7e8cfe615a5bd43eb1e95f879856e",
+        "csv_sha256": "f8500c5ce655fa5b504b1e6797d477bd9bf7bf88aedfbce11cb9840553fa7379",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_bar",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_bar.pine",
+      "source_sha256": "2306716e0b7d2cca04e1746dc3bda91b605f3a50dcaf58636512802c08c64c2d",
+      "editor_fnv32_lf": "12aff37c",
+      "columns": [
+        "PCR_after_bar"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_bar.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (285).csv",
+        "original_csv_sha256": "f10cd4d4301460e3cfc579e27f2d6e08b01490941ae9f104a86591254674528a",
+        "csv_sha256": "d90b5a242a587048b60559a93ca6e4e1d2c935c059f411185334d4c84a93374e",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_shape",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_shape.pine",
+      "source_sha256": "429bab49c5173e9c55fc7730f3df4bdf989554e5df1f6f0d0894b981fed35c4e",
+      "editor_fnv32_lf": "86413d46",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_char",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_char.pine",
+      "source_sha256": "6b24141221ad3528bc2e67362fe431b91901a5f8537143890125fc495f604eae",
+      "editor_fnv32_lf": "c51ee275",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_plotbar",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_plotbar.pine",
+      "source_sha256": "deedec711ff2a0598642e1221f3a168d936b95ce07ca3e0165723b9856d1f41c",
+      "editor_fnv32_lf": "a42f9dcc",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_candle",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_candle.pine",
+      "source_sha256": "2d409ad1196fbd77cd0f4fda39490c3683ebd180ace16952d4e62a69d3355b38",
+      "editor_fnv32_lf": "d9f4bad0",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_fill",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_fill.pine",
+      "source_sha256": "6387f7e0ddec13a1bfcef650d1ec814bf901ed360b46c40539b2b542d265a0f2",
+      "editor_fnv32_lf": "52d8129f",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_hline",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline.pine",
+      "source_sha256": "25cba05cffe63772b3a01a30c95587b02c5205f7be86a9d53a2095802485de67",
+      "editor_fnv32_lf": "b2255f46",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_wick",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_wick.pine",
+      "source_sha256": "d9db3f2b3a3478e5489a903c67fcfeb127f0dd91ef3278191a496e0554819a7f",
+      "editor_fnv32_lf": "fdc7cee0",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_text",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_text.pine",
+      "source_sha256": "84d0c09ced9fa885d4ece0deb444181502f286cc94ced67efde97685f97b09e3",
+      "editor_fnv32_lf": "8ba35d80",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_border",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_border.pine",
+      "source_sha256": "970468574a0263e703e5da87b755538b7d8e55d925cf1c3dba93b5d5d790c137",
+      "editor_fnv32_lf": "dcec8d90",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_adjusted",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_adjusted.pine",
+      "source_sha256": "654b7aa7cff51e73d90e991a3b316168e19bedc69f4ee427dec6c5eac154d7c0",
+      "editor_fnv32_lf": "b9d0b124",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_transform",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_transform.pine",
+      "source_sha256": "d71b4d7de079edebfa1db52284dbf3194cb20cad1645ea46323e3115e221cb48",
+      "editor_fnv32_lf": "875ef672",
+      "columns": [
+        "PCR_after_transform"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_transform.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (286).csv",
+        "original_csv_sha256": "5ceed91e33f91550adecbd0db078da878d2159974f1631ac798789073f3858b1",
+        "csv_sha256": "81b16b68e761f2804903eec232599a234a2517b459907c03b87e13f6cc2fe759",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "alias_before",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-alias_before.pine",
+      "source_sha256": "fef181d9dcb1f9776f9b5776c760f3ef78ca6fe67ce26b9021d85f81f46ca78d",
+      "editor_fnv32_lf": "bae297b4",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_false",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_false.pine",
+      "source_sha256": "1300edfd8ca17e58d00ddadb7440408966a8c08498e25e558fa749ef501c1169",
+      "editor_fnv32_lf": "b0ba4fea",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_na",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_na.pine",
+      "source_sha256": "4fe1c4bdf54670abfecbe62f2c36fe68b41c991a55655e6e2345490fef31b78d",
+      "editor_fnv32_lf": "bf46e2d7",
+      "columns": [
+        "PCR_after_na"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_na.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (287).csv",
+        "original_csv_sha256": "474ee2611df6ff5561a4a68b977170a04f0750843db86f597167a1ca30abc163",
+        "csv_sha256": "6048aa3eda5005d560ace3cde4096a64ec55acad7227aa7edd18ce2af34a20d2",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_input",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_input.pine",
+      "source_sha256": "d902532b8db14322aa96e818cc80495f9448312ca9e7c4ff9bad6d3727904821",
+      "editor_fnv32_lf": "c03dd2d7",
+      "columns": [
+        "PCR_after_input"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_input.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (288).csv",
+        "original_csv_sha256": "a3b98f892bf44c8ec447796b08a449dda5915b569901e4fa593ee4644d675794",
+        "csv_sha256": "3b2c9f1bd36fcc3f4e5935ad35cd5830396f76c0bef5e42895773dfbca336765",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_computed",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_computed.pine",
+      "source_sha256": "a9ae27ac4f80b20b37e07b2575a37386d58288eebdfc6d92a737e539a66018bb",
+      "editor_fnv32_lf": "13a0d509",
+      "columns": [
+        "PCR_after_computed"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_computed.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (289).csv",
+        "original_csv_sha256": "70d01c2e6d87874251f64c2e8b2ac270a2c4bd15fe5f198f04cfa37330739372",
+        "csv_sha256": "c15c33986aff6563735b272cb50992cda2d38d06597fda5db9b24c02aa9943a1",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_pos",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_pos.pine",
+      "source_sha256": "aa64736a1a1c2d1b85d974133707995d58c16e47b054336a04e38a0a057cf96c",
+      "editor_fnv32_lf": "4f8a5375",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_arrow",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_arrow.pine",
+      "source_sha256": "6c43738d6558b239e46bfe169928c24c16aeb715bf26f17bcc17fec288dc5572",
+      "editor_fnv32_lf": "2c869e0b",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_shape_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_shape_v3.pine",
+      "source_sha256": "b6b3f1ea9f0cf74ee599f35e9923e8803d3b4b2599f5b105770ac89d5bf7c627",
+      "editor_fnv32_lf": "c45457ee",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Assertion failed: Incorrect hex color",
+        "native_dialog": "Compilation error Assertion failed: Incorrect hex color"
+      }
+    },
+    {
+      "id": "hline_before",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_before.pine",
+      "source_sha256": "44e993c7c89dfee14923edfbe583fbef12dcadc82e7f30578f9a983fb9ca24af",
+      "editor_fnv32_lf": "c9c1f044",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color Open in editor"
+      }
+    },
+    {
+      "id": "hline_static",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_static.pine",
+      "source_sha256": "d7bba44d4c0c18dc03ab49e4376ab28becd040d7cca1e6208365ba1439e29815",
+      "editor_fnv32_lf": "6db7569a",
+      "columns": [
+        "PCR_hline_static"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-hline_static.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (290).csv",
+        "original_csv_sha256": "27d8f44d33d26023050b723d0897e23f10684e84c201a983d0141781ea05e361",
+        "csv_sha256": "d87bee4459be907c2929a4eb6f6a51b8529185cdb572cc2e7140ee585da08c76",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_paren",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_paren.pine",
+      "source_sha256": "df78a226cbda5e30aa0eea647ff2889beef12815da1cc7712155ffe6df3ceaf4",
+      "editor_fnv32_lf": "3a9e00ac",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_folded",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_folded.pine",
+      "source_sha256": "daeb157dc08a554f59ae2374aeeb1efba377a227e0038068fc57eb6cd23b81f5",
+      "editor_fnv32_lf": "1514335d",
+      "columns": [
+        "PCR_after_folded"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_folded.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (291).csv",
+        "original_csv_sha256": "0baa461e36b4e1bd1d9954f88a9f3cfec3517a55dd45ef0e89713d24d1257806",
+        "csv_sha256": "494fa5ec67d75f055cbc9e0970d5a678cad5245a89f9f3b54945be950e8da596",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "after_shadow",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_shadow.pine",
+      "source_sha256": "874f42783ea34dd458b5be84b2c58a6d12338150d1f5df11f6617e80ab798139",
+      "editor_fnv32_lf": "8a323253",
+      "columns": [
+        "PCR_after_shadow"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-after_shadow.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (292).csv",
+        "original_csv_sha256": "b12524b5501d7db9b5bd659fe73eb77579ef253701c30abe62106a27fe87fb3e",
+        "csv_sha256": "e9bdbbecf02044f4cdc5f487dd80035f9c93b889d867f6c2a7a54dc45f9ce3a4",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "quota_global",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-quota_global.pine",
+      "source_sha256": "cb0a071c2c8a1cc724e3e1abb42659dea9e10df6888f45de6593a0b01fe4a42d",
+      "editor_fnv32_lf": "282e9136",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64.",
+        "native_dialog": "Runtime error: RE10140 Click here to learn more The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "original_typed",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-later-reassignment.pine",
+      "source_sha256": "5fa29fe7f03d1ef778c17011566a71d9e514a494a5f18830a8adba8869db12e8",
+      "editor_fnv32_lf": "f6c7654f",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "original_untyped",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-late-untyped-color.pine",
+      "source_sha256": "4b04a4e9b1b84f9a22fb95dc869879761039f3a8709564cc7bd9015410c2c0b7",
+      "editor_fnv32_lf": "203aaac0",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "after_hline_first",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_first.pine",
+      "source_sha256": "58e6799f1eb3b4c645af9426f96e01964c598b5e8de9460fb64e3231afe43a4d",
+      "editor_fnv32_lf": "df9f5a1d",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_variable",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_variable.pine",
+      "source_sha256": "44525695159599a9779cd3e70b4b730cda4dbc236c250b8b6e9274633ab61bdf",
+      "editor_fnv32_lf": "ece75975",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_plot",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_plot.pine",
+      "source_sha256": "8ab72a40fc58cfdbe8e97bd8cb4ad54e766fe854b79a896a43e248029649c7fd",
+      "editor_fnv32_lf": "38ade7b9",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_input",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_input.pine",
+      "source_sha256": "5dfadfc244c36f50d5b9deb852b8c378feb65942cecaa4b2cab734564ef8210e",
+      "editor_fnv32_lf": "77828ded",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_tone_input",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_tone_input.pine",
+      "source_sha256": "d722a83e458a86a621fe3019fe13a0e5b0e48ffd0a5a81c54faf3ec06108a51b",
+      "editor_fnv32_lf": "07e1d322",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_v3.pine",
+      "source_sha256": "9a67a8fc7aaf1c0991af9c8d86a4d2f966897bedec15fa028c05cefd8e1e45d1",
+      "editor_fnv32_lf": "a04fa5a4",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_v2",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_v2.pine",
+      "source_sha256": "540fef59c7309b301d4bf3b94f8910184628533d8e79ee34a0dea70a536900b3",
+      "editor_fnv32_lf": "d6ac55ca",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_unrelated",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_unrelated.pine",
+      "source_sha256": "a34f25f3607bdef3fa2ac1607f0d2b66119c50f86bf06c063a9bd45985c21d24",
+      "editor_fnv32_lf": "50d6ac1b",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_duplicate",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_duplicate.pine",
+      "source_sha256": "4438d761abc4aa1ba4897a178255b756c5b5f965b5cc031ffddfd8120cf7bd6e",
+      "editor_fnv32_lf": "08dbd20c",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_2 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_2 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_target",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_target.pine",
+      "source_sha256": "f986848a06e9945fa3129f59d4171194a79d2ac3a804b83d750c7de1a9537353",
+      "editor_fnv32_lf": "6b32f55a",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_hybrid",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_hybrid.pine",
+      "source_sha256": "e864f2e92824b96abd1dd8befb3b3a7b4b60f5e1b1b8225c93b8f1067a3b8547",
+      "editor_fnv32_lf": "6c28ab5a",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_direct_series",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_direct_series.pine",
+      "source_sha256": "aa3a34262346d3b371312099de7e8f28d486043614ec928ad03cc98122e8f203",
+      "editor_fnv32_lf": "f66260aa",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color Open in editor"
+      }
+    },
+    {
+      "id": "hline_before_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_before_v3.pine",
+      "source_sha256": "1709d7b391c91daaec625b0d8795cd404d1d21eb6dd578afac3f1c3ac18c1189",
+      "editor_fnv32_lf": "a4933574",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal integer, color=series[color]); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal integer, color=series[color]); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline Open in editor"
+      }
+    },
+    {
+      "id": "hline_before_v2",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_before_v2.pine",
+      "source_sha256": "e114b4f48d971a95e4de5aac03fd1cdc016685203fefb3ee1f32b19cfd0435b7",
+      "editor_fnv32_lf": "16008476",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal__integer, series__color); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal__integer, series__color); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline Open in editor"
+      }
+    },
+    {
+      "id": "after_hline_alias",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_alias.pine",
+      "source_sha256": "2821d13636591f92eab1e6c888946fd659723d32b5eae3098a3492b665137ec6",
+      "editor_fnv32_lf": "34cde7ab",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_width",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_width.pine",
+      "source_sha256": "b313b5d4f4869a7a6f425494c4edbab44ca7132bbf412c218acd6a920f63f7ae",
+      "editor_fnv32_lf": "b5d611eb",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_mutable_price",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_mutable_price.pine",
+      "source_sha256": "f8286f4ccf737adcf08593951e4f6eadfa695d7b547ef53dbb7b5757cfd7843b",
+      "editor_fnv32_lf": "6a781755",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_plot_prior",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_plot_prior.pine",
+      "source_sha256": "d447b3d888b4b68a3c1f196d34c7ed8030cca55384e5cacb5d0718252c46f167",
+      "editor_fnv32_lf": "1f79fade",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_inputs",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_inputs.pine",
+      "source_sha256": "1daa20b55515b7b5a254384ac5033aedf4715642e7cbcdcb08cb16fdb073b156",
+      "editor_fnv32_lf": "44a466dd",
+      "columns": [
+        "PCR_hline_inputs"
+      ],
+      "capture": {
+        "file": "pine-tv-taiwan-legacy-colors-20261126-hline_inputs.csv.gz",
+        "original_filename": "TWSE_DLY_2330, 1D (293).csv",
+        "original_csv_sha256": "99717259ec8706b4841b1ce79f6378cd21e3d02e99a441b0948239e39af78077",
+        "csv_sha256": "0fb44fc297cfbc75b59df8f2113884b6fdf3fc0321f9290946d1caec13293ea6",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "hline_series_price",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_series_price.pine",
+      "source_sha256": "1bf4cdc1a19d0242b2cbac73562d4b47beb9bd829c97a35a4890f968b5e3cb77",
+      "editor_fnv32_lf": "5bf9ed19",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'price'=series[float]. The argument should be of type: input float",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'price'=series[float]. The argument should be of type: input float Open in editor"
+      }
+    },
+    {
+      "id": "after_hline_input_expr",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_input_expr.pine",
+      "source_sha256": "28e7917b5387d1bf0629ff20c0525cb98a4b65d93e4e24db053ba45a5e22f352",
+      "editor_fnv32_lf": "a8790815",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "after_hline_kw_order",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-after_hline_kw_order.pine",
+      "source_sha256": "83a86972c39895a0aafe5d632c0b8cdbff530d3f90a2270d341f2e6a1902b887",
+      "editor_fnv32_lf": "645914e8",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      }
+    },
+    {
+      "id": "hline_arguments_v3",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_arguments_v3.pine",
+      "source_sha256": "e785f475cf8f98d88ab653671714d7df065ad10812afd0109b1893d61ba987b1",
+      "editor_fnv32_lf": "1374e723",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (title=literal string, color=series[color], price=literal float, linewidth=literal integer); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (title=literal string, color=series[color], price=literal float, linewidth=literal integer); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline Open in editor"
+      }
+    },
+    {
+      "id": "hline_arguments_v2",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-legacy-colors-20261126-hline_arguments_v2.pine",
+      "source_sha256": "7b170ab16578378f711e83ae4ecd63f23d8449f026a8e03cd36fedc928ae8a19",
+      "editor_fnv32_lf": "dd993669",
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal__string, series__color, literal__float, literal__integer); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal__string, series__color, literal__float, literal__integer); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline Open in editor"
+      }
+    }
+  ]
+}

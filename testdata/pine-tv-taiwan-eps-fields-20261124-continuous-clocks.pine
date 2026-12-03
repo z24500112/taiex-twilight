@@ -1,0 +1,37 @@
+//@version=6
+indicator("Pine Taiwan EPS field clocks", precision=10)
+n(float x) => str.tostring(x, "0.##########")
+gstandardized = request.earnings("TPEX:6488", earnings.standardized, barmerge.gaps_on, barmerge.lookahead_on)
+gestimate = request.earnings("TPEX:6488", earnings.estimate, barmerge.gaps_on, barmerge.lookahead_on)
+hstandardized = request.earnings("TWSE_DLY:2317", earnings.standardized, barmerge.gaps_on, barmerge.lookahead_on)
+hestimate = request.earnings("TWSE_DLY:2317", earnings.estimate, barmerge.gaps_on, barmerge.lookahead_on)
+tstandardized = request.earnings("TWSE_DLY:2330", earnings.standardized, barmerge.gaps_on, barmerge.lookahead_on)
+testimate = request.earnings("TWSE_DLY:2330", earnings.estimate, barmerge.gaps_on, barmerge.lookahead_on)
+[s1, e1, gstandardized1, gestimate1, hstandardized1, hestimate1, tstandardized1, testimate1] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, gstandardized, gestimate, hstandardized, hestimate, tstandardized, testimate], calc_bars_count=100000)
+[s5, e5, gstandardized5, gestimate5, hstandardized5, hestimate5, tstandardized5, testimate5] = request.security_lower_tf(syminfo.tickerid, "5", [time, time_close, gstandardized, gestimate, hstandardized, hestimate, tstandardized, testimate], calc_bars_count=100000)
+[s15, e15, gstandardized15, gestimate15, hstandardized15, hestimate15, tstandardized15, testimate15] = request.security_lower_tf(syminfo.tickerid, "15", [time, time_close, gstandardized, gestimate, hstandardized, hestimate, tstandardized, testimate], calc_bars_count=100000)
+emit(int width, array<int> s, array<int> e, array<float> gstandardized, array<float> gestimate, array<float> hstandardized, array<float> hestimate, array<float> tstandardized, array<float> testimate) =>
+    if array.size(s)>0
+        bool hasValue = not na(array.max(gstandardized)) or not na(array.max(gestimate)) or not na(array.max(hstandardized)) or not na(array.max(hestimate)) or not na(array.max(tstandardized)) or not na(array.max(testimate))
+        if hasValue
+            for i=0 to array.size(s)-1
+                if not na(array.get(gstandardized, i)) or not na(array.get(gestimate, i)) or not na(array.get(hstandardized, i)) or not na(array.get(hestimate, i)) or not na(array.get(tstandardized, i)) or not na(array.get(testimate, i))
+                    log.info("TWECLOCK|" + str.tostring(array.get(s,i)) + "," + str.tostring(array.get(e,i)) + "|" + n(array.get(gstandardized,i)) + "," + n(array.get(gestimate,i)) + "," + n(array.get(hstandardized,i)) + "," + n(array.get(hestimate,i)) + "," + n(array.get(tstandardized,i)) + "," + n(array.get(testimate,i)) + "|" + str.tostring(width))
+var bool b1=false
+if barstate.ishistory and not b1 and array.size(s1)>0
+    b1 := true
+    log.info("TWEFIELDBOUND|1|" + str.tostring(array.first(s1)))
+var bool b5=false
+if barstate.ishistory and not b5 and array.size(s5)>0
+    b5 := true
+    log.info("TWEFIELDBOUND|5|" + str.tostring(array.first(s5)))
+var bool b15=false
+if barstate.ishistory and not b15 and array.size(s15)>0
+    b15 := true
+    log.info("TWEFIELDBOUND|15|" + str.tostring(array.first(s15)))
+if barstate.ishistory and time >= timestamp("Etc/UTC",2024,2,20,0,0)
+    emit(1, s1, e1, gstandardized1, gestimate1, hstandardized1, hestimate1, tstandardized1, testimate1)
+    emit(5, s5, e5, gstandardized5, gestimate5, hstandardized5, hestimate5, tstandardized5, testimate5)
+    emit(15, s15, e15, gstandardized15, gestimate15, hstandardized15, hestimate15, tstandardized15, testimate15)
+if barstate.islastconfirmedhistory
+    log.info("TWEFIELDMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

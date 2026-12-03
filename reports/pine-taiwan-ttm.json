@@ -1,0 +1,3668 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-ttm-20261124.json",
+  "fixture_sha256": "904eb8eeebe1ba2433b2dcc2872d0f3bee28999d00289544c24c7c93ee0838ec",
+  "clock": "pine-tv-taiwan-ttm-20261124-hour.csv.gz",
+  "components": "pine-tv-taiwan-financial-components-20261125.json",
+  "components_sha256": "d701eafca93a519300e8ba9df4067af9c6669302260abbc23a5cfcbbd99e869f",
+  "componentChecks": [
+    {
+      "name": "basic",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 7.9828,
+      "tradingView": 7.9828,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 7.9827,
+      "tradingView": 7.9827,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 39.3678,
+      "tradingView": 39.3678,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 39.3676,
+      "tradingView": 39.3676,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 39.3676,
+      "tradingView": 39.3676,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 25929088000,
+      "tradingView": 25929088000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 25929376000,
+      "tradingView": 25929376000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 206986561000,
+      "tradingView": 206986561000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1680224400000,
+      "sourceTime": 1680235200000,
+      "site": 206986561000,
+      "tradingView": 206986561000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 7.0113,
+      "tradingView": 7.0113,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 7.0113,
+      "tradingView": 7.0113,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 37.2377,
+      "tradingView": 37.2377,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 37.2375,
+      "tradingView": 37.2375,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 37.2375,
+      "tradingView": 37.2375,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 25929268000,
+      "tradingView": 25929268000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 25929415000,
+      "tradingView": 25929415000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 181799021000,
+      "tradingView": 181799021000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1688086800000,
+      "sourceTime": 1688097600000,
+      "site": 181799021000,
+      "tradingView": 181799021000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 8.1375,
+      "tradingView": 8.1375,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 8.1375,
+      "tradingView": 8.1375,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 34.5431,
+      "tradingView": 34.5431,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 34.543,
+      "tradingView": 34.543,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 34.543,
+      "tradingView": 34.543,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 25929267000,
+      "tradingView": 25929267000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 25929358000,
+      "tradingView": 25929358000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 210999939000,
+      "tradingView": 210999939000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1695862800000,
+      "sourceTime": 1695873600000,
+      "site": 210999939000,
+      "tradingView": 210999939000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 9.2053,
+      "tradingView": 9.2053,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 9.2053,
+      "tradingView": 9.2053,
+      "sameAmount": true
+    },
+    {
+      "name": "basicFY",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 32.3379,
+      "tradingView": 32.3379,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedFY",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 32.3379,
+      "tradingView": 32.3379,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 32.3369,
+      "tradingView": 32.3369,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 32.3368,
+      "tradingView": 32.3368,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 32.3368,
+      "tradingView": 32.3368,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 25932071000,
+      "tradingView": 25932071000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 25932071000,
+      "tradingView": 25932071000,
+      "sameAmount": true
+    },
+    {
+      "name": "basicSharesFY",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 25929223000,
+      "tradingView": 25929223000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedSharesFY",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 25929267000,
+      "tradingView": 25929267000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 238712143000,
+      "tradingView": 238712143000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1703811600000,
+      "sourceTime": 1703826000000,
+      "site": 238712143000,
+      "tradingView": 238712143000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 8.6962,
+      "tradingView": 8.6962,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 8.696,
+      "tradingView": 8.696,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 33.0503,
+      "tradingView": 33.0503,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 33.0501,
+      "tradingView": 33.0501,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 33.0501,
+      "tradingView": 33.0501,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 25929267000,
+      "tradingView": 25929267000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 25929757000,
+      "tradingView": 25929757000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 225484877000,
+      "tradingView": 225484877000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1711674000000,
+      "sourceTime": 1711684800000,
+      "site": 225484877000,
+      "tradingView": 225484877000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 9.5586,
+      "tradingView": 9.5586,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 9.558,
+      "tradingView": 9.558,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 35.5976,
+      "tradingView": 35.5976,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 35.5967,
+      "tradingView": 35.5967,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 35.5967,
+      "tradingView": 35.5967,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 25928972000,
+      "tradingView": 25928972000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 25930812000,
+      "tradingView": 25930812000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 247845528000,
+      "tradingView": 247845528000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1719536400000,
+      "sourceTime": 1719547200000,
+      "site": 247845528000,
+      "tradingView": 247845528000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 12.5456,
+      "tradingView": 12.5456,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 12.5445,
+      "tradingView": 12.5445,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 40.0057,
+      "tradingView": 40.0057,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 40.0038,
+      "tradingView": 40.0038,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 40.0038,
+      "tradingView": 40.0038,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 25926018000,
+      "tradingView": 25926018000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 25928224000,
+      "tradingView": 25928224000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 325257571000,
+      "tradingView": 325257571000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1727658000000,
+      "sourceTime": 1727668800000,
+      "site": 325257571000,
+      "tradingView": 325257571000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 14.4516,
+      "tradingView": 14.4516,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 14.4516,
+      "tradingView": 14.4516,
+      "sameAmount": true
+    },
+    {
+      "name": "basicFY",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 45.2518,
+      "tradingView": 45.2518,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedFY",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 45.2518,
+      "tradingView": 45.2518,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 45.252,
+      "tradingView": 45.252,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 45.2501,
+      "tradingView": 45.2501,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 45.2501,
+      "tradingView": 45.2501,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 25926452009.94189,
+      "tradingView": 25926452009.9419,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 25926452009.94189,
+      "tradingView": 25926452009.9419,
+      "sameAmount": true
+    },
+    {
+      "name": "basicSharesFY",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 25927556000,
+      "tradingView": 25927556000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedSharesFY",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 25929645000,
+      "tradingView": 25929645000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 374679727000,
+      "tradingView": 374679727000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1735606800000,
+      "sourceTime": 1735621200000,
+      "site": 374679727000,
+      "tradingView": 374679727000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 13.9456,
+      "tradingView": 13.9456,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 13.9445,
+      "tradingView": 13.9445,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 50.5014,
+      "tradingView": 50.5014,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 50.4986,
+      "tradingView": 50.4986,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 50.4986,
+      "tradingView": 50.4986,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 25926789000,
+      "tradingView": 25926789000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 25928799000,
+      "tradingView": 25928799000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 361564128000,
+      "tradingView": 361564128000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1743382800000,
+      "sourceTime": 1743393600000,
+      "site": 361564128000,
+      "tradingView": 361564128000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 15.3606,
+      "tradingView": 15.3606,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 15.3602,
+      "tradingView": 15.3602,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 56.3034,
+      "tradingView": 56.3034,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 56.3009,
+      "tradingView": 56.3009,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 56.3009,
+      "tradingView": 56.3009,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 25928255000,
+      "tradingView": 25928255000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 25928877000,
+      "tradingView": 25928877000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 398273102000,
+      "tradingView": 398273102000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1751245200000,
+      "sourceTime": 1751256000000,
+      "site": 398273102000,
+      "tradingView": 398273102000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 17.4441,
+      "tradingView": 17.4441,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 17.4431,
+      "tradingView": 17.4431,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 61.2019,
+      "tradingView": 61.2019,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 61.1995,
+      "tradingView": 61.1995,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 61.1995,
+      "tradingView": 61.1995,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 25928614000,
+      "tradingView": 25928614000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 25930043000,
+      "tradingView": 25930043000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 452301407000,
+      "tradingView": 452301407000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1759194000000,
+      "sourceTime": 1759204800000,
+      "site": 452301407000,
+      "tradingView": 452301407000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 19.5023,
+      "tradingView": 19.5023,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 19.5023,
+      "tradingView": 19.5023,
+      "sameAmount": true
+    },
+    {
+      "name": "basicFY",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 66.2552,
+      "tradingView": 66.2552,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedFY",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 66.2494,
+      "tradingView": 66.2494,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 66.2526,
+      "tradingView": 66.2526,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 66.2502,
+      "tradingView": 66.2502,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 66.2502,
+      "tradingView": 66.2502,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 25932524000,
+      "tradingView": 25932524000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 25932524000,
+      "tradingView": 25932524000,
+      "sameAmount": true
+    },
+    {
+      "name": "basicSharesFY",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 25928262000,
+      "tradingView": 25928262000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedSharesFY",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 25930557000,
+      "tradingView": 25930557000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 505743990000,
+      "tradingView": 505743990000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1767142800000,
+      "sourceTime": 1767157200000,
+      "site": 505743990000,
+      "tradingView": 505743990000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 22.0781,
+      "tradingView": 22.0781,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 22.0768,
+      "tradingView": 22.0768,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 74.3851,
+      "tradingView": 74.3851,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 74.3824,
+      "tradingView": 74.3824,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 74.3824,
+      "tradingView": 74.3824,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 25929767000,
+      "tradingView": 25929767000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 25931285000,
+      "tradingView": 25931285000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 572479752000,
+      "tradingView": 572479752000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1774918800000,
+      "sourceTime": 1774929600000,
+      "site": 572479752000,
+      "tradingView": 572479752000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 27.2482,
+      "tradingView": 27.2482,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 27.247,
+      "tradingView": 27.247,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 86.2727,
+      "tradingView": 86.2727,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 86.2692,
+      "tradingView": 86.2692,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 86.2692,
+      "tradingView": 86.2692,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 25930549000,
+      "tradingView": 25930549000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 25931771000,
+      "tradingView": 25931771000,
+      "sameAmount": true
+    },
+    {
+      "name": "income",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 706561938000,
+      "tradingView": 706561938000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1782781200000,
+      "sourceTime": 1782792000000,
+      "site": 706561938000,
+      "tradingView": 706561938000,
+      "sameAmount": true
+    },
+    {
+      "name": "basic",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 29.427,
+      "tradingView": 29.427,
+      "sameAmount": true
+    },
+    {
+      "name": "diluted",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 29.4256,
+      "tradingView": 29.4256,
+      "sameAmount": true
+    },
+    {
+      "name": "basicTTM",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 98.2557,
+      "tradingView": 98.2557,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedTTM",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 98.2517,
+      "tradingView": 98.2517,
+      "sameAmount": true
+    },
+    {
+      "name": "genericTTM",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 98.2517,
+      "tradingView": 98.2517,
+      "sameAmount": true
+    },
+    {
+      "name": "basicShares",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 25930729000,
+      "tradingView": 25930729000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedShares",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 25931952000,
+      "tradingView": 25931693000,
+      "sameAmount": false
+    },
+    {
+      "name": "income",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 763064422000,
+      "tradingView": 763064422000,
+      "sameAmount": true
+    },
+    {
+      "name": "dilutedIncome",
+      "time": 1790730000000,
+      "sourceTime": 1790740800000,
+      "site": 763064422000,
+      "tradingView": 763064422000,
+      "sameAmount": true
+    }
+  ],
+  "componentCases": [
+    {
+      "id": "2330-1D",
+      "status": "model",
+      "matched": {
+        "basic": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "diluted": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "dilutedFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "basicTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "genericTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicShares": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedShares": {
+          "compared": 29,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicSharesFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "dilutedSharesFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "income": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedIncome": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        }
+      },
+      "differentInputs": {
+        "dilutedShares": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 1,
+          "firstValid": 1790730000000,
+          "examples": [
+            {
+              "time": 1790730000000,
+              "expected": 25931693000,
+              "actual": 25931952000,
+              "present": true
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "site candle absent"
+        }
+      ]
+    },
+    {
+      "id": "6488-1D",
+      "status": "model",
+      "matched": {
+        "basic": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "diluted": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "dilutedFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "basicTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "genericTTM": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicShares": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedShares": {
+          "compared": 29,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "basicSharesFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "dilutedSharesFY": {
+          "compared": 30,
+          "missing": 27,
+          "differences": 0,
+          "firstValid": 1703811600000
+        },
+        "income": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        },
+        "dilutedIncome": {
+          "compared": 30,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1680224400000
+        }
+      },
+      "differentInputs": {
+        "dilutedShares": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 1,
+          "firstValid": 1790730000000,
+          "examples": [
+            {
+              "time": 1790730000000,
+              "expected": 25931693000,
+              "actual": 25931952000,
+              "present": true
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "site candle absent"
+        }
+      ]
+    },
+    {
+      "id": "6488-1W",
+      "status": "model",
+      "matched": {
+        "basic": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "diluted": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "basicFY": {
+          "compared": 17,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1703466000000
+        },
+        "dilutedFY": {
+          "compared": 17,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1703466000000
+        },
+        "basicTTM": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "dilutedTTM": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "genericTTM": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "basicShares": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "dilutedShares": {
+          "compared": 16,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "basicSharesFY": {
+          "compared": 17,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1703466000000
+        },
+        "dilutedSharesFY": {
+          "compared": 17,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1703466000000
+        },
+        "income": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        },
+        "dilutedIncome": {
+          "compared": 17,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1679878800000
+        }
+      },
+      "differentInputs": {
+        "dilutedShares": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 1,
+          "firstValid": 1790643600000,
+          "examples": [
+            {
+              "time": 1790643600000,
+              "expected": 25931693000,
+              "actual": 25931952000,
+              "present": true
+            }
+          ]
+        }
+      },
+      "excluded": []
+    },
+    {
+      "id": "6488-1M",
+      "status": "model",
+      "matched": {
+        "basic": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "diluted": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "basicFY": {
+          "compared": 15,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1701392400000
+        },
+        "dilutedFY": {
+          "compared": 15,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1701392400000
+        },
+        "basicTTM": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "dilutedTTM": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "genericTTM": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "basicShares": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "dilutedShares": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "basicSharesFY": {
+          "compared": 15,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1701392400000
+        },
+        "dilutedSharesFY": {
+          "compared": 15,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1701392400000
+        },
+        "income": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        },
+        "dilutedIncome": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1677632400000
+        }
+      },
+      "differentInputs": {
+        "dilutedShares": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 1,
+          "firstValid": 1788224400000,
+          "examples": [
+            {
+              "time": 1788224400000,
+              "expected": 25931693000,
+              "actual": 25931952000,
+              "present": true
+            }
+          ]
+        }
+      },
+      "excluded": []
+    }
+  ],
+  "siteInput": "pine-site-tsmc-financial-components-20261125.json",
+  "site_sha256": "12e1f6e0b70aa1fed5dd4a0ec8c6d2d7fb23936744ea432ce2270af638c4ac85",
+  "siteHashes": {
+    "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c",
+    "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a",
+    "minute-candles.json": "fd5f49be4421204ed02e90ab39da52c11ace8dbbe95d87416061141427e3c49f"
+  },
+  "sourcePoints": [
+    {
+      "name": "tBFQ",
+      "time": 1703826000000,
+      "site": 9.2053,
+      "tradingView": 9.2053,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1711684800000,
+      "site": 8.6962,
+      "tradingView": 8.6962,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1719547200000,
+      "site": 9.5586,
+      "tradingView": 9.5586,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1727668800000,
+      "site": 12.5456,
+      "tradingView": 12.5456,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1735621200000,
+      "site": 14.4516,
+      "tradingView": 14.4516,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1743393600000,
+      "site": 13.9456,
+      "tradingView": 13.9456,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1751256000000,
+      "site": 15.3606,
+      "tradingView": 15.3606,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1759204800000,
+      "site": 17.4441,
+      "tradingView": 17.4441,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1767157200000,
+      "site": 19.5023,
+      "tradingView": 19.5023,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1774929600000,
+      "site": 22.0781,
+      "tradingView": 22.0781,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1782792000000,
+      "site": 27.2482,
+      "tradingView": 27.2482,
+      "sameAmount": true
+    },
+    {
+      "name": "tBFQ",
+      "time": 1790740800000,
+      "site": 29.427,
+      "tradingView": 29.427,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1703826000000,
+      "site": 9.2053,
+      "tradingView": 9.2053,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1711684800000,
+      "site": 8.696,
+      "tradingView": 8.696,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1719547200000,
+      "site": 9.558,
+      "tradingView": 9.558,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1727668800000,
+      "site": 12.5445,
+      "tradingView": 12.5445,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1735621200000,
+      "site": 14.4516,
+      "tradingView": 14.4516,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1743393600000,
+      "site": 13.9445,
+      "tradingView": 13.9445,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1751256000000,
+      "site": 15.3602,
+      "tradingView": 15.3602,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1759204800000,
+      "site": 17.4431,
+      "tradingView": 17.4431,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1767157200000,
+      "site": 19.5023,
+      "tradingView": 19.5023,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1774929600000,
+      "site": 22.0768,
+      "tradingView": 22.0768,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1782792000000,
+      "site": 27.247,
+      "tradingView": 27.247,
+      "sameAmount": true
+    },
+    {
+      "name": "tDFQ",
+      "time": 1790740800000,
+      "site": 29.4256,
+      "tradingView": 29.4256,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1703826000000,
+      "site": 32.3369,
+      "tradingView": 32.3369,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1711684800000,
+      "site": 33.0503,
+      "tradingView": 33.0503,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1719547200000,
+      "site": 35.5976,
+      "tradingView": 35.5976,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1727668800000,
+      "site": 40.0057,
+      "tradingView": 40.0057,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1735621200000,
+      "site": 45.252,
+      "tradingView": 45.252,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1743393600000,
+      "site": 50.5014,
+      "tradingView": 50.5014,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1751256000000,
+      "site": 56.3034,
+      "tradingView": 56.3034,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1759204800000,
+      "site": 61.2019,
+      "tradingView": 61.2019,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1767157200000,
+      "site": 66.2526,
+      "tradingView": 66.2526,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1774929600000,
+      "site": 74.3851,
+      "tradingView": 74.3851,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1782792000000,
+      "site": 86.2727,
+      "tradingView": 86.2727,
+      "sameAmount": true
+    },
+    {
+      "name": "tBTTM",
+      "time": 1790740800000,
+      "site": 98.2557,
+      "tradingView": 98.2557,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1703826000000,
+      "site": 32.3368,
+      "tradingView": 32.3368,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1711684800000,
+      "site": 33.0501,
+      "tradingView": 33.0501,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1719547200000,
+      "site": 35.5967,
+      "tradingView": 35.5967,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1727668800000,
+      "site": 40.0038,
+      "tradingView": 40.0038,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1735621200000,
+      "site": 45.2501,
+      "tradingView": 45.2501,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1743393600000,
+      "site": 50.4986,
+      "tradingView": 50.4986,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1751256000000,
+      "site": 56.3009,
+      "tradingView": 56.3009,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1759204800000,
+      "site": 61.1995,
+      "tradingView": 61.1995,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1767157200000,
+      "site": 66.2502,
+      "tradingView": 66.2502,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1774929600000,
+      "site": 74.3824,
+      "tradingView": 74.3824,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1782792000000,
+      "site": 86.2692,
+      "tradingView": 86.2692,
+      "sameAmount": true
+    },
+    {
+      "name": "tDTTM",
+      "time": 1790740800000,
+      "site": 98.2517,
+      "tradingView": 98.2517,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1703826000000,
+      "site": 32.3368,
+      "tradingView": 32.3368,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1711684800000,
+      "site": 33.0501,
+      "tradingView": 33.0501,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1719547200000,
+      "site": 35.5967,
+      "tradingView": 35.5967,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1727668800000,
+      "site": 40.0038,
+      "tradingView": 40.0038,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1735621200000,
+      "site": 45.2501,
+      "tradingView": 45.2501,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1743393600000,
+      "site": 50.4986,
+      "tradingView": 50.4986,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1751256000000,
+      "site": 56.3009,
+      "tradingView": 56.3009,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1759204800000,
+      "site": 61.1995,
+      "tradingView": 61.1995,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1767157200000,
+      "site": 66.2502,
+      "tradingView": 66.2502,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1774929600000,
+      "site": 74.3824,
+      "tradingView": 74.3824,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1782792000000,
+      "site": 86.2692,
+      "tradingView": 86.2692,
+      "sameAmount": true
+    },
+    {
+      "name": "tETTM",
+      "time": 1790740800000,
+      "site": 98.2517,
+      "tradingView": 98.2517,
+      "sameAmount": true
+    }
+  ],
+  "cutoffs": [
+    {
+      "name": "tBTTM",
+      "end": "2023-02-23",
+      "points": 0,
+      "last": null
+    },
+    {
+      "name": "tBTTM",
+      "end": "2023-02-24",
+      "points": 1,
+      "last": {
+        "time": 1672376400000,
+        "value": 39.2035
+      }
+    },
+    {
+      "name": "tBTTM",
+      "end": "2024-02-28",
+      "points": 4,
+      "last": {
+        "time": 1695873600000,
+        "value": 34.5431
+      }
+    },
+    {
+      "name": "tBTTM",
+      "end": "2024-02-29",
+      "points": 5,
+      "last": {
+        "time": 1703826000000,
+        "value": 32.3369
+      }
+    },
+    {
+      "name": "tBTTM",
+      "end": "2025-02-26",
+      "points": 8,
+      "last": {
+        "time": 1727668800000,
+        "value": 40.0057
+      }
+    },
+    {
+      "name": "tBTTM",
+      "end": "2025-02-27",
+      "points": 9,
+      "last": {
+        "time": 1735621200000,
+        "value": 45.252
+      }
+    },
+    {
+      "name": "tDTTM",
+      "end": "2026-11-12",
+      "points": 15,
+      "last": {
+        "time": 1782792000000,
+        "value": 86.2692
+      }
+    },
+    {
+      "name": "tDTTM",
+      "end": "2026-11-13",
+      "points": 16,
+      "last": {
+        "time": 1790740800000,
+        "value": 98.2517
+      }
+    },
+    {
+      "name": "basicShares",
+      "end": "2025-02-26",
+      "points": 11,
+      "last": {
+        "time": 1727668800000,
+        "value": 25926018000
+      }
+    },
+    {
+      "name": "basicShares",
+      "end": "2025-02-27",
+      "points": 12,
+      "last": {
+        "time": 1735621200000,
+        "value": 25926452009.94189
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "day",
+      "timeframe": "1D",
+      "independentOfClock": true,
+      "observations": {
+        "t": {
+          "alias": {
+            "S": {
+              "compared": 720,
+              "missing": 708,
+              "differences": 0,
+              "firstValid": 1703811600000
+            },
+            "O": {
+              "compared": 720,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "g": {
+          "alias": {
+            "S": {
+              "compared": 720,
+              "missing": 708,
+              "differences": 0,
+              "firstValid": 1703811600000
+            },
+            "O": {
+              "compared": 720,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "h": {
+          "alias": {
+            "S": {
+              "compared": 720,
+              "missing": 708,
+              "differences": 0,
+              "firstValid": 1703811600000
+            },
+            "O": {
+              "compared": 720,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        }
+      },
+      "archiveReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tETTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gBFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gDFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gBTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gDTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gETTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hBFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hDFQS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hBTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hDTTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hETTMS": {
+            "compared": 719,
+            "missing": 707,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tETTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gBTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gDTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "gETTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hBTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hDTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "hETTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "tDSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "gBSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "gDSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "hBSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "hDSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {},
+        "excluded": {
+          "chart": 1,
+          "warmup": 1365,
+          "sourceTime": 0
+        }
+      },
+      "siteReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 700,
+            "missing": 688,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDFQS": {
+            "compared": 700,
+            "missing": 688,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBTTMS": {
+            "compared": 700,
+            "missing": 688,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDTTMS": {
+            "compared": 700,
+            "missing": 688,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDTTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tETTMS": {
+            "compared": 700,
+            "missing": 688,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tETTMO": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "tDSUM": {
+            "compared": 520,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {
+          "tBFQS": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDFQS": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tBTTMS": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tDTTMS": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          },
+          "tETTMS": {
+            "compared": 700,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703811600000
+          }
+        },
+        "excluded": {
+          "chart": 0,
+          "warmup": 560,
+          "sourceTime": 0
+        }
+      }
+    },
+    {
+      "id": "hour",
+      "timeframe": "60",
+      "independentOfClock": false,
+      "observations": {
+        "t": {
+          "alias": {
+            "S": {
+              "compared": 3605,
+              "missing": 3593,
+              "differences": 0,
+              "firstValid": 1703826000000
+            },
+            "O": {
+              "compared": 3605,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "g": {
+          "alias": {
+            "S": {
+              "compared": 3605,
+              "missing": 3593,
+              "differences": 0,
+              "firstValid": 1703826000000
+            },
+            "O": {
+              "compared": 3605,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "h": {
+          "alias": {
+            "S": {
+              "compared": 3605,
+              "missing": 3593,
+              "differences": 0,
+              "firstValid": 1703826000000
+            },
+            "O": {
+              "compared": 3605,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        }
+      },
+      "archiveReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tDFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tBTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tDTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tETTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gBFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gDFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gBTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gDTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gETTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hBFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hDFQS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hBTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hDTTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hETTMS": {
+            "compared": 3604,
+            "missing": 3592,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tBTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tDTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tETTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gBTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gDTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "gETTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hBTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hDTTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "hETTMO": {
+            "compared": 3501,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703826000000
+          },
+          "tBSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          },
+          "tDSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          },
+          "gBSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          },
+          "gDSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          },
+          "hBSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          },
+          "hDSUM": {
+            "compared": 2602,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727668800000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {},
+        "excluded": {
+          "chart": 1,
+          "warmup": 6939,
+          "sourceTime": 0
+        }
+      },
+      "siteReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 49,
+            "missing": 49,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tDFQS": {
+            "compared": 49,
+            "missing": 49,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tBTTMS": {
+            "compared": 49,
+            "missing": 49,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tBTTMO": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tDTTMS": {
+            "compared": 49,
+            "missing": 49,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tDTTMO": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tETTMS": {
+            "compared": 49,
+            "missing": 49,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tETTMO": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {
+          "tBFQS": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tDFQS": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tBTTMS": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tDTTMS": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tETTMS": {
+            "compared": 49,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "chart": 3556,
+          "warmup": 98,
+          "sourceTime": 0
+        }
+      }
+    },
+    {
+      "id": "week",
+      "timeframe": "1W",
+      "independentOfClock": true,
+      "observations": {
+        "t": {
+          "alias": {
+            "S": {
+              "compared": 153,
+              "missing": 141,
+              "differences": 0,
+              "firstValid": 1703466000000
+            },
+            "O": {
+              "compared": 153,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701651600000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "g": {
+          "alias": {
+            "S": {
+              "compared": 153,
+              "missing": 141,
+              "differences": 0,
+              "firstValid": 1703466000000
+            },
+            "O": {
+              "compared": 153,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701651600000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "h": {
+          "alias": {
+            "S": {
+              "compared": 153,
+              "missing": 141,
+              "differences": 0,
+              "firstValid": 1703466000000
+            },
+            "O": {
+              "compared": 153,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701651600000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        }
+      },
+      "archiveReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tETTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gBFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gDFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gBTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gDTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gETTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hBFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hDFQS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hBTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hDTTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hETTMS": {
+            "compared": 152,
+            "missing": 140,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tETTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gBTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gDTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "gETTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hBTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hDTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "hETTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "tDSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "gBSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "gDSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "hBSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "hDSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {},
+        "excluded": {
+          "chart": 1,
+          "warmup": 270,
+          "sourceTime": 0
+        }
+      },
+      "siteReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 150,
+            "missing": 138,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDFQS": {
+            "compared": 150,
+            "missing": 138,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBTTMS": {
+            "compared": 150,
+            "missing": 138,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDTTMS": {
+            "compared": 150,
+            "missing": 138,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDTTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tETTMS": {
+            "compared": 150,
+            "missing": 138,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tETTMO": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          },
+          "tDSUM": {
+            "compared": 110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1727658000000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {
+          "tBFQS": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDFQS": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tBTTMS": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tDTTMS": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          },
+          "tETTMS": {
+            "compared": 150,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1703466000000
+          }
+        },
+        "excluded": {
+          "chart": 0,
+          "warmup": 110,
+          "sourceTime": 0
+        }
+      }
+    },
+    {
+      "id": "month",
+      "timeframe": "1M",
+      "independentOfClock": true,
+      "observations": {
+        "t": {
+          "alias": {
+            "S": {
+              "compared": 35,
+              "missing": 23,
+              "differences": 0,
+              "firstValid": 1701392400000
+            },
+            "O": {
+              "compared": 35,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "g": {
+          "alias": {
+            "S": {
+              "compared": 35,
+              "missing": 23,
+              "differences": 0,
+              "firstValid": 1701392400000
+            },
+            "O": {
+              "compared": 35,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        },
+        "h": {
+          "alias": {
+            "S": {
+              "compared": 35,
+              "missing": 23,
+              "differences": 0,
+              "firstValid": 1701392400000
+            },
+            "O": {
+              "compared": 35,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1701392400000
+            }
+          },
+          "quarterSums": {
+            "B": {
+              "count": 12,
+              "maxDifference": 0.0001
+            },
+            "D": {
+              "count": 12,
+              "maxDifference": 0.0001
+            }
+          }
+        }
+      },
+      "archiveReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "tDFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "tBTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "tBTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "tDTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "tDTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "tETTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "tETTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "gBFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "gDFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "gBTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "gBTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "gDTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "gDTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "gETTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "gETTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "hBFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "hDFQS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "hBTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "hBTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "hDTTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "hDTTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "hETTMS": {
+            "compared": 34,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1709254800000
+          },
+          "hETTMO": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1704157200000
+          },
+          "tBSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "tDSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "gBSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "gDSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "hBSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "hDSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {},
+        "excluded": {
+          "chart": 1,
+          "warmup": 48,
+          "sourceTime": 0
+        }
+      },
+      "siteReplay": {
+        "status": "model",
+        "matched": {
+          "tBFQS": {
+            "compared": 35,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tDFQS": {
+            "compared": 35,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tBTTMS": {
+            "compared": 35,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tBTTMO": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tDTTMS": {
+            "compared": 35,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tDTTMO": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tETTMS": {
+            "compared": 35,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tETTMO": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tBSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          },
+          "tDSUM": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1725238800000
+          }
+        },
+        "differentAmounts": {},
+        "timing": {
+          "tBFQS": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tDFQS": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tBTTMS": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tDTTMS": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          },
+          "tETTMS": {
+            "compared": 35,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1701392400000
+          }
+        },
+        "excluded": {
+          "chart": 0,
+          "warmup": 18,
+          "sourceTime": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 25467,
+      "missing": 13050,
+      "differences": 0
+    },
+    "clockReplay": {
+      "compared": 101181,
+      "missing": 53880,
+      "differences": 0
+    },
+    "site": {
+      "compared": 8784,
+      "missing": 4490,
+      "differences": 0
+    },
+    "siteTiming": {
+      "compared": 4670,
+      "missing": 0,
+      "differences": 0
+    },
+    "siteAmountDifferences": {
+      "compared": 0,
+      "missing": 0,
+      "differences": 0
+    },
+    "siteComponents": {
+      "compared": 1192,
+      "missing": 608,
+      "differences": 0
+    },
+    "siteComponentDifferences": {
+      "compared": 4,
+      "missing": 0,
+      "differences": 4
+    }
+  }
+}

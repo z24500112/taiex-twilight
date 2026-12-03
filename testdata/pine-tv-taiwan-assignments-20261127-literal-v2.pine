@@ -1,0 +1,7 @@
+//@version=2
+study("TW literal assignment 2")
+// count += 1 and other spellings -= *= /= %=
+price = close + (high - low) // x %= 2
+plot(time, "Start")
+plot(volume, "Shares")
+plot(price, "Quoted += -= *= /= %=")

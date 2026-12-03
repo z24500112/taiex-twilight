@@ -1,0 +1,382 @@
+{
+  "source": "TradingView Pine Editor, native chart CSV and chart snapshot",
+  "observed_on": "2026-11-26",
+  "layout": "Pine 相容性驗證",
+  "chartType": "standard candles",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "dividend_adjustment": false,
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "positions": [
+    "top_left",
+    "top_center",
+    "top_right",
+    "middle_left",
+    "middle_center",
+    "middle_right",
+    "bottom_left",
+    "bottom_center",
+    "bottom_right"
+  ],
+  "sizes": [
+    "auto",
+    "tiny",
+    "small",
+    "normal",
+    "large",
+    "huge"
+  ],
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v1.pine",
+      "source_sha256": "e1de2836f0fa3842f2a5415ddbe5949c790a312f6632c7a8d28e5110e5f08f5c",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v1.csv.gz",
+      "packed_sha256": "ce6505c0e3bc87e486eed0467996e31284d505e859120f18fe41de2c69531367",
+      "csv_sha256": "2b691b28c771e2cf336a465443a9bc28977d0734c42a8477141aa770889f8af7",
+      "columns": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v2.pine",
+      "source_sha256": "a5b3effcb48cc6f7463022a85be4a3a3ea1906bf62220a0337523c7ee7474d03",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v2.csv.gz",
+      "packed_sha256": "ce6505c0e3bc87e486eed0467996e31284d505e859120f18fe41de2c69531367",
+      "csv_sha256": "2b691b28c771e2cf336a465443a9bc28977d0734c42a8477141aa770889f8af7",
+      "columns": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v3.pine",
+      "source_sha256": "9f107c1dfe1aab95feb65927dc3dab3aa2ee933568f78882aca44d8364d2a796",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v3.csv.gz",
+      "packed_sha256": "ce6505c0e3bc87e486eed0467996e31284d505e859120f18fe41de2c69531367",
+      "csv_sha256": "2b691b28c771e2cf336a465443a9bc28977d0734c42a8477141aa770889f8af7",
+      "columns": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v4.pine",
+      "source_sha256": "2eec02b0b77bf87fe4e97f46a5c125d00ff55532da1813c11b93d3eefe540704",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v4.csv.gz",
+      "packed_sha256": "788c7c3ce82829dec5786a005950cdd307afc0bf47d14ab75545a42ca846e188",
+      "csv_sha256": "94600fc1ef79da5649a90469f64696a5958c48e1618bd7bc6196e4df12177379",
+      "columns": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "image": {
+        "file": "pine-tv-taiwan-panel-constants-20261126-v4.png",
+        "sha256": "afccd5b40fe273b7bc939c56911ccb51059105eb4cf39c23f2dfd84c66f91696",
+        "native_sha256": "bfaf8fd80c5105bdc3581a63799accb34132f2ebc87b5b0c8be73a229331f0f0",
+        "native_size": [
+          480,
+          1106
+        ],
+        "crop": [
+          244,
+          664,
+          220,
+          320
+        ]
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v5.pine",
+      "source_sha256": "be60e7cafba38e009df2cf21b0dbf6690acfcee7e050369fff6314f23edf8f88",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v5.csv.gz",
+      "packed_sha256": "788c7c3ce82829dec5786a005950cdd307afc0bf47d14ab75545a42ca846e188",
+      "csv_sha256": "94600fc1ef79da5649a90469f64696a5958c48e1618bd7bc6196e4df12177379",
+      "columns": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "image": {
+        "file": "pine-tv-taiwan-panel-constants-20261126-v5.png",
+        "sha256": "4c582072f905751fb784045ea24edc78f058a2a1cc31d840790b84ad94705b58",
+        "native_sha256": "6f944dadaf6dfa45264b02a931f0a6be74ed5778433500adb328a2606457520a",
+        "native_size": [
+          480,
+          1106
+        ],
+        "crop": [
+          244,
+          664,
+          220,
+          320
+        ]
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-panel-constants-20261126-v6.pine",
+      "source_sha256": "1ac2167088b8a40ebb8cb43a192d72555fc093a1467dfeecb183f34c16162615",
+      "file": "pine-tv-taiwan-panel-constants-20261126-v6.csv.gz",
+      "packed_sha256": "788c7c3ce82829dec5786a005950cdd307afc0bf47d14ab75545a42ca846e188",
+      "csv_sha256": "94600fc1ef79da5649a90469f64696a5958c48e1618bd7bc6196e4df12177379",
+      "columns": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "image": {
+        "file": "pine-tv-taiwan-panel-constants-20261126-v6.png",
+        "sha256": "218f8cff81e513f85753d2961e920f3637228cc1d88950d0e78bc9666e608707",
+        "native_sha256": "0dcb9caff5baadf0327cd71596dfb4b7e17631af0b894aab69f61b5882327bb6",
+        "native_size": [
+          480,
+          1106
+        ],
+        "crop": [
+          244,
+          664,
+          220,
+          320
+        ]
+      }
+    }
+  ],
+  "numericControls": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v4.pine",
+      "source_sha256": "0f93188f5ff5284e05fd0676de1fb57c522e89a531817fec393e2402694c65a9",
+      "diagnostic": {
+        "line": 30,
+        "column": 1,
+        "message": "Cannot call 'table.cell' with 'text_size'=literal integer. The argument should be of type: series[string];"
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v5.pine",
+      "source_sha256": "dab107a02bf3a34e00cde465ff5fac3a62eddcd24c6e731ea21033d1930cfa70",
+      "diagnostic": {
+        "line": 30,
+        "column": 45,
+        "message": "Cannot call 'table.cell' with argument 'text_size'='14'. An argument of 'literal int' type was used but a 'series string' is expected."
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v4.pine",
+      "source_sha256": "9cb96e034938b34c1dcb7bd510775aa080f5f586fbfc64b826771dd4c52fa604",
+      "nativeTimeframe": "1",
+      "diagnostic": {
+        "line": 8,
+        "column": 1,
+        "message": "Cannot call 'table.cell_set_text_size' with 'text_size'=input integer. The argument should be of type: series[string]"
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v4.pine",
+      "source_sha256": "5df4109bde883924f60ea15e16a0308ec8bc761467387f30de2393472c46a941",
+      "nativeTimeframe": "1",
+      "diagnostic": {
+        "line": 8,
+        "column": 1,
+        "message": "Cannot call 'table.cell_set_text_size' with 'text_size'=series[integer]. The argument should be of type: series[string]"
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v4.pine",
+      "source_sha256": "ea3884af7c52b5e35425789617a41f71c14be71409fefb9cbaba738da41a55f2",
+      "nativeTimeframe": "1",
+      "diagnostic": {
+        "line": 7,
+        "column": 1,
+        "message": "Cannot call 'table.cell' with 'text_size'=series[integer]. The argument should be of type: series[string]"
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setLiteral-v4.pine",
+      "source_sha256": "4c9d0e605837e888c12b7339a5b4b9e36f55117639dae3e32108dd08016ee5ad",
+      "nativeTimeframe": "1",
+      "diagnostic": {
+        "line": 8,
+        "column": 1,
+        "message": "Cannot call 'table.cell_set_text_size' with 'text_size'=literal integer. The argument should be of type: series[string]"
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-followedLiteral-v4.pine",
+      "source_sha256": "1214ca9669baf9b19216cff3fa792150dbb9c80cba08cb0f40213ff257ec051b",
+      "nativeTimeframe": "1",
+      "diagnostic": {
+        "line": 8,
+        "column": 1,
+        "message": "Cannot call 'table.cell_set_text_size' with 'text_size'=literal integer. The argument should be of type: series[string]"
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v5.pine",
+      "source_sha256": "6fa6860148450c382f596f7b48ff9b00164a61a4507a584b594edf5cbbc393fd",
+      "nativeTimeframe": "1D",
+      "diagnostic": {
+        "line": 8,
+        "column": 39,
+        "message": "Cannot call 'table.cell_set_text_size' with argument 'text_size'='n'. An argument of 'input int' type was used but a 'series string' is expected."
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v5.pine",
+      "source_sha256": "dae223f8379dd68f299fa63663eb32a03d69789a3de8ae60cdfb05a76c77cc9e",
+      "nativeTimeframe": "1D",
+      "diagnostic": {
+        "line": 8,
+        "column": 39,
+        "message": "Cannot call 'table.cell_set_text_size' with argument 'text_size'='seriesN'. An argument of 'series int' type was used but a 'series string' is expected."
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v5.pine",
+      "source_sha256": "1cf0f0c2a4b026a7460c5a9d4b9db53279ce8b0254167276a36e3d4d96582906",
+      "nativeTimeframe": "1D",
+      "diagnostic": {
+        "line": 7,
+        "column": 90,
+        "message": "Cannot call 'table.cell' with argument 'text_size'='seriesN'. An argument of 'series int' type was used but a 'series string' is expected."
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v6.pine",
+      "source_sha256": "a12cc90013f39e561bd7756e73f11ef9acdd7b450e2727826ab4eecf43efb437",
+      "file": "pine-tv-taiwan-panel-constants-20261126-numeric-v6.csv.gz",
+      "packed_sha256": "788c7c3ce82829dec5786a005950cdd307afc0bf47d14ab75545a42ca846e188",
+      "csv_sha256": "94600fc1ef79da5649a90469f64696a5958c48e1618bd7bc6196e4df12177379",
+      "image": {
+        "file": "pine-tv-taiwan-panel-constants-20261126-numeric-v6.png",
+        "sha256": "218f8cff81e513f85753d2961e920f3637228cc1d88950d0e78bc9666e608707",
+        "native_sha256": "0dcb9caff5baadf0327cd71596dfb4b7e17631af0b894aab69f61b5882327bb6",
+        "native_size": [
+          480,
+          1106
+        ],
+        "crop": [
+          244,
+          664,
+          220,
+          320
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+//@version=6
+indicator("Pine Taiwan loop reassign 6", precision=10)
+emit(string key, string value) =>
+    log.info("PITV~" + str.tostring(time) + "~" + key + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PITQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    int count = 0
+    var float persist = na
+    persist := while count < 3
+        count += 1
+        close + count
+    var float priceTotal = na
+    priceTotal := for price in array.from(close, open)
+        price + high
+    emit("assign", str.tostring(count) + "/" + str.tostring(persist) + "/" + str.tostring(priceTotal))
+plot(close, "PIT Close")

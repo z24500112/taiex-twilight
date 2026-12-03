@@ -1,0 +1,13 @@
+//@version=1
+study("TW 2330 weekly averages v1", precision=10)
+weekly = security("TWSE:2330", "1W", sma(close, 20))
+started = security("TWSE:2330", "1W", sma(time / 1000 >= 1756688400 ? close : na, 20))
+weighted = security("TWSE:2330", "1W", wma(close, 20))
+by_shares = security("TWSE:2330", "1W", vwma(close, 20))
+plot(volume, title="Shares")
+plot(security("TWSE:2330", "1W", time), title="Week open time")
+plot(security("TWSE:2330", "1W", close), title="Weekly close")
+plot(weekly, title="Twenty week SMA")
+plot(started, title="SMA from September")
+plot(round(weighted * 100) / 100.0, title="Weighted price")
+plot(round(by_shares * 100) / 100.0, title="Volume weighted price")

@@ -1,0 +1,178 @@
+{
+  "prices": [
+    {
+      "low": 1970,
+      "date": "2026-11-23",
+      "high": 2050,
+      "open": 1990,
+      "close": 2030,
+      "market": "twse",
+      "source": "finmind",
+      "symbol": "2330",
+      "volume": 69364106,
+      "revision": 14526892,
+      "updated_at": "2026-11-23T17:41:52.989179+08:00"
+    },
+    {
+      "low": 2230,
+      "date": "2026-11-24",
+      "high": 2230,
+      "open": 2230,
+      "close": 2230,
+      "market": "twse",
+      "source": "finmind",
+      "symbol": "2330",
+      "volume": 13213039,
+      "revision": 14655193,
+      "updated_at": "2026-11-24T17:41:45.97276+08:00"
+    }
+  ],
+  "symbol": "2330",
+  "records": [
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 97000
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 1
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 53000
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 2
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 10080
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 3
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 9920
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 4
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 14000
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 5
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 114660
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 6
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 67340
+      },
+      "revision": 1795532861623745,
+      "fetched_at": "2026-11-24T23:07:41.623715+08:00",
+      "record_index": 7
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "2330",
+      "dataset": "TaiwanStockPrice",
+      "payload": {
+        "Trading_Volume": 69364106
+      },
+      "revision": 1795513298528882,
+      "fetched_at": "2026-11-24T17:41:38.528845+08:00",
+      "record_index": 1
+    },
+    {
+      "date": "2026-11-24",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 1484695
+      },
+      "revision": 1795532860278240,
+      "fetched_at": "2026-11-24T23:07:40.278191+08:00",
+      "record_index": 1
+    },
+    {
+      "date": "2026-11-24",
+      "symbol": "2330",
+      "dataset": "TaiwanStockBlockTrade",
+      "payload": {
+        "volume": 227000
+      },
+      "revision": 1795532860278240,
+      "fetched_at": "2026-11-24T23:07:40.278191+08:00",
+      "record_index": 2
+    },
+    {
+      "date": "2026-11-24",
+      "symbol": "2330",
+      "dataset": "TaiwanStockPrice",
+      "payload": {
+        "Trading_Volume": 13213039
+      },
+      "revision": 1795513305974413,
+      "fetched_at": "2026-11-24T17:41:45.974332+08:00",
+      "record_index": 1
+    }
+  ],
+  "coverage": [
+    {
+      "rows": 41,
+      "source": "finmind",
+      "status": "fetched",
+      "symbol": "",
+      "dataset": "TaiwanStockBlockTrade",
+      "end_date": "2026-11-23",
+      "checked_at": "2026-11-24T23:07:41.606577+08:00",
+      "start_date": "2026-11-23"
+    },
+    {
+      "rows": 67,
+      "source": "finmind",
+      "status": "fetched",
+      "symbol": "",
+      "dataset": "TaiwanStockBlockTrade",
+      "end_date": "2026-11-24",
+      "checked_at": "2026-11-24T23:07:40.164612+08:00",
+      "start_date": "2026-11-24"
+    }
+  ],
+  "association": "Site PostgreSQL read-only capture of public Taiwan Stock Exchange daily volume and saved FinMind block executions",
+  "captured_at": "2026-11-25T01:48:40.452449+08:00"
+}

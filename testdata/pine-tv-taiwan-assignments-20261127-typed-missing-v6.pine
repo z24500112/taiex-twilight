@@ -1,0 +1,19 @@
+//@version=6
+indicator("TW missing strings 6", precision=10)
+string key = close == open ? na : "V"
+string a = key
+string b = "B"
+a += "L"
+b += key
+l = key + "L"
+r = "B" + key
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(na(key) ? 1 : 0, "Original NA")
+plot(key == "" ? 1 : 0, "Original empty")
+plot(a == "L" ? 1 : a == "VL" ? 2 : 0, "Append left")
+plot(b == "B" ? 1 : b == "BV" ? 2 : 0, "Append right")
+plot(l == "L" ? 1 : l == "VL" ? 2 : 0, "Binary left")
+plot(r == "B" ? 1 : r == "BV" ? 2 : 0, "Binary right")
+plot(na(a) ? 1 : 0, "Left NA")
+plot(na(b) ? 1 : 0, "Right NA")

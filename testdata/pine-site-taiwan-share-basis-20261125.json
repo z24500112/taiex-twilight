@@ -1,0 +1,1601 @@
+{
+  "source": "Read-only site PostgreSQL dataset_records",
+  "records": [
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-03-31",
+      "record_key": "104",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1794010626673727
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-03-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1794010626673727
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-03-31",
+      "record_key": "80",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1794010626673727
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-06-30",
+      "record_key": "104",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793997960865392
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-06-30",
+      "record_key": "78",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793997960865392
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793997960865392
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-09-30",
+      "record_key": "104",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793970017399893
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-09-30",
+      "record_key": "78",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793970017399893
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793970017399893
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-12-31",
+      "record_key": "104",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793960307472674
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-12-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793960307472674
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2022-12-31",
+      "record_key": "80",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793960307472674
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-03-31",
+      "record_key": "104",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793946359354830
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-03-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793946359354830
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-03-31",
+      "record_key": "80",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793946359354830
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-06-30",
+      "record_key": "104",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793936486257151
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-06-30",
+      "record_key": "78",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793936486257151
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793936486257151
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-09-30",
+      "record_key": "104",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793926552975059
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-09-30",
+      "record_key": "78",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793926552975059
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793926552975059
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-12-31",
+      "record_key": "102",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793915900149775
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-12-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793915900149775
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2023-12-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793915900149775
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-03-31",
+      "record_key": "104",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793906728685100
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-03-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793906728685100
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-03-31",
+      "record_key": "80",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793906728685100
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-06-30",
+      "record_key": "100",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793897830519902
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-06-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793897830519902
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-06-30",
+      "record_key": "76",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "CapitalStock",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793897830519902
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-09-30",
+      "record_key": "100",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793880576204968
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-09-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "OrdinaryShare",
+        "value": 138629906000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793880576204968
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-09-30",
+      "record_key": "76",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "CapitalStock",
+        "value": 138907293000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793880576204968
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-12-31",
+      "record_key": "100",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793872692195907
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-12-31",
+      "record_key": "74",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "OrdinaryShare",
+        "value": 138907293000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793872692195907
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2024-12-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "CapitalStock",
+        "value": 138917019000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793872692195907
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-03-31",
+      "record_key": "72",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "OrdinaryShare",
+        "value": 138917019000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793865590620982
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-03-31",
+      "record_key": "74",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "CapitalStock",
+        "value": 138917019000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793865590620982
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-03-31",
+      "record_key": "96",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793865590620982
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-06-30",
+      "record_key": "100",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793858329459509
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-06-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "OrdinaryShare",
+        "value": 138917019000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793858329459509
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-06-30",
+      "record_key": "76",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "CapitalStock",
+        "value": 138917408000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793858329459509
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-09-30",
+      "record_key": "100",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793851037957169
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-09-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "OrdinaryShare",
+        "value": 139642223000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793851037957169
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-09-30",
+      "record_key": "76",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "CapitalStock",
+        "value": 139642223000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793851037957169
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-12-31",
+      "record_key": "100",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532981690368
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-12-31",
+      "record_key": "74",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "OrdinaryShare",
+        "value": 139642223000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532981690368
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2025-12-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "CapitalStock",
+        "value": 140034032000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532981690368
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-03-31",
+      "record_key": "100",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532976771434
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-03-31",
+      "record_key": "74",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "OrdinaryShare",
+        "value": 140034032000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532976771434
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-03-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "CapitalStock",
+        "value": 140286486000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532976771434
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-06-30",
+      "record_key": "100",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532967766012
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-06-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "OrdinaryShare",
+        "value": 140286486000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532967766012
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-06-30",
+      "record_key": "76",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "CapitalStock",
+        "value": 140734239000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532967766012
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-09-30",
+      "record_key": "72",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "OrdinaryShare",
+        "value": 140757465000,
+        "stock_id": "2317",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532979114068
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-09-30",
+      "record_key": "74",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "CapitalStock",
+        "value": 140757465000,
+        "stock_id": "2317",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532979114068
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "2317",
+      "date": "2026-09-30",
+      "record_key": "98",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 1483078,
+        "stock_id": "2317",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532979114068
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-03-31",
+      "record_key": "60",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "OrdinaryShare",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1794010625739042
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-03-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "CapitalStock",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1794010625739042
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-03-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 2013000,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1794010625739042
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-06-30",
+      "record_key": "56",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "OrdinaryShare",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793997963371783
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-06-30",
+      "record_key": "58",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "CapitalStock",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793997963371783
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-06-30",
+      "record_key": "72",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 2013000,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793997963371783
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-09-30",
+      "record_key": "60",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "OrdinaryShare",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793970015497648
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-09-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "CapitalStock",
+        "value": 4372500000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793970015497648
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-09-30",
+      "record_key": "78",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 2013000,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793970015497648
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-12-31",
+      "record_key": "66",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "OrdinaryShare",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793960307919319
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-12-31",
+      "record_key": "68",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "CapitalStock",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793960307919319
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2022-12-31",
+      "record_key": "82",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793960307919319
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-03-31",
+      "record_key": "58",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "OrdinaryShare",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793946356422581
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-03-31",
+      "record_key": "60",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "CapitalStock",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793946356422581
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-03-31",
+      "record_key": "74",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793946356422581
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-06-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "OrdinaryShare",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793936484518298
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-06-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "CapitalStock",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793936484518298
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793936484518298
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-09-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "OrdinaryShare",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793926555822794
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-09-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "CapitalStock",
+        "value": 4352370000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793926555822794
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793926555822794
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-12-31",
+      "record_key": "66",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "OrdinaryShare",
+        "value": 4361137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793915896222849
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-12-31",
+      "record_key": "68",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "CapitalStock",
+        "value": 4361137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793915896222849
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2023-12-31",
+      "record_key": "84",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793915896222849
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-03-31",
+      "record_key": "60",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "OrdinaryShare",
+        "value": 4361137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793906727830718
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-03-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "CapitalStock",
+        "value": 4361137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793906727830718
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-03-31",
+      "record_key": "78",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793906727830718
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-06-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793897832089075
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-06-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793897832089075
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793897832089075
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-09-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793880576055486
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-09-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793880576055486
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793880576055486
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-12-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793872690029419
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-12-31",
+      "record_key": "64",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793872690029419
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2024-12-31",
+      "record_key": "84",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793872690029419
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-03-31",
+      "record_key": "60",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793865591776191
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-03-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793865591776191
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-03-31",
+      "record_key": "76",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793865591776191
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-06-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793858334596602
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-06-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793858334596602
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793858334596602
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-09-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1793851037769729
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-09-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1793851037769729
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1793851037769729
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-12-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532982025934
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-12-31",
+      "record_key": "64",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532982025934
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2025-12-31",
+      "record_key": "84",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532982025934
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-03-31",
+      "record_key": "62",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532967122950
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-03-31",
+      "record_key": "64",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532967122950
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-03-31",
+      "record_key": "80",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532967122950
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-06-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "OrdinaryShare",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532977401706
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-06-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "CapitalStock",
+        "value": 4781137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532977401706
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-06-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532977401706
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-09-30",
+      "record_key": "62",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "OrdinaryShare",
+        "value": 5281137000,
+        "stock_id": "6488",
+        "origin_name": "普通股股本"
+      },
+      "revision": 1795532981174138
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-09-30",
+      "record_key": "64",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "CapitalStock",
+        "value": 5281137000,
+        "stock_id": "6488",
+        "origin_name": "股本合計"
+      },
+      "revision": 1795532981174138
+    },
+    {
+      "dataset": "TaiwanStockBalanceSheet",
+      "symbol": "6488",
+      "date": "2026-09-30",
+      "record_key": "80",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+        "value": 0,
+        "stock_id": "6488",
+        "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+      },
+      "revision": 1795532981174138
+    }
+  ]
+}

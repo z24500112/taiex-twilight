@@ -1,0 +1,3 @@
+//@version=2
+study("Taiwan Single Currency v2", overlay=true)
+plot(syminfo.currency == "TWD" ? close : -close, "ONE_TWD")

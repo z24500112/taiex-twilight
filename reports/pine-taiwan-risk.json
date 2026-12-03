@@ -1,0 +1,6042 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-risk-20261125.json",
+  "inputs": {
+    "native": "de4a95aec094ba3e1a2ba299e2f1bb854e95b575e58ad52ac626ee5637b2ed60",
+    "daily": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",
+    "hourly": "3a616697e25c74b856629c706388cd0bf5c0a1b409a390c23d616509eb438224",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "receipt": "24282f777471deb2673297bf3aeb4e1a33374e7057a6eba8de6d5316882e330b",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e"
+  },
+  "cases": [
+    {
+      "id": "allow-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "4bed181e026e7480e27c997dc7ecefa89f990945a2aec57e92ebf999810f33a9",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305",
+      "chartBars": 16,
+      "nativeRows": 33,
+      "siteRows": 33,
+      "nativeTrades": 5,
+      "siteTrades": 5,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 424,
+        "missing": 5,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "allow",
+      "timeframe": "1D"
+    },
+    {
+      "id": "allow-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "d114c9f4aaa10e89ed981fe16eadc4c895f247d7cd47c89d35f150ca5e6fc6d1",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305",
+      "chartBars": 16,
+      "nativeRows": 33,
+      "siteRows": 33,
+      "nativeTrades": 5,
+      "siteTrades": 5,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 424,
+        "missing": 5,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "allow",
+      "timeframe": "1D"
+    },
+    {
+      "id": "size-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "3926ff63213ecc1c97ca1b2df2ca78d9505f412f311029d7176c850cf08e9b78",
+      "csv_sha256": "b6bb11a5969ddd61c4c18aeb10f94f1892ad88d98a1f1a7152540b0ba455f496",
+      "chartBars": 16,
+      "nativeRows": 39,
+      "siteRows": 39,
+      "nativeTrades": 7,
+      "siteTrades": 7,
+      "totals": {
+        "compared": 473,
+        "missing": 6,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        }
+      },
+      "kind": "size",
+      "timeframe": "1D",
+      "properties": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "percent_of_equity",
+        "default_qty_value": 8,
+        "pyramiding": 8
+      }
+    },
+    {
+      "id": "size-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "754937edb3313d13607f78a617701305cd9cf48b591eccf276debfc894fbe008",
+      "csv_sha256": "b6ff7fdf013af449bf3e60a4f18849629d8e18ba5560c01705ba3b7c6adf3d15",
+      "chartBars": 16,
+      "nativeRows": 39,
+      "siteRows": 39,
+      "nativeTrades": 7,
+      "siteTrades": 7,
+      "totals": {
+        "compared": 473,
+        "missing": 6,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "TWEXIT.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "ledger.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        }
+      },
+      "kind": "size",
+      "timeframe": "1D",
+      "properties": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8
+      }
+    },
+    {
+      "id": "cap-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "2e000d27a2a189d2e630be6b8e050ea5678e09e36fa76eb5379e300abe088cb6",
+      "csv_sha256": "4a04146afe2f9b38fe9531ed9800146c5be49d2bf2d47c726310835f99e4f09a",
+      "chartBars": 16,
+      "nativeRows": 30,
+      "siteRows": 30,
+      "nativeTrades": 10,
+      "siteTrades": 10,
+      "totals": {
+        "compared": 464,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.id": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.size": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "cap",
+      "timeframe": "1D"
+    },
+    {
+      "id": "cap-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "26b3db79bf8f3744e839f532c4865759398ef77a1021a6f27111c94d196b0803",
+      "csv_sha256": "4a04146afe2f9b38fe9531ed9800146c5be49d2bf2d47c726310835f99e4f09a",
+      "chartBars": 16,
+      "nativeRows": 30,
+      "siteRows": 30,
+      "nativeTrades": 10,
+      "siteTrades": 10,
+      "totals": {
+        "compared": 464,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.id": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.size": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "cap",
+      "timeframe": "1D"
+    },
+    {
+      "id": "draw-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "1f2a56b7e487977166047730ec24e334f175f011ca907d59126326b2a6fe6126",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db",
+      "chartBars": 16,
+      "nativeRows": 105,
+      "siteRows": 105,
+      "nativeTrades": 12,
+      "siteTrades": 12,
+      "totals": {
+        "compared": 863,
+        "missing": 4,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        }
+      },
+      "kind": "draw",
+      "timeframe": "1D"
+    },
+    {
+      "id": "draw-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "44c451142a6fa81a91184d806e22a5faa43793f58344ce832ca1b663c29115e0",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db",
+      "chartBars": 16,
+      "nativeRows": 105,
+      "siteRows": 105,
+      "nativeTrades": 12,
+      "siteTrades": 12,
+      "totals": {
+        "compared": 863,
+        "missing": 4,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        }
+      },
+      "kind": "draw",
+      "timeframe": "1D"
+    },
+    {
+      "id": "loss-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "24f1130da31a11f49f10a4f4bff623016273920f63c19fdf775fa017b8e2a7e2",
+      "csv_sha256": "194123e395e1ce39f8851306a3ecc8d536bb1672e0c5b95cd5ab685ece9f251c",
+      "chartBars": 16,
+      "nativeRows": 30,
+      "siteRows": 30,
+      "nativeTrades": 9,
+      "siteTrades": 9,
+      "totals": {
+        "compared": 452,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "loss",
+      "timeframe": "1D"
+    },
+    {
+      "id": "loss-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "d53c33d925b85d8cf7930334aae95946e47a9869fd2eb3554e3072ad4465d7dc",
+      "csv_sha256": "194123e395e1ce39f8851306a3ecc8d536bb1672e0c5b95cd5ab685ece9f251c",
+      "chartBars": 16,
+      "nativeRows": 30,
+      "siteRows": 30,
+      "nativeTrades": 9,
+      "siteTrades": 9,
+      "totals": {
+        "compared": 452,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "loss",
+      "timeframe": "1D"
+    },
+    {
+      "id": "streak-v6",
+      "version": 6,
+      "onClose": true,
+      "status": "model",
+      "source_sha256": "41ab24e9732d483ebeb2ec7096ba61eee6a0c70ee3a3d0e5b8de57716c47a508",
+      "csv_sha256": "92a61559aae686cba79fe7f6c291014f740f71d96b7f721d60300888f891e264",
+      "chartBars": 16,
+      "nativeRows": 34,
+      "siteRows": 34,
+      "nativeTrades": 3,
+      "siteTrades": 3,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 405,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.id": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.size": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.profit": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "streak",
+      "timeframe": "1D"
+    },
+    {
+      "id": "streak-v5",
+      "version": 5,
+      "onClose": true,
+      "status": "model",
+      "source_sha256": "67bc5ae6ceedd10e603c327e10d493fe017031371e55003cd7124dc6e2b39225",
+      "csv_sha256": "92a61559aae686cba79fe7f6c291014f740f71d96b7f721d60300888f891e264",
+      "chartBars": 16,
+      "nativeRows": 34,
+      "siteRows": 34,
+      "nativeTrades": 3,
+      "siteTrades": 3,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 405,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.id": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.size": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.profit": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "streak",
+      "timeframe": "1D"
+    },
+    {
+      "id": "allow-late-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "ef8b3356aa399d64167938a1f4cd649a3116b1fef3828eda414c808c4e297b1f",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305",
+      "chartBars": 16,
+      "nativeRows": 33,
+      "siteRows": 33,
+      "nativeTrades": 5,
+      "siteTrades": 5,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 424,
+        "missing": 5,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWENTRY.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWEXIT.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "ledger.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "allow",
+      "timeframe": "1D"
+    },
+    {
+      "id": "draw-percent-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "720c3ee55784517798a248c5fe418d96e0b8f0f1b4eef80b837a30c418cf0036",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db",
+      "chartBars": 16,
+      "nativeRows": 105,
+      "siteRows": 105,
+      "nativeTrades": 12,
+      "siteTrades": 12,
+      "totals": {
+        "compared": 863,
+        "missing": 4,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "TWEXIT.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitId": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.exitPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "ledger.profit": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        }
+      },
+      "kind": "draw",
+      "timeframe": "1D"
+    },
+    {
+      "id": "loss-percent-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "ac49171bc3dfc0cdd8e967d10c6ba8f79e04722bbc668f78757cfedba4bf61fa",
+      "csv_sha256": "8ddb4bd9badaf90b2805090b9fcb177d7693522d34d2063ee595d59febe17b7f",
+      "chartBars": 16,
+      "nativeRows": 36,
+      "siteRows": 36,
+      "nativeTrades": 11,
+      "siteTrades": 11,
+      "totals": {
+        "compared": 506,
+        "missing": 13,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWENTRY.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "loss",
+      "timeframe": "1D"
+    },
+    {
+      "id": "cap-close-v6",
+      "version": 6,
+      "onClose": true,
+      "status": "model",
+      "source_sha256": "9c3d82f5a4b80b6e4080fbb1adaa58615e04ce965a0cdb961fdb215c5f03901b",
+      "csv_sha256": "ff9090e00ea6e1ae7175ae039a807289531a427172ab3dc180c64cd5e38efe94",
+      "chartBars": 16,
+      "nativeRows": 34,
+      "siteRows": 34,
+      "nativeTrades": 13,
+      "siteTrades": 13,
+      "totals": {
+        "compared": 520,
+        "missing": 11,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 11,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWEXIT.present": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.id": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitId": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.size": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.profit": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "TWENTRY.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitId": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryTime": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitTime": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.entryPrice": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.exitPrice": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.size": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "ledger.profit": {
+          "compared": 13,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "kind": "cap",
+      "timeframe": "1D"
+    },
+    {
+      "id": "loss-60-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "01ab9338072fc77f34df9161535c85af6ac65eaf870527e53a449b1f299a0d21",
+      "csv_sha256": "7e29a775aa23f4647138a786c900ac2dcf7dd7c6afedebd43d3ceda588facfcd",
+      "chartBars": 15,
+      "nativeRows": 27,
+      "siteRows": 27,
+      "nativeTrades": 5,
+      "siteTrades": 5,
+      "totals": {
+        "compared": 377,
+        "missing": 8,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.mintick": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.position": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.average": {
+          "compared": 15,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "TWRK.openTrades": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.closedTrades": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.netProfit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.equity": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.confirmed": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.Position": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.Net profit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWEXIT.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWENTRY.present": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "TWENTRY.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "TWENTRY.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "ledger.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        }
+      },
+      "kind": "loss",
+      "timeframe": "60"
+    },
+    {
+      "id": "cap-60-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "c594259ccf97eb4e336603ad69ac2fe2e5bd02838652b9b5a652d90014c93bb5",
+      "csv_sha256": "93a1904c68da6ebeff07fe81a057ddee038af79cd441293069a0454b9ed0b72f",
+      "chartBars": 15,
+      "nativeRows": 31,
+      "siteRows": 31,
+      "nativeTrades": 7,
+      "siteTrades": 7,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 426,
+        "missing": 6,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.mintick": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.position": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.average": {
+          "compared": 15,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWRK.openTrades": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.closedTrades": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.netProfit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.equity": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWRK.confirmed": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.Position": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.Net profit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "TWENTRY.present": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWENTRY.id": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWENTRY.size": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.present": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "TWEXIT.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "ledger.id": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitId": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.entryTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.entryPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.exitPrice": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.size": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "ledger.profit": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794978000000
+        }
+      },
+      "kind": "cap",
+      "timeframe": "60"
+    },
+    {
+      "id": "size-default-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "329e419303edff6d4461728756d49915127dd2fb42cacaadc49870ddbd8296dd",
+      "csv_sha256": "210cd4b9822f2dc7df3a47f5861bd1390d0f2e068b79b067a6490d593f1178c9",
+      "chartBars": 16,
+      "nativeRows": 33,
+      "siteRows": 33,
+      "nativeTrades": 5,
+      "siteTrades": 5,
+      "totals": {
+        "compared": 419,
+        "missing": 6,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWEXIT.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.entryTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.exitTime": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.size": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "ledger.profit": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793926800000
+        }
+      },
+      "kind": "size",
+      "timeframe": "1D",
+      "properties": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "percent_of_equity",
+        "default_qty_value": 8,
+        "pyramiding": 8
+      }
+    },
+    {
+      "id": "draw-trigger-v6",
+      "version": 6,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "cee17262088f1aa8a6e1d33fdbc5f192695ad0c769d3b75901c8a39fc1271b24",
+      "csv_sha256": "5744e2cd05253b183385a4e353e44e2574c39aafbeb6830f5990c4af1e05807b",
+      "chartBars": 16,
+      "nativeRows": 22,
+      "siteRows": 22,
+      "nativeTrades": 2,
+      "siteTrades": 2,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 333,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.id": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.size": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.profit": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.entryTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.size": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.profit": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "draw",
+      "timeframe": "1D"
+    },
+    {
+      "id": "draw-trigger-percent-v5",
+      "version": 5,
+      "onClose": false,
+      "status": "model",
+      "source_sha256": "d36f368636e0d0b965e3386691df72f21b6a2a49e57ca1bb3e718a239f22a05c",
+      "csv_sha256": "5744e2cd05253b183385a4e353e44e2574c39aafbeb6830f5990c4af1e05807b",
+      "chartBars": 16,
+      "nativeRows": 22,
+      "siteRows": 22,
+      "nativeTrades": 2,
+      "siteTrades": 2,
+      "nativeOpen": 1,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 333,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRK.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.mintick": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.average": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRK.openTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.closedTrades": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.netProfit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRK.confirmed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Position": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "plot.Net profit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWENTRY.present": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.id": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryTime": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWENTRY.size": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWEXIT.present": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.id": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.size": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWEXIT.profit": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "log.order": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.id": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.entryTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitTime": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.size": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "ledger.profit": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "openLedger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.id": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryTime": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.entryPrice": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "openLedger.size": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "kind": "draw",
+      "timeframe": "1D"
+    },
+    {
+      "id": "legacy-v4",
+      "version": 4,
+      "chartBars": 16,
+      "status": "model",
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 112,
+        "missing": 7,
+        "differences": 0
+      },
+      "kind": "legacy",
+      "timeframe": "1D"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "allow-local-v6",
+      "version": 6,
+      "expected": "Cannot use \"strategy.risk.allow_entry_in\" in local scope",
+      "nativeLine": 6,
+      "nativeColumn": 5,
+      "status": "diagnostic",
+      "message": "Failed to transpile Pine Script version 6: Cannot use \"strategy.risk.allow_entry_in\" in local scope",
+      "matched": true
+    },
+    {
+      "id": "allow-currency-unsupported-v5",
+      "version": 5,
+      "expected": "Undeclared identifier 'currency'",
+      "nativeLine": 2,
+      "nativeColumn": 106,
+      "status": "diagnostic",
+      "message": "Failed to transpile Pine Script version 5: Undeclared identifier 'currency'",
+      "matched": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "legacy-v1",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:39:09.937Z",
+      "before": "2026-11-25T09:39:24.309Z"
+    },
+    {
+      "id": "legacy-v2",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:38:55.456Z",
+      "before": "2026-11-25T09:39:09.937Z"
+    },
+    {
+      "id": "legacy-v3",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:39:24.309Z",
+      "before": "2026-11-25T09:39:52.317Z"
+    }
+  ],
+  "summary": {
+    "compared": 10475,
+    "missing": 168,
+    "differences": 0,
+    "nativeTrades": 154,
+    "passed": 22,
+    "diagnosed": 2
+  },
+  "passed": true,
+  "baseline": {
+    "runtime_sha256": "29f96d33c7557fd592f5e0a0a0481b68ed3332ece171f01894d0b9430aecc325",
+    "summary": {
+      "compared": 10503,
+      "missing": 168,
+      "differences": 1790,
+      "nativeTrades": 154,
+      "passed": 7,
+      "diagnosed": 1
+    }
+  }
+}

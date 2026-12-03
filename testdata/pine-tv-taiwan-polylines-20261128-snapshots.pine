@@ -1,0 +1,15 @@
+//@version=6
+indicator("TW polyline list snapshots v6", overlay=true, calc_bars_count=5)
+int before = array.size(polyline.all)
+array<polyline> early = polyline.all
+array<chart.point> points = array.from(chart.point.now(low), chart.point.from_index(bar_index + 1, high))
+polyline id = polyline.new(points)
+if bar_index == 2
+    array.clear(polyline.all)
+plot(bar_index, "PS ordinal")
+plot(time, "PS time")
+plot(time_close, "PS close time")
+plot(volume, "PS volume")
+plot(before, "PS before")
+plot(array.size(early), "PS original list")
+plot(array.size(polyline.all), "PS after clear")

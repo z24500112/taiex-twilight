@@ -1,0 +1,76 @@
+{
+  "completed": true,
+  "passed": true,
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "script": "v5/parity/probe_drawing_limits.pine",
+  "script_sha256": "510817cc65c7249f11912f5e905800dbf5a29070e9c56f089dfa738ec818eca3",
+  "reference": "v5/parity/probe_drawing_limits.BTCUSDT.5.csv",
+  "reference_sha256": "bfa7024bd4c3bb6289ba70fe807064043cfb5c0561c58055f4e73eeb1c040ea0",
+  "reference_log_count": 33,
+  "worker_log_count": 33,
+  "compared_counts": 63,
+  "differences": 0,
+  "checks": {
+    "HIST": {
+      "compared": 30,
+      "differences": 0
+    },
+    "LF": {
+      "compared": 2,
+      "differences": 0
+    },
+    "LOOP": {
+      "compared": 30,
+      "differences": 0
+    },
+    "AFTER": {
+      "compared": 1,
+      "differences": 0
+    }
+  },
+  "details": [],
+  "model_survivors": {
+    "oldest_first": true,
+    "line_starts": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "label_texts": [
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ]
+  },
+  "synthetic_delete_regression": {
+    "passed": true
+  },
+  "same_ohlcv_verified": false,
+  "inputs": {
+    "bar_count": 5945,
+    "first_bar_open": 1791158400000,
+    "forming_bar_open": 1792941600000,
+    "reference_realtime_log_time": 1792941835700,
+    "ohlcv": "Synthetic OHLCV. The numeric counts depend only on creation order and bar state."
+  },
+  "scope": "Pine v5 with declared limits of 10 for lines and labels. LF checks two na line IDs; no non-empty fill quota is measured. The fixed public corpus has no independent original capture for 500. Other limits, drawing types and versions remain unverified."
+}

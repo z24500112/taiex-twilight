@@ -1,0 +1,240 @@
+{
+  "source": "TradingView in-app browser, Pine Editor, Pine Logs Download logs and indicator compilation tooltips",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "peer": "TWSE_DLY:3321",
+  "timeframe": "1D",
+  "window": [
+    "2026-11-03",
+    "2026-11-20"
+  ],
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "captured_through": "2026-11-26T08:39:00+08:00",
+  "sources": {
+    "v5": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v5.pine",
+      "sha256": "e99996361ab4450e9ab4e114f84120fc441189b4bccda3059c0b936a321facb1",
+      "editor_fingerprint": "466d7d4e"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v6.pine",
+      "sha256": "c0c68503592c99204fdea80711e32cf118755f54ffdb186aa9264bf7052f6a21",
+      "editor_fingerprint": "bed1cdf4"
+    },
+    "bare-v5": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-bare-v5.pine",
+      "sha256": "7fece70da943deca39d6ab081e28f4c4f077e480b97e7fb4d29ddbf82f35329c",
+      "editor_fingerprint": "f01fc1b3"
+    },
+    "bare-v6": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-bare-v6.pine",
+      "sha256": "06d31aeea56b160f58428d975c06ff7cd211be719bb9011d6afb887161edb2ec",
+      "editor_fingerprint": "1148a49f"
+    },
+    "nested-v5": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-v5.pine",
+      "sha256": "b1a924f26ab918077e0062b914687bd79515b34e8c7a422b8ba56d64e2dc2e24",
+      "editor_fingerprint": "f4694f15"
+    },
+    "nested-v6": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-v6.pine",
+      "sha256": "55b81764f1b118c0108bae714281cc1cc4010f2b438f7677176f5d1a605b3ff1",
+      "editor_fingerprint": "9d018555"
+    },
+    "nested-static-v5": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-static-v5.pine",
+      "sha256": "fe7900e833bc51bf7610cb0d8df0e9019962d661420abdc445fc9c0795179cdc",
+      "editor_fingerprint": "387c7f50"
+    },
+    "nested-static-v6": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-static-v6.pine",
+      "sha256": "d2bc0f0977f58d8a07acb53c241ca5417c2929dfc4a28e11f495bb5531861fda",
+      "editor_fingerprint": "34b445b8"
+    },
+    "conditional-v5": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-conditional-v5.pine",
+      "sha256": "11260b3ec4c46773988c2e433bf009f791a7a48a51515337f01a7b92e89be8a0",
+      "editor_fingerprint": "1264dcc9"
+    },
+    "conditional-v6": {
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-conditional-v6.pine",
+      "sha256": "5aed7f901b9c0e117dfb2085a5918dd9fd9649f7682fd7240af8e483760a4e55",
+      "editor_fingerprint": "11e58e1f"
+    }
+  },
+  "captures": [
+    {
+      "id": "v5-1D",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v5-1D.csv.gz",
+      "source": "v5",
+      "packed_sha256": "16a64be6652b8f4cd87104971bd10d0dad645762d1ac49db841aca9f927398ea",
+      "csv_sha256": "5ae0be5564a8896588a30270f2124a35912256deb282eea2e5cc47e0cfb69fbd",
+      "rows": 124,
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v5-15",
+      "version": 5,
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v5-15.csv.gz",
+      "source": "v5",
+      "packed_sha256": "601146a7b6f08d63d9980e67210d9d101a105e712d4891e4e7626c8178e18795",
+      "csv_sha256": "751a491a0c9384001e81c3a268890619d279d0c3b6b80613854360cf48db0040",
+      "rows": 310,
+      "bars": 20,
+      "first": 1794794400000,
+      "last": 1794881700000
+    },
+    {
+      "id": "v6-1D",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v6-1D.csv.gz",
+      "source": "v6",
+      "packed_sha256": "12b1284aa2f61373369c9227a89acd834de543cdc51e3141204d8de00a3068b6",
+      "csv_sha256": "a25ec4f95b865f97b8e9deb7dfd5eb7ff479e1f5db3f9b5cf89616f8cba5fd29",
+      "rows": 124,
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v6-15",
+      "version": 6,
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-v6-15.csv.gz",
+      "source": "v6",
+      "packed_sha256": "601146a7b6f08d63d9980e67210d9d101a105e712d4891e4e7626c8178e18795",
+      "csv_sha256": "751a491a0c9384001e81c3a268890619d279d0c3b6b80613854360cf48db0040",
+      "rows": 310,
+      "bars": 20,
+      "first": 1794794400000,
+      "last": 1794881700000
+    }
+  ],
+  "nested": [
+    {
+      "id": "nested-v5",
+      "version": 5,
+      "mode": "dynamic",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-v5.csv.gz",
+      "source": "nested-v5",
+      "packed_sha256": "e70194180d5db9fc06d7042d5e5957c08fe32b7e7c38a0fb11c862eb688fdbed",
+      "csv_sha256": "9aefd74e736f280b2aa5c7d5b1c19389886aff0f6cefb9f52d13865bc57904f9",
+      "rows": 177,
+      "bars": 18,
+      "first": 1794796200000,
+      "last": 1794881700000,
+      "warmupFrom": 1794794400000
+    },
+    {
+      "id": "nested-static-v5",
+      "version": 5,
+      "mode": "static",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-static-v5.csv.gz",
+      "source": "nested-static-v5",
+      "packed_sha256": "e70194180d5db9fc06d7042d5e5957c08fe32b7e7c38a0fb11c862eb688fdbed",
+      "csv_sha256": "9aefd74e736f280b2aa5c7d5b1c19389886aff0f6cefb9f52d13865bc57904f9",
+      "rows": 177,
+      "bars": 18,
+      "first": 1794796200000,
+      "last": 1794881700000,
+      "warmupFrom": 1794794400000
+    },
+    {
+      "id": "nested-v6",
+      "version": 6,
+      "mode": "dynamic",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-v6.csv.gz",
+      "source": "nested-v6",
+      "packed_sha256": "e70194180d5db9fc06d7042d5e5957c08fe32b7e7c38a0fb11c862eb688fdbed",
+      "csv_sha256": "9aefd74e736f280b2aa5c7d5b1c19389886aff0f6cefb9f52d13865bc57904f9",
+      "rows": 177,
+      "bars": 18,
+      "first": 1794796200000,
+      "last": 1794881700000,
+      "warmupFrom": 1794794400000
+    },
+    {
+      "id": "nested-static-v6",
+      "version": 6,
+      "mode": "static",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-intrabar-objects-20261126-nested-static-v6.csv.gz",
+      "source": "nested-static-v6",
+      "packed_sha256": "e70194180d5db9fc06d7042d5e5957c08fe32b7e7c38a0fb11c862eb688fdbed",
+      "csv_sha256": "9aefd74e736f280b2aa5c7d5b1c19389886aff0f6cefb9f52d13865bc57904f9",
+      "rows": 177,
+      "bars": 18,
+      "first": 1794796200000,
+      "last": 1794881700000,
+      "warmupFrom": 1794794400000
+    }
+  ],
+  "independent": {
+    "2330-5": {
+      "file": "pine-tv-taiwan-lower-timeframes-20261124-2330-5-v6.csv.gz",
+      "packed_sha256": "26a572031c294f294b6afc005c41bdbf8d7f933ee912bd5ad1e984a5b04fd56f",
+      "csv_sha256": "fc32198967dabd92688f0fb4cf5b602f1f8db4e1db291c996597eef7e4ac6ac5"
+    },
+    "2330-30": {
+      "file": "pine-tv-taiwan-lower-timeframes-20261124-2330-30-v6.csv.gz",
+      "packed_sha256": "25a5ea3cb919cc5e3c24bd6791bfd0a9d33782c415e62a06ad3cf047d9c46c9c",
+      "csv_sha256": "b2a0f6bd122ef9eddefa3c3dae41f1f7407e1df2c9b1086a601fbaf30b7949d5"
+    },
+    "3321-5": {
+      "file": "pine-tv-taiwan-lower-timeframes-20261124-3321-5-v6.csv.gz",
+      "packed_sha256": "8b829b0da90fa271f7a56309a333a5f7294d3abe7dd0282c6363e75e2c97f3b2",
+      "csv_sha256": "2bb2a273a613fafd3598f151815ca3dd80f3f954dd35060d37a3134fa79a05fa"
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "bare-v5",
+      "version": 5,
+      "timeframe": "15",
+      "source": "bare-v5",
+      "category": "Compilation error",
+      "message": "Type array<float> cannot be used in request.security_lower_tf 'expression' argument"
+    },
+    {
+      "id": "bare-v6",
+      "version": 6,
+      "timeframe": "15",
+      "source": "bare-v6",
+      "category": "Compilation error",
+      "code": "CE10268",
+      "message": "Type array<float> cannot be used in request.security_lower_tf \"expression\" argument"
+    },
+    {
+      "id": "conditional-v5",
+      "version": 5,
+      "timeframe": "15",
+      "source": "conditional-v5",
+      "category": "Compilation error",
+      "message": "Type array<float> cannot be used in request.security_lower_tf 'expression' argument"
+    },
+    {
+      "id": "conditional-v6",
+      "version": 6,
+      "timeframe": "15",
+      "source": "conditional-v6",
+      "category": "Compilation error",
+      "code": "CE10268",
+      "message": "Type array<float> cannot be used in request.security_lower_tf \"expression\" argument"
+    }
+  ]
+}

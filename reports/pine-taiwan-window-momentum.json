@@ -1,0 +1,1196 @@
+{
+  "fixture": "pine-tv-taiwan-window-momentum-20261127.json",
+  "fixture_sha256": "4dfe1044f6a1decca27abc3b9f103ab7047a72a6332edbb93373f445ea0c5fd9",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "bars": 300,
+  "cases": [
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "CMOOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 20,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1757293200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "CMOZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3300,
+          "missing": 698,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v3.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v2.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v1.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-default.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "InputGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 10,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGOne": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGPrice": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGGapped": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 54,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "COGZero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 368,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Could not find function or function reference 'cmo'.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Could not find function or function reference 'cmo'.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Could not find function or function reference 'cmo'.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-window-momentum-20261127-combined-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 13 行，第 1 欄：Could not find function or function reference 'cmo'.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-default.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Could not find function or function reference 'cmo'.",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

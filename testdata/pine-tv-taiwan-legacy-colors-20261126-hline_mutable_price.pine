@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color hline_mutable_price", precision=8)
+level = 2000
+hline(level)
+plot(close, "PCR_hline_mutable_price")
+if close > open
+    level := 2050

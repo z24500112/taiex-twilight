@@ -1,0 +1,1521 @@
+[
+  {
+    "symbol": "1108",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1258",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "1507",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "1584",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2022-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1589",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2025-12-31",
+    "end": "2026-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "1701",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-09-30",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "2358",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-06-30",
+    "candidate_periods": 5
+  },
+  {
+    "symbol": "2443",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2024-03-31",
+    "end": "2024-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2456",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2509",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2841",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "2849",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2888",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2025-09-30",
+    "candidate_periods": 7
+  },
+  {
+    "symbol": "2936",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3089",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3144",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3202",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2025-03-31",
+    "end": "2025-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3383",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3426",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2026-06-30",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "3454",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2026-03-31",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "3536",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3541",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3642",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-09-30",
+    "end": "2022-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3682",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "4130",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4141",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "4198",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4429",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4430",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4770",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4803",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4944",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "4945",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2025-09-30",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "4951",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4987",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2026-06-30",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "5102",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-06-30",
+    "end": "2022-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5281",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "5383",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-06-30",
+    "candidate_periods": 5
+  },
+  {
+    "symbol": "5498",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2024-03-31",
+    "end": "2024-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5820",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-09-30",
+    "end": "2022-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6114",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6172",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6247",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6251",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6287",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-06-30",
+    "candidate_periods": 5
+  },
+  {
+    "symbol": "6288",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6289",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6404",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "6457",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "6514",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 7
+  },
+  {
+    "symbol": "6535",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6594",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2023-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6747",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2025-12-31",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "8403",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2023-09-30",
+    "end": "2023-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8406",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "8418",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-03-31",
+    "candidate_periods": 4
+  },
+  {
+    "symbol": "8420",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 6
+  },
+  {
+    "symbol": "8427",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8480",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2022-12-31",
+    "end": "2022-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "9188",
+    "dataset": "TaiwanStockBalanceSheet",
+    "start": "2021-12-31",
+    "end": "2022-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "1258",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-06-30",
+    "end": "2023-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1507",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "1589",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-12-31",
+    "end": "2026-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "1701",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-09-30",
+    "end": "2024-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2358",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-12-31",
+    "end": "2024-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "2443",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-03-31",
+    "end": "2024-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2456",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2841",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "2888",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-06-30",
+    "end": "2025-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "2936",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3144",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3202",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-03-31",
+    "end": "2025-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3383",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3426",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3454",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2026-03-31",
+    "end": "2026-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3536",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-06-30",
+    "end": "2023-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3642",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-09-30",
+    "end": "2022-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3682",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4130",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4141",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "4429",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4803",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4944",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-09-30",
+    "end": "2023-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "4945",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4987",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5102",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-06-30",
+    "end": "2022-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5281",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-09-30",
+    "end": "2023-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5383",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-06-30",
+    "end": "2024-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5820",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-12-31",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "6172",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6247",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-12-31",
+    "end": "2023-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6251",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6288",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6289",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6457",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6514",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-09-30",
+    "end": "2024-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6594",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-03-31",
+    "end": "2023-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6747",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2025-12-31",
+    "end": "2025-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8406",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-03-31",
+    "end": "2022-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8418",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2023-12-31",
+    "end": "2024-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8420",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2024-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8427",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8480",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2022-12-31",
+    "end": "2022-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "9188",
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "start": "2021-12-31",
+    "end": "2022-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "1258",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-06-30",
+    "end": "2023-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1507",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-03-31",
+    "end": "2022-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "1589",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-12-31",
+    "end": "2026-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "1701",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-09-30",
+    "end": "2024-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2358",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-12-31",
+    "end": "2024-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "2443",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-03-31",
+    "end": "2024-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2456",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2841",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2022-06-30",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "2888",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-06-30",
+    "end": "2025-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "2936",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3144",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3202",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-03-31",
+    "end": "2025-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3383",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3426",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3454",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2026-03-31",
+    "end": "2026-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3536",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-06-30",
+    "end": "2023-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3642",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-09-30",
+    "end": "2022-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "3682",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-12-31",
+    "end": "2023-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4130",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4141",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-03-31",
+    "end": "2022-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "4429",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-06-30",
+    "end": "2022-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4803",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4944",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-09-30",
+    "end": "2023-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "4945",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4987",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5102",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-06-30",
+    "end": "2022-09-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5281",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-09-30",
+    "end": "2023-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "5383",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-06-30",
+    "end": "2024-06-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5820",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-09-30",
+    "end": "2022-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6172",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2021-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6247",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-12-31",
+    "end": "2023-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6251",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6288",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6289",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-09-30",
+    "end": "2022-09-30",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6457",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6514",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-09-30",
+    "end": "2024-12-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6594",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-03-31",
+    "end": "2023-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6747",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2025-12-31",
+    "end": "2025-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8406",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-03-31",
+    "end": "2022-06-30",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8418",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2023-12-31",
+    "end": "2024-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "8420",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2024-12-31",
+    "end": "2024-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8427",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-03-31",
+    "end": "2022-03-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8480",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2022-12-31",
+    "end": "2022-12-31",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "9188",
+    "dataset": "TaiwanStockFinancialStatements",
+    "start": "2021-12-31",
+    "end": "2022-03-31",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "1258",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-06-01",
+    "end": "2023-06-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1507",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-05-01",
+    "end": "2022-05-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "1585",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-06-01",
+    "candidate_periods": 43
+  },
+  {
+    "symbol": "1701",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-09-01",
+    "end": "2024-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2456",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-01-01",
+    "end": "2022-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2750",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-10-01",
+    "candidate_periods": 47
+  },
+  {
+    "symbol": "2809",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-10-01",
+    "end": "2025-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2823",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-01-01",
+    "end": "2022-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2867",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-09-01",
+    "end": "2026-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2888",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-08-01",
+    "end": "2025-08-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "2936",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-07-01",
+    "end": "2022-07-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3144",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-01-01",
+    "end": "2022-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3383",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-10-01",
+    "end": "2022-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3426",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-07-01",
+    "end": "2026-07-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3454",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-04-01",
+    "end": "2026-04-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3616",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-12-01",
+    "end": "2026-04-01",
+    "candidate_periods": 17
+  },
+  {
+    "symbol": "3627",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2024-05-01",
+    "candidate_periods": 30
+  },
+  {
+    "symbol": "3659",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-10-01",
+    "end": "2026-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "3682",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-01-01",
+    "end": "2024-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4130",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-08-01",
+    "end": "2026-08-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4132",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2026-05-01",
+    "candidate_periods": 54
+  },
+  {
+    "symbol": "4141",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-05-01",
+    "end": "2022-05-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4150",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "4429",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-06-01",
+    "end": "2022-06-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4546",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-09-01",
+    "end": "2026-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4578",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2024-05-01",
+    "candidate_periods": 30
+  },
+  {
+    "symbol": "4773",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-07-01",
+    "end": "2026-04-01",
+    "candidate_periods": 46
+  },
+  {
+    "symbol": "4803",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-01-01",
+    "end": "2022-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4804",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-07-01",
+    "end": "2024-09-01",
+    "candidate_periods": 3
+  },
+  {
+    "symbol": "4944",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-11-01",
+    "end": "2023-11-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4945",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-10-01",
+    "end": "2025-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "4987",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-06-01",
+    "end": "2026-06-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5102",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-08-01",
+    "end": "2022-08-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5233",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2024-09-01",
+    "candidate_periods": 34
+  },
+  {
+    "symbol": "5277",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-08-01",
+    "candidate_periods": 45
+  },
+  {
+    "symbol": "5281",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-11-01",
+    "end": "2023-11-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5371",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-09-01",
+    "end": "2026-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "5383",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-06-01",
+    "end": "2024-06-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6247",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-02-01",
+    "end": "2023-03-01",
+    "candidate_periods": 2
+  },
+  {
+    "symbol": "6251",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-09-01",
+    "end": "2022-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6287",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-07-01",
+    "end": "2025-07-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6288",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-09-01",
+    "end": "2025-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6289",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-10-01",
+    "end": "2022-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6403",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2026-02-01",
+    "candidate_periods": 51
+  },
+  {
+    "symbol": "6457",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-01-01",
+    "end": "2025-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6495",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-03-01",
+    "candidate_periods": 40
+  },
+  {
+    "symbol": "6514",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-11-01",
+    "end": "2024-11-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6562",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2024-06-01",
+    "candidate_periods": 31
+  },
+  {
+    "symbol": "6594",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-04-01",
+    "end": "2023-04-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6618",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-10-01",
+    "end": "2026-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6626",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-06-01",
+    "candidate_periods": 43
+  },
+  {
+    "symbol": "6652",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2026-05-01",
+    "candidate_periods": 54
+  },
+  {
+    "symbol": "6699",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-12-01",
+    "candidate_periods": 49
+  },
+  {
+    "symbol": "6747",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2025-12-01",
+    "end": "2025-12-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6764",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2026-01-01",
+    "candidate_periods": 50
+  },
+  {
+    "symbol": "6806",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-07-01",
+    "end": "2026-07-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "6813",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2024-07-01",
+    "candidate_periods": 32
+  },
+  {
+    "symbol": "6883",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-08-01",
+    "end": "2026-08-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "7555",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2025-06-01",
+    "candidate_periods": 43
+  },
+  {
+    "symbol": "7575",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-08-01",
+    "end": "2026-08-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "7834",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-09-01",
+    "end": "2026-09-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8041",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-02-01",
+    "end": "2024-09-01",
+    "candidate_periods": 32
+  },
+  {
+    "symbol": "8183",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2026-10-01",
+    "end": "2026-10-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8406",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-05-01",
+    "end": "2022-05-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8418",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-02-01",
+    "end": "2024-02-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8420",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2024-12-01",
+    "end": "2024-12-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8427",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2022-03-01",
+    "end": "2022-03-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "8480",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2023-01-01",
+    "end": "2023-01-01",
+    "candidate_periods": 1
+  },
+  {
+    "symbol": "9188",
+    "dataset": "TaiwanStockMonthRevenue",
+    "start": "2021-12-01",
+    "end": "2022-04-01",
+    "candidate_periods": 5
+  }
+]

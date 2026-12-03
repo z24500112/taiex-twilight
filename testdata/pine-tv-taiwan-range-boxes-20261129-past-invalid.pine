@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW v6 box past coordinate 10001", overlay=false, precision=8, calc_bars_count=48)
+var box mark = box.new(bar_index, high, bar_index, low)
+mark.set_lefttop(bar_index - 10001, high)
+mark.set_rightbottom(bar_index, low)
+plot(bar_index, "BL index")
+plot(time, "BL time")
+plot(time_close, "BL end")
+plot(volume, "BL shares")
+plot(mark.get_left(), "BL left")
+plot(mark.get_right(), "BL right")
+plot(mark.get_top(), "BL high")
+plot(mark.get_bottom(), "BL low")

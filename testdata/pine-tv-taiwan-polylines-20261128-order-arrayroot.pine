@@ -1,0 +1,31 @@
+//@version=6
+indicator("TW equity polyline ID order arrayroot v6", overlay=true, max_polylines_count=3, calc_bars_count=36, precision=8)
+var array<polyline> remembered = array.new<polyline>()
+polyline anchor = na
+serial(array<polyline> live, int position) =>
+    live.size() > position ? remembered.indexof(live.get(position)) : -1
+array<chart.point> points = array.from(chart.point.now(low), chart.point.from_index(bar_index + 1, high))
+polyline id = polyline.new(points)
+remembered.push(id)
+array<polyline> live = array.copy(polyline.all)
+int newSerial = remembered.indexof(id)
+if barstate.islast
+    anchor := remembered.get(0)
+plot(bar_index, "PI ordinal")
+plot(time, "PI time")
+plot(time_close, "PI close time")
+plot(volume, "PI volume")
+plot(newSerial, "PI object")
+plot(na(anchor) ? 1 : 0, "PI missing anchor")
+plot(polyline.all.indexof(anchor), "PI anchor position")
+plot(live.size(), "PI before delete")
+plot(polyline.all.size(), "PI after delete")
+plot(serial(live, 0), "PI slot 0")
+plot(serial(live, 1), "PI slot 1")
+plot(serial(live, 2), "PI slot 2")
+plot(serial(live, 3), "PI slot 3")
+plot(serial(live, 4), "PI slot 4")
+plot(serial(live, 5), "PI slot 5")
+plot(serial(live, 6), "PI slot 6")
+plot(serial(live, 7), "PI slot 7")
+plot(serial(live, 8), "PI slot 8")

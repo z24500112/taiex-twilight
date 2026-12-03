@@ -1,0 +1,2067 @@
+{
+  "fixture": "pine-tv-taiwan-quote-strings-20261127.json",
+  "fixture_sha256": "2a247ec253d4572e20ae493a90bc60b2682d882fb57ef88c977c351b3dc64a1f",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-quote-strings-20261127-v4.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-quote-strings-20261127-v5.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-quote-strings-20261127-v6.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "inherit length",
+          "inherit 0",
+          "inherit 4",
+          "inherit 8",
+          "inherit 12",
+          "price length",
+          "price 0",
+          "price 4",
+          "price 8",
+          "price 12",
+          "percent length",
+          "percent 0",
+          "percent 4",
+          "percent 8",
+          "percent 12",
+          "volume length",
+          "volume 0",
+          "volume 4",
+          "volume 8",
+          "volume 12",
+          "mintick length",
+          "mintick 0",
+          "mintick 4",
+          "mintick 8",
+          "mintick 12"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "inherit 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "price 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "percent 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "volume 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick length": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 0": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 4": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 8": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "mintick 12": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1794790800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 7774,
+          "missing": 7250,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "strings": [
+          {
+            "time": 1794790800000,
+            "fields": {
+              "inherit": "inherit738",
+              "price": "price738",
+              "percent": "-5.34%",
+              "volume": "50.207M",
+              "mintick": "740"
+            }
+          },
+          {
+            "time": 1794877200000,
+            "fields": {
+              "inherit": "inherit723",
+              "price": "price723",
+              "percent": "-1.14%",
+              "volume": "59.957M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1794963600000,
+            "fields": {
+              "inherit": "inherit725",
+              "price": "price725",
+              "percent": "-1.14%",
+              "volume": "45.304M",
+              "mintick": "725"
+            }
+          },
+          {
+            "time": 1795050000000,
+            "fields": {
+              "inherit": "inherit700",
+              "price": "price700",
+              "percent": "-3.00%",
+              "volume": "52.868M",
+              "mintick": "700"
+            }
+          },
+          {
+            "time": 1795136400000,
+            "fields": {
+              "inherit": "inherit667",
+              "price": "price667",
+              "percent": "-1.72%",
+              "volume": "87.546M",
+              "mintick": "665"
+            }
+          },
+          {
+            "time": 1795395600000,
+            "fields": {
+              "inherit": "inherit677",
+              "price": "price677",
+              "percent": "2.01%",
+              "volume": "68.998M",
+              "mintick": "675"
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "inherit": "inherit743",
+              "price": "price743",
+              "percent": "0.00%",
+              "volume": "11.501M",
+              "mintick": "745"
+            }
+          },
+          {
+            "time": 1795568400000,
+            "fields": {
+              "inherit": "inherit717",
+              "price": "price717",
+              "percent": "0.00%",
+              "volume": "83.938M",
+              "mintick": "715"
+            }
+          },
+          {
+            "time": 1795654800000,
+            "fields": {
+              "inherit": "inherit715",
+              "price": "price715",
+              "percent": "-0.23%",
+              "volume": "44.45M",
+              "mintick": "715"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

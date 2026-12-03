@@ -1,0 +1,5662 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "84aa2d602b4464238da3ad3764b359f15796a29f2edf8b6cbf68eb63979c5ca2",
+    "clocks": "2f6259cd940eecb7ee193e59eec43929d721859fb005a24d2aa0e7d2a851704d",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "32c745ff42f6036720f5aef3d341901a795ef01586b5ec4d24dad68cbf0a1e6f"
+  },
+  "summary": {
+    "native": {
+      "compared": 52567,
+      "missing": 1140,
+      "differences": 0
+    },
+    "site": {
+      "compared": 47652,
+      "missing": 678,
+      "differences": 0
+    },
+    "diagnostics": 9
+  },
+  "cases": [
+    {
+      "id": "2330-1D-v5",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 2736,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_missing": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_not": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_a": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_b": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_c": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_d": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_m": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_a": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_b": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_c": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_d": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_m": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_if": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_switch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_field": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_gap": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_zero": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_negative": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nested_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_left": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_right": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nz": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nz_true": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_fixnan": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 2698,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_history": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_missing": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_not": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_a": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_b": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_c": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_d": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_m": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_a": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_b": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_c": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_d": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_m": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_ne": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_ne": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_if": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_switch": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_field": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_gap": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_zero": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_negative": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nested_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_hits": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_hits": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_left": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_right": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_sma": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_sma": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nz": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nz_true": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_fixnan": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1512,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_if": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_switch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_field": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_gap": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_zero": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_negative": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nested_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_left": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_right": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 1491,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_history": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_ne": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cmp_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_if": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_switch": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_field": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_gap": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_zero": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_cast_negative": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_nested_signal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_hits": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_hits": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_left": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_inner_or_right": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_and_sma": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_or_sma": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 8847,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_gap": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_zero": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_negative": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_nz": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_nz_true": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_fixnan": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        },
+        "unverifiedWarmup": [
+          {
+            "name": "TB_fixnan",
+            "time": 1754442000000,
+            "expected": 1,
+            "actual": -1
+          }
+        ]
+      },
+      "site": {
+        "matching": 315,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 8819,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_gap": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_zero": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cast_negative": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_nz": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_nz_true": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_fixnan": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        },
+        "unverifiedWarmup": [
+          {
+            "name": "TB_fixnan",
+            "time": 1754442000000,
+            "expected": 1,
+            "actual": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "2330-1D-v3",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      },
+      "site": {
+        "matching": 315,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v2",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      },
+      "site": {
+        "matching": 315,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v1",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      },
+      "site": {
+        "matching": 315,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-default",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      },
+      "site": {
+        "matching": 315,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_history": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_missing": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_not": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_a": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_b": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_c": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_d": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_m": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_ne": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_cmp_eq": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_implicit": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_and_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TB_or_sma": {
+            "compared": 315,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v5",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 2736,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_missing": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_not": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_a": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_b": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_c": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_d": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_m": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_a": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_b": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_c": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_d": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_m": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_if": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_switch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_field": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_gap": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_zero": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_negative": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nested_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_left": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_right": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nz": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nz_true": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_fixnan": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "matching": 21,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795139100000,
+            "native": {
+              "time": 1795139100000,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3541000,
+              "closeTime": 1795140000000
+            },
+            "site": {
+              "time": 1795139100000,
+              "closeTime": 1795140000000,
+              "forming": false,
+              "missing": false,
+              "gapBefore": false,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3543000
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 798,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_history": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_missing": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_not": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_a": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_b": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_c": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_d": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_m": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_a": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_b": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_c": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_d": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_m": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_eq": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_ne": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_ne": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_eq": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_if": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_switch": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_field": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_gap": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_zero": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_negative": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nested_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_hits": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_hits": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_left": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_right": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_sma": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_sma": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nz": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nz_true": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_fixnan": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1512,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_if": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_switch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_field": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_gap": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_zero": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_negative": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nested_signal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_hits": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_left": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_right": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_sma": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "matching": 21,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795139100000,
+            "native": {
+              "time": 1795139100000,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3541000,
+              "closeTime": 1795140000000
+            },
+            "site": {
+              "time": 1795139100000,
+              "closeTime": 1795140000000,
+              "forming": false,
+              "missing": false,
+              "gapBefore": false,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3543000
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 441,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TB_flag": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_history": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_ne": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cmp_eq": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_if": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_switch": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_field": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_gap": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_zero": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_cast_negative": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_nested_signal": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_hits": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_hits": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_left": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_inner_or_right": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_and_sma": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_or_sma": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 21,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-merge-v5",
+      "sourceBars": 18,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1080,
+          "missing": 378,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_tc": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_o": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_h": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_l": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_c": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_v": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_tuple": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_negate": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_mix": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "matching": 34,
+        "firstDifferentInputs": {
+          "secondary": {
+            "time": 1795052700000,
+            "native": [],
+            "site": [
+              {
+                "time": 1795050000000,
+                "closeTime": 1795053600000,
+                "forming": false,
+                "missing": true,
+                "gapBefore": false,
+                "open": 16,
+                "high": 16,
+                "low": 15.45,
+                "close": 15.45,
+                "volume": null
+              }
+            ]
+          },
+          "main": {
+            "time": 1795139100000,
+            "native": {
+              "time": 1795139100000,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3541000,
+              "closeTime": 1795140000000
+            },
+            "site": {
+              "time": 1795139100000,
+              "closeTime": 1795140000000,
+              "forming": false,
+              "missing": false,
+              "gapBefore": false,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3543000
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 510,
+          "missing": 224,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_tc": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_o": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_h": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_l": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_c": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_v": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_tuple": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_history": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single_history": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_negate": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_mix": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-merge-v6",
+      "sourceBars": 18,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1080,
+          "missing": 378,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_tc": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_o": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_h": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_l": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_c": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_v": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_tuple": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_negate": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_mix": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "matching": 34,
+        "firstDifferentInputs": {
+          "secondary": {
+            "time": 1795052700000,
+            "native": [],
+            "site": [
+              {
+                "time": 1795050000000,
+                "closeTime": 1795053600000,
+                "forming": false,
+                "missing": true,
+                "gapBefore": false,
+                "open": 16,
+                "high": 16,
+                "low": 15.45,
+                "close": 15.45,
+                "volume": null
+              }
+            ]
+          },
+          "main": {
+            "time": 1795139100000,
+            "native": {
+              "time": 1795139100000,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3541000,
+              "closeTime": 1795140000000
+            },
+            "site": {
+              "time": 1795139100000,
+              "closeTime": 1795140000000,
+              "forming": false,
+              "missing": false,
+              "gapBefore": false,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3543000
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 510,
+          "missing": 224,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_tc": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_o": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_h": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_l": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_c": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_v": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_tuple": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_history": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_single_history": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_tuple_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_negate": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_mix": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-values-v5",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_nz_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_history_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_named_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_true_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_function_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_v5_history_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 568,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_nz_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_history_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_named_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_true_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_function_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_nz_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_v5_history_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-values-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 720,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_history_false": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branches_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_functions_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_reassigned_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_history_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branch_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 710,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_history_false": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history_ne": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branches_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_functions_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_reassigned_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_history_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branch_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-merge-values-v6",
+      "sourceBars": 18,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1008,
+          "missing": 378,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_tc": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_o": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_h": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_l": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_c": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TB_ref_v": {
+            "compared": 72,
+            "missing": 54,
+            "differences": 0,
+            "firstValid": 1795059900000
+          },
+          "TVB_tuple_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_tuple_previous_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_previous_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_tuple_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "matching": 34,
+        "firstDifferentInputs": {
+          "secondary": {
+            "time": 1795052700000,
+            "native": [],
+            "site": [
+              {
+                "time": 1795050000000,
+                "closeTime": 1795053600000,
+                "forming": false,
+                "missing": true,
+                "gapBefore": false,
+                "open": 16,
+                "high": 16,
+                "low": 15.45,
+                "close": 15.45,
+                "volume": null
+              }
+            ]
+          },
+          "main": {
+            "time": 1795139100000,
+            "native": {
+              "time": 1795139100000,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3541000,
+              "closeTime": 1795140000000
+            },
+            "site": {
+              "time": 1795139100000,
+              "closeTime": 1795140000000,
+              "forming": false,
+              "missing": false,
+              "gapBefore": false,
+              "open": 2015,
+              "high": 2035,
+              "low": 2000,
+              "close": 2005,
+              "volume": 3543000
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 476,
+          "missing": 224,
+          "differences": 0
+        },
+        "checks": {
+          "TB_ref_t": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_tc": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_o": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_h": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_l": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_c": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TB_ref_v": {
+            "compared": 34,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TVB_tuple_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_tuple_previous_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_previous_eq": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_tuple_string": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TVB_scalar_string": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "TB_index": {
+            "compared": 34,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-branch-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 864,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_gate": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_left": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_alias": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_inferred": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_expression": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_comparison": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_literal": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_function": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_explicit": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_ternary": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 852,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_gate": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_left": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_alias": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_inferred": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_expression": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_comparison": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_literal": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_function": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_if_explicit": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_ternary": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-values-direct-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_history_false": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history_ne": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branches_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_functions_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_reassigned_eq": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_history_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branch_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch_string": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_direct_branch": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_direct_prev": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_assigned": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 923,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_history_false": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_both_history_ne": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branches_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_functions_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_reassigned_eq": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_history_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_branch_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_switch_string": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_direct_branch": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_direct_prev": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_assigned": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-previous-v6",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 3,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_watched": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_watched_prev": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_plain": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit_prev": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_number": {
+            "compared": 72,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1786410000000
+          },
+          "TVB_number_prev": {
+            "compared": 72,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 568,
+          "missing": 3,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_watched": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_watched_prev": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_plain": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit_prev": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_number": {
+            "compared": 71,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1786410000000
+          },
+          "TVB_number_prev": {
+            "compared": 71,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-previous-v5",
+      "sourceBars": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 3,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_watched": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_watched_prev": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_plain": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit_prev": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_number": {
+            "compared": 72,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1786410000000
+          },
+          "TVB_number_prev": {
+            "compared": 72,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "TB_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "matching": 71,
+        "firstDifferentInputs": {
+          "main": {
+            "time": 1795482000000,
+            "native": {
+              "time": 1795482000000,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": 11501344,
+              "closeTime": 1795497900000
+            },
+            "site": {
+              "time": 1795482000000,
+              "closeTime": 1795497900000,
+              "forming": false,
+              "missing": true,
+              "gapBefore": false,
+              "auctionCloseTime": 1795498439999,
+              "open": 2230,
+              "high": 2230,
+              "low": 2230,
+              "close": 2230,
+              "volume": null
+            }
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 568,
+          "missing": 3,
+          "differences": 0
+        },
+        "checks": {
+          "TVB_watched": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_watched_prev": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_plain": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_explicit_prev": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "TVB_number": {
+            "compared": 71,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1786410000000
+          },
+          "TVB_number_prev": {
+            "compared": 71,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "TB_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "expected": {
+        "program": "reject-na",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 4,
+        "column": 9,
+        "message": "Cannot call \"na\" with argument \"x\"=\"flag\". An argument of \"series bool\" type was used but a \"simple float\" is expected."
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          4,
+          9
+        ],
+        "message": "第 4 行，第 9 欄：Cannot call \"na\" with argument \"x\"=\"flag\". An argument of \"series bool\" type was used but a \"simple float\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-nz",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 4,
+        "column": 9,
+        "message": "Cannot call \"nz\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"simple int\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          4,
+          9
+        ],
+        "message": "第 4 行，第 9 欄：Cannot call \"nz\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"simple int\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-fix",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 4,
+        "column": 13,
+        "message": "Cannot call \"fixnan\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"series float\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          4,
+          13
+        ],
+        "message": "第 4 行，第 13 欄：Cannot call \"fixnan\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"series float\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-default",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 1,
+        "message": "Cannot assign a value of the \"simple na\" type to the \"flag\" variable. The variable is declared with the \"const bool\" type.",
+        "code": "CE10173"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          1
+        ],
+        "message": "第 3 行，第 1 欄：Cannot assign a value of the \"simple na\" type to the \"flag\" variable. The variable is declared with the \"const bool\" type."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-and",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 7,
+        "message": "Cannot call \"operator and\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          7
+        ],
+        "message": "第 3 行，第 7 欄：Cannot call \"operator and\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-or",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 23,
+        "message": "Cannot call \"operator or\" with argument \"expr1\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          23
+        ],
+        "message": "第 3 行，第 23 欄：Cannot call \"operator or\" with argument \"expr1\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-not",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 10,
+        "message": "Cannot call \"operator not\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"simple bool\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          10
+        ],
+        "message": "第 3 行，第 10 欄：Cannot call \"operator not\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"simple bool\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-ternary",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 6,
+        "message": "Cannot call \"operator ?:\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"const bool\" is expected.",
+        "code": "CE10123"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          6
+        ],
+        "message": "第 3 行，第 6 欄：Cannot call \"operator ?:\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"const bool\" is expected."
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "reject-if",
+        "environment": "2330-15-v6",
+        "phase": "compile",
+        "line": 3,
+        "column": 17,
+        "message": "The condition of the \"if\" statement must evaluate to a \"bool\" value.",
+        "code": "CE10101"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "location": [
+          3,
+          17
+        ],
+        "message": "第 3 行，第 17 欄：The condition of the \"if\" statement must evaluate to a \"bool\" value."
+      },
+      "matched": true
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "72560447ed59d210f028a57e34363585e9f71bfbf19861719fd25390d287be8f",
+    "summary": {
+      "native": {
+        "compared": 52567,
+        "missing": 1140,
+        "differences": 5738
+      },
+      "site": {
+        "compared": 47652,
+        "missing": 678,
+        "differences": 5050
+      },
+      "diagnostics": 0
+    },
+    "diagnostics": [
+      {
+        "expected": {
+          "program": "reject-na",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 4,
+          "column": 9,
+          "message": "Cannot call \"na\" with argument \"x\"=\"flag\". An argument of \"series bool\" type was used but a \"simple float\" is expected."
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-nz",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 4,
+          "column": 9,
+          "message": "Cannot call \"nz\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"simple int\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-fix",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 4,
+          "column": 13,
+          "message": "Cannot call \"fixnan\" with argument \"source\"=\"flag\". An argument of \"series bool\" type was used but a \"series float\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-default",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 1,
+          "message": "Cannot assign a value of the \"simple na\" type to the \"flag\" variable. The variable is declared with the \"const bool\" type.",
+          "code": "CE10173"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-and",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 7,
+          "message": "Cannot call \"operator and\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-or",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 23,
+          "message": "Cannot call \"operator or\" with argument \"expr1\"=\"close\". An argument of \"series float\" type was used but a \"series bool\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-not",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 10,
+          "message": "Cannot call \"operator not\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"simple bool\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-ternary",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 6,
+          "message": "Cannot call \"operator ?:\" with argument \"expr0\"=\"close\". An argument of \"series float\" type was used but a \"const bool\" is expected.",
+          "code": "CE10123"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "reject-if",
+          "environment": "2330-15-v6",
+          "phase": "compile",
+          "line": 3,
+          "column": 17,
+          "message": "The condition of the \"if\" statement must evaluate to a \"bool\" value.",
+          "code": "CE10101"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      }
+    ],
+    "cases": [
+      {
+        "id": "2330-1D-v5",
+        "native": {
+          "compared": 2736,
+          "missing": 0,
+          "differences": 652
+        },
+        "site": {
+          "compared": 2698,
+          "missing": 0,
+          "differences": 643
+        }
+      },
+      {
+        "id": "2330-1D-v6",
+        "native": {
+          "compared": 1512,
+          "missing": 0,
+          "differences": 0
+        },
+        "site": {
+          "compared": 1491,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-1D-v4",
+        "native": {
+          "compared": 8847,
+          "missing": 0,
+          "differences": 632
+        },
+        "site": {
+          "compared": 8819,
+          "missing": 0,
+          "differences": 630
+        }
+      },
+      {
+        "id": "2330-1D-v3",
+        "native": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 632
+        },
+        "site": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 630
+        }
+      },
+      {
+        "id": "2330-1D-v2",
+        "native": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 632
+        },
+        "site": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 630
+        }
+      },
+      {
+        "id": "2330-1D-v1",
+        "native": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 632
+        },
+        "site": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 630
+        }
+      },
+      {
+        "id": "2330-1D-default",
+        "native": {
+          "compared": 6952,
+          "missing": 0,
+          "differences": 632
+        },
+        "site": {
+          "compared": 6930,
+          "missing": 0,
+          "differences": 630
+        }
+      },
+      {
+        "id": "2330-15-v5",
+        "native": {
+          "compared": 2736,
+          "missing": 0,
+          "differences": 649
+        },
+        "site": {
+          "compared": 798,
+          "missing": 0,
+          "differences": 190
+        }
+      },
+      {
+        "id": "2330-15-v6",
+        "native": {
+          "compared": 1512,
+          "missing": 0,
+          "differences": 0
+        },
+        "site": {
+          "compared": 441,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-15-merge-v5",
+        "native": {
+          "compared": 1080,
+          "missing": 378,
+          "differences": 108
+        },
+        "site": {
+          "compared": 510,
+          "missing": 224,
+          "differences": 64
+        }
+      },
+      {
+        "id": "2330-15-merge-v6",
+        "native": {
+          "compared": 1080,
+          "missing": 378,
+          "differences": 54
+        },
+        "site": {
+          "compared": 510,
+          "missing": 224,
+          "differences": 32
+        }
+      },
+      {
+        "id": "2330-1D-values-v5",
+        "native": {
+          "compared": 576,
+          "missing": 0,
+          "differences": 193
+        },
+        "site": {
+          "compared": 568,
+          "missing": 0,
+          "differences": 189
+        }
+      },
+      {
+        "id": "2330-1D-values-v6",
+        "native": {
+          "compared": 720,
+          "missing": 0,
+          "differences": 162
+        },
+        "site": {
+          "compared": 710,
+          "missing": 0,
+          "differences": 162
+        }
+      },
+      {
+        "id": "2330-15-merge-values-v6",
+        "native": {
+          "compared": 1008,
+          "missing": 378,
+          "differences": 326
+        },
+        "site": {
+          "compared": 476,
+          "missing": 224,
+          "differences": 190
+        }
+      },
+      {
+        "id": "2330-1D-branch-v6",
+        "native": {
+          "compared": 864,
+          "missing": 0,
+          "differences": 0
+        },
+        "site": {
+          "compared": 852,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-1D-values-direct-v6",
+        "native": {
+          "compared": 936,
+          "missing": 0,
+          "differences": 211
+        },
+        "site": {
+          "compared": 923,
+          "missing": 0,
+          "differences": 210
+        }
+      },
+      {
+        "id": "2330-1D-previous-v6",
+        "native": {
+          "compared": 576,
+          "missing": 3,
+          "differences": 128
+        },
+        "site": {
+          "compared": 568,
+          "missing": 3,
+          "differences": 126
+        }
+      },
+      {
+        "id": "2330-1D-previous-v5",
+        "native": {
+          "compared": 576,
+          "missing": 3,
+          "differences": 95
+        },
+        "site": {
+          "compared": 568,
+          "missing": 3,
+          "differences": 94
+        }
+      }
+    ]
+  }
+}

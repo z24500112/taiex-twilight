@@ -1,0 +1,7 @@
+//@version=3
+study("Pine v3 color before_v3", precision=8)
+tone = red
+if close > open
+    tone := lime
+plot(close, "PCR_before_v3", color=tone)
+plot(tone == lime ? close : open, "PCR_before_v3_state")

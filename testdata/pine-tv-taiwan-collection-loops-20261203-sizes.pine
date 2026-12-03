@@ -1,0 +1,50 @@
+//@version=6
+indicator("TW v6 observed collection sizes", overlay=false, calc_bars_count=2000)
+n(float value) =>
+    str.tostring(value, "#.############")
+prices = array.from(open, low)
+float grownSum = 0.0
+int grownCount = 0
+for [i, price] in prices
+    if i == 0
+        prices.push(high)
+    grownSum += price * (i + 1)
+    grownCount += 1
+shrinking = array.from(open, high, low, close)
+float shortenedSum = 0.0
+int shortenedCount = 0
+for price in shrinking
+    if shortenedCount == 0
+        shrinking.pop()
+    shortenedSum += price
+    shortenedCount += 1
+levels = matrix.new<float>()
+levels.add_row(0, array.from(open, low))
+levels.add_row(1, array.from(high, close))
+float rowSum = 0.0
+int rowCount = 0
+for [i, row] in levels
+    if i == 0
+        levels.add_row(2, array.from(low, high))
+    for [j, value] in row
+        rowSum += value * (i + 1) * (j + 1)
+    row.set(0, row.get(0) + 1)
+    rowCount += 1
+quotes = map.new<string, float>()
+quotes.put("o", open)
+quotes.put("c", close)
+quotes.put("h", high)
+quotes.put("o", low)
+string keyOrder = ""
+float quoteSum = 0.0
+for [key, value] in quotes
+    if key == "o"
+        quotes.put("c", high - low)
+    keyOrder += key
+    quoteSum += value * str.length(keyOrder)
+float emptyLast = for value in array.new<float>()
+    value
+result = grownSum + shortenedSum + rowSum + quoteSum
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    log.info("CLS|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(grownCount) + "|" + n(grownSum) + "|" + n(shortenedCount) + "|" + n(shortenedSum) + "|" + n(rowCount) + "|" + n(rowSum) + "|" + n(levels.get(0, 0)) + "|" + keyOrder + "|" + n(quoteSum) + "|" + n(quotes.get("c")) + "|" + n(emptyLast) + "|" + n(result) + "|" + n(prices.size()) + "|" + n(shrinking.size()))
+plot(result, "Loop total")

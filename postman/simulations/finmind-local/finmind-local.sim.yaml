@@ -1,0 +1,7 @@
+simulation: finmind-local
+routing: path
+mocks:
+  - name: finmind
+    routeKey: finmind
+    origin: [api.finmindtrade.com, api.web.finmindtrade.com]
+    path: postman/mocks/finmind

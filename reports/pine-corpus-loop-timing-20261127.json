@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-27",
+  "market": "TWSE:2330",
+  "timeframe": "1D",
+  "bars": 96,
+  "inputs": "96 synthetic daily bars. The v5 earnings-map example receives two synthetic EPS disclosures on bars 10 and 72. Old-source security requests and the five ATR examples use the listed secondary feeds.",
+  "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+  "scope": "Local wall-clock timings on the documentation corpus fixture. No TradingView native timing verdict.",
+  "runs": [
+    {
+      "scheduling": "previous corpus",
+      "runtime_sha256": "3ffb48870771d8c6b377381d381c634118d3fdfc010a3e24c7afba14636315ea",
+      "results": [
+        {
+          "file": "v5/v5-error-messages-08.pine",
+          "source_sha256": "8822c9108b57b2b6bb698549fbcd406cee62d3b499dd518f5d283160814defde",
+          "status": "model",
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0
+        },
+        {
+          "file": "v5/v5-error-messages-09.pine",
+          "source_sha256": "cfb02ede8bf05cf49ef708d090363545332550b028fbcd211c287cc75386e8e5",
+          "status": "model",
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0
+        }
+      ]
+    },
+    {
+      "scheduling": "four corpus workers and other suites",
+      "runtime_sha256": "155840419eda7cc2f78f1535385dd716988a241ac2f1496d54c5fc85b094f89b",
+      "results": [
+        {
+          "file": "v5/v5-error-messages-08.pine",
+          "source_sha256": "8822c9108b57b2b6bb698549fbcd406cee62d3b499dd518f5d283160814defde",
+          "status": "diagnostic",
+          "message": "Loop is too long (> 500 ms)",
+          "prepared": true,
+          "rendered": false,
+          "warnings": 0
+        },
+        {
+          "file": "v5/v5-error-messages-09.pine",
+          "source_sha256": "cfb02ede8bf05cf49ef708d090363545332550b028fbcd211c287cc75386e8e5",
+          "status": "model",
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0
+        }
+      ]
+    },
+    {
+      "scheduling": "one script at a time while other suites ran",
+      "results": [
+        {
+          "runtime_sha256": "3ffb48870771d8c6b377381d381c634118d3fdfc010a3e24c7afba14636315ea",
+          "file": "v5/v5-error-messages-08.pine",
+          "source_sha256": "8822c9108b57b2b6bb698549fbcd406cee62d3b499dd518f5d283160814defde",
+          "ms": 25604,
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0,
+          "status": "model"
+        },
+        {
+          "runtime_sha256": "3ffb48870771d8c6b377381d381c634118d3fdfc010a3e24c7afba14636315ea",
+          "file": "v5/v5-error-messages-09.pine",
+          "source_sha256": "cfb02ede8bf05cf49ef708d090363545332550b028fbcd211c287cc75386e8e5",
+          "ms": 13248,
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0,
+          "status": "model"
+        },
+        {
+          "runtime_sha256": "155840419eda7cc2f78f1535385dd716988a241ac2f1496d54c5fc85b094f89b",
+          "file": "v5/v5-error-messages-08.pine",
+          "source_sha256": "8822c9108b57b2b6bb698549fbcd406cee62d3b499dd518f5d283160814defde",
+          "ms": 30177,
+          "prepared": true,
+          "rendered": false,
+          "warnings": 0,
+          "status": "timeout"
+        },
+        {
+          "runtime_sha256": "155840419eda7cc2f78f1535385dd716988a241ac2f1496d54c5fc85b094f89b",
+          "file": "v5/v5-error-messages-09.pine",
+          "source_sha256": "cfb02ede8bf05cf49ef708d090363545332550b028fbcd211c287cc75386e8e5",
+          "ms": 11567,
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0,
+          "status": "model"
+        }
+      ]
+    },
+    {
+      "scheduling": "the two loop examples run individually after all other corpus examples",
+      "runtime_sha256": "155840419eda7cc2f78f1535385dd716988a241ac2f1496d54c5fc85b094f89b",
+      "results": [
+        {
+          "file": "v5/v5-error-messages-08.pine",
+          "source_sha256": "8822c9108b57b2b6bb698549fbcd406cee62d3b499dd518f5d283160814defde",
+          "status": "model",
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0
+        },
+        {
+          "file": "v5/v5-error-messages-09.pine",
+          "source_sha256": "cfb02ede8bf05cf49ef708d090363545332550b028fbcd211c287cc75386e8e5",
+          "status": "model",
+          "prepared": true,
+          "rendered": true,
+          "warnings": 0
+        }
+      ]
+    }
+  ]
+}

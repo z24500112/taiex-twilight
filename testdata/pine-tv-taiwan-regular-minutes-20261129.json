@@ -1,0 +1,96 @@
+{
+  "version": 6,
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "through": "2026-11-27",
+  "marketClosed": true,
+  "dates": [
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "frames": [
+    "1",
+    "5",
+    "10",
+    "15",
+    "30",
+    "60"
+  ],
+  "symbols": [
+    "TPEX:6488",
+    "TWSE_DLY:0050"
+  ],
+  "source": {
+    "file": "pine-tv-taiwan-regular-minutes-20261129.pine",
+    "sha256": "17b740065359e0ce90e967297b8d19fbbd02141fd24a213f58e74891a3a90fd3"
+  },
+  "captures": [
+    {
+      "id": "2330-0",
+      "symbol": "TWSE_DLY:2330",
+      "observedAt": "2026-11-29T05:38:50.059Z",
+      "downloadName": "pine-logs-TW v6 official stock minutes.csv",
+      "file": "pine-tv-taiwan-regular-minutes-20261129-0-2330.csv.gz",
+      "sha256": "1b7c7e0d8a96a0a717eeafc8feb943f8856b4dfeee381869dbdb2ea9c1ded8d3",
+      "csv_sha256": "2eb2ea71fd52e6237802626b839d509b8cdbeadc52e7e8fa6bbeb137ce1afa1d",
+      "rows": 3796,
+      "groups": 60,
+      "intrabar_rows": 3731
+    },
+    {
+      "id": "0050-1",
+      "symbol": "TWSE_DLY:0050",
+      "observedAt": "2026-11-29T05:40:00.516Z",
+      "downloadName": "pine-logs-TW v6 official stock minutes (1).csv",
+      "file": "pine-tv-taiwan-regular-minutes-20261129-1-0050.csv.gz",
+      "sha256": "ae9dab3e459c207b2aa9304dcc5ccb84d8cade21f2869aa519e8b401109fa668",
+      "csv_sha256": "387070398fc11a5280cb9b4ea14bc0d36ee38635c1490d5a843966feaeb5f294",
+      "rows": 3796,
+      "groups": 60,
+      "intrabar_rows": 3731
+    },
+    {
+      "id": "6488-2",
+      "symbol": "TPEX:6488",
+      "observedAt": "2026-11-29T05:40:40.622Z",
+      "downloadName": "pine-logs-TW v6 official stock minutes (2).csv",
+      "file": "pine-tv-taiwan-regular-minutes-20261129-2-6488.csv.gz",
+      "sha256": "6a52d05c78f50c08530191787d59150f2440e0da672b4e065f2799c2cb01e2b0",
+      "csv_sha256": "fc69ed3471555d914ae80bc2f3ca83ab1a9d9a540310f530bedf807af1978750",
+      "rows": 3796,
+      "groups": 60,
+      "intrabar_rows": 3731
+    },
+    {
+      "id": "0050-3",
+      "symbol": "TWSE_DLY:0050",
+      "observedAt": "2026-11-29T05:41:07.406Z",
+      "downloadName": "pine-logs-TW v6 official stock minutes (3).csv",
+      "file": "pine-tv-taiwan-regular-minutes-20261129-3-0050.csv.gz",
+      "sha256": "ae9dab3e459c207b2aa9304dcc5ccb84d8cade21f2869aa519e8b401109fa668",
+      "csv_sha256": "387070398fc11a5280cb9b4ea14bc0d36ee38635c1490d5a843966feaeb5f294",
+      "rows": 3796,
+      "groups": 60,
+      "intrabar_rows": 3731
+    },
+    {
+      "id": "2330-4",
+      "symbol": "TWSE_DLY:2330",
+      "observedAt": "2026-11-29T05:41:19.356Z",
+      "downloadName": "pine-logs-TW v6 official stock minutes (4).csv",
+      "file": "pine-tv-taiwan-regular-minutes-20261129-4-2330.csv.gz",
+      "sha256": "1b7c7e0d8a96a0a717eeafc8feb943f8856b4dfeee381869dbdb2ea9c1ded8d3",
+      "csv_sha256": "2eb2ea71fd52e6237802626b839d509b8cdbeadc52e7e8fa6bbeb137ce1afa1d",
+      "rows": 3796,
+      "groups": 60,
+      "intrabar_rows": 3731
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "comparisons": 146285,
+  "differences": 0,
+  "captures": [
+    {
+      "version": 6,
+      "script": "v6/golden/harness_v6_strategy.pine",
+      "reference": "v6/golden/harness_v6_strategy.BTCUSDT.1.log",
+      "bars": 8127,
+      "status": "model",
+      "headerExact": true,
+      "loggedBars": 8127,
+      "closedTrades": 218,
+      "liquidations": 20,
+      "liquidationPrices": 1849,
+      "source_sha256": "e6fae226720f9115a3ff8ffc9b38c94717331c765cd2d5c6bda0c09d0da30a82",
+      "reference_sha256": "a645084c25444e29ae0c7cda3a71c24641c146d2a785f92ea40c061211fbf1e8",
+      "commissionPercent": {
+        "rate": 0.02,
+        "compared": 218,
+        "shorts": 88,
+        "longs": 130,
+        "marginCalls": 20,
+        "partialCloses": 82,
+        "marginRemainders": 12,
+        "distinct": 218,
+        "differences": 0,
+        "maxError": 0,
+        "profitDifferences": 0,
+        "maxProfitError": 0
+      },
+      "checks": {
+        "time": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "open": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "high": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "low": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "close": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "bar_index": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "position_avg_price": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "equity": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "openprofit": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "first_index": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "margin_liquidation_price": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "closed_now": {
+          "compared": 8127,
+          "differences": 0
+        },
+        "netprofit_change": {
+          "compared": 8126,
+          "differences": 0,
+          "maxError": 1.000444171950221e-10
+        }
+      }
+    }
+  ]
+}

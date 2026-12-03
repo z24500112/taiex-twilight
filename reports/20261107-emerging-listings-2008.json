@@ -1,0 +1,523 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2008&response=json",
+  "body": {
+    "date": "2008",
+    "endDate": "20260101",
+    "url": "/storage/emerging_register/EmergingNewListPrice.csv",
+    "tables": [
+      {
+        "title": "最近登錄興櫃公司",
+        "totalCount": 45,
+        "fields": [
+          "序號",
+          "股票代號",
+          "公司名稱",
+          "登錄日期",
+          "每股面額",
+          "公司概況資料",
+          "公司網址",
+          "公司名稱連結",
+          "公司網址連結"
+        ],
+        "data": [
+          [
+            1,
+            "4135",
+            " 天賜爾生物科技",
+            "97/12/25",
+            "",
+            "/storage/emerging_register/2008/12/1229910212_3428_CH_附件18-1 公司概況資料表.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4135&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=4135"
+          ],
+          [
+            2,
+            "8403",
+            "盛弘醫藥",
+            "97/12/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/12/1229306564_1284_CH_01OTC網站興櫃個股基本資料.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8403&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=8403"
+          ],
+          [
+            3,
+            "3616",
+            "宏瀨科技",
+            "97/12/23",
+            "",
+            "/storage/emerging_register/2008/12/1229066373_2280_CH_附件18-01宏瀨科技個股基本資料NEW1.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3616&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3616"
+          ],
+          [
+            4,
+            "3637",
+            "鉅景科技",
+            "97/12/05",
+            "",
+            "/storage/emerging_register/2008/11/1227856153_1352_CH_附件18-01 鉅景公司概況表.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3637&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3637"
+          ],
+          [
+            5,
+            "3653",
+            "健策精密工業",
+            "97/11/20",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/11/1226969995_3940_CH_健策-OTC網站興櫃個股基本資料(97.10月).doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3653&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3653"
+          ],
+          [
+            6,
+            "4726",
+            "永昕生物醫藥",
+            "97/10/30",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1224660012_2340_CH_1-8 01OTC網站興櫃個股基本資料 永昕.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4726&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=4726"
+          ],
+          [
+            7,
+            "3582",
+            "凌耀",
+            "97/10/07",
+            "",
+            "/storage/emerging_register/2008/09/1222909468_2556_CH_凌耀公司概況資料表.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3582&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3582"
+          ],
+          [
+            8,
+            "3574",
+            "森富科",
+            "97/09/26",
+            "",
+            "/storage/emerging_register/2008/09/1223348032_3180_CH_971006OTC網站興櫃個股基本資料--森富.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3574&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3574"
+          ],
+          [
+            9,
+            "4736",
+            "泰博科技",
+            "97/09/26",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/09/1221555444_2960_CH_附件18-01泰博科技個股基本資料NEW.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4736&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=4736"
+          ],
+          [
+            10,
+            "3631",
+            "晟楠科技",
+            "97/09/25",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/09/1223358546_3180_CH_OTC網站興櫃個股基本資料--晟楠公司1.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3631&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3631"
+          ],
+          [
+            11,
+            "3635",
+            "晶量半導體",
+            "97/09/11",
+            "",
+            "/storage/emerging_register/2008/09/1220499233_696_CH_附件18-01晶量半導體股份有限公司-公司概況表-970904(修改後).doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3635&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3635"
+          ],
+          [
+            12,
+            "3634",
+            "正翰科技",
+            "97/09/10",
+            "",
+            "/storage/emerging_register/2008/09/1220343568_836_CH_正翰-OTC網站興櫃個股基本資料.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3634&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3634"
+          ],
+          [
+            13,
+            "3636",
+            "晶越科技",
+            "97/09/05",
+            "",
+            "/storage/emerging_register/2008/08/1219306185_3552_CH_03晶越科技公司概況資料970815.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3636&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3636"
+          ],
+          [
+            14,
+            "6803",
+            "崑鼎投資控股",
+            "97/09/01",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/08/1219285172_3552_CH_18.1OTC網站興櫃個股基本資料-崑鼎.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6803&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=6803"
+          ],
+          [
+            15,
+            "3632",
+            "研勤科技",
+            "97/08/08",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/07/1217492452_3268_CH_附件18-01  研勤科技公司概況資料表970723_NewV.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3632&date=2008",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3634"
+          ],
+          [
+            16,
+            "3633",
+            "云光科技",
+            "97/08/06",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/07/1217297890_344_CH_01OTC 網站興櫃個股基本資料.doc",
+            "www.epoch-optic.com/",
+            "./ipo/detail.html?code=3633&date=2008",
+            "http://www.epoch-optic.com/"
+          ],
+          [
+            17,
+            "3615",
+            "安可光電",
+            "97/07/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/07/1216108442_2548_CH_安可光電個股基本資料.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3615&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3615"
+          ],
+          [
+            18,
+            "3630",
+            "新鉅科技",
+            "97/07/21",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/07/1215763410_560_CH_OTC網站興櫃個股基本資料-新鉅科技.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3630&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3630"
+          ],
+          [
+            19,
+            "8401",
+            "白紗科技",
+            "97/07/17",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/07/1215764918_2616_CH_01OTC網站興櫃個股基本資料.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8401&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=8401"
+          ],
+          [
+            20,
+            "3629",
+            "卓韋光電",
+            "97/06/27",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/06/1222937504_2556_CH_970926OTC網站興櫃個股基本資料--卓韋光電.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3629&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3629"
+          ],
+          [
+            21,
+            "2599",
+            "樂揚建設",
+            "97/06/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/06/1223005621_1616_CH_OTC網站興櫃個股基本資料--2599樂揚公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=2599&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=2599"
+          ],
+          [
+            22,
+            "4134",
+            "台欣生物",
+            "97/06/11",
+            "",
+            "/storage/emerging_register/2008/05/1222917527_2556_CH_OTC 網站興櫃個股基本資料--台欣公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4134&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=4134"
+          ],
+          [
+            23,
+            "4133",
+            "亞諾法生技",
+            "97/05/27",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/05/1222917560_2556_CH_OTC網站興櫃個股基本資料-亞諾法.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4133&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=4133"
+          ],
+          [
+            24,
+            "3597",
+            "映興電子",
+            "97/05/15",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1223256979_3676_CH_OTC網站興櫃個股基本資料-映興公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3597&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3597"
+          ],
+          [
+            25,
+            "3624",
+            "光頡科技",
+            "97/05/15",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/05/1222994861_1616_CH_970919OTC網站興櫃個股基本資料--光頡公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3624&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3624"
+          ],
+          [
+            26,
+            "4734",
+            "國維聯合科技",
+            "97/05/15",
+            "",
+            "/storage/emerging_register/2008/05/1223889957_972_CH_OTC網站興櫃個股基本資料--國維公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4734&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=4734"
+          ],
+          [
+            27,
+            "6024",
+            "群益期貨",
+            "97/05/15",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/05/1222917590_2556_CH_群益期.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6024&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=6024"
+          ],
+          [
+            28,
+            "3625",
+            "西勝國際股份有限公司",
+            "97/04/29",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1223369967_3180_CH_OTC網站興櫃個股基本資料--西勝公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3625&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3625"
+          ],
+          [
+            29,
+            "4911",
+            "德英生物科技",
+            "97/04/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1223887604_972_CH_OTC網站興櫃個股基本資料--德英公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4911&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=4911"
+          ],
+          [
+            30,
+            "3609",
+            "東林科技",
+            "97/04/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1223348134_3180_CH_OTC網站興櫃個股基本資料--東林科技.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3609&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3609"
+          ],
+          [
+            31,
+            "3617",
+            "碩天科技",
+            "97/04/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1222935274_2556_CH_OTC網站興櫃個股基本資料--碩天公司(3617) (2).doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3617&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3617"
+          ],
+          [
+            32,
+            "3612",
+            "富鴻齊科技",
+            "97/04/15",
+            "",
+            "/storage/emerging_register/2008/04/1222995254_1616_CH_OTC網站興櫃個股基本資料--富鴻齊公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3612&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3612"
+          ],
+          [
+            33,
+            "3623",
+            "富晶通科技",
+            "97/04/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/04/1223005867_1616_CH_OTC網站興櫃個股基本資料-970916.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3623&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3623"
+          ],
+          [
+            34,
+            "3622",
+            "洋華光電",
+            "97/03/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/03/1223361629_3180_CH_OTC網站興櫃個股基本資料--洋華公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3622&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3622"
+          ],
+          [
+            35,
+            "3619",
+            "冠輝科技",
+            "97/03/14",
+            "",
+            "/storage/emerging_register/2008/03/1223348404_3180_CH_OTC網站新櫃個股基本資料--冠輝.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3619&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3619"
+          ],
+          [
+            36,
+            "3614",
+            "誠致科技",
+            "97/02/26",
+            "",
+            "/storage/emerging_register/2008/02/1223287506_3180_CH_OTC網站興櫃個股基本資料--誠致科技股份有限公司公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3614&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3614"
+          ],
+          [
+            37,
+            "8059",
+            "凱碩科技",
+            "97/02/12",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1223543388_2364_CH_8059凱碩.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8059&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=8059"
+          ],
+          [
+            38,
+            "1773",
+            "勝一化工",
+            "97/01/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1223346793_3180_CH_1773勝一化工(股)公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1773&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=1773"
+          ],
+          [
+            39,
+            "2719",
+            "燦星旅遊網",
+            "97/01/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1223889963_972_CH_興櫃基本資料燦星.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=2719&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=2719"
+          ],
+          [
+            40,
+            "3607",
+            "谷崧精密工業",
+            "97/01/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1223017965_1616_CH_OTC網站興櫃個股基本資料--3607谷崧.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3607&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3607"
+          ],
+          [
+            41,
+            "3528",
+            "安馳科技",
+            "97/01/25",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1223256947_3676_CH_OTC網站興櫃個股基本資料--安馳科技公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3528&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3528"
+          ],
+          [
+            42,
+            "3606",
+            "特佳光電",
+            "97/01/25",
+            "",
+            "/storage/emerging_register/2008/01/1223005892_1616_CH_OTC網站興櫃個股基本資料--3606特佳光電.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3606&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3606"
+          ],
+          [
+            43,
+            "3587",
+            "閎康科技",
+            "97/01/21",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/01/1222933628_2556_CH_970923-OTC網站興櫃個股基本資料--3587公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3587&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3587"
+          ],
+          [
+            44,
+            "3603",
+            "連營科技",
+            "97/01/09",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2007/12/1223257013_3676_CH_OTC網站興櫃個股基本資料--連營.doc",
+            "www.uc-gn.com",
+            "./ipo/detail.html?code=3603&date=2008",
+            "http://www.uc-gn.com"
+          ],
+          [
+            45,
+            "8029",
+            "久尹",
+            "97/01/09",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2007/12/1223005815_1616_CH_OTC網站興櫃個股基本資料--久尹股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8029&date=2008",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=8029"
+          ]
+        ]
+      }
+    ],
+    "stat": "ok"
+  }
+}

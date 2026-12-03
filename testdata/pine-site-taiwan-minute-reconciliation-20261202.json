@@ -1,0 +1,48 @@
+{
+  "native": {
+    "file": "pine-tv-taiwan-minute-reconciliation-20261202.json",
+    "sha256": "fe8f32cab843984c8419613e15be90be7064e66cbf413fa4c001505db99f079f"
+  },
+  "repeat": {
+    "id": "original-2330-repeat",
+    "source": "original",
+    "symbol": "TWSE_DLY:2330",
+    "downloadName": "pine-logs-TW v6 official stock minutes (1).csv",
+    "downloadedAt": "2026-12-02T10:25:35.388Z",
+    "file": "pine-tv-taiwan-minute-reconciliation-20261202-original-2330-repeat.csv.gz",
+    "sha256": "b7b9168ac4fe34597377f3d687f18231a496466959caa6887b78e874d3e468e4",
+    "csv_sha256": "575bde451866d9bbe5594d0e11911e2938996710962356975e1589ae0708e99e",
+    "rows": 3802,
+    "groups": 60,
+    "intrabar_rows": 3737
+  },
+  "cutoff": "2026-12-02",
+  "inputs": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202-inputs.json.gz",
+    "sha256": "45939f8daa0e4d16cb511dd412b6323ef6e07102d582395e64f9ba460fefd1a1"
+  },
+  "api": {
+    "verified": {
+      "file": "pine-site-taiwan-minute-reconciliation-20261202-api.json.gz",
+      "sha256": "384103fde1d357ea17389b6ec909883bcd3bb78ae448831b5f12be5c036631fb",
+      "response_sha256": "17920cbb3a6fc7740609df4a5269bef1f69c361a6282408101a74987cf03df20"
+    },
+    "without-evidence": {
+      "file": "pine-site-taiwan-minute-reconciliation-20261202-without-evidence-api.json.gz",
+      "sha256": "c2676b50cc7f6473da2df2da53655f2cd6579aa56d3a8da52f2f3fdafe61f793",
+      "response_sha256": "63390577d778d952934bc71559b172da3ad086968676c19134ea602ee655c274"
+    }
+  },
+  "control": "Both HTTP captures use the same site tables in an isolated database. The without-evidence control returns NULL for the independent volume horizon. OHLCV, timestamps, sampled totals and market settings are identical in both inputs.",
+  "dailyFrom": "2026-08-01",
+  "minuteFrom": "2026-08-29",
+  "historyDates": {
+    "original": [
+      "2026-11-02",
+      "2026-11-25"
+    ],
+    "crossMonth": [
+      "2026-11-16"
+    ]
+  }
+}

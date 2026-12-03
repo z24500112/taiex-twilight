@@ -1,0 +1,258 @@
+{
+  "source": "TradingView Supercharts, ChatGPT in-app browser Pine Editor",
+  "cutoff": "2026-11-24",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "probes": [
+    [
+      "poya",
+      "TPEX",
+      "5904"
+    ],
+    [
+      "fubon",
+      "TWSE_DLY",
+      "2881"
+    ],
+    [
+      "cathay",
+      "TWSE_DLY",
+      "2882"
+    ],
+    [
+      "hechang",
+      "TPEX",
+      "6825"
+    ],
+    [
+      "ttm",
+      "TWSE_DLY",
+      "3321"
+    ],
+    [
+      "wen",
+      "TWSE_DLY",
+      "1529"
+    ]
+  ],
+  "chart": "TWSE_DLY:2330",
+  "sources": {
+    "1": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v1.pine",
+      "sha256": "c07e69e895cac91cb56ba0d0eb91f0bb3466bcc03e3fa06d62ca90deca9845f8",
+      "columns": [
+        "poya_base",
+        "poya_volume",
+        "fubon_base",
+        "fubon_volume"
+      ]
+    },
+    "2": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v2.pine",
+      "sha256": "1649488da846a2b126adb4380e7fa0a1f4c14690f7d749cbb4f224a3b7d5a68c",
+      "columns": [
+        "poya_base",
+        "poya_volume",
+        "fubon_base",
+        "fubon_volume"
+      ]
+    },
+    "3": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v3.pine",
+      "sha256": "09a2fc5d8afc525deb989cd166749dfe699f57fdaf9a73df5b636aff9b7e4536",
+      "columns": [
+        "poya_base",
+        "poya_volume",
+        "poya_none_close",
+        "poya_none_volume",
+        "poya_splits_close",
+        "poya_splits_volume",
+        "poya_dividends_close",
+        "poya_dividends_volume",
+        "fubon_base",
+        "fubon_volume",
+        "fubon_none_close",
+        "fubon_none_volume",
+        "fubon_splits_close",
+        "fubon_splits_volume",
+        "fubon_dividends_close",
+        "fubon_dividends_volume"
+      ]
+    },
+    "4": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v4.pine",
+      "sha256": "25aab82407d28d89494d37d24a4a76172b69eacb33394a3732cda751f6e5c775",
+      "columns": [
+        "poya_base",
+        "poya_volume",
+        "poya_none_close",
+        "poya_none_volume",
+        "poya_splits_close",
+        "poya_splits_volume",
+        "poya_dividends_close",
+        "poya_dividends_volume",
+        "fubon_base",
+        "fubon_volume",
+        "fubon_none_close",
+        "fubon_none_volume",
+        "fubon_splits_close",
+        "fubon_splits_volume",
+        "fubon_dividends_close",
+        "fubon_dividends_volume"
+      ]
+    },
+    "5": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v5.pine",
+      "sha256": "6ca4035f8990ac956b6a9a493de09917e3558743b33b3a0250f621dd1b18a73d"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-share-actions-20261124-v6.pine",
+      "sha256": "0d750f6b16b49ad327f73f8af6a9d19f6d428fb0ab1d38a2f6ceeca177dbb087"
+    }
+  },
+  "captures": [
+    {
+      "id": "cross-1W-v1",
+      "program": 1,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 1,
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v1.csv.gz",
+      "csv_sha256": "2f86bab061f0b1dd2c006b90e2a17304adf97cf8336938684d86bbf095fd4685",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "cross-1W-v2",
+      "program": 2,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 2,
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v2.csv.gz",
+      "csv_sha256": "2f86bab061f0b1dd2c006b90e2a17304adf97cf8336938684d86bbf095fd4685",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "cross-1W-v3",
+      "program": 3,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 3,
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v3.csv.gz",
+      "csv_sha256": "d2dfa28e17f67105f7ec09cc12328f1268d2a739013c69bf6ec9f7cbb13de726",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "cross-1W-v4",
+      "program": 4,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 4,
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v4.csv.gz",
+      "csv_sha256": "d2dfa28e17f67105f7ec09cc12328f1268d2a739013c69bf6ec9f7cbb13de726",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "cross-1D-v5",
+      "program": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 5,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1D-v5.csv.gz",
+      "csv_sha256": "dd8f6fae094e6c0ae2321e092fd51fcfb9625619f6319596d26f443d49dc1476",
+      "rows": 602,
+      "first": 1717376400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "cross-1W-v5",
+      "program": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 5,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v5.csv.gz",
+      "csv_sha256": "0a7b0fc51efa0bb2b11d002cbedea68a9a53a840ee9f32cbc8a6d49e13b603ef",
+      "rows": 127,
+      "first": 1717376400000,
+      "last": 1794790800000
+    },
+    {
+      "id": "cross-1D-v6",
+      "program": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 6,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1D-v6.csv.gz",
+      "csv_sha256": "884b2cf76feead1176b488660c2962f0d5a4d683647dc01d6b094860cccbb22f",
+      "rows": 602,
+      "first": 1717376400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "cross-1W-v6",
+      "program": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 6,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1W-v6.csv.gz",
+      "csv_sha256": "546cc5003c79fae6bb4f88c1fa761206b786594b293baf8e6841340cae674c45",
+      "rows": 127,
+      "first": 1717376400000,
+      "last": 1794790800000
+    },
+    {
+      "id": "cross-1M-v6",
+      "program": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "version": 6,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-1M-v6.csv.gz",
+      "csv_sha256": "cef9d89570291be1eb223c4caec7b5af7d8051ad9ae8d4685c9841d7efe5d6dc",
+      "rows": 29,
+      "first": 1717376400000,
+      "last": 1790816400000
+    },
+    {
+      "id": "cross-60-v6",
+      "program": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "version": 6,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-cross-60-v6.csv.gz",
+      "csv_sha256": "e256ea7eedc579c6b60efb21a85fb57aeca5619c4e8f4d1fd080e7a8067457d4",
+      "rows": 3010,
+      "first": 1717376400000,
+      "last": 1795496400000
+    },
+    {
+      "id": "self-1D-v6",
+      "program": 6,
+      "symbol": "TPEX:5904",
+      "timeframe": "1D",
+      "version": 6,
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-share-actions-20261124-self-1D-v6.csv.gz",
+      "csv_sha256": "0dea9840e5294a368756cd56f387d21696dd9564231c45bbde576a734189b780",
+      "rows": 595,
+      "first": 1717376400000,
+      "last": 1795482000000
+    }
+  ]
+}

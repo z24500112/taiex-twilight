@@ -1,0 +1,1149 @@
+{
+  "capture_sha256": "14c1f0beb8c7aaba7efcc4eac311a176ad1050b318662261286ded799adab767",
+  "site_sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05",
+  "library_sha256": "b214b53ac29a7d732d9da4b5deee0ee3ab0a678163e8254095b60fda01b15a7e",
+  "ta14_sha256": "6f92f49c988fe037403611d988c8e8ca84bbe8fde74bde2fa52ffdc4abae5180",
+  "ta14_capture_sha256": "96f8379d24a197bcc30d25c78bf8b62f8d9bb3eeea0a95cca3b3cbd3df4904d1",
+  "cases": [
+    {
+      "program": "v6",
+      "timeframe": "1D",
+      "rows": 64,
+      "matching": 63,
+      "firstDifference": {
+        "native": {
+          "time": 1795741200000,
+          "open": 2145,
+          "high": 2180,
+          "low": 2135,
+          "close": 2180,
+          "closeTime": 1795757100000,
+          "volume": 39065491
+        },
+        "site": null
+      },
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 61,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1788224400000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 15,
+            "firstValid": 1788224400000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1788138000000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 25,
+            "firstValid": 1787706000000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 567,
+          "missing": 61,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1788224400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 15,
+            "firstValid": 1788224400000,
+            "lastValid": 1795568400000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1788138000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 25,
+            "firstValid": 1787706000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      }
+    },
+    {
+      "program": "v5",
+      "timeframe": "1D",
+      "rows": 64,
+      "matching": 63,
+      "firstDifference": {
+        "native": {
+          "time": 1795741200000,
+          "open": 2145,
+          "high": 2180,
+          "low": 2135,
+          "close": 2180,
+          "closeTime": 1795757100000,
+          "volume": 39065491
+        },
+        "site": null
+      },
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 61,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1787619600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1788224400000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 15,
+            "firstValid": 1788224400000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1788138000000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 25,
+            "firstValid": 1787706000000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 567,
+          "missing": 61,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1787619600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1788224400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 15,
+            "firstValid": 1788224400000,
+            "lastValid": 1795568400000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1788138000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 63,
+            "differences": 0,
+            "missing": 25,
+            "firstValid": 1787706000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      }
+    },
+    {
+      "program": "v5",
+      "timeframe": "30",
+      "rows": 64,
+      "matching": 11,
+      "firstDifference": {
+        "native": {
+          "time": 1795138200000,
+          "open": 2045,
+          "high": 2050,
+          "low": 2000,
+          "close": 2005,
+          "closeTime": 1795140000000,
+          "volume": 9973000
+        },
+        "site": {
+          "time": 1795138200000,
+          "closeTime": 1795140000000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "open": 2045,
+          "high": 2050,
+          "low": 2000,
+          "close": 2005,
+          "volume": 9975000
+        }
+      },
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 111,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 57,
+            "firstValid": 1794978000000,
+            "lastValid": 1795402800000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1795057200000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 19,
+            "firstValid": 1795395600000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 17,
+            "firstValid": 1795050000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 99,
+          "missing": 31,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 9,
+            "firstValid": 1794978000000,
+            "lastValid": 1795050000000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795050000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      }
+    },
+    {
+      "program": "v6",
+      "timeframe": "30",
+      "rows": 64,
+      "matching": 11,
+      "firstDifference": {
+        "native": {
+          "time": 1795138200000,
+          "open": 2045,
+          "high": 2050,
+          "low": 2000,
+          "close": 2005,
+          "closeTime": 1795140000000,
+          "volume": 9973000
+        },
+        "site": {
+          "time": 1795138200000,
+          "closeTime": 1795140000000,
+          "forming": false,
+          "missing": false,
+          "gapBefore": false,
+          "open": 2045,
+          "high": 2050,
+          "low": 2000,
+          "close": 2005,
+          "volume": 9975000
+        }
+      },
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 576,
+          "missing": 111,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 57,
+            "firstValid": 1794978000000,
+            "lastValid": 1795402800000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1795057200000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 19,
+            "firstValid": 1795395600000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 64,
+            "differences": 0,
+            "missing": 17,
+            "firstValid": 1795050000000,
+            "lastValid": 1795755600000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 99,
+          "missing": 31,
+          "differences": 0
+        },
+        "checks": {
+          "RV3 CloseTime": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 Index": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 InputVolume": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 Sum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794978000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 MissingSum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 9,
+            "firstValid": 1794978000000,
+            "lastValid": 1795050000000,
+            "maxError": 0
+          },
+          "RV3 AnchorSum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 AnchorPoint": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 1795057200000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "RV3 WeeklySum": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "RV3 DailyPoint": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795050000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "reads": [
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "library",
+            "TradingView",
+            "RelativeValue",
+            3
+          ],
+          [
+            "calendar",
+            2026
+          ]
+        ]
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "diagnostic": {
+    "status": "diagnostic",
+    "prepared": true,
+    "message": "Cannot call `last()` if array is empty.",
+    "native": {
+      "program": "v6-first-reset",
+      "timeframe": "1D",
+      "phase": "runtime",
+      "code": "RE10108",
+      "message": "Error on bar 0: Cannot call `last()` if array is empty.",
+      "stack": [
+        "rv.calcAverageByTime():56",
+        "rv.averageAtTime():105",
+        "#main():12"
+      ]
+    },
+    "matchedFirstBarAndMessage": true,
+    "matchedNativeStackAndCode": false
+  },
+  "ta14Daily": {
+    "program": "pine-tv-taiwan-ta14-readout-20261127.pine",
+    "timeframe": "1D",
+    "rows": 64,
+    "matching": 63,
+    "firstDifference": {
+      "native": {
+        "time": 1795741200000,
+        "open": 2145,
+        "high": 2180,
+        "low": 2135,
+        "close": 2180,
+        "closeTime": 1795757100000,
+        "volume": 39065491
+      },
+      "site": null
+    },
+    "native": {
+      "status": "model",
+      "totals": {
+        "compared": 512,
+        "missing": 11,
+        "differences": 0
+      },
+      "checks": {
+        "T14 End": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 Index": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 InputVolume": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 DynamicEMA": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 Mid": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1787878800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 WeeklyVolume": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 Average": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1788138000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "T14 Ratio": {
+          "compared": 64,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1788138000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "calendar",
+          2026
+        ]
+      ]
+    },
+    "site": {
+      "status": "model",
+      "totals": {
+        "compared": 504,
+        "missing": 11,
+        "differences": 0
+      },
+      "checks": {
+        "T14 End": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 Index": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 InputVolume": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 DynamicEMA": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 Mid": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1787878800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 WeeklyVolume": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1787619600000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 Average": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1788138000000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "T14 Ratio": {
+          "compared": 63,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1788138000000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "calendar",
+          2026
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+//@version=5
+indicator("Pine Taiwan Scope Alias 5", precision=8)
+sourceLine = close - open
+readExternal(src, depth) => sourceLine[depth] * 16 + src
+readArgument(src, depth) => src[depth] * 16 + src
+readDirect(src, depth, enabled) => enabled ? sourceLine[depth] * 16 + src : na
+readWrapped(src, depth) => readExternal(src, depth)
+readConditional(src, depth, enabled) => enabled ? readExternal(src, depth) : na
+readBoth(src, depth) => sourceLine[depth] * 16 + src[depth]
+enabled = time >= 1756429200000 and dayofmonth % 3 != 0
+depth = 1 + dayofmonth % 3
+plot(enabled ? readExternal(sourceLine, depth) : na, "SAExternal")
+plot(enabled ? readArgument(sourceLine, depth) : na, "SAArgument")
+plot(enabled ? readExternal(sourceLine + 0.125, depth) : na, "SADifferent")
+plot(enabled ? readWrapped(sourceLine, depth) : na, "SAWrapped")
+plot(readDirect(sourceLine, depth, enabled), "SADirect")
+plot(readConditional(sourceLine, depth, enabled), "SAConditional")
+plot(enabled ? readBoth(sourceLine, depth) : na, "SABoth")
+forced = if enabled
+    readExternal(sourceLine, depth)
+else
+    -99999.0
+plot(forced, "SAIf")
+plot(enabled ? readExternal(depth=depth, src=sourceLine) : na, "SANamed")

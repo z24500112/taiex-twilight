@@ -1,0 +1,2649 @@
+{
+  "fixture": "pine-tv-taiwan-stock-sizes-20261127.json",
+  "fixture_sha256": "33a2325ab57df2e4b3209ad91f21d4dce3b4f9c0df81b28bc5203e6384565bb1",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "bars": 300,
+  "cases": [
+    {
+      "version": 1,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v1.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 2,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v2.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 3,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v3.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 4,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 5,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 6,
+      "group": "sizeConstants",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Size clock shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {},
+        "labelCount": 0,
+        "expectedLabelCount": 0
+      }
+    },
+    {
+      "version": 6,
+      "group": "compactArrows",
+      "program": "pine-tv-taiwan-stock-sizes-20261127-compact-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Tiny up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "Tiny down": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 600,
+        "expectedLabelCount": 600
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Tiny up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "Tiny down": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 600,
+        "expectedLabelCount": 600
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-1.png",
+          "slotPixels": 31.157894736842106,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-2.png",
+          "slotPixels": 38.125,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 322,
+                "differences": 0
+              }
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-3.png",
+          "slotPixels": 46.53846153846154,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 434,
+                "differences": 0
+              }
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-4.png",
+          "slotPixels": 56.9,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 31,
+              "actualHeight": 12,
+              "actualWidth": 31,
+              "matchingScanlines": 12,
+              "outlineMatched": true,
+              "coverage": {
+                "compared": 518,
+                "differences": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true,
+  "renderer": {
+    "src/pine-marker-geometry.ts": "3c522130c2f46d15701c95a3e1ae9b763e30674c52dc82e9c807f6d2bd470a4a",
+    "pine-vela-build.ts": "6bd184e186bc4d8b42b5c2c565cabe09950e97082bf2920bfdb66d39758d57de"
+  },
+  "seriesAndMarkersMatched": true,
+  "outlines": {
+    "samples": 124,
+    "matched": 124
+  },
+  "coverage": {
+    "compared": 47376,
+    "differences": 0
+  }
+}

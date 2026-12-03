@@ -1,0 +1,181 @@
+{
+  "chart": "TradingView Supercharts",
+  "method": "Pine Editor with Data Window",
+  "captured": "2026-11-25",
+  "window": [
+    "2026-10-07",
+    "2026-10-22"
+  ],
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "settings": {
+    "Window": 3,
+    "Source": "high"
+  },
+  "closedThrough": "2026-11-24",
+  "fields": {
+    "chart": [
+      "time",
+      "closeTime",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ]
+  },
+  "site": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "dailyHistory": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "capture": "2330-1D-v6"
+  },
+  "higherHistory": {
+    "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+    "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "sources": {
+    "v1": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v1.pine",
+      "sha256": "ef6eafb0aea964242f53641aa94930180f4249e3d3ac4fb3b5f77f025b280567"
+    },
+    "v2": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v2.pine",
+      "sha256": "cb50aabe0e87b81cfc05821bb56b1914d3aadfa184bf5f68eea8bb8cdf803128"
+    },
+    "v3": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v3.pine",
+      "sha256": "2554883583354b405f0ae1474513af61ef45cbe0d60778dd046a9c969ff0c1c3"
+    },
+    "v4": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v4.pine",
+      "sha256": "a9507f378ec8e80c7e6c83a6ffae31f5a25fb1cbfba092a85503005385f51ffd"
+    },
+    "v5": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v5.pine",
+      "sha256": "e58f51d0d8b0f025116a5189d2abbd239dfa2f565f613d8259b5e9c3ddddcf2d"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v6.pine",
+      "sha256": "b3ec019798566471c33d8f8fb5876bc0a90db81813f7862195a28f8182a90de2"
+    },
+    "v4-stateful": {
+      "file": "pine-tv-taiwan-request-expressions-20261125-v4-stateful.pine",
+      "sha256": "51e57a7e414e09ee68b0d53a5b0257aa855bf97649f0cd747b4f5866efb65677"
+    }
+  },
+  "raw": {
+    "file": "pine-tv-taiwan-request-expressions-20261125-data-window.json.gz",
+    "sha256": "41b5f1e78d25e2e4ceba8b1d32ce9830a6e038842de096f4c48d6cf756f9e80a",
+    "raw_sha256": "a9465b7da2e46ac8afdf19df53a0fa56af2d0bbfd7364fd3a097489020a534f8"
+  },
+  "reference": [
+    {
+      "symbol": "TPEX:6488",
+      "timeframe": "1M"
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W"
+    }
+  ],
+  "captures": [
+    {
+      "id": "v1",
+      "version": 1,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "c31bf83b"
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "281c89c2"
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "41d835c7"
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "4f4f3ee8"
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "11557401"
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "93139ea2"
+    },
+    {
+      "id": "v4-stateful",
+      "version": 4,
+      "rows": 11,
+      "first": "Wed 07 Oct '26",
+      "last": "Thu 22 Oct '26",
+      "fnv32": "744a5b44"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v2-mutable",
+      "version": 2,
+      "line": 6,
+      "column": 1,
+      "message": "Cannot use mutable variable as an argument for security function!",
+      "program": {
+        "file": "pine-tv-taiwan-request-expressions-20261125-v2-mutable.pine",
+        "sha256": "ffefe3948f4edf3ee673105dc1b3b1c0bef13553584e0fcf3eb313e18cfe2872"
+      }
+    },
+    {
+      "id": "v3-mutable",
+      "version": 3,
+      "line": 5,
+      "column": 1,
+      "message": "Cannot use mutable variable as an argument for security function!",
+      "program": {
+        "file": "pine-tv-taiwan-request-expressions-20261125-v3-mutable.pine",
+        "sha256": "7075f75c62fcc27cdb3268e591d94844a365bfa846d17be1bd7ebd95021a142b"
+      }
+    },
+    {
+      "id": "v4-mutable",
+      "version": 4,
+      "line": 5,
+      "column": 1,
+      "message": "Cannot use a mutable variable as an argument of the security function.",
+      "program": {
+        "file": "pine-tv-taiwan-request-expressions-20261125-v4-mutable.pine",
+        "sha256": "7145a7531932d0e5f7c43ed981eb32800a67d30fa0b6e9e72c7ea193914780e1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color before", precision=8)
+tone = color.red
+if close > open
+    tone := color.lime
+plot(close, "PCR_before", color=tone)
+plot(tone == color.lime ? close : open, "PCR_before_state")

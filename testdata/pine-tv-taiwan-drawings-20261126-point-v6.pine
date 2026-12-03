@@ -1,0 +1,63 @@
+//@version=6
+indicator("Pine Taiwan Chart Point 6", overlay=true, precision=10, max_lines_count=12, max_boxes_count=12, max_labels_count=12, scale=scale.none)
+active = time >= 1759712400000 and time <= 1795136400000
+var line indexed = na
+var line timed = na
+var box area = na
+var label note = na
+var float pointA = na
+var float pointD = na
+var float pointCopy = na
+var int noTime = na
+var int noIndex = na
+var int stampNow = na
+var int indexNow = na
+if active
+    a = chart.point.from_index(bar_index - 1, low[1])
+    b = chart.point.now(high)
+    c = chart.point.from_time(time[2], high[2])
+    d = chart.point.new(time, bar_index, close)
+    e = chart.point.copy(d)
+    if na(indexed)
+        indexed := line.new(a, b, color=color.purple, width=2)
+        timed := line.new(c, d, xloc=xloc.bar_time, color=color.orange)
+        area := box.new(b, d, border_color=color.teal, bgcolor=color.new(color.teal, 80))
+        note := label.new(d, "Close point", xloc=xloc.bar_time, color=color.teal)
+    indexed.set_first_point(a)
+    indexed.set_second_point(b)
+    timed.set_first_point(c)
+    timed.set_second_point(d)
+    area.set_top_left_point(chart.point.from_index(bar_index - 2, high + 15))
+    area.set_bottom_right_point(chart.point.from_index(bar_index + 1, low - 15))
+    note.set_point(e)
+    a.price := high + 123
+    d.price := low - 123
+    pointA := a.price
+    pointD := d.price
+    pointCopy := e.price
+    noTime := a.time
+    noIndex := c.index
+    stampNow := b.time
+    indexNow := b.index - bar_index
+plot(active ? (time) : na, "DPClock", color=na)
+plot(active ? (indexed.get_x1() - bar_index) : na, "DPIndexLeft", color=na)
+plot(active ? (indexed.get_x2() - bar_index) : na, "DPIndexRight", color=na)
+plot(active ? (indexed.get_y1()) : na, "DPIndexY1", color=na)
+plot(active ? (indexed.get_y2()) : na, "DPIndexY2", color=na)
+plot(active ? (timed.get_x1()) : na, "DPTimeLeft", color=na)
+plot(active ? (timed.get_x2()) : na, "DPTimeRight", color=na)
+plot(active ? (timed.get_y1()) : na, "DPTimeY1", color=na)
+plot(active ? (timed.get_y2()) : na, "DPTimeY2", color=na)
+plot(active ? (area.get_left() - bar_index) : na, "DPBoxLeft", color=na)
+plot(active ? (area.get_right() - bar_index) : na, "DPBoxRight", color=na)
+plot(active ? (area.get_top()) : na, "DPBoxTop", color=na)
+plot(active ? (area.get_bottom()) : na, "DPBoxBottom", color=na)
+plot(active ? (note.get_x()) : na, "DPLabelX", color=na)
+plot(active ? (note.get_y()) : na, "DPLabelY", color=na)
+plot(active ? (pointA) : na, "DPPointA", color=na)
+plot(active ? (pointD) : na, "DPPointD", color=na)
+plot(active ? (pointCopy) : na, "DPCopy", color=na)
+plot(active ? (noTime) : na, "DPIndexNoTime", color=na)
+plot(active ? (noIndex) : na, "DPTimeNoIndex", color=na)
+plot(active ? (stampNow) : na, "DPNowTime", color=na)
+plot(active ? (indexNow) : na, "DPNowIndex", color=na)

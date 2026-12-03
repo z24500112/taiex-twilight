@@ -1,0 +1,47 @@
+{
+  "version": 6,
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "through": "2026-11-27",
+  "marketClosed": true,
+  "frames": [
+    "1",
+    "5",
+    "10",
+    "15",
+    "30",
+    "60"
+  ],
+  "symbols": [
+    "TPEX:6488",
+    "TWSE_DLY:0050"
+  ],
+  "parent": {
+    "file": "pine-tv-taiwan-regular-minutes-20261129.json",
+    "sha256": "8e6d06612363bb03a8de57af5fcbed8b864df9dfd209d49fe63a3c588a8ad829"
+  },
+  "dates": [
+    "2026-11-02",
+    "2026-11-25"
+  ],
+  "source": {
+    "file": "pine-tv-taiwan-regular-minutes-20261129-lookback.pine",
+    "sha256": "40e47e08cec640e4bf2946f189845a61f1279bd842fb88855670af8b3cf45688"
+  },
+  "capture": {
+    "id": "2330-lookback",
+    "symbol": "TWSE_DLY:2330",
+    "downloadName": "pine-logs-TW v6 minute lookback inputs.csv",
+    "downloadedAt": "2026-11-29T05:57:15.300Z",
+    "file": "pine-tv-taiwan-regular-minutes-20261129-lookback-2330.csv.gz",
+    "sha256": "cbd906921619802e1d3ce06c170334a65350a0d694a96fe9afb791a58f099b54",
+    "csv_sha256": "88cabd20a1e242178049a47ac6baedb77e6164b5657e4bb7459387694df766c3",
+    "rows": 1523,
+    "groups": 24,
+    "intrabar_rows": 1497
+  }
+}

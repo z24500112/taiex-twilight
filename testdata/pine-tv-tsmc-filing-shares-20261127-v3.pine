@@ -1,0 +1,3 @@
+//@version=3
+study("TW filing availability v3")
+plot(financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FQ"))

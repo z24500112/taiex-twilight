@@ -1,0 +1,747 @@
+{
+  "layout": "Pine 相容性驗證",
+  "observed": "2026-11-27",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "cutoff": "2026-11-26",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "captures": [
+    {
+      "kind": "account",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v6.pine",
+      "source_sha256": "725f6c652c2719fad5be1af846682dd9f096310de013830c24632087f7f3eb6a",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (140).csv",
+      "packed_sha256": "fc1dec0c6779b38803bf33a4b0e02fb7907f57119a416bd79653f495808c4c30",
+      "csv_sha256": "3242f52f18f59fadc89d326e4f3bcfad04a64e365637fcbfc5f9e6d75d375d48",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v6-trades.csv.gz",
+        "original": "TW_account_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      }
+    },
+    {
+      "kind": "account",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v5.pine",
+      "source_sha256": "27904855be270b83cb4c28c5b7e6d1c1986aad04721bf2e86d657c411c9fc1bc",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (141).csv",
+      "packed_sha256": "fc1dec0c6779b38803bf33a4b0e02fb7907f57119a416bd79653f495808c4c30",
+      "csv_sha256": "3242f52f18f59fadc89d326e4f3bcfad04a64e365637fcbfc5f9e6d75d375d48",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v5-trades.csv.gz",
+        "original": "TW_account_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      }
+    },
+    {
+      "kind": "account",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v4.pine",
+      "source_sha256": "bc6e0337dfacf613c9c6d4655ad53ab24a46200f6ad8a5be57b3e1168e593e03",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (143).csv",
+      "packed_sha256": "fc1dec0c6779b38803bf33a4b0e02fb7907f57119a416bd79653f495808c4c30",
+      "csv_sha256": "3242f52f18f59fadc89d326e4f3bcfad04a64e365637fcbfc5f9e6d75d375d48",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v4-trades.csv.gz",
+        "original": "TW_account_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      },
+      "repeat": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v4-first.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (142).csv",
+        "packed_sha256": "fc1dec0c6779b38803bf33a4b0e02fb7907f57119a416bd79653f495808c4c30",
+        "csv_sha256": "3242f52f18f59fadc89d326e4f3bcfad04a64e365637fcbfc5f9e6d75d375d48"
+      }
+    },
+    {
+      "kind": "account",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v3.pine",
+      "source_sha256": "7b5ca50a69204911fdfc5163b9212c9687f1ba88d106ecfd844e41327f091042",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (144).csv",
+      "packed_sha256": "679abac07d697dd1e3fe6948fddf34cee8e58baa0f7933ed93f150660fc54b2a",
+      "csv_sha256": "38b417830e6322ede2c15e67924942cbe16c4ef5203788b6c205b161045c8d18",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v3-trades.csv.gz",
+        "original": "TW_account_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      }
+    },
+    {
+      "kind": "account",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v2.pine",
+      "source_sha256": "b604866654b91620b76a6dd26266d4d679d10846cef3cd581fd96f1bf5c60d22",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (145).csv",
+      "packed_sha256": "679abac07d697dd1e3fe6948fddf34cee8e58baa0f7933ed93f150660fc54b2a",
+      "csv_sha256": "38b417830e6322ede2c15e67924942cbe16c4ef5203788b6c205b161045c8d18",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v2-trades.csv.gz",
+        "original": "TW_account_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      }
+    },
+    {
+      "kind": "account",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v1.pine",
+      "source_sha256": "d8ef37e9534b29952f91062db6cd34688bb912b6ddfd65bf4d2337ecb77c9fee",
+      "file": "pine-tv-taiwan-strategy-account-20261127-account-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (146).csv",
+      "packed_sha256": "679abac07d697dd1e3fe6948fddf34cee8e58baa0f7933ed93f150660fc54b2a",
+      "csv_sha256": "38b417830e6322ede2c15e67924942cbe16c4ef5203788b6c205b161045c8d18",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_initial_capital",
+        "S_equity",
+        "S_openprofit",
+        "S_netprofit",
+        "S_grossprofit",
+        "S_grossloss",
+        "S_opentrades",
+        "S_closedtrades",
+        "S_wintrades",
+        "S_losstrades",
+        "S_eventrades"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-account-v1-trades.csv.gz",
+        "original": "TW_account_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "081c04f48abb2b62dc4487e37f351f5d033df2773b51b64ac9a7a5cf32d3d6d5",
+        "csv_sha256": "bd0bb6bd27e4d923d9e1b1854ae6d8af3856f9cc7984ff444e5027bbedee4e9e"
+      }
+    },
+    {
+      "kind": "returns",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-account-20261127-returns-v6.pine",
+      "source_sha256": "62c61fb00e280124422f9cdc78c87ac0585953c1d9c55831c9b9582fa4c8cf7a",
+      "file": "pine-tv-taiwan-strategy-account-20261127-returns-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (147).csv",
+      "packed_sha256": "e06fe42a7f470733c2414105c2f66d50c0a435db605bf476093f54e94c15c613",
+      "csv_sha256": "9c5d0b5115fdca49da3fa670f1aaaea073b2444c279ae236e4247c216f601cb4",
+      "columns": [
+        "End",
+        "Shares",
+        "S_avg_trade",
+        "S_avg_trade_percent",
+        "S_avg_winning_trade",
+        "S_avg_winning_trade_percent",
+        "S_avg_losing_trade",
+        "S_avg_losing_trade_percent",
+        "S_netprofit_percent",
+        "S_openprofit_percent",
+        "S_grossprofit_percent",
+        "S_grossloss_percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-returns-v6-trades.csv.gz",
+        "original": "TW_returns_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "982c3f4d84f5c07a42b3795608340b50d6655bfcaec8de95f922d3b7cf6b7b39",
+        "csv_sha256": "822171a65737deaea62cbd0e98ffbf525c59d920b11a587cf1baafb5fadf134a"
+      }
+    },
+    {
+      "kind": "returns",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-account-20261127-returns-v5.pine",
+      "source_sha256": "f77940b3c5e92eb7a525f9d0875e1ccc52edcfd925cae7825d0ccd2b76bf2d8b",
+      "file": "pine-tv-taiwan-strategy-account-20261127-returns-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (148).csv",
+      "packed_sha256": "e06fe42a7f470733c2414105c2f66d50c0a435db605bf476093f54e94c15c613",
+      "csv_sha256": "9c5d0b5115fdca49da3fa670f1aaaea073b2444c279ae236e4247c216f601cb4",
+      "columns": [
+        "End",
+        "Shares",
+        "S_avg_trade",
+        "S_avg_trade_percent",
+        "S_avg_winning_trade",
+        "S_avg_winning_trade_percent",
+        "S_avg_losing_trade",
+        "S_avg_losing_trade_percent",
+        "S_netprofit_percent",
+        "S_openprofit_percent",
+        "S_grossprofit_percent",
+        "S_grossloss_percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-account-20261127-returns-v5-trades.csv.gz",
+        "original": "TW_returns_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "982c3f4d84f5c07a42b3795608340b50d6655bfcaec8de95f922d3b7cf6b7b39",
+        "csv_sha256": "822171a65737deaea62cbd0e98ffbf525c59d920b11a587cf1baafb5fadf134a"
+      }
+    }
+  ],
+  "diagnostic": {
+    "version": 4,
+    "program": "pine-tv-taiwan-strategy-account-20261127-returns-v4.pine",
+    "source_sha256": "7c06e11e416f1131c8e1d8e156ba51b78b18b51d430c0c61492af592c43679fc",
+    "errors": [
+      {
+        "line": 12,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_trade';"
+      },
+      {
+        "line": 13,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_trade_percent';"
+      },
+      {
+        "line": 14,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_winning_trade';"
+      },
+      {
+        "line": 15,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_winning_trade_percent';"
+      },
+      {
+        "line": 16,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_losing_trade';"
+      },
+      {
+        "line": 17,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.avg_losing_trade_percent';"
+      },
+      {
+        "line": 18,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.netprofit_percent';"
+      },
+      {
+        "line": 19,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.openprofit_percent';"
+      },
+      {
+        "line": 20,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.grossprofit_percent';"
+      },
+      {
+        "line": 21,
+        "column": 1,
+        "message": "Undeclared identifier 'strategy.grossloss_percent'"
+      }
+    ]
+  },
+  "field_diagnostics": [
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_trade.pine",
+      "source_sha256": "4a36897e6ccf1f7e10bf946a9f74bc16e4fcbbbf08d439071c27d86f541536e1",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_trade'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_trade_percent.pine",
+      "source_sha256": "bfcb0f5f94a9c0f6721f5d986ddf4f13da90caaac5c2ade103092e05fdc78c7e",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_trade_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_winning_trade.pine",
+      "source_sha256": "36b058f058b858a35d2e1054b20384fa9d0808374257f379f1f1b36f0e544cbb",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_winning_trade'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_winning_trade_percent.pine",
+      "source_sha256": "897e5f98a5fbd8e4d2ee959b6ef223635b99ad9444a9fcdab9e043957c7cb77f",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_winning_trade_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_losing_trade.pine",
+      "source_sha256": "61bfa22b97d1e9d9c7f5da0ccb7a7544b3db9d60d162b08cd06e9313c8f66989",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_losing_trade'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_losing_trade_percent.pine",
+      "source_sha256": "ffaf27faebcca65a74c88b38dad73993ecdcbcf1462ec39eb646dfb3a6225201",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.avg_losing_trade_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-netprofit_percent.pine",
+      "source_sha256": "d39205efc0e1ae5475a0ca8400e8d464dee0f6c26866ab933b583dd7e62f049c",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.netprofit_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-openprofit_percent.pine",
+      "source_sha256": "387c8fcda3a6ee6b08fcd764234f090e90763fc226dc6adf3fbf6e7557cd3a82",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.openprofit_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-grossprofit_percent.pine",
+      "source_sha256": "a4c4b01922bfb5dbfea88b62d61337a46ca40552871b1b061d9af413c53cb1ec",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.grossprofit_percent'"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-grossloss_percent.pine",
+      "source_sha256": "3ecbd439ef8626d68ed5005a4d92e10fd8242d24d7ea18275d453828d1964d34",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier 'strategy.grossloss_percent'"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-avg_trade.pine",
+      "source_sha256": "f13ce927fe73000c25253e51198e84945776a549d690bfeb4f79555c49c83572",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade`"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-grossloss_percent.pine",
+      "source_sha256": "a201d17569b34c4665b172617a4a406ac7e0552d7d56920584107dd71b2ca61a",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-avg_trade.pine",
+      "source_sha256": "d88f14163b0cd9af26c97e8bdaa94fb94e58fa3d69371b51b199c6a8eefa1d47",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_trade`"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-avg_trade.pine",
+      "source_sha256": "57e7c75fab2b482efe888b61eb95297f1ed70a08ee11c7757075e8cb0675d538",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade`"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-grossloss_percent.pine",
+      "source_sha256": "e6d040dac0a96e8151860c5e4407f2abc78ec6fd30a96f86a77107553c9309a3",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-grossloss_percent.pine",
+      "source_sha256": "fe2b2426af8254e9c55732d94a7535a5043bee5c8256a9ed0f3defe75227e28c",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-fields.pine",
+      "source_sha256": "c84ad84ad58aa315d5e364694d976d3207c02ef4ca3ec90df9619e239f993fa4",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade`;"
+        },
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade_percent`;"
+        },
+        {
+          "line": 5,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_winning_trade`;"
+        },
+        {
+          "line": 6,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_winning_trade_percent`;"
+        },
+        {
+          "line": 7,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_losing_trade`;"
+        },
+        {
+          "line": 8,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_losing_trade_percent`;"
+        },
+        {
+          "line": 9,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.netprofit_percent`;"
+        },
+        {
+          "line": 10,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.openprofit_percent`;"
+        },
+        {
+          "line": 11,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossprofit_percent`;"
+        },
+        {
+          "line": 12,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-fields.pine",
+      "source_sha256": "28497d37186edf1d02433764a4c8b58d4f6158952d0ccba5e9a38a135338666b",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade`;"
+        },
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_trade_percent`;"
+        },
+        {
+          "line": 5,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_winning_trade`;"
+        },
+        {
+          "line": 6,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_winning_trade_percent`;"
+        },
+        {
+          "line": 7,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_losing_trade`;"
+        },
+        {
+          "line": 8,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.avg_losing_trade_percent`;"
+        },
+        {
+          "line": 9,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.netprofit_percent`;"
+        },
+        {
+          "line": 10,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.openprofit_percent`;"
+        },
+        {
+          "line": 11,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossprofit_percent`;"
+        },
+        {
+          "line": 12,
+          "column": 1,
+          "message": "Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-fields.pine",
+      "source_sha256": "c6fc0e3e745a7e4d29ddb5aade3bc00ef192cc0c443f4336f12930e681dbf723",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_trade`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_trade_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_winning_trade`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_winning_trade_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_losing_trade`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.avg_losing_trade_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.netprofit_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.openprofit_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.grossprofit_percent`;"
+        },
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Undeclared identifier `strategy.grossloss_percent`"
+        }
+      ]
+    }
+  ]
+}

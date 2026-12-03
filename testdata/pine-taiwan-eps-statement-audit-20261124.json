@@ -1,0 +1,71 @@
+{
+  "units": ["thousand TWD", "thousand shares", "TWD per share"],
+  "reports": [
+    {
+      "ticker": "TWSE_DLY:2317",
+      "period": "2024-06-30",
+      "source": "https://image.honhai.com/upload/202508/financy_by_quarterly/2025Q2_consolidared_report(c)_20250814_9796.pdf",
+      "pdf_page": 82,
+      "earnings_thousands_twd": 35045393,
+      "basic_weighted_shares_thousands": 13861508,
+      "diluted_weighted_shares_thousands": 14012650,
+      "basic_reported": 2.53,
+      "diluted_reported": 2.50
+    },
+    {
+      "ticker": "TWSE_DLY:2317",
+      "period": "2025-06-30",
+      "source": "https://image.honhai.com/upload/202608/financy_by_quarterly/2026Q2_consolidared_report(c)_20260814_6992.pdf",
+      "pdf_page": 81,
+      "earnings_thousands_twd": 44360558,
+      "basic_weighted_shares_thousands": 13890231,
+      "diluted_weighted_shares_thousands": 14033686,
+      "basic_reported": 3.19,
+      "diluted_reported": 3.16
+    },
+    {
+      "ticker": "TWSE_DLY:2317",
+      "period": "2026-03-31",
+      "source": "https://image.honhai.com/upload/202605/financy_by_quarterly/2026Q1_consolidared_report(c)_20260515_2694.pdf",
+      "pdf_page": 73,
+      "earnings_thousands_twd": 49919449,
+      "basic_weighted_shares_thousands": 14009135,
+      "diluted_weighted_shares_thousands": 14196613,
+      "basic_reported": 3.56,
+      "diluted_reported": 3.52
+    },
+    {
+      "ticker": "TWSE_DLY:2317",
+      "period": "2026-06-30",
+      "source": "https://image.honhai.com/upload/202608/financy_by_quarterly/2026Q2_consolidared_report(c)_20260814_6992.pdf",
+      "pdf_page": 81,
+      "earnings_thousands_twd": 59973771,
+      "basic_weighted_shares_thousands": 14039670,
+      "diluted_weighted_shares_thousands": 14148816,
+      "basic_reported": 4.27,
+      "diluted_reported": 4.24
+    },
+    {
+      "ticker": "TWSE_DLY:2317",
+      "period": "2026-09-30",
+      "source": "https://image.honhai.com/upload/202611/financy_by_quarterly/2026Q3_consolidared_report(c)_20261116_7309.pdf",
+      "pdf_page": 80,
+      "earnings_thousands_twd": 77523689,
+      "basic_weighted_shares_thousands": 14074061,
+      "diluted_weighted_shares_thousands": 14198610,
+      "basic_reported": 5.51,
+      "diluted_reported": 5.46
+    },
+    {
+      "ticker": "TPEX:6488",
+      "period": "2026-03-31",
+      "source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+      "pdf_page": 29,
+      "earnings_thousands_twd": 1895821,
+      "basic_weighted_shares_thousands": 478114,
+      "diluted_weighted_shares_thousands": 478982,
+      "basic_reported": 3.97,
+      "diluted_reported": 3.96
+    }
+  ]
+}

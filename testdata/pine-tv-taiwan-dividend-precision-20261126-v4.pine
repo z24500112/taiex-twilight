@@ -1,0 +1,9 @@
+//@version=4
+study("TW Dividend Precision 4", overlay=true, precision=12)
+gross = dividends("TWSE_DLY:2330", dividends.gross, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+carried = dividends("TWSE_DLY:2330", dividends.gross, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+plot(gross, "DP4_event")
+plot(carried, "DP4_carry")
+plot((gross - floor(gross)) * 1000000000, "DP4_fraction")
+plot(volume, "DP4_volume")
+plot(time_close, "DP4_close_time")

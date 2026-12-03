@@ -1,0 +1,117 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "weeklyReference": {
+    "file": "pine-tv-taiwan-twenty-week-20261127.json",
+    "sha256": "c8ebbd890c7d7f9ed26842fbbc9dd0dbeaf4759a6070c2c59f8d5ea02cb9f04a"
+  },
+  "requestedSymbol": "TWSE:2330",
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "captures": [
+    {
+      "gaps": false,
+      "version": 6,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-false.pine",
+      "source_sha256": "37406b972565db9216b77972fba6b50ef3bc5142c064afa19c0a9365b3b4e948",
+      "original": "TWSE_DLY_2330, 1D (518).csv",
+      "file": "pine-tv-taiwan-declared-main-period-20261127-false.csv.gz",
+      "packed_sha256": "35af8279f6767d6b9b5ad90607046d824350a26ca9ae617cbdde013b62c2b299",
+      "csv_sha256": "e96fc7c989d1ff605cefa1c643ab5ada20b985614bb356425fc6f5cecba76ff7",
+      "columns": [
+        "Plot",
+        "Weekly context",
+        "Main context",
+        "Requested context",
+        "Main in request",
+        "Requested close",
+        "Requested time",
+        "Weekly time",
+        "Weekly shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "gaps": true,
+      "version": 6,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-true.pine",
+      "source_sha256": "c933fd87bef1f5b9ec280e19f3ee91a49fbf12f81d0b675b129a56b35fd54441",
+      "original": "TWSE_DLY_2330, 1D (519).csv",
+      "file": "pine-tv-taiwan-declared-main-period-20261127-true.csv.gz",
+      "packed_sha256": "17a0d00dc98420119fffd3b8d3b497be468f2fab196c88822b7d534b37c976ee",
+      "csv_sha256": "6aaeb6fd0a2426af259c94e5808892e2ed7b0c9c8a816b5bf2576d165813b7a0",
+      "columns": [
+        "Plot",
+        "Weekly context",
+        "Main context",
+        "Requested context",
+        "Main in request",
+        "Requested close",
+        "Requested time",
+        "Weekly time",
+        "Weekly shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-v1.pine",
+      "source_sha256": "9e227e9db0c36aee822a179fe035f1d33e07bb8557bf0b51c8148a4d400df473",
+      "line": 1,
+      "column": 1,
+      "message": "Error: Undeclared identifier `timeframe.main_period`"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-v2.pine",
+      "source_sha256": "b7626c149e23a1d30cc8ae642e951f2ae92f541a45c884a42668728995391fee",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `timeframe.main_period`"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-v3.pine",
+      "source_sha256": "17d2a7719a10c7c5ecc7abb7f4bd0e40aa8af5ca224d917b4d9c498fffe7ae12",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `timeframe.main_period`"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-v4.pine",
+      "source_sha256": "3ce4ce86fadc546a0dfdcc5455d3efc2e433698594e67e8a795ce12fd4a5d81a",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier 'timeframe.main_period'"
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-declared-main-period-20261127-v5.pine",
+      "source_sha256": "2e4263f9e5531146357c0c7c8023a22aa9890d9d6ad3d325d216c6824b49c942",
+      "line": 3,
+      "column": 6,
+      "message": "Undeclared identifier 'timeframe'"
+    }
+  ]
+}

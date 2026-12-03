@@ -1,0 +1,35 @@
+//@version=6
+indicator("Pine Taiwan Scaled Correlation 6")
+i = ta.cum(time >= 1793840400000 ? 1 : 0) - 1
+phase = i < 0 ? 0 : i % 30
+step = phase % 5
+b = 21.92 + 0.04 * step
+skip = phase % 4 == 0
+c_small = ta.correlation(0.3, b, 3)
+plot(c_small, "TWSCALE_small")
+plot(na(c_small) ? 1 : 0, "TWSCALE_na_small")
+plot(c_small > 0 ? 1 : c_small < 0 ? -1 : 0, "TWSCALE_sign_small")
+c_smallSparse = ta.correlation(skip ? na : 0.3, b, 3)
+plot(c_smallSparse, "TWSCALE_smallSparse")
+plot(na(c_smallSparse) ? 1 : 0, "TWSCALE_na_smallSparse")
+plot(c_smallSparse > 0 ? 1 : c_smallSparse < 0 ? -1 : 0, "TWSCALE_sign_smallSparse")
+c_big = ta.correlation(10000.11, b, 3)
+plot(c_big, "TWSCALE_big")
+plot(na(c_big) ? 1 : 0, "TWSCALE_na_big")
+plot(c_big > 0 ? 1 : c_big < 0 ? -1 : 0, "TWSCALE_sign_big")
+c_bigSparse = ta.correlation(skip ? na : 10000.11, b, 3)
+plot(c_bigSparse, "TWSCALE_bigSparse")
+plot(na(c_bigSparse) ? 1 : 0, "TWSCALE_na_bigSparse")
+plot(c_bigSparse > 0 ? 1 : c_bigSparse < 0 ? -1 : 0, "TWSCALE_sign_bigSparse")
+c_larger = ta.correlation(999999.87, 80000.11 + b, 3)
+plot(c_larger, "TWSCALE_larger")
+plot(na(c_larger) ? 1 : 0, "TWSCALE_na_larger")
+plot(c_larger > 0 ? 1 : c_larger < 0 ? -1 : 0, "TWSCALE_sign_larger")
+c_largerSparse = ta.correlation(skip ? na : 999999.87, 80000.11 + b, 3)
+plot(c_largerSparse, "TWSCALE_largerSparse")
+plot(na(c_largerSparse) ? 1 : 0, "TWSCALE_na_largerSparse")
+plot(c_largerSparse > 0 ? 1 : c_largerSparse < 0 ? -1 : 0, "TWSCALE_sign_largerSparse")
+c_tinySparse = ta.correlation(skip ? na : 0.3, 0.3 + b*0.00001, 3)
+plot(c_tinySparse, "TWSCALE_tinySparse")
+plot(na(c_tinySparse) ? 1 : 0, "TWSCALE_na_tinySparse")
+plot(c_tinySparse > 0 ? 1 : c_tinySparse < 0 ? -1 : 0, "TWSCALE_sign_tinySparse")

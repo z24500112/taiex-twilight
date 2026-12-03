@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW v6 minute source", precision = 12)
+plot(time_close, "Market close time", display = display.data_window)
+plot(volume, "Market shares", display = display.data_window)
+plot(bar_index, "Source ordinal", display = display.data_window)
+plot(barstate.isfirst ? 1 : 0, "Source first", display = display.data_window)

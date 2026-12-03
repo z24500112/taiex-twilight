@@ -1,0 +1,122 @@
+{
+  "source": "TradingView Supercharts, ChatGPT in-app browser Pine Editor",
+  "cutoff": "2026-11-24",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chart": "TWSE_DLY:2330",
+  "logStart": "2024-06-01",
+  "probes": [
+    [
+      "fubon",
+      "TWSE_DLY",
+      "2881"
+    ],
+    [
+      "fubonReal",
+      "TWSE",
+      "2881"
+    ],
+    [
+      "ttm",
+      "TWSE_DLY",
+      "3321"
+    ],
+    [
+      "sun",
+      "TWSE_DLY",
+      "3311"
+    ],
+    [
+      "kimi",
+      "TPEX",
+      "5468"
+    ],
+    [
+      "wen",
+      "TWSE_DLY",
+      "1529"
+    ],
+    [
+      "iris",
+      "TPEX",
+      "8084"
+    ],
+    [
+      "poya",
+      "TPEX",
+      "5904"
+    ]
+  ],
+  "sources": {
+    "5": {
+      "file": "pine-tv-taiwan-rights-terms-20261124-v5.pine",
+      "sha256": "a18195db53e90d786bd3acab6d1c1348cd20aa2df3535512f883d3a6180e0f11"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-rights-terms-20261124-v6.pine",
+      "sha256": "3538e5cd6f856606f626365995772cef8fea366883b7be7a14b529195f95eec5"
+    }
+  },
+  "captures": [
+    {
+      "id": "1D-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-rights-terms-20261124-1D-v6.csv.gz",
+      "csv_sha256": "dd90df11b8d2b51d1f0ce3e5b725ec0d83f252fcefc8b2fa56b2781af7eb0479",
+      "rows": 602,
+      "first": 1717376400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-rights-terms-20261124-60-v6.csv.gz",
+      "csv_sha256": "c263f4e6685f1a53263347c5827768f7cf8265ff5f5545a9eab8bd65333d1720",
+      "rows": 3010,
+      "first": 1717376400000,
+      "last": 1795496400000
+    },
+    {
+      "id": "1W-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-rights-terms-20261124-1W-v6.csv.gz",
+      "csv_sha256": "2acfacee502cdfd17fab6f291ad1a0825c8df9d5023b2a4a5548b167d312f474",
+      "rows": 127,
+      "first": 1717376400000,
+      "last": 1794790800000
+    },
+    {
+      "id": "1M-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-rights-terms-20261124-1M-v6.csv.gz",
+      "csv_sha256": "d4cfd1795a920435ed24e71f457c645ae6109c5df4886d233f275fbaa5e50e62",
+      "rows": 29,
+      "first": 1717376400000,
+      "last": 1790816400000
+    },
+    {
+      "id": "1D-v5",
+      "version": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-rights-terms-20261124-1D-v5.csv.gz",
+      "csv_sha256": "5a3798e43714ab18ad9a719248b5d874901ddbfafaad4614f59595fc04a7e325",
+      "rows": 602,
+      "first": 1717376400000,
+      "last": 1795482000000
+    }
+  ]
+}

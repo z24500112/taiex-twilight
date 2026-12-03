@@ -1,0 +1,29 @@
+//@version=6
+strategy("TW equity extremes v6", precision=12, calc_bars_count=300, initial_capital=100000, currency=currency.TWD, pyramiding=4, margin_long=100, margin_short=100, process_orders_on_close=false)
+phase = bar_index % 37
+if phase == 2
+    strategy.entry("Long", strategy.long, qty=3)
+if phase == 8
+    strategy.order("Long add", strategy.long, qty=2)
+if phase == 12
+    strategy.close("Long", qty=1)
+if phase == 20
+    strategy.entry("Short", strategy.short, qty=4)
+if phase == 24
+    strategy.order("Short add", strategy.short, qty=1)
+if phase == 29
+    strategy.close_all()
+plot(time_close, "Chart end")
+plot(volume, "Chart volume")
+plot(bar_index, "Chart index")
+plot(strategy.position_size, "Position")
+plot(strategy.position_avg_price, "Entry basis")
+plot(strategy.opentrades, "Open trades")
+plot(strategy.closedtrades, "Closed trades")
+plot(strategy.netprofit, "Realized")
+plot(strategy.openprofit, "Unrealized")
+plot(strategy.equity, "Equity")
+plot(strategy.max_drawdown, "Max drawdown")
+plot(strategy.max_drawdown_percent, "Max drawdown percent")
+plot(strategy.max_runup, "Max runup")
+plot(strategy.max_runup_percent, "Max runup percent")

@@ -1,0 +1,787 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "captured_on": "2026-11-25",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "session": "regular",
+  "mintick": 5,
+  "dividend_adjustment": false,
+  "price_style": "Candles",
+  "inputs": {
+    "RSI length": 5
+  },
+  "oscillatorStart": {
+    "1M": 1577808000000,
+    "1D": 1756656000000
+  },
+  "ratioStart": 1577808000000,
+  "monthly_origin": 778381200000,
+  "sources": {
+    "v6-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v6-osc.pine",
+      "sha256": "440e87be906fd3d5c157a7056beffc1856a75b222a71711aee032dce8f20e2b0",
+      "editor_fingerprint": "571e02ca"
+    },
+    "v4-ratio": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v4-ratio.pine",
+      "sha256": "513e2935cccb10e070aa13f22664f9097878607df9875f524d6c036075805b29",
+      "editor_fingerprint": "ffe04a00"
+    },
+    "v4-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v4-osc.pine",
+      "sha256": "c5190a65541d51af46ad3f380c9f7d8e0e77a63083540ff3fe4d74b2ee0cbf1e",
+      "editor_fingerprint": "f19b3697"
+    },
+    "v3-ratio": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v3-ratio.pine",
+      "sha256": "ca35a052932109db6637c4a2bff2f543fa909e2f97fd5e1e7e3a00a3b647a47b",
+      "editor_fingerprint": "7fac3c6c"
+    },
+    "v3-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v3-osc.pine",
+      "sha256": "3872f5a3de234b039a2478f2945eadc7fb36a6a0851ca4c8b07ec8bddbe14d43",
+      "editor_fingerprint": "0626e2b5"
+    },
+    "v2-ratio": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v2-ratio.pine",
+      "sha256": "43eae33e84ac8992f9b4a94e35a27d59f3a8ca1135635736921876301c0cebd0",
+      "editor_fingerprint": "6f9e9a48"
+    },
+    "v2-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v2-osc.pine",
+      "sha256": "1297c81288353fc820d56c840cfa27cb67e558886998a5ec90e51004c533abee",
+      "editor_fingerprint": "ba306d97"
+    },
+    "v1-ratio": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v1-ratio.pine",
+      "sha256": "0daad9432864cabdb5054cb09a42f2bee9aec46102712e6c37fc0b700c4d59e0",
+      "editor_fingerprint": "507948b4"
+    },
+    "v1-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v1-osc.pine",
+      "sha256": "025d95f826907c2ec9168f644de2217d87efd15937824968ba3bb937ecf82540",
+      "editor_fingerprint": "ef377359"
+    },
+    "v5-osc": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v5-osc.pine",
+      "sha256": "8497ef693b3a3116f6c05ea05ab49c15c2bcd0dbfd43c10a54b476de326e5b4b",
+      "editor_fingerprint": "72410924"
+    },
+    "v6-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v6-osc-daily.pine",
+      "sha256": "e2627776137d0227a938a7e66d7d1f9408efa73962a4feaae2684ff03d574ad0",
+      "editor_fingerprint": "120a671a"
+    },
+    "v4-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v4-osc-daily.pine",
+      "sha256": "fb307a69a66a99ce789fd2f3bd3b88cb5f1584db837db10ceee644ed08431745",
+      "editor_fingerprint": "1f24de47"
+    },
+    "v4-bindings": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v4-bindings.pine",
+      "sha256": "2079c36140860405e42da247304869a74fdcfb563298225eca785a1283611edd",
+      "editor_fingerprint": "57eed5a0"
+    },
+    "v1-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v1-osc-daily.pine",
+      "sha256": "8e6e923e2a8530526450fef73e1ed7467f418e2086f0ebdace7e707fcf29ace1",
+      "editor_fingerprint": "70cc9aa1"
+    },
+    "v2-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v2-osc-daily.pine",
+      "sha256": "105019e8bdf2784f83c90f844d3649a55c022afbce4f5ff429d4004e7c71b954",
+      "editor_fingerprint": "e7ba1547"
+    },
+    "v3-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v3-osc-daily.pine",
+      "sha256": "b5d2ee2938f5e9be918181a6efc4dcf84dca6dbc09c5610430204469118f59a4",
+      "editor_fingerprint": "741faa25"
+    },
+    "v5-osc-daily": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v5-osc-daily.pine",
+      "sha256": "7b94280fc58fe01838d25e11e97ca7faac6a3e95dadd11da5ceb334790feed5c",
+      "editor_fingerprint": "db08f08c"
+    },
+    "v1-bindings": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v1-bindings.pine",
+      "sha256": "b63979bd5061fc11e7d977f9f586cae7a9ab785a2b571d10d41f9297fa3da95c",
+      "editor_fingerprint": "524f2a20"
+    },
+    "v2-bindings": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v2-bindings.pine",
+      "sha256": "556fdc7049357871971bbc2e9bd84aa8f7df5cb7e0ce027c26d6bdec111fa0f4",
+      "editor_fingerprint": "00e43b70"
+    },
+    "v3-bindings": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v3-bindings.pine",
+      "sha256": "da6b1481b523da310e85172cf45d49f62ab84a1a54d150ec92f59450a291bc52",
+      "editor_fingerprint": "d3ff1664"
+    },
+    "v1-positional": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v1-positional.pine",
+      "sha256": "f9e148b0caa1d09c95d2aaf42494184a036d3776abd785af21cf23a195fd6153",
+      "editor_fingerprint": "4f8e6320"
+    },
+    "v2-positional": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v2-positional.pine",
+      "sha256": "40be0b8d49d11246fd3c6923f4738f7f634ec92955812ad651b6ff7ce2cf1d0f",
+      "editor_fingerprint": "b7c03c74"
+    },
+    "v5-guard": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v5-guard.pine",
+      "sha256": "8f68de1db2457db9b56cd8ff76a49d4712f5b12f288c6b1a6f8e7a4de3048d77",
+      "editor_fingerprint": "c23f06c8"
+    },
+    "v6-guard": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v6-guard.pine",
+      "sha256": "e39549ccc1fbc75172b51abf3350b918e38cd1dac3ae0f27c6ad4c700addd748",
+      "editor_fingerprint": "95cb8da0"
+    },
+    "v4-bindings-invalid": {
+      "file": "pine-tv-taiwan-oscillators-20261125-v4-bindings-invalid.pine",
+      "sha256": "e8a64d483f159d06e19bb345e697a0ef60bacb74d353ebcf3e8c8beee98d7ed1",
+      "editor_fingerprint": "73599928"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1M-v6-osc",
+      "program": "v6-osc",
+      "version": 6,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v6-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (25).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v4-ratio",
+      "program": "v4-ratio",
+      "version": 4,
+      "kind": "ratio",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v4-ratio.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (26).csv",
+      "raw_csv_sha256": "5d729ad5d72b9d1250ef7af8541c96fb4b85f9bad75b34e56ab7fea92a4f3d55",
+      "csv_sha256": "955e26df2dd5f78b7b84cbc31c6cdd6a417014ec2eaa5861c39adc135e81e4e1",
+      "names": [
+        "TRS_RATIO_FLOAT",
+        "TRS_RATIO_SIGNED",
+        "TRS_RATIO_LITERAL",
+        "TRS_RATIO_INT_SERIES",
+        "TRS_RSI_INPUT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v4-osc",
+      "program": "v4-osc",
+      "version": 4,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v4-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (27).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v3-ratio",
+      "program": "v3-ratio",
+      "version": 3,
+      "kind": "ratio",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v3-ratio.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (28).csv",
+      "raw_csv_sha256": "5d729ad5d72b9d1250ef7af8541c96fb4b85f9bad75b34e56ab7fea92a4f3d55",
+      "csv_sha256": "955e26df2dd5f78b7b84cbc31c6cdd6a417014ec2eaa5861c39adc135e81e4e1",
+      "names": [
+        "TRS_RATIO_FLOAT",
+        "TRS_RATIO_SIGNED",
+        "TRS_RATIO_LITERAL",
+        "TRS_RATIO_INT_SERIES",
+        "TRS_RSI_INPUT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v3-osc",
+      "program": "v3-osc",
+      "version": 3,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v3-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (29).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v2-ratio",
+      "program": "v2-ratio",
+      "version": 2,
+      "kind": "ratio",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v2-ratio.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (30).csv",
+      "raw_csv_sha256": "5d729ad5d72b9d1250ef7af8541c96fb4b85f9bad75b34e56ab7fea92a4f3d55",
+      "csv_sha256": "955e26df2dd5f78b7b84cbc31c6cdd6a417014ec2eaa5861c39adc135e81e4e1",
+      "names": [
+        "TRS_RATIO_FLOAT",
+        "TRS_RATIO_SIGNED",
+        "TRS_RATIO_LITERAL",
+        "TRS_RATIO_INT_SERIES",
+        "TRS_RSI_INPUT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v2-osc",
+      "program": "v2-osc",
+      "version": 2,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v2-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (31).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v1-ratio",
+      "program": "v1-ratio",
+      "version": 1,
+      "kind": "ratio",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v1-ratio.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (32).csv",
+      "raw_csv_sha256": "5d729ad5d72b9d1250ef7af8541c96fb4b85f9bad75b34e56ab7fea92a4f3d55",
+      "csv_sha256": "955e26df2dd5f78b7b84cbc31c6cdd6a417014ec2eaa5861c39adc135e81e4e1",
+      "names": [
+        "TRS_RATIO_FLOAT",
+        "TRS_RATIO_SIGNED",
+        "TRS_RATIO_LITERAL",
+        "TRS_RATIO_INT_SERIES",
+        "TRS_RSI_INPUT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v1-osc",
+      "program": "v1-osc",
+      "version": 1,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v1-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (33).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1M-v5-osc",
+      "program": "v5-osc",
+      "version": 5,
+      "kind": "osc",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1M-v5-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1M (34).csv",
+      "raw_csv_sha256": "27fb3fbeff24259e9f8e5ef0259dad352229cb7196ebbc304daf8541e38eab81",
+      "csv_sha256": "1758c560bb1fb0321d4b19d251bf00e3c32ebee322d65e648fc622dae800ab6f",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1D-v6-osc",
+      "program": "v6-osc-daily",
+      "version": 6,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v6-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (72).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4-osc",
+      "program": "v4-osc-daily",
+      "version": 4,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v4-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (73).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4-ratio",
+      "program": "v4-ratio",
+      "version": 4,
+      "kind": "ratio",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v4-ratio.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (74).csv",
+      "raw_csv_sha256": "f0d1599182df0c31413cc4f86f88ace1bfe4c3bdb11ea074b20a6e12c1c7c775",
+      "csv_sha256": "dd3e4ce0f5a99123142826e304192cafac7cff81e910f704e3f6343f74e9e1f8",
+      "names": [
+        "TRS_RATIO_FLOAT",
+        "TRS_RATIO_SIGNED",
+        "TRS_RATIO_LITERAL",
+        "TRS_RATIO_INT_SERIES",
+        "TRS_RSI_INPUT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4-bindings",
+      "program": "v4-bindings",
+      "version": 4,
+      "kind": "bindings",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v4-bindings.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (75).csv",
+      "raw_csv_sha256": "5d4f069e9aeb1f95647a559cc0de45335717c5a4ed2e513b8bd8b8d883e2f06a",
+      "csv_sha256": "30dc164e00bc3a16fda24de71f3ed6224c78da8266ff7b8c15671c17e556762b",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v1-osc",
+      "program": "v1-osc-daily",
+      "version": 1,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v1-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (76).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v2-osc",
+      "program": "v2-osc-daily",
+      "version": 2,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v2-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (77).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v3-osc",
+      "program": "v3-osc-daily",
+      "version": 3,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v3-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (78).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v5-osc",
+      "program": "v5-osc-daily",
+      "version": 5,
+      "kind": "osc",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v5-osc.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (79).csv",
+      "raw_csv_sha256": "a2a12a9eca743769fbf7c5302090bc4e243acb2fc9af4833dc095b31bef93a28",
+      "csv_sha256": "7dc7ecee88ffb530f15568353703ebd343743db5277d9c93a083adfefe874da9",
+      "names": [
+        "TRS_RSI7",
+        "TRS_RSI_SPARSE",
+        "TRS_RSI_FLAT",
+        "TRS_RSI1",
+        "TRS_EMA7",
+        "TRS_EMA_SPARSE",
+        "TRS_RMA7",
+        "TRS_RMA_SPARSE",
+        "TRS_ATR1",
+        "TRS_ATR7",
+        "TRS_STOCH7",
+        "TRS_STOCH_SPARSE",
+        "TRS_STOCH_FLAT"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v1-bindings",
+      "program": "v1-bindings",
+      "version": 1,
+      "kind": "bindings",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v1-bindings.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (80).csv",
+      "raw_csv_sha256": "aeac96e0b65b553ef9b627fecd036dc610c9f644f35c18fa774dffcfa3712f7c",
+      "csv_sha256": "013a50a7ee8a098a35f97aecad55516cc224913f0ec803d1a18d5c8202a9c1f8",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000,
+      "native_error": {
+        "phase": "runtime",
+        "message": "Internal server pine compilation error"
+      }
+    },
+    {
+      "id": "2330-1D-v2-bindings",
+      "program": "v2-bindings",
+      "version": 2,
+      "kind": "bindings",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v2-bindings.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (81).csv",
+      "raw_csv_sha256": "aeac96e0b65b553ef9b627fecd036dc610c9f644f35c18fa774dffcfa3712f7c",
+      "csv_sha256": "013a50a7ee8a098a35f97aecad55516cc224913f0ec803d1a18d5c8202a9c1f8",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000,
+      "native_error": {
+        "phase": "runtime",
+        "message": "Internal server pine compilation error"
+      }
+    },
+    {
+      "id": "2330-1D-v3-bindings",
+      "program": "v3-bindings",
+      "version": 3,
+      "kind": "bindings",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v3-bindings.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (82).csv",
+      "raw_csv_sha256": "6bf8572f6f58aea71f62000e3005916da1bbc9bf41e1c3c9d65f1f8d8f67549a",
+      "csv_sha256": "9bbabd0f3775a03b345b207dadd6d2a945d273918d7d6be01517bef8ac8f881d",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v1-positional",
+      "program": "v1-positional",
+      "version": 1,
+      "kind": "positional",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v1-positional.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (83).csv",
+      "raw_csv_sha256": "6bf8572f6f58aea71f62000e3005916da1bbc9bf41e1c3c9d65f1f8d8f67549a",
+      "csv_sha256": "9bbabd0f3775a03b345b207dadd6d2a945d273918d7d6be01517bef8ac8f881d",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v2-positional",
+      "program": "v2-positional",
+      "version": 2,
+      "kind": "positional",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-oscillators-20261125-2330-1D-v2-positional.csv.gz",
+      "original_name": "TWSE_DLY_2330, 1D (84).csv",
+      "raw_csv_sha256": "6bf8572f6f58aea71f62000e3005916da1bbc9bf41e1c3c9d65f1f8d8f67549a",
+      "csv_sha256": "9bbabd0f3775a03b345b207dadd6d2a945d273918d7d6be01517bef8ac8f881d",
+      "names": [
+        "TRS_TYPED_FLOAT",
+        "TRS_FLOAT_EXPRESSION",
+        "TRS_NAMED_RATIO",
+        "TRS_NAMED_LENGTH",
+        "TRS_FUNCTION_LENGTH",
+        "TRS_FUNCTION_RATIO",
+        "TRS_NESTED_FLOAT",
+        "TRS_LOCAL_RATIO"
+      ],
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 5,
+      "program": "v5-guard",
+      "timeframe": "1D",
+      "fingerprint": "c23f06c8",
+      "length": 189,
+      "line": 5,
+      "column": 20,
+      "message": "Cannot call 'ta.rsi' with argument 'length'='badLength'. An argument of 'series int' type was used but a 'simple int' is expected."
+    },
+    {
+      "version": 6,
+      "program": "v6-guard",
+      "timeframe": "1D",
+      "fingerprint": "95cb8da0",
+      "length": 189,
+      "line": 5,
+      "column": 20,
+      "message": "Cannot call \"ta.rsi\" with argument \"length\"=\"badLength\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
+    },
+    {
+      "version": 4,
+      "program": "v4-bindings-invalid",
+      "timeframe": "1D",
+      "fingerprint": "73599928",
+      "length": 810,
+      "line": 17,
+      "column": 1,
+      "message": "Unknown argument 'source' of type 'series[float]'"
+    }
+  ]
+}

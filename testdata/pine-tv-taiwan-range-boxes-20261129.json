@@ -1,0 +1,634 @@
+{
+  "version": 6,
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "market": {
+    "file": "pine-site-taiwan-profile-capital-20261129-market.json.gz",
+    "sha256": "db1f59b75d317512c4300725aae499df8095e2d51ae5afe2caebe26c7b9d2ad8"
+  },
+  "captured": "2026-11-29",
+  "sources": {
+    "range": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-range.pine",
+      "sha256": "7703e74ee1958681d0a687d563f2d0d114bc2df2f72e52ace1138c6bac5cee36",
+      "editorFNV1a": "54025b39"
+    },
+    "peer": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer.pine",
+      "sha256": "0c08127c99fc5fe3295c4902eac2415709c401283888ce6fc68e17a7da6d96f2",
+      "editorFNV1a": "67f8ff37"
+    },
+    "bound": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-bound.pine",
+      "sha256": "efe98fcfae921a567fbfd0a9c5780bc62c11227e3b6cea4c09d1028e1b619fc3",
+      "editorFNV1a": "0429d157"
+    },
+    "invalid": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-invalid.pine",
+      "sha256": "4322e120a596c35df36c50987fae166663b6e66745d2ad0b5bca59592ab45a61",
+      "editorFNV1a": "693c47f1"
+    },
+    "history": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-history.pine",
+      "sha256": "727581fcd4bb8379074088202cdb47a1308a4f430b0a309f53ea9faef52cb085",
+      "editorFNV1a": "727754ee"
+    },
+    "absolute": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-absolute.pine",
+      "sha256": "7ee2a6b1a50ca1fce8df0892cffb070bebf3b42c336642745c4ed5e9ad117555",
+      "editorFNV1a": "375b5f61"
+    },
+    "past": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-past.pine",
+      "sha256": "e5cac5871b2040cc935e0aad6af02c05bfb364ad69f9b565e8a3f691ac140965",
+      "editorFNV1a": "750ebc17"
+    },
+    "past-invalid": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-past-invalid.pine",
+      "sha256": "141cc5f63d090bea0ae1b2a3985989a24f5e03f8ed16c48a395c350be9d8388f",
+      "editorFNV1a": "455ab4dd"
+    },
+    "ctor-invalid": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-ctor-invalid.pine",
+      "sha256": "edb1a40646f5d9cd7e9aa96accf823f1cf0fcdc5bb55a53fd7f475f0dd9e8d72",
+      "editorFNV1a": "bbc84015"
+    },
+    "right-invalid": {
+      "file": "pine-tv-taiwan-range-boxes-20261129-right-invalid.pine",
+      "sha256": "14e663fc1829960d60ed4e4d5bcc5ae5fd16d74d9730f4d3265fb016014f3040",
+      "editorFNV1a": "5804113b"
+    }
+  },
+  "titles": {
+    "range": [
+      "BX index",
+      "BX time",
+      "BX end",
+      "BX shares",
+      "BX live",
+      "BX left",
+      "BX right",
+      "BX top",
+      "BX bottom",
+      "BX clock left",
+      "BX clock right",
+      "BX clock top",
+      "BX clock bottom",
+      "BX prior left",
+      "BX prior right",
+      "BX prior top",
+      "BX prior bottom"
+    ],
+    "peer": [
+      "PX index",
+      "PX time",
+      "PX end",
+      "PX shares",
+      "PX peer start",
+      "PX peer end",
+      "PX peer high",
+      "PX peer low",
+      "PX peer close",
+      "PX left",
+      "PX right",
+      "PX top",
+      "PX bottom",
+      "PX copy right",
+      "PX copy top",
+      "PX updates",
+      "PX live"
+    ],
+    "bound": [
+      "BL index",
+      "BL time",
+      "BL end",
+      "BL shares",
+      "BL left",
+      "BL right",
+      "BL high",
+      "BL low"
+    ],
+    "history": [
+      "BL far time",
+      "BL index",
+      "BL time",
+      "BL end",
+      "BL shares",
+      "BL left",
+      "BL right",
+      "BL high",
+      "BL low"
+    ],
+    "past": [
+      "BL index",
+      "BL time",
+      "BL end",
+      "BL shares",
+      "BL left",
+      "BL right",
+      "BL high",
+      "BL low"
+    ]
+  },
+  "captures": [
+    {
+      "id": "range-2330-10",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-10.csv.gz",
+      "packed_sha256": "e6fb3b206f1469354d6f31b54a79fd179bb8acc1ef78ab3d47e496847c8228f5",
+      "csv_sha256": "5995ce5dc715b1f1b024abf0c2cf8e97afd014d8f721682ebfe4beb78c4866a9",
+      "downloadName": "TWSE_DLY_2330, 10 (55).csv",
+      "downloaded_at": "2026-11-28T19:06:40.567Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "range-2330-1D",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-1D.csv.gz",
+      "packed_sha256": "1c7958167da20e5f70dafb70bf990ccbe41e5602198331d49b85979cb7a02a09",
+      "csv_sha256": "2df332aedbfec205a818d003f291295e23d4926bfbf0916cdf8ae3b13809f847",
+      "downloadName": "TWSE_DLY_2330, 1D (866).csv",
+      "downloaded_at": "2026-11-28T19:07:04.165Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "range-2330-1W",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-1W.csv.gz",
+      "packed_sha256": "91de89d33420d65d9ce72dffbb1808d6c36c3aba584f5b10ffe26ab40fc3bb2f",
+      "csv_sha256": "3521ffe59c723be36d707c5638c78798eb713282472db190704c5c863331d17b",
+      "downloadName": "TWSE_DLY_2330, 1W (81).csv",
+      "downloaded_at": "2026-11-28T19:07:17.999Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "range-2330-1M",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-1M.csv.gz",
+      "packed_sha256": "9779f8682481e464ed4f30134852b491a17c903e131cca5a7e34c58b3547b1c7",
+      "csv_sha256": "c537fa79d035054d358e727d2e9e35b8231f6b7435f6ae3e7f577673a4b829b5",
+      "downloadName": "TWSE_DLY_2330, 1M (79).csv",
+      "downloaded_at": "2026-11-28T19:07:19.360Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "range-2330-1",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-1.csv.gz",
+      "packed_sha256": "69fe80cb71f50d858e1845a2a3d53ebb8c76301faa6d2683abcb609f7c8acda3",
+      "csv_sha256": "8e198f7e74b0f423340235ff4b95fde5ead1d5bc78f715cfe307ed011770bddf",
+      "downloadName": "TWSE_DLY_2330, 1 (140).csv",
+      "downloaded_at": "2026-11-28T19:07:26.976Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795754100000,
+      "last": 1795757040000
+    },
+    {
+      "id": "range-2330-5",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-5.csv.gz",
+      "packed_sha256": "e052dd02e7b32765d96cbe3bf518d4bc60b349b2a89f81c955a9883036bf3e23",
+      "csv_sha256": "7ada8c960246805e2144e0f224048afaef90f0a69030e042632aaacbb69740b6",
+      "downloadName": "TWSE_DLY_2330, 5 (62).csv",
+      "downloaded_at": "2026-11-28T19:07:28.259Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795742700000,
+      "last": 1795756800000
+    },
+    {
+      "id": "range-2330-15",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-15.csv.gz",
+      "packed_sha256": "7a4858cd4562bc58cc292affd8e40fd4bf07c31dbbaf9c7e0dc6c9b4763fbc0d",
+      "csv_sha256": "e21639f9cb7daa3530263a1983c2cbf67c7b7fff691296c5f79c50a8b89221c6",
+      "downloadName": "TWSE_DLY_2330, 15 (55).csv",
+      "downloaded_at": "2026-11-28T19:07:29.555Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795573800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "range-2330-30",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-30.csv.gz",
+      "packed_sha256": "3b945003e9567915cebb8be0b7e1374ca6e71019ad9303393eadc5a891b82634",
+      "csv_sha256": "36d13c92e8069b95472a5f84c3ac36a113272822ee6c7dd2ed74f3a38cc36ea2",
+      "downloadName": "TWSE_DLY_2330, 30 (60).csv",
+      "downloaded_at": "2026-11-28T19:07:30.868Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795147200000,
+      "last": 1795755600000
+    },
+    {
+      "id": "range-2330-60",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-60.csv.gz",
+      "packed_sha256": "f454f9b1890c9349c69131cffa450d634b9a0e875b52e792afbbd3d205bcfcef",
+      "csv_sha256": "6b3610b9f05f00d5acff408810f8f72783fb06215751e7b6c5a5bb6edf7fc857",
+      "downloadName": "TWSE_DLY_2330, 60 (138).csv",
+      "downloaded_at": "2026-11-28T19:07:40.966Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1794798000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "range-2330-1D-repeat",
+      "source": "range",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2330-1D-repeat.csv.gz",
+      "packed_sha256": "1c7958167da20e5f70dafb70bf990ccbe41e5602198331d49b85979cb7a02a09",
+      "csv_sha256": "2df332aedbfec205a818d003f291295e23d4926bfbf0916cdf8ae3b13809f847",
+      "downloadName": "TWSE_DLY_2330, 1D (867).csv",
+      "downloaded_at": "2026-11-28T19:07:42.650Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "repeatOf": "range-2330-1D",
+      "byteIdentical": true
+    },
+    {
+      "id": "range-2317-1D",
+      "source": "range",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-2317-1D.csv.gz",
+      "packed_sha256": "66a0a81b8523ddcdbae7e8fa4d96a56e7fda5e90e7227cddb58642ad45b7792b",
+      "csv_sha256": "52f7cfcda368c6a7e3a73e13c49e9aac6f180de83510eb137869e7c0c0bf30e8",
+      "downloadName": "TWSE_DLY_2317, 1D (13).csv",
+      "downloaded_at": "2026-11-28T19:08:02.913Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "range-6488-1D",
+      "source": "range",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-6488-1D.csv.gz",
+      "packed_sha256": "9ccd0fe2b030acf112823873660261a3d4a23405c57cabe4a5e9510939e555da",
+      "csv_sha256": "ba3a057a74af599970d6254230b9080878cba8cbcfb19078ba315e85f6fdac5a",
+      "downloadName": "TPEX_6488, 1D (5).csv",
+      "downloaded_at": "2026-11-28T19:08:13.903Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "range-0050-1D",
+      "source": "range",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-range-0050-1D.csv.gz",
+      "packed_sha256": "84d198b93c53f03e5c0727dc3f68f4ade81b6f7fb329b154ed3b23e8d60e3f42",
+      "csv_sha256": "7743b32c32ececcb2dce7a8ef290cc33030dc9eb13fc8bd9b6459a85d46cd15a",
+      "downloadName": "TWSE_DLY_0050, 1D (3).csv",
+      "downloaded_at": "2026-11-28T19:08:28.857Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "peer-2330-1D",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-1D.csv.gz",
+      "packed_sha256": "226ca3e502e7cf6318dd7a67509c2c7f237d6af700d95bc0b52dbef6f4292b23",
+      "csv_sha256": "53930c6eb677f6ddf298271aceae9d14225b514a784138bb4a207ae27dd32965",
+      "downloadName": "TWSE_DLY_2330, 1D (868).csv",
+      "downloaded_at": "2026-11-28T19:09:25.486Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "peer-2330-1W",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-1W.csv.gz",
+      "packed_sha256": "6b18bdde2e5fba4cd636edce0b77444753bb97dd49cff42490cc72f5f5f77d27",
+      "csv_sha256": "fe3a7490862951b64987d247752cb4e2114ca0a02b9b838c1cd71495f6028712",
+      "downloadName": "TWSE_DLY_2330, 1W (82).csv",
+      "downloaded_at": "2026-11-28T19:09:26.910Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "peer-2330-1M",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-1M.csv.gz",
+      "packed_sha256": "8278c3ed75673689640a4169c44402874288ed023c12683d0e2043e44b2a9e7f",
+      "csv_sha256": "d91cbcfe3b2aa38165cafec321982412e341cf4280c2b2caf27b525340fdae6a",
+      "downloadName": "TWSE_DLY_2330, 1M (80).csv",
+      "downloaded_at": "2026-11-28T19:09:28.232Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "peer-2330-1",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-1.csv.gz",
+      "packed_sha256": "c1517bfed31dc0b48bc32ef64694e4f5bcc3a4f9207394dd46e46d4528be8136",
+      "csv_sha256": "871b6cbc19811aaee33bec0329c74fd19a8edded313769919ddd78d200fa221c",
+      "downloadName": "TWSE_DLY_2330, 1 (141).csv",
+      "downloaded_at": "2026-11-28T19:09:29.565Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795754100000,
+      "last": 1795757040000
+    },
+    {
+      "id": "peer-2330-5",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-5.csv.gz",
+      "packed_sha256": "b2737ff8f87b95c260f774c75b4a6d9d4aa3570f08ea8b3cca4cd472a6f6cbab",
+      "csv_sha256": "626de70bfd15c0d219d160de71c27730c89d5c622f9dca1356bf2b68ec6b2f6b",
+      "downloadName": "TWSE_DLY_2330, 5 (63).csv",
+      "downloaded_at": "2026-11-28T19:09:31.118Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795742700000,
+      "last": 1795756800000
+    },
+    {
+      "id": "peer-2330-10",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-10.csv.gz",
+      "packed_sha256": "da1929b1e242d42a51e0acef659c8519292f3ebf8885a4308f9b2c92867f376b",
+      "csv_sha256": "1786c1636742847abb61fcfaeef477dc1713286d04f7a339db0ba3de2d139f61",
+      "downloadName": "TWSE_DLY_2330, 10 (56).csv",
+      "downloaded_at": "2026-11-28T19:09:32.567Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "peer-2330-15",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-15.csv.gz",
+      "packed_sha256": "93e6584a81470ea3da68a6bd5bd375124cf9155bebee259c804321655158954d",
+      "csv_sha256": "74cd27dcbd71035b719de3c5a49a120cd19f457648122aa8b6d85da7d6607be8",
+      "downloadName": "TWSE_DLY_2330, 15 (56).csv",
+      "downloaded_at": "2026-11-28T19:09:34.287Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795573800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "peer-2330-30",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-30.csv.gz",
+      "packed_sha256": "1cee21a283b2fe3867f01673899eefc5a303b2957b875060a6685069b99c808c",
+      "csv_sha256": "fc6588c7a8603f107a0c40c463c549ca01971955191f2d6c0fe8e9fde09b96fb",
+      "downloadName": "TWSE_DLY_2330, 30 (61).csv",
+      "downloaded_at": "2026-11-28T19:09:35.694Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795147200000,
+      "last": 1795755600000
+    },
+    {
+      "id": "peer-2330-60",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-60.csv.gz",
+      "packed_sha256": "a2d8de30ce6023c945a717cdadae32404532205f3be06ec6e0359673b54aaf7a",
+      "csv_sha256": "ece9443b5f9fe0630b44eabe64308f94f05f94e823dfb2da046b0af399ca6dfc",
+      "downloadName": "TWSE_DLY_2330, 60 (139).csv",
+      "downloaded_at": "2026-11-28T19:09:37.041Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1794798000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "peer-2330-1D-repeat",
+      "source": "peer",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-peer-2330-1D-repeat.csv.gz",
+      "packed_sha256": "226ca3e502e7cf6318dd7a67509c2c7f237d6af700d95bc0b52dbef6f4292b23",
+      "csv_sha256": "53930c6eb677f6ddf298271aceae9d14225b514a784138bb4a207ae27dd32965",
+      "downloadName": "TWSE_DLY_2330, 1D (869).csv",
+      "downloaded_at": "2026-11-28T19:09:38.366Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "repeatOf": "peer-2330-1D",
+      "byteIdentical": true
+    },
+    {
+      "id": "bound-2330-1D",
+      "source": "bound",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-bound-2330-1D.csv.gz",
+      "packed_sha256": "0a6c7a73892f9c38a0c9fc3773f60a491b797d93690bbd0b7c20745c77b649f9",
+      "csv_sha256": "8caa6fc7a6f911ec2021e74fb92d4faaaca7024284825a4ae301a8cc078f46ad",
+      "downloadName": "TWSE_DLY_2330, 1D (870).csv",
+      "downloaded_at": "2026-11-28T19:10:04.783Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "bound-2330-10",
+      "source": "bound",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-range-boxes-20261129-bound-2330-10.csv.gz",
+      "packed_sha256": "1f19acf21c02374e25e9f0ba5b39405517dc5142e88ba82d8e7ccd69d63c0094",
+      "csv_sha256": "cd4deee8782d46c8e1d20df1507441dde1ccf8c6f1545ce9cfc4326802e7b7fe",
+      "downloadName": "TWSE_DLY_2330, 10 (57).csv",
+      "downloaded_at": "2026-11-28T19:10:06.068Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "history-2330-1D",
+      "source": "history",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-history-2330-1D.csv.gz",
+      "packed_sha256": "b8139afbca132f34f1cea819b3da83d446dd483d42a4c6e0ac7924db52912c13",
+      "csv_sha256": "ed6189b75defa24e29285097a88d40e910d6dca55d9a5d102a95e8471e7599aa",
+      "downloadName": "TWSE_DLY_2330, 1D (871).csv",
+      "downloaded_at": "2026-11-28T19:11:29.427Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "past-2330-1D",
+      "source": "past",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-range-boxes-20261129-past-2330-1D.csv.gz",
+      "packed_sha256": "5937186474c9f1a94aba3ac70185a525f4638680b0df4f472e28d094f0264a17",
+      "csv_sha256": "5f33026b634a46393bb7ddf9bc4018a2d92420f022f1a7ad335cfdbd3a30ae52",
+      "downloadName": "TWSE_DLY_2330, 1D (872).csv",
+      "downloaded_at": "2026-11-28T19:12:53.068Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "invalid",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "kind": "Runtime error",
+      "code": "RE10020",
+      "bar": 47,
+      "message": "Error on bar 47: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.",
+      "stack": [
+        {
+          "function": "#main()",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "absolute",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "kind": "Runtime error",
+      "code": "RE10020",
+      "bar": 0,
+      "message": "Error on bar 0: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.",
+      "stack": [
+        {
+          "function": "#main()",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "past-invalid",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "kind": "Runtime error",
+      "code": "RE10026",
+      "bar": 0,
+      "message": "Error on bar 0: Bar index value of the `left` argument (-10001) in `box.set_(left*/xloc)()` is too far from the current bar index. Try using `time` instead.",
+      "stack": [
+        {
+          "function": "#main()",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "source": "ctor-invalid",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "kind": "Runtime error",
+      "code": "RE10020",
+      "bar": 47,
+      "message": "Error on bar 47: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.",
+      "stack": [
+        {
+          "function": "#main()",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "source": "right-invalid",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "kind": "Runtime error",
+      "code": "RE10026",
+      "bar": 47,
+      "message": "Error on bar 47: Bar index value of the `right` argument (-9954) in `box.set_(right*/xlock)()` is too far from the current bar index. Try using `time` instead.",
+      "stack": [
+        {
+          "function": "#main()",
+          "line": 5
+        }
+      ]
+    }
+  ]
+}

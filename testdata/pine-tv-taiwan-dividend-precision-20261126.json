@@ -1,0 +1,33 @@
+{
+  "source": "TradingView Pine Editor, ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "chart": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "timezone": "Asia/Taipei",
+    "session": "regular",
+    "currency": "TWD",
+    "adjustment": "dividends off",
+    "mintick": 5
+  },
+  "time_format": "UNIX timestamp",
+  "rows": 445,
+  "first": 1738544400000,
+  "last": 1795654800000,
+  "file": "pine-tv-taiwan-dividend-precision-20261126-1D.csv.gz",
+  "csv_sha256": "c6f19c9ec2ccc85f476b03612484e386f77e0ec0cef9c59268ae22195515c2ca",
+  "sources": {
+    "4": {
+      "file": "pine-tv-taiwan-dividend-precision-20261126-v4.pine",
+      "sha256": "fb75c3f3c11ee8490809e40380c54687ae6ea8ab611979151e43ea21c9bf833d"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-dividend-precision-20261126-v5.pine",
+      "sha256": "2b5abca990c58b9dfe5a093c2d7162fdd78a1ada5d2b2952f7f28262d7b443b6"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-dividend-precision-20261126-v6.pine",
+      "sha256": "7e2820311b5f2d6042d5934fab69b1b0797ea40302cc1d75b3767bb462790cb7"
+    }
+  }
+}

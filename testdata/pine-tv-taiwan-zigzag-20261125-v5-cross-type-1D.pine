@@ -1,0 +1,18 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag constructor request 5", precision=10)
+active = time >= 1793667600000 and time <= 1795482000000
+sample() =>
+    zz.Settings config = zz.Settings.new(devThreshold=math.abs(close - open), depth=4)
+    zz.ZigZag state = zz.newInstance(config)
+    zz.Pivot last = state.lastPivot()
+    [state.settings.devThreshold, state.settings.depth, state.pivots.size(), na(last) ? 1 : 0, time_close, close, open]
+[threshold, depthValue, count, absent, closeTime, otherClose, otherOpen] = request.security("TWSE:3321", "1D", sample())
+plot(active ? time_close : na, "TWZZ Clock")
+plot(active ? threshold : na, "TWZZ Deviation")
+plot(active ? depthValue : na, "TWZZ Depth")
+plot(active ? count : na, "TWZZ Count")
+plot(active ? absent : na, "TWZZ PivotMissing")
+plot(active ? closeTime : na, "TWZZ OtherClock")
+plot(active ? otherClose : na, "TWZZ OtherClose")
+plot(active ? otherOpen : na, "TWZZ OtherOpen")

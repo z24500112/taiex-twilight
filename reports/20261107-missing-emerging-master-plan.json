@@ -1,0 +1,6779 @@
+{
+  "instruments": [
+    {
+      "symbol": "2730",
+      "name": "美麗信酒店",
+      "full_name": "美麗信酒店股份有限公司",
+      "listed_on": "2011-10-28",
+      "delisted_on": "2024-03-30"
+    },
+    {
+      "symbol": "8115",
+      "name": "帝聞企業股份有限公司    ",
+      "full_name": "帝聞企業股份有限公司",
+      "listed_on": "2006-05-30",
+      "delisted_on": "2024-02-13"
+    },
+    {
+      "symbol": "6731",
+      "name": "啟坤 ",
+      "full_name": "啟坤科技股份有限公司",
+      "listed_on": "2019-04-03",
+      "delisted_on": "2024-01-04"
+    },
+    {
+      "symbol": "2599",
+      "name": "樂揚建設",
+      "full_name": "樂揚建設股份有限公司",
+      "listed_on": "2008-06-24",
+      "delisted_on": "2023-11-09"
+    },
+    {
+      "symbol": "6545",
+      "name": "擎力科技",
+      "full_name": "擎力科技股份有限公司",
+      "listed_on": "2015-08-03",
+      "delisted_on": "2023-10-21"
+    },
+    {
+      "symbol": "6468",
+      "name": "棒辣椒娛樂科技",
+      "full_name": "網石棒辣椒股份有限公司",
+      "listed_on": "2014-09-15",
+      "delisted_on": "2023-07-21"
+    },
+    {
+      "symbol": "7452",
+      "name": "乂迪生",
+      "full_name": "乂迪生科技股份有限公司",
+      "listed_on": "2021-04-16",
+      "delisted_on": "2023-04-01"
+    },
+    {
+      "symbol": "6724",
+      "name": "創王",
+      "full_name": "創王光電股份有限公司",
+      "listed_on": "2018-12-28",
+      "delisted_on": "2023-04-01"
+    },
+    {
+      "symbol": "8492",
+      "name": "兔將創意影業",
+      "full_name": "兔將創意影業股份有限公司",
+      "listed_on": "2016-05-19",
+      "delisted_on": "2023-03-23"
+    },
+    {
+      "symbol": "6575",
+      "name": "心悅生醫",
+      "full_name": "心悅生醫股份有限公司",
+      "listed_on": "2016-01-29",
+      "delisted_on": "2023-01-27"
+    },
+    {
+      "symbol": "8465",
+      "name": "德河海洋生技",
+      "full_name": "德河海洋生技股份有限公司",
+      "listed_on": "2015-05-13",
+      "delisted_on": "2022-12-29"
+    },
+    {
+      "symbol": "8490",
+      "name": "台灣利得生物科技",
+      "full_name": "台灣利得生物科技股份有限公司",
+      "listed_on": "2016-01-14",
+      "delisted_on": "2022-12-28"
+    },
+    {
+      "symbol": "6566",
+      "name": "創益生技",
+      "full_name": "創益生技股份有限公司",
+      "listed_on": "2016-01-20",
+      "delisted_on": "2022-10-15"
+    },
+    {
+      "symbol": "6837",
+      "name": "富利康科技",
+      "full_name": "富利康科技股份有限公司",
+      "listed_on": "2021-09-29",
+      "delisted_on": "2022-10-15"
+    },
+    {
+      "symbol": "4136",
+      "name": "英屬開曼群島商太和生技集團",
+      "full_name": "英屬開曼太和生技集團(股)公司",
+      "listed_on": "2016-01-27",
+      "delisted_on": "2022-10-12"
+    },
+    {
+      "symbol": "6717",
+      "name": "智慧光",
+      "full_name": "智慧光科技股份有限公司",
+      "listed_on": "2018-12-05",
+      "delisted_on": "2022-07-29"
+    },
+    {
+      "symbol": "8491",
+      "name": "真好玩娛樂科技",
+      "full_name": "真好玩娛樂科技股份有限公司",
+      "listed_on": "2016-01-19",
+      "delisted_on": "2022-07-23"
+    },
+    {
+      "symbol": "2246",
+      "name": "凱勝綠能",
+      "full_name": "凱勝綠能科技股份有限公司",
+      "listed_on": "2017-08-11",
+      "delisted_on": "2022-07-19"
+    },
+    {
+      "symbol": "6611",
+      "name": "辣椒方舟移動數位",
+      "full_name": "辣椒方舟移動數位股份有限公司",
+      "listed_on": "2016-10-27",
+      "delisted_on": "2022-07-15"
+    },
+    {
+      "symbol": "6736",
+      "name": "碩辣椒",
+      "full_name": "碩辣椒股份有限公司",
+      "listed_on": "2019-08-15",
+      "delisted_on": "2022-07-14"
+    },
+    {
+      "symbol": "8281",
+      "name": "歐普羅科技",
+      "full_name": "歐普羅科技股份有限公司",
+      "listed_on": "2015-06-02",
+      "delisted_on": "2022-05-20"
+    },
+    {
+      "symbol": "4151",
+      "name": "明躍國際健康科技",
+      "full_name": "明躍國際健康科技股份有限公司",
+      "listed_on": "2010-12-08",
+      "delisted_on": "2022-04-29"
+    },
+    {
+      "symbol": "4191",
+      "name": "法德生技藥品",
+      "full_name": "法德生技藥品股份有限公司",
+      "listed_on": "2013-07-08",
+      "delisted_on": "2022-03-18"
+    },
+    {
+      "symbol": "6633",
+      "name": "萊鎂醫",
+      "full_name": "萊鎂醫療器材股份有限公司",
+      "listed_on": "2017-05-09",
+      "delisted_on": "2022-02-26"
+    },
+    {
+      "symbol": "3688",
+      "name": "華立捷科技",
+      "full_name": "華立捷科技股份有限公司",
+      "listed_on": "2014-04-25",
+      "delisted_on": "2022-01-07"
+    },
+    {
+      "symbol": "3391",
+      "name": "佳得",
+      "full_name": "佳得股份有限公司",
+      "listed_on": "2015-12-29",
+      "delisted_on": "2021-12-21"
+    },
+    {
+      "symbol": "3429",
+      "name": "彥陽科技",
+      "full_name": "彥陽科技股份有限公司",
+      "listed_on": "2007-10-15",
+      "delisted_on": "2021-12-14"
+    }
+  ],
+  "events": [
+    {
+      "symbol": "2730",
+      "kind": "listing",
+      "start_date": "2011-10-28",
+      "key": "2730:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2011&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2011-10-28",
+        "name": "美麗信酒店",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2011&response=json",
+        "row": [
+          13,
+          "2730",
+          "美麗信酒店",
+          "100/10/28",
+          "",
+          "/storage/emerging_register/2011/10/1318996647_2864_CH_02公司概況資料----1000803.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=2730&date=2011",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&TYPEK=all&co_id=2730"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "2730",
+      "kind": "delisting",
+      "start_date": "2024-03-30",
+      "key": "證櫃審字第11300011301號:2730",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11303/11300011301.html",
+      "reason": "公告本中心自113年3月30日起，終止與美麗信酒店股份有限公司（股票代號：2730）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票37,215,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "2730"
+        ],
+        "label": "terminations",
+        "row": [
+          319,
+          "113/03/15",
+          "證櫃審字第11300011301號",
+          "公告本中心自113年3月30日起，終止與美麗信酒店股份有限公司（股票代號：2730）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票...",
+          "./announce/detail.html?content_file=MTEzMDAwMTEzMDEuaHRtbA%3D%3D&docId=MTEzMDAwMTEzMDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwMTEzMDEuaHRtbA%3D%3D&docId=MTEzMDAwMTEzMDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11303/11300011301.html",
+            "date": "中華民國113年03月15日",
+            "number": "證櫃審字第11300011301號",
+            "subject": "公告本中心自113年3月30日起，終止與美麗信酒店股份有限公司（股票代號：2730）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票37,215,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項規定，暨旨揭公司113年3月12日美財字第113031201號函。 ",
+            "content": "<p class='eb_level_1'>一、美麗信酒店股份有限公司於113年3月12日向本中心申請終止興櫃股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，本中心爰公告自113年3月30日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8115",
+      "kind": "listing",
+      "start_date": "2006-05-30",
+      "key": "8115:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2006&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2006-05-30",
+        "name": "帝聞企業股份有限公司    ",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2006&response=json",
+        "row": [
+          23,
+          "8115",
+          "帝聞企業股份有限公司    ",
+          "95/05/30",
+          "新台幣                 10.0000元",
+          "/storage/emerging_register/2008/10/1223352040_3180_CH_OTC網站興櫃個股基本資料--帝聞公司2.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8115&date=2006",
+          "http://mops.twse.com.tw/server-java/t05st03?co_id=8115"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "8115",
+      "kind": "delisting",
+      "start_date": "2024-02-13",
+      "key": "證櫃審字第11301001501號:8115",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11301/11301001501.html",
+      "reason": "公告本中心自113年2月13日起，終止與帝聞企業股份有限公司（股票代號：8115）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票70,000,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8115"
+        ],
+        "label": "terminations",
+        "row": [
+          330,
+          "113/01/29",
+          "證櫃審字第11301001501號",
+          "公告本中心自113年2月13日起，終止與帝聞企業股份有限公司（股票代號：8115）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票...",
+          "./announce/detail.html?content_file=MTEzMDEwMDE1MDEuaHRtbA%3D%3D&docId=MTEzMDEwMDE1MDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDEwMDE1MDEuaHRtbA%3D%3D&docId=MTEzMDEwMDE1MDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11301/11301001501.html",
+            "date": "中華民國113年01月29日",
+            "number": "證櫃審字第11301001501號",
+            "subject": "公告本中心自113年2月13日起，終止與帝聞企業股份有限公司（股票代號：8115）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票70,000,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款及第2項。",
+            "content": "帝聞企業股份有限公司前因協辦輔導推薦證券商群益金鼎證券股份有限公司申請辭任，致該公司僅餘一家輔導推薦證券商永豐金證券股份有限公司，本中心已依規定公告自112年10月25日起停止其普通股股票在證券商營業處所買賣。今因該公司普通股股票停止櫃檯買賣逾三個月，其停止交易原因仍未消滅，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款之情事，本中心爰公告自113年2月13日起終止其股票在證券商營業處所買賣。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6731",
+      "kind": "listing",
+      "start_date": "2019-04-03",
+      "key": "6731:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2019&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2019-04-03",
+        "name": "啟坤 ",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2019&response=json",
+        "row": [
+          42,
+          "6731",
+          "啟坤 ",
+          "108/04/03",
+          "",
+          "/storage/emerging_register/2019/03/1553656958_31112_CH_6731.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6731&date=2019",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6731"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6731",
+      "kind": "delisting",
+      "start_date": "2024-01-04",
+      "key": "證櫃審字第11200125141號:6731",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11212/11200125141.html",
+      "reason": "公告本中心自113年1月4日起，終止與啟坤科技股份有限公司（股票代號：6731）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票54,554,395股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6731"
+        ],
+        "label": "terminations",
+        "row": [
+          349,
+          "112/12/20",
+          "證櫃審字第11200125141號",
+          "公告本中心自113年1月4日起，終止與啟坤科技股份有限公司（股票代號：6731）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票54...",
+          "./announce/detail.html?content_file=MTEyMDAxMjUxNDEuaHRtbA%3D%3D&docId=MTEyMDAxMjUxNDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAxMjUxNDEuaHRtbA%3D%3D&docId=MTEyMDAxMjUxNDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11212/11200125141.html",
+            "date": "中華民國112年12月20日",
+            "number": "證櫃審字第11200125141號",
+            "subject": "公告本中心自113年1月4日起，終止與啟坤科技股份有限公司（股票代號：6731）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票54,554,395股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司112年12月15日啟坤字第1121200001號函。 ",
+            "content": "<p class='eb_level_1'>一、啟坤科技股份有限公司於112年12月15日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，本中心爰公告自113年1月4日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "2599",
+      "kind": "listing",
+      "start_date": "2008-06-24",
+      "key": "2599:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2008&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2008-06-24",
+        "name": "樂揚建設",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2008&response=json",
+        "row": [
+          21,
+          "2599",
+          "樂揚建設",
+          "97/06/24",
+          "新台幣                 10.0000元",
+          "/storage/emerging_register/2008/06/1223005621_1616_CH_OTC網站興櫃個股基本資料--2599樂揚公司.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=2599&date=2008",
+          "http://mops.tse.com.tw/server-java/t05st03?co_id=2599"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "2599",
+      "kind": "delisting",
+      "start_date": "2023-11-09",
+      "key": "證櫃審字第11201017561號:2599",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11210/11201017561.html",
+      "reason": "公告本中心自112年11月9日起，終止與樂揚建設股份有限公司（股票代號：2599）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票98,524,203股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "2599"
+        ],
+        "label": "terminations",
+        "row": [
+          372,
+          "112/10/25",
+          "證櫃審字第11201017561號",
+          "公告本中心自112年11月9日起，終止與樂揚建設股份有限公司（股票代號：2599）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票...",
+          "./announce/detail.html?content_file=MTEyMDEwMTc1NjEuaHRtbA%3D%3D&docId=MTEyMDEwMTc1NjE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMTc1NjEuaHRtbA%3D%3D&docId=MTEyMDEwMTc1NjE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11210/11201017561.html",
+            "date": "中華民國112年10月25日",
+            "number": "證櫃審字第11201017561號",
+            "subject": "公告本中心自112年11月9日起，終止與樂揚建設股份有限公司（股票代號：2599）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票98,524,203股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款及第2項。",
+            "content": "樂揚建設股份有限公司前因主辦輔導推薦證券商統一綜合證券股份有限公司申請辭任，致該公司無主辦輔導推薦證券商，本中心已依規定公告自112年7月21日起停止其普通股股票在證券商營業處所買賣。今因該公司普通股股票停止櫃檯買賣逾三個月，其停止交易原因仍未消滅，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款之情事，本中心爰公告自112年11月9日起終止其股票在證券商營業處所買賣。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6545",
+      "kind": "listing",
+      "start_date": "2015-08-03",
+      "key": "6545:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2015-08-03",
+        "name": "擎力科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+        "row": [
+          27,
+          "6545",
+          "擎力科技",
+          "104/08/03",
+          "新台幣                 10.0000元",
+          "/storage/emerging_register/2015/07/1437541667_4192_CH_02. 網站興櫃個股基本資料(公司概況資料).doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6545&date=2015",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6545"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6545",
+      "kind": "delisting",
+      "start_date": "2023-10-21",
+      "key": "證櫃審字第11200102901號:6545",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11210/11200102901.html",
+      "reason": "公告本中心自112年10月21日起，終止與擎力科技股份有限公司（股票代號：6545）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票22,080,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6545"
+        ],
+        "label": "terminations",
+        "row": [
+          378,
+          "112/10/06",
+          "證櫃審字第11200102901號",
+          "公告本中心自112年10月21日起，終止與擎力科技股份有限公司（股票代號：6545）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票...",
+          "./announce/detail.html?content_file=MTEyMDAxMDI5MDEuaHRtbA%3D%3D&docId=MTEyMDAxMDI5MDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAxMDI5MDEuaHRtbA%3D%3D&docId=MTEyMDAxMDI5MDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11210/11200102901.html",
+            "date": "中華民國112年10月06日",
+            "number": "證櫃審字第11200102901號",
+            "subject": "公告本中心自112年10月21日起，終止與擎力科技股份有限公司（股票代號：6545）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票22,080,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司112年10月2日擎字第112100006號函。 ",
+            "content": "<p class='eb_level_1'>一、擎力科技股份有限公司於112年10月2日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，本中心爰公告自112年10月21日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6468",
+      "kind": "listing",
+      "start_date": "2014-09-15",
+      "key": "6468:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2014&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2014-09-15",
+        "name": "棒辣椒娛樂科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2014&response=json",
+        "row": [
+          51,
+          "6468",
+          "棒辣椒娛樂科技",
+          "103/09/15",
+          "",
+          "/storage/emerging_register/2014/09/1416296630_11272_CH_公司概況-更新.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6468&date=2014",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6468"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6468",
+      "kind": "delisting",
+      "start_date": "2023-07-21",
+      "key": "證櫃審字第11200068871號:6468",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11207/11200068871.html",
+      "reason": "公告本中心自112年7月21日起，終止與網石棒辣椒股份有限公司（股票代號：6468）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票12,074,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6468"
+        ],
+        "label": "terminations",
+        "row": [
+          407,
+          "112/07/06",
+          "證櫃審字第11200068871號",
+          "公告本中心自112年7月21日起，終止與網石棒辣椒股份有限公司（股票代號：6468）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票...",
+          "./announce/detail.html?content_file=MTEyMDAwNjg4NzEuaHRtbA%3D%3D&docId=MTEyMDAwNjg4NzE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAwNjg4NzEuaHRtbA%3D%3D&docId=MTEyMDAwNjg4NzE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11207/11200068871.html",
+            "date": "中華民國112年07月06日",
+            "number": "證櫃審字第11200068871號",
+            "subject": "公告本中心自112年7月21日起，終止與網石棒辣椒股份有限公司（股票代號：6468）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票12,074,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司112年7月3日棒辣椒(112)字第112008號函。",
+            "content": "<p class='eb_level_1'>一、網石棒辣椒股份有限公司於112年7月3日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，本中心爰公告自112年7月21日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "7452",
+      "kind": "listing",
+      "start_date": "2021-04-16",
+      "key": "7452:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2021-04-16",
+        "name": "乂迪生",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+        "row": [
+          60,
+          "7452",
+          "乂迪生",
+          "110/04/16",
+          "",
+          "/storage/emerging_register/2021/04/1617790208_7932_CH_7452.doc",
+          "公司基本資料查詢",
+          "",
+          "./ipo/detail.html?code=7452&date=2021",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=7452"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "7452",
+      "kind": "delisting",
+      "start_date": "2023-04-01",
+      "key": "證櫃審字第11200012791號:7452",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11203/11200012791.html",
+      "reason": "公告本中心自112年4月1日起，終止與乂迪生科技股份有限公司（股票代號：7452）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票16,374,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "7452"
+        ],
+        "label": "terminations",
+        "row": [
+          430,
+          "112/03/17",
+          "證櫃審字第11200012791號",
+          "公告本中心自112年4月1日起，終止與乂迪生科技股份有限公司（股票代號：7452）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票1...",
+          "./announce/detail.html?content_file=MTEyMDAwMTI3OTEuaHRtbA%3D%3D&docId=MTEyMDAwMTI3OTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAwMTI3OTEuaHRtbA%3D%3D&docId=MTEyMDAwMTI3OTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11203/11200012791.html",
+            "date": "中華民國112年03月17日",
+            "number": "證櫃審字第11200012791號",
+            "subject": "公告本中心自112年4月1日起，終止與乂迪生科技股份有限公司（股票代號：7452）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票16,374,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司112年3月14日乂字第112004號函。 ",
+            "content": "<p class='eb_level_1'>一、乂迪生科技股份有限公司於112年3月14日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款之情事，本中心爰公告自112年4月1日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6724",
+      "kind": "listing",
+      "start_date": "2018-12-28",
+      "key": "6724:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2018&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2018-12-28",
+        "name": "創王",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2018&response=json",
+        "row": [
+          2,
+          "6724",
+          "創王",
+          "107/12/28",
+          "",
+          "/storage/emerging_register/2018/12/1545208811_16448_CH_6724.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6724&date=2018",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6724"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6724",
+      "kind": "delisting",
+      "start_date": "2023-04-01",
+      "key": "證櫃審字第11201003841號:6724",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11203/11201003841.html",
+      "reason": "公告本中心自112年4月1日起，終止與創王光電股份有限公司（股票代號：6724）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票42,600,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6724"
+        ],
+        "label": "terminations",
+        "row": [
+          431,
+          "112/03/17",
+          "證櫃審字第11201003841號",
+          "公告本中心自112年4月1日起，終止與創王光電股份有限公司（股票代號：6724）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票4...",
+          "./announce/detail.html?content_file=MTEyMDEwMDM4NDEuaHRtbA%3D%3D&docId=MTEyMDEwMDM4NDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMDM4NDEuaHRtbA%3D%3D&docId=MTEyMDEwMDM4NDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11203/11201003841.html",
+            "date": "中華民國112年03月17日",
+            "number": "證櫃審字第11201003841號",
+            "subject": "公告本中心自112年4月1日起，終止與創王光電股份有限公司（股票代號：6724）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票42,600,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款及第2項。",
+            "content": "創王光電股份有限公司前因主辦輔導推薦證券商第一金證券股份有限公司申請辭任，致該公司無主辦輔導推薦證券商且僅餘ㄧ家輔導推薦證券商統一綜合證券股份有限公司，本中心已依規定公告自111年12月16日起停止其普通股股票在證券商營業處所買賣。今因該公司普通股股票停止櫃檯買賣逾三個月，其停止交易原因仍未消滅，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第2款之情事，本中心爰公告自112年4月1日起終止其股票在證券商營業處所買賣。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8492",
+      "kind": "listing",
+      "start_date": "2016-05-19",
+      "key": "8492:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-05-19",
+        "name": "兔將創意影業",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          38,
+          "8492",
+          "兔將創意影業",
+          "105/05/19",
+          "",
+          "/storage/emerging_register/2016/05/1462355236_13700_CH_02 公司概況資料-兔將_20160505.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8492&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=8492"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "8492",
+      "kind": "delisting",
+      "start_date": "2023-03-23",
+      "key": "證櫃審字第11201003391號:8492",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11203/11201003391.html",
+      "reason": "公告本中心自112年3月23日起，終止與兔將創意影業股份有限公司（股票代號：8492）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票21,500,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8492"
+        ],
+        "label": "terminations",
+        "row": [
+          436,
+          "112/03/08",
+          "證櫃審字第11201003391號",
+          "公告本中心自112年3月23日起，終止與兔將創意影業股份有限公司（股票代號：8492）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股...",
+          "./announce/detail.html?content_file=MTEyMDEwMDMzOTEuaHRtbA%3D%3D&docId=MTEyMDEwMDMzOTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMDMzOTEuaHRtbA%3D%3D&docId=MTEyMDEwMDMzOTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11203/11201003391.html",
+            "date": "中華民國112年03月08日",
+            "number": "證櫃審字第11201003391號",
+            "subject": "公告本中心自112年3月23日起，終止與兔將創意影業股份有限公司（股票代號：8492）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票21,500,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、兔將創意影業股份有限公司之主辦輔導推薦證券商福邦證券股份有限公司及協辦輔導推薦證券商康和綜合證券股份有限公司分別向本中心申請辭任，致該公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰公告自112年3月23日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6575",
+      "kind": "listing",
+      "start_date": "2016-01-29",
+      "key": "6575:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-01-29",
+        "name": "心悅生醫",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          53,
+          "6575",
+          "心悅生醫",
+          "105/01/29",
+          "",
+          "/storage/emerging_register/2016/01/1453186384_38680_CH_附件21-2-1、網站興櫃個股基本資料(公司概況資料-0118B).doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6575&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6575"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6575",
+      "kind": "delisting",
+      "start_date": "2023-01-27",
+      "key": "證櫃審字第11201000662號:6575",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11201/11201000662.html",
+      "reason": "公告自112年1月27日起終止與心悅生醫股份有限公司（股票代號：6575）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票115,914,280股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6575"
+        ],
+        "label": "terminations",
+        "row": [
+          447,
+          "112/01/12",
+          "證櫃審字第11201000662號",
+          "公告自112年1月27日起終止與心悅生醫股份有限公司（股票代號：6575）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票115,...",
+          "./announce/detail.html?content_file=MTEyMDEwMDA2NjIuaHRtbA%3D%3D&docId=MTEyMDEwMDA2NjI%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMDA2NjIuaHRtbA%3D%3D&docId=MTEyMDEwMDA2NjI%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11201/11201000662.html",
+            "date": "中華民國112年01月12日",
+            "number": "證櫃審字第11201000662號",
+            "subject": "公告自112年1月27日起終止與心悅生醫股份有限公司（股票代號：6575）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票115,914,280股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則(下稱興櫃審查準則)第40條第1項第3款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、心悅生醫股份有限公司(下稱心悅公司)前因主辦輔導推薦證券商富邦綜合證券股份有限公司申請辭任，核有興櫃審查準則第38條第1項第1款之情事，本中心業已依規公告自111年12月29日起停止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、今心悅公司之協辦輔導推薦證券商台新綜合證券股份有限公司及凱基證券股份有限公司分別向本中心申請辭任，致該公司無輔導推薦證券商，核有前揭審查準則第40條第1項第3款之情事，爰依規公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8465",
+      "kind": "listing",
+      "start_date": "2015-05-13",
+      "key": "8465:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2015-05-13",
+        "name": "德河海洋生技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+        "row": [
+          46,
+          "8465",
+          "德河海洋生技",
+          "104/05/13",
+          "",
+          "/storage/emerging_register/2015/04/1430392481_10504_CH_附件二一之二-網站興櫃個股基本資料(公司概況資料).docx",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8465&date=2015",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=8465"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "8465",
+      "kind": "delisting",
+      "start_date": "2022-12-29",
+      "key": "證櫃審字第11100132361號:8465",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11112/11100132361.html",
+      "reason": "公告自111年12月29日起終止與德河海洋生技股份有限公司（股票代號：8465）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票20,152,859股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8465"
+        ],
+        "label": "terminations",
+        "row": [
+          453,
+          "111/12/14",
+          "證櫃審字第11100132361號",
+          "公告自111年12月29日起終止與德河海洋生技股份有限公司（股票代號：8465）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票20...",
+          "./announce/detail.html?content_file=MTExMDAxMzIzNjEuaHRtbA%3D%3D&docId=MTExMDAxMzIzNjE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMzIzNjEuaHRtbA%3D%3D&docId=MTExMDAxMzIzNjE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11112/11100132361.html",
+            "date": "中華民國111年12月14日",
+            "number": "證櫃審字第11100132361號",
+            "subject": "公告自111年12月29日起終止與德河海洋生技股份有限公司（股票代號：8465）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票20,152,859股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司111年12月12日德(總)字第111121201號函。 ",
+            "content": "<p class='eb_level_1'>一、德河海洋生技股份有限公司於111年12月12日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰公告自111年12月29日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8490",
+      "kind": "listing",
+      "start_date": "2016-01-14",
+      "key": "8490:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-01-14",
+        "name": "台灣利得生物科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          64,
+          "8490",
+          "台灣利得生物科技",
+          "105/01/14",
+          "",
+          "/storage/emerging_register/2016/01/1451876613_83860_CH_21-02. 網站興櫃個股基本資料(公司概況資料)1224修.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8490&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=8490"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "8490",
+      "kind": "delisting",
+      "start_date": "2022-12-28",
+      "key": "證櫃審字第11101020431號:8490",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11112/11101020431.html",
+      "reason": "公告自111年12月28日起終止與台灣利得生物科技股份有限公司（股票代號：8490）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票49,500,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8490"
+        ],
+        "label": "terminations",
+        "row": [
+          455,
+          "111/12/13",
+          "證櫃審字第11101020431號",
+          "公告自111年12月28日起終止與台灣利得生物科技股份有限公司（股票代號：8490）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股...",
+          "./announce/detail.html?content_file=MTExMDEwMjA0MzEuaHRtbA%3D%3D&docId=MTExMDEwMjA0MzE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMjA0MzEuaHRtbA%3D%3D&docId=MTExMDEwMjA0MzE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11112/11101020431.html",
+            "date": "中華民國111年12月13日",
+            "number": "證櫃審字第11101020431號",
+            "subject": "公告自111年12月28日起終止與台灣利得生物科技股份有限公司（股票代號：8490）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票49,500,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、台灣利得生物科技股份有限公司之主辦及協辦輔導推薦證券商日盛證券股份有限公司及華南永昌綜合證券股份有限公司分別向本中心申請辭任，致該公司無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，爰公告自111年12月28日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6566",
+      "kind": "listing",
+      "start_date": "2016-01-20",
+      "key": "6566:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-01-20",
+        "name": "創益生技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          60,
+          "6566",
+          "創益生技",
+          "105/01/20",
+          "",
+          "/storage/emerging_register/2016/01/1452243744_10576_CH_附件21-2. 網站興櫃個股基本資料(公司概況資料).docx",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6566&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6566"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6566",
+      "kind": "delisting",
+      "start_date": "2022-10-15",
+      "key": "證櫃審字第11100108041號:6566",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11109/11100108041.html",
+      "reason": "公告自111年10月15日起，終止與創益生技股份有限公司（股票代號：6566）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票26,972,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6566"
+        ],
+        "label": "terminations",
+        "row": [
+          474,
+          "111/09/30",
+          "證櫃審字第11100108041號",
+          "公告自111年10月15日起，終止與創益生技股份有限公司（股票代號：6566）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票26,...",
+          "./announce/detail.html?content_file=MTExMDAxMDgwNDEuaHRtbA%3D%3D&docId=MTExMDAxMDgwNDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMDgwNDEuaHRtbA%3D%3D&docId=MTExMDAxMDgwNDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11109/11100108041.html",
+            "date": "中華民國111年09月30日",
+            "number": "證櫃審字第11100108041號",
+            "subject": "公告自111年10月15日起，終止與創益生技股份有限公司（股票代號：6566）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票26,972,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項規定，暨旨揭公司111年9月27日111(管)字090001號函。",
+            "content": "<p class='eb_level_1'>一、創益生技股份有限公司於111年9月27日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規公告自111年10月15日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6837",
+      "kind": "listing",
+      "start_date": "2021-09-29",
+      "key": "6837:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2021-09-29",
+        "name": "富利康科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+        "row": [
+          34,
+          "6837",
+          "富利康科技",
+          "110/09/29",
+          "",
+          "/storage/emerging_register/2021/09/1631587551_12448_CH_6837.doc",
+          "公司基本資料查詢",
+          "",
+          "./ipo/detail.html?code=6837&date=2021",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6837"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6837",
+      "kind": "delisting",
+      "start_date": "2022-10-15",
+      "key": "證櫃審字第11101016332號:6837",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11109/11101016332.html",
+      "reason": "公告自111年10月15日起終止與富利康科技股份有限公司（股票代號：6837）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票32,507,750股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6837"
+        ],
+        "label": "terminations",
+        "row": [
+          475,
+          "111/09/30",
+          "證櫃審字第11101016332號",
+          "公告自111年10月15日起終止與富利康科技股份有限公司（股票代號：6837）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票32...",
+          "./announce/detail.html?content_file=MTExMDEwMTYzMzIuaHRtbA%3D%3D&docId=MTExMDEwMTYzMzI%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTYzMzIuaHRtbA%3D%3D&docId=MTExMDEwMTYzMzI%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11109/11101016332.html",
+            "date": "中華民國111年09月30日",
+            "number": "證櫃審字第11101016332號",
+            "subject": "公告自111年10月15日起終止與富利康科技股份有限公司（股票代號：6837）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票32,507,750股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則(下稱興櫃審查準則)第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、富利康科技股份有限公司(下稱富利康公司)前因未依法令規定辦理111年第2季財務報告之公告申報，核有興櫃審查準則第38條第1項第3款之情事，本中心業已依規公告自111年8月23日起停止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、今富利康公司之主辦及協辦輔導推薦證券商宏遠證券股份有限公司及統一綜合證券股份有限公司分別向本中心申請辭任，致該公司已無輔導推薦證券商，核有前揭審查準則第40條第1項第3款之情事，爰依規公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "4136",
+      "kind": "listing",
+      "start_date": "2016-01-27",
+      "key": "4136:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-01-27",
+        "name": "英屬開曼群島商太和生技集團",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          54,
+          "4136",
+          "英屬開曼群島商太和生技集團",
+          "105/01/27",
+          "",
+          "/storage/emerging_register/2016/01/1452671870_22956_CH_24.太和生技公司概況資料.docx",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=4136&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=4136"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "4136",
+      "kind": "delisting",
+      "start_date": "2022-10-12",
+      "key": "證櫃審字第11101016202號:4136",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11109/11101016202.html",
+      "reason": "公告自111年10月12日起終止與英屬開曼太和生技集團(股)公司（股票代號：4136）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票36,146,895股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "4136"
+        ],
+        "label": "terminations",
+        "row": [
+          477,
+          "111/09/27",
+          "證櫃審字第11101016202號",
+          "公告自111年10月12日起終止與英屬開曼太和生技集團(股)公司（股票代號：4136）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股...",
+          "./announce/detail.html?content_file=MTExMDEwMTYyMDIuaHRtbA%3D%3D&docId=MTExMDEwMTYyMDI%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTYyMDIuaHRtbA%3D%3D&docId=MTExMDEwMTYyMDI%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11109/11101016202.html",
+            "date": "中華民國111年09月27日",
+            "number": "證櫃審字第11101016202號",
+            "subject": "公告自111年10月12日起終止與英屬開曼太和生技集團(股)公司（股票代號：4136）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票36,146,895股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、英屬開曼太和生技集團(股)公司之主辦及協辦輔導推薦證券商宏遠證券股份有限公司及永豐金證券股份有限公司分別向本中心申請辭任，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，爰依規公告自111年10月12日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6717",
+      "kind": "listing",
+      "start_date": "2018-12-05",
+      "key": "6717:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2018&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2018-12-05",
+        "name": "智慧光",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2018&response=json",
+        "row": [
+          10,
+          "6717",
+          "智慧光",
+          "107/12/05",
+          "新台幣                 10.0000元",
+          "/storage/emerging_register/2018/11/1543298526_11224_CH_6717.docx",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6717&date=2018",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6717"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6717",
+      "kind": "delisting",
+      "start_date": "2022-07-29",
+      "key": "證櫃審字第11100624511號:6717",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11107/11100624511.html",
+      "reason": "公告本中心自111年7月29日起，終止與智慧光科技股份有限公司（股票代號：6717）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票24,936,562股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6717"
+        ],
+        "label": "terminations",
+        "row": [
+          500,
+          "111/07/14",
+          "證櫃審字第11100624511號",
+          "公告本中心自111年7月29日起，終止與智慧光科技股份有限公司（股票代號：6717）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股...",
+          "./announce/detail.html?content_file=MTExMDA2MjQ1MTEuaHRtbA%3D%3D&docId=MTExMDA2MjQ1MTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDA2MjQ1MTEuaHRtbA%3D%3D&docId=MTExMDA2MjQ1MTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11107/11100624511.html",
+            "date": "中華民國111年07月14日",
+            "number": "證櫃審字第11100624511號",
+            "subject": "公告本中心自111年7月29日起，終止與智慧光科技股份有限公司（股票代號：6717）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票24,936,562股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、智慧光科技股份有限公司之主辦輔導推薦證券商元富證券股份有限公司及協辦輔導推薦證券商宏遠證券股份有限公司分別向本中心申請辭任，致該公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰公告自111年7月29日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8491",
+      "kind": "listing",
+      "start_date": "2016-01-19",
+      "key": "8491:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-01-19",
+        "name": "真好玩娛樂科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          61,
+          "8491",
+          "真好玩娛樂科技",
+          "105/01/19",
+          "",
+          "/storage/emerging_register/2016/01/1452072627_7220_CH_02.  網站興櫃個股基本資料(公司概況資料)__8491.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8491&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=8491"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "8491",
+      "kind": "delisting",
+      "start_date": "2022-07-23",
+      "key": "證櫃審字第11101010601號:8491",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11107/11101010601.html",
+      "reason": "自111年7月23日起，終止與真好玩娛樂科技股份有限公司（股票代號：8491）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票27,171,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8491"
+        ],
+        "label": "terminations",
+        "row": [
+          502,
+          "111/07/08",
+          "證櫃審字第11101010601號",
+          "自111年7月23日起，終止與真好玩娛樂科技股份有限公司（股票代號：8491）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票27...",
+          "./announce/detail.html?content_file=MTExMDEwMTA2MDEuaHRtbA%3D%3D&docId=MTExMDEwMTA2MDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTA2MDEuaHRtbA%3D%3D&docId=MTExMDEwMTA2MDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11107/11101010601.html",
+            "date": "中華民國111年07月08日",
+            "number": "證櫃審字第11101010601號",
+            "subject": "自111年7月23日起，終止與真好玩娛樂科技股份有限公司（股票代號：8491）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票27,171,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、真好玩娛樂科技股份有限公司(以下簡稱真好玩公司)前因協辦輔導推薦證券商玉山綜合證券股份有限公司申請辭任，致真好玩公司僅餘主辦輔導推薦證券商永豐金證券股份有限公司，本中心已依規定於111年5月6日公告，自111年5月13日起停止其普通股股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、今因永豐金證券股份有限公司申請辭任，致真好玩公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰依規定自111年7月23日起終止其股票在證券商營業處所買賣。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "2246",
+      "kind": "listing",
+      "start_date": "2017-08-11",
+      "key": "2246:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2017&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2017-08-11",
+        "name": "凱勝綠能",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2017&response=json",
+        "row": [
+          26,
+          "2246",
+          "凱勝綠能",
+          "106/08/11",
+          "新台幣                 10.0000元",
+          "/storage/emerging_register/2017/08/1501750566_7692_CH_02  網站興櫃個股基本資料(公司概況資料)20170803.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=2246&date=2017",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=2246"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "2246",
+      "kind": "delisting",
+      "start_date": "2022-07-19",
+      "key": "證櫃審字第11101010211號:2246",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11107/11101010211.html",
+      "reason": "公告本中心自111年7月19日起，終止與凱勝綠能科技股份有限公司（股票代號：2246）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票51,170,400股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "2246"
+        ],
+        "label": "terminations",
+        "row": [
+          505,
+          "111/07/04",
+          "證櫃審字第11101010211號",
+          "公告本中心自111年7月19日起，終止與凱勝綠能科技股份有限公司（股票代號：2246）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股...",
+          "./announce/detail.html?content_file=MTExMDEwMTAyMTEuaHRtbA%3D%3D&docId=MTExMDEwMTAyMTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTAyMTEuaHRtbA%3D%3D&docId=MTExMDEwMTAyMTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11107/11101010211.html",
+            "date": "中華民國111年07月04日",
+            "number": "證櫃審字第11101010211號",
+            "subject": "公告本中心自111年7月19日起，終止與凱勝綠能科技股份有限公司（股票代號：2246）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票51,170,400股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、凱勝綠能科技股份有限公司之主辦輔導推薦證券商富邦綜合證券股份有限公司及協辦輔導推薦證券商台新綜合證券股份有限公司分別向本中心申請辭任，致該公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰公告自111年7月19日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6611",
+      "kind": "listing",
+      "start_date": "2016-10-27",
+      "key": "6611:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2016-10-27",
+        "name": "辣椒方舟移動數位",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2016&response=json",
+        "row": [
+          13,
+          "6611",
+          "辣椒方舟移動數位",
+          "105/10/27",
+          "",
+          "/storage/emerging_register/2016/10/1476701821_15236_CH_02  網站興櫃個股基本資料(公司概況資料)_方舟.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6611&date=2016",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6611"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6611",
+      "kind": "delisting",
+      "start_date": "2022-07-15",
+      "key": "證櫃審字第11101010011號:6611",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11106/11101010011.html",
+      "reason": "公告本中心自111年7月15日起，終止與辣椒方舟移動數位股份有限公司（股票代號：6611）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票2,447,550股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6611"
+        ],
+        "label": "terminations",
+        "row": [
+          506,
+          "111/06/30",
+          "證櫃審字第11101010011號",
+          "公告本中心自111年7月15日起，終止與辣椒方舟移動數位股份有限公司（股票代號：6611）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普...",
+          "./announce/detail.html?content_file=MTExMDEwMTAwMTEuaHRtbA%3D%3D&docId=MTExMDEwMTAwMTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTAwMTEuaHRtbA%3D%3D&docId=MTExMDEwMTAwMTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11106/11101010011.html",
+            "date": "中華民國111年06月30日",
+            "number": "證櫃審字第11101010011號",
+            "subject": "公告本中心自111年7月15日起，終止與辣椒方舟移動數位股份有限公司（股票代號：6611）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票2,447,550股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、辣椒方舟移動數位股份有限公司之主辦輔導推薦證券商華南永昌綜合證券股份有限公司及協辦輔導推薦證券商致和證券股份有限公司分別向本中心申請辭任，致該公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰公告自111年7月15日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6736",
+      "kind": "listing",
+      "start_date": "2019-08-15",
+      "key": "6736:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2019&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2019-08-15",
+        "name": "碩辣椒",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2019&response=json",
+        "row": [
+          30,
+          "6736",
+          "碩辣椒",
+          "108/08/15",
+          "",
+          "/storage/emerging_register/2019/08/1565171319_23736_CH_6736.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6736&date=2019",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6736"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6736",
+      "kind": "delisting",
+      "start_date": "2022-07-14",
+      "key": "證櫃審字第11101009971號:6736",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11106/11101009971.html",
+      "reason": "公告自111年7月14日起，終止與碩辣椒股份有限公司（股票代號：6736）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票12,555,000股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6736"
+        ],
+        "label": "terminations",
+        "row": [
+          508,
+          "111/06/29",
+          "證櫃審字第11101009971號",
+          "公告自111年7月14日起，終止與碩辣椒股份有限公司（股票代號：6736）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票12,5...",
+          "./announce/detail.html?content_file=MTExMDEwMDk5NzEuaHRtbA%3D%3D&docId=MTExMDEwMDk5NzE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMDk5NzEuaHRtbA%3D%3D&docId=MTExMDEwMDk5NzE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11106/11101009971.html",
+            "date": "中華民國111年06月29日",
+            "number": "證櫃審字第11101009971號",
+            "subject": "公告自111年7月14日起，終止與碩辣椒股份有限公司（股票代號：6736）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票12,555,000股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、碩辣椒股份有限公司（下稱碩辣椒公司）前因主辦輔導推薦證券商群益金鼎證券股份有限公司申請辭任，致碩辣椒公司僅餘一家協辦輔導推薦證券商華南永昌綜合證券股份有限公司，本中心已依規定於111年6月1日公告，自111年6月9日起停止其普通股股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、今因華南永昌綜合證券股份有限公司申請辭任，致碩辣椒公司已無輔導推薦證券商，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，本中心爰依規定公告自111年7月14日起終止其股票在證券商營業處所買賣。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8281",
+      "kind": "listing",
+      "start_date": "2015-06-02",
+      "key": "8281:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2015-06-02",
+        "name": "歐普羅科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+        "row": [
+          43,
+          "8281",
+          "歐普羅科技",
+          "104/06/02",
+          "",
+          "/storage/emerging_register/2015/05/1432111042_6672_CH_02  網站興櫃個股基本資料(公司概況資料)(0520).doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=8281&date=2015",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=8281"
+        ],
+        "earlier_registration_evidence": [
+          {
+            "date": "2004-05-18",
+            "name": "歐普羅科技股份有限公司",
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2004&response=json",
+            "row": [
+              38,
+              "8281",
+              "歐普羅科技股份有限公司",
+              "93/05/18",
+              "",
+              "/storage/emerging_register/2008/10/1222934452_2556_CH_OTC網站興櫃個股基本資料--8281.doc",
+              "公司基本資料查詢",
+              "./ipo/detail.html?code=8281&date=2004",
+              "http://mops.twse.com.tw/server-java/t05st03?co_id=8281"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "8281",
+      "kind": "delisting",
+      "start_date": "2022-05-20",
+      "key": "證櫃審字第11100039911號:8281",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11105/11100039911.html",
+      "reason": "公告自111年5月20日起，終止與歐普羅科技股份有限公司（股票代號：8281）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票32,519,438股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8281"
+        ],
+        "label": "terminations",
+        "row": [
+          525,
+          "111/05/05",
+          "證櫃審字第11100039911號",
+          "公告自111年5月20日起，終止與歐普羅科技股份有限公司（股票代號：8281）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票32,...",
+          "./announce/detail.html?content_file=MTExMDAwMzk5MTEuaHRtbA%3D%3D&docId=MTExMDAwMzk5MTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAwMzk5MTEuaHRtbA%3D%3D&docId=MTExMDAwMzk5MTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11105/11100039911.html",
+            "date": "中華民國111年05月05日",
+            "number": "證櫃審字第11100039911號",
+            "subject": "公告自111年5月20日起，終止與歐普羅科技股份有限公司（股票代號：8281）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票32,519,438股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司111年4月29日歐普羅字第111003號函。 ",
+            "content": "<p class='eb_level_1'>一、歐普羅科技股份有限公司於111年4月29日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規定自111年5月20日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "4151",
+      "kind": "listing",
+      "start_date": "2010-12-08",
+      "key": "4151:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2010&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2010-12-08",
+        "name": "明躍國際健康科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2010&response=json",
+        "row": [
+          12,
+          "4151",
+          "明躍國際健康科技",
+          "99/12/08",
+          "",
+          "/storage/emerging_register/2010/11/1290998766_144_CH_07公司概況表.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=4151&date=2010",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&TYPEK=all&co_id=4151"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "4151",
+      "kind": "delisting",
+      "start_date": "2022-04-29",
+      "key": "證櫃審字第11100032341號:4151",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11104/11100032341.html",
+      "reason": "公告自111年4月29日起，終止與明躍國際健康科技股份有限公司（股票代號：4151）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票50,025,745股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "4151"
+        ],
+        "label": "terminations",
+        "row": [
+          529,
+          "111/04/14",
+          "證櫃審字第11100032341號",
+          "公告自111年4月29日起，終止與明躍國際健康科技股份有限公司（股票代號：4151）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票...",
+          "./announce/detail.html?content_file=MTExMDAwMzIzNDEuaHRtbA%3D%3D&docId=MTExMDAwMzIzNDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAwMzIzNDEuaHRtbA%3D%3D&docId=MTExMDAwMzIzNDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11104/11100032341.html",
+            "date": "中華民國111年04月14日",
+            "number": "證櫃審字第11100032341號",
+            "subject": "公告自111年4月29日起，終止與明躍國際健康科技股份有限公司（股票代號：4151）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票50,025,745股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司111年4月11日明躍管字第11104002號函。 ",
+            "content": "<p class='eb_level_1'>一、明躍國際健康科技股份有限公司於111年4月11日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規定自111年4月29日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "4191",
+      "kind": "listing",
+      "start_date": "2013-07-08",
+      "key": "4191:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2013&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2013-07-08",
+        "name": "法德生技藥品",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2013&response=json",
+        "row": [
+          32,
+          "4191",
+          "法德生技藥品",
+          "102/07/08",
+          "",
+          "/storage/emerging_register/2013/06/1372221213_6764_CH_01公司概況資料----法德.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=4191&date=2013",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&TYPEK=all&co_id=4191"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "4191",
+      "kind": "delisting",
+      "start_date": "2022-03-18",
+      "key": "證櫃審字第11101003553號:4191",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11103/11101003553.html",
+      "reason": "公告自111年3月18日起終止與法德生技藥品股份有限公司（股票代號：4191）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68,691,323股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "4191"
+        ],
+        "label": "terminations",
+        "row": [
+          538,
+          "111/03/03",
+          "證櫃審字第11101003553號",
+          "公告自111年3月18日起終止與法德生技藥品股份有限公司（股票代號：4191）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68...",
+          "./announce/detail.html?content_file=MTExMDEwMDM1NTMuaHRtbA%3D%3D&docId=MTExMDEwMDM1NTM%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMDM1NTMuaHRtbA%3D%3D&docId=MTExMDEwMDM1NTM%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11103/11101003553.html",
+            "date": "中華民國111年03月03日",
+            "number": "證櫃審字第11101003553號",
+            "subject": "公告自111年3月18日起終止與法德生技藥品股份有限公司（股票代號：4191）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68,691,323股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項規定。 ",
+            "content": "<p class='eb_level_1'>一、法德生技藥品股份有限公司之主辦輔導推薦證券商辦德信綜合證券股份有限公司，以及協辦輔導推薦證券商元大證券股份有限公司及凱基證券股份有限公司分別向本中心申請辭任，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，依規定自111年3月18日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6633",
+      "kind": "listing",
+      "start_date": "2017-05-09",
+      "key": "6633:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2017&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2017-05-09",
+        "name": "萊鎂醫",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2017&response=json",
+        "row": [
+          40,
+          "6633",
+          "萊鎂醫",
+          "106/05/09",
+          "",
+          "/storage/emerging_register/2017/04/1492768334_7072_CH_021-02. 網站興櫃個股基本資料(公司概況資料).doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=6633&date=2017",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=6633"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "6633",
+      "kind": "delisting",
+      "start_date": "2022-02-26",
+      "key": "證櫃審字第11100007691號:6633",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11102/11100007691.html",
+      "reason": "公告自111年2月26日起，終止與萊鎂醫療器材股份有限公司（股票代號：6633）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票40,538,500股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6633"
+        ],
+        "label": "terminations",
+        "row": [
+          544,
+          "111/02/11",
+          "證櫃審字第11100007691號",
+          "公告自111年2月26日起，終止與萊鎂醫療器材股份有限公司（股票代號：6633）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票40...",
+          "./announce/detail.html?content_file=MTExMDAwMDc2OTEuaHRtbA%3D%3D&docId=MTExMDAwMDc2OTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAwMDc2OTEuaHRtbA%3D%3D&docId=MTExMDAwMDc2OTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11102/11100007691.html",
+            "date": "中華民國111年02月11日",
+            "number": "證櫃審字第11100007691號",
+            "subject": "公告自111年2月26日起，終止與萊鎂醫療器材股份有限公司（股票代號：6633）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票40,538,500股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項規定，暨旨揭公司111年1月27日萊字第1110127001號函。 ",
+            "content": "<p class='eb_level_1'>一、萊鎂醫療器材股份有限公司於111年1月27日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規定自111年2月26日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "3688",
+      "kind": "listing",
+      "start_date": "2014-04-25",
+      "key": "3688:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2014&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2014-04-25",
+        "name": "華立捷科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2014&response=json",
+        "row": [
+          69,
+          "3688",
+          "華立捷科技",
+          "103/04/25",
+          "",
+          "/storage/emerging_register/2014/04/1397461340_9120_CH_01公司概況資料3688.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=3688&date=2014",
+          "http://mops.twse.com.tw/mops/web/t05st03?encodeURIComponent=1&amp;step=1&amp;firstin=1&amp;off=1&amp;keyword4=&amp;code1=&amp;TYPEK2=&amp;checkbtn=&amp;queryName=co_id&amp;TYPEK=all&amp;co_id=3688"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "3688",
+      "kind": "delisting",
+      "start_date": "2022-01-07",
+      "key": "證櫃審字第11000141601號:3688",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11012/11000141601.html",
+      "reason": "公告自111年1月7日起，終止與華立捷科技股份有限公司（股票代號：3688）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票93,122,800股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "3688"
+        ],
+        "label": "terminations",
+        "row": [
+          568,
+          "110/12/23",
+          "證櫃審字第11000141601號",
+          "公告自111年1月7日起，終止與華立捷科技股份有限公司（股票代號：3688）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票93,1...",
+          "./announce/detail.html?content_file=MTEwMDAxNDE2MDEuaHRtbA%3D%3D&docId=MTEwMDAxNDE2MDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDAxNDE2MDEuaHRtbA%3D%3D&docId=MTEwMDAxNDE2MDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11012/11000141601.html",
+            "date": "中華民國110年12月23日",
+            "number": "證櫃審字第11000141601號",
+            "subject": "公告自111年1月7日起，終止與華立捷科技股份有限公司（股票代號：3688）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票93,122,800股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司110年12月20日華(財)字第1100006號函。",
+            "content": "<p class='eb_level_1'>一、華立捷科技股份有限公司於110年12月20日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規定自111年1月7日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "3391",
+      "kind": "listing",
+      "start_date": "2015-12-29",
+      "key": "3391:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2015-12-29",
+        "name": "佳得",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2015&response=json",
+        "row": [
+          1,
+          "3391",
+          "佳得",
+          "104/12/29",
+          "",
+          "/storage/emerging_register/2015/12/1450263796_7584_CH_02. 網站興櫃個股基本資料(公司概況資料)_佳得.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=3391&date=2015",
+          "www.remotek.com.tw"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "3391",
+      "kind": "delisting",
+      "start_date": "2021-12-21",
+      "key": "證櫃審字第11001020191號:3391",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11012/11001020191.html",
+      "reason": "公告自110年12月21日起終止與佳得股份有限公司（股票代號：3391）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68,860,419股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "3391"
+        ],
+        "label": "terminations",
+        "row": [
+          573,
+          "110/12/06",
+          "證櫃審字第11001020191號",
+          "公告自110年12月21日起終止與佳得股份有限公司（股票代號：3391）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68,86...",
+          "./announce/detail.html?content_file=MTEwMDEwMjAxOTEuaHRtbA%3D%3D&docId=MTEwMDEwMjAxOTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDEwMjAxOTEuaHRtbA%3D%3D&docId=MTEwMDEwMjAxOTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11012/11001020191.html",
+            "date": "中華民國110年12月06日",
+            "number": "證櫃審字第11001020191號",
+            "subject": "公告自110年12月21日起終止與佳得股份有限公司（股票代號：3391）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票68,860,419股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款及第2項。 ",
+            "content": "<p class='eb_level_1'>一、佳得股份有限公司之主辦及協辦輔導推薦證券商國泰綜合證券股份有限公司及宏遠證券股份有限公司分別向本中心申請辭任，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第3款之情事，依規定自110年12月21日起終止其興櫃一般板股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務，請依規定辦理。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "3429",
+      "kind": "listing",
+      "start_date": "2007-10-15",
+      "key": "3429:listing",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2007&response=json",
+      "reason": "依櫃買中心歷年興櫃登錄表補建初始掛牌日期",
+      "evidence": {
+        "date": "2007-10-15",
+        "name": "彥陽科技",
+        "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2007&response=json",
+        "row": [
+          28,
+          "3429",
+          "彥陽科技",
+          "96/10/15",
+          "",
+          "/storage/emerging_register/2007/10/1223429439_1360_CH_OTC網站興櫃個股基本資料--彥陽公司.doc",
+          "公司基本資料查詢",
+          "./ipo/detail.html?code=3429&date=2007",
+          "http://mops.tse.com.tw/server-java/t05st03?co_id=3429"
+        ],
+        "earlier_registration_evidence": []
+      }
+    },
+    {
+      "symbol": "3429",
+      "kind": "delisting",
+      "start_date": "2021-12-14",
+      "key": "證櫃審字第11000135611號:3429",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11011/11000135611.html",
+      "reason": "公告自110年12月14日起，終止與彥陽科技股份有限公司（股票代號：3429）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票46,401,534股在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "3429"
+        ],
+        "label": "terminations",
+        "row": [
+          577,
+          "110/11/29",
+          "證櫃審字第11000135611號",
+          "公告自110年12月14日起，終止與彥陽科技股份有限公司（股票代號：3429）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票46,...",
+          "./announce/detail.html?content_file=MTEwMDAxMzU2MTEuaHRtbA%3D%3D&docId=MTEwMDAxMzU2MTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDAxMzU2MTEuaHRtbA%3D%3D&docId=MTEwMDAxMzU2MTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11011/11000135611.html",
+            "date": "中華民國110年11月29日",
+            "number": "證櫃審字第11000135611號",
+            "subject": "公告自110年12月14日起，終止與彥陽科技股份有限公司（股票代號：3429）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行普通股股票46,401,534股在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款及第2項，暨旨揭公司110年11月23日彥陽字第11011001號函。 ",
+            "content": "<p class='eb_level_1'>一、彥陽科技股份有限公司於110年11月23日向本中心申請終止興櫃一般板股票櫃檯買賣，核有本中心證券商營業處所買賣興櫃股票審查準則第40條第1項第8款情事，爰依規定自110年12月14日起終止其股票在證券商營業處所買賣。</p><p class='eb_level_1'>二、推薦證券商於旨揭公司終止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6837",
+      "kind": "suspension",
+      "start_date": "2022-08-23",
+      "key": "證櫃審字第11101013151號:6837",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11108/11101013151.html",
+      "reason": "公告興櫃一般板公司富利康科技股份有限公司（下稱富利康科技）普通股股票32,304,500股（股票代號：6837）自111年8月23日起，停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6837"
+        ],
+        "label": "stops",
+        "row": [
+          233,
+          "111/08/16",
+          "證櫃審字第11101013151號",
+          "公告興櫃一般板公司富利康科技股份有限公司（下稱富利康科技）普通股股票32,304,500股（股票代號：6837）自111年8月23日起，停止...",
+          "./announce/detail.html?content_file=MTExMDEwMTMxNTEuaHRtbA%3D%3D&docId=MTExMDEwMTMxNTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMTMxNTEuaHRtbA%3D%3D&docId=MTExMDEwMTMxNTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11108/11101013151.html",
+            "date": "中華民國111年08月16日",
+            "number": "證櫃審字第11101013151號",
+            "subject": "公告興櫃一般板公司富利康科技股份有限公司（下稱富利康科技）普通股股票32,304,500股（股票代號：6837）自111年8月23日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（下稱興櫃審查準則）第38條第1項第3款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、富利康科技因未依證券交易法第36條規定時限公告申報111年第二季財務報告，核有興櫃審查準則第38條第1項第3款情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於富利康科技股票停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8115",
+      "kind": "suspension",
+      "start_date": "2023-10-25",
+      "key": "證櫃審字第11201017291號:8115",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11210/11201017291.html",
+      "reason": "公告帝聞企業股份有限公司（股票代號：8115）普通股股票70,000,000股，自112年10月25日起停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8115"
+        ],
+        "label": "stops",
+        "row": [
+          162,
+          "112/10/18",
+          "證櫃審字第11201017291號",
+          "公告帝聞企業股份有限公司（股票代號：8115）普通股股票70,000,000股，自112年10月25日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDEwMTcyOTEuaHRtbA%3D%3D&docId=MTEyMDEwMTcyOTE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMTcyOTEuaHRtbA%3D%3D&docId=MTEyMDEwMTcyOTE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11210/11201017291.html",
+            "date": "中華民國112年10月18日",
+            "number": "證櫃審字第11201017291號",
+            "subject": "公告帝聞企業股份有限公司（股票代號：8115）普通股股票70,000,000股，自112年10月25日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、帝聞企業股份有限公司（以下簡稱帝聞公司）為興櫃一般板公司，其協辦輔導推薦證券商群益金鼎證券股份有限公司申請辭任，致帝聞公司僅餘一家輔導推薦證券商永豐金證券股份有限公司，核有本中心興櫃審查準則第38條第1項第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "2599",
+      "kind": "suspension",
+      "start_date": "2023-07-21",
+      "key": "證櫃審字第11201011021號:2599",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11207/11201011021.html",
+      "reason": "公告樂揚建設股份有限公司（股票代號：2599）普通股股票100,006,203股，自112年7月21日起停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "2599"
+        ],
+        "label": "stops",
+        "row": [
+          186,
+          "112/07/14",
+          "證櫃審字第11201011021號",
+          "公告樂揚建設股份有限公司（股票代號：2599）普通股股票100,006,203股，自112年7月21日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDEwMTEwMjEuaHRtbA%3D%3D&docId=MTEyMDEwMTEwMjE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDEwMTEwMjEuaHRtbA%3D%3D&docId=MTEyMDEwMTEwMjE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11207/11201011021.html",
+            "date": "中華民國112年07月14日",
+            "number": "證櫃審字第11201011021號",
+            "subject": "公告樂揚建設股份有限公司（股票代號：2599）普通股股票100,006,203股，自112年7月21日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第1款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、樂揚建設股份有限公司（以下簡稱樂揚公司）為興櫃一般板公司，其主辦輔導推薦證券商統一綜合證券股份有限公司申請辭任，致樂揚公司無主辦輔導推薦證券商，核有本中心興櫃審查準則第38條第1項第1款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6575",
+      "kind": "suspension",
+      "start_date": "2022-12-29",
+      "key": "證櫃審字第11101021101號:6575",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11112/11101021101.html",
+      "reason": "公告心悅生醫股份有限公司（股票代號：6575）普通股股票115,914,280股，自111年12月29日起停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6575"
+        ],
+        "label": "stops",
+        "row": [
+          207,
+          "111/12/22",
+          "證櫃審字第11101021101號",
+          "公告心悅生醫股份有限公司（股票代號：6575）普通股股票115,914,280股，自111年12月29日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDEwMjExMDEuaHRtbA%3D%3D&docId=MTExMDEwMjExMDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMjExMDEuaHRtbA%3D%3D&docId=MTExMDEwMjExMDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11112/11101021101.html",
+            "date": "中華民國111年12月22日",
+            "number": "證櫃審字第11101021101號",
+            "subject": "公告心悅生醫股份有限公司（股票代號：6575）普通股股票115,914,280股，自111年12月29日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第1款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、心悅生醫股份有限公司（以下簡稱心悅公司）為興櫃一般板公司，其主辦輔導推薦證券商富邦綜合證券股份有限公司申請辭任，致心悅公司無主辦輔導推薦證券商，核有本中心興櫃審查準則第38條第1項第1款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6724",
+      "kind": "suspension",
+      "start_date": "2022-12-16",
+      "key": "證櫃審字第11101020281號:6724",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11112/11101020281.html",
+      "reason": "公告創王光電股份有限公司普通股股票42,600,000股（股票代號：6724）自111年12月16日起，停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6724"
+        ],
+        "label": "stops",
+        "row": [
+          211,
+          "111/12/09",
+          "證櫃審字第11101020281號",
+          "公告創王光電股份有限公司普通股股票42,600,000股（股票代號：6724）自111年12月16日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDEwMjAyODEuaHRtbA%3D%3D&docId=MTExMDEwMjAyODE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMjAyODEuaHRtbA%3D%3D&docId=MTExMDEwMjAyODE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11112/11101020281.html",
+            "date": "中華民國111年12月09日",
+            "number": "證櫃審字第11101020281號",
+            "subject": "公告創王光電股份有限公司普通股股票42,600,000股（股票代號：6724）自111年12月16日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第1款、第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、創王光電股份有限公司（以下簡稱創王公司）為興櫃一般板公司，其主辦輔導推薦證券商第一金證券股份有限公司申請辭任，致創王公司已無主辦輔導推薦證券商且僅餘一家輔導推薦證券商統一綜合證券股份有限公司，核有本中心興櫃審查準則第38條第1項第1款及第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "6736",
+      "kind": "suspension",
+      "start_date": "2022-06-09",
+      "key": "證櫃審字第11101008341號:6736",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11106/11101008341.html",
+      "reason": "公告碩辣椒股份有限公司（股票代號：6736）普通股股票12,555,000股，自111年6月9日起停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "6736"
+        ],
+        "label": "stops",
+        "row": [
+          246,
+          "111/06/01",
+          "證櫃審字第11101008341號",
+          "公告碩辣椒股份有限公司（股票代號：6736）普通股股票12,555,000股，自111年6月9日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDEwMDgzNDEuaHRtbA%3D%3D&docId=MTExMDEwMDgzNDE%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMDgzNDEuaHRtbA%3D%3D&docId=MTExMDEwMDgzNDE%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11106/11101008341.html",
+            "date": "中華民國111年06月01日",
+            "number": "證櫃審字第11101008341號",
+            "subject": "公告碩辣椒股份有限公司（股票代號：6736）普通股股票12,555,000股，自111年6月9日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（下稱興櫃審查準則）第38條第1項第1款、第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、碩辣椒股份有限公司（下稱碩辣椒公司）為興櫃一般板公司，其主辦輔導推薦證券商群益金鼎證券股份有限公司申請辭任，致碩辣椒公司已無主辦輔導推薦證券商且僅餘一家輔導推薦證券商華南永昌綜合證券股份有限公司，核有本中心興櫃審查準則第38條第1項第1款及第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    },
+    {
+      "symbol": "8491",
+      "kind": "suspension",
+      "start_date": "2022-05-13",
+      "key": "證櫃審字第1110100681號:8491",
+      "url": "https://www.tpex.org.tw/storage/eb_data/11105/1110100681.html",
+      "reason": "公告真好玩娛樂科技股份有限公司普通股股票27,171,000股（股票代號：8491）自111年5月13日起，停止在證券商營業處所買賣。",
+      "evidence": {
+        "symbols": [
+          "8491"
+        ],
+        "label": "stops",
+        "row": [
+          250,
+          "111/05/06",
+          "證櫃審字第1110100681號",
+          "公告真好玩娛樂科技股份有限公司普通股股票27,171,000股（股票代號：8491）自111年5月13日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDEwMDY4MS5odG1s&docId=MTExMDEwMDY4MQ%3D%3D"
+        ],
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDEwMDY4MS5odG1s&docId=MTExMDEwMDY4MQ%3D%3D",
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11105/1110100681.html",
+            "date": "中華民國111年05月06日",
+            "number": "證櫃審字第1110100681號",
+            "subject": "公告真好玩娛樂科技股份有限公司普通股股票27,171,000股（股票代號：8491）自111年5月13日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、真好玩娛樂科技股份有限公司（以下簡稱真好玩公司）為興櫃一般板公司，其協辦輔導推薦證券商玉山綜合證券股份有限公司申請辭任，致真好玩公司僅餘一家輔導推薦證券商永豐金證券股份有限公司，核有本中心興櫃審查準則第38條第1項第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "2730",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2024-03-29"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "8115",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2024-02-12"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "6731",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2024-01-03"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "2599",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-11-08"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6545",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-10-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "6468",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-07-20"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "7452",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "6724",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-03-31"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "8492",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-03-22"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "6575",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2023-01-26"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8465",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-12-28"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "8490",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-12-27"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6566",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-09-01",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-09-01",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "6837",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-09-29",
+      "end": "2022-10-14"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "4136",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-10-11"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "6717",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-07-28"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "8491",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-07-22"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "2246",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-07-18"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6611",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-07-14"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "6736",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-07-13"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "8281",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-05-19"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4151",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-04-28"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "4191",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-03-17"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "6633",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-02-25"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3688",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2022-01-06"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3391",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2021-12-20"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockPrice",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockPriceAdj",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockWeekPrice",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMonthPrice",
+      "start": "2021-08-01",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockPER",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMarketValue",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStock10Year",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockPriceLimit",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockDayTrading",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockShareholding",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockBrokerDailyConcentration",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMarginPurchaseShortSale",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMarginMaintenance",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockSecuritiesLending",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanDailyShortSaleBalances",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockLoanCollateralBalance",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockBlockTrade",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMonthRevenue",
+      "start": "2021-08-01",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockFinancialStatements",
+      "start": "2021-06-30",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockBalanceSheet",
+      "start": "2021-06-30",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "start": "2021-06-30",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockDividend",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockDividendResult",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    },
+    {
+      "symbol": "3429",
+      "dataset": "TaiwanStockMarginShortSaleSuspension",
+      "start": "2021-08-11",
+      "end": "2021-12-13"
+    }
+  ]
+}

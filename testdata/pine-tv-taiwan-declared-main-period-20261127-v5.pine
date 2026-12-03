@@ -1,0 +1,3 @@
+//@version=5
+indicator("TW main period v5")
+plot(timeframe.main_period == "1W" ? 7 : 1)

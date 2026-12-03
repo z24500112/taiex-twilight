@@ -1,0 +1,17 @@
+//@version=5
+indicator("Pine Taiwan Chart Offsets 5", overlay=true, max_bars_back=20)
+stamp(float value) => str.tostring(value, "#.########")
+probe(string tf, int cb, int tb) => stamp(time(tf, bars_back=cb)) + "," + stamp(time_close(tf, bars_back=cb))
+if barstate.islastconfirmedhistory
+    log.info("CBM~" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + stamp(last_bar_time))
+if time >= timestamp("Asia/Taipei", 2021, 8, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+    string quote = stamp(time) + "," + stamp(time_close) + "," + stamp(open) + "," + stamp(high) + "," + stamp(low) + "," + stamp(close) + "," + stamp(volume)
+    log.info("CBQ~" + quote)
+    if year >= 2024 and (month <= 2 or month >= 11)
+        string output = "CBO~" + quote
+        for tf in array.from("1D", "2D", "3D", "1W", "2W", "3W", "5W", "1M", "2M", "5M", "12M")
+            for cb = -2 to 2
+                for tb = 0 to 0
+                    output += "|" + probe(tf, cb, tb)
+        log.info(output)
+plot(na, display=display.none)

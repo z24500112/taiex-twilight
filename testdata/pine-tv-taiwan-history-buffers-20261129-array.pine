@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW v6 buffer array", precision=8, calc_bars_count=12)
+array<float> values = array.from(close)
+max_bars_back(values, 5)
+float out = bar_index >= 3 ? (values[3]).get(0) : na
+log.info("HBC|array|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + (na(out) ? "~" : str.tostring(out,"#.########")))
+plot(out)

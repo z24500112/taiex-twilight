@@ -1,0 +1,149 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "TWSE_DLY:2330",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "period": "FH",
+  "calcBarsCount": 24,
+  "fields": [
+    "TOTAL_CURRENT_ASSETS",
+    "TOTAL_CURRENT_LIABILITIES",
+    "TOTAL_INVENTORY",
+    "TOTAL_ASSETS",
+    "TOTAL_EQUITY",
+    "MINORITY_INTEREST",
+    "CURRENT_RATIO",
+    "QUICK_RATIO",
+    "EQUITY_TO_ASSET"
+  ],
+  "tickers": [
+    "TWSE:2317",
+    "TPEX:6488"
+  ],
+  "gaps": [
+    "off",
+    "on"
+  ],
+  "editorFNV": "13f1fb23",
+  "chartTitles": [
+    "Hon Hai current ratio",
+    "GlobalWafers current ratio"
+  ],
+  "history": {
+    "file": "pine-tv-taiwan-half-year-balances-20261202.json",
+    "sha256": "1e06b865b6555b032e220192f42f5efdb65bf018895f997394b30029bfeb6a44"
+  },
+  "market": {
+    "file": "pine-tv-taiwan-table-cells-20261202.json",
+    "sha256": "a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1"
+  },
+  "filings": {
+    "file": "pine-twse-taiwan-half-year-filings-20261202.json",
+    "sha256": "246d1ec49a4f9a0ff485026a24e0be71351eae8bbe0e7108bee3900075ac8529"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-half-year-window-20261202.pine",
+    "sha256": "16ff75c684e1b8d1073439e32744a18067dc6805f5c7b88cc0482e280b090732"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-half-year-window-20261202-logs.json.gz",
+    "sha256": "37608576077dc50fbc5f3714ad0b3e85119262cd0801387e0f69db22dc2be350"
+  },
+  "captures": [
+    {
+      "file": "pine-logs-TW v6 FH filed window.csv",
+      "timeframe": "10",
+      "downloaded": "2026-12-02T15:49:33.160Z",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "csv_sha256": "01c394efd7d921a04abcbf64d017e4f4a43797fd7566cf528a9ebda99d0bdd65"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (1).csv",
+      "timeframe": "1D",
+      "downloaded": "2026-12-02T15:49:46.056Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "0dc4b9c10c10ed9649e4339c475f477e78507acfbce358741e3794e4b1346478"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (2).csv",
+      "timeframe": "1W",
+      "downloaded": "2026-12-02T15:49:50.081Z",
+      "rows": 24,
+      "first": 1782090000000,
+      "last": 1796000400000,
+      "csv_sha256": "ef363b30ef2360e208ba062a2b60f30b4429268a2044675a834e64eb0edb88b7"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (3).csv",
+      "timeframe": "1M",
+      "downloaded": "2026-12-02T15:49:54.080Z",
+      "rows": 24,
+      "first": 1735779600000,
+      "last": 1796086800000,
+      "csv_sha256": "f7b80ea04fe1025d1aca608a63489632c68e3df8e808e46237e27161493757e5"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (4).csv",
+      "timeframe": "1",
+      "downloaded": "2026-12-02T15:49:58.109Z",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "csv_sha256": "635f5d372dbebc6ab43d603252bee1b713d65b20842f52e9f70a4d753d1962a0"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (5).csv",
+      "timeframe": "5",
+      "downloaded": "2026-12-02T15:50:09.150Z",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "csv_sha256": "17f4f177de051dddaace7641228a3f3b7e05f3868aae2efd7f8cb95f78afeada"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (6).csv",
+      "timeframe": "15",
+      "downloaded": "2026-12-02T15:50:13.151Z",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "csv_sha256": "250c21e7e48cb5511fa23ef1e9f5d8fda117d81e6510d3d6a3954c11e33bc8b2"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (7).csv",
+      "timeframe": "30",
+      "downloaded": "2026-12-02T15:50:17.141Z",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "csv_sha256": "756af6edc400de404e34ae65b74084b20c65ea6bab907410c906e511bffd132c"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (8).csv",
+      "timeframe": "60",
+      "downloaded": "2026-12-02T15:50:21.248Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "ba9e356bb74f3952746d80f91444e67060f3bb92d40d94ec85040f59af1ad61b"
+    },
+    {
+      "file": "pine-logs-TW v6 FH filed window (9).csv",
+      "timeframe": "1D",
+      "downloaded": "2026-12-02T15:50:25.215Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "0dc4b9c10c10ed9649e4339c475f477e78507acfbce358741e3794e4b1346478",
+      "identicalTo": 1
+    }
+  ]
+}

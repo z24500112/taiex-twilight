@@ -1,0 +1,160 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2002&response=json",
+  "body": {
+    "date": "2002",
+    "endDate": "20260101",
+    "url": "/storage/emerging_register/EmergingNewListPrice.csv",
+    "tables": [
+      {
+        "title": "最近登錄興櫃公司",
+        "totalCount": 12,
+        "fields": [
+          "序號",
+          "股票代號",
+          "公司名稱",
+          "登錄日期",
+          "每股面額",
+          "公司概況資料",
+          "公司網址",
+          "公司名稱連結",
+          "公司網址連結"
+        ],
+        "data": [
+          [
+            1,
+            "4124",
+            "期美科技股份有限公司",
+            "91/12/26",
+            "",
+            "/storage/emerging_register/2008/10/1223003730_1616_CH_OTC網站興櫃個股基本資料--期美科技公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4124&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=4124"
+          ],
+          [
+            2,
+            "6504",
+            "南六企業股份有限公司",
+            "91/12/25",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223369667_3180_CH_OTC網站興櫃個股基本資料--南六970923.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6504&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=6504"
+          ],
+          [
+            3,
+            "6272",
+            "驊陞科技",
+            "91/12/24",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223018198_1616_CH_OTC網站興櫃個股基本資料--6272驊陞公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6272&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=6272"
+          ],
+          [
+            4,
+            "6601",
+            "三益制動科技股份有限公司",
+            "91/11/19",
+            "",
+            "/storage/emerging_register/2008/10/1223348159_3180_CH_6601三益公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6601&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=6601"
+          ],
+          [
+            5,
+            "6251",
+            "定穎電子股份有限公司",
+            "91/10/03",
+            "",
+            "/storage/emerging_register/2008/10/1223361781_3180_CH_OTC網站興櫃個股基本資料--定穎電子6251.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=6251&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=6251"
+          ],
+          [
+            6,
+            "3098",
+            "前進國際",
+            "91/08/23",
+            "",
+            "/storage/emerging_register/2008/10/1222935334_2556_CH_OTC網站興櫃個股基本資料--前進國際公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3098&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3098"
+          ],
+          [
+            7,
+            "3097",
+            "拍檔",
+            "91/08/02",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223012875_1616_CH_OTC網站興櫃個股基本資料--拍檔.doc",
+            "partnertechcorp.com",
+            "./ipo/detail.html?code=3097&date=2002",
+            "http://partnertechcorp.com"
+          ],
+          [
+            8,
+            "4117",
+            "普生股份有限公司",
+            "91/07/04",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223003582_1616_CH_OTC網站興櫃個股基本資料--普生公司 (2).doc",
+            "www.gbc.com.tw",
+            "./ipo/detail.html?code=4117&date=2002",
+            "http://www.gbc.com.tw"
+          ],
+          [
+            9,
+            "3092",
+            "鴻碩精密電工股份有限公司",
+            "91/06/27",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223005235_1616_CH_OTC網站興櫃個股基本資料--鴻碩.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3092&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3092"
+          ],
+          [
+            10,
+            "3074",
+            "群環",
+            "91/01/02",
+            "",
+            "/storage/emerging_register/2008/10/1223965608_3920_CH_OTC網站興櫃個股基本資料--群環-1.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3074&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3074"
+          ],
+          [
+            11,
+            "3075",
+            "億泰利多媒體",
+            "91/01/02",
+            "",
+            "/storage/emerging_register/2008/10/1222913242_2556_CH_OTC網站興櫃個股基本資料--億泰利.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3075&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3075"
+          ],
+          [
+            12,
+            "4116",
+            "三豐醫療器材股份有限公司",
+            "91/01/02",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223003482_1616_CH_OTC網站興櫃個股基本資料--4116三豐醫.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=4116&date=2002",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=4116"
+          ]
+        ]
+      }
+    ],
+    "stat": "ok"
+  }
+}

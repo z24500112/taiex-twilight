@@ -1,0 +1,12 @@
+//@version=4
+strategy("TW strategy constants v4", overlay=true)
+plot(volume, title="Shares")
+plot(close + 0, title="strategy.direction.all/" + strategy.direction.all)
+plot(close + 1, title="strategy.direction.long/" + strategy.direction.long)
+plot(close + 2, title="strategy.direction.short/" + strategy.direction.short)
+plot(close + 3, title="strategy.oca.cancel/" + strategy.oca.cancel)
+plot(close + 4, title="strategy.oca.none/" + strategy.oca.none)
+plot(close + 5, title="strategy.oca.reduce/" + strategy.oca.reduce)
+plot(close + 6, title="strategy.commission.cash_per_contract/" + strategy.commission.cash_per_contract)
+plot(close + 7, title="strategy.commission.cash_per_order/" + strategy.commission.cash_per_order)
+plot(close + 8, title="strategy.commission.percent/" + strategy.commission.percent)

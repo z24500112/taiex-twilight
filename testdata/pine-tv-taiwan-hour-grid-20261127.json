@@ -1,0 +1,288 @@
+{
+  "layout": "Pine 相容性驗證",
+  "observed": "2026-11-27",
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "dividends": false,
+  "chart_type": "Candles",
+  "cutoff": "2026-11-26",
+  "programs": {
+    "file": "pine-tv-taiwan-price-grid-20261124.json",
+    "sha256": "f7e81bde935493b043786ca47240cad03e3fd764860033d39dbeeff3a9c254b4"
+  },
+  "clock": {
+    "file": "pine-tv-taiwan-session-flags-20261127.json",
+    "sha256": "7a9b08ac0ab91c74a31f5ff5975d3787f2837f7e0131280075452d3071817d22"
+  },
+  "site": {
+    "file": "pine-site-taiwan-hour-grid-20261127.json.gz",
+    "sha256": "9551e1bef46201d3d8d5943c250b6a1e801b25b20c7a07d9e0fe59a72eb9ac46"
+  },
+  "captures": [
+    {
+      "version": 1,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v1.pine",
+      "source_sha256": "39d3144f08448a7510d5de15b6b34879344969adf80e0b1409ac41184ca2b704",
+      "original": "TWSE_DLY_2330, 60 (26).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v1-60.csv.gz",
+      "sha256": "423ceea82de36af9e3e53daa18e239575f46e19bc62b041faf78426d98ef9df0",
+      "csv_sha256": "70c449adcaf6bad61c28753766844f36ca33b7adcc86b4d56ddbed2c86d3a0f0",
+      "rows": 300
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v1.pine",
+      "source_sha256": "b88deec4116de6a01893a47781aa06d1b944fa05347d2b9480b965783a784a74",
+      "original": "TWSE_DLY_2330, 60 (27).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v1-60.csv.gz",
+      "sha256": "423ceea82de36af9e3e53daa18e239575f46e19bc62b041faf78426d98ef9df0",
+      "csv_sha256": "70c449adcaf6bad61c28753766844f36ca33b7adcc86b4d56ddbed2c86d3a0f0",
+      "rows": 300
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v2.pine",
+      "source_sha256": "4f8e4907ebe3a53ea190b2dc2ef113058f00d9a773aa54445255bbdfc3183a45",
+      "original": "TWSE_DLY_2330, 60 (25).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v2-60.csv.gz",
+      "sha256": "8dbe82c7cb1b721831ce4880ee9ef3ed29d95749b9f5c8c5dc51d80868bb18b5",
+      "csv_sha256": "17b6b4a18bd78a5919744afe82e0614ae8cd84a655d69da0904e3da754d758ca",
+      "rows": 300
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v2.pine",
+      "source_sha256": "207fee44c43a87a90e5aebc8326358d2cc1313d65c10d930e5168a6a080e4b57",
+      "original": "TWSE_DLY_2330, 60 (28).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v2-60.csv.gz",
+      "sha256": "8dbe82c7cb1b721831ce4880ee9ef3ed29d95749b9f5c8c5dc51d80868bb18b5",
+      "csv_sha256": "17b6b4a18bd78a5919744afe82e0614ae8cd84a655d69da0904e3da754d758ca",
+      "rows": 300
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v3.pine",
+      "source_sha256": "ecd9536d95817b70a8de12e0bbea36832135e66da0ba2b0e3f5156838f6eb04f",
+      "original": "TWSE_DLY_2330, 60 (24).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v3-60.csv.gz",
+      "sha256": "9884fc36007b669c1ed9390bcaabf6ba5616896fb9eeedde2eb6c356c0daef01",
+      "csv_sha256": "c16511d0a6b47f6f215df74d1c19aebbf0f22f851d3a07dc21a989423b349373",
+      "rows": 300
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v3.pine",
+      "source_sha256": "036c55ad5e726a4ba90da46620957fba44c42f1a2ff4fd60f4525ccd6dc69ad6",
+      "original": "TWSE_DLY_2330, 60 (29).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v3-60.csv.gz",
+      "sha256": "9884fc36007b669c1ed9390bcaabf6ba5616896fb9eeedde2eb6c356c0daef01",
+      "csv_sha256": "c16511d0a6b47f6f215df74d1c19aebbf0f22f851d3a07dc21a989423b349373",
+      "rows": 300
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v4.pine",
+      "source_sha256": "2642885de4d8bc8075080bdc1ccb99b7bcc7a9d3059834be3b1b8c7d573b7e46",
+      "original": "TWSE_DLY_2330, 60 (23).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v4-60.csv.gz",
+      "sha256": "beea8a9dd5ea0ee78366f8b4a1567f8ff52ab20e31e09f61c66248dbddf447de",
+      "csv_sha256": "d759ad96fdd13b3526116aeeb77e3a901749c8c83340d95459aaa2aab947b9a4",
+      "rows": 300
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v4.pine",
+      "source_sha256": "556e985c01c27db0b6475eecee1ac96961bad29699b8695f01b5af4be5d6a941",
+      "original": "TWSE_DLY_2330, 60 (30).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v4-60.csv.gz",
+      "sha256": "beea8a9dd5ea0ee78366f8b4a1567f8ff52ab20e31e09f61c66248dbddf447de",
+      "csv_sha256": "d759ad96fdd13b3526116aeeb77e3a901749c8c83340d95459aaa2aab947b9a4",
+      "rows": 300
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v5.pine",
+      "source_sha256": "1672c59481dcf565f3e809827c7da9e819317be8e2c7f2d93d52817ef269df85",
+      "original": "pine-logs-Pine Taiwan Price Grid 5.csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v5-60.csv.gz",
+      "sha256": "6c2c4dd083a23a36562ef3ce2dc9c0a06c5b839a5c42de77f04c4cdc068ab746",
+      "csv_sha256": "1fd0b3c125f6da5f6c0d20a9d7b9d5603b9e64af9aac801274c7728035b74b17",
+      "rows": 1160
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v5.pine",
+      "source_sha256": "befa0fdfd334cb9227bd02ec4a752eb5bc6a97506abd9b313a3d6bbc38bad735",
+      "original": "pine-logs-Pine Taiwan Price Grid 5 (1).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v5-60.csv.gz",
+      "sha256": "6c2c4dd083a23a36562ef3ce2dc9c0a06c5b839a5c42de77f04c4cdc068ab746",
+      "csv_sha256": "1fd0b3c125f6da5f6c0d20a9d7b9d5603b9e64af9aac801274c7728035b74b17",
+      "rows": 1160
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v6.pine",
+      "source_sha256": "436c3add1a9ab089ee2ca97cdb015dc6a58a91ee38a55aa677e36a7d4f9ffb0a",
+      "original": "pine-logs-Pine Taiwan Price Grid 6.csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v6-60.csv.gz",
+      "sha256": "166a35bbb55c9ed8c83a286c2fbe500943a2bd5bfd94fb8062998c7061504cb2",
+      "csv_sha256": "8d624245b202b632d084572a69bc206960a99deaed8343f97486bb2312852438",
+      "rows": 1160
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v6.pine",
+      "source_sha256": "b9409ff6c6bc627b14aa675aef1a63f6230d4b48f87ce46ca98111a7112c1bec",
+      "original": "pine-logs-Pine Taiwan Price Grid 6 (2).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v6-60.csv.gz",
+      "sha256": "166a35bbb55c9ed8c83a286c2fbe500943a2bd5bfd94fb8062998c7061504cb2",
+      "csv_sha256": "8d624245b202b632d084572a69bc206960a99deaed8343f97486bb2312852438",
+      "rows": 1160
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "source_bytes": "no-terminal-LF",
+      "program": "pine-tv-taiwan-price-grid-20261124-v6.pine",
+      "source_sha256": "436c3add1a9ab089ee2ca97cdb015dc6a58a91ee38a55aa677e36a7d4f9ffb0a",
+      "original": "pine-logs-Pine Taiwan Price Grid 6 (1).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v6-1D.csv.gz",
+      "sha256": "0cbe2a9274b06dcc9792aaa6d62914eced86f6b91442b43eb00525fca5066907",
+      "csv_sha256": "647e227e551e9ced649d0a859fa7357478e4f0eff6216f433a072b2c84f23154",
+      "rows": 1160
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "source_bytes": "archive-bytes",
+      "program": "pine-tv-taiwan-price-grid-20261124-v6.pine",
+      "source_sha256": "b9409ff6c6bc627b14aa675aef1a63f6230d4b48f87ce46ca98111a7112c1bec",
+      "original": "pine-logs-Pine Taiwan Price Grid 6 (3).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-v6-1D.csv.gz",
+      "sha256": "0cbe2a9274b06dcc9792aaa6d62914eced86f6b91442b43eb00525fca5066907",
+      "csv_sha256": "647e227e551e9ced649d0a859fa7357478e4f0eff6216f433a072b2c84f23154",
+      "rows": 1160
+    }
+  ],
+  "residuals": [
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-residual-v4.pine",
+      "source_sha256": "39ec0a0b248f90cba733286446ae862abd8c2a610a1c5b777fad7db050be5bf0",
+      "original": "TWSE_DLY_2330, 60 (31).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-residual-v4.csv.gz",
+      "sha256": "cecdc0c3889ced9d538ec2faed00f894c77854c903179ba058b4d1f8efcb2a3a",
+      "csv_sha256": "8e3245e12b765c58ed6413090380e487439efddf6b676a1cf74156aa97a16493",
+      "columns": [
+        "RES_TIME",
+        "RES_VOL",
+        "RES_CLOSE",
+        "RES_TICK",
+        "RES_PRICE",
+        "RES_PRODUCT",
+        "RES_QUOTIENT"
+      ],
+      "rows": 300
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v4.pine",
+      "source_sha256": "aa2782ab88480bb51bd77998f16924691b4a873ddd5a43b64f05ec2d5f1311ce",
+      "original": "TWSE_DLY_2330, 60 (32).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-remote-v4.csv.gz",
+      "sha256": "23bd80f8b1f3a970fffd06d4a73dbec8bcec46a1d034cd01371dce3d05534be3",
+      "csv_sha256": "4b50fbf848ba31b7f99c704df862c56196c57874887a1df4696cc33c1db0fa93",
+      "columns": [
+        "RES_TIME",
+        "RES_VOL",
+        "RES_CLOSE",
+        "RES_TICK",
+        "RES_PRICE",
+        "RES_PRODUCT",
+        "RES_QUOTIENT",
+        "RES_REMOTE_TIME",
+        "RES_REMOTE_TIME_CLOSE",
+        "RES_REMOTE_OPEN",
+        "RES_REMOTE_HIGH",
+        "RES_REMOTE_LOW",
+        "RES_REMOTE_VOLUME"
+      ],
+      "rows": 300
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v5.pine",
+      "source_sha256": "f307f7e6c601bbfff373e2c944fd17bdd4e48899ba76e38a8b745c13ef328825",
+      "original": "TWSE_DLY_2330, 60 (33).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-remote-v5.csv.gz",
+      "sha256": "23bd80f8b1f3a970fffd06d4a73dbec8bcec46a1d034cd01371dce3d05534be3",
+      "csv_sha256": "4b50fbf848ba31b7f99c704df862c56196c57874887a1df4696cc33c1db0fa93",
+      "columns": [
+        "RES_TIME",
+        "RES_VOL",
+        "RES_CLOSE",
+        "RES_TICK",
+        "RES_PRICE",
+        "RES_PRODUCT",
+        "RES_QUOTIENT",
+        "RES_REMOTE_TIME",
+        "RES_REMOTE_TIME_CLOSE",
+        "RES_REMOTE_OPEN",
+        "RES_REMOTE_HIGH",
+        "RES_REMOTE_LOW",
+        "RES_REMOTE_VOLUME"
+      ],
+      "rows": 300
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v6.pine",
+      "source_sha256": "49228074e204d6e1ca1eefb4029d1a8834d1663d4fee03ae950d346be1eb8566",
+      "original": "TWSE_DLY_2330, 60 (34).csv",
+      "file": "pine-tv-taiwan-hour-grid-20261127-remote-v6.csv.gz",
+      "sha256": "23bd80f8b1f3a970fffd06d4a73dbec8bcec46a1d034cd01371dce3d05534be3",
+      "csv_sha256": "4b50fbf848ba31b7f99c704df862c56196c57874887a1df4696cc33c1db0fa93",
+      "columns": [
+        "RES_TIME",
+        "RES_VOL",
+        "RES_CLOSE",
+        "RES_TICK",
+        "RES_PRICE",
+        "RES_PRODUCT",
+        "RES_QUOTIENT",
+        "RES_REMOTE_TIME",
+        "RES_REMOTE_TIME_CLOSE",
+        "RES_REMOTE_OPEN",
+        "RES_REMOTE_HIGH",
+        "RES_REMOTE_LOW",
+        "RES_REMOTE_VOLUME"
+      ],
+      "rows": 300
+    }
+  ],
+  "siteCoverage": {
+    "file": "pine-site-taiwan-hour-grid-20261127-coverage.json",
+    "sha256": "64400d69a969c3cc97d2870fca58fb6d6e01adc276e309b2aa53ef0ce8ab43fb"
+  }
+}

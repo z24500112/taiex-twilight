@@ -1,0 +1,50 @@
+//@version=6
+indicator("Pine Taiwan Missing Cross 6")
+sg(x) => x > 0 ? 1 : x < 0 ? -1 : 0
+ff(x) => fixnan(x)
+pack() =>
+    i = ta.cum(time >= 1793840400000 ? 1 : 0) - 1
+    p = i < 0 ? -1 : i % 13
+    d = close - close
+    q = p < 0 ? na : p == 1 ? 1.0 / d : p == 3 ? -1.0 / d : p == 4 ? 0.0 / d : p == 8 ? 1.0 / (-d) : p == 9 ? -1.0 / (-d) : p == 2 or p == 7 or p == 10 ? na : p == 5 ? close[1] : p == 6 ? -close : p == 11 ? 0.0 : close
+    fixed = fixnan(q)
+    inside = p % 5 != 1 ? ff(q) : na
+    lag = fixnan(q[1])
+    [time, time_close, open, close, p, q, sg(q), na(q) ? 1 : 0, fixed, sg(fixed), na(fixed) ? 1 : 0, inside, sg(inside), na(inside) ? 1 : 0, lag, sg(lag), na(lag) ? 1 : 0]
+[off_t, off_e, off_op, off_cl, off_phase, off_raw, off_rs, off_rna, off_rest, off_fs, off_fna, off_chosen, off_us, off_una, off_lag, off_ls, off_lna] = request.security("TWSE_DLY:00981A", "1D", pack(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+plot(off_t, "TWX_off_t")
+plot(off_e, "TWX_off_e")
+plot(off_op, "TWX_off_op")
+plot(off_cl, "TWX_off_cl")
+plot(off_phase, "TWX_off_phase")
+plot(off_raw, "TWX_off_raw")
+plot(off_rs, "TWX_off_rs")
+plot(off_rna, "TWX_off_rna")
+plot(off_rest, "TWX_off_rest")
+plot(off_fs, "TWX_off_fs")
+plot(off_fna, "TWX_off_fna")
+plot(off_chosen, "TWX_off_chosen")
+plot(off_us, "TWX_off_us")
+plot(off_una, "TWX_off_una")
+plot(off_lag, "TWX_off_lag")
+plot(off_ls, "TWX_off_ls")
+plot(off_lna, "TWX_off_lna")
+[on_t, on_e, on_op, on_cl, on_phase, on_raw, on_rs, on_rna, on_rest, on_fs, on_fna, on_chosen, on_us, on_una, on_lag, on_ls, on_lna] = request.security("TWSE_DLY:00981A", "1D", pack(), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+plot(on_t, "TWX_on_t")
+plot(on_e, "TWX_on_e")
+plot(on_op, "TWX_on_op")
+plot(on_cl, "TWX_on_cl")
+plot(on_phase, "TWX_on_phase")
+plot(on_raw, "TWX_on_raw")
+plot(on_rs, "TWX_on_rs")
+plot(on_rna, "TWX_on_rna")
+plot(on_rest, "TWX_on_rest")
+plot(on_fs, "TWX_on_fs")
+plot(on_fna, "TWX_on_fna")
+plot(on_chosen, "TWX_on_chosen")
+plot(on_us, "TWX_on_us")
+plot(on_una, "TWX_on_una")
+plot(on_lag, "TWX_on_lag")
+plot(on_ls, "TWX_on_ls")
+plot(on_lna, "TWX_on_lna")
+plot(time_close, "TWX_end")

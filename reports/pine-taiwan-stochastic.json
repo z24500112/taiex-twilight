@@ -1,0 +1,1257 @@
+{
+  "fixture": "pine-tv-taiwan-stochastic-20261127.json",
+  "fixture_sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "bars": 300,
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-stochastic-20261127-v1.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-stochastic-20261127-v2.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-stochastic-20261127-v3.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-stochastic-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-stochastic-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-stochastic-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "KD shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "K": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "D": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bull cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bear cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Single-bar RSV": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 6,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "warmup": {
+    "count": 12,
+    "first": 1755133200000,
+    "last": 1756429200000
+  },
+  "parameters": {
+    "file": "pine-tv-taiwan-stochastic-20261127-inputs.json",
+    "sha256": "a90733045acb31f006debcf63e15336609f163232e4b3dbef76e05851f75602a",
+    "cases": [
+      {
+        "version": 1,
+        "program": "pine-tv-taiwan-stochastic-20261127-v1.pine",
+        "inputs": {
+          "Period": 3
+        },
+        "native": {
+          "status": "model",
+          "checks": {
+            "KD shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "K": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 2,
+              "firstValid": 1756861200000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "D": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 4,
+              "firstValid": 1757034000000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bull cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bear cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Single-bar RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2100,
+            "missing": 6,
+            "differences": 0
+          }
+        },
+        "site": {
+          "status": "model",
+          "checks": {
+            "KD shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "K": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 2,
+              "firstValid": 1756861200000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "D": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 4,
+              "firstValid": 1757034000000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bull cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bear cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Single-bar RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2100,
+            "missing": 6,
+            "differences": 0
+          }
+        }
+      },
+      {
+        "version": 6,
+        "program": "pine-tv-taiwan-stochastic-20261127-v6.pine",
+        "inputs": {
+          "Period": 3
+        },
+        "native": {
+          "status": "model",
+          "checks": {
+            "KD shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "K": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 2,
+              "firstValid": 1756861200000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "D": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 4,
+              "firstValid": 1757034000000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bull cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bear cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Single-bar RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2100,
+            "missing": 6,
+            "differences": 0
+          }
+        },
+        "site": {
+          "status": "model",
+          "checks": {
+            "KD shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "K": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 2,
+              "firstValid": 1756861200000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "D": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 4,
+              "firstValid": 1757034000000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bull cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Bear cross": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "Single-bar RSV": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2100,
+            "missing": 6,
+            "differences": 0
+          }
+        }
+      }
+    ],
+    "readout": {
+      "version": 6,
+      "program": "pine-tv-taiwan-stochastic-20261127-precision.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "int zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "float zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "int one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "float one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "negative one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "third": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "two decimals": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "int zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "float zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "int one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "float one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "negative one": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "third": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "two decimals": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

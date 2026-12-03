@@ -1,0 +1,366 @@
+package httpapi
+
+import (
+	"encoding/json"
+	"errors"
+	"net/http"
+	"net/url"
+	"strings"
+
+	"github.com/jackc/pgx/v5"
+	"twstock/internal/research"
+)
+
+func (s *Server) validateScreenGroups(w http.ResponseWriter, r *http.Request, tx pgx.Tx, d *research.ScreenDefinition) bool {
+	if d.WatchGroupIDs == nil {
+		return true
+	}
+	ids, err := watchGroupsFor(r.Context(), tx, user(r).ID, d.WatchGroupIDs)
+	if errors.Is(err, errWatchGroupUnavailable) {
+		fail(w, 400, err.Error())
+		return false
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return false
+	}
+	d.WatchGroupIDs = ids
+	return true
+}
+
+func (s *Server) screeners(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	if r.Method == "GET" {
+		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s) FROM screeners s WHERE user_id=$1 AND ($2='' OR id::text=$2) ORDER BY updated_at DESC,id DESC`, user(r).ID, id)
+		if e != nil {
+			s.dbError(w, e)
+			return
+		}
+		if id != "" {
+			if len(rows) == 0 {
+				fail(w, 404, "找不到選股範本")
+				return
+			}
+			write(w, 200, rows[0])
+		} else {
+			write(w, 200, map[string]any{"items": rows})
+		}
+		return
+	}
+	var b struct {
+		Name       string                    `json:"name"`
+		Definition research.ScreenDefinition `json:"definition"`
+	}
+	b.Definition.HornLookback = research.DefaultScreen().HornLookback
+	if !decode(w, r, &b) {
+		return
+	}
+	b.Name = strings.TrimSpace(b.Name)
+	if len([]rune(b.Name)) < 1 || len([]rune(b.Name)) > 100 {
+		fail(w, 400, "範本名稱需為1～100字")
+		return
+	}
+	if e := b.Definition.Validate(); e != nil {
+		fail(w, 400, e.Error())
+		return
+	}
+	tx, e := s.S.DB.Begin(r.Context())
+	if e != nil {
+		s.dbError(w, e)
+		return
+	}
+	defer tx.Rollback(r.Context())
+	if !s.validateScreenGroups(w, r, tx, &b.Definition) {
+		return
+	}
+	raw, _ := json.Marshal(b.Definition)
+	var sid int64
+	if r.Method == "PUT" {
+		e = tx.QueryRow(r.Context(), `UPDATE screeners SET name=$1,definition=$2,updated_at=now() WHERE id::text=$3 AND user_id=$4 RETURNING id`, b.Name, raw, id, user(r).ID).Scan(&sid)
+	} else {
+		e = tx.QueryRow(r.Context(), `INSERT INTO screeners(user_id,name,definition) VALUES($1,$2,$3) RETURNING id`, user(r).ID, b.Name, raw).Scan(&sid)
+	}
+	if e == nil {
+		e = tx.Commit(r.Context())
+	}
+	if e != nil {
+		if errors.Is(e, pgx.ErrNoRows) {
+			fail(w, 404, "找不到選股範本")
+		} else {
+			s.dbError(w, e)
+		}
+		return
+	}
+	write(w, 200, map[string]any{"id": sid})
+}
+
+type screeningRequest struct {
+	ParentRunID *int64                    `json:"parent_run_id"`
+	Date        string                    `json:"date"`
+	Start       *string                   `json:"start"`
+	End         *string                   `json:"end"`
+	Definition  research.ScreenDefinition `json:"definition"`
+}
+
+func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
+	if b.Start != nil || b.End != nil {
+		if b.Start == nil || b.End == nil || b.Date != "" || b.ParentRunID != nil {
+			fail(w, 400, "區間選股須同時填寫起迄日；指定單日及二次篩選請使用分析日期")
+			return nil
+		}
+		dates, err := research.ScreenDates(r.Context(), s.S, *b.Start, *b.End)
+		if err != nil {
+			fail(w, 400, err.Error())
+			return nil
+		}
+		return dates
+	}
+	if b.ParentRunID == nil {
+		date, err := research.ScreenDate(r.Context(), s.S, b.Date)
+		if err != nil {
+			fail(w, 400, err.Error())
+			return nil
+		}
+		return []string{date}
+	}
+	var date *string
+	var completed, matched bool
+	err := s.S.DB.QueryRow(r.Context(), `SELECT d.date::text, d.completed_at IS NOT NULL,
+		EXISTS(SELECT 1 FROM screening_results WHERE run_id=s.id AND date=d.date AND status='matched')
+		FROM screening_runs s LEFT JOIN screening_run_days d ON d.run_id=s.id AND d.date::text=coalesce(nullif($3,''),s.date::text)
+		WHERE s.id=$1 AND s.user_id=$2`, *b.ParentRunID, user(r).ID, b.Date).Scan(&date, &completed, &matched)
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		fail(w, 404, "找不到來源選股紀錄")
+	case err != nil:
+		s.dbError(w, err)
+	case date == nil:
+		fail(w, 400, "二次篩選須使用上一輪的分析日期")
+	case !completed:
+		fail(w, 409, "請等待來源日期選股完成後再篩選")
+	case !matched:
+		fail(w, 409, "來源日期沒有符合的股票")
+	default:
+		return []string{*date}
+	}
+	return nil
+}
+
+func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
+	var b screeningRequest
+	b.Definition.HornLookback = research.DefaultScreen().HornLookback
+	if !decode(w, r, &b) {
+		return
+	}
+	if err := b.Definition.Validate(); err != nil {
+		fail(w, 400, err.Error())
+		return
+	}
+	dates := s.screeningDates(w, r, b)
+	if len(dates) == 0 {
+		return
+	}
+	last := dates[len(dates)-1]
+	tx, err := s.S.DB.BeginTx(r.Context(), pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	defer tx.Rollback(r.Context())
+	if !s.validateScreenGroups(w, r, tx, &b.Definition) {
+		return
+	}
+	if r.URL.Path == "/api/v1/screening-universe" {
+		stocks, err := research.ScreenUniverse(r.Context(), tx, b.Definition, last, user(r).ID, b.ParentRunID)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		symbols := make([]string, len(stocks))
+		for i, stock := range stocks {
+			symbols[i] = stock.Symbol
+		}
+		write(w, 200, map[string]any{"symbols": symbols, "date": last})
+		return
+	}
+	requested := b.Date
+	if b.End != nil {
+		requested = *b.End
+	} else if requested == "" {
+		requested = last
+	}
+	var rid, jid int64
+	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id)
+		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8) RETURNING id`,
+		user(r).ID, requested, last, b.Start, b.End, b.Definition, research.EngineVersion, b.ParentRunID).Scan(&rid)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	total := 0
+	for _, date := range dates {
+		stocks, err := research.ScreenUniverse(r.Context(), tx, b.Definition, date, user(r).ID, b.ParentRunID)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		if stocks == nil {
+			stocks = []research.Instrument{}
+		}
+		if _, err = tx.Exec(r.Context(), `INSERT INTO screening_run_days(run_id,date,universe) VALUES($1,$2,$3)`, rid, date, stocks); err != nil {
+			s.dbError(w, err)
+			return
+		}
+		total += len(stocks)
+	}
+	err = tx.QueryRow(r.Context(), `INSERT INTO jobs(kind,params,created_by,total,message) VALUES('screening',jsonb_build_object('run_id',$1::bigint),$2,$3,'等待本機選股') RETURNING id`, rid, user(r).ID, total).Scan(&jid)
+	if err == nil {
+		_, err = tx.Exec(r.Context(), `UPDATE screening_runs SET job_id=$1 WHERE id=$2`, jid, rid)
+	}
+	if err == nil {
+		err = tx.Commit(r.Context())
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 202, map[string]any{"id": rid, "job_id": jid, "date": last, "total": total})
+}
+func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
+	rid := r.PathValue("id")
+	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)||jsonb_build_object('state',j.state,'done',j.done,'total',j.total,'message',j.message,
+		'selected_date',d.date,'day_complete',d.completed_at IS NOT NULL) FROM screening_runs s JOIN jobs j ON j.id=s.job_id
+		LEFT JOIN screening_run_days d ON d.run_id=s.id AND d.date::text=coalesce(nullif($3,''),s.date::text)
+		WHERE s.id::text=$1 AND s.user_id=$2`, rid, user(r).ID, r.URL.Query().Get("date"))
+	if e != nil {
+		s.dbError(w, e)
+		return
+	}
+	if len(rows) == 0 {
+		fail(w, 404, "找不到選股執行紀錄")
+		return
+	}
+	run := rows[0]
+	date, ok := run["selected_date"].(string)
+	if !ok {
+		fail(w, 400, "日期不在此次選股交易日內")
+		return
+	}
+	if sym := r.PathValue("symbol"); sym != "" {
+		items, e := s.S.JSON(r.Context(), `SELECT payload FROM screening_results WHERE run_id::text=$1 AND symbol=$2 AND date=$3`, rid, sym, date)
+		if e != nil {
+			s.dbError(w, e)
+			return
+		}
+		if len(items) == 0 {
+			fail(w, 404, "找不到該股結果")
+			return
+		}
+		write(w, 200, items[0])
+		return
+	}
+	export := strings.HasSuffix(r.URL.Path, "/export")
+	if !export && !strings.HasSuffix(r.URL.Path, "/results") {
+		days, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM (
+			SELECT d.date,d.total,d.completed_at,count(r.symbol) done,
+			count(*) FILTER(WHERE r.status='matched') matched,count(*) FILTER(WHERE r.status='unmatched') unmatched,
+			count(*) FILTER(WHERE r.status='unknown') unknown FROM screening_run_days d
+			LEFT JOIN screening_results r ON (r.run_id,r.date)=(d.run_id,d.date)
+			WHERE d.run_id=$1 GROUP BY d.run_id,d.date ORDER BY d.date)t`, rid)
+		if e != nil {
+			s.dbError(w, e)
+			return
+		}
+		run["days"] = days
+		for _, day := range days {
+			if day["date"] == date {
+				counts := []map[string]any{}
+				for _, status := range []string{"matched", "unmatched", "unknown"} {
+					if day[status] != float64(0) {
+						counts = append(counts, map[string]any{"status": status, "count": day[status]})
+					}
+				}
+				run["counts"] = counts
+				break
+			}
+		}
+		run["data_updated"] = s.S.CurrentRevision(r.Context()) > int64(run["revision"].(float64))
+		write(w, 200, run)
+		return
+	}
+	params := r.URL.Query()
+	status := params.Get("status")
+	if export && !params.Has("status") {
+		status = "matched"
+	}
+	if status != "" && status != "matched" && status != "unmatched" && status != "unknown" {
+		fail(w, 400, "分類不正確")
+		return
+	}
+	order := screeningOrder(params, run["definition"].(map[string]any)["descending"] != false)
+	const resultFilter = " FROM screening_results WHERE run_id=$1::text::bigint AND ($2='' OR status=$2) AND ($3::date IS NULL OR date=$3)"
+	if export {
+		var exportDate any = date
+		filenameDate := date
+		switch params.Get("scope") {
+		case "", "day":
+			if run["day_complete"] != true {
+				fail(w, 409, "當日選股完成後才能匯出")
+				return
+			}
+		case "range":
+			if params.Has("date") {
+				fail(w, 400, "整段匯出請僅指定區間範圍")
+				return
+			}
+			if run["state"] != "completed" || run["completed_at"] == nil {
+				fail(w, 409, "整個區間完成後才能匯出")
+				return
+			}
+			exportDate = nil
+			if start, ok := run["range_start"].(string); ok {
+				filenameDate = start + "_" + run["range_end"].(string)
+			}
+		default:
+			fail(w, 400, "匯出範圍無效")
+			return
+		}
+		s.exportScreening(w, r, run, status, resultFilter+order, exportDate, filenameDate)
+		return
+	}
+	size := boundedInt(r.URL.Query().Get("page_size"), 50, 1, 100)
+	if size != 25 && size != 50 && size != 100 {
+		size = 50
+	}
+	page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
+	items, e := s.S.JSON(r.Context(), "SELECT payload-'sources'-'revisions'"+resultFilter+order+" LIMIT $4 OFFSET $5", rid, status, date, size, (page-1)*size)
+	if e != nil {
+		s.dbError(w, e)
+		return
+	}
+	var total int
+	if e = s.S.DB.QueryRow(r.Context(), "SELECT count(*)"+resultFilter, rid, status, date).Scan(&total); e != nil {
+		s.dbError(w, e)
+		return
+	}
+	write(w, 200, map[string]any{"items": items, "total": total, "page": page, "page_size": size, "total_pages": max(1, (total+size-1)/size)})
+}
+
+func screeningOrder(params url.Values, descending bool) string {
+	column := "sort_value"
+	switch params.Get("sort") {
+	case "paid_capital":
+		column = "(payload->>'paid_capital')::bigint"
+	case "symbol":
+		column = "symbol"
+	case "close", "amount", "volume_lots", "change_rate":
+		column = "(payload->>'" + params.Get("sort") + "')::double precision"
+	}
+	dir := "DESC"
+	if params.Get("direction") == "asc" {
+		dir = "ASC"
+	} else if params.Get("direction") == "" && !descending {
+		dir = "ASC"
+	}
+	return " ORDER BY date ASC," + column + " " + dir + " NULLS LAST,symbol"
+}

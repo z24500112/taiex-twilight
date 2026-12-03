@@ -1,0 +1,6 @@
+//@version=4
+study("TW candle paths 4", precision=0)
+value = dayofweek == dayofweek.wednesday ? na : close > open ? 2 : 1
+plot(value + 10, "line", color=#304ffe, linewidth=2, style=plot.style_line)
+plot(value + 0, "broken line", color=#ff6d00, linewidth=2, style=plot.style_linebr)
+plot(value + 20, "step", color=#673ab7, linewidth=2, style=plot.style_stepline)

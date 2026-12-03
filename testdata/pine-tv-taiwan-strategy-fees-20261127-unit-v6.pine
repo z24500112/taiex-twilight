@@ -1,0 +1,37 @@
+//@version=6
+strategy("TW unit 6", initial_capital=1000000, precision=10, commission_type=strategy.commission.cash_per_contract, commission_value=4)
+if time == 1793062800000
+    strategy.entry("E", strategy.long, qty=2)
+if time == 1793149200000
+    strategy.close("E")
+if time == 1793667600000
+    strategy.entry("S", strategy.short, qty=3)
+if time == 1793840400000
+    strategy.close("S")
+if time == 1795395600000
+    strategy.entry("O", strategy.short, qty=1)
+plot(time_close, "End")
+plot(volume, "Shares")
+plot(strategy.position_size, "S_position_size")
+plot(strategy.position_avg_price, "S_position_avg_price")
+plot(strategy.initial_capital, "S_initial_capital")
+plot(strategy.equity, "S_equity")
+plot(strategy.openprofit, "S_openprofit")
+plot(strategy.netprofit, "S_netprofit")
+plot(strategy.grossprofit, "S_grossprofit")
+plot(strategy.grossloss, "S_grossloss")
+plot(strategy.opentrades, "S_opentrades")
+plot(strategy.closedtrades, "S_closedtrades")
+plot(strategy.wintrades, "S_wintrades")
+plot(strategy.losstrades, "S_losstrades")
+plot(strategy.eventrades, "S_eventrades")
+plot(strategy.avg_trade, "S_avg_trade")
+plot(strategy.avg_trade_percent, "S_avg_trade_percent")
+plot(strategy.avg_winning_trade, "S_avg_winning_trade")
+plot(strategy.avg_winning_trade_percent, "S_avg_winning_trade_percent")
+plot(strategy.avg_losing_trade, "S_avg_losing_trade")
+plot(strategy.avg_losing_trade_percent, "S_avg_losing_trade_percent")
+plot(strategy.netprofit_percent, "S_netprofit_percent")
+plot(strategy.openprofit_percent, "S_openprofit_percent")
+plot(strategy.grossprofit_percent, "S_grossprofit_percent")
+plot(strategy.grossloss_percent, "S_grossloss_percent")

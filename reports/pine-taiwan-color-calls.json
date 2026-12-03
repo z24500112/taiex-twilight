@@ -1,0 +1,1649 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-color-calls-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "fixture": "233d8d9dc1ff17bf755bcb88b8550de01b19dc4520344a7accfcbfc3f9d26f22",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cases": [
+    {
+      "id": "v4",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "f115db7efb083e9e5ceeef292a521629bf14a258cbb5d4bbf9125f45a5279336",
+      "csv_sha256": "64b8db04d76a6195c7c965534a16d467d62cbbc79c3917a81a7a93b2c0ad86a3",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCC_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_unequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesShort": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesOpaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_inputHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_simpleHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_rgbHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientEqual": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientDifferent": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericGradient": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericString": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericConstRgb": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintReverse": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 10395,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "ca7ec89c01850b5033e3eb403f2c9193c5875358a2f97704ec01b38dd12d97c3",
+      "csv_sha256": "6718b2e299cf724f4766a690d166f2754e1e9d8e94c5da7b6198f75539bead9e",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCC_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_unequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesShort": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesOpaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_inputHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_simpleHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_rgbHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientEqual": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientDifferent": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericGradient": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericString": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericConstRgb": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintReverse": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_typedTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_simpleTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_defaultTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11583,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "36122570c8a8921b0507d91c2992879023e834ee206e4460eeb5a50eb0652fa9",
+      "csv_sha256": "99421f88fe1af8005bf6d9f3e09e33d80e0f88ccb329d448d5c3e9be0134069c",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCC_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_unequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesShort": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesOpaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_inputHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_simpleHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_rgbHex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientEqual": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_gradientDifferent": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericUnequal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericGradient": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericString": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_genericConstRgb": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintReverse": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintInputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_tintSeriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_nestedSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_localSeries": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_fixedCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_liveCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_typedTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_simpleTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_seriesTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_defaultTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCC_constTint": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11880,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-inputs",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "fd9ac0b14a04c8236a35599ef4245bcd6841f9494b9b158bcbc591c45a922435",
+      "csv_sha256": "c69cf346b0de63a3c771dacee27d7ffa5fb93fc4ae5798e8713b901c55d3a2e0",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCI_lowerTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lower33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upper33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_paired": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_inside": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_other": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exact": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5940,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-inputs",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "d4936c88e7b78f44703919c501645e93d296e53e3e1ab2a718ecefad8c0bb346",
+      "csv_sha256": "1847cf9299526c687b7969ba40f9378fa2a327910b7106dd9709966d64bd13e9",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCI_lowerTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lower33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upper33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_paired": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_inside": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_other": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exact": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5940,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-inputs",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "79171bce2e647debd0db25fadd7eabb41d027ae31756e3edd740e1057ef24daf",
+      "csv_sha256": "66343274bec59aa73674f0c308f105e14072d59b0abce7fe54de4912e5ecc910",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCI_lowerTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_otherByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaqueByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactTransparency": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exactByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lowerUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upperUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_lower33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_upper33": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_paired": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_inside": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_other": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_opaque": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCI_exact": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5940,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-log",
+      "version": 6,
+      "source_sha256": "da011ae96c583d38c97c2f79b05990bc313fbad0905f6b84d642951931bdaf6b",
+      "status": "diagnostic",
+      "native": {
+        "id": "v6-log",
+        "source": "v6-log",
+        "phase": "compile",
+        "line": 38,
+        "column": 50,
+        "message": "Cannot call \"log.info\" with argument \"arg_1\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)",
+        "chart_error_code": "CE10123"
+      },
+      "message": "第 38 行，第 50 欄：Cannot call \"log.info\" with argument \"arg_1\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)\n第 38 行，第 63 欄：Cannot call \"str.tostring\" with argument \"value\"=\"lower\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)\n第 38 行，第 71 欄：Cannot call \"log.info\" with argument \"arg_2\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)\n第 38 行，第 84 欄：Cannot call \"str.tostring\" with argument \"value\"=\"upper\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)\n第 38 行，第 92 欄：Cannot call \"log.info\" with argument \"arg_3\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)\n第 38 行，第 105 欄：Cannot call \"str.tostring\" with argument \"value\"=\"other\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)\n第 38 行，第 113 欄：Cannot call \"log.info\" with argument \"arg_4\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)\n第 38 行，第 126 欄：Cannot call \"str.tostring\" with argument \"value\"=\"opaque\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)\n第 38 行，第 135 欄：Cannot call \"log.info\" with argument \"arg_5\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)\n第 38 行，第 148 欄：Cannot call \"str.tostring\" with argument \"value\"=\"exact\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)",
+      "matched": true
+    }
+  ],
+  "summary": {
+    "nativeAndSite": {
+      "compared": 51678,
+      "missing": 0,
+      "differences": 0
+    },
+    "plotColors": {
+      "compared": 0,
+      "missing": 0,
+      "differences": 0
+    },
+    "display": 0,
+    "diagnostics": 1
+  },
+  "baseline": {
+    "sha256": "821e1c58ffa086691102946e0d69aec6eb2bd819879037669216b9ee39e79ff1",
+    "runtime_sha256": "a10890e4ddac9a975785cc8dce7ccf7eeeae47ff5cd643a213a9ff05061cf673",
+    "summary": {
+      "nativeAndSite": {
+        "compared": 51678,
+        "missing": 0,
+        "differences": 27321
+      },
+      "plotColors": {
+        "compared": 0,
+        "missing": 0,
+        "differences": 0
+      },
+      "display": 0,
+      "diagnostics": 0
+    }
+  }
+}

@@ -1,0 +1,5365 @@
+{
+  "fixture": "pine-tv-taiwan-signal-markers-20261127.json",
+  "fixture_sha256": "60269369e45e9088d3d76d6f8269a630e854e8ea034b9c0b40babc79c007f888",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "bars": 300,
+  "cases": [
+    {
+      "version": 1,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v1.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 2,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v2.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 3,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v3.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 4,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 5,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 6,
+      "group": "markers",
+      "program": "pine-tv-taiwan-signal-markers-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup bottom": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown top": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "circle absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "diamond absolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "flag abovebar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "square belowbar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "cross top": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "xcross bottom": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labelup belowbar": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "labeldown abovebar": {
+            "compared": 300,
+            "signals": 130,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 1940,
+        "expectedLabelCount": 1940
+      }
+    },
+    {
+      "version": 1,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v1.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 2,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v2.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 3,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v3.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 4,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 5,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 6,
+      "group": "values",
+      "program": "pine-tv-taiwan-signal-markers-20261127-values-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BodyRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 162,
+            "firstValid": 1756688400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_arrow_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_triangle_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_circle": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_diamond": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_flag": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_square": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_cross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_xcross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "shape_label_down": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "AboveBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "BelowBar": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Bottom": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Top": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 324,
+          "differences": 0
+        },
+        "markers": {
+          "BodyRelative": {
+            "compared": 300,
+            "signals": 268,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseRelative": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "SparseAbsolute": {
+            "compared": 300,
+            "signals": 138,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "BoolAbsolute": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 844,
+        "expectedLabelCount": 844
+      }
+    },
+    {
+      "version": 5,
+      "group": "absolute",
+      "program": "pine-tv-taiwan-signal-markers-20261127-absolute-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 300,
+        "expectedLabelCount": 300
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 300,
+        "expectedLabelCount": 300
+      }
+    },
+    {
+      "version": 6,
+      "group": "absolute",
+      "program": "pine-tv-taiwan-signal-markers-20261127-absolute-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 300,
+        "expectedLabelCount": 300
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Zero": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Up": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1500,
+          "missing": 0,
+          "differences": 0
+        },
+        "markers": {
+          "Up": {
+            "compared": 300,
+            "signals": 300,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 300,
+        "expectedLabelCount": 300
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-11",
+  "feature": "K 線拖曳縮放與每日籌碼連動",
+  "api": "GET /api/v1/indicators/{symbol}/history?end=YYYY-MM-DD",
+  "migration_required": false,
+  "algorithm": "daily-chip-capital-v1",
+  "go_postgres": "docker compose --profile test run --rm --no-deps test: passed all packages",
+  "frontend_unit_tests": {
+    "passed": 59,
+    "failed": 0
+  },
+  "frontend_build": "passed; existing bundle-size advisory remains",
+  "browser": "reports/20261111-chart-navigation-qa.json",
+  "browser_data": "Isolated PostgreSQL schema with synthetic market data; no production identity or source token used",
+  "cache": "Input fingerprint includes aligned dates, values, sources, revisions and zero-trade evidence. A 30-second browser refresh reads local data; hover/pan/zoom make no extra indicator calls.",
+  "rollback_image": "twstock-local:before-chart-20261111",
+  "services_to_update": [
+    "api"
+  ],
+  "background_services_untouched": [
+    "worker",
+    "analysis",
+    "minute",
+    "realtime",
+    "screening",
+    "backtest"
+  ],
+  "production_before": {
+    "latest_price_date": "2026-11-10",
+    "running_waiting_queued_jobs": 0
+  },
+  "deployed": true,
+  "verification": {
+    "api_health": "healthy",
+    "local_http": 200,
+    "public_https": 200,
+    "new_assets_confirmed": true,
+    "unauthenticated_history_api": 401,
+    "background_containers": "unchanged, all running",
+    "isolated_preview": "passed, schema cleaned and container removed"
+  }
+}

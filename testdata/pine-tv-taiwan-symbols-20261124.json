@@ -1,0 +1,542 @@
+{
+  "source": "TradingView Supercharts, ChatGPT in-app browser Pine Editor",
+  "cutoff": "2026-11-24",
+  "timeZone": "Asia/Taipei",
+  "chartSession": "regular",
+  "chartBasis": "splits",
+  "metadataSites": [
+    {
+      "key": "twse",
+      "ticker": "TWSE_DLY:2330",
+      "frame": null
+    },
+    {
+      "key": "etf",
+      "ticker": "TWSE_DLY:0050",
+      "frame": null
+    },
+    {
+      "key": "tpex",
+      "ticker": "TPEX:6488",
+      "frame": null
+    },
+    {
+      "key": "bond",
+      "ticker": "TPEX:00791B",
+      "frame": null
+    },
+    {
+      "key": "active",
+      "ticker": "TWSE_DLY:00981A",
+      "frame": null
+    },
+    {
+      "key": "twseWeek",
+      "ticker": "TWSE_DLY:2330",
+      "frame": "1W"
+    },
+    {
+      "key": "etfWeek",
+      "ticker": "TWSE_DLY:0050",
+      "frame": "1W"
+    },
+    {
+      "key": "tpexWeek",
+      "ticker": "TPEX:6488",
+      "frame": "1W"
+    },
+    {
+      "key": "real",
+      "ticker": "TWSE:0050",
+      "frame": null
+    },
+    {
+      "key": "modified",
+      "ticker": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:0050\"}",
+      "frame": null
+    },
+    {
+      "key": "nested",
+      "ticker": "TWSE_DLY:0050",
+      "frame": "1D"
+    }
+  ],
+  "basisSites": [
+    [
+      "raw0050",
+      "TWSE_DLY",
+      "0050",
+      "none"
+    ],
+    [
+      "split0050",
+      "TWSE_DLY",
+      "0050",
+      "splits"
+    ],
+    [
+      "live0050",
+      "TWSE",
+      "0050",
+      "none"
+    ],
+    [
+      "raw00662",
+      "TWSE_DLY",
+      "00662",
+      "none"
+    ],
+    [
+      "split00662",
+      "TWSE_DLY",
+      "00662",
+      "splits"
+    ],
+    [
+      "raw5904",
+      "TPEX",
+      "5904",
+      "none"
+    ],
+    [
+      "split5904",
+      "TPEX",
+      "5904",
+      "splits"
+    ],
+    [
+      "raw2330",
+      "TWSE_DLY",
+      "2330",
+      "none"
+    ],
+    [
+      "raw00981A",
+      "TWSE_DLY",
+      "00981A",
+      "none"
+    ]
+  ],
+  "legacySymbols": [
+    [
+      "a",
+      "TWSE_DLY:2330",
+      "2330",
+      "TWSE_DLY",
+      "stock",
+      "Taiwan Semiconductor Manufacturing Co., Ltd."
+    ],
+    [
+      "b",
+      "TWSE_DLY:0050",
+      "0050",
+      "TWSE_DLY",
+      "fund",
+      "Yuanta/P-shares Taiwan Top 50 ETF"
+    ],
+    [
+      "c",
+      "TPEX:6488",
+      "6488",
+      "TPEX",
+      "stock",
+      "GlobalWafers Co., Ltd."
+    ]
+  ],
+  "sources": {
+    "v1": {
+      "file": "pine-tv-taiwan-symbols-20261124-v1.pine",
+      "sha256": "d4111a064f2ec93039c48808c7861e270849aa2b76bcd5b94943ef8a6ad4055e",
+      "fields": [
+        "ticker",
+        "tickerid"
+      ],
+      "columns": [
+        "SM1_Time",
+        "SM1_Vol",
+        "SM1_a_ticker",
+        "SM1_a_tickerid",
+        "SM1_b_ticker",
+        "SM1_b_tickerid",
+        "SM1_c_ticker",
+        "SM1_c_tickerid"
+      ]
+    },
+    "v2": {
+      "file": "pine-tv-taiwan-symbols-20261124-v2.pine",
+      "sha256": "2a2b675dda1554f0f5cf97e3d81cce5a8a7771f86ab92963943916b0075fd7c8",
+      "fields": [
+        "ticker",
+        "tickerid"
+      ],
+      "columns": [
+        "SM2_Time",
+        "SM2_Vol",
+        "SM2_a_ticker",
+        "SM2_a_tickerid",
+        "SM2_b_ticker",
+        "SM2_b_tickerid",
+        "SM2_c_ticker",
+        "SM2_c_tickerid"
+      ]
+    },
+    "v3": {
+      "file": "pine-tv-taiwan-symbols-20261124-v3.pine",
+      "sha256": "439f25da3c57d23743186ee67b1b45f6c4b0d0ac1eff1dc7697c30cb8eba4fe9",
+      "fields": [
+        "ticker",
+        "tickerid"
+      ],
+      "columns": [
+        "SM3_Time",
+        "SM3_Vol",
+        "SM3_a_ticker",
+        "SM3_a_tickerid",
+        "SM3_b_ticker",
+        "SM3_b_tickerid",
+        "SM3_c_ticker",
+        "SM3_c_tickerid"
+      ]
+    },
+    "v4": {
+      "file": "pine-tv-taiwan-symbols-20261124-v4.pine",
+      "sha256": "7f3ea0322b96261dd349d544b1e87f8336f3bd98136e8bfc6a8f97896b4b63ee",
+      "fields": [
+        "ticker",
+        "tickerid",
+        "prefix",
+        "root",
+        "type",
+        "currency",
+        "timezone",
+        "description",
+        "basecurrency",
+        "session"
+      ],
+      "columns": [
+        "SM4_Time",
+        "SM4_Vol",
+        "SM4_a_ticker",
+        "SM4_a_tickerid",
+        "SM4_a_prefix",
+        "SM4_a_root",
+        "SM4_a_type",
+        "SM4_a_currency",
+        "SM4_a_timezone",
+        "SM4_a_description",
+        "SM4_a_basecurrency",
+        "SM4_a_session",
+        "SM4_b_ticker",
+        "SM4_b_tickerid",
+        "SM4_b_prefix",
+        "SM4_b_root",
+        "SM4_b_type",
+        "SM4_b_currency",
+        "SM4_b_timezone",
+        "SM4_b_description",
+        "SM4_b_basecurrency",
+        "SM4_b_session",
+        "SM4_c_ticker",
+        "SM4_c_tickerid",
+        "SM4_c_prefix",
+        "SM4_c_root",
+        "SM4_c_type",
+        "SM4_c_currency",
+        "SM4_c_timezone",
+        "SM4_c_description",
+        "SM4_c_basecurrency",
+        "SM4_c_session"
+      ]
+    },
+    "v5": {
+      "file": "pine-tv-taiwan-symbols-20261124-v5.pine",
+      "sha256": "51b5e10ed82a2093a2ebd73d47c7ea89143307722065bd3d43fcf870b79a0a75",
+      "fields": [
+        "ticker",
+        "tickerid",
+        "prefix",
+        "root",
+        "type",
+        "currency",
+        "basecurrency",
+        "country",
+        "timezone",
+        "session",
+        "volumetype",
+        "description",
+        "sector",
+        "industry"
+      ]
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-symbols-20261124-v6.pine",
+      "sha256": "84fccd8d61da23ed0e0fdab73ab61822cab343d4572ac6566e091adb1508a711",
+      "fields": [
+        "ticker",
+        "tickerid",
+        "main_tickerid",
+        "prefix",
+        "root",
+        "type",
+        "currency",
+        "basecurrency",
+        "country",
+        "timezone",
+        "session",
+        "volumetype",
+        "isin",
+        "current_contract",
+        "description",
+        "sector",
+        "industry"
+      ]
+    },
+    "basis": {
+      "file": "pine-tv-taiwan-symbols-20261124-basis.pine",
+      "sha256": "166c09c5bfa528141fbb89c041b9f93d1c764d87f7240c4600a151fcbe39b7d1"
+    },
+    "fill5": {
+      "file": "pine-tv-taiwan-symbols-20261124-fill5.pine",
+      "sha256": "8848863212bcd7415a70b303808ed91af29759b2f38ce781942cd74f38c68aa5",
+      "fields": [
+        "counter",
+        "mintick",
+        "minmove",
+        "pricescale",
+        "position",
+        "average",
+        "openTrades",
+        "closedTrades",
+        "netProfit",
+        "openProfit",
+        "entry_time",
+        "exit_time",
+        "entry_price",
+        "exit_price",
+        "size",
+        "profit"
+      ]
+    },
+    "fill6": {
+      "file": "pine-tv-taiwan-symbols-20261124-fill6.pine",
+      "sha256": "a8af309574b66bed58ee4273ac04f4aef939ff04e79fc16a733dbc9ea314d7c0",
+      "fields": [
+        "counter",
+        "mintick",
+        "minmove",
+        "pricescale",
+        "position",
+        "average",
+        "openTrades",
+        "closedTrades",
+        "netProfit",
+        "openProfit",
+        "entry_time",
+        "exit_time",
+        "entry_price",
+        "exit_price",
+        "size",
+        "profit"
+      ]
+    },
+    "invalid3": {
+      "file": "pine-tv-taiwan-symbols-20261124-invalid3.pine",
+      "sha256": "652979e95cf0ff653d6d1f02c0c81705096ca5b9d0eb55eafa9dd22845a08c51"
+    },
+    "invalid5": {
+      "file": "pine-tv-taiwan-symbols-20261124-invalid5.pine",
+      "sha256": "1456c150aa3c1c818ce6badf4a11b0258b1fd8d3e25290910e8ee910fd9cf2f0"
+    }
+  },
+  "captures": [
+    {
+      "id": "symbols-2330-1D-v6",
+      "program": "v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v6.csv.gz",
+      "csv_sha256": "1d683c54af7100af2387eb5483562e07851ebc17164bcb7567992bacf8ac1888",
+      "rows": 11,
+      "first": 778726800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "symbols-2330-1D-v5",
+      "program": "v5",
+      "version": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v5.csv.gz",
+      "csv_sha256": "18c40736adb430ca002c463e2c0815f8ff6030c205ca73a721c824a7de62be45",
+      "rows": 11,
+      "first": 778726800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "symbols-2330-1W-v6",
+      "program": "v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1W-v6.csv.gz",
+      "csv_sha256": "911c8b45eeb6b8eb9a49f44d9cf9cd278e8a0bd9b422734913f7ad3a76bec613",
+      "rows": 10,
+      "first": 778726800000,
+      "last": 1794790800000
+    },
+    {
+      "id": "symbols-0050-1D-v6",
+      "program": "v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-0050-1D-v6.csv.gz",
+      "csv_sha256": "a4e2d1d467b4722d795868b033d5e6b7854763484345ac58188cacf9dbcc1930",
+      "rows": 11,
+      "first": 1120093200000,
+      "last": 1795482000000
+    },
+    {
+      "id": "prices-2330-1D-v6",
+      "program": "basis",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-prices-2330-1D-v6.csv.gz",
+      "csv_sha256": "ca86fd61b6b8ff734aab0a2be69ecf4fbdbe86e95c78b0ca099cd36f8d0a52dd",
+      "rows": 602,
+      "first": 1717376400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "prices-2330-60-v6",
+      "program": "basis",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-prices-2330-60-v6.csv.gz",
+      "csv_sha256": "9b615d81cc26a154cb0571e2d08211eafe9ec065740ab7adec0b6c21bc519719",
+      "rows": 3010,
+      "first": 1717376400000,
+      "last": 1795496400000
+    },
+    {
+      "id": "prices-2330-1W-v6",
+      "program": "basis",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-prices-2330-1W-v6.csv.gz",
+      "csv_sha256": "4cf720afe0a71764775ec120fd1feba52ab6a1fd9e1efdc1528f293bbfa200c1",
+      "rows": 127,
+      "first": 1717376400000,
+      "last": 1794790800000
+    },
+    {
+      "id": "fills-0050-1D-v5",
+      "program": "fill5",
+      "version": 5,
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-fills-0050-1D-v5.csv.gz",
+      "csv_sha256": "8b7ef3798388100f5299320bf2617d04c888e36fea2a8204fe71abbdcf43261e",
+      "rows": 31,
+      "first": 1725843600000,
+      "last": 1751245200000
+    },
+    {
+      "id": "fills-0050-1D-v6",
+      "program": "fill6",
+      "version": 6,
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-symbols-20261124-fills-0050-1D-v6.csv.gz",
+      "csv_sha256": "2b1d049f080442308b090d80382ec198b438908a91b2a1dd2aa12f76f0a82d41",
+      "rows": 31,
+      "first": 1725843600000,
+      "last": 1751245200000
+    },
+    {
+      "id": "symbols-2330-1D-v1",
+      "program": "v1",
+      "version": 1,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v1.csv.gz",
+      "csv_sha256": "5fc55c2eaf6c9e76b4025c147850cca65334bad380804abdcf28ea7b69891758",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "symbols-2330-1D-v2",
+      "program": "v2",
+      "version": 2,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v2.csv.gz",
+      "csv_sha256": "0df59632202bf710a18a2585dea3469e720e74e5e89d4f4e928bf0dd7ff77a6d",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "symbols-2330-1D-v3",
+      "program": "v3",
+      "version": 3,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v3.csv.gz",
+      "csv_sha256": "e19e9f731951ca47f796b0218c1ae2312511dfcf8ac51fe81a0949ecf18c8ba1",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "symbols-2330-1D-v4",
+      "program": "v4",
+      "version": 4,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-symbols-20261124-symbols-2330-1D-v4.csv.gz",
+      "csv_sha256": "c384c7821ada272cb728eb273414eced7a2c2a76327040837a2145d5a1686716",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "invalid3",
+      "version": 3,
+      "location": [
+        5,
+        1
+      ],
+      "message": "Undeclared identifier `syminfo.ticker`;"
+    },
+    {
+      "program": "invalid5",
+      "version": 5,
+      "location": [
+        3,
+        17
+      ],
+      "message": "Undeclared identifier 'syminfo'"
+    }
+  ]
+}

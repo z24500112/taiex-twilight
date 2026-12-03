@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 strict income margin", precision=16, calc_bars_count=300)
+issuer = input.string("TWSE:2330", "Issuer", options=["TWSE:2330", "TWSE:2317", "TPEX:6488", "TWSE:0050"])
+field = input.string("OPERATING_MARGIN", "Field", options=["OPERATING_MARGIN", "NET_MARGIN", "GROSS_MARGIN"])
+period = input.string("TTM", "Fiscal period", options=["FQ", "FH", "FY", "TTM"])
+ignore = input.bool(false, "Ignore invalid symbol")
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(request.financial(issuer, field, period, ignore_invalid_symbol=ignore), "Filled")
+plot(request.financial(issuer, field, period, gaps=barmerge.gaps_on, ignore_invalid_symbol=ignore), "On update")

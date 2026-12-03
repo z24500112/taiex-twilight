@@ -1,0 +1,3 @@
+//@version=4
+study("Pine Taiwan VWAP Named 4")
+plot(vwap(source=close))

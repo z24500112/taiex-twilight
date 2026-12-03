@@ -1,0 +1,5 @@
+//@version=6
+indicator("Pine Taiwan format diagnostics 6")
+shade = input.color(#e6cf1920, "Tint")
+renderedText = str.tostring(shade)
+plot(renderedText == "" ? open : close)

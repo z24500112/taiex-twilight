@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW duration units v6", calc_bars_count=12)
+var periods = array.from("2S", "1441", "13M", "53W", "366D", "d", "1m", "1H")
+string tf = array.get(periods, bar_index % array.size(periods))
+plot(timeframe.in_seconds(tf), "Seconds")
+plot(volume, "Shares")

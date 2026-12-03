@@ -1,0 +1,7 @@
+//@version=4
+study("TW display v4", format=format.volume, precision=2)
+plot(volume, title="Shares")
+plot(close, title="Trade price")
+plot(-1234567.0, title="Negative million")
+plot(12345.0, title="Ten thousand")
+plot(0.125, title="Fraction")

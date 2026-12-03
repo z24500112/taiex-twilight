@@ -1,0 +1,4 @@
+//@version=6
+indicator("TW Window 6 percentile_linear_interpolation dated")
+n = time == 1795395600000 ? int(na) : 4
+plot(ta.percentile_linear_interpolation(close, n, 50), "Result")

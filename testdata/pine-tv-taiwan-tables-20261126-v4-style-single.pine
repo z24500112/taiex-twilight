@@ -1,0 +1,17 @@
+//@version=4
+study("Pine Taiwan Table Borders 4", precision=10)
+active = time == 1795136400000
+var table panel = table.new(position.top_right, 2, 2, bgcolor=#13223B)
+if active
+    table.cell(panel, 0, 0, "Close " + tostring(close, "#"), text_color=#FFFFFF, bgcolor=#245D64)
+    table.cell(panel, 1, 0, "Clear me", text_color=#FFFFFF)
+    table.cell(panel, 0, 1, "Low " + tostring(low, "#"), text_color=#FFFFFF)
+    table.cell(panel, 1, 1, "Keep", text_color=#FFFFFF)
+    table.set_frame_color(panel, #A47634)
+    table.set_frame_width(panel, 3)
+    table.set_border_color(panel, #1B848A)
+    table.set_border_width(panel, 2)
+    table.clear(panel, 1, 0)
+plot(time, "TTClock", color=na)
+plot(close, "TTClose", color=na)
+plot(low, "TTLow", color=na)

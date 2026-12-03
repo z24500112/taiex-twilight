@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW v6 undeclared box styles", overlay=true)
+plot(str.length(box.style_dashed), "dashed")
+plot(str.length(box.style_dotted), "dotted")
+plot(str.length(box.style_solid), "solid")

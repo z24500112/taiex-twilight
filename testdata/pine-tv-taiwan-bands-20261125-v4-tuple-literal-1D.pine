@@ -1,0 +1,9 @@
+//@version=4
+study("Pine Taiwan tuple-literal 4", overlay=false, precision=12)
+[b, u, l] = if close > open
+    [open, high, low]
+else
+    [close, low, high]
+plot(b, title="TCB_BRANCH_BASIS")
+plot(u, title="TCB_BRANCH_UP")
+plot(l, title="TCB_BRANCH_DOWN")

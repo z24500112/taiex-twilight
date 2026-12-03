@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_hex", precision=8)
+tone = #FF0000
+plot(close, "PCR_after_hex", color=tone)
+if close > open
+    tone := #00FF00

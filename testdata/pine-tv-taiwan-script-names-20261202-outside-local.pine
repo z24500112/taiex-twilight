@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW v6 inaccessible local", overlay=true)
+requestKey(float color_red) =>
+    float localValue = color_red - open
+    localValue
+plot(color_red + requestKey(close))

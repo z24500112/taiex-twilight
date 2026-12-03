@@ -1,0 +1,52 @@
+//@version=6
+indicator("TW v6 enum price basis", overlay=false, precision=8, calc_bars_count=48)
+
+enum PriceBasis
+    opening = "Opening price"
+    highPrint = "Session high"
+    lowPrint = "Session low"
+    closing = "Closing price"
+
+enum Units
+    shares
+    lots = "Board lots"
+
+PriceBasis basis = input.enum(PriceBasis.closing, "Price basis")
+PriceBasis edge = input.enum(PriceBasis.lowPrint, "Range edge", options=[PriceBasis.highPrint, PriceBasis.lowPrint])
+Units units = input.enum(Units.shares, "Volume units")
+
+quote(PriceBasis side, float o, float h, float l, float c) =>
+    switch side
+        PriceBasis.opening => o
+        PriceBasis.highPrint => h
+        PriceBasis.lowPrint => l
+        PriceBasis.closing => c
+
+int basisCode = basis == PriceBasis.opening ? 1 : basis == PriceBasis.highPrint ? 2 : basis == PriceBasis.lowPrint ? 3 : 4
+float selected = quote(basis, open, high, low, close)
+float boundary = quote(edge, open, high, low, close)
+float quantity = units == Units.shares ? volume : volume / 1000
+[pt, pe, po, ph, pl, pc, pv, picked] = request.security("TWSE_DLY:2317", "1W", [time[1], time_close[1], open[1], high[1], low[1], close[1], volume[1], quote(basis, open[1], high[1], low[1], close[1])], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+
+plot(bar_index, "EI index")
+plot(time, "EI time")
+plot(time_close, "EI end")
+plot(volume, "EI shares")
+plot(basisCode, "EI basis")
+plot(edge == PriceBasis.highPrint ? 1 : 0, "EI upper")
+plot(units == Units.shares ? 1 : 0, "EI raw units")
+plot(str.length(str.tostring(basis)), "EI basis title")
+plot(str.length(str.tostring(edge)), "EI edge title")
+plot(str.length(str.tostring(units)), "EI unit title")
+plot(selected, "EI chosen price")
+plot(boundary, "EI range edge")
+plot(selected - boundary, "EI distance")
+plot(quantity, "EI quantity")
+plot(pt, "EI peer time")
+plot(pe, "EI peer end")
+plot(po, "EI peer open")
+plot(ph, "EI peer high")
+plot(pl, "EI peer low")
+plot(pc, "EI peer close")
+plot(pv, "EI peer shares")
+plot(picked, "EI peer chosen")

@@ -1,0 +1,21 @@
+//@version=5
+indicator("Pine Taiwan Boolean Prev 5", calc_bars_count=72)
+enc(bool value) => na(value) ? -1 : value ? 1 : 0
+bool watched = if bar_index % 3 == 1
+    close > open
+bool plain = if bar_index % 6 == 1 or bar_index % 6 == 4
+    close > open
+bool explicit = if (bar_index + 2) % 3 == 0
+    close > open
+else
+    false
+float watchedNumber = if bar_index % 3 == 1
+    close
+plot(enc(watched), "TVB_watched")
+plot(enc(watched[1]), "TVB_watched_prev")
+plot(enc(plain), "TVB_plain")
+plot(enc(explicit), "TVB_explicit")
+plot(enc(explicit[1]), "TVB_explicit_prev")
+plot(watchedNumber, "TVB_number")
+plot(watchedNumber[1], "TVB_number_prev")
+plot(bar_index, "TB_index")

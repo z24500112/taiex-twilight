@@ -1,0 +1,16 @@
+//@version=6
+strategy("TW v6 chart mode strategy", initial_capital=1000000, currency=currency.TWD, calc_bars_count=13, margin_long=0)
+simple string selected = runtime.calculation.mode
+if selected == runtime.calculation.mode.chart
+    if bar_index % 4 == 0
+        strategy.entry("chart mode", strategy.long, qty=2)
+    if bar_index % 4 == 2
+        strategy.close("chart mode")
+plot(bar_index, "bar_number")
+plot(time_close, "bar_close_time")
+plot(volume, "volume_shares")
+plot(selected == runtime.calculation.mode.alert ? 1 : 0, "alert_branch")
+plot(strategy.position_size, "position_size")
+plot(strategy.netprofit, "net_profit")
+plot(strategy.closedtrades, "closed_trades")
+plot(strategy.opentrades, "open_trades")

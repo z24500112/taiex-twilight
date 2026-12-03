@@ -1,0 +1,9 @@
+//@version=1
+study("Pine TW strings legacy v1", precision=10)
+active = time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+plot(active ? close : na, "PSTR Close")
+plot(active ? (tostring(close) == "2000" ? 1 : 0) : na, "PSTR Price")
+plot(active ? (tostring(1234.125, "#,##0.00") == "1,234.13" ? 1 : 0) : na, "PSTR Pattern")
+plot(active ? (tostring(na) == "NaN" ? 1 : 0) : na, "PSTR Missing")
+plot(active ? (tostring(12.5, "0.00%") == "1250.00%" ? 1 : 0) : na, "PSTR Percent")
+plot(active ? (tostring(-2.675, "0.00") == "-2.68" ? 1 : 0) : na, "PSTR Negative")

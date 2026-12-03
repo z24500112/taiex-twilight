@@ -1,0 +1,16 @@
+//@version=6
+indicator("Pine TW ZigZag 30m source audit", precision=10)
+fmt(float x) => str.tostring(x, "0.##########")
+record(string tag, int t, int tc, float o, float h, float l, float c, float v) =>
+    tag + "~" + fmt(t) + "~" + fmt(tc) + "~" + fmt(o) + "~" + fmt(h) + "~" + fmt(l) + "~" + fmt(c) + "~" + fmt(v)
+[mt, mtc, mo, mh, ml, mc, mv] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, open, high, low, close, volume])
+active = time >= timestamp("Asia/Taipei", 2026, 11, 20, 10, 30) and time <= 1795496400000
+if active and barstate.isconfirmed
+    int n = array.size(mt)
+    log.info(record("ZZ30", time, time_close, open, high, low, close, volume) + "~" + fmt(n))
+    if n > 0
+        for i = 0 to n - 1
+            log.info(record("ZZ01", array.get(mt, i), array.get(mtc, i), array.get(mo, i), array.get(mh, i), array.get(ml, i), array.get(mc, i), array.get(mv, i)) + "~" + fmt(time) + "~" + fmt(i))
+if barstate.islast
+    log.info("ZZSRC~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.session + "~" + syminfo.timezone)
+plot(active ? array.size(mt) : na, "ZZ minute count")

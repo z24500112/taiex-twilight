@@ -1,0 +1,1113 @@
+{
+  "fixture": "pine-tv-taiwan-panel-constants-20261126.json",
+  "fixture_sha256": "5d59e23a1852d6653cb60c71e083a3206cfc728bacca7eb2808ab6df683ef75b",
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "bars": 300,
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "cases": [
+    {
+      "version": 1,
+      "status": "model",
+      "titles": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "checks": {
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark1": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark2": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark3": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark4": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark5": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark6": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3900,
+        "missing": 0,
+        "differences": 0
+      },
+      "markers": [
+        {
+          "name": "Mark1",
+          "size": "auto",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark2",
+          "size": "tiny",
+          "count": 6,
+          "matched": true
+        },
+        {
+          "name": "Mark3",
+          "size": "small",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark4",
+          "size": "normal",
+          "count": 1,
+          "matched": true
+        },
+        {
+          "name": "Mark5",
+          "size": "large",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark6",
+          "size": "huge",
+          "count": 5,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "status": "model",
+      "titles": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "checks": {
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark1": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark2": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark3": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark4": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark5": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark6": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3900,
+        "missing": 0,
+        "differences": 0
+      },
+      "markers": [
+        {
+          "name": "Mark1",
+          "size": "auto",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark2",
+          "size": "tiny",
+          "count": 6,
+          "matched": true
+        },
+        {
+          "name": "Mark3",
+          "size": "small",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark4",
+          "size": "normal",
+          "count": 1,
+          "matched": true
+        },
+        {
+          "name": "Mark5",
+          "size": "large",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark6",
+          "size": "huge",
+          "count": 5,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "status": "model",
+      "titles": [
+        "Volume shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge",
+        "Mark1",
+        "Mark2",
+        "Mark3",
+        "Mark4",
+        "Mark5",
+        "Mark6"
+      ],
+      "checks": {
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark1": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark2": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark3": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark4": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark5": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Mark6": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3900,
+        "missing": 0,
+        "differences": 0
+      },
+      "markers": [
+        {
+          "name": "Mark1",
+          "size": "auto",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark2",
+          "size": "tiny",
+          "count": 6,
+          "matched": true
+        },
+        {
+          "name": "Mark3",
+          "size": "small",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark4",
+          "size": "normal",
+          "count": 1,
+          "matched": true
+        },
+        {
+          "name": "Mark5",
+          "size": "large",
+          "count": 5,
+          "matched": true
+        },
+        {
+          "name": "Mark6",
+          "size": "huge",
+          "count": 5,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "status": "model",
+      "titles": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5100,
+        "missing": 0,
+        "differences": 0
+      },
+      "tables": [
+        {
+          "position": "top_left",
+          "text": "1",
+          "size": "auto",
+          "background": "#2196F3"
+        },
+        {
+          "position": "top_center",
+          "text": "2",
+          "size": "tiny",
+          "background": "#2196F3"
+        },
+        {
+          "position": "top_right",
+          "text": "3",
+          "size": "small",
+          "background": "#2196F3"
+        },
+        {
+          "position": "middle_left",
+          "text": "4",
+          "size": "normal",
+          "background": "#2196F3"
+        },
+        {
+          "position": "middle_center",
+          "text": "5",
+          "size": "large",
+          "background": "#2196F3"
+        },
+        {
+          "position": "middle_right",
+          "text": "6",
+          "size": "huge",
+          "background": "#2196F3"
+        },
+        {
+          "position": "bottom_left",
+          "text": "7",
+          "size": "auto",
+          "background": "#2196F3"
+        },
+        {
+          "position": "bottom_center",
+          "text": "8",
+          "size": "tiny",
+          "background": "#2196F3"
+        },
+        {
+          "position": "bottom_right",
+          "text": "9",
+          "size": "small",
+          "background": "#2196F3"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "status": "model",
+      "titles": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5100,
+        "missing": 0,
+        "differences": 0
+      },
+      "tables": [
+        {
+          "position": "top_left",
+          "text": "1",
+          "size": "auto",
+          "background": "#2962FF"
+        },
+        {
+          "position": "top_center",
+          "text": "2",
+          "size": "tiny",
+          "background": "#2962FF"
+        },
+        {
+          "position": "top_right",
+          "text": "3",
+          "size": "small",
+          "background": "#2962FF"
+        },
+        {
+          "position": "middle_left",
+          "text": "4",
+          "size": "normal",
+          "background": "#2962FF"
+        },
+        {
+          "position": "middle_center",
+          "text": "5",
+          "size": "large",
+          "background": "#2962FF"
+        },
+        {
+          "position": "middle_right",
+          "text": "6",
+          "size": "huge",
+          "background": "#2962FF"
+        },
+        {
+          "position": "bottom_left",
+          "text": "7",
+          "size": "auto",
+          "background": "#2962FF"
+        },
+        {
+          "position": "bottom_center",
+          "text": "8",
+          "size": "tiny",
+          "background": "#2962FF"
+        },
+        {
+          "position": "bottom_right",
+          "text": "9",
+          "size": "small",
+          "background": "#2962FF"
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "status": "model",
+      "titles": [
+        "End time",
+        "Volume shares",
+        "P|top_left",
+        "P|top_center",
+        "P|top_right",
+        "P|middle_left",
+        "P|middle_center",
+        "P|middle_right",
+        "P|bottom_left",
+        "P|bottom_center",
+        "P|bottom_right",
+        "S|auto",
+        "S|tiny",
+        "S|small",
+        "S|normal",
+        "S|large",
+        "S|huge"
+      ],
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Volume shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|top_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|middle_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_left": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_center": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "P|bottom_right": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|auto": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|tiny": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|small": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|normal": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|large": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "S|huge": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5100,
+        "missing": 0,
+        "differences": 0
+      },
+      "tables": [
+        {
+          "position": "top_left",
+          "text": "1",
+          "size": "auto",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "top_center",
+          "text": "2",
+          "size": "tiny",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "top_right",
+          "text": "3",
+          "size": "small",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "middle_left",
+          "text": "4",
+          "size": "normal",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "middle_center",
+          "text": "5",
+          "size": "large",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "middle_right",
+          "text": "6",
+          "size": "huge",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "bottom_left",
+          "text": "7",
+          "size": "auto",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "bottom_center",
+          "text": "8",
+          "size": "tiny",
+          "background": "#2962FFFF"
+        },
+        {
+          "position": "bottom_right",
+          "text": "9",
+          "size": "small",
+          "background": "#2962FFFF"
+        }
+      ]
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "numericControls": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 30 行，第 1 欄：Pine Script v4 Error at @L30:C0: Cannot call 'table.cell' with 'text_size'=literal integer. The argument should be of type: series[string];",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v5.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 30 行，第 45 欄：Cannot call 'table.cell' with argument 'text_size'='14'. An argument of 'literal int' type was used but a 'series string' is expected.",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 1 欄：Pine Script v4 Error at @L8:C0: Cannot call 'table.cell_set_text_size' with 'text_size'=input integer. The argument should be of type: series[string]",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 1 欄：Pine Script v4 Error at @L8:C0: Cannot call 'table.cell_set_text_size' with 'text_size'=series[integer]. The argument should be of type: series[string]",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 7 行，第 1 欄：Pine Script v4 Error at @L7:C0: Cannot call 'table.cell' with 'text_size'=series[integer]. The argument should be of type: series[string]",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setLiteral-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 1 欄：Pine Script v4 Error at @L8:C0: Cannot call 'table.cell_set_text_size' with 'text_size'=literal integer. The argument should be of type: series[string]",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-panel-constants-20261126-followedLiteral-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 1 欄：Pine Script v4 Error at @L8:C0: Cannot call 'table.cell_set_text_size' with 'text_size'=literal integer. The argument should be of type: series[string]",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v5.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 39 欄：Cannot call 'table.cell_set_text_size' with argument 'text_size'='n'. An argument of 'input int' type was used but a 'series string' is expected.",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v5.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 8 行，第 39 欄：Cannot call 'table.cell_set_text_size' with argument 'text_size'='seriesN'. An argument of 'series int' type was used but a 'series string' is expected.",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v5.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 7 行，第 90 欄：Cannot call 'table.cell' with argument 'text_size'='seriesN'. An argument of 'series int' type was used but a 'series string' is expected.",
+      "matched": true
+    },
+    {
+      "version": 6,
+      "status": "model",
+      "sizes": [
+        14,
+        8,
+        10,
+        14,
+        20,
+        36,
+        14,
+        8,
+        10
+      ],
+      "totals": {
+        "compared": 5100,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "summary": {
+    "compared": 27000,
+    "missing": 0,
+    "differences": 0
+  },
+  "namedConstantsMatched": true,
+  "passed": true
+}

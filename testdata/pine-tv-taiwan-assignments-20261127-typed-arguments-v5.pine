@@ -1,0 +1,18 @@
+//@version=5
+indicator("TW typed arguments 5", precision=10)
+keep(int n) => n
+half(int n) => n / 2
+suffix(string s) => s + "/2330"
+int qty = int(close - open) + 1
+qty /= 2
+string key = close > open ? "U" : close < open ? "D" : na
+key += ":"
+returned = suffix(key)
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(keep(qty), "Passed")
+plot(half(qty), "Halved")
+plot(keep(int(qty)), "Explicit int")
+plot(na(returned) ? 1 : 0, "Missing text")
+plot(returned == ":/2330" ? 1 : 0, "Empty prefix")
+plot(returned == "U:/2330" ? 1 : returned == "D:/2330" ? -1 : 0, "Returned signal")

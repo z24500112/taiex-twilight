@@ -1,0 +1,4 @@
+//@version=4
+study("Pine TW Series Rank Return")
+rankForDay() => dayofmonth % 2
+plot(valuewhen(close >= open, close, rankForDay()), "LR_invalid")

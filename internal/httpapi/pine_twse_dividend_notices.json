@@ -1,0 +1,26 @@
+[
+  {
+    "symbol": "TWSE:0050",
+    "date": "2021-01-22",
+    "gross": 3.05,
+    "source": "https://www.twse.com.tw/zh/ETFortune/dividendList?endDate=2021&startDate=2021&stkNo=0050"
+  },
+  {
+    "symbol": "TWSE:0050",
+    "date": "2021-07-21",
+    "gross": 0.35,
+    "source": "https://www.twse.com.tw/zh/ETFortune/dividendList?endDate=2021&startDate=2021&stkNo=0050"
+  },
+  {
+    "symbol": "TWSE:2330",
+    "date": "2021-06-17",
+    "gross": 2.5,
+    "source": "https://investor.tsmc.com/chinese/dividends/4q20"
+  },
+  {
+    "symbol": "TWSE:2330",
+    "date": "2021-09-16",
+    "gross": 2.75,
+    "source": "https://investor.tsmc.com/chinese/dividends/1q21"
+  }
+]

@@ -1,0 +1,3 @@
+//@version=6
+indicator("Pine Taiwan CBC diag 6 security int(na)", overlay=true)
+plot(request.security("TPEX:6488", "1D", close, calc_bars_count=int(na)))

@@ -1,0 +1,402 @@
+[
+    {
+        "rows": 2419111,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanDailyShortSaleBalances",
+        "symbols": 2373,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 4176,
+        "dates": 4,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanSecuritiesTraderInfo",
+        "symbols": 1,
+        "earliest": "2026-11-03"
+    },
+    {
+        "rows": 2072247,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStock10Year",
+        "symbols": 1961,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 442294,
+        "dates": 370,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockActiveETFHolding",
+        "symbols": 40,
+        "earliest": "2025-05-05"
+    },
+    {
+        "rows": 42885,
+        "dates": 358,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockActiveETFHoldingChange",
+        "symbols": 40,
+        "earliest": "2025-05-13"
+    },
+    {
+        "rows": 172,
+        "dates": 4,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockActiveETFInfo",
+        "symbols": 43,
+        "earliest": "2026-11-03"
+    },
+    {
+        "rows": 2554613,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
+        "symbols": 2429,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 3247671,
+        "dates": 20,
+        "latest": "2026-09-30",
+        "dataset": "TaiwanStockBalanceSheet",
+        "symbols": 2433,
+        "earliest": "2021-12-31"
+    },
+    {
+        "rows": 53825,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockBlockTrade",
+        "symbols": 1811,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 3048551,
+        "dates": 1297,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockBrokerDailyConcentration",
+        "symbols": 2814,
+        "earliest": "2021-07-07"
+    },
+    {
+        "rows": 198,
+        "dates": 116,
+        "latest": "2026-10-27",
+        "dataset": "TaiwanStockCapitalReductionReferencePrice",
+        "symbols": 173,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 1015025,
+        "dates": 20,
+        "latest": "2026-09-30",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "symbols": 2434,
+        "earliest": "2021-12-31"
+    },
+    {
+        "rows": 2228010,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockDayTrading",
+        "symbols": 2255,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 62597,
+        "dates": 1171,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
+        "symbols": 1217,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 18868,
+        "dates": 1039,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockDayTradingSuspension",
+        "symbols": 2077,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 229,
+        "dates": 212,
+        "latest": "2026-10-01",
+        "dataset": "TaiwanStockDelisting",
+        "symbols": 229,
+        "earliest": "2001-11-01"
+    },
+    {
+        "rows": 2224,
+        "dates": 864,
+        "latest": "2026-11-04",
+        "dataset": "TaiwanStockDispositionSecuritiesPeriod",
+        "symbols": 865,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 12760,
+        "dates": 1380,
+        "latest": "2026-11-05",
+        "dataset": "TaiwanStockDividend",
+        "symbols": 2352,
+        "earliest": "2021-11-06"
+    },
+    {
+        "rows": 11496,
+        "dates": 1008,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockDividendResult",
+        "symbols": 2037,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 604191,
+        "dates": 20,
+        "latest": "2026-09-30",
+        "dataset": "TaiwanStockFinancialStatements",
+        "symbols": 2438,
+        "earliest": "2021-12-31"
+    },
+    {
+        "rows": 17303539,
+        "dates": 1213,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockGovernmentBankBuySell",
+        "symbols": 2811,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 10624439,
+        "dates": 260,
+        "latest": "2026-10-30",
+        "dataset": "TaiwanStockHoldingSharesPer",
+        "symbols": 2861,
+        "earliest": "2021-11-05"
+    },
+    {
+        "rows": 27598,
+        "dates": 4,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockIndustryChain",
+        "symbols": 2338,
+        "earliest": "2026-11-03"
+    },
+    {
+        "rows": 672674,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockIndustryChainMoneyFlow",
+        "symbols": 1,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 17598,
+        "dates": 267,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockInfo",
+        "symbols": 2974,
+        "earliest": "2020-06-03"
+    },
+    {
+        "rows": 12190053,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "symbols": 2806,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2728,
+        "dates": 3,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockKBar",
+        "symbols": 7,
+        "earliest": "2026-11-04"
+    },
+    {
+        "rows": 2382979,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockLoanCollateralBalance",
+        "symbols": 2339,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2170166,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockMarginMaintenance",
+        "symbols": 2218,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2384432,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockMarginPurchaseShortSale",
+        "symbols": 2296,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 18877,
+        "dates": 1033,
+        "latest": "2026-12-22",
+        "dataset": "TaiwanStockMarginShortSaleSuspension",
+        "symbols": 2085,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2886335,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockMarketValue",
+        "symbols": 2832,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 156190,
+        "dates": 157,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockMarketValueWeight",
+        "symbols": 1993,
+        "earliest": "2024-10-30"
+    },
+    {
+        "rows": 143981,
+        "dates": 59,
+        "latest": "2026-10-01",
+        "dataset": "TaiwanStockMonthPrice",
+        "symbols": 2867,
+        "earliest": "2021-12-01"
+    },
+    {
+        "rows": 125079,
+        "dates": 60,
+        "latest": "2026-11-01",
+        "dataset": "TaiwanStockMonthRevenue",
+        "symbols": 2407,
+        "earliest": "2021-12-01"
+    },
+    {
+        "rows": 13,
+        "dates": 12,
+        "latest": "2025-08-25",
+        "dataset": "TaiwanStockParValueChange",
+        "symbols": 13,
+        "earliest": "2022-07-13"
+    },
+    {
+        "rows": 2234502,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockPER",
+        "symbols": 2064,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2948884,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockPrice",
+        "symbols": 2823,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2948296,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockPriceAdj",
+        "symbols": 2823,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2951801,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockPriceLimit",
+        "symbols": 2823,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 853248,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockSecuritiesLending",
+        "symbols": 2035,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2569323,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockShareholding",
+        "symbols": 2448,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 32,
+        "dates": 30,
+        "latest": "2026-09-07",
+        "dataset": "TaiwanStockSplitPrice",
+        "symbols": 31,
+        "earliest": "2022-07-13"
+    },
+    {
+        "rows": 165,
+        "dates": 115,
+        "latest": "2026-10-30",
+        "dataset": "TaiwanStockSuspended",
+        "symbols": 145,
+        "earliest": "2021-11-10"
+    },
+    {
+        "rows": 7284,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockTotalInstitutionalInvestors",
+        "symbols": 1,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 3642,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockTotalMarginPurchaseShortSale",
+        "symbols": 1,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 2428,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanStockTotalReturnIndex",
+        "symbols": 2,
+        "earliest": "2021-11-04"
+    },
+    {
+        "rows": 66556,
+        "dates": 1,
+        "latest": "2026-11-04",
+        "dataset": "TaiwanStockTradingDailyReport",
+        "symbols": 2,
+        "earliest": "2026-11-04"
+    },
+    {
+        "rows": 625092,
+        "dates": 257,
+        "latest": "2026-11-02",
+        "dataset": "TaiwanStockWeekPrice",
+        "symbols": 2868,
+        "earliest": "2021-11-08"
+    },
+    {
+        "rows": 1214,
+        "dates": 1214,
+        "latest": "2026-11-06",
+        "dataset": "TaiwanTotalExchangeMarginMaintenance",
+        "symbols": 1,
+        "earliest": "2021-11-04"
+    }
+]

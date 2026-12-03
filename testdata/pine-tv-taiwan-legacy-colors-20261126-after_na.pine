@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_na", precision=8)
+color tone = na
+plot(close, "PCR_after_na", color=tone)
+if close > open
+    tone := color.lime

@@ -1,0 +1,6288 @@
+{
+  "fixture": "pine-tv-taiwan-price-sources-20261126.json",
+  "fixture_sha256": "3cc00adf045040ac92f8abbc67cbf12ccd11e4cbfd57313edf58694d35876910",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "cases": [
+    {
+      "version": 1,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS1_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS1_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 6,
+          "outside site history": 12,
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1779,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS2_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS2_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 6,
+          "outside site history": 12,
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1779,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS3_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS3_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 6,
+          "outside site history": 12,
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1779,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS4_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS4_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 6,
+          "outside site history": 12,
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1779,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS5_hlcc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 8,
+          "outside site history": 16,
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2372,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_hlc3": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_ohlc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "PS6_hlcc4": {
+            "compared": 297,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 8,
+          "outside site history": 16,
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2372,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS1_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS1_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS1_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 153,
+          "different site OHLCV or session bounds": 84,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 1551,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS2_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS2_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS2_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 153,
+          "different site OHLCV or session bounds": 84,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 1551,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS3_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS3_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS3_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 153,
+          "different site OHLCV or session bounds": 84,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 1551,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS4_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS4_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS4_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 153,
+          "different site OHLCV or session bounds": 84,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 1551,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS5_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS5_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS5_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS5_hlcc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 204,
+          "different site OHLCV or session bounds": 112,
+          "forming site bar": 8,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 4
+        },
+        "totals": {
+          "compared": 2068,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1W",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1611536400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1612141200000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS6_hl2_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS6_hlc3": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS6_ohlc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "PS6_hlcc4": {
+            "compared": 259,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 258,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "excluded": {
+          "outside site history": 204,
+          "different site OHLCV or session bounds": 112,
+          "forming site bar": 8,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 4
+        },
+        "totals": {
+          "compared": 2068,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS1_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS1_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1413,
+          "different site OHLCV or session bounds": 24,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 351,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS2_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS2_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1413,
+          "different site OHLCV or session bounds": 24,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 351,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS3_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS3_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1413,
+          "different site OHLCV or session bounds": 24,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 351,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS4_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS4_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1413,
+          "different site OHLCV or session bounds": 24,
+          "forming site bar": 6,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 3
+        },
+        "totals": {
+          "compared": 351,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS5_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS5_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS5_hlcc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1884,
+          "different site OHLCV or session bounds": 32,
+          "forming site bar": 8,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 4
+        },
+        "totals": {
+          "compared": 468,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1M",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1007341200000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1009846800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS6_hlc3": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS6_ohlc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "PS6_hlcc4": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "excluded": {
+          "outside site history": 1884,
+          "different site OHLCV or session bounds": 32,
+          "forming site bar": 8,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 4
+        },
+        "totals": {
+          "compared": 468,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS1_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS1_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1347,
+          "different site OHLCV or session bounds": 102,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 30
+        },
+        "totals": {
+          "compared": 318,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS2_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS2_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1347,
+          "different site OHLCV or session bounds": 102,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 30
+        },
+        "totals": {
+          "compared": 318,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS3_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS3_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1347,
+          "different site OHLCV or session bounds": 102,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 30
+        },
+        "totals": {
+          "compared": 318,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS4_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS4_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1347,
+          "different site OHLCV or session bounds": 102,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 30
+        },
+        "totals": {
+          "compared": 318,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS5_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS5_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS5_hlcc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1796,
+          "different site OHLCV or session bounds": 136,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 40
+        },
+        "totals": {
+          "compared": 424,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hl2_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS6_hlc3": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS6_ohlc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "PS6_hlcc4": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 48,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "excluded": {
+          "outside site history": 1796,
+          "different site OHLCV or session bounds": 136,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 40
+        },
+        "totals": {
+          "compared": 424,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS1_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS1_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 987,
+          "different site OHLCV or session bounds": 138,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 42
+        },
+        "totals": {
+          "compared": 630,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS2_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS2_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 987,
+          "different site OHLCV or session bounds": 138,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 42
+        },
+        "totals": {
+          "compared": 630,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS3_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS3_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 987,
+          "different site OHLCV or session bounds": 138,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 42
+        },
+        "totals": {
+          "compared": 630,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS4_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS4_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 987,
+          "different site OHLCV or session bounds": 138,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 42
+        },
+        "totals": {
+          "compared": 630,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS5_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS5_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS5_hlcc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 1316,
+          "different site OHLCV or session bounds": 184,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 56
+        },
+        "totals": {
+          "compared": 840,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791345600000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1791347400000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hl2_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS6_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS6_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "PS6_hlcc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 98,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          }
+        },
+        "excluded": {
+          "outside site history": 1316,
+          "different site OHLCV or session bounds": 184,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 56
+        },
+        "totals": {
+          "compared": 840,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS1_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS1_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 234,
+          "outside site history": 324,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 51
+        },
+        "totals": {
+          "compared": 1188,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS2_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS2_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 234,
+          "outside site history": 324,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 51
+        },
+        "totals": {
+          "compared": 1188,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS3_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS3_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 234,
+          "outside site history": 324,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 51
+        },
+        "totals": {
+          "compared": 1188,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS4_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS4_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 234,
+          "outside site history": 324,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 51
+        },
+        "totals": {
+          "compared": 1188,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS5_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS5_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS5_hlcc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 312,
+          "outside site history": 432,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 68
+        },
+        "totals": {
+          "compared": 1584,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "15",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793760300000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS6_hlc3": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS6_ohlc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          },
+          "PS6_hlcc4": {
+            "compared": 207,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793759400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 189,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793762100000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 312,
+          "outside site history": 432,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 68
+        },
+        "totals": {
+          "compared": 1584,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS1_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS1_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 162,
+          "outside site history": 486,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 1113,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS2_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS2_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 162,
+          "outside site history": 486,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 1113,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS3_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS3_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 162,
+          "outside site history": 486,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 1113,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS4_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS4_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 162,
+          "outside site history": 486,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 1113,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS5_hlcc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 216,
+          "outside site history": 648,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 48
+        },
+        "totals": {
+          "compared": 1484,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hl2_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_hlc3": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_ohlc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          },
+          "PS6_hlcc4": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373200000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 179,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794373800000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 216,
+          "outside site history": 648,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 48
+        },
+        "totals": {
+          "compared": 1484,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS1_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS1_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS1_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS1_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 174,
+          "outside site history": 954,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 633,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS2_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS2_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS2_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS2_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 174,
+          "outside site history": 954,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 633,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS3_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS3_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS3_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS3_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 174,
+          "outside site history": 954,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 633,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS4_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS4_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 3
+        },
+        "totals": {
+          "compared": 1797,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS4_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS4_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 174,
+          "outside site history": 954,
+          "preceding native bar unavailable": 3,
+          "different preceding site bar": 36
+        },
+        "totals": {
+          "compared": 633,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS5_hlcc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 232,
+          "outside site history": 1272,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 48
+        },
+        "totals": {
+          "compared": 844,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "5",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_hlc3": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_ohlc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_hlcc4": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "preceding native bar unavailable": 4
+        },
+        "totals": {
+          "compared": 2396,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hl2_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_hlc3": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_ohlc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          },
+          "PS6_hlcc4": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055400000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 99,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795055700000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 232,
+          "outside site history": 1272,
+          "preceding native bar unavailable": 4,
+          "different preceding site bar": 48
+        },
+        "totals": {
+          "compared": 844,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 10410,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS1_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS1_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 942,
+          "outside site history": 4698,
+          "different preceding site bar": 168
+        },
+        "totals": {
+          "compared": 4602,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 10410,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS2_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS2_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 942,
+          "outside site history": 4698,
+          "different preceding site bar": 168
+        },
+        "totals": {
+          "compared": 4602,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 10410,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS3_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS3_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 942,
+          "outside site history": 4698,
+          "different preceding site bar": 168
+        },
+        "totals": {
+          "compared": 4602,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 10410,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS4_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS4_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 942,
+          "outside site history": 4698,
+          "different preceding site bar": 168
+        },
+        "totals": {
+          "compared": 4602,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlcc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 13880,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS5_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlcc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS5_hlcc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 1256,
+          "outside site history": 6264,
+          "different preceding site bar": 224
+        },
+        "totals": {
+          "compared": 6136,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1",
+      "native": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hl2_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlc3": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_ohlc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlcc4": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 1735,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {},
+        "totals": {
+          "compared": 13880,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "PS6_hl2": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hl2_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlc3": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlc3_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_ohlc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_ohlc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlcc4": {
+            "compared": 795,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          },
+          "PS6_hlcc4_prev": {
+            "compared": 739,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794969660000
+          }
+        },
+        "excluded": {
+          "different site OHLCV or session bounds": 1256,
+          "outside site history": 6264,
+          "different preceding site bar": 224
+        },
+        "totals": {
+          "compared": 6136,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "repeats": [
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v1.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 1800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v2.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 1800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v3.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 1800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v4.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 0,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1D-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1W-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1W-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1M-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1M-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-60-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-60-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-30-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-30-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-15-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-15-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-10-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-10-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-5-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-5-v5.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1-v6.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 2400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1-v5.csv.gz",
+      "quotes": 1587,
+      "differentQuotes": 0,
+      "outputValues": 25392,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1-v6-extended.csv.gz",
+      "quotes": 1587,
+      "differentQuotes": 0,
+      "outputValues": 12696,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-price-sources-20261126-1-all-recent.csv.gz",
+      "quotes": 300,
+      "differentQuotes": 0,
+      "outputValues": 12000,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "summary": {
+    "native": {
+      "models": 54,
+      "compared": 165240,
+      "missing": 0,
+      "differences": 0
+    },
+    "site": {
+      "models": 54,
+      "compared": 81100,
+      "missing": 0,
+      "differences": 0
+    }
+  }
+}

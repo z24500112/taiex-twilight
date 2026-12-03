@@ -1,0 +1,21 @@
+//@version=6
+indicator("Pine Taiwan Bool Merge 6", calc_bars_count=72)
+enc(bool b) => b ? 1 : 0
+[otherOpenTime, otherCloseTime, otherOpen, otherHigh, otherLow, otherClose, otherVolume, fromTuple] = request.security("TWSE:3321", "60", [time, time_close, open, high, low, close, volume, close >= open], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+bool fromSingle = request.security("TWSE:3321", "60", close < open, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+bool flag = close >= open
+plot(otherOpenTime, "TB_ref_t")
+plot(otherCloseTime, "TB_ref_tc")
+plot(otherOpen, "TB_ref_o")
+plot(otherHigh, "TB_ref_h")
+plot(otherLow, "TB_ref_l")
+plot(otherClose, "TB_ref_c")
+plot(otherVolume, "TB_ref_v")
+plot(enc(fromTuple), "TB_tuple")
+plot(enc(fromSingle), "TB_single")
+plot(enc(fromTuple[1]), "TB_tuple_history")
+plot(enc(fromSingle[1]), "TB_single_history")
+plot(enc(fromTuple == false), "TB_tuple_eq")
+plot(enc(not fromSingle), "TB_negate")
+plot(enc(fromTuple and flag or fromSingle), "TB_mix")
+plot(bar_index, "TB_index")

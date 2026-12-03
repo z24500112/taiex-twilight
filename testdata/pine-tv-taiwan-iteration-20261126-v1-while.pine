@@ -1,0 +1,6 @@
+//@version=1
+study("Pine Taiwan while v1")
+counter = 0
+while counter < 3
+    counter := counter + 1
+plot(counter)

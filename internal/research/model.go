@@ -1,0 +1,282 @@
+package research
+
+import (
+	"fmt"
+	"math"
+	"strings"
+	"time"
+)
+
+const EngineVersion = "research-v8-p2-horns"
+const LegacyHornEngineVersion = "research-v7-bollinger-horns"
+const WholeChipEngineVersion = "research-v6-whole-lot-chips"
+const VolumeEngineVersion = "research-v5-chart-volume"
+const IntervalEngineVersion = "research-v4-broker-interval"
+const HolderEngineVersion = "research-v3-weekly-holders"
+const ChipEngineVersion = "research-v2-chip-capital"
+
+type Operand struct {
+	Field     string `json:"field,omitempty"`
+	Value     any    `json:"value,omitempty"`
+	Lag       int    `json:"lag,omitempty"`
+	Window    int    `json:"window,omitempty"`
+	Aggregate string `json:"aggregate,omitempty"`
+	Period    int    `json:"period,omitempty"`
+}
+type Condition struct {
+	Op       string      `json:"op"`
+	Shortcut string      `json:"shortcut,omitempty"` // Editor provenance, independent of evaluation.
+	Children []Condition `json:"children,omitempty"`
+	Left     Operand     `json:"left,omitempty"`
+	Right    Operand     `json:"right,omitempty"`
+	Upper    *float64    `json:"upper,omitempty"`
+	Window   int         `json:"window,omitempty"`
+	Count    int         `json:"count,omitempty"`
+}
+type Definition struct {
+	HornLookback  int       `json:"horn_lookback,omitempty"`
+	Type          string    `json:"type"`
+	Interval      int       `json:"interval"`
+	Symbols       []string  `json:"symbols"`
+	Markets       []string  `json:"markets"`
+	IncludeETF    bool      `json:"include_etf"`
+	Entry         Condition `json:"entry"`
+	Exit          Condition `json:"exit"`
+	Sort          Operand   `json:"sort"`
+	Descending    bool      `json:"descending"`
+	InitialCash   float64   `json:"initial_cash"`
+	MaxPositions  int       `json:"max_positions"`
+	Allocation    float64   `json:"allocation"`
+	HoldDays      int       `json:"hold_days"`
+	StopLoss      float64   `json:"stop_loss"`
+	TakeProfit    float64   `json:"take_profit"`
+	Commission    float64   `json:"commission"`
+	MinimumFee    float64   `json:"minimum_fee"`
+	Slippage      float64   `json:"slippage"`
+	Participation float64   `json:"participation"`
+	LastEntry     string    `json:"last_entry"`
+	Flatten       string    `json:"flatten"`
+	PoolSize      int       `json:"pool_size"`
+}
+
+func DefaultDefinition() Definition {
+	return Definition{Type: "short", Interval: 5, Markets: []string{"twse", "tpex"}, Entry: Condition{Op: "gt", Left: Operand{Field: "close"}, Right: Operand{Field: "sma", Period: 20}}, Exit: Condition{Op: "lt", Left: Operand{Field: "close"}, Right: Operand{Field: "sma", Period: 20}}, Sort: Operand{Field: "amount"}, Descending: true, InitialCash: 1000000, MaxPositions: 10, Allocation: .1, HoldDays: 5, Commission: .001425, MinimumFee: 20, Slippage: .0005, Participation: .01, LastEntry: "13:00", Flatten: "13:20", PoolSize: 20}
+}
+func (d Definition) Validate() error {
+	if err := validateHornLookback(d.HornLookback); err != nil {
+		return err
+	}
+	if d.Type != "intraday" && d.Type != "short" && d.Type != "swing" {
+		return fmt.Errorf("交易類型必須為當沖、短線或波段")
+	}
+	if d.Interval != 1 && d.Interval != 5 && d.Interval != 10 && d.Interval != 15 && d.Interval != 30 && d.Interval != 60 {
+		return fmt.Errorf("分鐘週期不正確")
+	}
+	if len(d.Symbols) > 3000 || len(d.Markets) == 0 {
+		return fmt.Errorf("請選擇股票市場")
+	}
+	for _, m := range d.Markets {
+		if m != "twse" && m != "tpex" {
+			return fmt.Errorf("回測僅支援上市、上櫃")
+		}
+	}
+	for _, s := range d.Symbols {
+		if len(s) > 12 || strings.TrimSpace(s) == "" {
+			return fmt.Errorf("股票代號不正確")
+		}
+	}
+	if d.InitialCash < 1000 || d.InitialCash > 1e12 || d.MaxPositions < 1 || d.MaxPositions > 100 || d.HoldDays < 1 || d.HoldDays > 1250 || d.PoolSize < 1 || d.PoolSize > 3000 {
+		return fmt.Errorf("資金、持倉、持有天數或股票池設定超出範圍")
+	}
+	for _, n := range []float64{d.InitialCash, d.Allocation, d.StopLoss, d.TakeProfit, d.Commission, d.MinimumFee, d.Slippage, d.Participation} {
+		if math.IsNaN(n) || math.IsInf(n, 0) || n < 0 {
+			return fmt.Errorf("參數需為有效非負數")
+		}
+	}
+	if d.Allocation <= 0 || d.Allocation > 1 || d.Participation <= 0 || d.Participation > 1 || d.Commission > .05 || d.Slippage > .1 || d.StopLoss > 1 || d.TakeProfit > 10 || d.MinimumFee > 10000 {
+		return fmt.Errorf("比例或費用超出範圍")
+	}
+	for _, s := range []string{d.LastEntry, d.Flatten} {
+		if _, e := time.Parse("15:04", s); e != nil {
+			return fmt.Errorf("時間格式需為 HH:mm")
+		}
+	}
+	if d.LastEntry < "09:00" || d.Flatten > "13:24" || d.LastEntry >= d.Flatten {
+		return fmt.Errorf("停止進場時間須早於平倉時間，且介於09:00至13:24")
+	}
+	count := 0
+	for _, c := range []Condition{d.Entry, d.Exit} {
+		if e := validateCondition(c, 0, &count); e != nil {
+			return e
+		}
+	}
+	if e := validateOperand(d.Sort); e != nil {
+		return e
+	}
+	if operandType(d.Sort) != "number" {
+		return fmt.Errorf("排序欄位必須為數值")
+	}
+	for key := range NeededFields(d) {
+		f, _ := FieldByID(key)
+		if f.ScreenOnly {
+			return fmt.Errorf("%s僅供快速選股：歷史發布時間未驗證，不能用於交易策略", f.Name)
+		}
+	}
+	if d.IncludeETF {
+		for key := range NeededFields(d) {
+			f, _ := FieldByID(key)
+			if f.StockOnly {
+				return fmt.Errorf("%s不適用 ETF；請移除該條件或取消 ETF 股票池", f.Name)
+			}
+		}
+	}
+	return nil
+}
+func operandType(o Operand) string {
+	if o.Field != "" {
+		f, _ := FieldByID(o.Field)
+		if f.Unit == "布林值" {
+			return "boolean"
+		}
+		if f.Unit == "分類" {
+			return "string"
+		}
+		return "number"
+	}
+	switch o.Value.(type) {
+	case bool:
+		return "boolean"
+	case string:
+		return "string"
+	default:
+		return "number"
+	}
+}
+func validateOperand(o Operand) error {
+	if o.Lag < 0 || o.Lag > 1250 || o.Window < 0 || o.Window > 1250 || o.Period < 0 || o.Period > 500 {
+		return fmt.Errorf("觀察期間超出範圍")
+	}
+	if o.Field != "" {
+		if _, ok := FieldByID(o.Field); !ok {
+			return fmt.Errorf("未知欄位 %s", o.Field)
+		}
+		if chartVolumePeriod(o.Field) > 0 && o.Period != 0 {
+			return fmt.Errorf("成交量均5、均20與五期均量百分比採固定期數；可另設前期或期間運算")
+		}
+	} else {
+		switch v := o.Value.(type) {
+		case float64:
+			if math.IsNaN(v) || math.IsInf(v, 0) {
+				return fmt.Errorf("無效數值")
+			}
+		case string:
+			if len(v) > 100 {
+				return fmt.Errorf("文字過長")
+			}
+		case bool:
+		default:
+			return fmt.Errorf("請選擇欄位或常數")
+		}
+	}
+	switch o.Aggregate {
+	case "", "sum", "mean", "min", "max":
+	default:
+		return fmt.Errorf("未知區間運算")
+	}
+	if o.Aggregate != "" && (operandType(o) != "number" || o.Window < 1) {
+		return fmt.Errorf("期間運算需使用數值欄位並指定有效期間")
+	}
+	return nil
+}
+func validateCondition(c Condition, depth int, count *int) error {
+	*count++
+	if depth > 8 || *count > 100 {
+		return fmt.Errorf("條件最多8層、100節點")
+	}
+	switch c.Op {
+	case "and", "or", "not", "consecutive", "count":
+		if len(c.Children) == 0 || len(c.Children) > 20 {
+			return fmt.Errorf("條件群組不可空白，最多20項")
+		}
+		if c.Op != "and" && c.Op != "or" && len(c.Children) != 1 {
+			return fmt.Errorf("此運算只能有一個子條件")
+		}
+		if (c.Op == "count" || c.Op == "consecutive") && (c.Window < 1 || c.Window > 1250 || c.Count < 0 || c.Count > c.Window) {
+			return fmt.Errorf("連續／次數期間不正確")
+		}
+		for _, ch := range c.Children {
+			if e := validateCondition(ch, depth+1, count); e != nil {
+				return e
+			}
+		}
+	case "gt", "gte", "lt", "lte", "eq", "neq", "cross_up", "cross_down", "between":
+		if e := validateOperand(c.Left); e != nil {
+			return e
+		}
+		if e := validateOperand(c.Right); e != nil {
+			return e
+		}
+		if operandType(c.Left) != operandType(c.Right) {
+			return fmt.Errorf("比較兩端的資料型別不相容")
+		}
+		if c.Op != "eq" && c.Op != "neq" && operandType(c.Left) != "number" {
+			return fmt.Errorf("大小比較、交叉與區間條件必須使用數值")
+		}
+		if c.Left.Field != "" && c.Right.Field != "" {
+			left, _ := FieldByID(c.Left.Field)
+			right, _ := FieldByID(c.Right.Field)
+			if left.Unit != right.Unit {
+				return fmt.Errorf("比較欄位的單位不同：%s／%s", left.Unit, right.Unit)
+			}
+		}
+		if c.Op == "between" && (c.Upper == nil || math.IsNaN(*c.Upper) || math.IsInf(*c.Upper, 0)) {
+			return fmt.Errorf("請填區間上限")
+		}
+	default:
+		return fmt.Errorf("未知條件運算 %s", c.Op)
+	}
+	return nil
+}
+
+type Bar struct {
+	MissingPriceRow bool                     `json:"missing_price_row,omitempty"`
+	VolumeMissing   bool                     `json:"volume_missing,omitempty"`
+	VolumeGap       bool                     `json:"volume_gap,omitempty"`
+	Session         string                   `json:"session,omitempty"`
+	Forming         bool                     `json:"forming,omitempty"`
+	FieldInfo       map[string]ChipFieldInfo `json:"field_info,omitempty"`
+	Entry           *Explanation             `json:"entry,omitempty"`
+	Exit            *Explanation             `json:"exit,omitempty"`
+	Rank            *float64                 `json:"rank,omitempty"`
+	Key             string                   `json:"key"`
+	Date            string                   `json:"date"`
+	Symbol          string                   `json:"symbol"`
+	Market          string                   `json:"market"`
+	Kind            string                   `json:"kind"`
+	Open            float64                  `json:"open"`
+	High            float64                  `json:"high"`
+	Low             float64                  `json:"low"`
+	Close           float64                  `json:"close"`
+	Volume          float64                  `json:"volume"`
+	Amount          float64                  `json:"amount"`
+	Values          map[string]any           `json:"values"`
+	Revision        int64                    `json:"revision"`
+	Gap             bool                     `json:"gap"`
+	ConfirmedZero   bool                     `json:"confirmed_zero"`
+}
+type Explanation struct {
+	LeftInfo  *ChipFieldInfo `json:"left_info,omitempty"`
+	RightInfo *ChipFieldInfo `json:"right_info,omitempty"`
+	Op        string         `json:"op"`
+	Result    *bool          `json:"result"`
+	Left      any            `json:"left,omitempty"`
+	Right     any            `json:"right,omitempty"`
+	Reason    string         `json:"reason,omitempty"`
+	Children  []Explanation  `json:"children,omitempty"`
+}
+
+func truth(v bool) *bool { return &v }
+func num(v any) (float64, bool) {
+	n, ok := v.(float64)
+	return n, ok && !math.IsNaN(n) && !math.IsInf(n, 0)
+}

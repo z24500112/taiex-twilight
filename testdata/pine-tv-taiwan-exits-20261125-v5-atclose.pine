@@ -1,0 +1,17 @@
+//@version=5
+strategy("Pine TW Exit At Close 5", initial_capital=1000000, pyramiding=2, precision=10, backtest_fill_limits_assumption=0, process_orders_on_close=true, margin_long=0, margin_short=0)
+active = time >= 1793667600000 and time <= 1795482000000
+strategy.entry("CL.STOP", strategy.long, qty=1, when=time == 1793667600000)
+strategy.exit("CL.STOP.X", "CL.STOP", stop=close+5, when=time == 1793754000000)
+strategy.cancel_all( when=time == 1793926800000)
+strategy.close_all( when=time == 1793926800000)
+strategy.entry("CL.LIMIT", strategy.short, qty=1, when=time == 1794186000000)
+strategy.exit("CL.LIMIT.X", "CL.LIMIT", limit=close+5, when=time == 1794272400000)
+strategy.cancel_all( when=time == 1794445200000)
+strategy.close_all( when=time == 1794445200000)
+plot(active ? strategy.position_size : na, "TWEX Position")
+plot(active ? strategy.position_avg_price : na, "TWEX Average")
+plot(active ? strategy.opentrades : na, "TWEX Open")
+plot(active ? strategy.closedtrades : na, "TWEX Closed")
+plot(active ? strategy.netprofit : na, "TWEX Net")
+plot(active ? strategy.equity : na, "TWEX Equity")

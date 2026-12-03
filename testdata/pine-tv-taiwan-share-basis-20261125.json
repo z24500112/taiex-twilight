@@ -1,0 +1,695 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "adjustment": "unadjusted",
+  "start": "2022-01-01",
+  "through": "2026-11-24",
+  "columns": [
+    "hBasicFQ",
+    "hBasicFH",
+    "hBasicFY",
+    "hBasicTTM",
+    "hDilutedFQ",
+    "hDilutedFH",
+    "hDilutedFY",
+    "hDilutedTTM",
+    "hBasicSharesFQ",
+    "hBasicSharesFH",
+    "hBasicSharesFY",
+    "hDilutedSharesFQ",
+    "hDilutedSharesFH",
+    "hDilutedSharesFY",
+    "hNetFQ",
+    "hNetFY",
+    "hDilutedNetFQ",
+    "hBasicFill",
+    "hDilutedFill",
+    "hTotalSharesFQ",
+    "gBasicFQ",
+    "gBasicFH",
+    "gBasicFY",
+    "gBasicTTM",
+    "gDilutedFQ",
+    "gDilutedFH",
+    "gDilutedFY",
+    "gDilutedTTM",
+    "gBasicSharesFQ",
+    "gBasicSharesFH",
+    "gBasicSharesFY",
+    "gDilutedSharesFQ",
+    "gDilutedSharesFH",
+    "gDilutedSharesFY",
+    "gNetFQ",
+    "gNetFY",
+    "gDilutedNetFQ",
+    "gBasicFill",
+    "gDilutedFill",
+    "gTotalSharesFQ"
+  ],
+  "series": [
+    {
+      "name": "hBasicFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicTTM",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedTTM",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicSharesFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hBasicSharesFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hBasicSharesFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hNetFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNetFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hDilutedNetFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hBasicFill",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFill",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hTotalSharesFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gBasicFQ",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicFH",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicFY",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicTTM",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFQ",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFH",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFY",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedTTM",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicSharesFQ",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gBasicSharesFH",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gBasicSharesFY",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFQ",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFH",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFY",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gNetFQ",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNetFY",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDilutedNetFQ",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gBasicFill",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFill",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gTotalSharesFQ",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-2330-1D-v6.csv.gz",
+      "csv_sha256": "dc7b9a27c044b3c11252bf79c126c8320fe0705c41c059f51a50ff081fd891f3",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-2330-60-v6.csv.gz",
+      "csv_sha256": "a6b7e45e99dcedd3d29a8c35ba0f132d70104cb64797e05652d1ce2b11be4448",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1669942800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-60-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-60-v6.csv.gz",
+      "csv_sha256": "5592df4ee8d72ad9f0a76d9a68cffe64993b1f8cd24d46bd6ea30298effa73eb",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1669942800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-1D-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1D-v6.csv.gz",
+      "csv_sha256": "af454709757a0886208e1d000e4087d59c6f0744cb2d6722bb64263f86c7d5fb",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1W-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1W-v6.csv.gz",
+      "csv_sha256": "2a46e7f35c38bda89cfa1cafccc995948359776042d42e22fe125d8eb87e2125",
+      "format": "pine-logs",
+      "rows": 251,
+      "first": 1641171600000,
+      "last": 1794790800000
+    },
+    {
+      "id": "6488-1M-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1M-v6.csv.gz",
+      "csv_sha256": "270a1aaa2254450da58b981c0fe11037ba0309e582bc696264e2e2d77240cfac",
+      "format": "pine-logs",
+      "rows": 58,
+      "first": 1641171600000,
+      "last": 1790816400000
+    },
+    {
+      "id": "6488-30-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-30-v6.csv.gz",
+      "csv_sha256": "85e030618b561595a70077da2b4a6d83d661c73a8adafac223189282b4f85408",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1725940800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-15-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-15-v6.csv.gz",
+      "csv_sha256": "2825b124d065e16489e007c4771447f498aab29ad883ae5e485b78d288a5e09f",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1759986000000,
+      "last": 1795497300000
+    },
+    {
+      "id": "6488-10-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-10-v6.csv.gz",
+      "csv_sha256": "f17bc296c181748ac1a7ff98a1474119d65e8ae5ec592f1c9b47534f5830292d",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1770691200000,
+      "last": 1795497600000
+    },
+    {
+      "id": "6488-5-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-5-v6.csv.gz",
+      "csv_sha256": "2e98d32fd8e4668d34278b1a1f75b89aa7857150414beaee3ee89c3587c1f8d6",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1783917900000,
+      "last": 1795497600000
+    },
+    {
+      "id": "6488-1-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v6.pine",
+        "sha256": "01edf5be3c7f7e40ac309d300009c33745f83bfabd5010c12b93e30f9e168e88",
+        "editor_fingerprint": "ac73febe"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1-v6.csv.gz",
+      "csv_sha256": "9e1b440e7599137b9df2e3603ba5516b657e0d3c8d5abdf782b24f0862d31502",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1793157180000,
+      "last": 1795497840000
+    },
+    {
+      "id": "6488-1D-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v5.pine",
+        "sha256": "16879df1d6318724032b7350a255a62c6ba19700472e47cbf858114c895c04ec",
+        "editor_fingerprint": "92b0ce24"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1D-v5.csv.gz",
+      "csv_sha256": "a18ec82436dc4eb2b61fc365d97494be95b4e52c4b093bf4b7509954f6236112",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D-v4",
+      "version": 4,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v4.pine",
+        "sha256": "6bc3115486e7bc41e162f6e20ed8c8ba895d58719d2df0074045353646a68bad",
+        "editor_fingerprint": "c4467d47"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-6488-1D-v4.csv.gz",
+      "csv_sha256": "caa92fc81f0441701b70c861101a07432500fac0f6e5f5f7cb23083db82becb0",
+      "format": "chart-csv",
+      "rows": 1188,
+      "first": 1640653200000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4",
+      "version": 4,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWSB",
+      "meta": "TWSBMETA",
+      "program": {
+        "file": "pine-tv-taiwan-share-basis-20261125-v4.pine",
+        "sha256": "6bc3115486e7bc41e162f6e20ed8c8ba895d58719d2df0074045353646a68bad",
+        "editor_fingerprint": "c4467d47"
+      },
+      "file": "pine-tv-taiwan-share-basis-20261125-2330-1D-v4.csv.gz",
+      "csv_sha256": "99a6346baaf3fbaf970b71c2fe77048aff5a2b6e0ab47872a6586b94d5eb4634",
+      "format": "chart-csv",
+      "rows": 1188,
+      "first": 1640653200000,
+      "last": 1795482000000
+    }
+  ]
+}

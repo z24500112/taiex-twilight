@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW Named Window 6 nearest")
+measure(float x, int k) =>
+    ta.percentile_nearest_rank(percentage=50, length=k, source=x)
+nested(float x, int k) =>
+    measure(x, k)
+n = time == 1795395600000 ? 0 : 4
+plot(nested(close, n), "Result")

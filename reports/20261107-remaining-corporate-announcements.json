@@ -1,0 +1,42 @@
+{
+  "9945": {
+    "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement?startDate=20230801&endDate=20231031&keyword=9945&response=json",
+    "body": {
+      "stat": "ok",
+      "title": "公告查詢結果",
+      "data": [],
+      "fields": [
+        "項次",
+        "發文日期",
+        "發文字號",
+        "主旨",
+        "id"
+      ],
+      "total": 0
+    }
+  },
+  "2456": {
+    "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement?startDate=20211101&endDate=20220131&keyword=2456&response=json",
+    "body": {
+      "stat": "ok",
+      "title": "公告查詢結果",
+      "data": [
+        [
+          1,
+          "中華民國110年11月19日",
+          "臺證上一字第1100023320號",
+          "奇力新電子股份有限公司（公司代號：2456）上市有價證券終止上市日期。",
+          "20F39622491211ECB2DA005056BE380E"
+        ]
+      ],
+      "fields": [
+        "項次",
+        "發文日期",
+        "發文字號",
+        "主旨",
+        "id"
+      ],
+      "total": 1
+    }
+  }
+}

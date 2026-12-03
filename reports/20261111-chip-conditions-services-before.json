@@ -1,0 +1,65 @@
+[
+  {
+    "Service": "analysis",
+    "ID": "542d06bbf429",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:744f0287505f1a3f03c6b4d661f60ce8890099002b0b01ef11cc58f5a4e7d006"
+  },
+  {
+    "Service": "api",
+    "ID": "92bda2e67ab3",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "twstock-local:latest"
+  },
+  {
+    "Service": "backtest",
+    "ID": "720bcaa4dfc6",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:01b2332fe071832bcd8261be601bcf8bd03035afa55b6b9298849856d20979da"
+  },
+  {
+    "Service": "minute",
+    "ID": "758860577a31",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:744f0287505f1a3f03c6b4d661f60ce8890099002b0b01ef11cc58f5a4e7d006"
+  },
+  {
+    "Service": "postgres",
+    "ID": "b425b48121a5",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "postgres:17-bookworm"
+  },
+  {
+    "Service": "realtime",
+    "ID": "102676e141fa",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:744f0287505f1a3f03c6b4d661f60ce8890099002b0b01ef11cc58f5a4e7d006"
+  },
+  {
+    "Service": "redis",
+    "ID": "0677e1333256",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "redis:7.4-alpine"
+  },
+  {
+    "Service": "screening",
+    "ID": "029d20f97e6b",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:01b2332fe071832bcd8261be601bcf8bd03035afa55b6b9298849856d20979da"
+  },
+  {
+    "Service": "worker",
+    "ID": "a851ba3fd670",
+    "State": "running",
+    "Health": "",
+    "Image": "sha256:744f0287505f1a3f03c6b4d661f60ce8890099002b0b01ef11cc58f5a4e7d006"
+  }
+]

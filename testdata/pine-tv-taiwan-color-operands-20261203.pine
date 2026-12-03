@@ -1,0 +1,20 @@
+//@version=6
+indicator("TW v6 color operands", overlay=true)
+n(float v) => str.tostring(v, "#.################")
+rgba(color c) => n(color.r(c)) + "," + n(color.g(c)) + "," + n(color.b(c)) + "," + n(color.t(c))
+inspect(color c) => rgba(c) + "," + str.tostring(na(c)) + "," + str.tostring(c == #00000000) + "," + str.tostring(c == #7f808119) + "," + str.tostring(c == #7f80811a)
+if barstate.islast and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    head = "PO6|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|"
+    z = close - close
+    color blank = close == close ? color(na) : color.orange
+    color base = close == close ? #7f8081ff : color.orange
+    log.info(head + "missing|0|" + inspect(color(na)) + ";" + inspect(blank) + ";" + inspect(#00000000) + ";" + inspect(color.new(color(na), 62.5)) + ";" + inspect(color.new(blank, 62.5)) + ";" + inspect(color.new(color(na), z + 62.5)) + ";" + inspect(color.new(blank, z + 62.5)) + ";" + inspect(color.new(#00000000, 62.5)))
+    log.info(head + "threshold|0|" + inspect(color.new(#7f8081ff, 90)) + ";" + inspect(color.rgb(127, 128, 129, 90)) + ";" + inspect(color.new(base, 90)) + ";" + inspect(color.new(#7f8081ff, z + 90)) + ";" + inspect(color.rgb(127, 128, 129, z + 90)))
+    for i = -1 to 366
+        x = i / 365.0
+        a = color.from_gradient(x, 0, 1, #ef11e842, #04ea44bf)
+        b = color.from_gradient(x, 0, 1, #f2ddcaff, #223344ff)
+        c = color.from_gradient(x, 0, 1, #e1b2ff00, #4473cc08)
+        d = color.from_gradient(x, 0, 1, #f1d23163, #1777bb00)
+        log.info(head + "gradient|" + n(i) + "|" + rgba(a) + ";" + rgba(b) + ";" + rgba(c) + ";" + rgba(d))
+plot(close)

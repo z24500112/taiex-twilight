@@ -1,0 +1,3 @@
+//@version=3
+strategy("TW trade access 3 closedtrades exit_price")
+plot(na(strategy.closedtrades.exit_price(0)) ? 1 : 0)

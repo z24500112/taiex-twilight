@@ -1,0 +1,5 @@
+//@version=4
+study("Taiwan daily volume pressure v4", precision=10)
+plot(iii, "IntradayIntensity")
+plot(wvad, "WilliamsVariableAD")
+plot(volume, "Shares")

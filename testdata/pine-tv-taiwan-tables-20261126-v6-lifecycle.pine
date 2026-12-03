@@ -1,0 +1,21 @@
+//@version=6
+indicator("Pine Taiwan Table Lifecycle 6", precision=10)
+active = time == 1795136400000
+var table older = na
+var table newer = na
+var int during = na
+var int afterDelete = na
+if active
+    older := table.new(position.top_right, 1, 1, bgcolor=#183B59)
+    table.cell(older, 0, 0, "First " + str.tostring(close, "#"), text_color=#FFFFFF)
+    newer := table.new(position.top_right, 1, 1, bgcolor=#5E3F50)
+    table.cell(newer, 0, 0, "Later", text_color=#FFFFFF)
+    during := array.size(table.all)
+    table.delete(newer)
+    afterDelete := array.size(table.all)
+plot(time, "TLClock", color=na)
+plot(bar_index, "TLIndex", color=na)
+plot(close, "TLClose", color=na)
+plot(during, "TLDuring", color=na)
+plot(afterDelete, "TLAfter", color=na)
+plot(array.size(table.all), "TLAll", color=na)

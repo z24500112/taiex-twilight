@@ -1,0 +1,26 @@
+//@version=6
+indicator("TW v6 typed collection methods", overlay=false, calc_bars_count=24)
+method level(array<int> this) =>
+    this.first() + 10.0
+method level(array<float> this) =>
+    this.first() + 0.25
+method get(array<float> prices, float offset) =>
+    array.first(prices) + offset + 0.5
+forward(value) =>
+    value.level()
+n(float value) =>
+    str.tostring(value, "#.############")
+lots = array.from(int(low), int(high))
+prices = array.from(open, close)
+a = lots.level()
+b = prices.level()
+c = forward(lots)
+d = forward(prices)
+e = prices.get(0)
+f = prices.get(1)
+g = prices.get(1.0)
+h = prices.get(0.5)
+i = array.get(prices, 1)
+if barstate.isconfirmed
+    log.info("MOC|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(a) + "|" + n(b) + "|" + n(c) + "|" + n(d) + "|" + n(e) + "|" + n(f) + "|" + n(g) + "|" + n(h) + "|" + n(i))
+plot(close, "Host close")

@@ -1,0 +1,1572 @@
+{
+  "source": "TradingView Pine Editor and ALFRED downloads in the ChatGPT in-app browser",
+  "snapshot": "2026-11-24",
+  "clockTimezone": "America/New_York",
+  "series": [
+    {
+      "id": "CPIAUCNS",
+      "field": "CPI",
+      "unit": "index",
+      "api": "CUUR0000SA0",
+      "vintages": 112,
+      "records": 113,
+      "file": "pine-bls-alfred-20261124-CPIAUCNS.csv.gz",
+      "sha256": "ec111b383f359feffda8db79d777b71c90b043a9ae9fa91a44a135ea3c340f97",
+      "csv_sha256": "26185d7d045a0d6402b0f622a6a9e0fcebc1bf4c53605720a84d3d0694276be6",
+      "url": "https://alfred.stlouisfed.org/series?seid=CPIAUCNS",
+      "clocks": {
+        "2017-07-14": {
+          "availableAt": "2017-07-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-08-11": {
+          "availableAt": "2017-08-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-09-14": {
+          "availableAt": "2017-09-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-10-13": {
+          "availableAt": "2017-10-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-11-15": {
+          "availableAt": "2017-11-15T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-12-13": {
+          "availableAt": "2017-12-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2018-01-12": {
+          "availableAt": "2018-01-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2017",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-02-14": {
+          "availableAt": "2018-02-14T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-03-13": {
+          "availableAt": "2018-03-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-04-11": {
+          "availableAt": "2018-04-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-05-10": {
+          "availableAt": "2018-05-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-06-12": {
+          "availableAt": "2018-06-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-07-12": {
+          "availableAt": "2018-07-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-08-10": {
+          "availableAt": "2018-08-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-09-13": {
+          "availableAt": "2018-09-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-10-11": {
+          "availableAt": "2018-10-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-11-14": {
+          "availableAt": "2018-11-14T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-12-12": {
+          "availableAt": "2018-12-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2019-01-11": {
+          "availableAt": "2019-01-11T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2018",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-02-13": {
+          "availableAt": "2019-02-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-03-12": {
+          "availableAt": "2019-03-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-04-10": {
+          "availableAt": "2019-04-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-05-10": {
+          "availableAt": "2019-05-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-06-12": {
+          "availableAt": "2019-06-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-07-11": {
+          "availableAt": "2019-07-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-08-13": {
+          "availableAt": "2019-08-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-09-12": {
+          "availableAt": "2019-09-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-10-10": {
+          "availableAt": "2019-10-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-11-13": {
+          "availableAt": "2019-11-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-12-11": {
+          "availableAt": "2019-12-11T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2020-01-14": {
+          "availableAt": "2020-01-14T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2019",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-02-13": {
+          "availableAt": "2020-02-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-03-11": {
+          "availableAt": "2020-03-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-04-10": {
+          "availableAt": "2020-04-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-05-12": {
+          "availableAt": "2020-05-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-06-10": {
+          "availableAt": "2020-06-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-07-14": {
+          "availableAt": "2020-07-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-08-12": {
+          "availableAt": "2020-08-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-09-11": {
+          "availableAt": "2020-09-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-10-13": {
+          "availableAt": "2020-10-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-11-12": {
+          "availableAt": "2020-11-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-12-10": {
+          "availableAt": "2020-12-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2021-01-13": {
+          "availableAt": "2021-01-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2020",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-02-10": {
+          "availableAt": "2021-02-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-03-10": {
+          "availableAt": "2021-03-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-04-13": {
+          "availableAt": "2021-04-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-05-12": {
+          "availableAt": "2021-05-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-06-10": {
+          "availableAt": "2021-06-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-07-13": {
+          "availableAt": "2021-07-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-08-11": {
+          "availableAt": "2021-08-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-09-14": {
+          "availableAt": "2021-09-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-10-13": {
+          "availableAt": "2021-10-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-11-10": {
+          "availableAt": "2021-11-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-12-10": {
+          "availableAt": "2021-12-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2022-01-12": {
+          "availableAt": "2022-01-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2021",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-02-10": {
+          "availableAt": "2022-02-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-03-10": {
+          "availableAt": "2022-03-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-04-12": {
+          "availableAt": "2022-04-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-05-11": {
+          "availableAt": "2022-05-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-06-10": {
+          "availableAt": "2022-06-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-07-13": {
+          "availableAt": "2022-07-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-08-10": {
+          "availableAt": "2022-08-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-09-13": {
+          "availableAt": "2022-09-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-10-13": {
+          "availableAt": "2022-10-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-11-10": {
+          "availableAt": "2022-11-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-12-13": {
+          "availableAt": "2022-12-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2023-01-12": {
+          "availableAt": "2023-01-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2022",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-02-14": {
+          "availableAt": "2023-02-14T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-03-14": {
+          "availableAt": "2023-03-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-04-12": {
+          "availableAt": "2023-04-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-05-10": {
+          "availableAt": "2023-05-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-06-13": {
+          "availableAt": "2023-06-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-07-12": {
+          "availableAt": "2023-07-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-08-10": {
+          "availableAt": "2023-08-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-09-13": {
+          "availableAt": "2023-09-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-10-12": {
+          "availableAt": "2023-10-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-11-14": {
+          "availableAt": "2023-11-14T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-12-12": {
+          "availableAt": "2023-12-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2024-01-11": {
+          "availableAt": "2024-01-11T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2023",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-02-13": {
+          "availableAt": "2024-02-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-03-12": {
+          "availableAt": "2024-03-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-04-10": {
+          "availableAt": "2024-04-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-05-15": {
+          "availableAt": "2024-05-15T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-06-12": {
+          "availableAt": "2024-06-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-07-11": {
+          "availableAt": "2024-07-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-08-14": {
+          "availableAt": "2024-08-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-09-11": {
+          "availableAt": "2024-09-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-10-10": {
+          "availableAt": "2024-10-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-11-13": {
+          "availableAt": "2024-11-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-12-11": {
+          "availableAt": "2024-12-11T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2025-01-15": {
+          "availableAt": "2025-01-15T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2024",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-02-12": {
+          "availableAt": "2025-02-12T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-03-12": {
+          "availableAt": "2025-03-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-04-10": {
+          "availableAt": "2025-04-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-05-13": {
+          "availableAt": "2025-05-13T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-06-11": {
+          "availableAt": "2025-06-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-07-15": {
+          "availableAt": "2025-07-15T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-08-12": {
+          "availableAt": "2025-08-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-09-11": {
+          "availableAt": "2025-09-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-10-24": {
+          "availableAt": "2025-10-24T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-12-18": {
+          "availableAt": "2025-12-18T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2026-01-13": {
+          "availableAt": "2026-01-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2025",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-02-13": {
+          "availableAt": "2026-02-13T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-03-11": {
+          "availableAt": "2026-03-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-04-10": {
+          "availableAt": "2026-04-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-05-12": {
+          "availableAt": "2026-05-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-06-10": {
+          "availableAt": "2026-06-10T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-07-14": {
+          "availableAt": "2026-07-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-08-12": {
+          "availableAt": "2026-08-12T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-09-11": {
+          "availableAt": "2026-09-11T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-10-14": {
+          "availableAt": "2026-10-14T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-11-10": {
+          "availableAt": "2026-11-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        }
+      }
+    },
+    {
+      "id": "PAYEMS",
+      "field": "NFP",
+      "unit": "count",
+      "api": "CES0000000001",
+      "vintages": 113,
+      "records": 778,
+      "file": "pine-bls-alfred-20261124-PAYEMS.csv.gz",
+      "sha256": "280880e18c717ce99f097c9c11fdf4207466e2226f2b9721f1304e85207642b2",
+      "csv_sha256": "269f794fc94291625fee1344917b0cb0faacfc966423cd289c3c6d6fb14f322f",
+      "url": "https://alfred.stlouisfed.org/series?seid=PAYEMS",
+      "clocks": {
+        "2017-07-07": {
+          "availableAt": "2017-07-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-08-04": {
+          "availableAt": "2017-08-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-09-01": {
+          "availableAt": "2017-09-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-10-06": {
+          "availableAt": "2017-10-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-11-03": {
+          "availableAt": "2017-11-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2017-12-08": {
+          "availableAt": "2017-12-08T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2017",
+          "source": "https://www.bls.gov/schedule/2017/home.htm"
+        },
+        "2018-01-05": {
+          "availableAt": "2018-01-05T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2017",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-02-02": {
+          "availableAt": "2018-02-02T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-03-09": {
+          "availableAt": "2018-03-09T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-04-06": {
+          "availableAt": "2018-04-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-05-04": {
+          "availableAt": "2018-05-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-06-01": {
+          "availableAt": "2018-06-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-07-06": {
+          "availableAt": "2018-07-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-08-03": {
+          "availableAt": "2018-08-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-09-07": {
+          "availableAt": "2018-09-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-10-05": {
+          "availableAt": "2018-10-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-11-02": {
+          "availableAt": "2018-11-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2018-12-07": {
+          "availableAt": "2018-12-07T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2018",
+          "source": "https://www.bls.gov/schedule/2018/home.htm"
+        },
+        "2019-01-04": {
+          "availableAt": "2019-01-04T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2018",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-02-01": {
+          "availableAt": "2019-02-01T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-03-08": {
+          "availableAt": "2019-03-08T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-04-05": {
+          "availableAt": "2019-04-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-05-03": {
+          "availableAt": "2019-05-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-06-07": {
+          "availableAt": "2019-06-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-07-05": {
+          "availableAt": "2019-07-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-08-02": {
+          "availableAt": "2019-08-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-09-06": {
+          "availableAt": "2019-09-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-10-04": {
+          "availableAt": "2019-10-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-11-01": {
+          "availableAt": "2019-11-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2019-12-06": {
+          "availableAt": "2019-12-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2019",
+          "source": "https://www.bls.gov/schedule/2019/home.htm"
+        },
+        "2020-01-10": {
+          "availableAt": "2020-01-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2019",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-02-07": {
+          "availableAt": "2020-02-07T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-03-06": {
+          "availableAt": "2020-03-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-04-03": {
+          "availableAt": "2020-04-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-05-08": {
+          "availableAt": "2020-05-08T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-05-11": {
+          "availableAt": "2020-05-12T03:59:59.999Z",
+          "precision": "date",
+          "source": "https://www.bls.gov/news.release/archives/jec_05082020.pdf"
+        },
+        "2020-06-05": {
+          "availableAt": "2020-06-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-07-02": {
+          "availableAt": "2020-07-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-08-07": {
+          "availableAt": "2020-08-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-09-04": {
+          "availableAt": "2020-09-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-10-02": {
+          "availableAt": "2020-10-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-11-06": {
+          "availableAt": "2020-11-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2020-12-04": {
+          "availableAt": "2020-12-04T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2020",
+          "source": "https://www.bls.gov/schedule/2020/home.htm"
+        },
+        "2021-01-08": {
+          "availableAt": "2021-01-08T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2020",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-02-05": {
+          "availableAt": "2021-02-05T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-03-05": {
+          "availableAt": "2021-03-05T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-04-02": {
+          "availableAt": "2021-04-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-05-07": {
+          "availableAt": "2021-05-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-06-04": {
+          "availableAt": "2021-06-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-07-02": {
+          "availableAt": "2021-07-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-08-06": {
+          "availableAt": "2021-08-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-09-03": {
+          "availableAt": "2021-09-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-10-08": {
+          "availableAt": "2021-10-08T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-11-05": {
+          "availableAt": "2021-11-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2021-12-03": {
+          "availableAt": "2021-12-03T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2021",
+          "source": "https://www.bls.gov/schedule/2021/home.htm"
+        },
+        "2022-01-07": {
+          "availableAt": "2022-01-07T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2021",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-02-04": {
+          "availableAt": "2022-02-04T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-03-04": {
+          "availableAt": "2022-03-04T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-04-01": {
+          "availableAt": "2022-04-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-05-06": {
+          "availableAt": "2022-05-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-06-03": {
+          "availableAt": "2022-06-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-07-08": {
+          "availableAt": "2022-07-08T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-08-05": {
+          "availableAt": "2022-08-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-09-02": {
+          "availableAt": "2022-09-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-10-07": {
+          "availableAt": "2022-10-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-11-04": {
+          "availableAt": "2022-11-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2022-12-02": {
+          "availableAt": "2022-12-02T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2022",
+          "source": "https://www.bls.gov/schedule/2022/home.htm"
+        },
+        "2023-01-06": {
+          "availableAt": "2023-01-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2022",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-02-03": {
+          "availableAt": "2023-02-03T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-03-10": {
+          "availableAt": "2023-03-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-04-07": {
+          "availableAt": "2023-04-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-05-05": {
+          "availableAt": "2023-05-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-06-02": {
+          "availableAt": "2023-06-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-07-07": {
+          "availableAt": "2023-07-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-08-04": {
+          "availableAt": "2023-08-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-09-01": {
+          "availableAt": "2023-09-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-10-06": {
+          "availableAt": "2023-10-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-11-03": {
+          "availableAt": "2023-11-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2023-12-08": {
+          "availableAt": "2023-12-08T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2023",
+          "source": "https://www.bls.gov/schedule/2023/home.htm"
+        },
+        "2024-01-05": {
+          "availableAt": "2024-01-05T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2023",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-02-02": {
+          "availableAt": "2024-02-02T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-03-08": {
+          "availableAt": "2024-03-08T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-04-05": {
+          "availableAt": "2024-04-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-05-03": {
+          "availableAt": "2024-05-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-06-07": {
+          "availableAt": "2024-06-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-07-05": {
+          "availableAt": "2024-07-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-08-02": {
+          "availableAt": "2024-08-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-09-06": {
+          "availableAt": "2024-09-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-10-04": {
+          "availableAt": "2024-10-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-11-01": {
+          "availableAt": "2024-11-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2024-12-06": {
+          "availableAt": "2024-12-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2024",
+          "source": "https://www.bls.gov/schedule/2024/home.htm"
+        },
+        "2025-01-10": {
+          "availableAt": "2025-01-10T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2024",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-02-07": {
+          "availableAt": "2025-02-07T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-03-07": {
+          "availableAt": "2025-03-07T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-04-04": {
+          "availableAt": "2025-04-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-05-02": {
+          "availableAt": "2025-05-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-06-06": {
+          "availableAt": "2025-06-06T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-07-03": {
+          "availableAt": "2025-07-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-08-01": {
+          "availableAt": "2025-08-01T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-09-05": {
+          "availableAt": "2025-09-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-11-20": {
+          "availableAt": "2025-11-20T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2025-12-16": {
+          "availableAt": "2025-12-16T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "November 2025",
+          "source": "https://www.bls.gov/schedule/2025/home.htm"
+        },
+        "2026-01-09": {
+          "availableAt": "2026-01-09T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "December 2025",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-02-11": {
+          "availableAt": "2026-02-11T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "January 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-03-06": {
+          "availableAt": "2026-03-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "February 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-04-03": {
+          "availableAt": "2026-04-03T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "March 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-05-08": {
+          "availableAt": "2026-05-08T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "April 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-06-05": {
+          "availableAt": "2026-06-05T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "May 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-07-02": {
+          "availableAt": "2026-07-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "June 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-08-07": {
+          "availableAt": "2026-08-07T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "July 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-09-04": {
+          "availableAt": "2026-09-04T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "August 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-10-02": {
+          "availableAt": "2026-10-02T12:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "September 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        },
+        "2026-11-06": {
+          "availableAt": "2026-11-06T13:30:00.000Z",
+          "precision": "minute",
+          "referenceMonth": "October 2026",
+          "source": "https://www.bls.gov/schedule/2026/home.htm"
+        }
+      }
+    }
+  ],
+  "cutoffs": [
+    {
+      "field": "CPI",
+      "asOf": "2025-12-18T13:29:59.999Z",
+      "observation": "2025-11-30",
+      "value": null
+    },
+    {
+      "field": "CPI",
+      "asOf": "2025-12-18T13:30:00.000Z",
+      "observation": "2025-10-31",
+      "value": null
+    },
+    {
+      "field": "CPI",
+      "asOf": "2025-12-18T13:30:00.000Z",
+      "observation": "2025-11-30",
+      "value": 324.122
+    },
+    {
+      "field": "CPI",
+      "asOf": "2026-11-10T13:30:00.000Z",
+      "observation": "2026-10-31",
+      "value": 337.511
+    },
+    {
+      "field": "NFP",
+      "asOf": "2025-12-16T13:29:59.999Z",
+      "observation": "2025-10-31",
+      "value": null
+    },
+    {
+      "field": "NFP",
+      "asOf": "2025-12-16T13:30:00.000Z",
+      "observation": "2025-11-30",
+      "value": 64000
+    },
+    {
+      "field": "NFP",
+      "asOf": "2026-02-11T13:30:00.000Z",
+      "observation": "2025-10-31",
+      "value": -140000
+    },
+    {
+      "field": "NFP",
+      "asOf": "2026-11-06T13:30:00.000Z",
+      "observation": "2026-10-31",
+      "value": 165000
+    }
+  ],
+  "captures": [
+    {
+      "id": "day-v5",
+      "version": 5,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "barMinutes": 1440,
+      "firstBar": 1768262400000,
+      "lastBar": 1795478400000,
+      "rows": 316,
+      "liveOnExport": true,
+      "exportedAt": "2026-11-24T05:47:59.465Z",
+      "file": "pine-tv-us-labor-iab-20261124-day-v5.csv.gz",
+      "sha256": "f2d9c26ebdab97a7de02e9b3838526688f0009cc45477e611b2311138ee30b90",
+      "csv_sha256": "0794004eb04abf0bdae34ede8816b345991d4f77083ecc7cae01889917222b56",
+      "source_sha256": "bad7732cdbc70f433c47bc943e745e6e322aaaa39f88d227df98771b357507de",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine US CPI and payroll v5\", precision=3)",
+        "plot((time_close-time)/60000, \"Macro bar minutes\")",
+        "plot(barstate.isrealtime ? 1 : 0, \"Macro live\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_off), \"Macro v5 CPI off\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_on), \"Macro v5 CPI on\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_off) / 1000, \"Macro v5 NFP off\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_on) / 1000, \"Macro v5 NFP on\")"
+      ],
+      "titles": [
+        "Macro bar minutes",
+        "Macro live",
+        "Macro v5 CPI off",
+        "Macro v5 CPI on",
+        "Macro v5 NFP off",
+        "Macro v5 NFP on"
+      ]
+    },
+    {
+      "id": "day-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "barMinutes": 1440,
+      "firstBar": 1768262400000,
+      "lastBar": 1795478400000,
+      "rows": 316,
+      "liveOnExport": true,
+      "exportedAt": "2026-11-24T05:47:30.394Z",
+      "file": "pine-tv-us-labor-iab-20261124-day-v6.csv.gz",
+      "sha256": "bd5480f31df63ed5c04890288f8dd9b2facf37230911bad7ff9c13b4a36363a7",
+      "csv_sha256": "c02bcc3eca20bad9a6177cb69371c9fd5eed2f70540018d4f1269339cee96711",
+      "source_sha256": "fac74c0eba521060fef295a0a970e08e2733de889f36bddd234ac2cd2220c723",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine US CPI and payroll v6\", precision=3)",
+        "plot((time_close-time)/60000, \"Macro bar minutes\")",
+        "plot(barstate.isrealtime ? 1 : 0, \"Macro live\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_off), \"Macro v6 CPI off\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_on), \"Macro v6 CPI on\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_off) / 1000, \"Macro v6 NFP off\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_on) / 1000, \"Macro v6 NFP on\")"
+      ],
+      "titles": [
+        "Macro bar minutes",
+        "Macro live",
+        "Macro v6 CPI off",
+        "Macro v6 CPI on",
+        "Macro v6 NFP off",
+        "Macro v6 NFP on"
+      ]
+    },
+    {
+      "id": "week-v5",
+      "version": 5,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1W",
+      "barMinutes": 10080,
+      "firstBar": 1637539200000,
+      "lastBar": 1795392000000,
+      "rows": 262,
+      "liveOnExport": true,
+      "exportedAt": "2026-11-24T05:48:10.484Z",
+      "file": "pine-tv-us-labor-iab-20261124-week-v5.csv.gz",
+      "sha256": "f818907c11e4f87752087fbd8549736a0c3d1ef4a5656db8a0eb6136fef8060d",
+      "csv_sha256": "35b6e341ae487969d3bdc00aa138529273eb304bb84b49a3cc89ce029621e423",
+      "source_sha256": "bad7732cdbc70f433c47bc943e745e6e322aaaa39f88d227df98771b357507de",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine US CPI and payroll v5\", precision=3)",
+        "plot((time_close-time)/60000, \"Macro bar minutes\")",
+        "plot(barstate.isrealtime ? 1 : 0, \"Macro live\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_off), \"Macro v5 CPI off\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_on), \"Macro v5 CPI on\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_off) / 1000, \"Macro v5 NFP off\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_on) / 1000, \"Macro v5 NFP on\")"
+      ],
+      "titles": [
+        "Macro bar minutes",
+        "Macro live",
+        "Macro v5 CPI off",
+        "Macro v5 CPI on",
+        "Macro v5 NFP off",
+        "Macro v5 NFP on"
+      ]
+    },
+    {
+      "id": "week-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1W",
+      "barMinutes": 10080,
+      "firstBar": 1637539200000,
+      "lastBar": 1795392000000,
+      "rows": 262,
+      "liveOnExport": true,
+      "exportedAt": "2026-11-24T05:48:48.508Z",
+      "file": "pine-tv-us-labor-iab-20261124-week-v6.csv.gz",
+      "sha256": "9cb5603c7a67674a0b3dcd918d22b0c00623b9f89a13a154dadbd4f7e65d77aa",
+      "csv_sha256": "1c34153676c4465b75186083049a339ed48038a1c1e0bc3129b29c52f3b65fb9",
+      "source_sha256": "fac74c0eba521060fef295a0a970e08e2733de889f36bddd234ac2cd2220c723",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine US CPI and payroll v6\", precision=3)",
+        "plot((time_close-time)/60000, \"Macro bar minutes\")",
+        "plot(barstate.isrealtime ? 1 : 0, \"Macro live\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_off), \"Macro v6 CPI off\")",
+        "plot(request.economic(\"US\", \"CPI\", gaps=barmerge.gaps_on), \"Macro v6 CPI on\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_off) / 1000, \"Macro v6 NFP off\")",
+        "plot(request.economic(\"US\", \"NFP\", gaps=barmerge.gaps_on) / 1000, \"Macro v6 NFP on\")"
+      ],
+      "titles": [
+        "Macro bar minutes",
+        "Macro live",
+        "Macro v6 CPI off",
+        "Macro v6 CPI on",
+        "Macro v6 NFP off",
+        "Macro v6 NFP on"
+      ]
+    }
+  ]
+}

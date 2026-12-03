@@ -1,0 +1,64 @@
+{
+  "source": "TradingView Supercharts Pine Logs panel, browser accessibility snapshot",
+  "sourceURL": "https://tw.tradingview.com/chart/",
+  "observedAt": "2026-11-23T14:46:41Z",
+  "chart": {
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "5",
+    "timezone": "Etc/UTC",
+    "displayTimezone": "Asia/Taipei",
+    "session": "24x7",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "timeframes": [
+    "2",
+    "3"
+  ],
+  "variants": [
+    "oo",
+    "oi",
+    "io",
+    "ii"
+  ],
+  "program": {
+    "sourceLines": [
+      "//@version=6",
+      "indicator(\"Pine nondividing live v6\", precision=10)",
+      "f(float a) => na(a) ? \"na\" : str.tostring(a, \"#.##########\")",
+      "int flags = (barstate.isnew ? 1 : 0) + (barstate.isconfirmed ? 2 : 0) + (barstate.isrealtime ? 4 : 0) + (barstate.islastconfirmedhistory ? 8 : 0)",
+      "varip int seq = 0",
+      "seq := barstate.isnew ? 0 : seq + 1",
+      "[too2, eoo2, ooo2, hoo2, loo2, coo2, voo2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[toi2, eoi2, ooi2, hoi2, loi2, coi2, voi2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+      "[tio2, eio2, oio2, hio2, lio2, cio2, vio2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[tii2, eii2, oii2, hii2, lii2, cii2, vii2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+      "[t2, e2, o2, h2, l2, c2, v2] = request.security_lower_tf(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume])",
+      "[too3, eoo3, ooo3, hoo3, loo3, coo3, voo3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[toi3, eoi3, ooi3, hoi3, loi3, coi3, voi3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+      "[tio3, eio3, oio3, hio3, lio3, cio3, vio3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[tii3, eii3, oii3, hii3, lii3, cii3, vii3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+      "[t3, e3, o3, h3, l3, c3, v3] = request.security_lower_tf(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume])",
+      "if time >= 1795444500000 and time < 1795446300000",
+      "    string a2 = \"\"",
+      "    if array.size(t2) > 0",
+      "        for i = 0 to array.size(t2) - 1",
+      "            a2 += (i == 0 ? \"\" : \";\") + f(array.get(t2, i)) + \",\" + f(array.get(e2, i)) + \",\" + f(array.get(o2, i)) + \",\" + f(array.get(h2, i)) + \",\" + f(array.get(l2, i)) + \",\" + f(array.get(c2, i)) + \",\" + f(array.get(v2, i))",
+      "    string a3 = \"\"",
+      "    if array.size(t3) > 0",
+      "        for i = 0 to array.size(t3) - 1",
+      "            a3 += (i == 0 ? \"\" : \";\") + f(array.get(t3, i)) + \",\" + f(array.get(e3, i)) + \",\" + f(array.get(o3, i)) + \",\" + f(array.get(h3, i)) + \",\" + f(array.get(l3, i)) + \",\" + f(array.get(c3, i)) + \",\" + f(array.get(v3, i))",
+      "    log.info(\"LTFSTREAM6|\" + f(timenow) + \",\" + f(flags) + \",\" + f(seq) + \"|\" + f(time) + \",\" + f(time_close) + \",\" + f(open) + \",\" + f(high) + \",\" + f(low) + \",\" + f(close) + \",\" + f(volume) + \"|\" + f(too2) + \",\" + f(eoo2) + \",\" + f(ooo2) + \",\" + f(hoo2) + \",\" + f(loo2) + \",\" + f(coo2) + \",\" + f(voo2) + \"|\" + f(toi2) + \",\" + f(eoi2) + \",\" + f(ooi2) + \",\" + f(hoi2) + \",\" + f(loi2) + \",\" + f(coi2) + \",\" + f(voi2) + \"|\" + f(tio2) + \",\" + f(eio2) + \",\" + f(oio2) + \",\" + f(hio2) + \",\" + f(lio2) + \",\" + f(cio2) + \",\" + f(vio2) + \"|\" + f(tii2) + \",\" + f(eii2) + \",\" + f(oii2) + \",\" + f(hii2) + \",\" + f(lii2) + \",\" + f(cii2) + \",\" + f(vii2) + \"|\" + a2 + \"|\" + f(too3) + \",\" + f(eoo3) + \",\" + f(ooo3) + \",\" + f(hoo3) + \",\" + f(loo3) + \",\" + f(coo3) + \",\" + f(voo3) + \"|\" + f(toi3) + \",\" + f(eoi3) + \",\" + f(ooi3) + \",\" + f(hoi3) + \",\" + f(loi3) + \",\" + f(coi3) + \",\" + f(voi3) + \"|\" + f(tio3) + \",\" + f(eio3) + \",\" + f(oio3) + \",\" + f(hio3) + \",\" + f(lio3) + \",\" + f(cio3) + \",\" + f(vio3) + \"|\" + f(tii3) + \",\" + f(eii3) + \",\" + f(oii3) + \",\" + f(hii3) + \",\" + f(lii3) + \",\" + f(cii3) + \",\" + f(vii3) + \"|\" + a3)",
+      "plot(close, \"anchor\", display=display.none)"
+    ],
+    "source_sha256": "044d39ab5120d9032ce6aa4831b961c5c6ba1ef1092aa91da3b021a51157af80",
+    "source_fnv": 4150965201
+  },
+  "precedingObservedLog": "[2026-11-23T22:40:00.000+08:00]: EDGE6|1795444800000,1795445100000,63342.64,63514.03,63120.82,63338.11,293.21752",
+  "lines": [
+    "[2026-11-23T22:45:50.565+08:00]: LTFSTREAM6|1795445150608,4,4|1795445100000,1795445400000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445100000,1795445280000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445100000,1795445280000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445100000,1795445280000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445100000,1795445280000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445100000,1795445280000,63333.12,63455.4,63273.76,63287.03,45.07198",
+    "[2026-11-23T22:45:50.565+08:00]: LTFSTREAM6|1795445150632,4,5|1795445100000,1795445400000,63333.12,63455.4,63273.76,63287.03,45.07198|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875",
+    "[2026-11-23T22:45:50.638+08:00]: LTFSTREAM6|1795445150638,4,6|1795445100000,1795445400000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875",
+    "[2026-11-23T22:45:50.830+08:00]: LTFSTREAM6|1795445150830,4,7|1795445100000,1795445400000,63333.12,63455.4,63256.53,63256.53,46.10938|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445040000,1795445160000,63302.39,63455.4,63194.79,63287.03,88.71735|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875|1795445100000,1795445280000,63333.12,63455.4,63260.62,63260.63,45.82875"
+  ]
+}

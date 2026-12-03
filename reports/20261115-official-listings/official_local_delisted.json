@@ -1,0 +1,36 @@
+[
+  {
+    "symbol": "8908",
+    "name": "欣雄",
+    "market": "twse",
+    "section": "股票",
+    "listed_on": "2026/10/16",
+    "cfi": "ESVUFR",
+    "kind": "stock",
+    "local": {
+      "symbol": "8908",
+      "name": "欣雄",
+      "market": "twse",
+      "kind": "stock",
+      "listed_on": null,
+      "delisted_on": "2026-10-16"
+    }
+  },
+  {
+    "symbol": "00838B",
+    "name": "永豐7-10年中國債",
+    "market": "tpex",
+    "section": "ETF",
+    "listed_on": "2019/06/13",
+    "cfi": "CEOIBU",
+    "kind": "etf",
+    "local": {
+      "symbol": "00838B",
+      "name": "永豐7-10年中國債",
+      "market": "tpex",
+      "kind": "etf",
+      "listed_on": "2019-06-13",
+      "delisted_on": "2022-05-30"
+    }
+  }
+]

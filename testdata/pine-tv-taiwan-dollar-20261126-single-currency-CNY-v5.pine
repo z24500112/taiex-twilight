@@ -1,0 +1,3 @@
+//@version=5
+indicator("Taiwan Single Currency v5", overlay=true)
+plot(currency.CNY == "TWD" ? close : -close, "ONE_TWD")

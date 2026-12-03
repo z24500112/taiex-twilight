@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW v6 inaccessible block", overlay=true)
+if close > open
+    float FORMAT_PREFIX = high - low
+    log.info(str.tostring(FORMAT_PREFIX))
+plot(FORMAT_PREFIX)

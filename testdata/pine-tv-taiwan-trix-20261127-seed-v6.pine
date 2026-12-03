@@ -1,0 +1,16 @@
+//@version=6
+indicator("Taiwan EMA seed order", precision=12)
+n = ta.barssince(time == 1756688400000)
+p = n % 3
+a = na(n) ? na : p == 0 ? 1e16 : p == 1 ? 1.0 : -1e16
+b = na(n) ? na : p == 0 ? -1e16 : p == 1 ? 1e16 : 1.0
+c = na(n) ? na : p == 0 ? 1.0 : p == 1 ? 1e16 : -1e16
+d = na(n) ? na : n % 2 == 0 ? 1e308 : -1e308
+plot(volume, "Shares")
+plot(n, "Index")
+plot(ta.ema(a, 3), "Tiny middle")
+plot(ta.ema(b, 3), "Tiny last")
+plot(ta.ema(c, 3), "Tiny first")
+plot(ta.ema(d, 1) / 1e308, "Extreme unit")
+plot(ta.ema(d, 2) / 1e308, "Extreme pair")
+plot(ta.ema(d, 3) / 1e308, "Extreme triple")

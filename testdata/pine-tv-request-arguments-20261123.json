@@ -1,0 +1,182 @@
+{
+  "source": "TradingView Pine Logs, recorded from the browser Pine Editor",
+  "recordedDate": "2026-11-23",
+  "chart": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "timezone": "Asia/Taipei",
+    "dividendsAdjusted": false
+  },
+  "requestedSymbol": "TWSE:0050",
+  "firstSession": "2026-11-16",
+  "lastSession": "2026-11-20",
+  "captures": [
+    {
+      "id": "v5-static",
+      "tag": "PINEPAIR5",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine nested parity v5\", overlay=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "var array<int> seen = array.new_int()",
+        "countInWindow(array<int> items) =>",
+        "    if time >= begin and time < finish",
+        "        array.push(items, 1)",
+        "    array.size(items)",
+        "sample(array<int> items) =>",
+        "    int n = countInWindow(items)",
+        "    float fromChart = request.security(syminfo.tickerid, timeframe.period, close)",
+        "    [n, fromChart, time, time_close, open, high, low, close, volume]",
+        "[count, fromChart, t, tc, o, h, l, c, v] = request.security(\"TWSE:0050\", timeframe.period, sample(seen))",
+        "pack(int a, int b, float d, float e, float f, float g, float j) =>",
+        "    str.tostring(a) + \"/\" + str.tostring(b) + \"/\" + str.tostring(d) + \"/\" + str.tostring(e) + \"/\" + str.tostring(f) + \"/\" + str.tostring(g) + \"/\" + str.tostring(j)",
+        "plot(count, \"Requested count\")",
+        "plot(array.size(seen), \"Chart count\")",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    log.info(\"PINEPAIR5|{0}|{1}|{2}|{3}|{4}\", syminfo.tickerid, timeframe.period, pack(time, time_close, open, high, low, close, volume), pack(t, tc, o, h, l, c, v), str.tostring(count) + \"/\" + str.tostring(array.size(seen)) + \"/\" + str.tostring(fromChart))"
+      ],
+      "logs": [
+        "PINEPAIR5|TWSE_DLY:2330|D|1794790800000/1794806700000/2340/2350/2215/2215/50206545|1794790800000/1794806700000/101.2/101.45/96.45/96.45/357525464|1/1/2215",
+        "PINEPAIR5|TWSE_DLY:2330|D|1794877200000/1794893100000/2195/2270/2155/2170/59957273|1794877200000/1794893100000/94.55/97.45/93.25/94/408019094|2/2/2170",
+        "PINEPAIR5|TWSE_DLY:2330|D|1794963600000/1794979500000/2200/2210/2150/2175/45304225|1794963600000/1794979500000/95.7/95.95/92.35/94.1/303494049|3/3/2175",
+        "PINEPAIR5|TWSE_DLY:2330|D|1795050000000/1795065900000/2165/2190/2085/2100/52868314|1795050000000/1795065900000/94.05/94.5/89.8/90.2/468405422|4/4/2100",
+        "PINEPAIR5|TWSE_DLY:2330|D|1795136400000/1795152300000/2035/2060/1970/2000/87546393|1795136400000/1795152300000/87.25/88.05/83.95/84.45/874056273|5/5/2000"
+      ]
+    },
+    {
+      "id": "v6-static",
+      "tag": "PINEPAIR6S",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine nested parity v6 static\", overlay=false, dynamic_requests=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "var array<int> seen = array.new_int()",
+        "countInWindow(array<int> items) =>",
+        "    if time >= begin and time < finish",
+        "        array.push(items, 1)",
+        "    array.size(items)",
+        "sample(array<int> items) =>",
+        "    int n = countInWindow(items)",
+        "    float fromChart = request.security(syminfo.tickerid, timeframe.period, close)",
+        "    [n, fromChart, time, time_close, open, high, low, close, volume]",
+        "[count, fromChart, t, tc, o, h, l, c, v] = request.security(\"TWSE:0050\", timeframe.period, sample(seen))",
+        "pack(int a, int b, float d, float e, float f, float g, float j) =>",
+        "    str.tostring(a) + \"/\" + str.tostring(b) + \"/\" + str.tostring(d) + \"/\" + str.tostring(e) + \"/\" + str.tostring(f) + \"/\" + str.tostring(g) + \"/\" + str.tostring(j)",
+        "var array<int> plainSeen = array.new_int()",
+        "int plain = request.security(\"TWSE:0050\", timeframe.period, countInWindow(plainSeen))",
+        "var array<int> lowerSeen = array.new_int()",
+        "array<int> lower = request.security_lower_tf(syminfo.tickerid, timeframe.period, countInWindow(lowerSeen))",
+        "int first = array.size(lower) > 0 ? array.first(lower) : na",
+        "plot(count, \"Requested count\")",
+        "plot(array.size(seen), \"Chart count\")",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    log.info(\"PINEPAIR6S|{0}|{1}|{2}|{3}|{4}\", syminfo.tickerid, timeframe.period, pack(time, time_close, open, high, low, close, volume), pack(t, tc, o, h, l, c, v), str.tostring(count) + \"/\" + str.tostring(array.size(seen)) + \"/\" + str.tostring(fromChart) + \"/\" + str.tostring(plain) + \"/\" + str.tostring(array.size(plainSeen)) + \"/\" + str.tostring(first) + \"/\" + str.tostring(array.size(lowerSeen)))"
+      ],
+      "logs": [
+        "PINEPAIR6S|TWSE_DLY:2330|1D|1794790800000/1794806700000/2340/2350/2215/2215/50206545|1794790800000/1794806700000/101.2/101.45/96.45/96.45/357525464|1/1/2215/1/1/1/1",
+        "PINEPAIR6S|TWSE_DLY:2330|1D|1794877200000/1794893100000/2195/2270/2155/2170/59957273|1794877200000/1794893100000/94.55/97.45/93.25/94/408019094|2/2/2170/2/2/2/2",
+        "PINEPAIR6S|TWSE_DLY:2330|1D|1794963600000/1794979500000/2200/2210/2150/2175/45304225|1794963600000/1794979500000/95.7/95.95/92.35/94.1/303494049|3/3/2175/3/3/3/3",
+        "PINEPAIR6S|TWSE_DLY:2330|1D|1795050000000/1795065900000/2165/2190/2085/2100/52868314|1795050000000/1795065900000/94.05/94.5/89.8/90.2/468405422|4/4/2100/4/4/4/4",
+        "PINEPAIR6S|TWSE_DLY:2330|1D|1795136400000/1795152300000/2035/2060/1970/2000/87546393|1795136400000/1795152300000/87.25/88.05/83.95/84.45/874056273|5/5/2000/5/5/5/5"
+      ]
+    },
+    {
+      "id": "v6-dynamic",
+      "tag": "PINEPAIR6D",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine nested parity v6 dynamic\", overlay=false, dynamic_requests=true)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "var array<int> seen = array.new_int()",
+        "countInWindow(array<int> items) =>",
+        "    if time >= begin and time < finish",
+        "        array.push(items, 1)",
+        "    array.size(items)",
+        "sample(array<int> items) =>",
+        "    int n = countInWindow(items)",
+        "    float fromChart = request.security(syminfo.tickerid, timeframe.period, close)",
+        "    [n, fromChart, time, time_close, open, high, low, close, volume]",
+        "[count, fromChart, t, tc, o, h, l, c, v] = request.security(\"TWSE:0050\", timeframe.period, sample(seen))",
+        "pack(int a, int b, float d, float e, float f, float g, float j) =>",
+        "    str.tostring(a) + \"/\" + str.tostring(b) + \"/\" + str.tostring(d) + \"/\" + str.tostring(e) + \"/\" + str.tostring(f) + \"/\" + str.tostring(g) + \"/\" + str.tostring(j)",
+        "var array<int> plainSeen = array.new_int()",
+        "int plain = request.security(\"TWSE:0050\", timeframe.period, countInWindow(plainSeen))",
+        "var array<int> lowerSeen = array.new_int()",
+        "array<int> lower = request.security_lower_tf(syminfo.tickerid, timeframe.period, countInWindow(lowerSeen))",
+        "int first = array.size(lower) > 0 ? array.first(lower) : na",
+        "plot(count, \"Requested count\")",
+        "plot(array.size(seen), \"Chart count\")",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    log.info(\"PINEPAIR6D|{0}|{1}|{2}|{3}|{4}\", syminfo.tickerid, timeframe.period, pack(time, time_close, open, high, low, close, volume), pack(t, tc, o, h, l, c, v), str.tostring(count) + \"/\" + str.tostring(array.size(seen)) + \"/\" + str.tostring(fromChart) + \"/\" + str.tostring(plain) + \"/\" + str.tostring(array.size(plainSeen)) + \"/\" + str.tostring(first) + \"/\" + str.tostring(array.size(lowerSeen)))"
+      ],
+      "logs": [
+        "PINEPAIR6D|TWSE_DLY:2330|1D|1794790800000/1794806700000/2340/2350/2215/2215/50206545|1794790800000/1794806700000/101.2/101.45/96.45/96.45/357525464|1/1/96.45/1/1/1/1",
+        "PINEPAIR6D|TWSE_DLY:2330|1D|1794877200000/1794893100000/2195/2270/2155/2170/59957273|1794877200000/1794893100000/94.55/97.45/93.25/94/408019094|2/2/94/2/2/2/2",
+        "PINEPAIR6D|TWSE_DLY:2330|1D|1794963600000/1794979500000/2200/2210/2150/2175/45304225|1794963600000/1794979500000/95.7/95.95/92.35/94.1/303494049|3/3/94.1/3/3/3/3",
+        "PINEPAIR6D|TWSE_DLY:2330|1D|1795050000000/1795065900000/2165/2190/2085/2100/52868314|1795050000000/1795065900000/94.05/94.5/89.8/90.2/468405422|4/4/90.2/4/4/4/4",
+        "PINEPAIR6D|TWSE_DLY:2330|1D|1795136400000/1795152300000/2035/2060/1970/2000/87546393|1795136400000/1795152300000/87.25/88.05/83.95/84.45/874056273|5/5/84.45/5/5/5/5"
+      ]
+    },
+    {
+      "id": "v6-effects",
+      "tag": "PINEEFFECT6",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine argument effects parity\", overlay=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "countInWindow(array<int> items) =>",
+        "    if time >= begin and time < finish",
+        "        array.push(items, 1)",
+        "    array.size(items)",
+        "var array<int> shared = array.new_int()",
+        "int own = countInWindow(shared)",
+        "int requested = request.security(\"TWSE:0050\", timeframe.period, countInWindow(shared))",
+        "var array<int> unused = array.new_int()",
+        "int discarded = request.security(\"TWSE:0050\", timeframe.period, countInWindow(unused))",
+        "plot(requested)",
+        "plot(array.size(shared))",
+        "plot(array.size(unused))",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    log.info(\"PINEEFFECT6|{0}|{1}|{2}|{3}|{4}\", str.tostring(time), str.tostring(own), str.tostring(requested), str.tostring(array.size(shared)), str.tostring(array.size(unused)))"
+      ],
+      "logs": [
+        "PINEEFFECT6|1794790800000|1|2|2|1",
+        "PINEEFFECT6|1794877200000|3|4|4|2",
+        "PINEEFFECT6|1794963600000|5|6|6|3",
+        "PINEEFFECT6|1795050000000|7|8|8|4",
+        "PINEEFFECT6|1795136400000|9|10|10|5"
+      ]
+    },
+    {
+      "id": "v6-weekly-guard",
+      "tag": "PINEGUARD6",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine request context guard\", overlay=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "calculate(float src) =>",
+        "    if timeframe.period == \"1D\"",
+        "        runtime.error(\"PINEGUARD6: expression ran on the chart\")",
+        "    src + 1",
+        "float requested = request.security(syminfo.tickerid, \"1W\", calculate(close))",
+        "float reference = request.security(syminfo.tickerid, \"1W\", close)",
+        "plot(requested)",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    log.info(\"PINEGUARD6|{0}|{1}|{2}\", str.tostring(time), str.tostring(requested), str.tostring(reference))"
+      ],
+      "logs": [
+        "PINEGUARD6|1794790800000|2351|2350",
+        "PINEGUARD6|1794877200000|2351|2350",
+        "PINEGUARD6|1794963600000|2351|2350",
+        "PINEGUARD6|1795050000000|2351|2350",
+        "PINEGUARD6|1795136400000|2001|2000"
+      ],
+      "weeklyOHLCVRecorded": false
+    }
+  ]
+}

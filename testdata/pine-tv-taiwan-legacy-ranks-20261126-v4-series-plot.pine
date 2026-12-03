@@ -1,0 +1,7 @@
+//@version=4
+study("Pine TW Series Rank On Plot")
+seriesRank = dayofmonth % 2
+pick(trigger, source, rank) =>
+    valuewhen(trigger, source, rank)
+first = pick(close >= open, close, 0)
+plot(first + pick(close >= open, close, seriesRank), "LR_invalid")

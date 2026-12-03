@@ -1,0 +1,72 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "fixture": "pine-tv-taiwan-range-boxes-20261129.json",
+  "fixture_sha256": "e03eadda7a51dc03801ae151b5376bcfdb3b92cf4fcf1c7f3cb876e4538409c4",
+  "id": "range-2330-1D",
+  "csv_sha256": "2df332aedbfec205a818d003f291295e23d4926bfbf0916cdf8ae3b13809f847",
+  "time": 1795741200000,
+  "values": [
+    47,
+    1795741200000,
+    1795757100000,
+    39065491,
+    3,
+    44,
+    47,
+    2230,
+    2020,
+    1795482000000,
+    1795757100000,
+    2230,
+    2020,
+    40,
+    43,
+    2210,
+    1970
+  ],
+  "diagnostics": [
+    {
+      "source": "invalid",
+      "message": "RE10020 · Error on bar 47: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.（第 5 行）"
+    },
+    {
+      "source": "absolute",
+      "message": "RE10020 · Error on bar 0: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.（第 5 行）"
+    },
+    {
+      "source": "past-invalid",
+      "message": "RE10026 · Error on bar 0: Bar index value of the `left` argument (-10001) in `box.set_(left*/xloc)()` is too far from the current bar index. Try using `time` instead.（第 4 行）"
+    },
+    {
+      "source": "ctor-invalid",
+      "message": "RE10020 · Error on bar 47: Objects positioned using xloc.bar_index cannot be drawn further than 500 bars into the future.（第 4 行）"
+    },
+    {
+      "source": "right-invalid",
+      "message": "RE10026 · Error on bar 47: Bar index value of the `right` argument (-9954) in `box.set_(right*/xlock)()` is too far from the current bar index. Try using `time` instead.（第 5 行）"
+    }
+  ],
+  "changeHistory": {
+    "fixture": "pine-tv-taiwan-change-history-20261129.json",
+    "fixture_sha256": "ce9bbf1efa148b5eb7f9e4d4b8e56a60cf798dd98f2321916f44413d6bb7f40c",
+    "id": "change-2330-1D",
+    "csv_sha256": "d546431f7c2fa453905451b016b3b576fd6340e73ac354db614e43e35556ad93",
+    "time": 1795741200000,
+    "values": [
+      47,
+      1795741200000,
+      1795757100000,
+      39065491,
+      237,
+      1,
+      5,
+      15,
+      10,
+      15,
+      10,
+      0,
+      1
+    ]
+  }
+}

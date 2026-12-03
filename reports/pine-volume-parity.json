@@ -1,0 +1,763 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "relativeTolerance": 1e-9,
+  "inputBars": 3375,
+  "historyFile": "v5/parity/harness_release_notes_04.BTCUSDT.1D.csv",
+  "history_sha256": "b42647081646ec74bef199523dc58e9110a0dcc314940ecf996594cae47c9224",
+  "recordedInputBars": 3368,
+  "revisions": [
+    {
+      "time": 1512345600000,
+      "field": "high",
+      "original": 11600,
+      "recorded": 11616
+    },
+    {
+      "time": 1512345600000,
+      "field": "close",
+      "original": 11579,
+      "recorded": 11616
+    },
+    {
+      "time": 1512345600000,
+      "field": "volume",
+      "original": 4663.424562,
+      "recorded": 4629.769359
+    },
+    {
+      "time": 1512432000000,
+      "field": "open",
+      "original": 11571.03,
+      "recorded": 11608
+    },
+    {
+      "time": 1512432000000,
+      "field": "volume",
+      "original": 5550.732055,
+      "recorded": 5541.611055
+    },
+    {
+      "time": 1512518400000,
+      "field": "open",
+      "original": 11699.99,
+      "recorded": 11698
+    },
+    {
+      "time": 1512518400000,
+      "field": "close",
+      "original": 13550.05,
+      "recorded": 13545.53
+    },
+    {
+      "time": 1512518400000,
+      "field": "volume",
+      "original": 6707.946319,
+      "recorded": 6708.407183
+    },
+    {
+      "time": 1512604800000,
+      "field": "open",
+      "original": 13541.01,
+      "recorded": 13545.53
+    },
+    {
+      "time": 1512604800000,
+      "field": "close",
+      "original": 16599,
+      "recorded": 16533.11
+    },
+    {
+      "time": 1512604800000,
+      "field": "volume",
+      "original": 7487.065695,
+      "recorded": 7488.515184
+    },
+    {
+      "time": 1512691200000,
+      "field": "open",
+      "original": 16599,
+      "recorded": 16552.9
+    },
+    {
+      "time": 1512691200000,
+      "field": "volume",
+      "original": 17589.013136,
+      "recorded": 17590.885276
+    },
+    {
+      "time": 1512777600000,
+      "field": "open",
+      "original": 15880.01,
+      "recorded": 15880
+    },
+    {
+      "time": 1512777600000,
+      "field": "close",
+      "original": 14656.07,
+      "recorded": 14699.97
+    },
+    {
+      "time": 1512777600000,
+      "field": "volume",
+      "original": 13918.758687,
+      "recorded": 13914.207707
+    },
+    {
+      "time": 1512864000000,
+      "field": "open",
+      "original": 14664.01,
+      "recorded": 14699.97
+    },
+    {
+      "time": 1512864000000,
+      "field": "volume",
+      "original": 16553.037173,
+      "recorded": 16555.628427
+    },
+    {
+      "time": 1512950400000,
+      "field": "close",
+      "original": 16587.97,
+      "recorded": 16560.02
+    },
+    {
+      "time": 1512950400000,
+      "field": "volume",
+      "original": 11820.401762,
+      "recorded": 11819.32424
+    },
+    {
+      "time": 1513036800000,
+      "field": "open",
+      "original": 16587.97,
+      "recorded": 16560.04
+    },
+    {
+      "time": 1513036800000,
+      "field": "close",
+      "original": 16349.99,
+      "recorded": 16350
+    },
+    {
+      "time": 1513036800000,
+      "field": "volume",
+      "original": 9436.802411,
+      "recorded": 9438.507116
+    },
+    {
+      "time": 1513123200000,
+      "field": "open",
+      "original": 16349.99,
+      "recorded": 16350
+    },
+    {
+      "time": 1513123200000,
+      "field": "close",
+      "original": 16033.29,
+      "recorded": 16020.42
+    },
+    {
+      "time": 1513123200000,
+      "field": "volume",
+      "original": 12416.328801,
+      "recorded": 12415.141113
+    },
+    {
+      "time": 1513209600000,
+      "field": "open",
+      "original": 16030.34,
+      "recorded": 16046.58
+    },
+    {
+      "time": 1513209600000,
+      "field": "close",
+      "original": 16334.98,
+      "recorded": 16340
+    },
+    {
+      "time": 1513209600000,
+      "field": "volume",
+      "original": 11616.867151,
+      "recorded": 11615.766474
+    },
+    {
+      "time": 1513296000000,
+      "field": "open",
+      "original": 16334.98,
+      "recorded": 16339.99
+    },
+    {
+      "time": 1513296000000,
+      "field": "low",
+      "original": 16298.45,
+      "recorded": 16300.06
+    },
+    {
+      "time": 1513296000000,
+      "field": "close",
+      "original": 17539.83,
+      "recorded": 17516.81
+    },
+    {
+      "time": 1513296000000,
+      "field": "volume",
+      "original": 9181.273947,
+      "recorded": 9181.486777
+    },
+    {
+      "time": 1513382400000,
+      "field": "volume",
+      "original": 4202.628709,
+      "recorded": 4202.72596
+    },
+    {
+      "time": 1513468800000,
+      "field": "open",
+      "original": 19120.19,
+      "recorded": 19102.66
+    },
+    {
+      "time": 1513468800000,
+      "field": "volume",
+      "original": 9177.183434,
+      "recorded": 9178.028006
+    },
+    {
+      "time": 1513555200000,
+      "field": "open",
+      "original": 18860.04,
+      "recorded": 18865
+    },
+    {
+      "time": 1513555200000,
+      "field": "volume",
+      "original": 10624.633071,
+      "recorded": 10622.013554
+    },
+    {
+      "time": 1517788800000,
+      "field": "volume",
+      "original": 63403.182579,
+      "recorded": 63402.314482
+    },
+    {
+      "time": 1518220800000,
+      "field": "open",
+      "original": 8683.93,
+      "recorded": 8683.92
+    },
+    {
+      "time": 1518220800000,
+      "field": "volume",
+      "original": 49381.512653,
+      "recorded": 49379.853135
+    },
+    {
+      "time": 1520121600000,
+      "field": "volume",
+      "original": 17295.918653,
+      "recorded": 17122.482572
+    },
+    {
+      "time": 1520812800000,
+      "field": "volume",
+      "original": 42230.77793,
+      "recorded": 42230.347513
+    },
+    {
+      "time": 1521504000000,
+      "field": "volume",
+      "original": 44865.105835,
+      "recorded": 44863.376166
+    },
+    {
+      "time": 1521763200000,
+      "field": "volume",
+      "original": 39991.007666,
+      "recorded": 39990.868008
+    },
+    {
+      "time": 1522022400000,
+      "field": "volume",
+      "original": 44033.59566,
+      "recorded": 44031.973832
+    },
+    {
+      "time": 1523750400000,
+      "field": "volume",
+      "original": 27946.720444,
+      "recorded": 27945.872618
+    },
+    {
+      "time": 1526428800000,
+      "field": "volume",
+      "original": 31130.718908,
+      "recorded": 31130.22498
+    },
+    {
+      "time": 1527033600000,
+      "field": "volume",
+      "original": 42910.666774,
+      "recorded": 42908.692673
+    },
+    {
+      "time": 1527552000000,
+      "field": "volume",
+      "original": 39407.21183,
+      "recorded": 39406.83952
+    },
+    {
+      "time": 1527811200000,
+      "field": "volume",
+      "original": 28259.124078,
+      "recorded": 28258.863851
+    },
+    {
+      "time": 1528156800000,
+      "field": "volume",
+      "original": 31722.973384,
+      "recorded": 31722.492978
+    },
+    {
+      "time": 1529452800000,
+      "field": "volume",
+      "original": 26359.752452,
+      "recorded": 26353.272094
+    },
+    {
+      "time": 1536105600000,
+      "field": "volume",
+      "original": 63715.256267,
+      "recorded": 63635.61563
+    },
+    {
+      "time": 1539216000000,
+      "field": "volume",
+      "original": 48712.400332,
+      "recorded": 48706.634966
+    },
+    {
+      "time": 1543190400000,
+      "field": "volume",
+      "original": 94504.865717,
+      "recorded": 94503.750767
+    },
+    {
+      "time": 1545004800000,
+      "field": "volume",
+      "original": 66762.216388,
+      "recorded": 66761.751697
+    },
+    {
+      "time": 1557273600000,
+      "field": "volume",
+      "original": 23074.186907,
+      "recorded": 23074.05152
+    },
+    {
+      "time": 1566259200000,
+      "field": "volume",
+      "original": 32298.921679,
+      "recorded": 32298.288761
+    },
+    {
+      "time": 1569888000000,
+      "field": "volume",
+      "original": 43479.58742,
+      "recorded": 43472.418091
+    },
+    {
+      "time": 1575417600000,
+      "field": "volume",
+      "original": 83153.701586,
+      "recorded": 83147.149142
+    },
+    {
+      "time": 1583020800000,
+      "field": "volume",
+      "original": 43892.201779,
+      "recorded": 43892.200403
+    },
+    {
+      "time": 1586390400000,
+      "field": "volume",
+      "original": 61094.872417,
+      "recorded": 61077.538712
+    },
+    {
+      "time": 1592092800000,
+      "field": "volume",
+      "original": 30055.506608,
+      "recorded": 30055.44939
+    },
+    {
+      "time": 1592956800000,
+      "field": "volume",
+      "original": 61571.561464,
+      "recorded": 61571.475811
+    },
+    {
+      "time": 1603756800000,
+      "field": "volume",
+      "original": 80811.01945,
+      "recorded": 80796.553996
+    },
+    {
+      "time": 1608508800000,
+      "field": "volume",
+      "original": 88030.297243,
+      "recorded": 87175.188425
+    },
+    {
+      "time": 1610323200000,
+      "field": "volume",
+      "original": 251156.138287,
+      "recorded": 249131.539943
+    },
+    {
+      "time": 1612396800000,
+      "field": "volume",
+      "original": 92080.735898,
+      "recorded": 92077.456002
+    },
+    {
+      "time": 1612742400000,
+      "field": "volume",
+      "original": 138597.536914,
+      "recorded": 138589.688723
+    },
+    {
+      "time": 1617235200000,
+      "field": "volume",
+      "original": 47415.61722,
+      "recorded": 47390.744659
+    },
+    {
+      "time": 1619049600000,
+      "field": "volume",
+      "original": 104656.631337,
+      "recorded": 104199.478711
+    },
+    {
+      "time": 1619136000000,
+      "field": "volume",
+      "original": 132230.780719,
+      "recorded": 126439.334755
+    },
+    {
+      "time": 1634947200000,
+      "field": "volume",
+      "original": 27626.93678,
+      "recorded": 27617.30936
+    },
+    {
+      "time": 1636329600000,
+      "field": "volume",
+      "original": 54442.094554,
+      "recorded": 54442.089684
+    },
+    {
+      "time": 1640304000000,
+      "field": "volume",
+      "original": 31684.84269,
+      "recorded": 31684.81208
+    },
+    {
+      "time": 1640563200000,
+      "field": "volume",
+      "original": 28792.21566,
+      "recorded": 28779.58212
+    },
+    {
+      "time": 1640908800000,
+      "field": "volume",
+      "original": 34937.99796,
+      "recorded": 34936.46964
+    },
+    {
+      "time": 1644019200000,
+      "field": "volume",
+      "original": 32532.34372,
+      "recorded": 32531.14158
+    },
+    {
+      "time": 1645574400000,
+      "field": "volume",
+      "original": 43560.732,
+      "recorded": 43558.40464
+    },
+    {
+      "time": 1646697600000,
+      "field": "volume",
+      "original": 55583.06638,
+      "recorded": 55528.43367
+    },
+    {
+      "time": 1646870400000,
+      "field": "volume",
+      "original": 71962.93154,
+      "recorded": 71945.52888
+    },
+    {
+      "time": 1646956800000,
+      "field": "volume",
+      "original": 59018.7642,
+      "recorded": 59015.75104
+    },
+    {
+      "time": 1647216000000,
+      "field": "volume",
+      "original": 46945.45375,
+      "recorded": 46933.02814
+    },
+    {
+      "time": 1649808000000,
+      "field": "volume",
+      "original": 41342.27254,
+      "recorded": 41340.15341
+    },
+    {
+      "time": 1661990400000,
+      "field": "volume",
+      "original": 245289.97263,
+      "recorded": 245289.94576
+    },
+    {
+      "time": 1674950400000,
+      "field": "volume",
+      "original": 295688.79204,
+      "recorded": 295688.78553
+    },
+    {
+      "time": 1676592000000,
+      "field": "volume",
+      "original": 496813.21376,
+      "recorded": 496813.1994
+    },
+    {
+      "time": 1742601600000,
+      "field": "volume",
+      "original": 5420.22114,
+      "recorded": 5420.24239
+    },
+    {
+      "time": 1742688000000,
+      "field": "volume",
+      "original": 8461.97813,
+      "recorded": 8462.01212
+    },
+    {
+      "time": 1742774400000,
+      "field": "volume",
+      "original": 30115.62111,
+      "recorded": 30115.68449
+    },
+    {
+      "time": 1761004800000,
+      "field": "volume",
+      "original": 37228.01659,
+      "recorded": 37228.85853
+    }
+  ],
+  "historicalInputNote": "The independent daily strategy log supplies OHLCV from bar zero. The last seven days use the published exchange input. Every indicator comparison is on its original scale.",
+  "comparisons": 8073,
+  "differences": 0,
+  "captures": [
+    {
+      "version": 1,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v4.expected.csv",
+      "evidence": "v4 export, upstream reports identical accdist for this version",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v4.expected.csv",
+      "evidence": "v4 export, upstream reports identical accdist for this version",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v4.expected.csv",
+      "evidence": "v4 export, upstream reports identical accdist for this version",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v4.expected.csv",
+      "evidence": "same-version export",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "iii": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "nvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "obv": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvt": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wvad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v5.expected.csv",
+      "evidence": "same-version export",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "iii": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "nvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "obv": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvt": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wvad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "input": "volume_builtins.BTCUSDT.1D.csv",
+      "reference": "volume_builtins.v6.expected.csv",
+      "evidence": "same-version export",
+      "bars": 299,
+      "status": "model",
+      "series": {
+        "accdist": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "iii": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "nvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "obv": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvi": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "pvt": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        },
+        "wvad": {
+          "mode": "absolute",
+          "compared": 299,
+          "differences": 0
+        }
+      }
+    }
+  ]
+}

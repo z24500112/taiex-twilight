@@ -1,0 +1,209 @@
+{
+  "source": "TradingView Supercharts Pine Logs download",
+  "sourceURL": "https://tw.tradingview.com/chart/",
+  "chart": {
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "5",
+    "timezone": "Etc/UTC",
+    "displayTimezone": "Asia/Taipei",
+    "session": "24x7",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "window": {
+    "from": 1795420800000,
+    "to": 1795451700000
+  },
+  "cases": [
+    {
+      "id": 1,
+      "name": "CancelLong",
+      "signal": 1795421700000,
+      "probe": 1795422000000,
+      "end": 1795422600000,
+      "stop": 61265.52,
+      "limit": 61165.63
+    },
+    {
+      "id": 2,
+      "name": "DelayedLong",
+      "signal": 1795423200000,
+      "probe": 1795423500000,
+      "end": 1795424100000,
+      "stop": 61559.82,
+      "limit": 61500.93
+    },
+    {
+      "id": 3,
+      "name": "LimitGapLong",
+      "signal": 1795425300000,
+      "probe": 1795425600000,
+      "end": 1795426200000,
+      "limit": 61872.17
+    },
+    {
+      "id": 4,
+      "name": "CancelShort",
+      "signal": 1795426500000,
+      "probe": 1795426800000,
+      "end": 1795427400000,
+      "stop": 61532.33,
+      "limit": 61590.38
+    },
+    {
+      "id": 5,
+      "name": "DelayedShort",
+      "signal": 1795427700000,
+      "probe": 1795428000000,
+      "end": 1795428600000,
+      "stop": 61402.12,
+      "limit": 61442.72
+    },
+    {
+      "id": 6,
+      "name": "AfterStopLong",
+      "signal": 1795428900000,
+      "probe": 1795429200000,
+      "end": 1795429800000,
+      "stop": 61387.01,
+      "limit": 61362.49
+    },
+    {
+      "id": 7,
+      "name": "LimitGapShort",
+      "signal": 1795430100000,
+      "probe": 1795430400000,
+      "end": 1795431000000,
+      "limit": 61432
+    },
+    {
+      "id": 8,
+      "name": "AfterStopShort",
+      "signal": 1795431300000,
+      "probe": 1795431600000,
+      "end": 1795432200000,
+      "stop": 61415.45,
+      "limit": 61451.37
+    },
+    {
+      "id": 9,
+      "name": "ActivatedShort",
+      "signal": 1795433100000,
+      "probe": 1795433400000,
+      "end": 1795434000000,
+      "stop": 61416.63,
+      "limit": 61416.64
+    },
+    {
+      "id": 10,
+      "name": "OCAShort",
+      "signal": 1795435200000,
+      "probe": 1795435500000,
+      "end": 1795436100000,
+      "stop": 61348.6,
+      "limit": 61421.23,
+      "competing": 61397.49
+    },
+    {
+      "id": 11,
+      "name": "OCALong",
+      "signal": 1795436400000,
+      "probe": 1795436700000,
+      "end": 1795437300000,
+      "stop": 61335.47,
+      "limit": 61281.55,
+      "competing": 61292.87
+    },
+    {
+      "id": 12,
+      "name": "ActivatedLong",
+      "signal": 1795438500000,
+      "probe": 1795438800000,
+      "end": 1795439400000,
+      "stop": 61328.67,
+      "limit": 61326.2
+    },
+    {
+      "id": 13,
+      "name": "StopLong",
+      "signal": 1795439700000,
+      "probe": 1795440000000,
+      "end": 1795440600000,
+      "stop": 61296.3
+    },
+    {
+      "id": 14,
+      "name": "MarketableLong",
+      "signal": 1795440900000,
+      "probe": 1795441200000,
+      "end": 1795441800000,
+      "stop": 61296.33,
+      "limit": 61296.37
+    },
+    {
+      "id": 15,
+      "name": "StopShort",
+      "signal": 1795442100000,
+      "probe": 1795442400000,
+      "end": 1795443000000,
+      "stop": 63532.64
+    },
+    {
+      "id": 16,
+      "name": "MarketableShort",
+      "signal": 1795443300000,
+      "probe": 1795443600000,
+      "end": 1795444200000,
+      "stop": 63613.07,
+      "limit": 63613.03
+    }
+  ],
+  "captures": [
+    {
+      "version": 5,
+      "program": {
+        "file": "pine-tv-btcusdt-conditional-orders-20261124-v5.pine",
+        "sha256": "9e61b830137ea4083c128a7ad57c90e3bf0a88fbc803f91fae966e201782a6a0",
+        "fnv32": 2455834608
+      },
+      "capture": {
+        "file": "pine-tv-btcusdt-conditional-orders-20261124-v5.csv",
+        "rows": 103,
+        "sha256": "1c581f01fe157d9781b33c2db51e906f156dc832e06d3ae0aacbd9cfe7d216dd",
+        "downloadedAt": "2026-11-23T16:45:07.907Z"
+      }
+    },
+    {
+      "version": 6,
+      "program": {
+        "file": "pine-tv-btcusdt-conditional-orders-20261124-v6.pine",
+        "sha256": "0b92687cb711234917269c56ecf8d1f9e10865cdd384fcda24d9a8497c39d75f",
+        "fnv32": 2298759511
+      },
+      "capture": {
+        "file": "pine-tv-btcusdt-conditional-orders-20261124-v6.csv",
+        "rows": 103,
+        "sha256": "3c7f9d3439974d58ecbd747dd00fd9c1fc0cad5c7ba811f81961bd446db59843",
+        "downloadedAt": "2026-11-23T16:44:18.797Z"
+      }
+    }
+  ],
+  "inputs": {
+    "file": "pine-binance-btcusdt-conditional-orders-20261124.json",
+    "sha256": "68ed8ae9e5b24b88b249e99e0815882ceed0dccbcb145b08a658f91a87371510",
+    "source": "Binance Spot public market data REST API",
+    "mainBars": 103,
+    "lowerBars": 515
+  },
+  "magnifierRestriction": {
+    "version": 6,
+    "observedAt": "2026-11-23T16:45:35.918Z",
+    "program": {
+      "file": "pine-tv-btcusdt-conditional-orders-20261124-magnifier-v6.pine",
+      "sha256": "225e770b13e5e0ded8c55e83a63a722b8dd12e39b314b3825ef045b881f9a147",
+      "fnv32": 3669567010
+    },
+    "tier": "Plus",
+    "message": "升級至Premium方案，即可取得更高的K線精細度，並在計算中使用更多tick數據。"
+  }
+}

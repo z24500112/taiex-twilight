@@ -1,0 +1,672 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "adjustment": "unadjusted",
+  "start": "2022-01-01",
+  "through": "2026-11-24",
+  "columns": [
+    "gGrossFQ",
+    "gCostFQ",
+    "gGrossFY",
+    "gCostFY",
+    "gGrossTTM",
+    "gCostTTM",
+    "gGrossFH",
+    "gCostFH",
+    "gCostExFQ",
+    "gCostExFY",
+    "gCostExTTM",
+    "gDepFQ",
+    "gDepFY",
+    "gDepTTM",
+    "gAmortFQ",
+    "gAmortFY",
+    "gAmortTTM",
+    "gDAFQ",
+    "gDAFY",
+    "gDATTM",
+    "gCFDAFQ",
+    "gCFDAFY",
+    "gCFDATTM",
+    "gMarginFQ",
+    "gMarginFY",
+    "gMarginTTM",
+    "gRev",
+    "gOper",
+    "gTotal",
+    "gOpEx",
+    "gSGA",
+    "gRnd",
+    "gOther",
+    "gSgaOther",
+    "gCostRatio",
+    "gRndRatio",
+    "gGrossFill",
+    "gCostFill",
+    "hGross",
+    "hCost"
+  ],
+  "series": [
+    {
+      "name": "gGrossFQ",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostFQ",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gGrossFY",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostFY",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gGrossTTM",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostTTM",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gGrossFH",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostFH",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostExFQ",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS_EXCL_DEP_AMORT",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostExFY",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS_EXCL_DEP_AMORT",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostExTTM",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS_EXCL_DEP_AMORT",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDepFQ",
+      "ticker": "TPEX:6488",
+      "field": "DEPRECIATION_DEPLETION",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDepFY",
+      "ticker": "TPEX:6488",
+      "field": "DEPRECIATION_DEPLETION",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDepTTM",
+      "ticker": "TPEX:6488",
+      "field": "DEPRECIATION_DEPLETION",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gAmortFQ",
+      "ticker": "TPEX:6488",
+      "field": "AMORTIZATION",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gAmortFY",
+      "ticker": "TPEX:6488",
+      "field": "AMORTIZATION",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gAmortTTM",
+      "ticker": "TPEX:6488",
+      "field": "AMORTIZATION",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDAFQ",
+      "ticker": "TPEX:6488",
+      "field": "DEP_AMORT_EXP_INCOME_S",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDAFY",
+      "ticker": "TPEX:6488",
+      "field": "DEP_AMORT_EXP_INCOME_S",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDATTM",
+      "ticker": "TPEX:6488",
+      "field": "DEP_AMORT_EXP_INCOME_S",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCFDAFQ",
+      "ticker": "TPEX:6488",
+      "field": "CASH_FLOW_DEPRECATION_N_AMORTIZATION",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCFDAFY",
+      "ticker": "TPEX:6488",
+      "field": "CASH_FLOW_DEPRECATION_N_AMORTIZATION",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCFDATTM",
+      "ticker": "TPEX:6488",
+      "field": "CASH_FLOW_DEPRECATION_N_AMORTIZATION",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gMarginFQ",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_MARGIN",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "percent"
+    },
+    {
+      "name": "gMarginFY",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_MARGIN",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "percent"
+    },
+    {
+      "name": "gMarginTTM",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_MARGIN",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "percent"
+    },
+    {
+      "name": "gRev",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_REVENUE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gOper",
+      "ticker": "TPEX:6488",
+      "field": "OPER_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gTotal",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_OPER_EXPENSE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gOpEx",
+      "ticker": "TPEX:6488",
+      "field": "OPERATING_EXPENSES",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gSGA",
+      "ticker": "TPEX:6488",
+      "field": "SELL_GEN_ADMIN_EXP_TOTAL",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gRnd",
+      "ticker": "TPEX:6488",
+      "field": "RESEARCH_AND_DEV",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gOther",
+      "ticker": "TPEX:6488",
+      "field": "OTHER_OPER_EXPENSE_TOTAL",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gSgaOther",
+      "ticker": "TPEX:6488",
+      "field": "SELL_GEN_ADMIN_EXP_OTHER",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostRatio",
+      "ticker": "TPEX:6488",
+      "field": "COGS_TO_REVENUE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "ratio"
+    },
+    {
+      "name": "gRndRatio",
+      "ticker": "TPEX:6488",
+      "field": "RESEARCH_AND_DEVELOP_TO_REVENUE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "percent"
+    },
+    {
+      "name": "gGrossFill",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCostFill",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD"
+    },
+    {
+      "name": "hGross",
+      "ticker": "TWSE_DLY:2317",
+      "field": "GROSS_PROFIT",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hCost",
+      "ticker": "TWSE_DLY:2317",
+      "field": "COST_OF_GOODS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-2330-1D-v6.csv.gz",
+      "csv_sha256": "eaaf99ed927d3941ca30cf47854069d455efce303a9e1efd8c42b4010e179b20",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-2330-60-v6.csv.gz",
+      "csv_sha256": "cc543274afa94bc8de12065fa88d436edd416465515f8940b280e77664acab56",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1669942800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-60-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-60-v6.csv.gz",
+      "csv_sha256": "7f5ea1e36abc8180980f071ce75ca3a9db051f47f975b303fc2fba357215a3c3",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1669942800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-1D-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1D-v6.csv.gz",
+      "csv_sha256": "fea046bfb22a57c1d4e2a4b4d7e23d4cf6031e3c8fb97b348f751bde862277c9",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1W-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1W-v6.csv.gz",
+      "csv_sha256": "8217f62acf60ef3700461d9fdde474af85575e92295814963040acadf45ddfb2",
+      "format": "pine-logs",
+      "rows": 251,
+      "first": 1641171600000,
+      "last": 1794790800000
+    },
+    {
+      "id": "6488-1M-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1M-v6.csv.gz",
+      "csv_sha256": "b200fda4591c9ee43785509bc240b149b1b4a9a6f3fe2112fc78c8834405dbbb",
+      "format": "pine-logs",
+      "rows": 58,
+      "first": 1641171600000,
+      "last": 1790816400000
+    },
+    {
+      "id": "6488-1-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1-v6.csv.gz",
+      "csv_sha256": "c508d8278f69664cf0aad6b8bb1a622276c2ad3919fe4fc7e557d21aec64b099",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1793157180000,
+      "last": 1795497840000
+    },
+    {
+      "id": "6488-5-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-5-v6.csv.gz",
+      "csv_sha256": "d1875534d276d13e4597514e6a5d3710acad7d63043ef51540d3562474e1482a",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1783917900000,
+      "last": 1795497600000
+    },
+    {
+      "id": "6488-10-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-10-v6.csv.gz",
+      "csv_sha256": "940571f86fcd16155e89fd043c6af55e10e4835f730cc85623025d4001f10e1c",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1770691200000,
+      "last": 1795497600000
+    },
+    {
+      "id": "6488-15-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-15-v6.csv.gz",
+      "csv_sha256": "1d4c416d65f13059d70abcf40a949f91eecc8cd9e23021b888e60604f985174f",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1759986000000,
+      "last": 1795497300000
+    },
+    {
+      "id": "6488-30-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v6.pine",
+        "sha256": "edcf5e1576a79da02298ce51e17065a9eda17a712f4b7ef25ec509769cc63f83",
+        "editor_fingerprint": "28fe686a"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-30-v6.csv.gz",
+      "csv_sha256": "e4caf72c92464b155ba08853aa6041c5d757ad39bdff849fc3651d3cb9099707",
+      "format": "pine-logs",
+      "rows": 4800,
+      "first": 1725940800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-1D-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v5.pine",
+        "sha256": "8bd3a69007e9357af7ff9e61ce45721299532b554fb0a39641ec984895afa3f4",
+        "editor_fingerprint": "58a3bb9c"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1D-v5.csv.gz",
+      "csv_sha256": "3902e57e7333d013b8db79b437c6c182eb1b42a566adc54abf91e751f29bda15",
+      "format": "pine-logs",
+      "rows": 1185,
+      "first": 1641171600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D-v4",
+      "version": 4,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWGCOST",
+      "meta": "TWGCOSTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-gwc-costs-20261125-v4.pine",
+        "sha256": "7638b90739e62b1b9a96253075cc0ca6564064ed7c884ff094d359a2aa997494",
+        "editor_fingerprint": "2b440e3c"
+      },
+      "file": "pine-tv-taiwan-gwc-costs-20261125-6488-1D-v4.csv.gz",
+      "csv_sha256": "b4828aaeb9a5419b04d2c252d847139b5c6c85da33f973e228b7b17cd165d319",
+      "format": "chart-csv",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"period":"2021-09-30","revenue":414670379,"source":"https://investor.tsmc.com/sites/ir/financial-report/2021/TSMC%202021Q3%20Consolidated%20Financial%20Statements_E.pdf","page":5},
+  {"period":"2021-12-31","revenue":1587415037,"nine_months":1149225731,"source":"https://www.sec.gov/Archives/edgar/data/1046179/000156459022006898/tsm-ex991_7.htm","nine_month_source":"https://investor.tsmc.com/sites/ir/financial-report/2021/TSMC%202021Q3%20Consolidated%20Financial%20Statements_E.pdf"},
+  {"period":"2022-03-31","revenue":491075873,"source":"https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q1%20Consolidated%20Financial%20Statements_E.pdf","page":5},
+  {"period":"2022-06-30","revenue":534140808,"source":"https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q2%20Consolidated%20Financial%20Statements_E.pdf","page":5},
+  {"period":"2022-09-30","revenue":613142743,"source":"https://www.sec.gov/Archives/edgar/data/1046179/000156459022037471/tsm-ex991_19.htm"},
+  {"period":"2022-12-31","revenue":2263891292,"nine_months":1638359424,"source":"https://www.sec.gov/Archives/edgar/data/1046179/000156459023002381/tsm-ex991_50.htm","nine_month_source":"https://www.sec.gov/Archives/edgar/data/1046179/000156459022037471/tsm-ex991_19.htm"},
+  {"period":"2023-03-31","revenue":508632973,"source":"https://www.sec.gov/Archives/edgar/data/1046179/000162828023017752/tsmc2023q1.htm"},
+  {"period":"2023-06-30","revenue":480841254,"source":"https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q2%20Consolidated%20Financial%20Statements_E.pdf","page":5},
+  {"period":"2023-09-30","revenue":546732758,"source":"https://www.sec.gov/Archives/edgar/data/1046179/000104617923000023/tsmc2023q3consolidatdfinan.htm"},
+  {"period":"2023-12-31","revenue":2161735841,"nine_months":1536206985,"source":"https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q4%20Consolidated%20Financial%20Statements_E.pdf","page":8,"nine_month_source":"https://www.sec.gov/Archives/edgar/data/1046179/000104617923000023/tsmc2023q3consolidatdfinan.htm"}
+]

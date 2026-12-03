@@ -1,0 +1,492 @@
+{
+  "runtime_sha256": "4777e0e7ebd2ef3c3310ecf8fff1a1f24845617917cc5c004d7ad88c99e007c3",
+  "fixture": "pine-tv-taiwan-format-types-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "fixture": "067f590cfde06e6aa86cfc9a60822f3a60f062f424f85842b971761e9e1ccd61",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cases": [
+    {
+      "id": "v5-values",
+      "version": 5,
+      "source_sha256": "a5dcf3b1c41f6283255223f8afa2be10b8a0d46e21940910c532138047041d2b",
+      "csv_sha256": "32c733928972dcd50d0b3039c4c4633d2b97bffc503d9ee2cefa16df9814f378",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 182,
+      "extraValues": 0,
+      "fields": {
+        "prices": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "prices",
+              "text": "[2300.00, 2307.63, NaN]"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "prices",
+              "text": "[2300, 2307.625, NaN]"
+            }
+          }
+        },
+        "booleans": {
+          "compared": 14,
+          "differences": 0
+        },
+        "strings": {
+          "compared": 14,
+          "differences": 0
+        },
+        "matrix": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "[2300.00, 2295.00]\n[NaN, 2307.63]"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "[2300, 2295]\n[NaN, 2307.625]"
+            }
+          }
+        },
+        "enum": {
+          "compared": 14,
+          "differences": 0
+        },
+        "utc": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "utc",
+              "text": "2026-11-03T01:00:00+0000"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "utc",
+              "text": "{0,date,yyyy-MM-dd}T{0,time,HH:mm:ssZ}"
+            }
+          }
+        },
+        "bare": {
+          "compared": 14,
+          "differences": 0
+        },
+        "missing": {
+          "compared": 14,
+          "differences": 0
+        },
+        "hex-string": {
+          "compared": 14,
+          "differences": 0
+        },
+        "bare-log": {
+          "compared": 14,
+          "differences": 0
+        },
+        "pattern": {
+          "compared": 14,
+          "differences": 0
+        },
+        "raw-array": {
+          "compared": 14,
+          "differences": 0
+        },
+        "after-error": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 182,
+      "differences": 42
+    },
+    {
+      "id": "v6-values",
+      "version": 6,
+      "source_sha256": "4ea9fbe6783bb8ad7fca46554c9ae9d34476b784fb1eac1a3c042fb0b1858f89",
+      "csv_sha256": "32c733928972dcd50d0b3039c4c4633d2b97bffc503d9ee2cefa16df9814f378",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 182,
+      "extraValues": 0,
+      "fields": {
+        "prices": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "prices",
+              "text": "[2300.00, 2307.63, NaN]"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "prices",
+              "text": "[2300, 2307.625, NaN]"
+            }
+          }
+        },
+        "booleans": {
+          "compared": 14,
+          "differences": 0
+        },
+        "strings": {
+          "compared": 14,
+          "differences": 0
+        },
+        "matrix": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "[2300.00, 2295.00]\n[NaN, 2307.63]"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "[2300, 2295]\n[NaN, 2307.625]"
+            }
+          }
+        },
+        "enum": {
+          "compared": 14,
+          "differences": 0
+        },
+        "utc": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "utc",
+              "text": "2026-11-03T01:00:00+0000"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "utc",
+              "text": "{0,date,yyyy-MM-dd}T{0,time,HH:mm:ssZ}"
+            }
+          }
+        },
+        "bare": {
+          "compared": 14,
+          "differences": 0
+        },
+        "missing": {
+          "compared": 14,
+          "differences": 0
+        },
+        "hex-string": {
+          "compared": 14,
+          "differences": 0
+        },
+        "bare-log": {
+          "compared": 14,
+          "differences": 0
+        },
+        "pattern": {
+          "compared": 14,
+          "differences": 0
+        },
+        "raw-array": {
+          "compared": 14,
+          "differences": 0
+        },
+        "after-error": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 182,
+      "differences": 42
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-tostring-color",
+      "source_sha256": "4ea22182ea461dc2b99c771e369d644cfe7a23494c4897135dd3d52bc4ec62ed",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v4-tostring-color",
+        "source": "v4-tostring-color",
+        "version": 4,
+        "phase": "compile",
+        "chart_code": null,
+        "editor_problems": 3,
+        "entries": [
+          {
+            "line": 4,
+            "column": 1,
+            "message": "Cannot call 'tostring' with 'x'=input color. The argument should be of type: series[float];"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v5-tostring-color",
+      "source_sha256": "d30adab936bebf4485c6724207dd1991b8d3c016d78e228e4f879d6cb799df96",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v5-tostring-color",
+        "source": "v5-tostring-color",
+        "version": 5,
+        "phase": "compile",
+        "chart_code": "CE10271",
+        "editor_problems": 2,
+        "entries": [
+          {
+            "line": 4,
+            "column": 29,
+            "message": "Cannot call 'str.tostring' with argument 'value'='shade'. An argument of 'input color' type was used but a 'series float' is expected."
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v6-tostring-color",
+      "source_sha256": "9f8f8f11fc618e084d2af0414607efc68e53341880af6f1b9ab78f6ecccabb22",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v6-tostring-color",
+        "source": "v6-tostring-color",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10123",
+        "editor_problems": 2,
+        "entries": [
+          {
+            "line": 4,
+            "column": 29,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"shade\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v6-reserved-text",
+      "source_sha256": "ed6c6f82bbcf614d941df9b6de797d4f1f83b64127150b92a7f950f8294f8ffc",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "native": {
+        "id": "v6-reserved-text",
+        "source": "v6-reserved-text",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10150",
+        "editor_problems": 1,
+        "entries": [
+          {
+            "line": 4,
+            "column": 1,
+            "message": "\"text\" cannot be used as a variable or function name. (CE10150)"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": null,
+          "column": null,
+          "message": "Failed to transpile Pine Script version 6: \"text\" cannot be used as a variable or function name. at 4:1"
+        }
+      ],
+      "matched": false
+    },
+    {
+      "id": "v6-format-arity",
+      "source_sha256": "7682a3040e5328543a5cde9c2dc50cdb9f905e77a723b95a64a3b1a9633bd8ef",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v6-format-arity",
+        "source": "v6-format-arity",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10118",
+        "editor_problems": 2,
+        "entries": [
+          {
+            "line": 26,
+            "column": 18,
+            "message": "Wrong number of args: 1 (CE10118)"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v6-rejected-types",
+      "source_sha256": "6f1e03b1281e3d435dfe7307527e390131afa042c6f6905c6a6c5571fc73c6a1",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v6-rejected-types",
+        "source": "v6-rejected-types",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10122",
+        "editor_problems": 3,
+        "entries": [
+          {
+            "line": 4,
+            "column": 31,
+            "message": "Cannot call \"str.format\" with argument \"arg_1\"=\"shade\". An argument of \"input color\" type was used but one from \"simple int/float/bool/string\" is expected (CE10122)"
+          },
+          {
+            "line": 5,
+            "column": 36,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"#e6cf1920\". An argument of \"literal color\" type was used but a \"simple float\" is expected. (CE10123)"
+          },
+          {
+            "line": 7,
+            "column": 26,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"palette\". An argument of \"array<color>\" type was used but a \"series float\" is expected. (CE10123)"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v6-rejected-logs",
+      "source_sha256": "4055b92554d5ce7fed1da4ce124299b4046521dcc710e6fcbef4338450ee2771",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v6-rejected-logs",
+        "source": "v6-rejected-logs",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10122",
+        "editor_problems": 3,
+        "entries": [
+          {
+            "line": 5,
+            "column": 46,
+            "message": "Cannot call \"log.warning\" with argument \"arg_2\"=\"shade\". An argument of \"input color\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 6,
+            "column": 23,
+            "message": "Cannot call \"log.error\" with argument \"arg_1\"=\"values\". An argument of \"matrix<float>\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 7,
+            "column": 10,
+            "message": "Cannot call \"log.info\" with argument \"message\"=\"shade\". An argument of \"input color\" type was used but a \"series string\" is expected. (CE10123)"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    },
+    {
+      "id": "v6-color-log-original",
+      "source_sha256": "da011ae96c583d38c97c2f79b05990bc313fbad0905f6b84d642951931bdaf6b",
+      "status": "model",
+      "phase": null,
+      "native": {
+        "id": "v6-color-log-original",
+        "source": "v6-color-log-original",
+        "version": 6,
+        "phase": "compile",
+        "chart_code": "CE10123",
+        "editor_problems": 10,
+        "entries": [
+          {
+            "line": 38,
+            "column": 50,
+            "message": "Cannot call \"log.info\" with argument \"arg_1\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 38,
+            "column": 63,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"lower\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          },
+          {
+            "line": 38,
+            "column": 71,
+            "message": "Cannot call \"log.info\" with argument \"arg_2\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 38,
+            "column": 84,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"upper\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          },
+          {
+            "line": 38,
+            "column": 92,
+            "message": "Cannot call \"log.info\" with argument \"arg_3\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 38,
+            "column": 105,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"other\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          },
+          {
+            "line": 38,
+            "column": 113,
+            "message": "Cannot call \"log.info\" with argument \"arg_4\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 38,
+            "column": 126,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"opaque\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          },
+          {
+            "line": 38,
+            "column": 135,
+            "message": "Cannot call \"log.info\" with argument \"arg_5\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+          },
+          {
+            "line": 38,
+            "column": 148,
+            "message": "Cannot call \"str.tostring\" with argument \"value\"=\"exact\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+          }
+        ]
+      },
+      "actual": [],
+      "matched": false
+    }
+  ],
+  "summary": {
+    "bars": 28,
+    "compared": 364,
+    "differences": 84,
+    "quotes": 2,
+    "diagnostics": 8,
+    "matched": 0,
+    "entries": 21,
+    "matchedEntries": 0
+  },
+  "passed": false
+}

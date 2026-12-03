@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine Taiwan Time Line Price 6", overlay=true)
+var line sample = line.new(time, open, time + 86400000, close, xloc=xloc.bar_time)
+plot(line.get_price(sample, bar_index))

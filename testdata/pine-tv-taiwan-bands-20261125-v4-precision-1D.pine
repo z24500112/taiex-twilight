@@ -1,0 +1,23 @@
+//@version=4
+study("Pine Taiwan Band Precision 4", overlay=false, precision=16)
+wide = time >= 1756656000000 ? 1000000.0 + close / 100000.0 : na
+square = wide * wide
+len = 4 + dayofmonth % 3
+[base, band, lower] = bb(wide, 5, 2.0)
+[dbase, dband, dlow] = bb(wide, len, 2.0)
+mean = sma(wide, 5)
+meanSq = sma(square, 5)
+plot(wide, title="TCB_PREC_X")
+plot(square, title="TCB_PREC_X2")
+plot(base, title="TCB_PREC_BASIS")
+plot(band, title="TCB_PREC_UPPER")
+plot((band-base)*1000.0, title="TCB_PREC_WIDTH")
+plot(mean, title="TCB_PREC_SMA")
+plot(meanSq, title="TCB_PREC_SMASQ")
+plot(variance(wide, 5), title="TCB_PREC_VAR")
+plot(stdev(wide, 5), title="TCB_PREC_DEV")
+plot(sum(wide, 5), title="TCB_PREC_SUM")
+plot(sum(square, 5), title="TCB_PREC_SUMSQ")
+plot(meanSq-mean*mean, title="TCB_PREC_MOMENTS")
+plot((dband-dbase)*1000.0, title="TCB_PREC_DYNAMIC_WIDTH")
+plot(bbw(wide, 5, 2.0)*1000000000.0, title="TCB_PREC_WIDTH_PC")

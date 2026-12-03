@@ -1,0 +1,428 @@
+{
+  "source": "TradingView Supercharts Pine Editor, native compilation messages and chart CSV exports",
+  "captureDate": "2026-11-24",
+  "timezone": "Asia/Taipei",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "1D",
+  "chart": "Candles",
+  "session": "24x7",
+  "adjustment": "none",
+  "warmup": {
+    "file": "pine-tv-price-sizes-20261124-btc-v6.csv.gz",
+    "bars": 3086,
+    "sha256": "aec2db92a982466360a84a3be760b1744752426ecdf1d066c14340b4ddfb21d6",
+    "csv_sha256": "82761dd6f41a3791cd4c169a212b58bd4aa28255b173d92dcfc9bb51d99e9093"
+  },
+  "captures": [
+    {
+      "id": "v4-compound",
+      "version": 4,
+      "editorSourceFNV": 1348800250,
+      "source_sha256": "296832976fd4ca38d36ab9c8aee377a123d6ae4cb90029a8077834ac17baff97",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine v4 compound request extraction\", precision=8)",
+        "base(j) => security(syminfo.tickerid, \"D\", close[j])",
+        "mixed(j) => security(syminfo.tickerid, \"D\", close[j]) + 10 * j",
+        "chained(j) => base(j + 1) + 100 * j",
+        "two(j) =>",
+        "    k = 2 * j + 1",
+        "    p = security(syminfo.tickerid, \"D\", close[k])",
+        "    q = security(syminfo.tickerid, \"D\", open[j])",
+        "    p + q + 1000 * j",
+        "withState(j) =>",
+        "    var int executions = 0",
+        "    executions := executions + 1",
+        "    security(syminfo.tickerid, \"D\", high[j]) + executions * 0.001 + j",
+        "mixedTail = for i = 2 to 6",
+        "    if i == 2",
+        "        continue",
+        "    mixed(i)",
+        "chainTail = for i = 3 to 0",
+        "    if i == 3",
+        "        continue",
+        "    chained(i)",
+        "pairTail = for i = 1 to 4",
+        "    if i == 1",
+        "        continue",
+        "    two(i)",
+        "stateTail = for i = 2 to 5",
+        "    if i == 2",
+        "        continue",
+        "    withState(i)",
+        "plot(mixedTail, \"Extract mixed\")",
+        "plot(chainTail, \"Extract chained\")",
+        "plot(pairTail, \"Extract pair\")",
+        "plot(stateTail, \"Extract state\")",
+        "plot(mixed(4), \"Extract ordinary use\")",
+        "plot(mixedTail - close[2], \"Extract mixed chart term\")",
+        ""
+      ],
+      "file": "pine-tv-legacy-request-extraction-20261124-v4-compound.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Extract mixed",
+        "Extract chained",
+        "Extract pair",
+        "Extract state",
+        "Extract ordinary use",
+        "Extract mixed chart term"
+      ],
+      "plotSamples": {
+        "Extract mixed": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract chained": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract pair": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract state": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract ordinary use": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract mixed chart term": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Extract mixed,Extract chained,Extract pair,Extract state,Extract ordinary use,Extract mixed chart term",
+      "downloadedAt": "2026-11-23T22:42:38.354Z",
+      "sha256": "afdcf5ac6ce5bd8e597f35cea028260ca2861adc0e246db6e66119afa95f1d03",
+      "csv_sha256": "3b882ad1fcf4c79577e25e2bec9ad325cf03d632749c50c34c8b4463879ceafd",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795132800000,
+          "field": "volume",
+          "warmup": 38125.92587,
+          "chart": 38125.91856
+        },
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61178.55
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 26940.47373
+        }
+      ]
+    },
+    {
+      "id": "v4-nested",
+      "version": 4,
+      "editorSourceFNV": 1615728460,
+      "source_sha256": "56968b639df83b96da35649b080461da033ae51358cc80d693243546d7330803",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine v4 nested request extraction\", precision=8)",
+        "base(j) => security(syminfo.tickerid, \"D\", close[j])",
+        "mixed(j) => base(j) + 10 * j",
+        "single = 0.0",
+        "compound = 0.0",
+        "chartTerm = 0",
+        "for i = 1 to 3",
+        "    if i == 1",
+        "        continue",
+        "    for j = 2 to 4",
+        "        if j == 2",
+        "            continue",
+        "        lag = i * 2 + j",
+        "        single := single + base(lag)",
+        "        compound := compound + mixed(lag)",
+        "        chartTerm := chartTerm + 10 * lag",
+        "descending = 0.0",
+        "for i = 3 to 1",
+        "    if i == 3",
+        "        continue",
+        "    for j = i + 1 to i + 3",
+        "        if j == i + 1",
+        "            continue",
+        "        lag = i * 2 + j",
+        "        descending := descending + base(lag)",
+        "internal(start) =>",
+        "    v = 0.0",
+        "    for i = start to start + 3",
+        "        if i == start",
+        "            continue",
+        "        v := v + mixed(i)",
+        "    v",
+        "plot(single, \"Extract nested single\")",
+        "plot(compound, \"Extract nested compound\")",
+        "plot(chartTerm, \"Extract nested chart term\")",
+        "plot(descending, \"Extract nested descending\")",
+        "plot(internal(3), \"Extract internal loop\")",
+        "plot(close[4], \"Extract outer origin witness\")",
+        "plot(close[10], \"Extract derived origin witness\")",
+        ""
+      ],
+      "file": "pine-tv-legacy-request-extraction-20261124-v4-nested.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Extract nested single",
+        "Extract nested compound",
+        "Extract nested chart term",
+        "Extract nested descending",
+        "Extract internal loop",
+        "Extract outer origin witness",
+        "Extract derived origin witness"
+      ],
+      "plotSamples": {
+        "Extract nested single": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract nested compound": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract nested chart term": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract nested descending": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract internal loop": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract outer origin witness": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract derived origin witness": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Extract nested single,Extract nested compound,Extract nested chart term,Extract nested descending,Extract internal loop,Extract outer origin witness,Extract derived origin witness",
+      "downloadedAt": "2026-11-23T22:43:01.383Z",
+      "sha256": "98ebb301e7d54e499054b48c86b9e1a3c5da758a5f24f3bcef2f6e530459fd1d",
+      "csv_sha256": "9f9a520b8afeb92ef23f721b04074f5272bad2c638267a3aac676b2a019eea9d",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795132800000,
+          "field": "volume",
+          "warmup": 38125.92587,
+          "chart": 38125.91856
+        },
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61177.29
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 26948.14898
+        }
+      ]
+    },
+    {
+      "id": "v4-branches",
+      "version": 4,
+      "editorSourceFNV": 2081765122,
+      "source_sha256": "7c56015510ebb612e36658a657441d9a7fccb274bfc13977ef7ff54b3198520a",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine v4 request calls and branches\", precision=8)",
+        "getPrice(j, shift) => security(syminfo.tickerid, \"D\", close[j + shift])",
+        "left(j) => getPrice(shift=1, j=j) + j",
+        "right(j) => getPrice(j, 2) + 100 * j",
+        "selected(j) =>",
+        "    a = security(syminfo.tickerid, \"D\", close[j])",
+        "    b = security(syminfo.tickerid, \"D\", open[j + 1])",
+        "    j % 2 == 0 ? a + j : b - j",
+        "unused(j) =>",
+        "    off = security(\"BINANCE:PINEEXTRACTIONINVALID\", \"D\", close[j])",
+        "    j * 5",
+        "ranges(j) =>",
+        "    hi = security(syminfo.tickerid, \"D\", high[j])",
+        "    lo = security(syminfo.tickerid, \"D\", low[j])",
+        "    [hi, lo]",
+        "paths(j) => left(j) + right(j)",
+        "first = close > open ? 2 : 3",
+        "branchTail = for i = first to first + 3",
+        "    if i == first",
+        "        continue",
+        "    selected(i)",
+        "pathsTail = for i = 2 to 5",
+        "    paths(i)",
+        "unreferenced = for i = 1 to 4",
+        "    unused(i)",
+        "rangeTail = for i = 1 to 3",
+        "    [top, bottom] = ranges(i)",
+        "    top - bottom + 100 * i",
+        "plot(branchTail, \"Extract branch tail\")",
+        "plot(pathsTail, \"Extract sibling paths\")",
+        "plot(unreferenced, \"Extract unused request\")",
+        "plot(rangeTail, \"Extract tuple requests\")",
+        "plot(first, \"Extract series start\")",
+        ""
+      ],
+      "file": "pine-tv-legacy-request-extraction-20261124-v4-branches.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Extract branch tail",
+        "Extract sibling paths",
+        "Extract unused request",
+        "Extract tuple requests",
+        "Extract series start"
+      ],
+      "plotSamples": {
+        "Extract branch tail": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract sibling paths": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract unused request": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract tuple requests": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Extract series start": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Extract branch tail,Extract sibling paths,Extract unused request,Extract tuple requests,Extract series start",
+      "downloadedAt": "2026-11-23T22:44:06.039Z",
+      "sha256": "62333d65f876d1811685fe024320e74ac622eb93ea24c62a830e37e1c950143e",
+      "csv_sha256": "6db70d0d975e03a72eee3495692f42df428ab03dafe35a1852b1681aa7275766",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795132800000,
+          "field": "volume",
+          "warmup": 38125.92587,
+          "chart": 38125.91856
+        },
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61120
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 26952.04768
+        }
+      ]
+    }
+  ],
+  "runtimeErrors": [
+    {
+      "id": "v4-skipped-compound",
+      "version": 4,
+      "editorSourceFNV": 2972497352,
+      "source_sha256": "6348cb7eb028ae5635e14be1965317b294c778244c0f3f7599ca827eceb13043",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine v4 skipped compound request\")",
+        "price(j) => security(\"BINANCE:PINEEXTRACTIONINVALID\", \"D\", close[j]) + j",
+        "out = for i = 2 to 5",
+        "    if i >= 2",
+        "        break",
+        "    price(i)",
+        "plot(out, \"Extract unreachable result\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "invalidSymbol": "BINANCE:PINEEXTRACTIONINVALID",
+      "text": "Invalid symbol: BINANCE:PINEEXTRACTIONINVALID"
+    }
+  ],
+  "compilations": [
+    {
+      "id": "v4-inline-tuple-requests",
+      "version": 4,
+      "editorSourceFNV": 1705318232,
+      "source_sha256": "53113423ff6206d3b612dacd06583e7ae2506fb48e14425344af5b6171d50a4c",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine v4 request calls and branches\", precision=8)",
+        "getPrice(j, shift) => security(syminfo.tickerid, \"D\", close[j + shift])",
+        "left(j) => getPrice(shift=1, j=j) + j",
+        "right(j) => getPrice(j, 2) + 100 * j",
+        "selected(j) =>",
+        "    a = security(syminfo.tickerid, \"D\", close[j])",
+        "    b = security(syminfo.tickerid, \"D\", open[j + 1])",
+        "    j % 2 == 0 ? a + j : b - j",
+        "unused(j) =>",
+        "    off = security(\"BINANCE:PINEEXTRACTIONINVALID\", \"D\", close[j])",
+        "    j * 5",
+        "ranges(j) =>",
+        "    [security(syminfo.tickerid, \"D\", high[j]), security(syminfo.tickerid, \"D\", low[j])]",
+        "paths(j) => left(j) + right(j)",
+        "first = close > open ? 2 : 3",
+        "branchTail = for i = first to first + 3",
+        "    if i == first",
+        "        continue",
+        "    selected(i)",
+        "pathsTail = for i = 2 to 5",
+        "    paths(i)",
+        "unreferenced = for i = 1 to 4",
+        "    unused(i)",
+        "rangeTail = for i = 1 to 3",
+        "    [top, bottom] = ranges(i)",
+        "    top - bottom + 100 * i",
+        "plot(branchTail, \"Extract branch tail\")",
+        "plot(pathsTail, \"Extract sibling paths\")",
+        "plot(unreferenced, \"Extract unused request\")",
+        "plot(rangeTail, \"Extract tuple requests\")",
+        "plot(first, \"Extract series start\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 14,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_7';"
+    }
+  ]
+}

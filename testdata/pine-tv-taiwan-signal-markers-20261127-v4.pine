@@ -1,0 +1,19 @@
+//@version=4
+study("TW stock signal markers 4", overlay=true)
+up = close > open
+down = close < open
+body = close - open
+plot(volume, title="Shares")
+plot(body, title="Body")
+plotshape(up, title="arrowup belowbar", style=shape.arrowup, location=location.belowbar)
+plotshape(down, title="arrowdown abovebar", style=shape.arrowdown, location=location.abovebar)
+plotshape(up, title="triangleup bottom", style=shape.triangleup, location=location.bottom)
+plotshape(down, title="triangledown top", style=shape.triangledown, location=location.top)
+plotshape(body, title="circle absolute", style=shape.circle, location=location.absolute)
+plotshape(close, title="diamond absolute", style=shape.diamond, location=location.absolute)
+plotshape(up, title="flag abovebar", style=shape.flag, location=location.abovebar)
+plotshape(down, title="square belowbar", style=shape.square, location=location.belowbar)
+plotshape(up, title="cross top", style=shape.cross, location=location.top)
+plotshape(down, title="xcross bottom", style=shape.xcross, location=location.bottom)
+plotshape(up, title="labelup belowbar", style=shape.labelup, location=location.belowbar)
+plotshape(down, title="labeldown abovebar", style=shape.labeldown, location=location.abovebar)

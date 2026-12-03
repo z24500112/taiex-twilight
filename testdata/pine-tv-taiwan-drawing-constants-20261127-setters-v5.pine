@@ -1,0 +1,20 @@
+//@version=5
+indicator("TW drawing setter codes 5", precision=8)
+plot(volume, title="Drawing shares")
+plot(time_close, title="Drawing end")
+var line guide = na
+var label tag = na
+if time == 1795654800000
+    guide := line.new(bar_index[1], low[1], bar_index, high, xloc="bi", extend="r", style="dsh")
+    line.set_xloc(guide, time[1], time, "bt")
+    line.set_extend(guide, "b")
+    line.set_style(guide, "dot")
+    tag := label.new(bar_index, high, "High", xloc="bi", yloc="pr", style="cir")
+    label.set_style(tag, "luprg")
+    label.set_xloc(tag, time[1], "bt")
+    label.set_yloc(tag, "pr")
+    label.set_y(tag, low[1])
+plot(na(guide) ? na : line.get_x1(guide), title="Line start")
+plot(na(guide) ? na : line.get_x2(guide), title="Line end")
+plot(na(tag) ? na : label.get_x(tag), title="Label time")
+plot(na(tag) ? na : label.get_y(tag), title="Label low")

@@ -1,0 +1,31 @@
+//@version=4
+study("Pine Taiwan Legacy For 4")
+window = close >= open ? 4 : 3
+upper = 0
+stride = 1
+growingCount = 0
+growingSum = 0.0
+growingLast = for i = 0 to upper by stride
+    growingCount := growingCount + 1
+    growingSum := growingSum + close + i
+    upper := window
+    stride := 2
+    i
+fromIndex = 8
+toIndex = 4
+downStep = 2
+downPath = 0
+downLast = for i = fromIndex to toIndex by downStep
+    downPath := downPath * 10 + i
+    fromIndex := 0
+    toIndex := window - 3
+    downStep := 1
+    i
+missingLast = for i = 0 to int(na)
+    i
+plot(growingCount, "TWFor_count")
+plot(growingSum, "TWFor_sum")
+plot(growingLast, "TWFor_last")
+plot(downPath, "TWFor_downPath")
+plot(downLast, "TWFor_downLast")
+plot(missingLast, "TWFor_missingLast")

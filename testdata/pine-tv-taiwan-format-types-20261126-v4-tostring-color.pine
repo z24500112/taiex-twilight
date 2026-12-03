@@ -1,0 +1,5 @@
+//@version=4
+study("Pine Taiwan format diagnostics 4")
+shade = input(#e6cf1920, "Tint", input.color)
+renderedText = tostring(shade)
+plot(renderedText == "" ? open : close)

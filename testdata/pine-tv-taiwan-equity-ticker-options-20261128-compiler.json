@@ -1,0 +1,194 @@
+[
+  {
+    "id": "concat-backadjustment-inherit",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + backadjustment.inherit + \"]\")\n",
+    "source_sha256": "15a0c8bfa6718cf6bf46aeb5eeefcbf9d2edf048b57a46ed3efee53aac1f8edc",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"backadjustment.inherit\". An argument of \"const backadjustment\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "concat-backadjustment-on",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + backadjustment.on + \"]\")\n",
+    "source_sha256": "3667ac0b45b70f12ed02a40d47d657fdbd6551706355e0cc3863f508595a263a",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"backadjustment.on\". An argument of \"const backadjustment\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "concat-backadjustment-off",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + backadjustment.off + \"]\")\n",
+    "source_sha256": "407c4353a72a05d88c6f3cecfb019d6a7fa82ba8b86d9c5f9a47870a565d2599",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"backadjustment.off\". An argument of \"const backadjustment\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "concat-settlement_as_close-inherit",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + settlement_as_close.inherit + \"]\")\n",
+    "source_sha256": "7a1fcb9d332eea259fe6e91de96681c5ef4ba173bc208f044013fde1d2319fc6",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"settlement_as_close.inherit\". An argument of \"const settlement\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "concat-settlement_as_close-on",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + settlement_as_close.on + \"]\")\n",
+    "source_sha256": "847eda0bef79d6e40e973b6d22320542f7f83cf79c5c264a768c3bdc5bec370d",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"settlement_as_close.on\". An argument of \"const settlement\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "concat-settlement_as_close-off",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option type\", calc_bars_count=24)\nplot(close, \"Value [\" + settlement_as_close.off + \"]\")\n",
+    "source_sha256": "3e6767a092665b7ec0892c8079cf50f5df707fb97ac71e4f9ef1a90b8b322374",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"settlement_as_close.off\". An argument of \"const settlement\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "new-backadjustment-literal",
+    "source": "//@version=6\nindicator(\"TW v6 new-backadjustment-literal\")\nselected = ticker.new(\"TWSE\", \"2330\", backadjustment=\"on\")\nplot(str.length(selected))\n",
+    "source_sha256": "f350c5b43099e26dc9ffae6ab11241c867c30d891ce7830dca45609210bae01d",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.new\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "new-settlement_as_close-literal",
+    "source": "//@version=6\nindicator(\"TW v6 new-settlement_as_close-literal\")\nselected = ticker.new(\"TWSE\", \"2330\", settlement_as_close=\"off\")\nplot(str.length(selected))\n",
+    "source_sha256": "264069c8e83b9bfdf88635b000e1d8b446977bdf20bb8bf449a09fa856fba108",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.new\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "new-backadjustment-swapped",
+    "source": "//@version=6\nindicator(\"TW v6 new-backadjustment-swapped\")\nselected = ticker.new(\"TWSE\", \"2330\", backadjustment=settlement_as_close.on)\nplot(str.length(selected))\n",
+    "source_sha256": "417227f92fb9a42468f9b40c60adcebd6159538b3a49122be2f0ed16b96fe2da",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.new\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "new-settlement_as_close-swapped",
+    "source": "//@version=6\nindicator(\"TW v6 new-settlement_as_close-swapped\")\nselected = ticker.new(\"TWSE\", \"2330\", settlement_as_close=backadjustment.off)\nplot(str.length(selected))\n",
+    "source_sha256": "b267a6a1d2cb647cc58b3a6bf6f75e3174748fe6ac149bcca4b07d9496197b24",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.new\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "modify-backadjustment-literal",
+    "source": "//@version=6\nindicator(\"TW v6 modify-backadjustment-literal\")\nselected = ticker.modify(\"TWSE:2330\", backadjustment=\"on\")\nplot(str.length(selected))\n",
+    "source_sha256": "e63745ae7772890a194b34b573d94de5d1b8b758f846906948de373ac0f5caca",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.modify\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "modify-settlement_as_close-literal",
+    "source": "//@version=6\nindicator(\"TW v6 modify-settlement_as_close-literal\")\nselected = ticker.modify(\"TWSE:2330\", settlement_as_close=\"off\")\nplot(str.length(selected))\n",
+    "source_sha256": "7543dda948b1b0abe4ea41546997c5d0cf5fe417be2275112abe39dc7a4b6374",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.modify\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "modify-backadjustment-swapped",
+    "source": "//@version=6\nindicator(\"TW v6 modify-backadjustment-swapped\")\nselected = ticker.modify(\"TWSE:2330\", backadjustment=settlement_as_close.on)\nplot(str.length(selected))\n",
+    "source_sha256": "b94c4b447baec7edc19e1b0b5167abd9562fe8f60d3a970c558d9f95f3560f33",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.modify\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "modify-settlement_as_close-swapped",
+    "source": "//@version=6\nindicator(\"TW v6 modify-settlement_as_close-swapped\")\nselected = ticker.modify(\"TWSE:2330\", settlement_as_close=backadjustment.off)\nplot(str.length(selected))\n",
+    "source_sha256": "ad0dd9ee7c36e5f581d3971e09fbebd61bf58e3f6df6f7175ef265204344bb2f",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.modify\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "string-backadjustment-inherit",
+    "source": "//@version=6\nindicator(\"TW v6 string-backadjustment-inherit\")\nplot(str.length(str.tostring(backadjustment.inherit)))\n",
+    "source_sha256": "5c5f9dc876ef036f9c2ce61548e5c578df4a1d9722a25094fefb0408738758d4",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"backadjustment.inherit\". An argument of \"const backadjustment\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "string-backadjustment-on",
+    "source": "//@version=6\nindicator(\"TW v6 string-backadjustment-on\")\nplot(str.length(str.tostring(backadjustment.on)))\n",
+    "source_sha256": "d327d46259b2058539b8aebaf251c09c6f5e094c66a9eaad270a1e56781d3e0a",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"backadjustment.on\". An argument of \"const backadjustment\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "string-backadjustment-off",
+    "source": "//@version=6\nindicator(\"TW v6 string-backadjustment-off\")\nplot(str.length(str.tostring(backadjustment.off)))\n",
+    "source_sha256": "45ee1e3e628d28e513c4890d4ab8c4f1735c963f96ef4f42577f5b9f00baf620",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"backadjustment.off\". An argument of \"const backadjustment\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "string-settlement_as_close-inherit",
+    "source": "//@version=6\nindicator(\"TW v6 string-settlement_as_close-inherit\")\nplot(str.length(str.tostring(settlement_as_close.inherit)))\n",
+    "source_sha256": "9694fc6b5e528a81d89384380a3f383faf646807292e1667f55f00d6b2c8fc08",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"settlement_as_close.inherit\". An argument of \"const settlement\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "string-settlement_as_close-on",
+    "source": "//@version=6\nindicator(\"TW v6 string-settlement_as_close-on\")\nplot(str.length(str.tostring(settlement_as_close.on)))\n",
+    "source_sha256": "b2c21bf534c23070514ddaeab1d3df47bcab65a933ad0117394b3dd465ea869c",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"settlement_as_close.on\". An argument of \"const settlement\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "string-settlement_as_close-off",
+    "source": "//@version=6\nindicator(\"TW v6 string-settlement_as_close-off\")\nplot(str.length(str.tostring(settlement_as_close.off)))\n",
+    "source_sha256": "9313ac9ee972b744f51fbd940857b3fcbfbac2d86db25d939867cf540fb37825",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"settlement_as_close.off\". An argument of \"const settlement\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "series-backadjustment",
+    "source": "//@version=6\nindicator(\"TW v6 series-backadjustment\")\nopt = close > open ? backadjustment.on : backadjustment.off\nid = ticker.modify(\"TWSE:2330\", backadjustment=opt)\nplot(str.length(id))\n",
+    "source_sha256": "d0501b83da878329ae352d3917fedf3d3ea0c51602d79842091c83d4e5895d61",
+    "diagnostic": "Cannot call \"ticker.modify\" with argument \"backadjustment\"=\"opt\". An argument of \"series backadjustment\" type was used but a \"simple backadjustment\" is expected.(CE10123)"
+  },
+  {
+    "id": "alias-backadjustment",
+    "source": "//@version=6\nindicator(\"TW v6 alias-backadjustment\")\nwrong = settlement_as_close.off\nid = ticker.new(\"TWSE\", \"2330\", backadjustment=wrong)\nplot(str.length(id))\n",
+    "source_sha256": "bac82d7710180c1d08f6863cd6f3f96104be6760b454876b77351a23c9eda15b",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.new\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "series-settlement_as_close",
+    "source": "//@version=6\nindicator(\"TW v6 series-settlement_as_close\")\nopt = close > open ? settlement_as_close.on : settlement_as_close.off\nid = ticker.modify(\"TWSE:2330\", settlement_as_close=opt)\nplot(str.length(id))\n",
+    "source_sha256": "6acca7ff1b4129d6f402c9859f4ea29952140d5e4c764d59b4700271a8f8f8d0",
+    "diagnostic": "Cannot call \"ticker.modify\" with argument \"settlement_as_close\"=\"opt\". An argument of \"series settlement\" type was used but a \"simple settlement\" is expected.(CE10123)"
+  },
+  {
+    "id": "alias-settlement_as_close",
+    "source": "//@version=6\nindicator(\"TW v6 alias-settlement_as_close\")\nwrong = backadjustment.off\nid = ticker.new(\"TWSE\", \"2330\", settlement_as_close=wrong)\nplot(str.length(id))\n",
+    "source_sha256": "e2216ce3b7a1a6a57623319eba6b7566882ff090b30199b8ee3bf95be92cca1a",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.new\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "history-settlement_as_close",
+    "source": "//@version=6\nindicator(\"TW v6 history-settlement_as_close\")\nprior = close > open ? settlement_as_close.on : settlement_as_close.off\nplot(prior[1] == settlement_as_close.on ? close : na)\n",
+    "source_sha256": "8b4e584f9181cf76fa907fccd68b2323010d2c63446d07bf4ce8b1781b227f89",
+    "diagnostic": "Cannot call \"operator SQBR\" with argument \"expr0\"=\"prior\". An argument of \"series settlement\" type was used but a \"series na\" is expected.(CE10123)"
+  },
+  {
+    "id": "history-backadjustment",
+    "source": "//@version=6\nindicator(\"TW v6 history-backadjustment\")\nprior = close > open ? backadjustment.on : backadjustment.off\nplot(prior[1] == backadjustment.on ? close : na)\n",
+    "source_sha256": "666f658ef9c372d907bbdcf47d0eb4957958509518ae0c1e34774dc13532f1dc",
+    "diagnostic": "Cannot call \"operator SQBR\" with argument \"expr0\"=\"prior\". An argument of \"series backadjustment\" type was used but a \"series na\" is expected.(CE10123)"
+  },
+  {
+    "id": "positional-new",
+    "source": "//@version=6\nindicator(\"TW v6 positional-new\")\nid = ticker.new(\"TWSE\", \"2330\", session.regular, adjustment.none, settlement_as_close.off)\nplot(str.length(id))\n",
+    "source_sha256": "c2b43ebd2324d287505d288fa87434f05ff6a4163cb16dc3c98a23c2b771b9b3",
+    "diagnostic": "Invalid argument \"backadjustment\" in \"ticker.new\" call. Possible values: [backadjustment.inherit, backadjustment.on, backadjustment.off](CE10068)"
+  },
+  {
+    "id": "positional-modify",
+    "source": "//@version=6\nindicator(\"TW v6 positional-modify\")\nid = ticker.modify(\"TWSE:2330\", session.regular, adjustment.none, backadjustment.on, backadjustment.on)\nplot(str.length(id))\n",
+    "source_sha256": "0f252f44c3cc03394cad7c7438cade4b60edb9894efe54dd63ca0a4bcbf0ba53",
+    "diagnostic": "Invalid argument \"settlement_as_close\" in \"ticker.modify\" call. Possible values: [settlement_as_close.inherit, settlement_as_close.on, settlement_as_close.off](CE10068)"
+  },
+  {
+    "id": "combined-concat",
+    "source": "//@version=6\nindicator(\"TW v6 equity ticker constants\", precision=12, calc_bars_count=24)\nplot(time_close, \"Chart end\")\nplot(volume, \"Share volume\")\nplot(bar_index, \"Bar ordinal\")\nplot(close[0], \"backadjustment.inherit [\" + backadjustment.inherit + \"]\")\nplot(close[1], \"backadjustment.on [\" + backadjustment.on + \"]\")\nplot(close[0], \"backadjustment.off [\" + backadjustment.off + \"]\")\nplot(close[1], \"settlement_as_close.inherit [\" + settlement_as_close.inherit + \"]\")\nplot(close[0], \"settlement_as_close.on [\" + settlement_as_close.on + \"]\")\nplot(close[1], \"settlement_as_close.off [\" + settlement_as_close.off + \"]\")\nplot(syminfo.expiration_date, \"Expiry\")\nplot(na(syminfo.expiration_date) ? 1 : 0, \"Missing expiry\")\nplot(str.length(syminfo.current_contract), \"Contract length\")\nplot(na(syminfo.current_contract) ? 1 : 0, \"Missing contract\")\n",
+    "source_sha256": "74b90c7b7478bce943f38e6f0a1ba2486051a4d05c2ce863f6c326740d00b8a4",
+    "diagnostic": "Cannot call \"operator +\" with argument \"expr1\"=\"backadjustment.inherit\". An argument of \"const backadjustment\" type was used but a \"const string\" is expected.(CE10123)"
+  },
+  {
+    "id": "combined-string",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option conversion\", precision=12, calc_bars_count=24)\nplot(time_close,\"Chart end\")\nplot(volume,\"Share volume\")\nplot(bar_index,\"Bar ordinal\")\nv0 = str.tostring(backadjustment.inherit)\nplot(str.length(v0), \"Conversion backadjustment.inherit\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|backadjustment.inherit|\" + v0)\nv1 = str.tostring(backadjustment.on)\nplot(str.length(v1), \"Conversion backadjustment.on\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|backadjustment.on|\" + v1)\nv2 = str.tostring(backadjustment.off)\nplot(str.length(v2), \"Conversion backadjustment.off\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|backadjustment.off|\" + v2)\nv3 = str.tostring(settlement_as_close.inherit)\nplot(str.length(v3), \"Conversion settlement_as_close.inherit\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|settlement_as_close.inherit|\" + v3)\nv4 = str.tostring(settlement_as_close.on)\nplot(str.length(v4), \"Conversion settlement_as_close.on\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|settlement_as_close.on|\" + v4)\nv5 = str.tostring(settlement_as_close.off)\nplot(str.length(v5), \"Conversion settlement_as_close.off\")\nif barstate.islastconfirmedhistory\n    log.info(\"PRINT|settlement_as_close.off|\" + v5)\n",
+    "source_sha256": "4823fa6e4e3b05947405509917834363a2d1fd06190c7f6289d955047f1d4d9c",
+    "diagnostic": "Cannot call \"str.tostring\" with argument \"value\"=\"backadjustment.inherit\". An argument of \"const backadjustment\" type was used but a \"series float\" is expected.(CE10123)"
+  },
+  {
+    "id": "combined-history",
+    "source": "//@version=6\nindicator(\"TW v6 ticker option aliases\", precision=12, calc_bars_count=24)\nalternate = input.bool(true, \"Alternate\")\nb = alternate ? backadjustment.on : backadjustment.off\ns = alternate ? settlement_as_close.off : settlement_as_close.on\nbuild(bArg, sArg) => ticker.new(\"TWSE\", \"2330\", session.regular, adjustment.none, bArg, sArg)\nmodify(bArg, sArg) => ticker.modify(ticker.new(\"TWSE\", \"2330\", session.regular, adjustment.none), settlement_as_close=sArg, backadjustment=bArg)\nid = build(b, s)\nchanged = modify(b, s)\nposition = bar_index % 3\nprior = position == 0 ? backadjustment.inherit : position == 1 ? backadjustment.on : backadjustment.off\n[nTime, nClose, nID] = request.security(id, timeframe.period, [time, close, syminfo.tickerid])\n[mTime, mClose, mID] = request.security(changed, timeframe.period, [time, close, syminfo.tickerid])\nplot(time_close, \"Chart end\")\nplot(volume, \"Share volume\")\nplot(bar_index, \"Bar ordinal\")\nplot(nTime, \"New time\")\nplot(nClose, \"New close\")\nplot(mTime, \"Modify time\")\nplot(mClose, \"Modify close\")\nplot(nID == mID ? 1 : 0, \"Requested IDs equal\")\nplot(id == changed ? 1 : 0, \"Constructor IDs equal\")\nplot(b == backadjustment.on ? 1 : 0, \"Back on\")\nplot(s == settlement_as_close.on ? 1 : 0, \"Settlement on\")\nplot(prior[1] == backadjustment.on ? close : na, \"Previous back on\")\nplot(prior[1] != backadjustment.inherit ? close : na, \"Previous back not inherited\")\n",
+    "source_sha256": "e566da05e3a08cd298d2a98825fed4eec58393e2f4784663740cd071eb71470f",
+    "diagnostic": "Cannot call \"operator SQBR\" with argument \"expr0\"=\"prior\". An argument of \"series backadjustment\" type was used but a \"series na\" is expected.(CE10123)"
+  },
+  {
+    "id": "mixed-comparison",
+    "source": "//@version=6\nindicator(\"TW v6 mixed option comparison\")\nplot(backadjustment.on == settlement_as_close.on ? close : na)\n",
+    "source_sha256": "24c60b9d0f65a0bf17c7a8175b884158cafbfb886dce9712988a7eba07e075ae",
+    "diagnostic": "Cannot call \"operator ==\" with argument \"expr1\"=\"settlement_as_close.on\". An argument of \"const settlement\" type was used but a \"const backadjustment\" is expected.(CE10123)"
+  }
+]

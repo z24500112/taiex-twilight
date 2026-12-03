@@ -1,0 +1,185 @@
+{
+  "chart": "TradingView Supercharts",
+  "method": "Pine Editor and Data Window, normalized numeric display",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "window": [
+    "2026-10-13",
+    "2026-10-30"
+  ],
+  "closedThrough": "2026-11-24",
+  "fields": {
+    "chart": [
+      "time",
+      "closeTime",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ]
+  },
+  "site": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "dailyHistory": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "capture": "2330-1D-v6"
+  },
+  "higherHistory": {
+    "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+    "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "secondaryDaily": {
+    "manifest": {
+      "file": "pine-tv-taiwan-calculated-bars-20261124.json",
+      "sha256": "27c34d4e9efb20114495092283005b06eb68f155a36f713f6715f1ba54660529"
+    },
+    "capture": "raw-6488-1d",
+    "input": {
+      "file": "pine-tv-taiwan-calculated-bars-20261124-raw-6488-1d.csv.gz",
+      "sha256": "d3ce76b4910e63281bd01d1ea891e7810eef608aac7d3ab0027eddeaa18d20f7"
+    },
+    "rows": 180
+  },
+  "raw": {
+    "file": "pine-tv-taiwan-nested-arguments-20261126-data-window.json.gz",
+    "sha256": "a4070f3954322d1968384a59bf28beefc2a1a7bf6a494a278e3f05c0a35f60b9",
+    "raw_sha256": "334d88b477e97ac1f44136a53c8d280a3256c257469f816f6d7fc3ac9f45753e"
+  },
+  "sources": {
+    "v1-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v1-auto.pine",
+      "sha256": "2efaec563ad6deb438805971e56835e607ad47db0f583db4a3114bd05870735d"
+    },
+    "v2-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v2-auto.pine",
+      "sha256": "49cf5a2e7550080a96e8216d569976687146feee15043d4e7fea08f6c0ad3003"
+    },
+    "v3-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v3-auto.pine",
+      "sha256": "b1c0836c3d9a262b7a446be0692d6a253fcb02e6b4a47b96ba5466356b7bfe05"
+    },
+    "v4-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v4-auto.pine",
+      "sha256": "148716ccda6806398c7f061962aac9c89c5946f186e8094b9e9155d567ec05ad"
+    },
+    "v5-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v5-auto.pine",
+      "sha256": "c7ef30a13fa5ba7147f8b4da946242b1861b98550aecefa30fd71a6562582176"
+    },
+    "v5-dynamic": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v5-dynamic.pine",
+      "sha256": "f5b1d9568dbec28f08d368621b17810d7bc65eaceda581c5c3e8de50e7d8e066"
+    },
+    "v6-auto": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v6-auto.pine",
+      "sha256": "a261503ce8de8e35a952f22fa177192ddca582637659cbfcd526f5e4ae9314e3"
+    },
+    "v6-static": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v6-static.pine",
+      "sha256": "f39d8adebaf9efe197a41aacf8825d41ee291e116ffe3314509093ca0d11aba4"
+    },
+    "v4-lexical": {
+      "file": "pine-tv-taiwan-nested-arguments-20261126-v4-lexical.pine",
+      "sha256": "976f44398b9e3ced4a7091b09097c3a84aa2be1b685cc3373caaacfcfcf0ae11"
+    }
+  },
+  "captures": [
+    {
+      "id": "v1-auto",
+      "version": 1,
+      "mode": "auto",
+      "readbackFNV": "4be4087f",
+      "observedAt": "2026-11-25T15:59:27.028Z",
+      "observations": "early",
+      "title": "Pine Taiwan Nested Args 1 auto",
+      "rows": 12
+    },
+    {
+      "id": "v2-auto",
+      "version": 2,
+      "mode": "auto",
+      "readbackFNV": "9215848b",
+      "observedAt": "2026-11-25T16:00:07.450Z",
+      "observations": "early",
+      "title": "Pine Taiwan Nested Args 2 auto",
+      "rows": 12
+    },
+    {
+      "id": "v3-auto",
+      "version": 3,
+      "mode": "auto",
+      "readbackFNV": "45f8beab",
+      "observedAt": "2026-11-25T16:00:33.926Z",
+      "observations": "fixed",
+      "title": "Pine Taiwan Nested Args 3 auto",
+      "rows": 12
+    },
+    {
+      "id": "v4-auto",
+      "version": 4,
+      "mode": "auto",
+      "readbackFNV": "a0b24a92",
+      "observedAt": "2026-11-25T16:00:59.186Z",
+      "observations": "fixed",
+      "title": "Pine Taiwan Nested Args 4 auto",
+      "rows": 12
+    },
+    {
+      "id": "v5-auto",
+      "version": 5,
+      "mode": "auto",
+      "readbackFNV": "739db178",
+      "observedAt": "2026-11-25T15:58:54.805Z",
+      "observations": "fixed",
+      "title": "Pine Taiwan Nested Args 5 auto",
+      "rows": 12
+    },
+    {
+      "id": "v5-dynamic",
+      "version": 5,
+      "mode": "dynamic",
+      "readbackFNV": "f4b79dae",
+      "observedAt": "2026-11-25T15:58:26.782Z",
+      "observations": "dynamic",
+      "title": "Pine Taiwan Nested Args 5 dynamic",
+      "rows": 12
+    },
+    {
+      "id": "v6-auto",
+      "version": 6,
+      "mode": "auto",
+      "readbackFNV": "9d7d9607",
+      "observedAt": "2026-11-25T16:01:23.473Z",
+      "observations": "dynamic",
+      "title": "Pine Taiwan Nested Args 6 auto",
+      "rows": 12
+    },
+    {
+      "id": "v6-static",
+      "version": 6,
+      "mode": "static",
+      "readbackFNV": "222d4dfd",
+      "observedAt": "2026-11-25T16:01:47.680Z",
+      "observations": "fixed",
+      "title": "Pine Taiwan Nested Args 6 static",
+      "rows": 12
+    },
+    {
+      "id": "v4-lexical",
+      "version": 4,
+      "mode": "lexical",
+      "readbackFNV": "973f16dc",
+      "observedAt": "2026-11-25T16:11:45.233Z",
+      "observations": "lexical",
+      "title": "Pine Taiwan Nested Args 4 lexical",
+      "rows": 12
+    }
+  ]
+}

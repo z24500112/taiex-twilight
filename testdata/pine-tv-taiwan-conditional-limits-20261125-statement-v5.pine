@@ -1,0 +1,12 @@
+//@version=5
+indicator("Taiwan branch statement 5", calc_bars_count=16)
+emit(flag) =>
+    string result = ""
+    if flag
+        log.info("TWCOND~branch")
+    else
+        result := "written"
+    str.length(result)
+value = emit(close > open)
+log.info("TWCOND~" + str.tostring(time) + "~" + str.tostring(open, "#.################") + "~" + str.tostring(close, "#.################") + "~" + str.tostring(value))
+plot(value, "Conditional length")

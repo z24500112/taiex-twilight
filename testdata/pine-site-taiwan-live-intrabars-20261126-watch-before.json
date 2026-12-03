@@ -1,0 +1,64 @@
+{
+  "before": 1795654910213,
+  "after": 1795654922622,
+  "unchangedParent": {
+    "time": 1795654800000,
+    "closeTime": 1795655100000,
+    "open": 2150,
+    "high": 2150,
+    "low": 2150,
+    "close": 2150,
+    "volume": null,
+    "forming": true,
+    "missing": true,
+    "gapBefore": false
+  },
+  "expectedPeer": [
+    [
+      {
+        "time": 1795654860000,
+        "closeTime": 1795654920000,
+        "open": 209.5,
+        "high": 209.5,
+        "low": 209.5,
+        "close": 209.5,
+        "volume": null,
+        "forming": true,
+        "missing": true,
+        "gapBefore": false
+      }
+    ],
+    [
+      {
+        "time": 1795654860000,
+        "closeTime": 1795654920000,
+        "open": 209.5,
+        "high": 209.5,
+        "low": 209,
+        "close": 209,
+        "volume": null,
+        "forming": false,
+        "missing": true,
+        "gapBefore": false
+      }
+    ]
+  ],
+  "observedPeer": [
+    [
+      {
+        "time": 1795654860000,
+        "closeTime": 1795654920000,
+        "open": 209.5,
+        "high": 209.5,
+        "low": 209.5,
+        "close": 209.5,
+        "volume": null
+      }
+    ],
+    []
+  ],
+  "chartUpdates": 1,
+  "notifications": 0,
+  "errors": [],
+  "matched": false
+}

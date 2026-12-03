@@ -1,0 +1,14 @@
+//@version=2
+study("Pine Taiwan RSI Ratios 2", overlay=false, precision=12)
+ready = year >= 2020
+a = ready ? (dayofmonth % 5) * 1.0 : na
+b = ready ? (month % 7) * 1.0 : na
+c = ready ? (dayofmonth % 5) - 2.0 : na
+d = ready ? (month % 7) - 3.0 : na
+seriesLength = dayofmonth % 5 + 3
+lengthInput = input(5, title="RSI length")
+plot(rsi(a, b), title="TRS_RATIO_FLOAT")
+plot(rsi(c, d), title="TRS_RATIO_SIGNED")
+plot(rsi(a, 3.0), title="TRS_RATIO_LITERAL")
+plot(rsi(a, seriesLength), title="TRS_RATIO_INT_SERIES")
+plot(rsi(a, lengthInput), title="TRS_RSI_INPUT")

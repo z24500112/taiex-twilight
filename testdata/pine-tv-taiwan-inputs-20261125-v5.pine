@@ -1,0 +1,33 @@
+//@version=5
+indicator("Pine Taiwan Parameter Tape 5", precision=10)
+enum ReviewMode
+    spread = "Spread"
+    peer = "Reference"
+n = input.int(3, "Length", minval=1, maxval=9, step=2)
+scale = input.float(1.25, "Multiplier", minval=0.25, maxval=4, step=0.25)
+enabled = input.bool(true, "Enable")
+trigger = input.price(2325.0, "Trigger price")
+start = input.time(timestamp("02 Nov 2026 09:00 +0800"), "Start time")
+source = input.source(close, "Main source")
+frame = input.timeframe("M", "Reference timeframe", options=["W", "M"])
+symbol = input.symbol("TPEX:6488", "Reference symbol")
+sessionText = input.session("0900-1330", "Session")
+rule = input.string("ema", "Rule", options=["ema", "sma"])
+memo = input.text_area("TW review", "Memo")
+accent = input.color(color.rgb(23, 150, 240, 20), "Accent")
+mode = input.enum(ReviewMode.spread, "Mode")
+bias = input(2, "Bias")
+emaValue = ta.ema(source, n)
+smaValue = ta.sma(source, n)
+[rt, rtc, ro, rh, rl, rc, rv, rs, ra] = request.security(symbol, frame, [time, time_close, open, high, low, close, volume, source, ta.sma(source, n)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+sessionStart = time(timeframe.period, sessionText)
+selected = rule == "sma" ? smaValue : emaValue
+signal = enabled and time >= start ? (mode == ReviewMode.spread ? selected * scale - trigger + bias : ra + bias) : na
+plot(signal, "Signal", color=accent)
+f(x) => na(x) ? "NaN" : str.tostring(x, "#.##########")
+if time >= timestamp("27 Oct 2026 09:00 +0800") and time <= timestamp("11 Nov 2026 09:00 +0800")
+    chart = f(time)+","+f(time_close)+","+f(open)+","+f(high)+","+f(low)+","+f(close)+","+f(volume)
+    ref = f(rt)+","+f(rtc)+","+f(ro)+","+f(rh)+","+f(rl)+","+f(rc)+","+f(rv)+","+f(rs)+","+f(ra)
+    vals = f(n)+","+f(scale)+","+(enabled ? "1" : "0")+","+f(trigger)+","+f(start)+","+f(source)+","+f(sessionStart)+","+f(emaValue)+","+f(smaValue)+","+f(selected)+","+f(signal)+","+f(color.r(accent))+","+f(color.g(accent))+","+f(color.b(accent))+","+f(color.t(accent))+","+f(bias)
+    labels = frame+","+symbol+","+sessionText+","+rule+","+str.replace_all(memo, "\n", "~")+","+str.tostring(mode)
+    log.info("TWIN|"+chart+"|"+ref+"|"+vals+"|"+labels)

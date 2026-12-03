@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW seconds mixed v6", precision=0, calc_bars_count=12)
+int phase = bar_index % 5
+int seconds = phase == 0 ? 60 : phase == 1 ? 0 : phase == 2 ? -1 : phase == 3 ? -2147483647 : int(na)
+string tf = timeframe.from_seconds(seconds)
+plot(phase, "Phase")
+plot(seconds, "Input seconds")
+plot(na(tf) ? 1 : 0, "Missing string")
+plot(tf == "" ? 1 : 0, "Empty string")
+plot(tf == "1S" ? 1 : 0, "One second")
+plot(tf == "1" ? 1 : 0, "One minute")
+plot(tf == "1D" ? 1 : 0, "One day")
+plot(volume, "Shares")

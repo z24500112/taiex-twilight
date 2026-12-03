@@ -1,0 +1,28 @@
+//@version=6
+indicator("Pine Taiwan EPS clocks", precision=10)
+n(float x) => str.tostring(x, "0.##########")
+gO = request.earnings("TPEX:6488", earnings.actual, barmerge.gaps_on, barmerge.lookahead_on)
+gC = request.earnings("TPEX:6488", earnings.actual, barmerge.gaps_on, barmerge.lookahead_off)
+hO = request.earnings("TWSE_DLY:2317", earnings.actual, barmerge.gaps_on, barmerge.lookahead_on)
+hC = request.earnings("TWSE_DLY:2317", earnings.actual, barmerge.gaps_on, barmerge.lookahead_off)
+[s5, e5, g15, g25, h15, h25] = request.security_lower_tf(syminfo.tickerid, "5", [time, time_close, gO, gC, hO, hC], calc_bars_count=100000)
+[s15, e15, g115, g215, h115, h215] = request.security_lower_tf(syminfo.tickerid, "15", [time, time_close, gO, gC, hO, hC], calc_bars_count=100000)
+emit(int w, array<int> s, array<int> e, array<float> a, array<float> b, array<float> c, array<float> d) =>
+    if array.size(s) > 0 and (not na(array.max(a)) or not na(array.max(b)) or not na(array.max(c)) or not na(array.max(d)))
+        for i = 0 to array.size(s) - 1
+            if not na(array.get(a, i)) or not na(array.get(b, i)) or not na(array.get(c, i)) or not na(array.get(d, i))
+                log.info("TWEPS|" + str.tostring(array.get(s, i)) + "," + str.tostring(array.get(e, i)) + "|" + n(array.get(a, i)) + "," + n(array.get(b, i)) + "," + n(array.get(c, i)) + "," + n(array.get(d, i)) + "|" + str.tostring(w))
+var bool b5 = false
+var bool b15 = false
+if barstate.ishistory
+    if not b5 and array.size(s5)>0
+        b5 := true
+        log.info("TWEBOUND|5|" + str.tostring(array.first(s5)))
+    if not b15 and array.size(s15)>0
+        b15 := true
+        log.info("TWEBOUND|15|" + str.tostring(array.first(s15)))
+    if time >= timestamp("Etc/UTC", 2024, 2, 20, 0, 0)
+        emit(5,s5,e5,g15,g25,h15,h25)
+        emit(15,s15,e15,g115,g215,h115,h215)
+if barstate.islastconfirmedhistory
+    log.info("TWEMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

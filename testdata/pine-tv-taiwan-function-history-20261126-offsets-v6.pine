@@ -1,0 +1,35 @@
+//@version=6
+indicator("Pine Taiwan Function Offsets 6", precision=2)
+twPrior2(src) => src[2]
+twLocal2(src) =>
+    current = src * 2.0
+    current[2]
+delta = close - open
+twOuter2() => delta[2]
+twOuterOffset(back) => delta[back]
+twOuterGuard(take) => take ? delta[2] : na
+twNestedOuter(take) => take ? twOuter2() : na
+active = time >= 1756429200000
+pick = active and dayofmonth % 3 != 0
+back = 1 + dayofmonth % 3
+plot(pick ? twPrior2(delta) : na, "HEArg2")
+plot(pick ? twLocal2(delta) : na, "HELocal2")
+plot(pick ? twOuter2() : na, "HEOuter2")
+plot(pick ? twOuterOffset(back) : na, "HEOuterN")
+plot(twOuterGuard(pick), "HEOuterGuard")
+plot(twNestedOuter(pick), "HENestedOuter")
+forcedArg = if pick
+    twPrior2(delta)
+else
+    -99999.0
+forcedLocal = if pick
+    twLocal2(delta)
+else
+    -99999.0
+forcedOuter = if pick
+    twOuter2()
+else
+    -99999.0
+plot(forcedArg, "HEIfArg")
+plot(forcedLocal, "HEIfLocal")
+plot(forcedOuter, "HEIfOuter")

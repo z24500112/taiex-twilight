@@ -1,0 +1,10 @@
+//@version=6
+indicator("TW v6 minute limit input", overlay=false, calc_bars_count=13, precision=0)
+r = request.security_lower_tf("TWSE:2330", "1", time, calc_bars_count=input.int(5))
+plot(bar_index, "ML Ordinal")
+plot(time, "ML Main time")
+plot(time_close, "ML Main close time")
+plot(volume, "ML Main shares")
+plot(r.size(), "ML Count")
+plot(r.size() > 0 ? r.first() : na, "ML First")
+plot(r.size() > 0 ? r.last() : na, "ML Last")

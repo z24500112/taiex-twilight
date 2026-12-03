@@ -1,0 +1,13 @@
+//@version=6
+import TradingView/ta/14 as tv
+indicator("TW ta 14 daily readout", precision=8, calc_bars_count=64)
+plot(time_close, "T14 End")
+plot(bar_index, "T14 Index")
+plot(volume, "T14 InputVolume")
+plot(tv.ema2(close, bar_index % 2 == 0 ? 3 : 5), "T14 DynamicEMA")
+[hi, lo, mid] = tv.donchian(4)
+plot(mid, "T14 Mid")
+[vol, avg, ratio] = tv.relativeVolume(3, "1W", true, false)
+plot(vol, "T14 WeeklyVolume")
+plot(avg, "T14 Average")
+plot(ratio, "T14 Ratio")

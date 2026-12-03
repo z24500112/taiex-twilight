@@ -1,0 +1,589 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "through": "2026-12-02",
+  "calcBarsCount": 24,
+  "sources": [
+    "FUND:TWSE;2317;TOTAL_EQUITY_FH",
+    "FUND:TPEX;6488;CURRENT_RATIO_FH"
+  ],
+  "requestedTimeframe": "1D",
+  "source": {
+    "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+    "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-filed-source-20261203-logs.json.gz",
+    "sha256": "6f938cb68a7be73b1174f4846b94993aa2060bf6272afa9103b23e30f791ab1a"
+  },
+  "captures": [
+    {
+      "file": "pine-logs-TW v6 filed source window.csv",
+      "timeframe": "1D",
+      "rows": 48,
+      "bars": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T18:50:50.118Z",
+      "csv_sha256": "5c6a6a63a90ec0ad413954052859e07e87bdf7b9859b3c3252669d9ba688e63f"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (1).csv",
+      "timeframe": "1W",
+      "rows": 48,
+      "bars": 24,
+      "first": 1782090000000,
+      "last": 1796000400000,
+      "downloaded": "2026-12-02T18:51:03.145Z",
+      "csv_sha256": "d399c8a39101423d55cf659a35cf71c5dcdd9ee8dc08070ddbbe62f7949e70a1"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (2).csv",
+      "timeframe": "1M",
+      "rows": 48,
+      "bars": 24,
+      "first": 1735779600000,
+      "last": 1796086800000,
+      "downloaded": "2026-12-02T18:51:04.571Z",
+      "csv_sha256": "faa25469dbf3adbf7a84091428f0d7dfc40e7d506c70dc5430cc63c138c32e46"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (3).csv",
+      "timeframe": "1",
+      "rows": 48,
+      "bars": 24,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "downloaded": "2026-12-02T18:51:09.176Z",
+      "csv_sha256": "b60084eacde17d784bf5edf5ca191cba417290f91f1a756dbe2079f7f0151708"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (4).csv",
+      "timeframe": "5",
+      "rows": 48,
+      "bars": 24,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T18:51:10.557Z",
+      "csv_sha256": "9e6f3801a780b32c966225f2c4b4dde8b0baaff71b2e37ca624791b48db98269"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (5).csv",
+      "timeframe": "10",
+      "rows": 48,
+      "bars": 24,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T18:51:11.850Z",
+      "csv_sha256": "3165aeb218e219b733d538181749bf66413af4f90a5aba22ed9c7bdfc76ed3db"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (6).csv",
+      "timeframe": "15",
+      "rows": 48,
+      "bars": 24,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "downloaded": "2026-12-02T18:51:12.985Z",
+      "csv_sha256": "ceb2d44b4794d96d215bd56a6b3e08d4a0f7c369ff7f73c1c28f38ebb3009400"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (7).csv",
+      "timeframe": "30",
+      "rows": 48,
+      "bars": 24,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T18:51:14.274Z",
+      "csv_sha256": "6faede8f1a8a44ad689cf44bfd19c1d14c851db98442f2c019b1e68e5e4a58a8"
+    },
+    {
+      "file": "pine-logs-TW v6 filed source window (8).csv",
+      "timeframe": "60",
+      "rows": 48,
+      "bars": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T18:51:15.548Z",
+      "csv_sha256": "38a1b8064cc41542a9c5fe2522149d8b77ff83d26bf0e55bde41c735c77d22e3"
+    }
+  ],
+  "hostInputComparison": {
+    "basis": "closed main-chart OHLCV and bar times",
+    "verificationStart": "2021-01-01",
+    "through": "2026-12-02",
+    "siteMarkets": {
+      "file": "pine-site-taiwan-half-year-balances-20261202-markets.json.gz",
+      "sha256": "b4b312ac75ebfabe7b30dbdf4a91aae480ae7954e17f6aa9036d53035e02c171",
+      "response_sha256": "3dadbfdd356b56550d70c82c9f56332cd9a3f400619658cb8f478f94cf6c46b2"
+    },
+    "otherSiteInputs": {
+      "file": "pine-tv-taiwan-table-cells-20261202.json",
+      "sha256": "a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1"
+    },
+    "results": [
+      {
+        "timeframe": "1D",
+        "firstSiteTime": 1627866000000,
+        "matchedClosedBarTimes": [
+          1793322000000,
+          1793581200000,
+          1793667600000,
+          1793754000000,
+          1793840400000,
+          1793926800000,
+          1794186000000,
+          1794272400000,
+          1794358800000,
+          1794445200000,
+          1794531600000,
+          1794790800000,
+          1794877200000,
+          1794963600000,
+          1795050000000,
+          1795136400000,
+          1795395600000,
+          1795482000000,
+          1795568400000,
+          1795654800000,
+          1795741200000,
+          1796000400000,
+          1796086800000,
+          1796173200000
+        ],
+        "excluded": []
+      },
+      {
+        "timeframe": "1W",
+        "firstSiteTime": 1627866000000,
+        "matchedClosedBarTimes": [
+          1782090000000,
+          1782694800000,
+          1783299600000,
+          1783904400000,
+          1784509200000,
+          1785114000000,
+          1785718800000,
+          1786323600000,
+          1786928400000,
+          1787533200000,
+          1788138000000,
+          1788742800000,
+          1789347600000,
+          1789952400000,
+          1790643600000,
+          1791162000000,
+          1791766800000,
+          1792371600000,
+          1793062800000,
+          1793581200000,
+          1794186000000,
+          1794790800000,
+          1795395600000
+        ],
+        "excluded": [
+          {
+            "time": 1796000400000,
+            "reason": "unclosed bar at export"
+          }
+        ]
+      },
+      {
+        "timeframe": "1M",
+        "firstSiteTime": 1627866000000,
+        "matchedClosedBarTimes": [
+          1735779600000,
+          1738544400000,
+          1740963600000,
+          1743469200000,
+          1746147600000,
+          1748826000000,
+          1751331600000,
+          1754010000000,
+          1756688400000,
+          1759280400000,
+          1762131600000,
+          1764550800000,
+          1767315600000,
+          1769994000000,
+          1772413200000,
+          1775005200000,
+          1777856400000,
+          1780275600000,
+          1782867600000,
+          1785718800000,
+          1788224400000,
+          1790816400000,
+          1793581200000
+        ],
+        "excluded": [
+          {
+            "time": 1796086800000,
+            "reason": "unclosed bar at export"
+          }
+        ]
+      },
+      {
+        "timeframe": "1",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1796188140000,
+          1796188200000,
+          1796188260000,
+          1796188320000,
+          1796188380000,
+          1796188440000,
+          1796188500000,
+          1796188560000,
+          1796188620000,
+          1796188680000,
+          1796188740000,
+          1796188800000,
+          1796188860000,
+          1796188920000,
+          1796188980000,
+          1796189040000
+        ],
+        "excluded": [
+          {
+            "time": 1796187660000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187720000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "close"
+            ]
+          },
+          {
+            "time": 1796187780000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187840000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187900000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187960000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796188020000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796188080000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          }
+        ]
+      },
+      {
+        "timeframe": "5",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1796182500000,
+          1796182800000,
+          1796183100000,
+          1796183400000,
+          1796183700000,
+          1796184000000,
+          1796184300000,
+          1796184600000,
+          1796184900000,
+          1796185200000,
+          1796185500000,
+          1796185800000,
+          1796186100000,
+          1796186400000,
+          1796186700000,
+          1796187000000,
+          1796187300000,
+          1796188200000,
+          1796188500000,
+          1796188800000
+        ],
+        "excluded": [
+          {
+            "time": 1796181900000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796182200000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187600000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796187900000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          }
+        ]
+      },
+      {
+        "timeframe": "10",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1796175000000,
+          1796175600000,
+          1796176200000,
+          1796176800000,
+          1796177400000,
+          1796178000000,
+          1796178600000,
+          1796179200000,
+          1796179800000,
+          1796180400000,
+          1796181000000,
+          1796182800000,
+          1796183400000,
+          1796184000000,
+          1796184600000,
+          1796185200000,
+          1796185800000,
+          1796186400000,
+          1796187000000,
+          1796187600000,
+          1796188200000,
+          1796188800000
+        ],
+        "excluded": [
+          {
+            "time": 1796181600000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796182200000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          }
+        ]
+      },
+      {
+        "timeframe": "15",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1796097600000,
+          1796098500000,
+          1796099400000,
+          1796100300000,
+          1796101200000,
+          1796102100000,
+          1796173200000,
+          1796174100000,
+          1796175000000,
+          1796175900000,
+          1796176800000,
+          1796177700000,
+          1796178600000,
+          1796179500000,
+          1796180400000,
+          1796183100000,
+          1796184000000,
+          1796184900000,
+          1796185800000,
+          1796186700000,
+          1796187600000,
+          1796188500000
+        ],
+        "excluded": [
+          {
+            "time": 1796181300000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796182200000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          }
+        ]
+      },
+      {
+        "timeframe": "30",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1796005800000,
+          1796007600000,
+          1796011200000,
+          1796013000000,
+          1796014800000,
+          1796086800000,
+          1796088600000,
+          1796090400000,
+          1796095800000,
+          1796097600000,
+          1796099400000,
+          1796101200000,
+          1796173200000,
+          1796175000000,
+          1796176800000,
+          1796178600000,
+          1796184000000,
+          1796185800000,
+          1796187600000
+        ],
+        "excluded": [
+          {
+            "time": 1796009400000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796092200000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796094000000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796180400000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          },
+          {
+            "time": 1796182200000,
+            "reason": "different site input",
+            "fields": [
+              "open",
+              "volume"
+            ]
+          }
+        ]
+      },
+      {
+        "timeframe": "60",
+        "firstSiteTime": 1795395600000,
+        "matchedClosedBarTimes": [
+          1795658400000,
+          1795662000000,
+          1795665600000,
+          1795669200000,
+          1795741200000,
+          1795744800000,
+          1795748400000,
+          1795752000000,
+          1795755600000,
+          1796004000000,
+          1796011200000,
+          1796014800000,
+          1796086800000,
+          1796097600000,
+          1796101200000,
+          1796173200000,
+          1796176800000,
+          1796180400000,
+          1796184000000,
+          1796187600000
+        ],
+        "excluded": [
+          {
+            "time": 1796000400000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796007600000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796090400000,
+            "reason": "different site input",
+            "fields": [
+              "close",
+              "volume"
+            ]
+          },
+          {
+            "time": 1796094000000,
+            "reason": "different site input",
+            "fields": [
+              "volume"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "captured": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "chartType": "standard candles",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "styleSource": "Selected option in each plot type selector, TradingView indicator settings, Style tab",
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v1.pine",
+      "source_sha256": "46808a0274ec2a951b7136ebd41a8f4971defe9199c2e6eb113dd4f7a9540454",
+      "original": "TWSE_DLY_2330, 1D (477).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v1.csv.gz",
+      "packed_sha256": "f48bf21883c52b67e44fba85d1c605ac2dbe15e515d19177b0035a78fb5c4d7e",
+      "csv_sha256": "e3f25c8360f2ba829ad49df31d71ae3a59800700fe4ddcb2c16e1f28d2415759",
+      "columns": [
+        "line",
+        "linebr",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v2.pine",
+      "source_sha256": "915135c840cd20ee3c708768395adbab103806839acc5e2f5b44cbbed8b63e7a",
+      "original": "TWSE_DLY_2330, 1D (476).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v2.csv.gz",
+      "packed_sha256": "f48bf21883c52b67e44fba85d1c605ac2dbe15e515d19177b0035a78fb5c4d7e",
+      "csv_sha256": "e3f25c8360f2ba829ad49df31d71ae3a59800700fe4ddcb2c16e1f28d2415759",
+      "columns": [
+        "line",
+        "linebr",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v3.pine",
+      "source_sha256": "1edbfdf3fd614220e2a3de2b1cdb798772cb71afb61e1f7b4c57b96d34574c44",
+      "original": "TWSE_DLY_2330, 1D (475).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v3.csv.gz",
+      "packed_sha256": "f74923c3406eacfa73288e2bf779b9ebd95d060eb0a8362542cb60bb2829794b",
+      "csv_sha256": "26dea5fc55eff22f45c6475e889c0f9d53d379a73987dd0086166eb1aba4f900",
+      "columns": [
+        "line",
+        "linebr",
+        "stepline",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Step line",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v4.pine",
+      "source_sha256": "a1a115e1d158d61c0b77f972b6489e8dbb057e6a36623eb5a0e1e37ff4903653",
+      "original": "TWSE_DLY_2330, 1D (474).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v4.csv.gz",
+      "packed_sha256": "f74923c3406eacfa73288e2bf779b9ebd95d060eb0a8362542cb60bb2829794b",
+      "csv_sha256": "26dea5fc55eff22f45c6475e889c0f9d53d379a73987dd0086166eb1aba4f900",
+      "columns": [
+        "line",
+        "linebr",
+        "stepline",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Step line",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v5.pine",
+      "source_sha256": "4047d67f9917b45c49a8727774549b04ace58b1cff9f4253ac98369dc8c80195",
+      "original": "TWSE_DLY_2330, 1D (473).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v5.csv.gz",
+      "packed_sha256": "e208668a0e5bd87cf4b0712b70a4754e3fb6307ca8faf69c1b9608fb345d1ecb",
+      "csv_sha256": "9d40fa794be1da82c8f5ef2b51a6eef02f6cd671977d3e74c31aaf92acec3c69",
+      "columns": [
+        "line",
+        "linebr",
+        "stepline",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross",
+        "stepline_diamond",
+        "steplinebr"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Step line",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross",
+        "Step line with diamonds",
+        "Step line with breaks"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v6.pine",
+      "source_sha256": "7dc54edba31a6256638f270cc232be7fbfaf661409035348167c5807fb4cb014",
+      "original": "TWSE_DLY_2330, 1D (472).csv",
+      "file": "pine-tv-taiwan-plot-styles-20261127-v6.csv.gz",
+      "packed_sha256": "a2967744c9ec66e80652289836b53b1ff8344bcc4d81d33f9f4b5193ff92f0b7",
+      "csv_sha256": "9a1dfad7762f40bdf7a23b0b4b91867ab3206d083e663b87bdcf9139758c3052",
+      "columns": [
+        "line",
+        "linebr",
+        "stepline",
+        "area",
+        "areabr",
+        "columns",
+        "histogram",
+        "circles",
+        "cross",
+        "stepline_diamond",
+        "steplinebr"
+      ],
+      "selected": [
+        "Line",
+        "Line with breaks",
+        "Step line",
+        "Area",
+        "Area with breaks",
+        "Columns",
+        "Histogram",
+        "Circles",
+        "Cross",
+        "Step line with diamonds",
+        "Step line with breaks"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-plot-styles-20261127-unavailable-v2.pine",
+      "source_sha256": "8ba878b821d48920d840200f86096273622aca99d4269adee14dc66ab071e536",
+      "line": 6,
+      "column": 1,
+      "message": "Undeclared identifier `stepline`"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-plot-styles-20261127-unavailable-v4.pine",
+      "source_sha256": "cc206c61a9c65f9cc3376fcfdfd8d65b3ce78a039514bd10b57a3b23c2c0faa0",
+      "line": 13,
+      "column": 1,
+      "message": "Undeclared identifier 'plot.style_stepline_diamond';"
+    }
+  ]
+}

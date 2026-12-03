@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 timestamp preEpoch", precision=0, calc_bars_count=2)
+var int first = time
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(first, "First chart open")
+plot(timestamp("31 Dec 1969 23:59:59 +0000"), "Probe preEpoch")

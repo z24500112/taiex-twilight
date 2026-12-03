@@ -1,0 +1,2046 @@
+{
+  "fixture": "pine-tv-taiwan-mixed-oca-20261127.json",
+  "fixture_sha256": "f8630900e503784d15198be3f8483b555ef6a33c29d9c49930acc819f938e475",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v1.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v2.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v3.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v4.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v5.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v6.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "orders",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "position_size",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "openprofit"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "position_size": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "opentrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "closedtrades": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "netprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "openprofit": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true,
+        "trades": {
+          "count": 5,
+          "checks": {
+            "trades.count": {
+              "compared": 1,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795654800000
+            },
+            "trades.side": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.open": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.qty": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.entryPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitDate": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitId": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.exitPrice": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.pnl": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.commission": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            },
+            "trades.duration": {
+              "compared": 5,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1
+            }
+          },
+          "totals": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

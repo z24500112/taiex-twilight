@@ -1,0 +1,120 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "official": {
+    "file": "pine-official-taiwan-block-day-20261127.json.gz",
+    "sha256": "12739d381bc6adf901022be704113d4c58a00ddb03ea2eea416d16887c42031a"
+  },
+  "previous": {
+    "file": "pine-tv-taiwan-nested-ticker-20261127.json",
+    "sha256": "68bae0b72e39fbc675712f73027fc6c6f1c5887b954378fb4892d0b927db1349"
+  },
+  "symbols": [
+    "TWSE_DLY:2330",
+    "TWSE:2317",
+    "TWSE:2059",
+    "TPEX:6488",
+    "TPEX:5274",
+    "TPEX:5347",
+    "TPEX:6223",
+    "TPEX:6664"
+  ],
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-nested-repeat-2330.csv.gz",
+      "sha256": "2f6a8d351c5bf1553fcedf775c72dafaf3de5e66eb56e6ed810bb5a80f7d53f9",
+      "original": "TWSE_DLY_2330, 1D (521).csv",
+      "csv_sha256": "1f57f08bad43972a1ec4bfbb817675c2292c768becbf83a214c479f1df691ef3",
+      "source": {
+        "file": "pine-tv-taiwan-nested-ticker-20261127-v6.pine",
+        "sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21"
+      },
+      "chart": "TWSE_DLY:2330",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-nested-repeat-6488.csv.gz",
+      "sha256": "77dbd51c6dd2b2cf5c8c429b1870c7ee3f73ec144371c03dc035dd720bc54c60",
+      "original": "TPEX_6488, 1D (1).csv",
+      "csv_sha256": "5c1887c5e26480a886182a50407087514405bb6023e1d8f4ec40190307281253",
+      "source": {
+        "file": "pine-tv-taiwan-nested-ticker-20261127-v6.pine",
+        "sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21"
+      },
+      "chart": "TPEX:6488",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-eight-stocks.csv.gz",
+      "sha256": "85f34b2bf9febe48ae2bbd2fc375f5f16fadcf50b8994997d510a3d7a09d2f44",
+      "original": "TWSE_DLY_2330, 1D (522).csv",
+      "csv_sha256": "8c67fe297c33acb3b590645a6ebd391ff347035957fe092b8cbc5e1ed70f5604",
+      "source": {
+        "file": "pine-tv-taiwan-exchange-volume-20261127-v6.pine",
+        "sha256": "f3b48a882bd4aa6881974d62214d25d63b5e8aeda26a4e22fa4def9789ca7260"
+      },
+      "chart": "TWSE_DLY:2330",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "beforeAdjustment": {
+    "file": "pine-site-taiwan-exchange-volume-20261127-before-adjustment.json.gz",
+    "sha256": "87c18924fa25cee8faf2ea056957f8ffe010e08f5b6989d3a0ca158ec94d4df8"
+  },
+  "corporateActions": {
+    "file": "pine-official-taiwan-actions-20261124.json.gz",
+    "sha256": "92120aa28972b6369a064339e9e41a5f5a1dc2b37486087f3f77aef4d6d41f13"
+  },
+  "priceTerms": {
+    "file": "pine_share_dividends.json",
+    "sha256": "63a3b67c462a35f041462eea298aaeb462180506b5d05c46a2979f345227e180"
+  },
+  "exchangeDays": {
+    "file": "pine_exchange_block_days.json.gz",
+    "sha256": "0faabad297bb762db7f2dc3fd91881962efaacbeccd77a6a6cb6dfd007d7382d"
+  },
+  "splits": {
+    "file": "pine-tv-taiwan-exchange-volume-20261127-splits-v6.csv.gz",
+    "sha256": "2a86b553fe6b78ef42fb3317b55171810b65f665934d70409294e5c60ad49705",
+    "csv_sha256": "78610b995b49c0b767c11799c0680552298758991fc5b60051c49121602e30b7",
+    "original": "TWSE_DLY_2330, 1D (523).csv",
+    "source": {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-splits-v6.pine",
+      "sha256": "dd2f82cf37dd58373f6615ad0911dea63a4ade9e25bd0718379b223a9606b6e6"
+    },
+    "exchange2022": {
+      "file": "pine-official-tpex-5274-202206.json.gz",
+      "sha256": "f71b097b579b13bc634732171e987672ac0a4d59288c8db9a3179168b75468b6"
+    },
+    "chart": "TWSE_DLY:2330",
+    "columns": [
+      "5274 numerator event",
+      "5274 denominator event",
+      "5274 last numerator",
+      "5274 last denominator",
+      "5274 last event time"
+    ],
+    "site": {
+      "file": "pine-site-taiwan-exchange-volume-20261127-splits.json.gz",
+      "sha256": "93a633f54cff8838e615450e672a31a4e28426f0b443b59d0d609fee8a3f747a"
+    }
+  }
+}

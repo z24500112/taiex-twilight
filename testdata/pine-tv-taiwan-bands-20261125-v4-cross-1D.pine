@@ -1,0 +1,23 @@
+//@version=4
+study("Pine Taiwan Weekly Bands 4", overlay=false, precision=12)
+weeklyValues() =>
+    src = time >= 1756656000000 and dayofmonth % 7 != 2 ? close : na
+    [mid, top, bottom] = bb(src, 5, 2.0)
+    [mom, sig, hist] = macd(src, 3, 7, 4)
+    [time, close, mid, top, bottom, mom, sig]
+[denseWOPEN, denseWCLOSE, denseBASIS, denseUPPER, denseLOWER, denseMACD, denseSIGNAL] = security(syminfo.tickerid, "W", weeklyValues(), barmerge.gaps_off, barmerge.lookahead_off)
+plot(denseWOPEN, title="TCB_DENSE_WOPEN")
+plot(denseWCLOSE, title="TCB_DENSE_WCLOSE")
+plot(denseBASIS, title="TCB_DENSE_BASIS")
+plot(denseUPPER, title="TCB_DENSE_UPPER")
+plot(denseLOWER, title="TCB_DENSE_LOWER")
+plot(denseMACD, title="TCB_DENSE_MACD")
+plot(denseSIGNAL, title="TCB_DENSE_SIGNAL")
+[gapWOPEN, gapWCLOSE, gapBASIS, gapUPPER, gapLOWER, gapMACD, gapSIGNAL] = security(syminfo.tickerid, "W", weeklyValues(), barmerge.gaps_on, barmerge.lookahead_off)
+plot(gapWOPEN, title="TCB_GAP_WOPEN")
+plot(gapWCLOSE, title="TCB_GAP_WCLOSE")
+plot(gapBASIS, title="TCB_GAP_BASIS")
+plot(gapUPPER, title="TCB_GAP_UPPER")
+plot(gapLOWER, title="TCB_GAP_LOWER")
+plot(gapMACD, title="TCB_GAP_MACD")
+plot(gapSIGNAL, title="TCB_GAP_SIGNAL")

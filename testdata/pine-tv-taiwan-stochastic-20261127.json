@@ -1,0 +1,203 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "warmup": {
+    "count": 12,
+    "volume": "DP6_volume",
+    "end": "DP6_close_time",
+    "capture": {
+      "file": "pine-tv-taiwan-dividend-precision-20261126-1D.csv.gz",
+      "csv_sha256": "c6f19c9ec2ccc85f476b03612484e386f77e0ec0cef9c59268ae22195515c2ca",
+      "packed_sha256": "f6bea58a38ddeae57b70aa72129116afa15358920f4f181e839e03aa54f6eb90",
+      "columns": ["DP6_event","DP6_carry","DP6_fraction","DP6_volume","DP6_close_time","DP5_event","DP5_carry","DP5_fraction","DP5_volume","DP5_close_time","DP4_event","DP4_carry","DP4_fraction","DP4_volume","DP4_close_time"],
+      "rows": 445,
+      "first": 1738544400000,
+      "last": 1795654800000
+    }
+  },
+  "instrumentReference": {
+    "symbol": "2330",
+    "kind": "stock",
+    "market": "twse",
+    "date": "2026-11-26",
+    "officialReference": 2150,
+    "priorClose": 2150
+  },
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "clock": {
+    "capture": {
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.csv.gz",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    "columns": [
+      "Plot"
+    ],
+    "end": "End",
+    "volume": "Shares"
+  },
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-stochastic-20261127-v1.pine",
+      "source_sha256": "1b8c639003b3e34d6ca10e22d5745113da8c28fe4faf5a31ff3b9ffa0b54e35b",
+      "original": "TWSE_DLY_2330, 1D (374).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v1.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-stochastic-20261127-v2.pine",
+      "source_sha256": "f1585b00e4d8007709d34980e4eb60d82030183ebf716aa0ebd25c9613c1b653",
+      "original": "TWSE_DLY_2330, 1D (375).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v2.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-stochastic-20261127-v3.pine",
+      "source_sha256": "7ca3600974bbd853c4144cebd30bcfd252b03677ffde44aafa57dac51d4fc2bd",
+      "original": "TWSE_DLY_2330, 1D (376).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v3.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-stochastic-20261127-v4.pine",
+      "source_sha256": "a93acd239ee1aafb0ea587d008b7d0c55b534a64f8a1857b159529f94439694a",
+      "original": "TWSE_DLY_2330, 1D (377).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v4.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-stochastic-20261127-v5.pine",
+      "source_sha256": "62781237cb3392b3a841efffb43517835727cd69f39e15dbd0d28670979760dc",
+      "original": "TWSE_DLY_2330, 1D (378).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v5.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-stochastic-20261127-v6.pine",
+      "source_sha256": "1abad173e6cf2b230b6104c8140bc7dc571da287d367cc880ae58f156029e1e0",
+      "original": "TWSE_DLY_2330, 1D (379).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-v6.csv.gz",
+      "csv_sha256": "6f9e43e4c8893a6f8a425da5abec09bfbe9a5e752b5fb24ed6c29e160b7b604f",
+      "packed_sha256": "20004db39e5ef816a39bc4ec7c89b72f4d3254561ab7bb303dbca4d8ad28a496",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    }
+  ],
+  "inputs": {
+    "Period": 9
+  },
+  "diagnostics": []
+}

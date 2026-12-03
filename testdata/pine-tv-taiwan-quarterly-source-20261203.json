@@ -1,0 +1,233 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "hostCalcBarsCount": 24,
+  "marketState": "closed",
+  "priorHostControls": {
+    "file": "pine-tv-taiwan-filed-source-20261203.json",
+    "sha256": "9693ae0191a2c620951f426f650ef8799d13983623a28fbd2581cce25ab506d8"
+  },
+  "sources": {
+    "QH": {
+      "file": "pine-tv-taiwan-quarterly-source-20261203-history.pine",
+      "sha256": "04e7cd850f8ee3ecde6b121cd168dd05cd8c92de1a21d88223f9a7cbcdcb4eb3",
+      "editorFNV": "5f98a181"
+    },
+    "QW": {
+      "file": "pine-tv-taiwan-quarterly-source-20261203-window.pine",
+      "sha256": "323752cd8afc6cea168a07e7ac76aee1c229251dff01af1cca108ba58dc8d6f1",
+      "editorFNV": "ec11a7e1"
+    }
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-quarterly-source-20261203-logs.json.gz",
+    "sha256": "bde876502be4e4178bb1f1c013d9dca3463f8df769bd8d79aa56c4ee26df4e32"
+  },
+  "captures": [
+    {
+      "tag": "QH",
+      "timeframe": "1D",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source history.csv",
+      "rows": 38,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:35:00.686Z",
+      "csv_sha256": "95f2a8127e01cd2bf8b3b23b9c0ff558a8cbe6491269665adbf95bcc5488dec4"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1D",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window.csv",
+      "rows": 96,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:35:45.253Z",
+      "csv_sha256": "282ecfc164dddfdd7fe714d3549befe165a5045e8cba51f8d700aa0318240cf4"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1W",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (1).csv",
+      "rows": 96,
+      "first": 1782090000000,
+      "last": 1796000400000,
+      "downloaded": "2026-12-02T19:35:56.684Z",
+      "csv_sha256": "c673644d239c8ba0901dcc6b2c8ef40a7c4333a9451634ef021a4dc037ad1a52"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1M",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (2).csv",
+      "rows": 96,
+      "first": 1735779600000,
+      "last": 1796086800000,
+      "downloaded": "2026-12-02T19:35:58.756Z",
+      "csv_sha256": "28d9e1b0466306fdb8bab8a57f21eae0c1e9f1a5ef0a8f3f02c1ba8194ca1d63"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (3).csv",
+      "rows": 96,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "downloaded": "2026-12-02T19:36:04.604Z",
+      "csv_sha256": "405b38582a9ba4945b2f0e1c59cbc13d096e17ac2a3fc923e983eaa4322ac654"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "5",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (4).csv",
+      "rows": 96,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T19:36:06.700Z",
+      "csv_sha256": "d248fff57d1effc755517cd9c00981c5f1c204fdc07a2d52eace64fda523ed6a"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "10",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (5).csv",
+      "rows": 96,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T19:36:08.484Z",
+      "csv_sha256": "fd06f50b20b6d42e11fa62e952c1f62c58cfba12a897706c37ec6e35ee6afeb0"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "15",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (6).csv",
+      "rows": 96,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "downloaded": "2026-12-02T19:36:10.522Z",
+      "csv_sha256": "5d9e13e1f5cc13e3908c249245aae90645f05d982789fa79066d878261b31ef6"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "30",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (7).csv",
+      "rows": 96,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T19:36:12.555Z",
+      "csv_sha256": "2aa65dae7321095eb13483f6c833b5320eafe0b5f5adb1f29c13c49dc406ecf6"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "60",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (8).csv",
+      "rows": 96,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T19:36:14.561Z",
+      "csv_sha256": "9f68939850ddea01edd1c6c2b6873f11605df0852cceb07aa4ff54abcf660c85"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1D",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (9).csv",
+      "rows": 96,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:36:16.444Z",
+      "csv_sha256": "282ecfc164dddfdd7fe714d3549befe165a5045e8cba51f8d700aa0318240cf4"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1D",
+      "depth": 21,
+      "file": "pine-logs-TW v6 quarterly source window (10).csv",
+      "rows": 96,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:36:45.750Z",
+      "csv_sha256": "432c5ed04899e2966460adc8a9596f58c196fa9f93297a4081766cd9100712d5"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1D",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source window (11).csv",
+      "rows": 96,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:36:48.536Z",
+      "csv_sha256": "d509c62ed649a25e82c01d9f0358f4f2fa8eadb1f08a45bc1cb0771425e37cf7"
+    },
+    {
+      "tag": "QW",
+      "timeframe": "1D",
+      "depth": 19,
+      "file": "pine-logs-TW v6 quarterly source window (12).csv",
+      "rows": 96,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:36:51.173Z",
+      "csv_sha256": "282ecfc164dddfdd7fe714d3549befe165a5045e8cba51f8d700aa0318240cf4"
+    },
+    {
+      "tag": "QH",
+      "timeframe": "1D",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source history (1).csv",
+      "rows": 38,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:37:37.879Z",
+      "csv_sha256": "95f2a8127e01cd2bf8b3b23b9c0ff558a8cbe6491269665adbf95bcc5488dec4"
+    },
+    {
+      "tag": "QH",
+      "timeframe": "1W",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source history (2).csv",
+      "rows": 38,
+      "first": 1795395600000,
+      "last": 1795395600000,
+      "downloaded": "2026-12-02T19:37:52.019Z",
+      "csv_sha256": "3d932674276141431f343c60bb8fa9fd2a27cd815e17f778c883f452380f5058"
+    },
+    {
+      "tag": "QH",
+      "timeframe": "1M",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source history (3).csv",
+      "rows": 38,
+      "first": 1793581200000,
+      "last": 1793581200000,
+      "downloaded": "2026-12-02T19:37:54.160Z",
+      "csv_sha256": "ff4dbe3e81339642f5271f003ed2a7f085be8649df7184c45556585807824c94"
+    },
+    {
+      "tag": "QH",
+      "timeframe": "1D",
+      "depth": 24,
+      "file": "pine-logs-TW v6 quarterly source history (4).csv",
+      "rows": 38,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:37:56.064Z",
+      "csv_sha256": "95f2a8127e01cd2bf8b3b23b9c0ff558a8cbe6491269665adbf95bcc5488dec4"
+    }
+  ]
+}

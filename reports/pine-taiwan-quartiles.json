@@ -1,0 +1,2146 @@
+{
+  "fixture": "pine-tv-taiwan-quartiles-20261126.json",
+  "fixture_sha256": "7a967fcda474eb590d1e36d09d303490d52685cf6a8bafe59ba28a4985ab00b0",
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 1,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    },
+    {
+      "version": 2,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    },
+    {
+      "version": 3,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    },
+    {
+      "version": 4,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    },
+    {
+      "version": 5,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    },
+    {
+      "version": 6,
+      "status": "model",
+      "chartBars": 300,
+      "activeBars": 19,
+      "precedingBars": 4,
+      "checks": {
+        "src Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "src Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Near50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Near75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Near100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "src Linear0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "src Linear50": {
+          "compared": 23,
+          "missing": 6,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "src Linear75": {
+          "compared": 23,
+          "missing": 5,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "src Linear100": {
+          "compared": 23,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Rank": {
+          "compared": 23,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000
+        },
+        "gapped Near0": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near25": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Near50": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Near75": {
+          "compared": 23,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Near100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "gapped Linear0": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear25": {
+          "compared": 23,
+          "missing": 8,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "gapped Linear50": {
+          "compared": 23,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "gapped Linear75": {
+          "compared": 23,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gapped Linear100": {
+          "compared": 23,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      },
+      "totals": {
+        "compared": 506,
+        "missing": 159,
+        "differences": 0
+      }
+    }
+  ],
+  "missingWindows": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-missing.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-dated.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-missing.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-dated.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-missing.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-dated.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-missing.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-dated.pine",
+      "status": "model",
+      "checks": {
+        "Result": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793581200000
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 4 行，第 6 欄：RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentile_nearest_rank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 4 行，第 6 欄：RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentile_linear_interpolation' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 3 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 4 行，第 6 欄：RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentrank' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-missing.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 4 行，第 6 欄：RE10003 · Error on bar 3: Invalid value of the 'length' argument in the 'percentrank' function. It must not be na",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentile_nearest_rank' function. It must be > 0.（第 4 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentile_linear_interpolation' function. It must be > 0.（第 4 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-length.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-dynamic.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 3: Invalid value of the 'length' argument (-2) in the 'percentrank' function. It must be > 0.（第 4 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-missing.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10003 · Error on bar 3: Invalid value of the 'length' argument in the 'percentrank' function. It must not be na（第 4 行）",
+      "matched": true
+    }
+  ],
+  "namedWindows": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named.pine",
+      "origin": 7554,
+      "status": "model",
+      "checks": {
+        "Index": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "End": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Volume shares": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Rank": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Nearest": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793667600000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Linear": {
+          "compared": 19,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1793754000000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        }
+      },
+      "volumeDifferences": []
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named.pine",
+      "origin": 7554,
+      "status": "model",
+      "checks": {
+        "Index": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "End": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Volume shares": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Rank": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Nearest": {
+          "compared": 19,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793667600000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        },
+        "Named Linear": {
+          "compared": 19,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1793754000000,
+          "nonidentical": 0,
+          "maxAbsoluteError": 0
+        }
+      },
+      "volumeDifferences": []
+    }
+  ],
+  "namedDiagnostics": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-nearest.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-linear.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-rank.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-nearest.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentile_nearest_rank' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-linear.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentile_linear_interpolation' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-rank.pine",
+      "time": 1795395600000,
+      "siteBar": 296,
+      "nativeBar": 7850,
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 296: Invalid value of the 'length' argument (0) in the 'percentrank' function. It must be > 0.（第 4 行） at measure():4 at nested():6 at #main():8",
+      "matched": true
+    }
+  ],
+  "precisionWindows": [
+    {
+      "version": 1,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "version": 2,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "version": 3,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "version": 4,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "version": 5,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "version": 6,
+      "status": "model",
+      "checks": {
+        "Rank3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756947600000
+        },
+        "Rank6": {
+          "compared": 294,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757379600000
+        },
+        "Rank7": {
+          "compared": 293,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757466000000
+        },
+        "Rank9": {
+          "compared": 291,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "Rank11": {
+          "compared": 289,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757984400000
+        },
+        "Rank13": {
+          "compared": 287,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758157200000
+        },
+        "Rank17": {
+          "compared": 283,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758675600000
+        },
+        "Rank19": {
+          "compared": 281,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1758848400000
+        },
+        "Rank21": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759280400000
+        },
+        "Rank23": {
+          "compared": 277,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1759453200000
+        },
+        "Rank27": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760317200000
+        },
+        "Rank29": {
+          "compared": 271,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1760490000000
+        }
+      },
+      "excluded": {
+        "Rank3": {
+          "warmup": 3,
+          "differentInput": 0
+        },
+        "Rank6": {
+          "warmup": 6,
+          "differentInput": 0
+        },
+        "Rank7": {
+          "warmup": 7,
+          "differentInput": 0
+        },
+        "Rank9": {
+          "warmup": 9,
+          "differentInput": 0
+        },
+        "Rank11": {
+          "warmup": 11,
+          "differentInput": 0
+        },
+        "Rank13": {
+          "warmup": 13,
+          "differentInput": 0
+        },
+        "Rank17": {
+          "warmup": 17,
+          "differentInput": 0
+        },
+        "Rank19": {
+          "warmup": 19,
+          "differentInput": 0
+        },
+        "Rank21": {
+          "warmup": 21,
+          "differentInput": 0
+        },
+        "Rank23": {
+          "warmup": 23,
+          "differentInput": 0
+        },
+        "Rank27": {
+          "warmup": 27,
+          "differentInput": 0
+        },
+        "Rank29": {
+          "warmup": 29,
+          "differentInput": 0
+        }
+      },
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

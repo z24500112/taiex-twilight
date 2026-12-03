@@ -1,0 +1,428 @@
+{
+  "source": "TradingView Pine Editor and chart settings, authenticated ChatGPT in-app browser",
+  "chartTimezone": "Asia/Taipei",
+  "session": "0900-1325:23456",
+  "adjustment": "none",
+  "currency": "TWD",
+  "periods": [
+    "1D",
+    "1W",
+    "60",
+    "30",
+    "5"
+  ],
+  "atrLengths": [
+    1,
+    2,
+    3,
+    7,
+    14,
+    28,
+    50
+  ],
+  "sourceLengths": [
+    7,
+    14,
+    28
+  ],
+  "sourceVariants": [
+    "default",
+    "close",
+    "wicks",
+    "ohlc",
+    "explicit"
+  ],
+  "siteArchive": "pine-site-taiwan-price-grid-20261124.json.gz",
+  "sources": {
+    "grid": {
+      "title": "Pine Taiwan ATR Grid 6",
+      "file": "pine-tv-taiwan-renko-20261125-grid.pine",
+      "tag": "RGRID",
+      "source_sha256": "bb87773cf41344e0aed185eb771cd384b2e0ffbee18876d0286d64f8d17a7f88",
+      "version": 6
+    },
+    "source": {
+      "title": "Pine Taiwan ATR Source 6",
+      "file": "pine-tv-taiwan-renko-20261125-source.pine",
+      "tag": "RSOURCE",
+      "source_sha256": "a55f75c14566c734f72c6e78b653ad986c2488bffbbccf59048a8515320a5e7f",
+      "version": 6
+    },
+    "replay": {
+      "title": "Pine Taiwan ATR Replay 6",
+      "file": "pine-tv-taiwan-renko-20261125-replay.pine",
+      "tag": "RRUN",
+      "source_sha256": "abeefb71779ea7246e44403c5f4d56f880db780426aaa5d5038b4db28abbca1e",
+      "version": 6
+    },
+    "ticker-v6": {
+      "title": "Pine Taiwan Synthetic Ticker 6",
+      "file": "pine-tv-taiwan-renko-20261125-ticker-v6.pine",
+      "tag": "RTAPE",
+      "source_sha256": "6a9897e4ad6f4c3fd153f08a922f1675922665284fa1171f3e838916eeadf009",
+      "version": 6
+    },
+    "ticker-v5": {
+      "title": "Pine Taiwan Synthetic Ticker 5",
+      "file": "pine-tv-taiwan-renko-20261125-ticker-v5.pine",
+      "tag": "RTAPE",
+      "source_sha256": "12592fce992c1db863a433202ea3f64fb24c0930085a8eb1bc85707bfe5fe5e6",
+      "version": 5
+    },
+    "log-v4": {
+      "title": "Pine Taiwan Synthetic Ticker 4",
+      "file": "pine-tv-taiwan-renko-20261125-log-v4.pine",
+      "tag": null,
+      "source_sha256": "e7843ccab5b934017e52019ba93740fdb12aa02b285f02a229f6ca4baa80f52c",
+      "version": 4
+    },
+    "legacy-v1": {
+      "title": "Pine Taiwan Synthetic Legacy 1",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v1.pine",
+      "tag": null,
+      "source_sha256": "8e6780e31a604f5947db6d9c05957ac7c645278abbbfae31dd958a003568fc1e",
+      "version": 1
+    },
+    "legacy-v2": {
+      "title": "Pine Taiwan Synthetic Legacy 2",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v2.pine",
+      "tag": null,
+      "source_sha256": "6e47b603e31254a962ca26670fcbebfb5bd773e842a12b0be8285f9c3afacfbb",
+      "version": 2
+    },
+    "legacy-v3": {
+      "title": "Pine Taiwan Synthetic Legacy 3",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v3.pine",
+      "tag": null,
+      "source_sha256": "4e635c13b973426ed2812590ac03235226724b754971911d249aa202ad95896a",
+      "version": 3
+    },
+    "legacy-v4": {
+      "title": "Pine Taiwan Synthetic Legacy 4",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v4.pine",
+      "tag": null,
+      "source_sha256": "249fc20084adfe49755517d037e5be13d3863584eb06b4a82f6fbda8ef3af612",
+      "version": 4
+    },
+    "modifier-v5": {
+      "title": "Pine Taiwan Synthetic Modifiers 5",
+      "file": "pine-tv-taiwan-renko-20261125-modifier-v5.pine",
+      "tag": "RMETA",
+      "source_sha256": "1ecdcaf4799a2eb4baf2d26a9f1d7eaf3b01505184d381c6acbd1dc9a0633827",
+      "version": 5
+    },
+    "modifier-v6": {
+      "title": "Pine Taiwan Synthetic Modifiers 6",
+      "file": "pine-tv-taiwan-renko-20261125-modifier-v6.pine",
+      "tag": "RMETA",
+      "source_sha256": "b970466708eb8437a92dcce1a53a3aa59d340cfb346479242a075372d107b921",
+      "version": 6
+    }
+  },
+  "captures": [
+    {
+      "id": "grid-daily",
+      "program": "grid",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:23:44.555Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-grid-daily.csv.gz",
+      "sha256": "ccc89bac88152400a382bd2725e3639fb93676e8a84d1000ac13f8e6fd20eb9a",
+      "csv_sha256": "0c76c2bfb89ae9a4ff9092f561354885c541176105fd3cee58929281b4e50574",
+      "rows": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    },
+    {
+      "id": "grid-hourly",
+      "program": "grid",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "captured": "2026-11-25T06:23:53.934Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-grid-hourly.csv.gz",
+      "sha256": "e8a2b06718cdf62b24f769d3b79efcb43b00d35e02df60369939110a7f5ab2fe",
+      "csv_sha256": "54df08c804a4ca200b1453a37eeb7c10d069eb2ff92e219b674911782703ad9c",
+      "rows": 1835,
+      "first": 1748307600000,
+      "last": 1795582800000
+    },
+    {
+      "id": "grid-daily-repeat",
+      "program": "grid",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:24:05.234Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-grid-daily-repeat.csv.gz",
+      "sha256": "ccc89bac88152400a382bd2725e3639fb93676e8a84d1000ac13f8e6fd20eb9a",
+      "csv_sha256": "0c76c2bfb89ae9a4ff9092f561354885c541176105fd3cee58929281b4e50574",
+      "rows": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    },
+    {
+      "id": "source-00981a",
+      "program": "source",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:25:40.513Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-source-00981a.csv.gz",
+      "sha256": "17f64d7e39773eca1bdb282d48225c829bf1940f29e740e76b92dce566195694",
+      "csv_sha256": "756025245228244b8e18b03b6f5280de1678fce4f87dd04f654cf54e2dff0572",
+      "rows": 367,
+      "first": 1748323500000,
+      "last": 1795584300000
+    },
+    {
+      "id": "source-2330",
+      "program": "source",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:25:45.660Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-source-2330.csv.gz",
+      "sha256": "c92a09de78629f6331a91f1c10a9f6bad4a2a7d42a44e7465f3508c955be9dd7",
+      "csv_sha256": "a6e09a5c1f85103e9257df793a7fe8b339cc1b5a6b9bbecf4bdd7ce8294095af",
+      "rows": 400,
+      "first": 1744176300000,
+      "last": 1795584300000
+    },
+    {
+      "id": "replay-current",
+      "program": "replay",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:27:17.546Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-replay-current.csv.gz",
+      "sha256": "0fb1a8ac98218e9dc1613202fabd596a9ba92a4b4635fdbce07079dfae470196",
+      "csv_sha256": "23548a4b47bb72fb492e41b3903cd7ce90413876c8c49d49ac3f13c727a07271",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "replay-april",
+      "program": "replay",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:27:35.144Z",
+      "chart": "candles",
+      "replayDate": "2026-04-10",
+      "file": "pine-tv-taiwan-renko-20261125-replay-april.csv.gz",
+      "sha256": "205648820a7957bbd76fe965b1715d737ca057744c8b16741147f4952eea661f",
+      "csv_sha256": "681db56237832ddc96ebb991bb2ed4f7e4f3463dfbb3b0e69b6ec0f076f5760d",
+      "rows": 211,
+      "first": 1748307600000,
+      "last": 1775696400000
+    },
+    {
+      "id": "replay-august",
+      "program": "replay",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:27:53.409Z",
+      "chart": "candles",
+      "replayDate": "2026-08-20",
+      "file": "pine-tv-taiwan-renko-20261125-replay-august.csv.gz",
+      "sha256": "bad03d91435bb0cbf7549673b82dbf8f1817ce90d4e53fb34bd61e8fa1a3c419",
+      "csv_sha256": "e523b628bfdfac29e5b6ebc0d67ae81af6477487a5e9e55664351990e952e8c9",
+      "rows": 300,
+      "first": 1748480400000,
+      "last": 1787101200000
+    },
+    {
+      "id": "renko-native",
+      "program": "replay",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:28:14.135Z",
+      "chart": "renko",
+      "style": "ATR",
+      "length": 14,
+      "source": "Close",
+      "legendBrickSize": 0.7,
+      "file": "pine-tv-taiwan-renko-20261125-renko-native.csv.gz",
+      "sha256": "94c78fe77bb8107e9ee7acbf94edb7107344c223e7f4e9f8f7bef76d00180fa9",
+      "csv_sha256": "366a5041a3d528a90b154d2e2cd5917d22d5592f8d8e76b2f744a90b4879a6da",
+      "rows": 102,
+      "first": 1751504400000,
+      "last": 1795482000002
+    },
+    {
+      "id": "ticker-v6",
+      "program": "ticker-v6",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:30:40.481Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-ticker-v6.csv.gz",
+      "sha256": "3ec1d5b172d8f3521d7d9b7ef390fe945fdf966edc0cef9147f193cb3392b4e8",
+      "csv_sha256": "f66e284d10df32ddcb0171041a825f61a5480e494e1af168aec0ba6a2a226fb2",
+      "rows": 75,
+      "first": 1785978000000,
+      "last": 1795568400000
+    },
+    {
+      "id": "ticker-v6-repeat",
+      "program": "ticker-v6",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:43:28.659Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-ticker-v6-repeat.csv.gz",
+      "sha256": "56d41ad5f18a1c39db26fccb313cecbe6a9667264118310d129a11870cbb4a94",
+      "csv_sha256": "ba987d99f9073f3b9128a87afa6ec0759133f9e55345ebeb1c987c71b7b13568",
+      "rows": 75,
+      "first": 1785978000000,
+      "last": 1795568400000
+    },
+    {
+      "id": "ticker-v5",
+      "program": "ticker-v5",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:31:06.382Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-ticker-v5.csv.gz",
+      "sha256": "c209fc99874b6e51e47cf3306548839216a66e2104e3f3cecd05a6aa13c3a491",
+      "csv_sha256": "888775775de0eea196c8935b2e123bc6b2a67925ce95bf63d1475b480b77f793",
+      "rows": 75,
+      "first": 1785978000000,
+      "last": 1795568400000
+    },
+    {
+      "id": "modifier-v5",
+      "program": "modifier-v5",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:37:03.712Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-modifier-v5.csv.gz",
+      "sha256": "ef94c3937659fd758a2c66eeca0c5238d4ac2a011050530c7805495613bd48af",
+      "csv_sha256": "0f854c9a5d7bd6387524d1225ca048dd140f118e3bf2fac2cba739816ad9e054",
+      "rows": 1,
+      "first": 1795482000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "modifier-v6",
+      "program": "modifier-v6",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:37:12.738Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-modifier-v6.csv.gz",
+      "sha256": "4aaabaf4a48c8c4fbf6638a20b1737a382afbc64cea4053a52efa24ce3c84888",
+      "csv_sha256": "c3bb7a9f436ce93df6f6f7983e178ee6a7023cf0ba07cb993c0ccac638eb9cdd",
+      "rows": 1,
+      "first": 1795482000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "legacy-v1",
+      "program": "legacy-v1",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:36:24.683Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v1.csv.gz",
+      "sha256": "ecc0b97b350a86dce99c9155457c250fa260dafce78f574f6ad3d507f82adb3a",
+      "csv_sha256": "f48b54f09f957fc4adfe71547b05da5dc0db717668c7a8636b19fcaeef434452",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "format": "chart-csv",
+      "titleNames": [
+        "Renko ID",
+        "Line ID",
+        "Point ID",
+        "Kagi ID",
+        "Renko Symbol Close",
+        "Renko Literal Close"
+      ]
+    },
+    {
+      "id": "legacy-v2",
+      "program": "legacy-v2",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:36:21.519Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v2.csv.gz",
+      "sha256": "ecc0b97b350a86dce99c9155457c250fa260dafce78f574f6ad3d507f82adb3a",
+      "csv_sha256": "f48b54f09f957fc4adfe71547b05da5dc0db717668c7a8636b19fcaeef434452",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "format": "chart-csv",
+      "titleNames": [
+        "Renko ID",
+        "Line ID",
+        "Point ID",
+        "Kagi ID",
+        "Renko Symbol Close",
+        "Renko Literal Close"
+      ]
+    },
+    {
+      "id": "legacy-v3",
+      "program": "legacy-v3",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:36:13.929Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v3.csv.gz",
+      "sha256": "5dcb681ac19eae4ce1cb2b8c5844469b2d844f46da29be92d27084dc3ea435c0",
+      "csv_sha256": "acf112c7dc45a81efca827af47b8f08cd0e8f078d5041da537a24f92b41cc3e4",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "format": "chart-csv",
+      "titleNames": [
+        "Renko ID",
+        "Line ID",
+        "Point ID",
+        "Kagi ID",
+        "Renko Symbol Close",
+        "Renko Literal Close"
+      ]
+    },
+    {
+      "id": "legacy-v4",
+      "program": "legacy-v4",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:36:10.349Z",
+      "chart": "candles",
+      "file": "pine-tv-taiwan-renko-20261125-legacy-v4.csv.gz",
+      "sha256": "5dcb681ac19eae4ce1cb2b8c5844469b2d844f46da29be92d27084dc3ea435c0",
+      "csv_sha256": "acf112c7dc45a81efca827af47b8f08cd0e8f078d5041da537a24f92b41cc3e4",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "format": "chart-csv",
+      "titleNames": [
+        "Renko ID",
+        "Line ID",
+        "Point ID",
+        "Kagi ID",
+        "Renko Symbol Close",
+        "Renko Literal Close"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "log-v4",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "line": 9,
+      "column": 1,
+      "message": "Could not find function or function reference 'log.info'."
+    }
+  ]
+}

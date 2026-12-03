@@ -1,0 +1,17 @@
+//@version=6
+indicator("Pine Taiwan ATR Replay 6", overlay=true)
+base = ticker.standard(syminfo.tickerid)
+extra = ticker.modify(base, session.extended, adjustment.none)
+candles() =>
+    str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(open) + "," + str.tostring(high) + "," + str.tostring(low) + "," + str.tostring(close) + "," + str.tostring(volume) + "," + str.tostring(ta.atr(14))
+brick() =>
+    str.tostring(time) + "," + str.tostring(bar_index) + "," + str.tostring(open) + "," + str.tostring(close)
+raw = request.security(base, timeframe.period, candles())
+extraRaw = request.security(extra, timeframe.period, candles(), ignore_invalid_symbol=true)
+requested = request.security(ticker.renko(base, "ATR", 14, false, "Close"), timeframe.period, brick())
+extraBrick = request.security(ticker.renko(extra, "ATR", 14, false, "Close"), timeframe.period, brick(), ignore_invalid_symbol=true)
+if barstate.ishistory and bar_index >= last_bar_index - 299
+    log.info("RRUN|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(open) + "," + str.tostring(close) + "," + str.tostring(chart.is_renko) + "|" + raw + "|" + requested + "|" + extraRaw + "|" + extraBrick)
+if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)
+    log.info("RMETA|" + base + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(syminfo.mintick) + "," + str.tostring(barstate.islastconfirmedhistory) + "," + str.tostring(timenow))
+plot(close, display=display.none)

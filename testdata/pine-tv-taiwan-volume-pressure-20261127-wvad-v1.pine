@@ -1,0 +1,3 @@
+//@version=1
+study("Taiwan volume wvad v1")
+plot(wvad)

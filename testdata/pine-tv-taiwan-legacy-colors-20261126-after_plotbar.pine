@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_plotbar", precision=8)
+tone = color.red
+plotbar(open, high, low, close, color=tone)
+plot(close, "PCR_after_plotbar")
+if close > open
+    tone := color.lime

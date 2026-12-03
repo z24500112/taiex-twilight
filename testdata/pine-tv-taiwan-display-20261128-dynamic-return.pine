@@ -1,0 +1,116 @@
+//@version=6
+indicator("TW v6 display table-0", overlay=false, calc_bars_count=64, precision=2)
+plot(bar_index, "DS ordinal", display=display.data_window)
+plot(time, "DS time", display=display.data_window)
+plot(time_close, "DS close time", display=display.data_window)
+plot(volume, "DS volume", display=display.data_window)
+float move = close - open
+plot(move, "DS control", display=display.status_line)
+residue = display.all - (display.pane + display.price_scale + display.status_line + display.data_window + display.pine_screener)
+encode(d) =>
+    (d + display.pane == d ? 1 : 0) + (d + display.price_scale == d ? 2 : 0) + (d + display.status_line == d ? 4 : 0) + (d + display.data_window == d ? 8 : 0) + (d + display.pine_screener == d ? 16 : 0) + (d + residue == d ? 32 : 0)
+left = switch bar_index % 64
+    0 => display.none
+    1 => display.pane
+    2 => display.price_scale
+    3 => display.pane + display.price_scale
+    4 => display.status_line
+    5 => display.pane + display.status_line
+    6 => display.price_scale + display.status_line
+    7 => display.pane + display.price_scale + display.status_line
+    8 => display.data_window
+    9 => display.pane + display.data_window
+    10 => display.price_scale + display.data_window
+    11 => display.pane + display.price_scale + display.data_window
+    12 => display.status_line + display.data_window
+    13 => display.pane + display.status_line + display.data_window
+    14 => display.price_scale + display.status_line + display.data_window
+    15 => display.pane + display.price_scale + display.status_line + display.data_window
+    16 => display.pine_screener
+    17 => display.pane + display.pine_screener
+    18 => display.price_scale + display.pine_screener
+    19 => display.pane + display.price_scale + display.pine_screener
+    20 => display.status_line + display.pine_screener
+    21 => display.pane + display.status_line + display.pine_screener
+    22 => display.price_scale + display.status_line + display.pine_screener
+    23 => display.pane + display.price_scale + display.status_line + display.pine_screener
+    24 => display.data_window + display.pine_screener
+    25 => display.pane + display.data_window + display.pine_screener
+    26 => display.price_scale + display.data_window + display.pine_screener
+    27 => display.pane + display.price_scale + display.data_window + display.pine_screener
+    28 => display.status_line + display.data_window + display.pine_screener
+    29 => display.pane + display.status_line + display.data_window + display.pine_screener
+    30 => display.price_scale + display.status_line + display.data_window + display.pine_screener
+    31 => display.pane + display.price_scale + display.status_line + display.data_window + display.pine_screener
+    32 => display.all - display.pane - display.price_scale - display.status_line - display.data_window - display.pine_screener
+    33 => display.all - display.price_scale - display.status_line - display.data_window - display.pine_screener
+    34 => display.all - display.pane - display.status_line - display.data_window - display.pine_screener
+    35 => display.all - display.status_line - display.data_window - display.pine_screener
+    36 => display.all - display.pane - display.price_scale - display.data_window - display.pine_screener
+    37 => display.all - display.price_scale - display.data_window - display.pine_screener
+    38 => display.all - display.pane - display.data_window - display.pine_screener
+    39 => display.all - display.data_window - display.pine_screener
+    40 => display.all - display.pane - display.price_scale - display.status_line - display.pine_screener
+    41 => display.all - display.price_scale - display.status_line - display.pine_screener
+    42 => display.all - display.pane - display.status_line - display.pine_screener
+    43 => display.all - display.status_line - display.pine_screener
+    44 => display.all - display.pane - display.price_scale - display.pine_screener
+    45 => display.all - display.price_scale - display.pine_screener
+    46 => display.all - display.pane - display.pine_screener
+    47 => display.all - display.pine_screener
+    48 => display.all - display.pane - display.price_scale - display.status_line - display.data_window
+    49 => display.all - display.price_scale - display.status_line - display.data_window
+    50 => display.all - display.pane - display.status_line - display.data_window
+    51 => display.all - display.status_line - display.data_window
+    52 => display.all - display.pane - display.price_scale - display.data_window
+    53 => display.all - display.price_scale - display.data_window
+    54 => display.all - display.pane - display.data_window
+    55 => display.all - display.data_window
+    56 => display.all - display.pane - display.price_scale - display.status_line
+    57 => display.all - display.price_scale - display.status_line
+    58 => display.all - display.pane - display.status_line
+    59 => display.all - display.status_line
+    60 => display.all - display.pane - display.price_scale
+    61 => display.all - display.price_scale
+    62 => display.all - display.pane
+    => display.all
+right0 = display.none
+plot(encode(left + right0), "DS union 0", display=display.data_window)
+plot(encode(left - right0), "DS minus 0", display=display.data_window)
+plot(encode(right0 - left), "DS reverse 0", display=display.data_window)
+plot(left == right0 ? 1 : 0, "DS equal 0", display=display.data_window)
+right1 = display.pane
+plot(encode(left + right1), "DS union 1", display=display.data_window)
+plot(encode(left - right1), "DS minus 1", display=display.data_window)
+plot(encode(right1 - left), "DS reverse 1", display=display.data_window)
+plot(left == right1 ? 1 : 0, "DS equal 1", display=display.data_window)
+right2 = display.price_scale
+plot(encode(left + right2), "DS union 2", display=display.data_window)
+plot(encode(left - right2), "DS minus 2", display=display.data_window)
+plot(encode(right2 - left), "DS reverse 2", display=display.data_window)
+plot(left == right2 ? 1 : 0, "DS equal 2", display=display.data_window)
+right3 = display.pane + display.price_scale
+plot(encode(left + right3), "DS union 3", display=display.data_window)
+plot(encode(left - right3), "DS minus 3", display=display.data_window)
+plot(encode(right3 - left), "DS reverse 3", display=display.data_window)
+plot(left == right3 ? 1 : 0, "DS equal 3", display=display.data_window)
+right4 = display.status_line
+plot(encode(left + right4), "DS union 4", display=display.data_window)
+plot(encode(left - right4), "DS minus 4", display=display.data_window)
+plot(encode(right4 - left), "DS reverse 4", display=display.data_window)
+plot(left == right4 ? 1 : 0, "DS equal 4", display=display.data_window)
+right5 = display.pane + display.status_line
+plot(encode(left + right5), "DS union 5", display=display.data_window)
+plot(encode(left - right5), "DS minus 5", display=display.data_window)
+plot(encode(right5 - left), "DS reverse 5", display=display.data_window)
+plot(left == right5 ? 1 : 0, "DS equal 5", display=display.data_window)
+right6 = display.price_scale + display.status_line
+plot(encode(left + right6), "DS union 6", display=display.data_window)
+plot(encode(left - right6), "DS minus 6", display=display.data_window)
+plot(encode(right6 - left), "DS reverse 6", display=display.data_window)
+plot(left == right6 ? 1 : 0, "DS equal 6", display=display.data_window)
+right7 = display.pane + display.price_scale + display.status_line
+plot(encode(left + right7), "DS union 7", display=display.data_window)
+plot(encode(left - right7), "DS minus 7", display=display.data_window)
+plot(encode(right7 - left), "DS reverse 7", display=display.data_window)
+plot(left == right7 ? 1 : 0, "DS equal 7", display=display.data_window)

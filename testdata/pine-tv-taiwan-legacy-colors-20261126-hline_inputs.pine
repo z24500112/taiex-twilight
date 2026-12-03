@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color hline_inputs", precision=8)
+level = input(2000, "Line price")
+tone = input(color.red, "Tone", input.color)
+hline(level, color=tone)
+plot(close, "PCR_hline_inputs")

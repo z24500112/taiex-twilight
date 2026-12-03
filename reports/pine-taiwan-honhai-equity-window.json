@@ -1,0 +1,5616 @@
+{
+  "site": {
+    "file": "pine-site-taiwan-honhai-equity-accounts-20261203.json",
+    "sha256": "09c73ae53841a110c7541bed7f6b507a7aee969536b677881026f3e76ac139fc"
+  },
+  "native": {
+    "file": "pine-tv-taiwan-honhai-equity-window-20261203.json",
+    "sha256": "63caaa81caaef31d1d46880fdd091cbb5013d705561e31d4ba6e23d95c3f5ec8"
+  },
+  "history": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.json",
+    "sha256": "f75c70c194464e2ccd894c8ecbc43ffe90b55969c7efb3eb60a25aa8efc2d3a9"
+  },
+  "marketHistory": {
+    "file": "pine-tv-taiwan-half-year-balances-20261202.json",
+    "sha256": "1e06b865b6555b032e220192f42f5efdb65bf018895f997394b30029bfeb6a44"
+  },
+  "fullMarket": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-markets.json.gz",
+    "sha256": "b4b312ac75ebfabe7b30dbdf4a91aae480ae7954e17f6aa9036d53035e02c171",
+    "response_sha256": "3dadbfdd356b56550d70c82c9f56332cd9a3f400619658cb8f478f94cf6c46b2"
+  },
+  "siteInputs": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-inputs.json.gz",
+    "sha256": "959506e02b55c8412134ca54188a32241ed0aba77b1e8849d2ed3f4a5366e83c",
+    "response_sha256": "4ae0ff0fd316797d83974f80f8c46497718e4cae6c444edfe5597d8215089864"
+  },
+  "filings": {
+    "file": "pine-twse-taiwan-half-year-filings-20261202.json",
+    "sha256": "246d1ec49a4f9a0ff485026a24e0be71351eae8bbe0e7108bee3900075ac8529"
+  },
+  "sourceCalendar": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203.json",
+    "sha256": "04f9c495d8574b91f40ab4192815fddc10baa80e8e4aee0a89873d936e9f2ed9"
+  },
+  "api": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-api.json.gz",
+    "sha256": "f05c0f50fd74cd5c505af38b0e04128faa49e88da2b3043fe0d57db3fd17a411",
+    "response_sha256": "936e3a21351c1d6bfdf89867042f347a1da4fc8de8b115080c651d902699b649"
+  },
+  "cases": [
+    {
+      "tag": "HFEW",
+      "timeframe": "1D",
+      "csv_sha256": "6a9aa0d1c91ee54dbabc8ee1dc6f50713e36831e82a9c0a6c05193a57f354fc0",
+      "rows": 24,
+      "siteBars": 1297,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "d354b0eae3622c4e86e1d51dcfeb931328bf2adb796d48a6062ed153c4740661",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "ef72145f0578e65858cd6d3bcdf2414473ef7a9be22965b39e0ae4034574ac92",
+        "native_sha256": "ef72145f0578e65858cd6d3bcdf2414473ef7a9be22965b39e0ae4034574ac92"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "d354b0eae3622c4e86e1d51dcfeb931328bf2adb796d48a6062ed153c4740661",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "ef72145f0578e65858cd6d3bcdf2414473ef7a9be22965b39e0ae4034574ac92",
+        "native_sha256": "ef72145f0578e65858cd6d3bcdf2414473ef7a9be22965b39e0ae4034574ac92"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "1W",
+      "csv_sha256": "1ce8a878c9ef8b43817d6c5c799d2526a43713961d84d6d7445a942e3ea7c8ed",
+      "rows": 24,
+      "siteBars": 275,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 23,
+        "candle_sha256": "ac602e0fed1153a898c4dec491525c11d0f6b79f1f27b74896724d78ba5c44b8",
+        "excluded": {
+          "unclosed candle": {
+            "count": 1,
+            "first": 1796000400000
+          }
+        },
+        "compared": 874,
+        "matched": 874,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 23,
+            "matched": 23
+          },
+          "Hon Hai capital surplus": {
+            "compared": 23,
+            "matched": 23
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "7fa70a4d5680628c7b1e272282013a71d95d1d9a4d3609e470c816ba7bb44381",
+        "native_sha256": "7fa70a4d5680628c7b1e272282013a71d95d1d9a4d3609e470c816ba7bb44381"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "2f53d56daef0ce39cd9003978157da78e9d68eff78baccd10c0a4a1163aa5079",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "7fa70a4d5680628c7b1e272282013a71d95d1d9a4d3609e470c816ba7bb44381",
+        "native_sha256": "7fa70a4d5680628c7b1e272282013a71d95d1d9a4d3609e470c816ba7bb44381"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "1M",
+      "csv_sha256": "916c61daa82e891df69297a0f6b80a1fba4810aa4f224b8b5cd4b0224a980167",
+      "rows": 24,
+      "siteBars": 65,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 23,
+        "candle_sha256": "73581720e5d69bd1727994cd12be314e1c4e5ebf71d06fa5e0696d8e0cf7a253",
+        "excluded": {
+          "unclosed candle": {
+            "count": 1,
+            "first": 1796086800000
+          }
+        },
+        "compared": 874,
+        "matched": 874,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 23,
+            "matched": 23,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 23,
+            "matched": 23
+          },
+          "Hon Hai capital surplus": {
+            "compared": 23,
+            "matched": 23
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "a6c7ebf666ab02537cb072fd26ff000856b523fa6e1b7cf0f9d507086e40f2b5",
+        "native_sha256": "a6c7ebf666ab02537cb072fd26ff000856b523fa6e1b7cf0f9d507086e40f2b5"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "422e38ac1efadc8ea5c12dfe9047ec80a2ce25d9fe57aab167ce54be4327da1d",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "a6c7ebf666ab02537cb072fd26ff000856b523fa6e1b7cf0f9d507086e40f2b5",
+        "native_sha256": "a6c7ebf666ab02537cb072fd26ff000856b523fa6e1b7cf0f9d507086e40f2b5"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "1",
+      "csv_sha256": "88f730a6a2f664b048c099d747889b698d77b88058639b8b9ead0ff9945c01c4",
+      "rows": 24,
+      "siteBars": 2120,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 16,
+        "candle_sha256": "fac741133753a6fc47f432ac2ec9fbbfe0ce1a6afe4abe75c02cfa6f16f15020",
+        "excluded": {
+          "different close+volume": {
+            "count": 2,
+            "first": 1796187660000
+          },
+          "different open+close": {
+            "count": 1,
+            "first": 1796187720000
+          },
+          "different open+volume": {
+            "count": 2,
+            "first": 1796187780000
+          },
+          "different volume": {
+            "count": 3,
+            "first": 1796187960000
+          }
+        },
+        "compared": 608,
+        "matched": 608,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 16,
+            "matched": 16,
+            "nativeMissing": 16,
+            "siteMissing": 16
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 16,
+            "matched": 16
+          },
+          "Hon Hai capital surplus": {
+            "compared": 16,
+            "matched": 16
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "10b37f9144b42ae2b5b5a3a800afb9c4e46c3fcb5cbf65f76171c933f672333c",
+        "native_sha256": "c150d72671c56439c4cb12889d839884ae09d556b9c2fc60ef82fc3323646fae"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "925edde91ab67682d57c297d5b792ccd76c62e2f12f4e4a1ea29e5af390d4896",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "c150d72671c56439c4cb12889d839884ae09d556b9c2fc60ef82fc3323646fae",
+        "native_sha256": "c150d72671c56439c4cb12889d839884ae09d556b9c2fc60ef82fc3323646fae"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "5",
+      "csv_sha256": "220a31d81c42d85936d084da295b5257a4a432ea91693518f4329829f136d572",
+      "rows": 24,
+      "siteBars": 424,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 20,
+        "candle_sha256": "f2567596e83ed9b2c922d9b266649dc1a880137ce550cbb1faced9f9ecb55cb6",
+        "excluded": {
+          "different volume": {
+            "count": 1,
+            "first": 1796181900000
+          },
+          "different open+volume": {
+            "count": 2,
+            "first": 1796182200000
+          },
+          "different close+volume": {
+            "count": 1,
+            "first": 1796187600000
+          }
+        },
+        "compared": 760,
+        "matched": 760,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 20,
+            "matched": 20,
+            "nativeMissing": 20,
+            "siteMissing": 20
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 20,
+            "matched": 20
+          },
+          "Hon Hai capital surplus": {
+            "compared": 20,
+            "matched": 20
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "77c0f83dfca7fc59ef05b832a235f018a7377f1cdfbbfad723d2116b9e356ae5",
+        "native_sha256": "954039b28a460b189673f8a8b3e42e5f295e5bca322ce7e4e957ce1eecc270c2"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "2ee71124901e642754fef930391a6c7ea7dd60c81a8603f721f1e5d13b126729",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "954039b28a460b189673f8a8b3e42e5f295e5bca322ce7e4e957ce1eecc270c2",
+        "native_sha256": "954039b28a460b189673f8a8b3e42e5f295e5bca322ce7e4e957ce1eecc270c2"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "10",
+      "csv_sha256": "3611e10438359c39cd282e850120a6ae1a372cf173a358d2f5326fb0c4cfc481",
+      "rows": 24,
+      "siteBars": 216,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 22,
+        "candle_sha256": "b4a6ae3f74be90bbef57c680d7daa8966cc8f3be1b866f7bf8a011b5de052eb2",
+        "excluded": {
+          "different volume": {
+            "count": 1,
+            "first": 1796181600000
+          },
+          "different open+volume": {
+            "count": 1,
+            "first": 1796182200000
+          }
+        },
+        "compared": 836,
+        "matched": 836,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 22,
+            "matched": 22
+          },
+          "Hon Hai capital surplus": {
+            "compared": 22,
+            "matched": 22
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "a9ae325f46bcab43105108b932a05db73edb88f0ba0168a0a17f0ebcb4f4d9ed",
+        "native_sha256": "0278640a9646ca2e3fcc51aee43bdc920a3e9f2516d08028f2694836f76b46ea"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "2b397787f42b3cea9c9d93db7cd53cc35f4574a7d0cf697b94e03a9744f59325",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "0278640a9646ca2e3fcc51aee43bdc920a3e9f2516d08028f2694836f76b46ea",
+        "native_sha256": "0278640a9646ca2e3fcc51aee43bdc920a3e9f2516d08028f2694836f76b46ea"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "15",
+      "csv_sha256": "3083f6d80193b4b2d21e856f12b8608ad96e3eba1d67722056fa23419883b8b1",
+      "rows": 24,
+      "siteBars": 144,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 22,
+        "candle_sha256": "7a9528af91a2973645ad033da76802648e1920405790bfd7f66b433aa156c137",
+        "excluded": {
+          "different volume": {
+            "count": 1,
+            "first": 1796181300000
+          },
+          "different open+volume": {
+            "count": 1,
+            "first": 1796182200000
+          }
+        },
+        "compared": 836,
+        "matched": 836,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 22,
+            "matched": 22,
+            "nativeMissing": 22,
+            "siteMissing": 22
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 22,
+            "matched": 22
+          },
+          "Hon Hai capital surplus": {
+            "compared": 22,
+            "matched": 22
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "ec06d2026a1956944e538476ea53adbcb31b9337ddfdb37fc3b79e4195bd5d2b",
+        "native_sha256": "63db878ae09b5242d4315facef34e866352238a73056e6169a75861623bd3545"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "a89b9f897c8cac4553d397acd6a6e811db149138ec21a4608f5b1ac59b869408",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "63db878ae09b5242d4315facef34e866352238a73056e6169a75861623bd3545",
+        "native_sha256": "63db878ae09b5242d4315facef34e866352238a73056e6169a75861623bd3545"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "30",
+      "csv_sha256": "7bad8014e2f004284264575cf48abc28af40026b84a42d0e109a31e8b206b854",
+      "rows": 24,
+      "siteBars": 72,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 19,
+        "candle_sha256": "f5192c5a4bb70684b6a0e2ea08e68aea3910ac8dbe2f1175f9093457e6223bc8",
+        "excluded": {
+          "different close+volume": {
+            "count": 2,
+            "first": 1796009400000
+          },
+          "different volume": {
+            "count": 2,
+            "first": 1796094000000
+          },
+          "different open+volume": {
+            "count": 1,
+            "first": 1796182200000
+          }
+        },
+        "compared": 722,
+        "matched": 722,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 19,
+            "siteMissing": 19
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 19,
+            "matched": 19
+          },
+          "Hon Hai capital surplus": {
+            "compared": 19,
+            "matched": 19
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "62cf8e8c751e08060a45afbe8c42540fe1c4afbf01e12f41eebbefb642a7876d",
+        "native_sha256": "384d4cf30bf71f1b31ee4f730bbc501e41cd2b17edb53aec4a0474b4f0aba03d"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "9e51e35147efea72a530144aa0965662a2cbb13324740713ea2a400ffa907fff",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 24,
+            "siteMissing": 24
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "384d4cf30bf71f1b31ee4f730bbc501e41cd2b17edb53aec4a0474b4f0aba03d",
+        "native_sha256": "384d4cf30bf71f1b31ee4f730bbc501e41cd2b17edb53aec4a0474b4f0aba03d"
+      }
+    },
+    {
+      "tag": "HFEW",
+      "timeframe": "60",
+      "csv_sha256": "6a894f0e98db79acebb51ee55a2127e30d9dd7f00250cb5df9e4d18e3c484c8a",
+      "rows": 24,
+      "siteBars": 40,
+      "after": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 19,
+        "candle_sha256": "55196765dec47f93f39b32ac3a3b48d338c8c1909739cf22f52edb08261e90c9",
+        "excluded": {
+          "different close+volume": {
+            "count": 4,
+            "first": 1796000400000
+          },
+          "different volume": {
+            "count": 1,
+            "first": 1796094000000
+          }
+        },
+        "compared": 722,
+        "matched": 722,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 19,
+            "matched": 19,
+            "nativeMissing": 18,
+            "siteMissing": 18
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 19,
+            "matched": 19
+          },
+          "Hon Hai capital surplus": {
+            "compared": 19,
+            "matched": 19
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "0f14549f880306ef5a437b1351953eedd0051677ddfd0604ddc2e4e96cdac1f4",
+        "native_sha256": "4bb0b54ce37c16b623e11d29ac13995cf3fb27b2d55fe150d6d97ba0d78fa22c"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 24,
+        "matchedCandles": 24,
+        "candle_sha256": "280336976e6582ebd6ae989005fe2de7541f92504f5c7f9a98560b475497bc7d",
+        "excluded": {},
+        "compared": 912,
+        "matched": 912,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 24,
+            "matched": 24,
+            "nativeMissing": 23,
+            "siteMissing": 23
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 24,
+            "matched": 24
+          },
+          "Hon Hai capital surplus": {
+            "compared": 24,
+            "matched": 24
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "4bb0b54ce37c16b623e11d29ac13995cf3fb27b2d55fe150d6d97ba0d78fa22c",
+        "native_sha256": "4bb0b54ce37c16b623e11d29ac13995cf3fb27b2d55fe150d6d97ba0d78fa22c"
+      }
+    },
+    {
+      "tag": "HFE",
+      "timeframe": "1D",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "rows": 6,
+      "siteBars": 1297,
+      "price_csv_sha256": "4d5df5be0d8c53efdd270620496bc6b3ed1b34b50f08bb95532131a0c000012c",
+      "after": {
+        "status": "model",
+        "logged": 1,
+        "matchedCandles": 0,
+        "candle_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excluded": {
+          "missing site candle": {
+            "count": 6,
+            "first": 1120093200000
+          }
+        },
+        "unexpectedEvents": [
+          1627866000000
+        ],
+        "compared": 0,
+        "matched": 0,
+        "differences": [],
+        "fields": {},
+        "plotChecks": {},
+        "chartPlots": {},
+        "log_sha256": "dbdc4bd6bf734978f511dee54166861697134229d7d494c507b5ac2627d95ab9",
+        "native_sha256": "2d35b8aa1f3c4e557b44b7ceac4996d2309086442f3aead2a2850b475916550d"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 6,
+        "matchedCandles": 6,
+        "candle_sha256": "67d4fd7ed0a6183bc59c7292df7afa3b342b7f6bec22948a7160a7476e6c19e2",
+        "excluded": {},
+        "unexpectedEvents": [],
+        "compared": 228,
+        "matched": 228,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 6,
+            "matched": 6
+          },
+          "Hon Hai capital surplus": {
+            "compared": 6,
+            "matched": 6
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "2d35b8aa1f3c4e557b44b7ceac4996d2309086442f3aead2a2850b475916550d",
+        "native_sha256": "2d35b8aa1f3c4e557b44b7ceac4996d2309086442f3aead2a2850b475916550d"
+      }
+    },
+    {
+      "tag": "HFE",
+      "timeframe": "1W",
+      "csv_sha256": "d6d2532e146300d2db37a5f6affc7d414a7675d40a893e8b3e3c8cb557989992",
+      "rows": 6,
+      "siteBars": 275,
+      "price_csv_sha256": "5c84e1022d32686e7702b1a5feb1bc111067a3b41cc81b08721afb5e08ed30b2",
+      "after": {
+        "status": "model",
+        "logged": 1,
+        "matchedCandles": 0,
+        "candle_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excluded": {
+          "missing site candle": {
+            "count": 6,
+            "first": 1119834000000
+          }
+        },
+        "unexpectedEvents": [
+          1627866000000
+        ],
+        "compared": 0,
+        "matched": 0,
+        "differences": [],
+        "fields": {},
+        "plotChecks": {},
+        "chartPlots": {},
+        "log_sha256": "9f852ec1ab5aabb2137e89c876860df8a6aa5bc2e6ae961b8fd472902c9cc971",
+        "native_sha256": "c1aeb362f241d33cb64def2a002cac0577cc9e295b9f1cc17514759e025f04ac"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 6,
+        "matchedCandles": 6,
+        "candle_sha256": "c69fdb98084f3f0d494f9c2341322453bb78f6fc4e9fd3fc4a697b3de5dfc8ac",
+        "excluded": {},
+        "unexpectedEvents": [],
+        "compared": 228,
+        "matched": 228,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 6,
+            "matched": 6
+          },
+          "Hon Hai capital surplus": {
+            "compared": 6,
+            "matched": 6
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "c1aeb362f241d33cb64def2a002cac0577cc9e295b9f1cc17514759e025f04ac",
+        "native_sha256": "c1aeb362f241d33cb64def2a002cac0577cc9e295b9f1cc17514759e025f04ac"
+      }
+    },
+    {
+      "tag": "HFE",
+      "timeframe": "1M",
+      "csv_sha256": "0c547c4d4d357e038d9dcc5b2fa7e5ff3c830d107da499c672c577abbbaf8ac1",
+      "rows": 6,
+      "siteBars": 65,
+      "price_csv_sha256": "f96e20d2e8fe56360d3aa59c1648a3e9e53f9a37ffbf4b2510214aa411b232b0",
+      "after": {
+        "status": "model",
+        "logged": 1,
+        "matchedCandles": 0,
+        "candle_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excluded": {
+          "missing site candle": {
+            "count": 6,
+            "first": 1117587600000
+          }
+        },
+        "unexpectedEvents": [
+          1627866000000
+        ],
+        "compared": 0,
+        "matched": 0,
+        "differences": [],
+        "fields": {},
+        "plotChecks": {},
+        "chartPlots": {},
+        "log_sha256": "ac9a337bcf40df27ae272d75720c2ebf795258b11c0e94de9a6476dc0c8f1cb9",
+        "native_sha256": "274cc7642a6623734af06b59a2f400c483b1215b08ac13d3952bffaa07a24b88"
+      },
+      "nativeCandles": {
+        "status": "model",
+        "logged": 6,
+        "matchedCandles": 6,
+        "candle_sha256": "09ef42f8ced3053ebebd59dbdcfbc661b159232e4e2f32aae7b627e02f39d49b",
+        "excluded": {},
+        "unexpectedEvents": [],
+        "compared": 228,
+        "matched": 228,
+        "differences": [],
+        "fields": {
+          "TWSE:2317 TOTAL_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 SHRHLDRS_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_EQUITY_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 MINORITY_INTEREST on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 COMMON_STOCK_PAR on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 ADDITIONAL_PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PAID_IN_CAPITAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PAID_IN_CAPITAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 RETAINED_EARNINGS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 RETAINED_EARNINGS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_COMMON_EQUITY on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TREASURY_STOCK_COMMON on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 1,
+            "siteMissing": 1
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 PREFERRED_STOCK_CARRYING_VALUE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 OTHER_LIABILITIES_TOTAL on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 DEFERRED_TAX_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_NON_CURRENT_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 LONG_TERM_DEBT_EXCL_CAPITAL_LEASE on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_LIABILITIES on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 TOTAL_ASSETS on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET off": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          },
+          "TWSE:2317 EQUITY_TO_ASSET on": {
+            "compared": 6,
+            "matched": 6,
+            "nativeMissing": 0,
+            "siteMissing": 0
+          }
+        },
+        "plotChecks": {
+          "Hon Hai equity": {
+            "compared": 6,
+            "matched": 6
+          },
+          "Hon Hai capital surplus": {
+            "compared": 6,
+            "matched": 6
+          }
+        },
+        "chartPlots": {},
+        "log_sha256": "274cc7642a6623734af06b59a2f400c483b1215b08ac13d3952bffaa07a24b88",
+        "native_sha256": "274cc7642a6623734af06b59a2f400c483b1215b08ac13d3952bffaa07a24b88"
+      }
+    }
+  ],
+  "repeated": [
+    {
+      "tag": "HFEW",
+      "timeframe": "1D",
+      "csv_sha256": "6a9aa0d1c91ee54dbabc8ee1dc6f50713e36831e82a9c0a6c05193a57f354fc0",
+      "downloaded": "2026-12-02T17:16:21.296Z"
+    },
+    {
+      "tag": "HFE",
+      "timeframe": "1D",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "downloaded": "2026-12-02T16:52:50.966Z"
+    },
+    {
+      "tag": "HFE",
+      "timeframe": "1D",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "downloaded": "2026-12-02T17:14:26.176Z"
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032"
+}

@@ -1,0 +1,423 @@
+{
+  "manifest": "pine-tv-tsmc-filing-shares-20261127.json",
+  "manifest_sha256": "1a60ed47a43c7df6fb8c3a6721b3bf67fe865c04236b9017cca6187cb89be43a",
+  "through": "2026-11-27",
+  "cases": [
+    {
+      "version": 4,
+      "matchedInputBars": 300,
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "checks": {
+        "basic event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928255000,
+            "present": true
+          }
+        },
+        "basic carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "diluted event": {
+          "compared": 300,
+          "differences": 2,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 259000,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928877000,
+            "present": true
+          }
+        },
+        "diluted carry": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 259000,
+          "first": {
+            "time": 1790730000000,
+            "expected": 25931693000,
+            "actual": 25931952000,
+            "present": true
+          }
+        },
+        "EPS event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 15.3602,
+            "present": true
+          }
+        },
+        "EPS carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "annual diluted": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "quarter income": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "bar close": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3000,
+        "missing": 885,
+        "differences": 44
+      },
+      "last": [
+        null,
+        25930729000,
+        null,
+        25931693000,
+        null,
+        29.4256,
+        25930557000,
+        763064422000,
+        39065491,
+        1795757100000
+      ]
+    },
+    {
+      "version": 5,
+      "matchedInputBars": 300,
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "checks": {
+        "basic event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928255000,
+            "present": true
+          }
+        },
+        "basic carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "diluted event": {
+          "compared": 300,
+          "differences": 2,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 259000,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928877000,
+            "present": true
+          }
+        },
+        "diluted carry": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 259000,
+          "first": {
+            "time": 1790730000000,
+            "expected": 25931693000,
+            "actual": 25931952000,
+            "present": true
+          }
+        },
+        "EPS event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 15.3602,
+            "present": true
+          }
+        },
+        "EPS carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "annual diluted": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "quarter income": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "bar close": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3000,
+        "missing": 885,
+        "differences": 44
+      },
+      "last": [
+        null,
+        25930729000,
+        null,
+        25931693000,
+        null,
+        29.4256,
+        25930557000,
+        763064422000,
+        39065491,
+        1795757100000
+      ]
+    },
+    {
+      "version": 6,
+      "matchedInputBars": 300,
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "checks": {
+        "basic event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928255000,
+            "present": true
+          }
+        },
+        "basic carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "diluted event": {
+          "compared": 300,
+          "differences": 2,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 259000,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 25928877000,
+            "present": true
+          }
+        },
+        "diluted carry": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 259000,
+          "first": {
+            "time": 1790730000000,
+            "expected": 25931693000,
+            "actual": 25931952000,
+            "present": true
+          }
+        },
+        "EPS event": {
+          "compared": 300,
+          "differences": 1,
+          "missing": 295,
+          "firstValid": 1759194000000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 15.3602,
+            "present": true
+          }
+        },
+        "EPS carry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "annual diluted": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "quarter income": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "bar close": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3000,
+        "missing": 885,
+        "differences": 44
+      },
+      "last": [
+        null,
+        25930729000,
+        null,
+        25931693000,
+        null,
+        29.4256,
+        25930557000,
+        763064422000,
+        39065491,
+        1795757100000
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "expected": "第 1 行，第 1 欄：Could not find function or function reference 'financial'.",
+      "actual": "第 3 行，第 6 欄：Pine Script v1 Error at @L3:C5: 'financial' is not available in Pine Script v1. It was added in a later version.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": false
+    },
+    {
+      "version": 2,
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'financial'.",
+      "actual": "第 3 行，第 6 欄：Pine Script v2 Error at @L3:C5: 'financial' is not available in Pine Script v2. It was added in a later version.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": false
+    },
+    {
+      "version": 3,
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'financial'.",
+      "actual": "第 3 行，第 6 欄：Pine Script v3 Error at @L3:C5: 'financial' is not available in Pine Script v3. It was added in a later version.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": false
+    }
+  ],
+  "source": {
+    "file": "pine-site-tsmc-financial-components-20261125.json",
+    "sha256": "12e1f6e0b70aa1fed5dd4a0ec8c6d2d7fb23936744ea432ce2270af638c4ac85"
+  },
+  "runtime_sha256": "668ca4f36bfb13e186c9f8139b980ad0f0274ce1c667137bf0eb945fe6e9b2c2",
+  "passed": false
+}

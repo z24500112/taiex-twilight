@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW v6 short history in requested contexts", precision=8, calc_bars_count=12, dynamic_requests=true)
+num(float v) => na(v) ? "~" : str.tostring(v, "#.########")
+buffered(int seed) =>
+    float basis = (open + 2 * close + low) / 4
+    max_bars_back(basis, 41)
+    max_bars_back(close, 41)
+    max_bars_back(time, 41)
+    int offset = (bar_index + seed) % 5
+    float past = basis[offset]
+    string row = str.tostring(bar_index) + ":" + num(time) + ":" + num(time_close) + ":" + num(open) + ":" + num(high) + ":" + num(low) + ":" + num(close) + ":" + num(volume) + ":" + str.tostring(offset) + ":" + num(time[offset]) + ":" + num(close[offset]) + ":" + num(past)
+    [row, past]
+[peer, peerValue] = request.security("TWSE_DLY:2317", timeframe.period, buffered(0), gaps=barmerge.gaps_off, calc_bars_count=12)
+[week, weekValue] = request.security("TWSE_DLY:2317", "1W", buffered(3), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, calc_bars_count=12)
+[sparse, sparseValue] = request.security("TWSE_DLY:2317", "1W", buffered(3), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, calc_bars_count=12)
+string host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+word(string v) => na(v) ? "~" : v
+log.info("HBR|" + host + "|" + word(peer) + "|" + word(week) + "|" + word(sparse) + "|" + num(peerValue) + "|" + num(weekValue) + "|" + num(sparseValue))
+plot(peerValue, "Peer basis")
+plot(weekValue, "Weekly basis")
+plot(sparseValue, "Weekly events")

@@ -1,0 +1,23 @@
+//@version=4
+study("Pine Taiwan Nested Args 4 lexical", precision=10)
+baseSymbol = syminfo.tickerid
+baseFrame = timeframe.period
+readSymbol() => baseSymbol
+readFrame() => baseFrame
+identity(a) => a
+relay(sym, tf) => security(identity(sym), identity(tf), close)
+local() =>
+    s = syminfo.tickerid
+    t = timeframe.period
+    relay(s, t)
+value() => syminfo.tickerid
+r = "TPEX:6488"
+plot(time, "AT")
+plot(close, "AC")
+plot(security(r, "M", security(syminfo.tickerid, timeframe.period, close)), "A1")
+plot(security(r, "M", security(readSymbol(), readFrame(), close)), "A2")
+plot(security(r, "M", security(identity(baseSymbol), identity(baseFrame), close)), "A3")
+plot(security(r, "M", local()), "A4")
+plot(security(r, "M", relay(tf=timeframe.period, sym=syminfo.tickerid)), "A5")
+plot(security(r, "M", security(baseSymbol, baseFrame, close)), "A6")
+plot(security(r, "M", value() == r ? 1 : 0), "A7")

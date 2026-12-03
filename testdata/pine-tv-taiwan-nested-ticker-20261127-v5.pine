@@ -1,0 +1,3 @@
+//@version=5
+indicator("TW chart ticker v5")
+plot(syminfo.main_tickerid == "TWSE_DLY:2330" ? 1 : 0)

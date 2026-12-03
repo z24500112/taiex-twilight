@@ -1,0 +1,249 @@
+{
+  "method": "TradingView in-app browser Pine Editor, native diagnostics and Download logs",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chart_type": "Candles",
+  "dividendAdjustment": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-20"
+  ],
+  "observedWindow": [
+    "2026-11-06",
+    "2026-11-20"
+  ],
+  "inputs": {},
+  "weekly": {
+    "symbol": "TWSE:3321",
+    "timeframe": "1W",
+    "capture": "weekly-v6",
+    "fixture": "pine-tv-taiwan-collections-20261125.json",
+    "adjustment": "none"
+  },
+  "hour": {
+    "symbol": "TWSE:2330",
+    "timeframe": "60",
+    "capture": "v6-self-intrabars",
+    "fixture": "pine-tv-taiwan-loop-data-20261126.json"
+  },
+  "sources": {
+    "v5-wrapped": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v5-wrapped.pine",
+      "version": 5,
+      "sha256": "98238db9987752da3b5a61d753527bda4bee192e328acf938255a97290452d1b",
+      "editor_fingerprint": "d7ba9640"
+    },
+    "v6-wrapped": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-wrapped.pine",
+      "version": 6,
+      "sha256": "dc1b9c1412d62014b164f64d47f1015bb555c48647a4ea3a15b48e0db104e061",
+      "editor_fingerprint": "91ecff8e"
+    },
+    "v6-aggression": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-aggression.pine",
+      "version": 6,
+      "sha256": "f732d657aca1fa538540a1af490bf383c482b1f7b32c0c42661f9cc71e39c611",
+      "editor_fingerprint": "44a7d749"
+    },
+    "v6-aggression-hour": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-aggression-hour.pine",
+      "version": 6,
+      "sha256": "132a90672c53872a4fc0f661958b77dfc21abd3e304d170784d99bf150c21ea2",
+      "editor_fingerprint": "14fe99e3"
+    },
+    "v1-parentheses": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v1-parentheses.pine",
+      "version": 1,
+      "sha256": "6c7e9dd08c4256301f123eb2ed6dc0d33241ab10582ee5d33bc65a61211ec706",
+      "editor_fingerprint": "c6f2a2b8"
+    },
+    "v4-parentheses": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v4-parentheses.pine",
+      "version": 4,
+      "sha256": "40e753d099c2ed67c4316a33f87254e553c1a4586a6dec22dad7ffec4be858d0",
+      "editor_fingerprint": "3532e120"
+    },
+    "v5-parentheses": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v5-parentheses.pine",
+      "version": 5,
+      "sha256": "1fce1f75ad41dcb6c64af26f921875706bb7daecba16d69fe4fb1182026a80d4",
+      "editor_fingerprint": "6f3a5080"
+    },
+    "v5-brackets": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v5-brackets.pine",
+      "version": 5,
+      "sha256": "5583a1d55879f9f6aa469f3b63b76ff697111ddd0cbc268cfbc3ed6d6e49cdce",
+      "editor_fingerprint": "063a2b14"
+    },
+    "v5-aggression": {
+      "file": "pine-tv-taiwan-source-lines-20261126-v5-aggression.pine",
+      "version": 5,
+      "sha256": "eb3226e441699292332c032b7fa687efe599c892527020a314a775fa1e69cebb",
+      "editor_fingerprint": "0a35cd75"
+    }
+  },
+  "captures": [
+    {
+      "id": "v5-wrapped",
+      "version": 5,
+      "source": "v5-wrapped",
+      "file": "pine-tv-taiwan-source-lines-20261126-v5-wrapped.csv.gz",
+      "packed_sha256": "d1c2703fc9a4253ba29de28f7e4badea8fe85accb62c4e74a8d6c9d0d6318f5a",
+      "csv_sha256": "3d73d970bfc3d6bf44ea70085f5ef28e5c610ff32912100e22fdb9fba211fb73",
+      "exported_at": "2026-11-26T05:10:14.080Z",
+      "bars": 11,
+      "logs": 22,
+      "first": 1793926800000,
+      "last": 1795136400000,
+      "tag": "SLV",
+      "plot": "Delta",
+      "fields": [
+        "change",
+        "previous",
+        "average"
+      ],
+      "warmup": 3
+    },
+    {
+      "id": "v6-wrapped",
+      "version": 6,
+      "source": "v6-wrapped",
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-wrapped.csv.gz",
+      "packed_sha256": "d1c2703fc9a4253ba29de28f7e4badea8fe85accb62c4e74a8d6c9d0d6318f5a",
+      "csv_sha256": "3d73d970bfc3d6bf44ea70085f5ef28e5c610ff32912100e22fdb9fba211fb73",
+      "exported_at": "2026-11-26T05:09:25.305Z",
+      "bars": 11,
+      "logs": 22,
+      "first": 1793926800000,
+      "last": 1795136400000,
+      "tag": "SLV",
+      "plot": "Delta",
+      "fields": [
+        "change",
+        "previous",
+        "average"
+      ],
+      "warmup": 3
+    },
+    {
+      "id": "v6-aggression",
+      "version": 6,
+      "source": "v6-aggression",
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-aggression.csv.gz",
+      "packed_sha256": "3c6cfa713e4662acd3d04d489adff563927b0e2145a580843ff90903a34d16b6",
+      "csv_sha256": "817d72fe41454c94e8b0442d65bea1e1e2275a09d3efb5cc5ae0ab21c44b1b64",
+      "exported_at": "2026-11-26T05:07:59.330Z",
+      "bars": 11,
+      "logs": 22,
+      "first": 1793926800000,
+      "last": 1795136400000,
+      "tag": "SLA",
+      "plot": "Aggressor",
+      "fields": [
+        "dailySide",
+        "weeklySide",
+        "flag",
+        "buy",
+        "sell"
+      ],
+      "warmup": 0
+    },
+    {
+      "id": "v6-aggression-hour",
+      "version": 6,
+      "source": "v6-aggression-hour",
+      "file": "pine-tv-taiwan-source-lines-20261126-v6-aggression-hour.csv.gz",
+      "packed_sha256": "fa503a1107f666df6acd5ce0d5efef99505f74e523a3493dc22dc6617bd10d55",
+      "csv_sha256": "4ad28e5bbf91331d96229b1787c19c8582fd78cf832ce441048005592c4e0f93",
+      "exported_at": "2026-11-26T05:25:29.037Z",
+      "bars": 5,
+      "logs": 10,
+      "first": 1794531600000,
+      "last": 1795050000000,
+      "tag": "SLM",
+      "plot": "Hour count",
+      "fields": [
+        "count",
+        "missingSides",
+        "open1",
+        "open2",
+        "open3",
+        "open4",
+        "open5"
+      ],
+      "warmup": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-parentheses",
+      "source": "v1-parentheses",
+      "version": 1,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Script could not be translated from: |E|"
+        }
+      ]
+    },
+    {
+      "id": "v4-parentheses",
+      "source": "v4-parentheses",
+      "version": 4,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 2,
+          "column": 1,
+          "message": "Syntax error at input 'end of line without line continuation'."
+        }
+      ]
+    },
+    {
+      "id": "v5-parentheses",
+      "source": "v5-parentheses",
+      "version": 5,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 2,
+          "column": 11,
+          "message": "Mismatched input 'end of line without line continuation' expecting ')'"
+        }
+      ]
+    },
+    {
+      "id": "v5-brackets",
+      "source": "v5-brackets",
+      "version": 5,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 3,
+          "column": 14,
+          "message": "Syntax error at input 'end of line without line continuation'"
+        }
+      ]
+    },
+    {
+      "id": "v5-aggression",
+      "source": "v5-aggression",
+      "version": 5,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 7,
+          "column": 12,
+          "message": "Undeclared identifier 'aggressor_side'"
+        }
+      ]
+    }
+  ]
+}

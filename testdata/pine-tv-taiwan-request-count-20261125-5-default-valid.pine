@@ -1,0 +1,10 @@
+//@version=5
+indicator("Pine Taiwan Count Default 5 valid", dynamic_requests=true)
+base=ticker.standard(syminfo.tickerid)
+dayValue(int count=-1) => request.security(base, timeframe.period, close, calc_bars_count=count)
+inside(int count=-1) => array.size(request.security_lower_tf(base, "60", close, calc_bars_count=count))
+d=dayValue(50)
+h=inside(50)
+plot(d, "day")
+if barstate.islastconfirmedhistory
+    log.info("ADEFAULT|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(d) + "," + str.tostring(h) + "," + str.tostring(timenow))

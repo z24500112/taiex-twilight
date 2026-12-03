@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW v6 trade minutes", precision=12, calc_bars_count=4500)
+n(float value) => str.tostring(value, "#.################")
+barText() => n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+emit(string header, string symbol, array<string> minutes) =>
+    size = minutes.size()
+    prefix = header + "|" + symbol + "|" + str.tostring(size) + "|"
+    if size == 0
+        log.info(prefix + "0|")
+    else
+        for offset = 0 to size - 1 by 32
+            part = minutes.slice(offset, math.min(offset + 32, size))
+            log.info(prefix + str.tostring(offset) + "|" + part.join(";"))
+a = request.security_lower_tf("TWSE:2330", "1", barText(), calc_bars_count=20000)
+b = request.security_lower_tf("TWSE:3321", "1", barText(), calc_bars_count=20000)
+if time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time_close >= timestamp("Asia/Taipei", 2026, 11, 3, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    header = "TM6|" + syminfo.tickerid + "|" + timeframe.period + "|" + barText() + "|" + n(time[1]) + "," + n(time_close[1]) + "," + n(last_bar_time) + "," + str.tostring(barstate.isconfirmed)
+    emit(header, "2330", a)
+    emit(header, "3321", b)
+plot(a.size(), "TSMC one minute bars")
+plot(b.size(), "United one minute bars")

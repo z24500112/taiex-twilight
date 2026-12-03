@@ -1,0 +1,7 @@
+//@version=4
+study("Pine TW Rank Ignores Series", precision=10)
+active = time >= 1793667600000 and time <= 1795136400000
+fires = active and dayofmonth % 3 != 0
+fixedRank(unused) => 1
+last = valuewhen(fires, close, fixedRank(dayofmonth % 2))
+plot(active ? last : na, "LR_ignored")

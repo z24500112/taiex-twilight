@@ -1,0 +1,13 @@
+//@version=4
+study("TW weekly benchmark 4", precision=10)
+peer_close = security("TWSE_DLY:00981A", "W", close[1])
+peer_time = security("TWSE_DLY:00981A", "W", time[1])
+peer_mean = security("TWSE_DLY:00981A", "W", sma(close[1], 4))
+chart_mean = sma(peer_close, 4)
+plot(volume, title="Shares")
+plot(peer_time, title="Peer week")
+plot(peer_close, title="Peer prior close")
+plot(peer_mean, title="Four peer weeks")
+plot(chart_mean, title="Four chart bars")
+plot(100 * (close / close[5] - peer_close / peer_close[5]), title="Excess return")
+plot(peer_close > peer_mean ? 1 : 0, title="Peer trend")

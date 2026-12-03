@@ -1,0 +1,339 @@
+{
+  "method": "TradingView in-app browser Pine Editor, chart data CSV and diagnostics",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chart_type": "Candles",
+  "dividendAdjustment": false,
+  "captured_on": "2026-11-26",
+  "window": [
+    "2026-11-03",
+    "2026-11-20"
+  ],
+  "candle_fields": [
+    "time",
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "sources": {
+    "v1-fixed": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v1-fixed.pine",
+      "version": 1,
+      "sha256": "f66b8a6fb345537034c38bad59a33a39b0f66d34e20c9bafb6983ddd586284a2",
+      "editor_fingerprint": "1603ac6f"
+    },
+    "v1-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v1-series.pine",
+      "version": 1,
+      "sha256": "e0dc9df2b50b7ca9b63302c94832ffefdad6daa4de4cedc6c3212100c3cf09c1",
+      "editor_fingerprint": "929e1977"
+    },
+    "v2-fixed": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v2-fixed.pine",
+      "version": 2,
+      "sha256": "20d686452a43f26f9c066761fa688f295d7693e7b89a2c0218887448117379f2",
+      "editor_fingerprint": "f5957ad5"
+    },
+    "v2-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v2-series.pine",
+      "version": 2,
+      "sha256": "1666ec56ef86ed16bd6f17b548117f3a0d0a61a096264a2661d14bf75a0fa244",
+      "editor_fingerprint": "f4b53bcb"
+    },
+    "v3-fixed": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v3-fixed.pine",
+      "version": 3,
+      "sha256": "497716d04e4ac1b6188ade2b631c0728298b31a9757be19c35b259db1e90d609",
+      "editor_fingerprint": "d6806a37"
+    },
+    "v3-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v3-series.pine",
+      "version": 3,
+      "sha256": "732837f054e9e3bc28f17787df1d12312dd94cf9b41456eb6b26e04e9fccc51a",
+      "editor_fingerprint": "00c1d507"
+    },
+    "v4-fixed": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-fixed.pine",
+      "version": 4,
+      "sha256": "60a0e990d0b01b2904f8598b618dd8fbf506a9c7c1cfaa1fb9d6cc36608e174b",
+      "editor_fingerprint": "8fc28689"
+    },
+    "v4-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-series.pine",
+      "version": 4,
+      "sha256": "b6f07fb53ede9417d28e3b320933c18a45a26e8eb7306c0c03dd9c571c5d2bec",
+      "editor_fingerprint": "03e5c763"
+    },
+    "v4-nested-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-nested-series.pine",
+      "version": 4,
+      "sha256": "7936d129279e6346b79b176b2bc93451782c31470ea498079c24b502dd66b708",
+      "editor_fingerprint": "e4377a62"
+    },
+    "v4-return-series": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-return-series.pine",
+      "version": 4,
+      "sha256": "086353f6af9052be56dafcba7f99decb691d9219025fb0f509362e05bc56d484",
+      "editor_fingerprint": "77407e9c"
+    },
+    "v4-source-series-bool": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-source-series-bool.pine",
+      "version": 4,
+      "sha256": "4b92b2ca9f2763c17a118d915af5c5c5e1ce3f68247966dc7715ea8878c0b35c",
+      "editor_fingerprint": "c3caa1fc"
+    },
+    "v3-source-series-bool": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v3-source-series-bool.pine",
+      "version": 3,
+      "sha256": "3287829b5000c00161a1b1d11c88ee2db6ed95a5ae4f84bb703ddb77849518b3",
+      "editor_fingerprint": "3be12ce6"
+    },
+    "v4-ignored-argument": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-ignored-argument.pine",
+      "version": 4,
+      "sha256": "ea5e3b77374543fb21e75a7d2463017982fc080ad56b5bfa6a8739f8fd9ea6fd",
+      "editor_fingerprint": "df52ac7b"
+    },
+    "v4-unused-rank": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-unused-rank.pine",
+      "version": 4,
+      "sha256": "84978812338bb3942edb5ba94e0d305ed750f8eeb7c9530cf2f672b0fca2038d",
+      "editor_fingerprint": "3ab41482"
+    },
+    "v4-series-plot": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-series-plot.pine",
+      "version": 4,
+      "sha256": "7df04ed8d7d6f7c9e8e51e5c017a42d8684a8d19b36f6dc21e7ea26ed4ec9b4f",
+      "editor_fingerprint": "12f285f6"
+    },
+    "v4-assigned-expression": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-assigned-expression.pine",
+      "version": 4,
+      "sha256": "5916f7474100c166a643a47178781e3b584e8e30982703d4ec72d1e2eb84b371",
+      "editor_fingerprint": "bff716ec"
+    },
+    "v1-named": {
+      "file": "pine-tv-taiwan-legacy-type-checks-20261126-v1-named.pine",
+      "version": 1,
+      "sha256": "3cfb7e7b3fa296f1a29e683c19a7bcbe061417d7c11d9feaf9de46ad01c89ee4",
+      "editor_fingerprint": "4eae56ed"
+    },
+    "v1-named-rank-only": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v1-named-rank-only.pine",
+      "version": 1,
+      "sha256": "5e863155a4e563367991e4b2b05c664c76720115c6863f872a67e57722bfdca8",
+      "editor_fingerprint": "f245c4ba"
+    },
+    "v2-named": {
+      "file": "pine-tv-taiwan-legacy-type-checks-20261126-v2-named.pine",
+      "version": 2,
+      "sha256": "579004ac01593600c37290b178e3ff054b3918964d983ec3d23af0dbfea8b0c9",
+      "editor_fingerprint": "ad0f1737"
+    },
+    "v2-named-rank-only": {
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v2-named-rank-only.pine",
+      "version": 2,
+      "sha256": "b2706981391bf7729dd11b27f9dcf6c954f8741051976433df6b0d9094e068cf",
+      "editor_fingerprint": "3469e798"
+    }
+  },
+  "captures": [
+    {
+      "id": "v4-fixed",
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LR_first",
+        "LR_second"
+      ],
+      "parameters": {
+        "Extra events": 1
+      },
+      "version": 4,
+      "csv_sha256": "66a119897b4b5a12b4c68ca4714d781f8ea46c224984df2789d73f99d36745d8",
+      "packed_sha256": "3f6a07fca3282daf506f250b751ca5dcc2993bee0b0f48b50619655be7d308f9"
+    },
+    {
+      "id": "v3-fixed",
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v3-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LR_first",
+        "LR_second"
+      ],
+      "parameters": {
+        "Extra events": 1
+      },
+      "version": 3,
+      "csv_sha256": "66a119897b4b5a12b4c68ca4714d781f8ea46c224984df2789d73f99d36745d8",
+      "packed_sha256": "3f6a07fca3282daf506f250b751ca5dcc2993bee0b0f48b50619655be7d308f9"
+    },
+    {
+      "id": "v2-fixed",
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v2-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LR_first",
+        "LR_second"
+      ],
+      "parameters": {
+        "Extra events": 1
+      },
+      "version": 2,
+      "csv_sha256": "66a119897b4b5a12b4c68ca4714d781f8ea46c224984df2789d73f99d36745d8",
+      "packed_sha256": "3f6a07fca3282daf506f250b751ca5dcc2993bee0b0f48b50619655be7d308f9"
+    },
+    {
+      "id": "v1-fixed",
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v1-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LR_first",
+        "LR_second"
+      ],
+      "parameters": {
+        "Extra events": 1
+      },
+      "version": 1,
+      "csv_sha256": "66a119897b4b5a12b4c68ca4714d781f8ea46c224984df2789d73f99d36745d8",
+      "packed_sha256": "3f6a07fca3282daf506f250b751ca5dcc2993bee0b0f48b50619655be7d308f9"
+    },
+    {
+      "id": "v4-ignored-argument",
+      "file": "pine-tv-taiwan-legacy-ranks-20261126-v4-ignored-argument.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LR_ignored"
+      ],
+      "parameters": {},
+      "version": 4,
+      "csv_sha256": "d320a82190e98287ae76b0a4c13c4544f5bcd180ef4b200916f0663a93241012",
+      "packed_sha256": "9fcd5ace9f49d9a17b02ff87a767c6489bdb0104cbd9c9660e6cc67404e5adaf"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-series",
+      "phase": "compile",
+      "line": 1,
+      "column": 1,
+      "message": "Error: Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+    },
+    {
+      "id": "v2-series",
+      "phase": "compile",
+      "line": 5,
+      "column": 1,
+      "message": "Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+    },
+    {
+      "id": "v3-series",
+      "phase": "compile",
+      "line": 5,
+      "column": 1,
+      "message": "Cannot call `valuewhen` with arguments (series[bool], series, series); available overloads: valuewhen(series[bool], series, integer) => series;"
+    },
+    {
+      "id": "v4-series",
+      "phase": "compile",
+      "line": 5,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer;"
+    },
+    {
+      "id": "v4-nested-series",
+      "phase": "compile",
+      "line": 10,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer;"
+    },
+    {
+      "id": "v4-return-series",
+      "phase": "compile",
+      "line": 4,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer"
+    },
+    {
+      "id": "v4-unused-rank",
+      "phase": "compile",
+      "line": 4,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer"
+    },
+    {
+      "id": "v4-series-plot",
+      "phase": "compile",
+      "line": 5,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer"
+    },
+    {
+      "id": "v4-assigned-expression",
+      "phase": "compile",
+      "line": 4,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer;"
+    },
+    {
+      "id": "v3-source-series-bool",
+      "phase": "compile",
+      "line": 3,
+      "column": 1,
+      "message": "Cannot call `valuewhen` with arguments (series[bool], series[bool], integer); available overloads: valuewhen(series[bool], series, integer) => series;"
+    },
+    {
+      "id": "v4-source-series-bool",
+      "phase": "compile",
+      "line": 3,
+      "column": 1,
+      "message": "Cannot call 'valuewhen' with 'source'=series[bool]. The argument should be of type: series[float];"
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "v1-named",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error",
+      "previous_capture": {
+        "fixture": "pine-tv-taiwan-legacy-type-checks-20261126.json",
+        "id": "v1-named"
+      }
+    },
+    {
+      "id": "v2-named",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error",
+      "previous_capture": {
+        "fixture": "pine-tv-taiwan-legacy-type-checks-20261126.json",
+        "id": "v2-named"
+      }
+    },
+    {
+      "id": "v1-named-rank-only",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error"
+    },
+    {
+      "id": "v2-named-rank-only",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error"
+    }
+  ]
+}

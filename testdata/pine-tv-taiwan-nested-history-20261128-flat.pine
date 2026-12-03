@@ -1,0 +1,18 @@
+//@version=6
+indicator("TW v6 nested flat", precision=0, calc_bars_count=13)
+stock = "TWSE_DLY:2317"
+sourceData() =>
+    [t, ix] = request.security_lower_tf(syminfo.tickerid, "1", [time, bar_index], calc_bars_count=37)
+    [time, time_close, volume, bar_index, t.size(), t.size() > 0 ? t.first() : na, ix.size() > 0 ? ix.first() : na]
+[origin, finish, shares, ordinal, count, first, child] = sourceData()
+plot(bar_index, "NH Chart index")
+plot(time, "NH Chart time")
+plot(time_close, "NH Chart end")
+plot(volume, "NH Chart shares")
+plot(origin, "NH Origin")
+plot(finish, "NH End")
+plot(shares, "NH Shares")
+plot(ordinal, "NH Requested index")
+plot(count, "NH Count")
+plot(first, "NH First time")
+plot(child, "NH Child index")

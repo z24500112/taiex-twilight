@@ -1,0 +1,865 @@
+{
+  "fixture": "pine-tv-taiwan-tables-20261126.json",
+  "method": "stock-table-drawing-and-diagnostic-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "a354cc132e8652c8d2406bc507b9ab22ac90f3a18dd1301c69e2fa086322ad39",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "market": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "range": [
+      "2025-01-06",
+      "2026-11-20"
+    ],
+    "history": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f",
+      "rows": 454
+    }
+  },
+  "nativeIndexOffset": 7396,
+  "targetTime": 1795136400000,
+  "cases": [
+    {
+      "id": "v6",
+      "version": 6,
+      "source_sha256": "b18e951ccd8061f39fd17ff0be8ea09b75a5bc81d75a90ac63484676a4e8e708",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TTClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 0,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v6.png",
+        "checks": {
+          "count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "position": {
+            "actual": "top_right",
+            "expected": "top_right",
+            "matched": true
+          },
+          "rows": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "columns": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "text.0,0": {
+            "actual": "TWSE 2330",
+            "expected": "TWSE 2330",
+            "matched": true
+          },
+          "text.0,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.0,2": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.1,0": {
+            "actual": "Close 2000",
+            "expected": "Close 2000",
+            "matched": true
+          },
+          "text.1,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.1,2": {
+            "actual": "Open 2035",
+            "expected": "Open 2035",
+            "matched": true
+          },
+          "text.2,0": {
+            "actual": "Low 1970",
+            "expected": "Low 1970",
+            "matched": true
+          },
+          "text.2,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.2,2": {
+            "actual": "High 2060",
+            "expected": "High 2060",
+            "matched": true
+          },
+          "merges": {
+            "actual": [
+              {
+                "startCol": 0,
+                "startRow": 0,
+                "endCol": 2,
+                "endRow": 0
+              }
+            ],
+            "expected": [
+              {
+                "startCol": 0,
+                "startRow": 0,
+                "endCol": 2,
+                "endRow": 0
+              }
+            ],
+            "matched": true
+          },
+          "header.bold": {
+            "actual": true,
+            "expected": true,
+            "matched": true
+          },
+          "header.italic": {
+            "actual": true,
+            "expected": true,
+            "matched": true
+          }
+        },
+        "compared": 16,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "source_sha256": "7b2e8663b2cf53cb70a3f68cd49f56fcd6af60a748560561e7766dc7e5b833bb",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TTClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTCount": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 0,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v5.png",
+        "checks": {
+          "count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "position": {
+            "actual": "top_right",
+            "expected": "top_right",
+            "matched": true
+          },
+          "rows": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "columns": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "text.0,0": {
+            "actual": "TWSE 2330",
+            "expected": "TWSE 2330",
+            "matched": true
+          },
+          "text.0,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.0,2": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.1,0": {
+            "actual": "Close 2000",
+            "expected": "Close 2000",
+            "matched": true
+          },
+          "text.1,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.1,2": {
+            "actual": "Open 2035",
+            "expected": "Open 2035",
+            "matched": true
+          },
+          "text.2,0": {
+            "actual": "Low 1970",
+            "expected": "Low 1970",
+            "matched": true
+          },
+          "text.2,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.2,2": {
+            "actual": "High 2060",
+            "expected": "High 2060",
+            "matched": true
+          },
+          "merges": {
+            "actual": [
+              {
+                "startCol": 0,
+                "startRow": 0,
+                "endCol": 2,
+                "endRow": 0
+              }
+            ],
+            "expected": [
+              {
+                "startCol": 0,
+                "startRow": 0,
+                "endCol": 2,
+                "endRow": 0
+              }
+            ],
+            "matched": true
+          },
+          "header.bold": {
+            "actual": false,
+            "expected": false,
+            "matched": true
+          },
+          "header.italic": {
+            "actual": false,
+            "expected": false,
+            "matched": true
+          }
+        },
+        "compared": 16,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-clear",
+      "version": 4,
+      "source_sha256": "b6511ff5e62162068e4e8843a0ee8ef2a5ae4fc61049a112002ac17014ebe6a0",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TTClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1485,
+        "missing": 0,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v4-clear.png",
+        "checks": {
+          "count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "position": {
+            "actual": "top_right",
+            "expected": "top_right",
+            "matched": true
+          },
+          "rows": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "columns": {
+            "actual": 3,
+            "expected": 3,
+            "matched": true
+          },
+          "text.0,0": {
+            "actual": "TWSE 2330",
+            "expected": "TWSE 2330",
+            "matched": true
+          },
+          "text.0,1": {
+            "actual": "Covered B",
+            "expected": "Covered B",
+            "matched": true
+          },
+          "text.0,2": {
+            "actual": "Covered C",
+            "expected": "Covered C",
+            "matched": true
+          },
+          "text.1,0": {
+            "actual": "Close 2000",
+            "expected": "Close 2000",
+            "matched": true
+          },
+          "text.1,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.1,2": {
+            "actual": "Open 2035",
+            "expected": "Open 2035",
+            "matched": true
+          },
+          "text.2,0": {
+            "actual": "Low 1970",
+            "expected": "Low 1970",
+            "matched": true
+          },
+          "text.2,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "text.2,2": {
+            "actual": "High 2060",
+            "expected": "High 2060",
+            "matched": true
+          },
+          "merges": {
+            "actual": [],
+            "expected": [],
+            "matched": true
+          },
+          "header.bold": {
+            "actual": false,
+            "expected": false,
+            "matched": true
+          },
+          "header.italic": {
+            "actual": false,
+            "expected": false,
+            "matched": true
+          }
+        },
+        "compared": 16,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-merge-overlap",
+      "version": 6,
+      "source_sha256": "4e1c6bd258044d73d499811a0accfcc5f424cda722934d114e01c56376bea928",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TTErrorGate": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 297,
+        "missing": 0,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v6-merge-overlap.png",
+        "checks": {
+          "count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "position": {
+            "actual": "top_right",
+            "expected": "top_right",
+            "matched": true
+          },
+          "visibleText": {
+            "actual": [
+              "First"
+            ],
+            "expected": [
+              "First"
+            ],
+            "matched": true
+          }
+        },
+        "compared": 3,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-lifecycle",
+      "version": 6,
+      "source_sha256": "2f883036d2b82fa38737435f8d3d79a9606ea5d469e88d5773777642f3cc3836",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TLClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TLIndex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TLClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TLDuring": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 296,
+          "firstValid": 1795136400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TLAfter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 296,
+          "firstValid": 1795136400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TLAll": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 592,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v6-lifecycle.png",
+        "checks": {
+          "count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          }
+        },
+        "compared": 1,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-style-single",
+      "version": 4,
+      "source_sha256": "9a27e336a85999712d63b476c034db5680377b623a62674500d0ec5317e66600",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "TTClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 891,
+        "missing": 0,
+        "differences": 0
+      },
+      "layout": {
+        "nativeImage": "pine-tv-taiwan-tables-20261126-v4-style-single.png",
+        "unobserved": "The bottom row is clipped by the native indicator pane.",
+        "checks": {
+          "count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "position": {
+            "actual": "top_right",
+            "expected": "top_right",
+            "matched": true
+          },
+          "text.0,0": {
+            "actual": "Close 2000",
+            "expected": "Close 2000",
+            "matched": true
+          },
+          "text.0,1": {
+            "actual": null,
+            "expected": null,
+            "matched": true
+          },
+          "frameColor": {
+            "actual": "#a47634",
+            "expected": "#a47634",
+            "matched": true
+          },
+          "borderColor": {
+            "actual": "#1b848a",
+            "expected": "#1b848a",
+            "matched": true
+          }
+        },
+        "compared": 6,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-merge-rejected",
+      "version": 4,
+      "source_sha256": "949fa6b906ddf9d2c54785146fb6c15c126309ee8ff413df540c0d2473e7edaa",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 11 行，第 1 欄：Pine Script v4 Error at @L11:C0: Could not find function or function reference 'table.merge_cells'.",
+      "matched": true,
+      "native": {
+        "code": null,
+        "line": 11,
+        "column": 1,
+        "bar": null,
+        "time": null,
+        "message": "Could not find function or function reference 'table.merge_cells'."
+      },
+      "actual": {
+        "code": null,
+        "line": 11,
+        "column": 1,
+        "bar": null,
+        "time": null,
+        "message": "Could not find function or function reference 'table.merge_cells'."
+      }
+    },
+    {
+      "id": "v4-cell-bounds",
+      "version": 4,
+      "source_sha256": "5c4b513157c92ae1f4601c7742ef47eefff795996f085d64d7f18c6536a2b026",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10039 · Error on bar 453: Column 3 is out of table bounds, number of columns is 3.",
+      "matched": true,
+      "native": {
+        "code": "RE10039",
+        "line": null,
+        "column": null,
+        "bar": 7849,
+        "time": 1795136400000,
+        "message": "Column 3 is out of table bounds, number of columns is 3."
+      },
+      "actual": {
+        "code": "RE10039",
+        "line": null,
+        "column": null,
+        "bar": 453,
+        "time": 1795136400000,
+        "message": "Column 3 is out of table bounds, number of columns is 3."
+      }
+    },
+    {
+      "id": "v6-cell-bounds",
+      "version": 6,
+      "source_sha256": "d6d97858f1ba3d49bb5f1d30a0e8f31a1f8c0d324db497fd2a7e1f83c783c57c",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10039 · Error on bar 453: Column 3 is out of table bounds, number of columns is 3.（第 6 行）",
+      "matched": true,
+      "native": {
+        "code": "RE10039",
+        "line": 6,
+        "column": null,
+        "bar": 7849,
+        "time": 1795136400000,
+        "message": "Column 3 is out of table bounds, number of columns is 3."
+      },
+      "actual": {
+        "code": "RE10039",
+        "line": 6,
+        "column": null,
+        "bar": 453,
+        "time": 1795136400000,
+        "message": "Column 3 is out of table bounds, number of columns is 3."
+      }
+    },
+    {
+      "id": "v6-clear-bounds",
+      "version": 6,
+      "source_sha256": "84524f8167dbd48b2ac13f57e40c180a267866e5fdb5fb7fab64770943fc1a1c",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10040 · Error on bar 453: Row 3 is out of table bounds, number of rows is 3.（第 7 行）",
+      "matched": true,
+      "native": {
+        "code": "RE10040",
+        "line": 7,
+        "column": null,
+        "bar": 7849,
+        "time": 1795136400000,
+        "message": "Row 3 is out of table bounds, number of rows is 3."
+      },
+      "actual": {
+        "code": "RE10040",
+        "line": 7,
+        "column": null,
+        "bar": 453,
+        "time": 1795136400000,
+        "message": "Row 3 is out of table bounds, number of rows is 3."
+      }
+    },
+    {
+      "id": "v5-cell-method-bounds",
+      "version": 5,
+      "source_sha256": "3f888474dc7774a80e3eddbce74194a705bc42311131a28a82ec69473fccad28",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10040 · Error on bar 453: Row 3 is out of table bounds, number of rows is 3.（第 6 行）",
+      "matched": true,
+      "native": {
+        "code": "RE10040",
+        "line": 6,
+        "column": null,
+        "bar": 7849,
+        "time": 1795136400000,
+        "message": "Row 3 is out of table bounds, number of rows is 3."
+      },
+      "actual": {
+        "code": "RE10040",
+        "line": 6,
+        "column": null,
+        "bar": 453,
+        "time": 1795136400000,
+        "message": "Row 3 is out of table bounds, number of rows is 3."
+      }
+    }
+  ],
+  "summary": {
+    "cases": 6,
+    "inputBars": 454,
+    "values": {
+      "compared": 8019,
+      "missing": 592,
+      "differences": 0
+    },
+    "layout": {
+      "compared": 58,
+      "differences": 0
+    },
+    "diagnostics": 5
+  },
+  "passed": true
+}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-09",
+  "status": "deployed",
+  "features": {
+    "download": {
+      "default_concurrency": 4,
+      "range": [
+        1,
+        8
+      ],
+      "coordinator": "worker",
+      "item_fencing": "atomic claim + expiring lease + execution token; canonical writes idempotent"
+    },
+    "pipeline": [
+      "calendar/instruments",
+      "core + official dependencies",
+      "consolidated analysis",
+      "quality audit"
+    ],
+    "services": {
+      "analysis": "independent single-job worker",
+      "minute": "independent worker for pure TaiwanStockKBar jobs",
+      "realtime": "independent collector; shared quota/cooldown"
+    },
+    "corrections": "latest five trading days including target; missed dates; five-minute dirty-range aggregation; 22:00 missing-item retry without quota reset",
+    "watchlist": "1000 rows / 102400 UTF-8 bytes, explicit extra-column mapping, preview and manual candidates, own-user transactional dedupe, no downloads",
+    "source_revision": "stock detail chooses the latest saved core/extended provider revision"
+  },
+  "verification": {
+    "go": "docker compose isolated PostgreSQL schema go test ./... -count=1 -timeout=12m passed after worker lock correction",
+    "race": "lease fencing, pipeline barrier, shared budget and HTTP concurrency tests passed under race detector",
+    "frontend": "55 tests passed; TypeScript/Vite production build passed (existing large bundle warning remains)",
+    "api_integration": [
+      "preview is read-only",
+      "user isolation",
+      "duplicate commits",
+      "unknown symbol rejection",
+      "member no pipeline leakage",
+      "latest core/extended revision selection",
+      "suspension evidence display"
+    ],
+    "recovery": [
+      "only one of eight concurrent claims succeeds",
+      "expired owner cannot save",
+      "pause prevents new claims and preserves in-flight result",
+      "unique pipeline successors",
+      "late revision survives running analysis",
+      "22:00 retry idempotent and preserves cooldown",
+      "minute/download/calculation lanes isolated"
+    ],
+    "ui": [
+      "1280px desktop and 390px mobile preview",
+      "ETF leading zeros",
+      "duplicate rows",
+      "conflicting code/name manual choice",
+      "three-column Excel mapping ignores prices",
+      "terminated stocks unchecked",
+      "Escape returns focus to batch button",
+      "pipeline progress and dependency drawer"
+    ],
+    "ui_mutations": "Production watchlist was not modified; commit flow verified in isolated PostgreSQL tests",
+    "provider_contract": "Saved Node fixture served on loopback; Go error/endpoint/empty/interruption scenarios passed. Postman Windows runner startup failed; no successful Postman-run claim."
+  },
+  "benchmark": {
+    "environment": "synthetic HTTP responses + PostgreSQL, same eight items, preserved 4800/hour historical request pace",
+    "serial_seconds": 9.732640417,
+    "parallel4_seconds": 6.940657295,
+    "requests_per_run": 8,
+    "peak_http": 2,
+    "deduplicated_rows": 8,
+    "limitation": "Controlled comparison, not a production speedup guarantee; next full nightly run has not yet executed entirely under new code"
+  },
+  "backup": {
+    "path": "backups/20261109-231128",
+    "database_dump_bytes": 5566474923,
+    "includes": [
+      "database.dump",
+      "master.key",
+      ".env"
+    ],
+    "verification": "pg_restore --list readable; 369 TOC entries; full restore was not performed"
+  },
+  "deployment": {
+    "migration": "016_parallel_pipeline.sql",
+    "applied_at": "2026-11-09T23:22:11+08:00",
+    "services_updated": [
+      "api",
+      "worker",
+      "analysis",
+      "minute",
+      "realtime"
+    ],
+    "services_continued": [
+      "postgres",
+      "redis",
+      "screening",
+      "backtest"
+    ],
+    "adopted_daily_job": 3452,
+    "analysis_job": 3652,
+    "analysis_items_completed": 189,
+    "quality_job": 3653,
+    "quality_items_completed": 2487,
+    "gap_retry_job": 3654,
+    "gap_retry_items_processed": 126
+  },
+  "limits": [
+    "Today's adopted daily run includes pre-upgrade execution; its total elapsed time is not a new-pipeline benchmark.",
+    "Legacy prepared extended/history work continues at its checkpoints; new scheduled extended work excludes core datasets.",
+    "No-data/failed item counts are request outcomes, not a declaration that all historical data is complete."
+  ],
+  "screenshots": [
+    "reports/20261109-watchlist-desktop.jpg",
+    "reports/20261109-watchlist-mobile.jpg",
+    "reports/20261109-pipeline.jpg"
+  ]
+}

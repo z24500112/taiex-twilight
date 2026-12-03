@@ -1,0 +1,21 @@
+{
+  "checkedDate": "2026-11-25",
+  "source": "TradingView in-app browser, Pine Editor",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "observedBarDate": "2026-11-25",
+  "barWasForming": true,
+  "program": "//@version=6\nimport TradingView/RelativeValue/3 as rv\nindicator(\"Pine TW Relative v3 source lookup\")\nplot(rv.averageAtTime(close, 3, \"D\", false))\n",
+  "nativeLegend": "2,087",
+  "publication": "https://www.tradingview.com/script/cZnSLls2-RelativeValue/",
+  "visiblePublicationVersion": 4,
+  "goToDefinition": "No definition found for 'averageAtTime'",
+  "status": "pending",
+  "reason": "The selected import ran in TradingView. Its version 3 source and the inputs for this forming bar have not been obtained for a site replay."
+}

@@ -1,0 +1,1786 @@
+[
+  {
+    "symbol": "1591",
+    "start_date": "2026-06-11",
+    "resume_date": "2026-07-22",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11500632304號:1591",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDA2MzIzMDQuaHRtbA%3D%3D&docId=MTE1MDA2MzIzMDQ%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        39,
+        "115/06/09",
+        "證櫃監字第11500632304號",
+        "公告英屬開曼群島商駿吉控股股份有限公司上櫃之有價證券（股票代 號：1591，下稱駿吉-KY）115年6月11日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE1MDA2MzIzMDQuaHRtbA%3D%3D&docId=MTE1MDA2MzIzMDQ%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          39,
+          "115/06/09",
+          "證櫃監字第11500632304號",
+          "公告英屬開曼群島商駿吉控股股份有限公司上櫃之有價證券（股票代 號：1591，下稱駿吉-KY）115年6月11日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE1MDA2MzIzMDQuaHRtbA%3D%3D&docId=MTE1MDA2MzIzMDQ%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11506/11500632304.html",
+            "date": "中華民國115年06月09日",
+            "number": "證櫃監字第11500632304號",
+            "subject": "公告英屬開曼群島商駿吉控股股份有限公司上櫃之有價證券（股票代 號：1591，下稱駿吉-KY）115年6月11日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（以下簡稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、駿吉-KY前因公告並申報之115年第1季財務報告經會計師出具保留結論之核閱報告，經本中心公告其上櫃有價證券自115年5月20日起變更交易方法，並自同日起暫停融資融券交易。</p><p class='eb_level_1'>二、今因駿吉-KY公司未依主管機關通知期限重行公告申報115年第1季財務報告，核有業務規則第12條之1第1項第5款之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDA2MzIzMDQuaHRtbA%3D%3D&docId=MTE1MDA2MzIzMDQ%3D"
+      },
+      "resumption": {
+        "date": "2026-07-22",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDAwNDgwOTEuaHRtbA%3D%3D&docId=MTE1MDAwNDgwOTE%3D",
+        "row": [
+          8,
+          "115/07/20",
+          "證櫃監字第11500048091號",
+          "公告英屬開曼群島商駿吉控股(股)公司上櫃之有價證券（股票代號：1591，下稱駿吉公司）自115年7月22日起恢復在證券商營業處所買賣且恢復為普通交割，其普通股股票並自同日起恢復融資融券交易。",
+          "./announce/detail.html?content_file=MTE1MDAwNDgwOTEuaHRtbA%3D%3D&docId=MTE1MDAwNDgwOTE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4804",
+    "start_date": "2026-04-14",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11502007761號:4804",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDIwMDc3NjEuaHRtbA%3D%3D&docId=MTE1MDIwMDc3NjE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        46,
+        "115/04/10",
+        "證櫃監字第11502007761號",
+        "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自115年4月14日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE1MDIwMDc3NjEuaHRtbA%3D%3D&docId=MTE1MDIwMDc3NjE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          46,
+          "115/04/10",
+          "證櫃監字第11502007761號",
+          "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自115年4月14日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE1MDIwMDc3NjEuaHRtbA%3D%3D&docId=MTE1MDIwMDc3NjE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11504/11502007761.html",
+            "date": "中華民國115年04月10日",
+            "number": "證櫃監字第11502007761號",
+            "subject": "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自115年4月14日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、大略-KY公司前因公告並申報之111年度財務報告經會計師出具繼續經營能力存在重大不確定性之查核報告，核有業務規則第12條第1項第3款規定之情事，其上櫃有價證券經本中心公告自112年4月10日起變更交易方法；嗣因112年度財務報告顯示淨值已低於財務報告所列示股本二分之一及十分之三，且經會計師出具繼續經營能力存在重大不確定性之查核報告，核有本中心業務規則第12條第1項第1款、第3款及第5項第2款規定之情事，經本中心公告其上櫃有價證券自113年4月8日起繼續採變更交易方法，且新增每30分鐘撮合一次之分盤方式交易。</p><p class='eb_level_1'>二、今大略-KY公司因自111年度財務報告起經會計師出具繼續經營能力存在重大不確定性之查核或核閱報告，其上櫃有價證券自112年4月10日起列為變更交易方法，迄115年4月10日已逾三年，其原因仍未消滅，核有業務規則第12條之1第1項第20款之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDIwMDc3NjEuaHRtbA%3D%3D&docId=MTE1MDIwMDc3NjE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4773",
+    "start_date": "2026-03-23",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第1150100441號:4773",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDEwMDQ0MS5odG1s&docId=MTE1MDEwMDQ0MQ%3D%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        52,
+        "115/03/16",
+        "證櫃審字第1150100441號",
+        "公告高福化學工業股份有限公司（股票代號：4773）普通股股票72,708,900股自115年3月23日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE1MDEwMDQ0MS5odG1s&docId=MTE1MDEwMDQ0MQ%3D%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          52,
+          "115/03/16",
+          "證櫃審字第1150100441號",
+          "公告高福化學工業股份有限公司（股票代號：4773）普通股股票72,708,900股自115年3月23日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE1MDEwMDQ0MS5odG1s&docId=MTE1MDEwMDQ0MQ%3D%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11503/1150100441.html",
+            "date": "中華民國115年03月16日",
+            "number": "證櫃審字第1150100441號",
+            "subject": "公告高福化學工業股份有限公司（股票代號：4773）普通股股票72,708,900股自115年3月23日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第1款、第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、高福化學工業股份有限公司（以下簡稱高福公司）為興櫃公司，其主辦輔導推薦證券商元富證券股份有限公司向本中心申請辭任，致高福公司已無主辦輔導推薦證券商且僅餘一家輔導推薦證券商中國信託綜合證券股份有限公司，核有本中心興櫃審查準則第38條第1項第1款及第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDEwMDQ0MS5odG1s&docId=MTE1MDEwMDQ0MQ%3D%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4117",
+    "start_date": "2026-03-13",
+    "resume_date": "2026-06-12",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11501003921號:4117",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDEwMDM5MjEuaHRtbA%3D%3D&docId=MTE1MDEwMDM5MjE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        54,
+        "115/03/06",
+        "證櫃審字第11501003921號",
+        "公告普生股份有限公司普通股股票60,824,370股（股票代號：4117）自115年3月13日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE1MDEwMDM5MjEuaHRtbA%3D%3D&docId=MTE1MDEwMDM5MjE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          54,
+          "115/03/06",
+          "證櫃審字第11501003921號",
+          "公告普生股份有限公司普通股股票60,824,370股（股票代號：4117）自115年3月13日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE1MDEwMDM5MjEuaHRtbA%3D%3D&docId=MTE1MDEwMDM5MjE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11503/11501003921.html",
+            "date": "中華民國115年03月06日",
+            "number": "證櫃審字第11501003921號",
+            "subject": "公告普生股份有限公司普通股股票60,824,370股（股票代號：4117）自115年3月13日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（以下簡稱興櫃審查準則）第38條第1項第1款、第2款及第2項規定。",
+            "content": "<p class='eb_level_1'>一、普生股份有限公司（以下簡稱普生公司）為興櫃公司，其主辦輔導推薦證券商統一綜合證券股份有限公司及協辦輔導推薦證券商國泰綜合證券股份有限公司分別申請辭任，致普生公司已無主辦輔導推薦證券商且僅餘一家輔導推薦證券商富邦綜合證券股份有限公司，核有本中心興櫃審查準則第38條第1項第1款及第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDEwMDM5MjEuaHRtbA%3D%3D&docId=MTE1MDEwMDM5MjE%3D"
+      },
+      "resumption": {
+        "date": "2026-06-12",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDAwMzgyODEuaHRtbA%3D%3D&docId=MTE1MDAwMzgyODE%3D",
+        "row": [
+          13,
+          "115/06/11",
+          "證櫃審字第11500038281號",
+          "普生股份有限公司普通股股票60,824,370股（股票代號：4117）自115年6月12日起，恢復在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE1MDAwMzgyODEuaHRtbA%3D%3D&docId=MTE1MDAwMzgyODE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8291",
+    "start_date": "2025-08-20",
+    "resume_date": "2026-02-25",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11402019821號:8291",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE0MDIwMTk4MjEuaHRtbA%3D%3D&docId=MTE0MDIwMTk4MjE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        74,
+        "114/08/18",
+        "證櫃監字第11402019821號",
+        "公告尚茂電子材料股份有限公司上櫃之有價證券（股票代號：8291，簡稱尚茂公司）自114年8月20日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE0MDIwMTk4MjEuaHRtbA%3D%3D&docId=MTE0MDIwMTk4MjE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          74,
+          "114/08/18",
+          "證櫃監字第11402019821號",
+          "公告尚茂電子材料股份有限公司上櫃之有價證券（股票代號：8291，簡稱尚茂公司）自114年8月20日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE0MDIwMTk4MjEuaHRtbA%3D%3D&docId=MTE0MDIwMTk4MjE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11408/11402019821.html",
+            "date": "中華民國114年08月18日",
+            "number": "證櫃監字第11402019821號",
+            "subject": "公告尚茂電子材料股份有限公司上櫃之有價證券（股票代號：8291，簡稱尚茂公司）自114年8月20日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、尚茂公司前因有本中心業務規則第12條第1項第1、3款及同條第5項第2款規定之情事，其上櫃有價證券經本中心自111年8月18日起列為變更交易方法併採分盤交易方式，嗣因114年第2季財務報告淨值已不低於財務報告所列示股本十分之三，已無業務規則第12條第5項第2款之情事，業於114年8月15日公告自114年8月19日起取消分盤交易方式在案。</p><p class='eb_level_1'>二、今尚茂公司因自111年第2季財務報告起經會計師出具繼續經營能力存在重大不確定性之查核或核閱報告，其上櫃有價證券自111年8月18日起列為變更交易方法，迄114年8月18日已逾三年其原因仍未消滅，核有業務規則第12條之1第1項第20款之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDIwMTk4MjEuaHRtbA%3D%3D&docId=MTE0MDIwMTk4MjE%3D"
+      },
+      "resumption": {
+        "date": "2026-02-25",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDAwMDczMzEuaHRtbA%3D%3D&docId=MTE1MDAwMDczMzE%3D",
+        "row": [
+          25,
+          "115/02/23",
+          "證櫃監字第11500007331號",
+          "公告尚茂電子材料股份有限公司之有價證券（股票代號：8291，下稱尚茂公司）自115年2月25日起恢復在證券商營業處所買賣，惟繼續變更交易方法，證券經紀商於接受委託買賣其有價證券時，應先收足款券始得辦理買賣申報。",
+          "./announce/detail.html?content_file=MTE1MDAwMDczMzEuaHRtbA%3D%3D&docId=MTE1MDAwMDczMzE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "5481",
+    "start_date": "2025-05-20",
+    "resume_date": "2025-09-19",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11402009711號:5481",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE0MDIwMDk3MTEuaHRtbA%3D%3D&docId=MTE0MDIwMDk3MTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        86,
+        "114/05/16",
+        "證櫃監字第11402009711號",
+        "公告新華泰富股份有限公司（股票代號：5481，下稱新華公司）上櫃有價證券自114年5月20日起停止在證券商營業處所買賣，並自同日起暫停融資融券交易；暨繼續停止樺晟電子股份有限公司（股票代號：3202，下稱樺晟公司）上櫃有價證券在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE0MDIwMDk3MTEuaHRtbA%3D%3D&docId=MTE0MDIwMDk3MTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          86,
+          "114/05/16",
+          "證櫃監字第11402009711號",
+          "公告新華泰富股份有限公司（股票代號：5481，下稱新華公司）上櫃有價證券自114年5月20日起停止在證券商營業處所買賣，並自同日起暫停融資融...",
+          "./announce/detail.html?content_file=MTE0MDIwMDk3MTEuaHRtbA%3D%3D&docId=MTE0MDIwMDk3MTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11405/11402009711.html",
+            "date": "中華民國114年05月16日",
+            "number": "證櫃監字第11402009711號",
+            "subject": "公告新華泰富股份有限公司（股票代號：5481，下稱新華公司）上櫃有價證券自114年5月20日起停止在證券商營業處所買賣，並自同日起暫停融資融券交易；暨繼續停止樺晟電子股份有限公司（股票代號：3202，下稱樺晟公司）上櫃有價證券在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1及證券商辦理有價證券買賣融資融券業務操作辦法第22條。",
+            "content": "<p class='eb_level_1'>一、新華公司因未依規定期限公告申報114年第1季財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、樺晟公司前因未依規定期限公告申報113年度財務報告，經本中心公告自114年4月7日起停止其有價證券在證券商營業處所買賣迄今，今因其未依規定期限公告申報114年第1季財務報告，爰依本中心業務規則第12條之1第1項第4款規定，併案繼續停止其有價證券在證券商營業處所買賣。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDIwMDk3MTEuaHRtbA%3D%3D&docId=MTE0MDIwMDk3MTE%3D"
+      },
+      "resumption": {
+        "date": "2025-09-19",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE0MDAwODExODEuaHRtbA%3D%3D&docId=MTE0MDAwODExODE%3D",
+        "row": [
+          51,
+          "114/09/17",
+          "證櫃監字第11400081181號",
+          "公告新華泰富股份有限公司上櫃之有價證券（股票代號：5481，下稱新華公司）自114年9月19日起恢復在證券商營業處所買賣，繼續列為變更交易方法，證券經紀商於接受委託買賣其有價證券時，應先收足款券始得辦理買賣申報，並繼續暫停融資融券交易，但了結交易不在此限。",
+          "./announce/detail.html?content_file=MTE0MDAwODExODEuaHRtbA%3D%3D&docId=MTE0MDAwODExODE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3202",
+    "start_date": "2025-04-07",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11402005981號:3202",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE0MDIwMDU5ODEuaHRtbA%3D%3D&docId=MTE0MDIwMDU5ODE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        89,
+        "114/04/01",
+        "證櫃監字第11402005981號",
+        "公告樺晟電子股份有限公司（股票代號：3202，下稱樺晟公司）上櫃有價證券自114年4月7日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTE0MDIwMDU5ODEuaHRtbA%3D%3D&docId=MTE0MDIwMDU5ODE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          89,
+          "114/04/01",
+          "證櫃監字第11402005981號",
+          "公告樺晟電子股份有限公司（股票代號：3202，下稱樺晟公司）上櫃有價證券自114年4月7日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTE0MDIwMDU5ODEuaHRtbA%3D%3D&docId=MTE0MDIwMDU5ODE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11404/11402005981.html",
+            "date": "中華民國114年04月01日",
+            "number": "證櫃監字第11402005981號",
+            "subject": "公告樺晟電子股份有限公司（股票代號：3202，下稱樺晟公司）上櫃有價證券自114年4月7日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、樺晟公司前因113年第3季財務報告經會計師出具繼續經營能力存在重大不確定性之核閱報告，經本中心公告其上櫃有價證券自113年11月19日起列為變更交易方法迄今。</p><p class='eb_level_1'>二、今因該公司未依規定期限公告申報113年度財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDIwMDU5ODEuaHRtbA%3D%3D&docId=MTE0MDIwMDU5ODE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4804",
+    "start_date": "2024-08-23",
+    "resume_date": "2025-02-20",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11302021951號:4804",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEzMDIwMjE5NTEuaHRtbA%3D%3D&docId=MTEzMDIwMjE5NTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        120,
+        "113/08/21",
+        "證櫃監字第11302021951號",
+        "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自113年8月23日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEzMDIwMjE5NTEuaHRtbA%3D%3D&docId=MTEzMDIwMjE5NTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          120,
+          "113/08/21",
+          "證櫃監字第11302021951號",
+          "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自113年8月23日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEzMDIwMjE5NTEuaHRtbA%3D%3D&docId=MTEzMDIwMjE5NTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11308/11302021951.html",
+            "date": "中華民國113年08月21日",
+            "number": "證櫃監字第11302021951號",
+            "subject": "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自113年8月23日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（以下簡稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、大略-KY公司前因公告並申報112年度財務報告顯示淨值已低於財務報告所列示股本二分之一及十分之三，且經會計師出具繼續經營能力存在重大不確定性之查核報告，核有本中心業務規則第12條第1項第1款、第3款及第5項第2款規定之情事，故本中心於113年4月2日以證櫃監字第11302006901號公告，證券經紀商於接受委託買賣該公司有價證券時，應繼續先收足款券始得辦理買賣申報，且新增其有價證券採每30分鐘撮合一次之分盤方式交易。</p><p class='eb_level_1'>二、該公司又因未申報113年6月及7月營業額、資金貸與及背書保證、113年股東常會議事錄等財務業務資訊，致有本中心對有價證券上櫃公司資訊申報作業辦法第6條規定之情形且情節重大，核有本中心業務規則第12條第1項第4款之情事，經本中心於113年8月14日以證櫃監字第11302021191號公告，該公司之有價證券自113年8月16日起併案繼續變更交易方法及每30分鐘撮合1次之分盤方式交易事宜。</p><p class='eb_level_1'>三、迄今該公司仍未補正前開資訊，致有本中心對有價證券上櫃公司資訊申報作業辦法第6條規定之情形且情節重大，核有本中心業務規則第12條之1第1項第6款之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDIwMjE5NTEuaHRtbA%3D%3D&docId=MTEzMDIwMjE5NTE%3D"
+      },
+      "resumption": {
+        "date": "2025-02-20",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE0MDAwMDQ3OTEuaHRtbA%3D%3D&docId=MTE0MDAwMDQ3OTE%3D",
+        "row": [
+          75,
+          "114/02/18",
+          "證櫃監字第11400004791號",
+          "公告大略國際控股有限公司上櫃之有價證券（股票代號：4804，下稱大略-KY公司）自114年2月20日起恢復在證券商營業處所買賣，繼續列為變更交易方法，證券經紀商於接受委託買賣其有價證券時，應先收足款券始得辦理買賣申報，並採每30分鐘撮合1次之分盤方式交易。",
+          "./announce/detail.html?content_file=MTE0MDAwMDQ3OTEuaHRtbA%3D%3D&docId=MTE0MDAwMDQ3OTE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4712",
+    "start_date": "2024-02-15",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11302003041號:4712",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEzMDIwMDMwNDEuaHRtbA%3D%3D&docId=MTEzMDIwMDMwNDE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        146,
+        "113/02/02",
+        "證櫃監字第11302003041號",
+        "公告福格創新股份有限公司（原名： 南璋股份有限公司，股票代號：4712，下稱福格創新公司）上櫃之有價證券自113年2月15日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEzMDIwMDMwNDEuaHRtbA%3D%3D&docId=MTEzMDIwMDMwNDE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          146,
+          "113/02/02",
+          "證櫃監字第11302003041號",
+          "公告福格創新股份有限公司（原名： 南璋股份有限公司，股票代號：4712，下稱福格創新公司）上櫃之有價證券自113年2月15日起停止在證券商營...",
+          "./announce/detail.html?content_file=MTEzMDIwMDMwNDEuaHRtbA%3D%3D&docId=MTEzMDIwMDMwNDE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11302/11302003041.html",
+            "date": "中華民國113年02月02日",
+            "number": "證櫃監字第11302003041號",
+            "subject": "公告福格創新股份有限公司（原名： 南璋股份有限公司，股票代號：4712，下稱福格創新公司）上櫃之有價證券自113年2月15日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "福格創新公司之有價證券因有本中心業務規則第12條之1第1項第18款「因第12條第1項第16款規定列為變更交易方法有價證券後二年內無法達成同條第4項第5款規定」之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDIwMDMwNDEuaHRtbA%3D%3D&docId=MTEzMDIwMDMwNDE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6404",
+    "start_date": "2023-11-22",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第1120203060號:6404",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMzA2MC5odG1s&docId=MTEyMDIwMzA2MA%3D%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        156,
+        "112/11/20",
+        "證櫃監字第1120203060號",
+        "公告中國通訊多媒體集團有限公司上櫃之有價證券（股票代號：6404，簡稱通訊-KY公司）自112年11月22日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMzA2MC5odG1s&docId=MTEyMDIwMzA2MA%3D%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          156,
+          "112/11/20",
+          "證櫃監字第1120203060號",
+          "公告中國通訊多媒體集團有限公司上櫃之有價證券（股票代號：6404，簡稱通訊-KY公司）自112年11月22日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDIwMzA2MC5odG1s&docId=MTEyMDIwMzA2MA%3D%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11211/1120203060.html",
+            "date": "中華民國112年11月20日",
+            "number": "證櫃監字第1120203060號",
+            "subject": "公告中國通訊多媒體集團有限公司上櫃之有價證券（股票代號：6404，簡稱通訊-KY公司）自112年11月22日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "通訊-KY公司前因有本中心業務規則第12條第1項第1、3款及同條第5項第2款規定之情事，其上櫃有價證券經列為變更交易方法併採分盤交易方式在案，上開第12條第1項第3款有關會計師出具繼續經營能力存在重大不確定性之查核或核閱報告一事，因於112年11月18日屆滿三年仍無法改善，核有本中心業務規則第12條之1第1項第20款之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMzA2MC5odG1s&docId=MTEyMDIwMzA2MA%3D%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4950",
+    "start_date": "2023-11-17",
+    "resume_date": "2024-09-05",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11202030591號:4950",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMzA1OTEuaHRtbA%3D%3D&docId=MTEyMDIwMzA1OTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        157,
+        "112/11/15",
+        "證櫃監字第11202030591號",
+        "公告牧東光電股份有限公司（股票代號：4950，下稱牧東公司）有價證券自112年11月17日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMzA1OTEuaHRtbA%3D%3D&docId=MTEyMDIwMzA1OTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          157,
+          "112/11/15",
+          "證櫃監字第11202030591號",
+          "公告牧東光電股份有限公司（股票代號：4950，下稱牧東公司）有價證券自112年11月17日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDIwMzA1OTEuaHRtbA%3D%3D&docId=MTEyMDIwMzA1OTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11211/11202030591.html",
+            "date": "中華民國112年11月15日",
+            "number": "證櫃監字第11202030591號",
+            "subject": "公告牧東光電股份有限公司（股票代號：4950，下稱牧東公司）有價證券自112年11月17日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "牧東公司前因112年第2季財務報告顯示淨值已低於所列示股本二分之一，經本中心公告其有價證券自112年8月17日起新增為變更交易方法迄今，今因其未依規定期限公告申報112年第3季財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMzA1OTEuaHRtbA%3D%3D&docId=MTEyMDIwMzA1OTE%3D"
+      },
+      "resumption": {
+        "date": "2024-09-05",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEzMDIwMjI5MzEuaHRtbA%3D%3D&docId=MTEzMDIwMjI5MzE%3D",
+        "row": [
+          86,
+          "113/09/03",
+          "證櫃監字第11302022931號",
+          "公告牧東光電股份有限公司上櫃之有價證券（股票代號：4950，下稱牧東公司）自113年9月5日起恢復在證券商營業處所買賣，繼續變更交易方法並新增採每30分鐘撮合1次之分盤方式交易。",
+          "./announce/detail.html?content_file=MTEzMDIwMjI5MzEuaHRtbA%3D%3D&docId=MTEzMDIwMjI5MzE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8115",
+    "start_date": "2023-10-25",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11201017291號:8115",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDEwMTcyOTEuaHRtbA%3D%3D&docId=MTEyMDEwMTcyOTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        162,
+        "112/10/18",
+        "證櫃審字第11201017291號",
+        "公告帝聞企業股份有限公司（股票代號：8115）普通股股票70,000,000股，自112年10月25日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDEwMTcyOTEuaHRtbA%3D%3D&docId=MTEyMDEwMTcyOTE%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8080",
+    "start_date": "2023-10-11",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11202026731號:8080",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMjY3MzEuaHRtbA%3D%3D&docId=MTEyMDIwMjY3MzE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        163,
+        "112/10/05",
+        "證櫃監字第11202026731號",
+        "公告印鉐事業股份有限公司（原名：永利聯合股份有限公司，股票代號：8080，下稱印鉐公司）上櫃之有價證券自112年10月11日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMjY3MzEuaHRtbA%3D%3D&docId=MTEyMDIwMjY3MzE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          163,
+          "112/10/05",
+          "證櫃監字第11202026731號",
+          "公告印鉐事業股份有限公司（原名：永利聯合股份有限公司，股票代號：8080，下稱印鉐公司）上櫃之有價證券自112年10月11日起停止在證券商營...",
+          "./announce/detail.html?content_file=MTEyMDIwMjY3MzEuaHRtbA%3D%3D&docId=MTEyMDIwMjY3MzE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11210/11202026731.html",
+            "date": "中華民國112年10月05日",
+            "number": "證櫃監字第11202026731號",
+            "subject": "公告印鉐事業股份有限公司（原名：永利聯合股份有限公司，股票代號：8080，下稱印鉐公司）上櫃之有價證券自112年10月11日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "印鉐公司之有價證券因有本中心業務規則第12條之1第1項第18款「因第12條第1項第16款規定列為變更交易方法有價證券後二年內無法達成同條第4項第5款規定」之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMjY3MzEuaHRtbA%3D%3D&docId=MTEyMDIwMjY3MzE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3089",
+    "start_date": "2023-07-20",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11202017770號:3089",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMTc3NzAuaHRtbA%3D%3D&docId=MTEyMDIwMTc3NzA%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        185,
+        "112/07/18",
+        "證櫃監字第11202017770號",
+        "公告億杰科技股份有限公司上櫃之有價證券（股票代號：3089，下稱億杰公司）自112年7月20日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMTc3NzAuaHRtbA%3D%3D&docId=MTEyMDIwMTc3NzA%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          185,
+          "112/07/18",
+          "證櫃監字第11202017770號",
+          "公告億杰科技股份有限公司上櫃之有價證券（股票代號：3089，下稱億杰公司）自112年7月20日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDIwMTc3NzAuaHRtbA%3D%3D&docId=MTEyMDIwMTc3NzA%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11207/11202017770.html",
+            "date": "中華民國112年07月18日",
+            "number": "證櫃監字第11202017770號",
+            "subject": "公告億杰科技股份有限公司上櫃之有價證券（股票代號：3089，下稱億杰公司）自112年7月20日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "億杰公司之有價證券因有本中心業務規則第12條之1第1項第18款「因第12條第1項第16款規定列為變更交易方法有價證券後二年內無法達成同條第4項第5款規定」之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMTc3NzAuaHRtbA%3D%3D&docId=MTEyMDIwMTc3NzA%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2599",
+    "start_date": "2023-07-21",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11201011021號:2599",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDEwMTEwMjEuaHRtbA%3D%3D&docId=MTEyMDEwMTEwMjE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        186,
+        "112/07/14",
+        "證櫃審字第11201011021號",
+        "公告樂揚建設股份有限公司（股票代號：2599）普通股股票100,006,203股，自112年7月21日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDEwMTEwMjEuaHRtbA%3D%3D&docId=MTEyMDEwMTEwMjE%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4806",
+    "start_date": "2023-04-10",
+    "resume_date": "2023-10-12",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11202006291號:4806",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMDYyOTEuaHRtbA%3D%3D&docId=MTEyMDIwMDYyOTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        195,
+        "112/04/06",
+        "證櫃監字第11202006291號",
+        "公告昇華娛樂傳播股份有限公司（股票代號：4806，下稱昇華公司）有價證券自112年4月10日起停止在證券商營業處所買賣；暨繼續停止駿熠電子科技股份有限公司（股票代號：3642，下稱駿熠電公司）有價證券在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMDYyOTEuaHRtbA%3D%3D&docId=MTEyMDIwMDYyOTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          195,
+          "112/04/06",
+          "證櫃監字第11202006291號",
+          "公告昇華娛樂傳播股份有限公司（股票代號：4806，下稱昇華公司）有價證券自112年4月10日起停止在證券商營業處所買賣；暨繼續停止駿熠電子科...",
+          "./announce/detail.html?content_file=MTEyMDIwMDYyOTEuaHRtbA%3D%3D&docId=MTEyMDIwMDYyOTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11204/11202006291.html",
+            "date": "中華民國112年04月06日",
+            "number": "證櫃監字第11202006291號",
+            "subject": "公告昇華娛樂傳播股份有限公司（股票代號：4806，下稱昇華公司）有價證券自112年4月10日起停止在證券商營業處所買賣；暨繼續停止駿熠電子科技股份有限公司（股票代號：3642，下稱駿熠電公司）有價證券在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、昇華公司前因111年第3季財務報告顯示淨值已低於所列示股本二分之一及十分之三，且經會計師出具繼續經營能力存在重大不確定之核閱報告，及尚有未能具體說明重大投資交易之必要性及合理性等事項，暨相關內部控制之設計與執行存有重大缺失之事由，經本中心公告其有價證券自111年11月17日起繼續列為變更交易方法並新增採分盤方式交易迄今，今因其未依規定期限公告申報111年度財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、駿熠電公司前因未依規定期限公告申報111年第3季財務報告，經本中心公告自111年11月17日起停止其有價證券在證券商營業處所買賣迄今，今因其未依規定期限公告申報111年度財務報告，爰依本中心業務規則第12條之1第1項第4款規定，併案繼續停止其有價證券在證券商營業處所買賣。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMDYyOTEuaHRtbA%3D%3D&docId=MTEyMDIwMDYyOTE%3D"
+      },
+      "resumption": {
+        "date": "2023-10-12",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDAxMDMzNTEuaHRtbA%3D%3D&docId=MTEyMDAxMDMzNTE%3D",
+        "row": [
+          115,
+          "112/10/06",
+          "證櫃監字第11200103351號",
+          "公告昇華娛樂傳播股份有限公司上櫃之有價證券（股票代號：4806，下稱昇華公司）自112年10月12日起恢復交易，惟證券經紀商於接受委託買賣時，應先收足款券始得辦理買賣，且採每30分鐘撮合1次之分盤方式交易。",
+          "./announce/detail.html?content_file=MTEyMDAxMDMzNTEuaHRtbA%3D%3D&docId=MTEyMDAxMDMzNTE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3073",
+    "start_date": "2023-02-20",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11202002711號:3073",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEyMDIwMDI3MTEuaHRtbA%3D%3D&docId=MTEyMDIwMDI3MTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        198,
+        "112/02/16",
+        "證櫃監字第11202002711號",
+        "公告天方能源科技股份有限公司上櫃之普通股股票（股票代號：3073）自112年2月20日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEyMDIwMDI3MTEuaHRtbA%3D%3D&docId=MTEyMDIwMDI3MTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          198,
+          "112/02/16",
+          "證櫃監字第11202002711號",
+          "公告天方能源科技股份有限公司上櫃之普通股股票（股票代號：3073）自112年2月20日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEyMDIwMDI3MTEuaHRtbA%3D%3D&docId=MTEyMDIwMDI3MTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11202/11202002711.html",
+            "date": "中華民國112年02月16日",
+            "number": "證櫃監字第11202002711號",
+            "subject": "公告天方能源科技股份有限公司上櫃之普通股股票（股票代號：3073）自112年2月20日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "該公司因有本中心業務規則第12條之1第1項第18款「因第12條第1項第16款規定列為變更交易方法有價證券後二年內無法達成同條第4項第5款規定」之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMDI3MTEuaHRtbA%3D%3D&docId=MTEyMDIwMDI3MTE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6575",
+    "start_date": "2022-12-29",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11101021101號:6575",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDEwMjExMDEuaHRtbA%3D%3D&docId=MTExMDEwMjExMDE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        207,
+        "111/12/22",
+        "證櫃審字第11101021101號",
+        "公告心悅生醫股份有限公司（股票代號：6575）普通股股票115,914,280股，自111年12月29日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDEwMjExMDEuaHRtbA%3D%3D&docId=MTExMDEwMjExMDE%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6724",
+    "start_date": "2022-12-16",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11101020281號:6724",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDEwMjAyODEuaHRtbA%3D%3D&docId=MTExMDEwMjAyODE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        211,
+        "111/12/09",
+        "證櫃審字第11101020281號",
+        "公告創王光電股份有限公司普通股股票42,600,000股（股票代號：6724）自111年12月16日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDEwMjAyODEuaHRtbA%3D%3D&docId=MTExMDEwMjAyODE%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3642",
+    "start_date": "2022-11-17",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11102030301號:3642",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDIwMzAzMDEuaHRtbA%3D%3D&docId=MTExMDIwMzAzMDE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        213,
+        "111/11/15",
+        "證櫃監字第11102030301號",
+        "公告駿熠電子科技股份有限公司（股票代號：3642，下稱駿熠電公司）有價證券自111年11月17日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDIwMzAzMDEuaHRtbA%3D%3D&docId=MTExMDIwMzAzMDE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          213,
+          "111/11/15",
+          "證櫃監字第11102030301號",
+          "公告駿熠電子科技股份有限公司（股票代號：3642，下稱駿熠電公司）有價證券自111年11月17日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDIwMzAzMDEuaHRtbA%3D%3D&docId=MTExMDIwMzAzMDE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11111/11102030301.html",
+            "date": "中華民國111年11月15日",
+            "number": "證櫃監字第11102030301號",
+            "subject": "公告駿熠電子科技股份有限公司（股票代號：3642，下稱駿熠電公司）有價證券自111年11月17日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、駿熠電公司前因111年第2季財務報告顯示淨值已低於所列示股本二分之一及十分之三，且經會計師出具繼續經營能力存在重大不確定性之核閱報告，經本中心公告其自111年8月18日起繼續列為變更交易方法並新增採分盤方式交易迄今。</p><p class='eb_level_1'>二、今因該公司未依規定期限公告申報111年第3季財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDIwMzAzMDEuaHRtbA%3D%3D&docId=MTExMDIwMzAzMDE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6736",
+    "start_date": "2022-06-09",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第11101008341號:6736",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDEwMDgzNDEuaHRtbA%3D%3D&docId=MTExMDEwMDgzNDE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        246,
+        "111/06/01",
+        "證櫃審字第11101008341號",
+        "公告碩辣椒股份有限公司（股票代號：6736）普通股股票12,555,000股，自111年6月9日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDEwMDgzNDEuaHRtbA%3D%3D&docId=MTExMDEwMDgzNDE%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8491",
+    "start_date": "2022-05-13",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第1110100681號:8491",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDEwMDY4MS5odG1s&docId=MTExMDEwMDY4MQ%3D%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        250,
+        "111/05/06",
+        "證櫃審字第1110100681號",
+        "公告真好玩娛樂科技股份有限公司普通股股票27,171,000股（股票代號：8491）自111年5月13日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDEwMDY4MS5odG1s&docId=MTExMDEwMDY4MQ%3D%3D"
+      ],
+      "full_announcement": null,
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8080",
+    "start_date": "2022-04-07",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11102006161號:8080",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDIwMDYxNjEuaHRtbA%3D%3D&docId=MTExMDIwMDYxNjE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        251,
+        "111/04/01",
+        "證櫃監字第11102006161號",
+        "公告永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）有價證券自111年4月7日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTExMDIwMDYxNjEuaHRtbA%3D%3D&docId=MTExMDIwMDYxNjE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          251,
+          "111/04/01",
+          "證櫃監字第11102006161號",
+          "公告永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）有價證券自111年4月7日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTExMDIwMDYxNjEuaHRtbA%3D%3D&docId=MTExMDIwMDYxNjE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11104/11102006161.html",
+            "date": "中華民國111年04月01日",
+            "number": "證櫃監字第11102006161號",
+            "subject": "公告永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）有價證券自111年4月7日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、永利聯合公司前因有本中心業務規則第12條第1項第16款之情事，且該公司公告申報之最近期財務報告顯示淨值低於所列示股本二分之一及十分之三，經本中心公告其有價證券自110年10月7日起採變更交易方法暨分盤方式交易迄今。</p><p class='eb_level_1'>二、今該公司未依規定期限公告申報110年度財務報告，核有本中心業務規則第12條之1第1項第4款規定之情事，爰依規定公告如主旨。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDIwMDYxNjEuaHRtbA%3D%3D&docId=MTExMDIwMDYxNjE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4803",
+    "start_date": "2021-12-16",
+    "resume_date": null,
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11002025241號:4803",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMjUyNDEuaHRtbA%3D%3D&docId=MTEwMDIwMjUyNDE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        259,
+        "110/12/14",
+        "證櫃監字第11002025241號",
+        "公告威馳克媒體集團股份有限公司上櫃之有價證券（股票代號：4803，下稱VHQ-KY公司）自110年12月16日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEwMDIwMjUyNDEuaHRtbA%3D%3D&docId=MTEwMDIwMjUyNDE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          259,
+          "110/12/14",
+          "證櫃監字第11002025241號",
+          "公告威馳克媒體集團股份有限公司上櫃之有價證券（股票代號：4803，下稱VHQ-KY公司）自110年12月16日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEwMDIwMjUyNDEuaHRtbA%3D%3D&docId=MTEwMDIwMjUyNDE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11012/11002025241.html",
+            "date": "中華民國110年12月14日",
+            "number": "證櫃監字第11002025241號",
+            "subject": "公告威馳克媒體集團股份有限公司上櫃之有價證券（股票代號：4803，下稱VHQ-KY公司）自110年12月16日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（以下簡稱業務規則）第12條之1。",
+            "content": "<p class='eb_level_1'>一、VHQ-KY公司前因110年第3季財務報告顯示其淨值為負數，本中心爰依規定於110年11月16日公告其有價證券自110年12月27日起終止櫃檯買賣，且因簽證會計師對該公司前開財務報告出具保留結論且繼續經營假設存在重大不確定性之核閱報告，其有價證券於終止櫃檯買賣交易前，仍應繼續維持變更交易方法暨分盤方式交易。</p><p class='eb_level_1'>二、今因該公司未依主管機關通知期限更正並重行公告110年第3季財務報告，核有本中心業務規則第12條之1第1項第5款之情事，爰依規定公告如主旨。</p><p class='eb_level_1'>三、上櫃有價證券代號及簡稱：</p><p class='eb_level_2'>(一)股票代號：4803，簡稱：VHQ-KY。</p><p class='eb_level_2'>(二)可轉債代號：48032，簡稱：VHQ二KY。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDIwMjUyNDEuaHRtbA%3D%3D&docId=MTEwMDIwMjUyNDE%3D"
+      },
+      "resumption": null,
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4712",
+    "start_date": "2021-08-13",
+    "resume_date": "2022-02-14",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11002014431號:4712",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMTQ0MzEuaHRtbA%3D%3D&docId=MTEwMDIwMTQ0MzE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        291,
+        "110/08/11",
+        "證櫃監字第11002014431號",
+        "公告南璋股份有限公司（股票代號：4712）之有價證券，自110年8月13日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEwMDIwMTQ0MzEuaHRtbA%3D%3D&docId=MTEwMDIwMTQ0MzE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          291,
+          "110/08/11",
+          "證櫃監字第11002014431號",
+          "公告南璋股份有限公司（股票代號：4712）之有價證券，自110年8月13日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEwMDIwMTQ0MzEuaHRtbA%3D%3D&docId=MTEwMDIwMTQ0MzE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11008/11002014431.html",
+            "date": "中華民國110年08月11日",
+            "number": "證櫃監字第11002014431號",
+            "subject": "公告南璋股份有限公司（股票代號：4712）之有價證券，自110年8月13日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "南璋股份有限公司之有價證券因有本中心業務規則第12條之1第1項第17款經營權異動且異動前後一定期間有營業範圍重大變更之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDIwMTQ0MzEuaHRtbA%3D%3D&docId=MTEwMDIwMTQ0MzE%3D"
+      },
+      "resumption": {
+        "date": "2022-02-14",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTExMDIwMDIxNTEuaHRtbA%3D%3D&docId=MTExMDIwMDIxNTE%3D",
+        "row": [
+          149,
+          "111/02/10",
+          "證櫃監字第11102002151號",
+          "公告南璋股份有限公司（股票代號：4712）有價證券自111年2月14日起恢復為櫃檯買賣，惟證券經紀商於接受委託買賣時，應先收足款券始得辦理，且採每30分鐘撮合1次之分盤方式交易。",
+          "./announce/detail.html?content_file=MTExMDIwMDIxNTEuaHRtbA%3D%3D&docId=MTExMDIwMDIxNTE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8080",
+    "start_date": "2021-04-07",
+    "resume_date": "2021-10-07",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11002004111號:8080",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMDQxMTEuaHRtbA%3D%3D&docId=MTEwMDIwMDQxMTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        298,
+        "110/04/01",
+        "證櫃監字第11002004111號",
+        "永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）普通股股票自110年4月7日起停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEwMDIwMDQxMTEuaHRtbA%3D%3D&docId=MTEwMDIwMDQxMTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          298,
+          "110/04/01",
+          "證櫃監字第11002004111號",
+          "永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）普通股股票自110年4月7日起停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEwMDIwMDQxMTEuaHRtbA%3D%3D&docId=MTEwMDIwMDQxMTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11004/11002004111.html",
+            "date": "中華民國110年04月01日",
+            "number": "證櫃監字第11002004111號",
+            "subject": "永利聯合股份有限公司（股票代號：8080，下稱永利聯合公司）普通股股票自110年4月7日起停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "永利聯合公司之有價證券自107年5月18日起採變更交易方法暨分盤方式交易迄今，今該公司109年度財務報告顯示淨值仍低於所列示股本二分之ㄧ及十分之三，原應繼續維持變更交易方法暨分盤方式交易，惟因有本中心業務規則第12條之1第1項第17款經營權異動且異動前後一定期間有營業範圍重大變更之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDIwMDQxMTEuaHRtbA%3D%3D&docId=MTEwMDIwMDQxMTE%3D"
+      },
+      "resumption": {
+        "date": "2021-10-07",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMTg2MDQuaHRtbA%3D%3D&docId=MTEwMDIwMTg2MDQ%3D",
+        "row": [
+          165,
+          "110/10/05",
+          "證櫃監字第11002018604號",
+          "公告永利聯合股份有限公司（股票代號：8080）有價證券自110年10月7日起恢復為櫃檯買賣，惟證券經紀商於接受委託買賣時，應先收足款券始得辦理買賣，且採每30分鐘撮合1次之分盤方式交易。",
+          "./announce/detail.html?content_file=MTEwMDIwMTg2MDQuaHRtbA%3D%3D&docId=MTEwMDIwMTg2MDQ%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3089",
+    "start_date": "2021-01-20",
+    "resume_date": "2021-07-20",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃監字第11002000611號:3089",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMDA2MTEuaHRtbA%3D%3D&docId=MTEwMDIwMDA2MTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        306,
+        "110/01/18",
+        "證櫃監字第11002000611號",
+        "元炬科研股份有限公司（股票代號：3089）普通股股票，自110年1月20日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTEwMDIwMDA2MTEuaHRtbA%3D%3D&docId=MTEwMDIwMDA2MTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          306,
+          "110/01/18",
+          "證櫃監字第11002000611號",
+          "元炬科研股份有限公司（股票代號：3089）普通股股票，自110年1月20日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEwMDIwMDA2MTEuaHRtbA%3D%3D&docId=MTEwMDIwMDA2MTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11001/11002000611.html",
+            "date": "中華民國110年01月18日",
+            "number": "證櫃監字第11002000611號",
+            "subject": "元炬科研股份有限公司（股票代號：3089）普通股股票，自110年1月20日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣有價證券業務規則（下稱業務規則）第12條之1。",
+            "content": "元炬科研股份有限公司因有本中心業務規則第12條之1第1項第17款經營權異動且異動前後一定期間有營業範圍重大變更之情事，爰依規定公告如主旨。",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDIwMDA2MTEuaHRtbA%3D%3D&docId=MTEwMDIwMDA2MTE%3D"
+      },
+      "resumption": {
+        "date": "2021-07-20",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDIwMTIwNDEuaHRtbA%3D%3D&docId=MTEwMDIwMTIwNDE%3D",
+        "row": [
+          174,
+          "110/07/16",
+          "證櫃監字第11002012041號",
+          "公告元炬科研股份有限公司（股票代號：3089）普通股股票，自110年7月20日起恢復為櫃檯買賣，惟證券經紀商於接受委託買賣時，應先收足款券始得辦理買賣。",
+          "./announce/detail.html?content_file=MTEwMDIwMTIwNDEuaHRtbA%3D%3D&docId=MTEwMDIwMTIwNDE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1585",
+    "start_date": "2021-01-11",
+    "resume_date": "2021-02-03",
+    "source": "tpex-history-audit",
+    "source_key": "證櫃審字第10901019211號:1585",
+    "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTA5MDEwMTkyMTEuaHRtbA%3D%3D&docId=MTA5MDEwMTkyMTE%3D",
+    "reason": "櫃買中心停止交易公告",
+    "evidence": {
+      "announcement": [
+        309,
+        "110/01/04",
+        "證櫃審字第10901019211號",
+        "鎧鉅科技股份有限公司普通股股票53,950,000股（股票代號：1585）自110年1月11日起，停止在證券商營業處所買賣。",
+        "./announce/detail.html?content_file=MTA5MDEwMTkyMTEuaHRtbA%3D%3D&docId=MTA5MDEwMTkyMTE%3D"
+      ],
+      "full_announcement": {
+        "row": [
+          309,
+          "110/01/04",
+          "證櫃審字第10901019211號",
+          "鎧鉅科技股份有限公司普通股股票53,950,000股（股票代號：1585）自110年1月11日起，停止在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTA5MDEwMTkyMTEuaHRtbA%3D%3D&docId=MTA5MDEwMTkyMTE%3D"
+        ],
+        "body": {
+          "data": {
+            "downHtml": "/storage/eb_data/11001/10901019211.html",
+            "date": "中華民國110年01月04日",
+            "number": "證櫃審字第10901019211號",
+            "subject": "鎧鉅科技股份有限公司普通股股票53,950,000股（股票代號：1585）自110年1月11日起，停止在證券商營業處所買賣。",
+            "depend": "本中心證券商營業處所買賣興櫃股票審查準則（下稱興櫃審查準則）第38條第1項第1款、第2款及第2項。",
+            "content": "<p class='eb_level_1'>一、鎧鉅科技股份有限公司（下稱鎧鉅公司）主辦輔導推薦證券商兆豐證券股份有限公司申請辭任，致鎧鉅公司已無主辦輔導推薦證券商且僅餘一家輔導推薦證券商德信綜合證券股份有限公司，核有本中心興櫃審查準則第38條第1項第1款及第2款規定情事，爰依規定公告如主旨。</p><p class='eb_level_1'>二、推薦證券商於停止交易前，仍負連續報價及成交義務。</p>",
+            "notes": "",
+            "files": []
+          },
+          "stat": "ok"
+        },
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTA5MDEwMTkyMTEuaHRtbA%3D%3D&docId=MTA5MDEwMTkyMTE%3D"
+      },
+      "resumption": {
+        "date": "2021-02-03",
+        "url": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTEwMDAwMDc5ODEuaHRtbA%3D%3D&docId=MTEwMDAwMDc5ODE%3D",
+        "row": [
+          187,
+          "110/02/02",
+          "證櫃審字第11000007981號",
+          "鎧鉅科技股份有限公司普通股股票53,950,000股（股票代號：1585）自110年2月3日起，恢復在證券商營業處所買賣。",
+          "./announce/detail.html?content_file=MTEwMDAwMDc5ODEuaHRtbA%3D%3D&docId=MTEwMDAwMDc5ODE%3D"
+        ]
+      },
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1589",
+    "start_date": "2026-09-03",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "C320C08EA5F111F19A80005056BE3760:1589",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?C320C08EA5F111F19A80005056BE3760",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國115年9月3日。\n二、證券代號及簡稱：\n(一)代號：1589。\n(二)簡稱：永冠-KY。\n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券(股)公司股務代理部。\n(二)地址：臺北市大安區敦化南路二段97號B2。\n(三)電話：02-2702-3999。\n四、永冠能源科技集團有限公司前因有本公司營業細則第49條之1第1項第7款及第14款、第49條之3第1項第2款、第50條之3第1項第1款及第7款規定之情事，其上市有價證券經列為變更交易方法、採行分盤集合競價方式暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報115年第2季財務報告，核有同細則第50條之3第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "永冠能源科技集團有限公司（公司代號：1589）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8105",
+    "start_date": "2026-08-19",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "452610D49A0E11F19A80005056BE3760:8105",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?452610D49A0E11F19A80005056BE3760",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國115年8月19日。\n二、證券代號及簡稱：代號：8105；簡稱：凌巨。\n三、權證代號及簡稱：\n(一)代號：073950；簡稱：凌巨國泰62購01。\n(二)代號：074043；簡稱：凌巨永豐61購01。\n(三)代號：074111；簡稱：凌巨凱基61購01。\n(四)代號：074241；簡稱：凌巨元大61購01。\n(五)代號：074368；簡稱：凌巨國票65購01。\n四、辦理股務機構：\n(一)名稱：元大證券股份有限公司股務代理部。\n(二)地址：臺北市大安區敦化南路2段67號地下一樓。\n(三)電話：02-2586-5859。\n五、凌巨科技股份有限公司未依法令期限公告申報115年第2季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰將其上市有價證券停止買賣。",
+      "title": "凌巨科技股份有限公司（代號：8105）上市有價證券停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1589",
+    "start_date": "2026-05-27",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "68A7F060582211F199A2F6A8670AFEDB:1589",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?68A7F060582211F199A2F6A8670AFEDB",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國115年5月27日。\n二、證券代號及簡稱：\n(一)代號：1589。\n(二)簡稱：永冠-KY。\n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券(股)公司股務代理部。\n(二)地址：臺北市大安區敦化南路二段97號B2。\n(三)電話：02-2702-3999。\n四、永冠能源科技集團有限公司前因有本公司營業細則第49條之1第1項第7款、第49條之3第1項第2款及第50條之3第1項第1款規定之情事，其上市有價證券經列為變更交易方法、採行分盤集合競價方式暨停止在證券集中交易市場買賣在案。嗣因該公司無法如期償還債權人要求贖回之中華民國境內第四次無擔保轉換公司債(代號：15894)且屆滿3個月仍未償還債務或與債權人達成和解協議，核有同細則第50條之3第1項第7款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "永冠能源科技集團有限公司（公司代號：1589）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1589",
+    "start_date": "2026-05-20",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "41E1C92F529211F199A2F6A8670AFEDB:1589",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?41E1C92F529211F199A2F6A8670AFEDB",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國115年5月20日。\n二、證券代號及簡稱：\n(一)代號：1589。\n(二)簡稱：永冠-KY。\n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券(股)公司股務代理部。\n(二)地址：臺北市大安區敦化南路二段97號B2。\n(三)電話：02-2702-3999。\n四、永冠能源科技集團有限公司前因有本公司營業細則第49條之1第1項第7款、第49條之3第1項第2款及第50條之3第1項第1款規定之情事，其上市有價證券經列為變更交易方法、採行分盤集合競價方式暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報115年第1季財務報告，核有同細則第50條之3第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "永冠能源科技集團有限公司（公司代號：1589）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2026-05-20",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "927E8BA5528F11F199A2F6A8670AFEDB:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?927E8BA5528F11F199A2F6A8670AFEDB",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國115年5月20日。\n二、證券代號及簡稱：代號：1435；簡稱：中福。\n三、辦理股務機構：\n(一)公司名稱：宏遠證券股份有限公司股務代理部。\n(二)地址：台北市信義路4段236號3樓。\n(三)電話：(02)2326-8818。\n四、中福國際股份有限公司前因有本公司營業細則第50條第1項第5款逾期仍未重編財務報告之情事，其上市有價證券經停止在證券集中交易市場買賣在案。嗣查該公司最近期公告申報之財務報告經會計師出具無法作成結論，核有同細則第50條第1項第5款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2026-04-29",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "3B707CC9422511F199A2F6A8670AFEDB:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?3B707CC9422511F199A2F6A8670AFEDB",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國115年4月29日。\n二、證券代號及簡稱：\n(一)代號：1435。\n(二)簡稱：中福。\n三、辦理股務機構：\n(一)公司名稱：宏遠證券股份有限公司股務代理部。\n(二)地址：台北市信義路4段236號3樓。\n(三)電話：(02)2326-8818。\n四、該公司公告申報之114年度財務報告，經主管機關通知該公司應洽會計師重新查核並於期限內重行公告申報，惟該公司逾期仍未辦理，核有本公司營業細則第50條第1項第5款規定之情事，爰停止其上市有價證券之買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1589",
+    "start_date": "2026-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "FE10540B2DA711F199A2F6A8670AFEDB:1589",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?FE10540B2DA711F199A2F6A8670AFEDB",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國115年4月7日。\n二、證券代號及簡稱：\n(一)代號：1589。\n(二)簡稱：永冠-KY。 \n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券(股)公司股務代理部。\n(二)地址：臺北市大安區敦化南路二段97號B2。\n(三)電話：02-2702-3999。\n四、永冠能源科技集團有限公司前因有本公司營業細則（下稱同細則）第49條之1第1項第7款及第49條之3第1項第2款規定之情事，其上市有價證券經列為變更交易方法並採行分盤集合競價方式在案。嗣查永冠-KY未依法令期限公告申報114年度財務報告，核有同細則第50條之3第1項第1款規定情事，爰依同細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "永冠能源科技集團有限公司（公司代號：1589）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1225",
+    "start_date": "2025-05-20",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "30698B42323511F0AC832D9568472C08:1225",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?30698B42323511F0AC832D9568472C08",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國114年5月20日。\n二、證券代號及簡稱：代號：1225；簡稱：福懋油。\n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券股份有限公司。\n(二)地址：台北市敦化南路二段97號B2F。\n(三)電話：02-2702-3999。\n四、福懋油脂股份有限公司前因有本公司營業細則第50條第1項第1款規定情事，其上市有價證券停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報114年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "福懋油脂股份有限公司（代號：1225）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1225",
+    "start_date": "2025-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "BCDBE8B70EE311F0AC832D9568472C08:1225",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?BCDBE8B70EE311F0AC832D9568472C08",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國114年4月7日。\n二、證券代號及簡稱：代號：1225；簡稱：福懋油。\n三、辦理股務機構：\n(一)公司名稱：群益金鼎證券股份有限公司。\n(二)地址：台北市敦化南路二段97號B2F。\n(三)電話：02-2702-3999。\n四、福懋油脂股份有限公司未依法令期限公告申報113年度財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依同細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "福懋油脂股份有限公司（代號：1225）上市有價證券停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "8101",
+    "start_date": "2024-08-22",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "328F23F25EDC11EF9A08F7AD7C67909D:8101",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?328F23F25EDC11EF9A08F7AD7C67909D",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國113年8月22日。\n二、證券代號及簡稱：\n(一)代號：8101。\n(二)簡稱：華冠。\n三、辦理股務機構：\n(一)公司名稱：福邦證券股份有限公司股務代理部。\n(二)地址：台北市中正區忠孝西路一段6號6樓。\n(三)電話：(02)2371-1658。\n四、華冠通訊股份有限公司前因有本公司營業細則第49條第1項第1、3款及第49條之2第1項第4款規定之情事，其上市有價證券經列為變更交易方法併採行分盤集合競價交易方式在案。嗣查該公司110年第2季財務報告經會計師出具繼續經營能力存在重大不確定性之核閱報告，並經本公司公告自110年8月19日起其上市之有價證券列為變更交易方法，且自變更交易方法後之次一營業日起，三年內無法達成同細則第49條第2項第3款規定，核有同細則第50條第1項第16款規定情事，爰依前開規定停止其上市有價證券之買賣。",
+      "title": "華冠通訊股份有限公司（公司代號：8101）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2358",
+    "start_date": "2024-08-19",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "77CE130A5AD911EF9A08F7AD7C67909D:2358",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?77CE130A5AD911EF9A08F7AD7C67909D",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年8月19日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新綜合證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款及第50條第1項第1款規定情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第2季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3、14款及第50條第1項第1、16款規定情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第2季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2443",
+    "start_date": "2024-08-19",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "77CE130A5AD911EF9A08F7AD7C67909D:2443",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?77CE130A5AD911EF9A08F7AD7C67909D",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年8月19日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新綜合證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款及第50條第1項第1款規定情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第2季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3、14款及第50條第1項第1、16款規定情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第2季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2358",
+    "start_date": "2024-05-20",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "191AC83E135311EFAA0D005056BE380E:2358",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?191AC83E135311EFAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年5月20日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款及第50條第1項第1款規定之情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3、14款及第50條第1項第1、16款規定之情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2443",
+    "start_date": "2024-05-20",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "191AC83E135311EFAA0D005056BE380E:2443",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?191AC83E135311EFAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年5月20日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款及第50條第1項第1款規定之情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3、14款及第50條第1項第1、16款規定之情事，其上市有價證券經列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司未依法令期限公告申報113年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2443",
+    "start_date": "2024-04-10",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "1D0FA6F7F58211EEAA0D005056BE380E:2443",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?1D0FA6F7F58211EEAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國113年4月10日。\n二、證券代號及簡稱：代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)公司名稱：台新證券股務代理部。\n(二)地址：台北市中山區建國北路1段96號B1。\n(三)電話：02-2504-8125。\n四、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3、14款及第50條第1項第1款規定之情事，其上市有價證券經列為變更交易方法並停止買賣在案。嗣查該公司109年度財務報告經會計師出具繼續經營能力存在重大不確定性之查核報告，並經本公司公告自110年4月7日起其上市之有價證券列為變更交易方法，於113年4月8日屆滿三年仍無法達成同細則第49條第2項第3款規定，核有同細則第50條第1項第16款規定情事，爰依前開規定併案停止其上市有價證券之買賣。",
+      "title": "昶虹國際股份有限公司（公司代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2358",
+    "start_date": "2024-04-08",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "05C3F55AF0ED11EEAA0D005056BE380E:2358",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?05C3F55AF0ED11EEAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年4月8日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新綜合證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查該公司未依法令期限公告申報112年度財務報告，核有同細則第50條第1項第1款規定情事，爰依同細則規定併案停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查該公司未依法令期限公告申報112年度財務報告，核有同細則第50條第1項第1款規定情事，爰依同細則規定併案停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2443",
+    "start_date": "2024-04-08",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "05C3F55AF0ED11EEAA0D005056BE380E:2443",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?05C3F55AF0ED11EEAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國113年4月8日。\n二、證券代號及簡稱：\n(一)代號：2358；簡稱：廷鑫。\n(二)代號：2443；簡稱：昶虹。\n三、辦理股務機構：\n(一)廷鑫興業股份有限公司\n１、名稱：福邦證券股份有限公司。\n２、地址：臺北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n(二)昶虹國際股份有限公司\n１、名稱：台新綜合證券股份有限公司。\n２、地址：臺北市建國北路一段96號B1。\n３、電話：02-2504-8125。\n四、廷鑫興業股份有限公司前因有本公司營業細則第49條第1項第19款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查該公司未依法令期限公告申報112年度財務報告，核有同細則第50條第1項第1款規定情事，爰依同細則規定併案停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1、3款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查該公司未依法令期限公告申報112年度財務報告，核有同細則第50條第1項第1款規定情事，爰依同細則規定併案停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "廷鑫興業股份有限公司（代號：2358）及昶虹國際股份有限公司（代號：2443）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2443",
+    "start_date": "2023-09-14",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "E3E12491515611EEAA0D005056BE380E:2443",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?E3E12491515611EEAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國112年9月14日。\n二、證券代號及簡稱：\n(一)代號：2443。\n(二)簡稱：昶虹。\n三、辦理股務機構：\n(一)公司名稱：台新綜合證券股份有限公司。\n(二)地址：台北市建國北路一段96號B1。\n(三)電話：02-2504-8125。\n四、昶虹國際股份有限公司前因有本公司營業細則第49條第1項第1款及第3款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查昶虹國際股份有限公司自108年第1季起依證券交易法第36條規定公告並申報之財務報告，有未依有關法令及一般公認會計原則編製，且情節重大，經通知更正或重編而逾期仍未更正或重編，核有本公司營業細則第50條第1項第5款規定情事，爰依同細則規定停止其上市有價證券之買賣。倘昶虹國際股份有限公司於本公司執行停止買賣前，已完成更正或重編並補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "昶虹國際股份有限公司（公司代號：2443）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2023-08-17",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "927D01393B5211EEAA0D005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?927D01393B5211EEAA0D005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國112年8月17日。\n二、證券代號及簡稱：代號：1435；簡稱：中福。\n三、辦理股務機構：\n(一)公司名稱：元大證券股份有限公司。\n(二)地址：台北市大同區承德路三段210號B1樓。\n(三)電話：02-2586-5859。\n四、中福國際股份有限公司前因有本公司營業細則第50條第1項第5款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第2季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2023-05-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "357C8E56F3C911EDB2DA005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?357C8E56F3C911EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國112年5月18日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司前因有本公司營業細則第50條第1項第5款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司最近期公告申報之財務報告，經會計師出具無法表示意見之核閱報告，核有同細則第50條第1項第5款規定之情事，爰將其上市有價證券併案停止買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）、隆銘綠能科技工程股份有限公司（代號：3018）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3018",
+    "start_date": "2023-05-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "357C8E56F3C911EDB2DA005056BE380E:3018",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?357C8E56F3C911EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國112年5月18日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司前因有本公司營業細則第50條第1項第5款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司最近期公告申報之財務報告，經會計師出具無法表示意見之核閱報告，核有同細則第50條第1項第5款規定之情事，爰將其上市有價證券併案停止買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）、隆銘綠能科技工程股份有限公司（代號：3018）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4414",
+    "start_date": "2023-05-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "357C8E56F3C911EDB2DA005056BE380E:4414",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?357C8E56F3C911EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國112年5月18日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司前因有本公司營業細則第50條第1項第5款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司最近期公告申報之財務報告，經會計師出具無法表示意見之核閱報告，核有同細則第50條第1項第5款規定之情事，爰將其上市有價證券併案停止買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報112年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）、隆銘綠能科技工程股份有限公司（代號：3018）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3536",
+    "start_date": "2023-04-12",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "F468DB02D77F11EDB2DA005056BE380E:3536",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?F468DB02D77F11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國112年4月12日。\n二、證券代號及簡稱：代號: 3536；簡稱:誠創。\n三、辦理股務機構：\n(一)公司名稱：統一綜合證券股份有限公司。\n(二)地址：臺北市松山區東興路8號B1樓。\n(三)電話：02-2747-8266。\n四、誠創科技股份有限公司前因有本公司營業細則第49條第1項第1、3款及第49條之2第1項第4款規定之情事，其上市有價證券經列為變更交易方法併採行分盤集合競價交易方式在案，並於112年4月8日屆滿三年無法達成同細則第49條之2第2項第4款規定，核有同細則第50條第1項第17款規定情事，爰依前開規定停止其上市有價證券之買賣。",
+      "title": "誠創科技股份有限公司（代號：3536）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2023-04-10",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "E61C5C0DD45B11EDB2DA005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?E61C5C0DD45B11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國112年4月10日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司最近期公告申報之財務報告，經會計師出具無法表示意見之查核報告，核有本公司營業細則第50條第1項第5款規定之情事，爰依同細則規定停止其上市有價證券之買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司雖已於112年3月31日補行公告申報111年第3季財務報告，惟仍未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券繼續停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）上市有價證券停止在本公司證券集中交易市場買賣，隆銘綠能科技工程股份有限公司（代號：3018）上市有價證券併案停止在本公司證券集中交易市場買賣，暨如興股份有限公司（代號：4414）上市有價證券繼續停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3018",
+    "start_date": "2023-04-10",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "E61C5C0DD45B11EDB2DA005056BE380E:3018",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?E61C5C0DD45B11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國112年4月10日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司最近期公告申報之財務報告，經會計師出具無法表示意見之查核報告，核有本公司營業細則第50條第1項第5款規定之情事，爰依同細則規定停止其上市有價證券之買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司雖已於112年3月31日補行公告申報111年第3季財務報告，惟仍未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券繼續停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）上市有價證券停止在本公司證券集中交易市場買賣，隆銘綠能科技工程股份有限公司（代號：3018）上市有價證券併案停止在本公司證券集中交易市場買賣，暨如興股份有限公司（代號：4414）上市有價證券繼續停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4414",
+    "start_date": "2023-04-10",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "E61C5C0DD45B11EDB2DA005056BE380E:4414",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?E61C5C0DD45B11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國112年4月10日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：3018；簡稱：隆銘綠能。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)如興股份有限公司\n１、股務機構名稱：福邦證券股份有限公司。\n２、地址：台北市中正區忠孝西路一段6號6樓。\n３、電話：02-2371-1658。\n四、中福國際股份有限公司最近期公告申報之財務報告，經會計師出具無法表示意見之查核報告，核有本公司營業細則第50條第1項第5款規定之情事，爰依同細則規定停止其上市有價證券之買賣。\n五、隆銘綠能科技工程股份有限公司前因有本公司營業細則第49條第1項第1款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案。嗣查該公司雖已於112年3月31日補行公告申報111年第3季財務報告，惟仍未依法令期限公告申報111年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券繼續停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）上市有價證券停止在本公司證券集中交易市場買賣，隆銘綠能科技工程股份有限公司（代號：3018）上市有價證券併案停止在本公司證券集中交易市場買賣，暨如興股份有限公司（代號：4414）上市有價證券繼續停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "3018",
+    "start_date": "2022-11-17",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "F0955AE464BC11EDB2DA005056BE380E:3018",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?F0955AE464BC11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年11月17日。\n二、證券代號及簡稱：\n(一)代號：3018；簡稱：同開。\n(二)代號：1435；簡稱：中福。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(二)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(三)如興股份有限公司\n１、股務機構名稱：富邦綜合證券股份有限公司。\n２、地址：台北市中正區許昌街17號2樓。\n３、電話：02-2361-1300。\n四、隆銘綠能科技工程股份有限公司未依法令期限公告申報111年第3季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、中福國際股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "隆銘綠能科技工程股份有限公司（更名前為: 同開科技工程股份有限公司，代號：3018，簡稱:同開）上市有價證券停止在本公司證券集中交易市場買賣，暨中福國際股份有限公司（代號：1435）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2022-11-17",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "F0955AE464BC11EDB2DA005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?F0955AE464BC11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年11月17日。\n二、證券代號及簡稱：\n(一)代號：3018；簡稱：同開。\n(二)代號：1435；簡稱：中福。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(二)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(三)如興股份有限公司\n１、股務機構名稱：富邦綜合證券股份有限公司。\n２、地址：台北市中正區許昌街17號2樓。\n３、電話：02-2361-1300。\n四、隆銘綠能科技工程股份有限公司未依法令期限公告申報111年第3季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、中福國際股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "隆銘綠能科技工程股份有限公司（更名前為: 同開科技工程股份有限公司，代號：3018，簡稱:同開）上市有價證券停止在本公司證券集中交易市場買賣，暨中福國際股份有限公司（代號：1435）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4414",
+    "start_date": "2022-11-17",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "F0955AE464BC11EDB2DA005056BE380E:4414",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?F0955AE464BC11EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年11月17日。\n二、證券代號及簡稱：\n(一)代號：3018；簡稱：同開。\n(二)代號：1435；簡稱：中福。\n(三)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)隆銘綠能科技工程股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：臺北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(二)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(三)如興股份有限公司\n１、股務機構名稱：富邦綜合證券股份有限公司。\n２、地址：台北市中正區許昌街17號2樓。\n３、電話：02-2361-1300。\n四、隆銘綠能科技工程股份有限公司未依法令期限公告申報111年第3季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、中福國際股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n六、如興股份有限公司前因有本公司營業細則第49條第1項第14款及第50條第1項第1款規定之情事，本公司公告其上市有價證券列為變更交易方法暨停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報111年第3季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "隆銘綠能科技工程股份有限公司（更名前為: 同開科技工程股份有限公司，代號：3018，簡稱:同開）上市有價證券停止在本公司證券集中交易市場買賣，暨中福國際股份有限公司（代號：1435）及如興股份有限公司（代號：4414）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2022-08-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "2E708E5D1D3011EDB2DA005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?2E708E5D1D3011EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年8月18日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)如興股份有限公司\n１、股務機構名稱：富邦綜合證券股份有限公司。\n２、地址：台北市中正區許昌街17號2樓。\n３、電話：02-2361-1300。\n四、中福國際股份有限公司未依法令期限公告申報111年第2季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘中福於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、如興股份有限公司前因有本公司營業細則第49條第1項第14款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查如興未依法令期限公告申報111年第2季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘如興於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）及如興股份有限公司（代號：4414）上市有價證券停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "4414",
+    "start_date": "2022-08-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "2E708E5D1D3011EDB2DA005056BE380E:4414",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?2E708E5D1D3011EDB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年8月18日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：4414；簡稱：如興。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)如興股份有限公司\n１、股務機構名稱：富邦綜合證券股份有限公司。\n２、地址：台北市中正區許昌街17號2樓。\n３、電話：02-2361-1300。\n四、中福國際股份有限公司未依法令期限公告申報111年第2季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘中福於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、如興股份有限公司前因有本公司營業細則第49條第1項第14款規定之情事，其上市有價證券經列為變更交易方法在案，嗣查如興未依法令期限公告申報111年第2季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘如興於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "中福國際股份有限公司（代號：1435）及如興股份有限公司（代號：4414）上市有價證券停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2841",
+    "start_date": "2022-05-19",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "11846486D5C711ECB2DA005056BE380E:2841",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?11846486D5C711ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國111年5月19日。\n二、證券代號及簡稱：\n(一)代號：2841；簡稱：台開。\n(二)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)公司名稱： 永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：02-2381-6288。\n四、台灣土地開發股份有限公司前因有本公司營業細則第50條第1項第1款及第10款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查台開未依法令期限公告申報111年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查互億未依法令期限公告申報111年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "台灣土地開發股份有限公司（代號：2841）及互億科技股份有限公司（代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6172",
+    "start_date": "2022-05-19",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "11846486D5C711ECB2DA005056BE380E:6172",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?11846486D5C711ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國111年5月19日。\n二、證券代號及簡稱：\n(一)代號：2841；簡稱：台開。\n(二)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)公司名稱： 永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：02-2381-6288。\n四、台灣土地開發股份有限公司前因有本公司營業細則第50條第1項第1款及第10款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查台開未依法令期限公告申報111年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查互億未依法令期限公告申報111年第1季財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "台灣土地開發股份有限公司（代號：2841）及互億科技股份有限公司（代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2841",
+    "start_date": "2022-05-11",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "9ACF47DFCF7A11ECB2DA005056BE380E:2841",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?9ACF47DFCF7A11ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國111年5月11日。\n二、證券代號及簡稱：\n(一)代號：2841。\n(二)簡稱：台開。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：臺北市中正區博愛路17號3樓。\n(三)電話：02-2381-6288。\n四、台灣土地開發股份有限公司前因未依法令期限公告申報110年度財務報告，核有本公司營業細則（下稱同細則）第50條第1項第1款規定情事，已公告停止其上市有價證券之買賣在案。嗣查該公司於111年2月7日發生存款不足之金融機構退票情事，且自變更交易方法後之次一營業日起三個月內未完成補正程序，核有同細則第50條第1項第10款規定情事，爰依規定併案停止其上市有價證券之買賣，倘該公司於本公司執行停止買賣前，已完成補正程序，本公司將不予執行其有價證券之併案停止買賣。",
+      "title": "台灣土地開發股份有限公司（公司代號：2841）上市有價證券併案停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1435",
+    "start_date": "2022-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "CEA25699B1A411ECB2DA005056BE380E:1435",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?CEA25699B1A411ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年4月7日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：1529；簡稱：樂士。\n(三)代號：2841；簡稱：台開。\n(四)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)樂士股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：台北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)台灣土地開發股份有限公司及互億科技股份有限公司：\n１、股務機構名稱：永豐金證券股份有限公司。\n２、地址：台北市中正區博愛路17號3樓。\n３、電話：02-2381-6288。\n四、中福國際股份有限公司、樂士股份有限公司及台灣土地開發股份有限公司未依法令期限公告申報110年度財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該等公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）、樂士股份有限公司（公司代號：1529）及台灣土地開發股份有限公司（公司代號：2841）上市有價證券停止在本公司證券集中交易市場買賣，暨互億科技股份有限公司（公司代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1529",
+    "start_date": "2022-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "CEA25699B1A411ECB2DA005056BE380E:1529",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?CEA25699B1A411ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年4月7日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：1529；簡稱：樂士。\n(三)代號：2841；簡稱：台開。\n(四)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)樂士股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：台北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)台灣土地開發股份有限公司及互億科技股份有限公司：\n１、股務機構名稱：永豐金證券股份有限公司。\n２、地址：台北市中正區博愛路17號3樓。\n３、電話：02-2381-6288。\n四、中福國際股份有限公司、樂士股份有限公司及台灣土地開發股份有限公司未依法令期限公告申報110年度財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該等公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）、樂士股份有限公司（公司代號：1529）及台灣土地開發股份有限公司（公司代號：2841）上市有價證券停止在本公司證券集中交易市場買賣，暨互億科技股份有限公司（公司代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "2841",
+    "start_date": "2022-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "CEA25699B1A411ECB2DA005056BE380E:2841",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?CEA25699B1A411ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年4月7日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：1529；簡稱：樂士。\n(三)代號：2841；簡稱：台開。\n(四)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)樂士股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：台北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)台灣土地開發股份有限公司及互億科技股份有限公司：\n１、股務機構名稱：永豐金證券股份有限公司。\n２、地址：台北市中正區博愛路17號3樓。\n３、電話：02-2381-6288。\n四、中福國際股份有限公司、樂士股份有限公司及台灣土地開發股份有限公司未依法令期限公告申報110年度財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該等公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）、樂士股份有限公司（公司代號：1529）及台灣土地開發股份有限公司（公司代號：2841）上市有價證券停止在本公司證券集中交易市場買賣，暨互億科技股份有限公司（公司代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6172",
+    "start_date": "2022-04-07",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "CEA25699B1A411ECB2DA005056BE380E:6172",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?CEA25699B1A411ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國111年4月7日。\n二、證券代號及簡稱：\n(一)代號：1435；簡稱：中福。\n(二)代號：1529；簡稱：樂士。\n(三)代號：2841；簡稱：台開。\n(四)代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)中福國際股份有限公司\n１、股務機構名稱：元大證券股份有限公司。\n２、地址：台北市大同區承德路三段210號B1樓。\n３、電話：02-2586-5859。\n(二)樂士股份有限公司\n１、股務機構名稱：統一綜合證券股份有限公司。\n２、地址：台北市松山區東興路8號B1樓。\n３、電話：02-2747-8266。\n(三)台灣土地開發股份有限公司及互億科技股份有限公司：\n１、股務機構名稱：永豐金證券股份有限公司。\n２、地址：台北市中正區博愛路17號3樓。\n３、電話：02-2381-6288。\n四、中福國際股份有限公司、樂士股份有限公司及台灣土地開發股份有限公司未依法令期限公告申報110年度財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該等公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。\n五、互億科技股份有限公司前因有本公司營業細則第50條第1項第1款規定之情事，本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年度財務報告，核有同細則第50條第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "中福國際股份有限公司（公司代號：1435）、樂士股份有限公司（公司代號：1529）及台灣土地開發股份有限公司（公司代號：2841）上市有價證券停止在本公司證券集中交易市場買賣，暨互億科技股份有限公司（公司代號：6172）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1592",
+    "start_date": "2021-12-09",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "BB34E030572F11ECB2DA005056BE380E:1592",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?BB34E030572F11ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國110年12月9日。\n二、證券代號及簡稱：\n(一)代號：1592。\n(二)簡稱：英瑞-KY。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：(02)2381-6288。\n四、英瑞國際股份有限公司前因公告申報之110年第1季財務報告經主管機關通知重行公告申報而逾期仍未辦理，未依法令期限公告申報110年第2季及第3季財務報告，以及未於主管機關通知期限前更正或重編109年第3季及109年度財務報告等事由，經本公司公告其上市有價證券併案停止在證券集中交易市場買賣在案，嗣查該公司未依規補選獨立董事致列為變更交易方法起三個月內仍無法完成補選改善，核有本公司營業細則第50條之3第1項第7款規定之情事，爰將其上市有價證券併案停止買賣。",
+      "title": "英瑞國際股份有限公司（公司代號：1592）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1592",
+    "start_date": "2021-11-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "1CABC51B46AB11ECB2DA005056BE380E:1592",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?1CABC51B46AB11ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國110年11月18日。\n二、證券代號及簡稱：\n(一)代號：1592。\n(二)簡稱：英瑞-KY。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：：(02)2381-6288。\n四、旨揭公司前因公告申報之110年第1季財務報告經主管機關通知重行公告申報而逾期仍未辦理及未依法令期限公告申報110年第2季財務報告等事由，經本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年第3季財務報告及未依主管機關通知於110年11月15日前更正或重編109年第3季及109年度財務報告，分別核有本公司營業細則第50條之3第1項第1款及第4款規定之情事，爰將其上市有價證券併案停止買賣。",
+      "title": "英瑞國際股份有限公司（公司代號：1592）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "6172",
+    "start_date": "2021-11-18",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "11472A2546AA11ECB2DA005056BE380E:6172",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?11472A2546AA11ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國110年11月18日。\n二、證券代號及簡稱：代號：6172；簡稱：互億。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：02-2381-6288。\n四、互億科技股份有限公司未依法令期限公告申報110年第3季財務報告，核有本公司營業細則第50條第1項第1款規定情事，爰依本公司營業細則規定停止其上市有價證券之買賣。倘該公司於本公司執行停止買賣前，已補行公告申報財務報告，本公司將不予執行其有價證券之停止買賣。",
+      "title": "互億科技股份有限公司（公司代號：6172）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1592",
+    "start_date": "2021-09-03",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "68902BCF0B0611ECB2DA005056BE380E:1592",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?68902BCF0B0611ECB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、併案停止買賣日期：民國110年9月3日。\n二、證券代號及簡稱：\n(一)代號：1592。\n(二)簡稱：英瑞-KY。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：(02)2381-6288。\n四、旨揭公司前因公告申報之110年第1季財務報告經主管機關通知洽會計師重新核閱並重行公告申報而逾期仍未辦理，經本公司公告其上市有價證券停止在證券集中交易市場買賣在案，嗣查該公司未依法令期限公告申報110年第2季財務報告，核有本公司營業細則第50條之3第1項第1款規定情事，爰將其上市有價證券併案停止買賣。",
+      "title": "英瑞國際股份有限公司（公司代號：1592）上市有價證券併案停止在本公司證券集中交易市場買賣。",
+      "audit": "20261107"
+    }
+  },
+  {
+    "symbol": "1592",
+    "start_date": "2021-06-16",
+    "resume_date": null,
+    "source": "twse-termination-suspension-audit",
+    "source_key": "85F10A82CA8511EBB2DA005056BE380E:1592",
+    "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?85F10A82CA8511EBB2DA005056BE380E",
+    "reason": "證交所停止交易公告；另核對終止上市紀錄",
+    "evidence": {
+      "announcement": "一、停止買賣日期：民國110年6月16日。\n二、證券代號及簡稱：\n(一)代號：1592。\n(二)簡稱：英瑞-KY。\n三、辦理股務機構：\n(一)公司名稱：永豐金證券股份有限公司。\n(二)地址：台北市中正區博愛路17號3樓。\n(三)電話：(02)2381-6288。\n四、英瑞國際股份有限公司公告申報之110年第1季財務報告經主管機關通知洽會計師重新核閱並重行公告申報而逾期仍未辦理，核有本公司營業細則第50條之3第1項第4款規定之情事，爰停止其上市有價證券之買賣。",
+      "title": "英瑞國際股份有限公司（公司代號：1592）上市有價證券停止在本公司證券集中交易市場買賣日期。",
+      "audit": "20261107"
+    }
+  }
+]

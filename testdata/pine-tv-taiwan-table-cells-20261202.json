@@ -1,0 +1,951 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "version": 6,
+  "chart": 2,
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "calcBarsCount": 16,
+  "script": "TW v6 stock quote table",
+  "source": {
+    "file": "pine-tv-taiwan-table-cells-20261202.pine",
+    "sha256": "0db711d8674bd9db131ca071985596b737abbfe30d42b2558435d799d9c9dcaa"
+  },
+  "site": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202-exchange.json",
+    "sha256": "28a0620a2f4ad8ee7595d012327f10eeee28733793e83ce0e5deb951c78b0cf4"
+  },
+  "periodCalendars": {
+    "file": "pine-site-taiwan-script-name-calendars-20261202.json.gz",
+    "sha256": "1987752b88974b51d6205063005a9f520db88a902c82c155d2c7efce89b00ece"
+  },
+  "captures": [
+    {
+      "id": 0,
+      "download": "pine-logs-TW v6 stock quote table.csv",
+      "downloaded": "2026-12-02T12:02:05.168Z",
+      "csv_sha256": "1903f0533a8e7dead1ec4096dad16ae1212f7103f3df5ebb314c8af43f3ce7aa",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 1,
+      "download": "pine-logs-TW v6 stock quote table (1).csv",
+      "downloaded": "2026-12-02T12:04:39.895Z",
+      "csv_sha256": "319b767de486dd6d90d8f9661e45743612ded24a5be235f5f626c262240013fc",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Direct",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 2,
+      "download": "pine-logs-TW v6 stock quote table (2).csv",
+      "downloaded": "2026-12-02T12:04:46.630Z",
+      "csv_sha256": "d3c8ea96225c04a3590c39a05d25f349b03ae4788b55e569fcf1adc450277aa6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Clear tooltip",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 3,
+      "download": "pine-logs-TW v6 stock quote table (3).csv",
+      "downloaded": "2026-12-02T12:04:50.375Z",
+      "csv_sha256": "8c62f97935a70710dd08fbb281b9c588898a6e386c0fa59488ec2e87bc60aa01",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Overwrite",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 4,
+      "download": "pine-logs-TW v6 stock quote table (4).csv",
+      "downloaded": "2026-12-02T12:04:54.205Z",
+      "csv_sha256": "254091f10a2d618973199094362a255db21d313790226a70ff25ea204c0b18c5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Setters",
+        0,
+        0
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 5,
+      "download": "pine-logs-TW v6 stock quote table (5).csv",
+      "downloaded": "2026-12-02T12:05:03.014Z",
+      "csv_sha256": "a4bc3658e1040eb9fc3c8140352398a2a5ccb116449e6e643814b7e760c6583d",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Direct",
+        0,
+        0
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 6,
+      "download": "pine-logs-TW v6 stock quote table (6).csv",
+      "downloaded": "2026-12-02T12:05:06.599Z",
+      "csv_sha256": "1903f0533a8e7dead1ec4096dad16ae1212f7103f3df5ebb314c8af43f3ce7aa",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 7,
+      "download": "pine-logs-TW v6 stock quote table (7).csv",
+      "downloaded": "2026-12-02T12:05:26.531Z",
+      "csv_sha256": "e9a4f3db87e6ef5165538386fd9021f1058ab24621a68b4c75a2b494c6a5659b",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000
+    },
+    {
+      "id": 8,
+      "download": "pine-logs-TW v6 stock quote table (8).csv",
+      "downloaded": "2026-12-02T12:05:27.655Z",
+      "csv_sha256": "403509a494bb2f6ae29500f081b0523f523263a47a8a0a5e37be9c2d6ccde9fc",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000
+    },
+    {
+      "id": 9,
+      "download": "pine-logs-TW v6 stock quote table (9).csv",
+      "downloaded": "2026-12-02T12:05:28.811Z",
+      "csv_sha256": "8997f64e50c3ff6c6ec26fe716a7c33735ffc07db6985929e94d30f2eb195343",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000
+    },
+    {
+      "id": 10,
+      "download": "pine-logs-TW v6 stock quote table (10).csv",
+      "downloaded": "2026-12-02T12:05:29.988Z",
+      "csv_sha256": "c87943e8a2c876a8deb4e0c70480a94771edfd38a060f58b35014c059169d948",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 11,
+      "download": "pine-logs-TW v6 stock quote table (11).csv",
+      "downloaded": "2026-12-02T12:05:31.112Z",
+      "csv_sha256": "63b64de7e0f7d90fbba86f46b376cdbb7f02ed713198fd26ca6b8e61c2553219",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000
+    },
+    {
+      "id": 12,
+      "download": "pine-logs-TW v6 stock quote table (12).csv",
+      "downloaded": "2026-12-02T12:05:36.546Z",
+      "csv_sha256": "6561d61b270a1152a4ae7cbb684b2938cf48df39810b485a548a20a1610eccc9",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000
+    },
+    {
+      "id": 13,
+      "download": "pine-logs-TW v6 stock quote table (13).csv",
+      "downloaded": "2026-12-02T12:05:37.672Z",
+      "csv_sha256": "95ba8ff68f0b838aa8e8f2034fbc83210dcf6d6f569d203c84722427fd907603",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000
+    },
+    {
+      "id": 14,
+      "download": "pine-logs-TW v6 stock quote table (14).csv",
+      "downloaded": "2026-12-02T12:05:38.847Z",
+      "csv_sha256": "817b9bcdbc254bcd2b881acb1d57d00a49057391090aea04103a90807a029954",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000
+    },
+    {
+      "id": 15,
+      "download": "pine-logs-TW v6 stock quote table (15).csv",
+      "downloaded": "2026-12-02T12:05:51.313Z",
+      "csv_sha256": "93fb77f647cee4cfd50e3d2583702cb4336f1bcf7a7781be621518231274e09d",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "60",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000
+    },
+    {
+      "id": 16,
+      "download": "pine-logs-TW v6 stock quote table (16).csv",
+      "downloaded": "2026-12-02T12:05:52.461Z",
+      "csv_sha256": "8c7662619803dfd841338374c85221b0ccd83c7db773f9cb154876f8635b48a2",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "30",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000
+    },
+    {
+      "id": 17,
+      "download": "pine-logs-TW v6 stock quote table (17).csv",
+      "downloaded": "2026-12-02T12:05:53.595Z",
+      "csv_sha256": "1fbb66c77cadc520d3a8c558ec006117fcdae133e52e72516815d0309c5cf659",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "15",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000
+    },
+    {
+      "id": 18,
+      "download": "pine-logs-TW v6 stock quote table (18).csv",
+      "downloaded": "2026-12-02T12:05:54.731Z",
+      "csv_sha256": "f7fa4dbf404231a69df945972820c4f2cf187d5b5caae058b9e362020e1b4b8b",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "10",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 19,
+      "download": "pine-logs-TW v6 stock quote table (19).csv",
+      "downloaded": "2026-12-02T12:05:55.909Z",
+      "csv_sha256": "14d4fcee35c31ca657436dfa3e260310a58d0708e0edd76924175068ca285bf5",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "5",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000
+    },
+    {
+      "id": 20,
+      "download": "pine-logs-TW v6 stock quote table (20).csv",
+      "downloaded": "2026-12-02T12:05:57.042Z",
+      "csv_sha256": "2b1b7f7f0a4b9c5e2b43e1bf43bc639ed2de498c2517f53721cb701ae4370f07",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 21,
+      "download": "pine-logs-TW v6 stock quote table (21).csv",
+      "downloaded": "2026-12-02T12:05:58.182Z",
+      "csv_sha256": "6e2cbf22c2e7043fd13e183c4cfa98bf0575bb95d14a6771538ba22307f20ce2",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000
+    },
+    {
+      "id": 22,
+      "download": "pine-logs-TW v6 stock quote table (22).csv",
+      "downloaded": "2026-12-02T12:05:59.322Z",
+      "csv_sha256": "b7dafbc0c403e43161250de78b3efc259b6cfd3c6d34ea7fc0cf3abaf9470f59",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1W",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000
+    },
+    {
+      "id": 23,
+      "download": "pine-logs-TW v6 stock quote table (23).csv",
+      "downloaded": "2026-12-02T12:06:00.454Z",
+      "csv_sha256": "f112294a53e12fa87527b6b0ca0b27eb3856eb91982017cacc232c2255c412b4",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1M",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000
+    },
+    {
+      "id": 24,
+      "download": "pine-logs-TW v6 stock quote table (24).csv",
+      "downloaded": "2026-12-02T12:06:12.507Z",
+      "csv_sha256": "fba31439551332b82d838a726fc5f8e7abda590f4177af76017be80fcd25402f",
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000
+    },
+    {
+      "id": 25,
+      "download": "pine-logs-TW v6 stock quote table (25).csv",
+      "downloaded": "2026-12-02T12:06:13.640Z",
+      "csv_sha256": "caa3e893c861dd9e55abf3f0cfaa51f987488d5374c2e3eb847b4d667c6955e6",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000
+    },
+    {
+      "id": 26,
+      "download": "pine-logs-TW v6 stock quote table (26).csv",
+      "downloaded": "2026-12-02T12:06:14.795Z",
+      "csv_sha256": "843e210ad357a27de24d265a1419ac691d28f464c49346b954962b92977381ed",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000
+    },
+    {
+      "id": 27,
+      "download": "pine-logs-TW v6 stock quote table (27).csv",
+      "downloaded": "2026-12-02T12:06:16.048Z",
+      "csv_sha256": "492da5566375f6499aa8dcacdcbfc93f768f01c4f8f2d4b7a7274733c4bab322",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 28,
+      "download": "pine-logs-TW v6 stock quote table (28).csv",
+      "downloaded": "2026-12-02T12:06:17.387Z",
+      "csv_sha256": "ef5739718ff08768014d5658d7b7383a1c2d05cbf1016bed544b1cd36b5bfa75",
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000
+    },
+    {
+      "id": 29,
+      "download": "pine-logs-TW v6 stock quote table (29).csv",
+      "downloaded": "2026-12-02T12:06:18.608Z",
+      "csv_sha256": "4aa2c7cf6fd9d1e8ca94779808604f9ac5db10c52b553043a8f68bcc786334dc",
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000
+    },
+    {
+      "id": 30,
+      "download": "pine-logs-TW v6 stock quote table (30).csv",
+      "downloaded": "2026-12-02T12:06:19.735Z",
+      "csv_sha256": "e7f1d41e09ff7b8a53304829f219f2a192adf0b2ab609aa779c5eeb88da1a106",
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000
+    },
+    {
+      "id": 31,
+      "download": "pine-logs-TW v6 stock quote table (31).csv",
+      "downloaded": "2026-12-02T12:06:20.895Z",
+      "csv_sha256": "1a8af3873d0838c80d6b4bba95f32cea70a09a6b27f9d51e73fdf194b530b246",
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000
+    },
+    {
+      "id": 32,
+      "download": "pine-logs-TW v6 stock quote table (32).csv",
+      "downloaded": "2026-12-02T12:06:22.020Z",
+      "csv_sha256": "50a6c75466a8f87d77a9ee52fbc76a80f5d79bfd5e130c2712e6834659afea82",
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000
+    },
+    {
+      "id": 33,
+      "download": "pine-logs-TW v6 stock quote table (33).csv",
+      "downloaded": "2026-12-02T12:06:35.797Z",
+      "csv_sha256": "492da5566375f6499aa8dcacdcbfc93f768f01c4f8f2d4b7a7274733c4bab322",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 34,
+      "download": "pine-logs-TW v6 stock quote table (34).csv",
+      "downloaded": "2026-12-02T12:06:37.618Z",
+      "csv_sha256": "492da5566375f6499aa8dcacdcbfc93f768f01c4f8f2d4b7a7274733c4bab322",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Setters",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 35,
+      "download": "pine-logs-TW v6 stock quote table (35).csv",
+      "downloaded": "2026-12-02T12:06:41.249Z",
+      "csv_sha256": "e36a34efe72ab307eb12770d2e4201619fa0ffe4edf418264a1a73bbb2f46513",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Direct",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 36,
+      "download": "pine-logs-TW v6 stock quote table (36).csv",
+      "downloaded": "2026-12-02T12:06:44.992Z",
+      "csv_sha256": "ebb45a74060f3345cc2bea3673fb7511162811ed226278cd1c4250a7febf4828",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Overwrite",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    },
+    {
+      "id": 37,
+      "download": "pine-logs-TW v6 stock quote table (37).csv",
+      "downloaded": "2026-12-02T12:06:48.548Z",
+      "csv_sha256": "2b0068c44cb55cd1c8e62c81d3c6c789ba99ea047835b1970c0c650697bebaaf",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "inputs": [
+        "Clear tooltip",
+        8.5,
+        9.5
+      ],
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000
+    }
+  ],
+  "images": [
+    {
+      "id": "narrow-setters",
+      "download": "2330_2026-12-02_20-02-35.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-setters.png",
+      "sha256": "6f576c61a17f34bdeb51c266704f064c89338af13ace2a0e16bc9aa5ed2b18e6",
+      "capture": 0,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "narrow-direct",
+      "download": "2330_2026-12-02_20-03-13.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-direct.png",
+      "sha256": "ab947b187623da52a8a0392c325be214e6cf17427c9a5997c0137144e48acd0a",
+      "capture": 1,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "narrow-overwrite",
+      "download": "2330_2026-12-02_20-03-21.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-overwrite.png",
+      "sha256": "985b30f5ec3c5cd4d09c23d0d0e6731da9dceccb248f99315e263256282e25e7",
+      "capture": 3,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "narrow-clear",
+      "download": "2330_2026-12-02_20-03-23.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-clear.png",
+      "sha256": "1f88a2ca324d7b7578f7b988ce461cda6030590ff0e7bc692573871379a37e7b",
+      "capture": 2,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "narrow-setters-auto",
+      "download": "2330_2026-12-02_20-03-25.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-setters-auto.png",
+      "sha256": "3ed4963a132dd68769f9cbc9e6287603650a931969dd386214c9b5093a5e88dc",
+      "capture": 4,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "narrow-direct-auto",
+      "download": "2330_2026-12-02_20-03-28.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-narrow-direct-auto.png",
+      "sha256": "2441a4c5239c3f303be9f41bd1acb681a993c0db9aa12cec4e40784f96ef2af2",
+      "capture": 5,
+      "viewport": [
+        623,
+        773
+      ],
+      "paneCSS": [
+        444,
+        154.6666717529297
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "wide-setters-early",
+      "download": "2330_2026-12-02_20-04-08.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-setters-early.png",
+      "sha256": "cbc778ce5d3ab7c285cdb5b9c86457a5738fdf85af614d858a3fdd0ce8e99a70",
+      "capture": 0,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": false
+    },
+    {
+      "id": "wide-direct",
+      "download": "2330_2026-12-02_20-04-40.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-direct.png",
+      "sha256": "54b9f3dfa96263d634285efb769145a9975a819685dff099c4b09a1eeefa1d9f",
+      "capture": 1,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TWSE_DLY:2330 close 2295.00"
+    },
+    {
+      "id": "wide-clear",
+      "download": "2330_2026-12-02_20-04-47.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-clear.png",
+      "sha256": "5e90f3e8d9ad2b6ee3794cf99bc9c76e6146fe40a82094fbe95a4f77333aff73",
+      "capture": 2,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": null
+    },
+    {
+      "id": "wide-overwrite",
+      "download": "2330_2026-12-02_20-04-51.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-overwrite.png",
+      "sha256": "ae39ed15d8402b197b59dde32b681ca61ee867a7ba466e571ec550b516ae7971",
+      "capture": 3,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": null
+    },
+    {
+      "id": "wide-setters-auto",
+      "download": "2330_2026-12-02_20-04-54.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-setters-auto.png",
+      "sha256": "b19826604a54306240e6ec4360a0171412dfb637a0e6896e3dc826ca118f1b2c",
+      "capture": 4,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TWSE_DLY:2330 close 2295.00"
+    },
+    {
+      "id": "wide-direct-auto",
+      "download": "2330_2026-12-02_20-05-03.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-direct-auto.png",
+      "sha256": "56b2ed80a6deb2430fa5541c35257c8836283be1e30d53bb20497be7cf380af1",
+      "capture": 5,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TWSE_DLY:2330 close 2295.00"
+    },
+    {
+      "id": "wide-setters",
+      "download": "2330_2026-12-02_20-05-07.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-wide-setters.png",
+      "sha256": "c4a5d71ec762efdccbcc21bd29f87c58af96dc2e65ace25d7812f37741848a2a",
+      "capture": 6,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TWSE_DLY:2330 close 2295.00"
+    },
+    {
+      "id": "otc-setters",
+      "download": "6488_2026-12-02_20-06-38.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-otc-setters.png",
+      "sha256": "a7eaf86a7e960f20460d8ce0799ff6a0f850413699a342d90354f74b243aaa1b",
+      "capture": 34,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TPEX:6488 close 562.00"
+    },
+    {
+      "id": "otc-direct",
+      "download": "6488_2026-12-02_20-06-41.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-otc-direct.png",
+      "sha256": "bd743d9bf63c8c6ddc363138f9326a6adc425f2e54478219ff1157d10abf3921",
+      "capture": 35,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": "TPEX:6488 close 562.00"
+    },
+    {
+      "id": "otc-overwrite",
+      "download": "6488_2026-12-02_20-06-45.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-otc-overwrite.png",
+      "sha256": "7e8b0397de4aedb8ea01258cfde3564845816798cf4b0a291b36bcf5484fda8c",
+      "capture": 36,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": null
+    },
+    {
+      "id": "otc-clear",
+      "download": "6488_2026-12-02_20-06-49.png",
+      "file": "pine-tv-taiwan-table-cells-20261202-otc-clear.png",
+      "sha256": "102ccef16c05c1a84bc12e237306194d6e68451651994af6cc2fe2e23aacc165",
+      "capture": 37,
+      "viewport": [
+        1280,
+        900
+      ],
+      "paneCSS": [
+        1101,
+        187
+      ],
+      "deviceScale": 1.5,
+      "synchronized": true,
+      "priceCellTooltip": null
+    }
+  ],
+  "logs": {
+    "file": "pine-tv-taiwan-table-cells-20261202-logs.json.gz",
+    "sha256": "ce55d4cba73fc49101b2d5e8fa8609ba7da13356361b1cb994cb7c14853289e3"
+  },
+  "stockHistory": {
+    "inputs": {
+      "file": "pine-site-taiwan-table-cells-20261202-inputs.json.gz",
+      "sha256": "2abfcb2f3505c1f0192e7333656f91009cc93936e09c4171babdc1ccd3149eb2"
+    },
+    "api": {
+      "file": "pine-site-taiwan-table-cells-20261202-api.json.gz",
+      "sha256": "0d6ece2fe499c125b052e2c1e5646c8bd77548e44f9d0fe0bd4220a61c456c48"
+    },
+    "response_sha256": "bd8e4219bc349fd3a7673933222be0e61f35650c9bf30bb38a097b72d0373cbe"
+  }
+}

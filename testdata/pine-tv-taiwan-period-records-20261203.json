@@ -1,0 +1,392 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "intradayStart": "2026-11-02",
+  "capturedOn": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "Candles",
+  "chartAdjustment": "dividend adjustment off",
+  "currency": "TWD",
+  "barReplay": false,
+  "marketAtCapture": "open, delayed",
+  "source": {
+    "file": "pine-tv-taiwan-period-records-20261203.pine",
+    "sha256": "f744fe7316aef5737d3144fa80f065204025bfcd6e6ddf9867bb6792f51d27c8",
+    "editorSha256": "b0f005ef10869af0c3ad2c61b747d196cdbd43faabe429dd575a3362c85b65ff",
+    "editorFnv1a": "df23e0d9"
+  },
+  "siteInputs": {
+    "file": "pine-site-taiwan-cross-market-fills-20261203-inputs.json.gz",
+    "sha256": "c114d9577ec29357baf30bd54765226c8a3d343abaf41e684c6f7d7a5994ea78"
+  },
+  "captures": [
+    {
+      "name": "pine-logs-TW v6 stock period records.csv",
+      "sha256": "b72f2e863e424c00247215dfe7972b85b5586a620168138d147bb0d881b11077",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 1466,
+      "metadata": 31
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (1).csv",
+      "sha256": "25cbcde420eebd98c964499cd02c6415f5e6590fb7ab4b112d48b3a3499d6492",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1W",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 305,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (2).csv",
+      "sha256": "641af96efc65e2c56c8988e9ca810b855bae9ad09548af303c957170ac34993c",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1M",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 72,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (3).csv",
+      "sha256": "e3e375c9e8f895a16c40c073ce6663343f5648783fc1381d3444791898536ce4",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 6088,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (4).csv",
+      "sha256": "4f6a3d2b7ba5ccc8f64917e9f4e6deb1f19903ba7030bd863b6eab10b165ddee",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "5",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 1220,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (5).csv",
+      "sha256": "64c477b9e1c02cccc7ea90dc3a360448871c53a49f13e147d11048a9b13de068",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "10",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 622,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (6).csv",
+      "sha256": "b4127b3d0bf49211a03a0dcad424f9778a8580732909954cb411e3e3829cd1ac",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "15",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 416,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (7).csv",
+      "sha256": "555b30577f708a69ed4285b8d7081f3e1f71b4eb43a0d7462cf752b9552d6129",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "30",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 208,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (8).csv",
+      "sha256": "c3f370dda0f48d4ed3721ac26b58fddbdeffda96307fe796963d72863dd442c6",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "60",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 117,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (9).csv",
+      "sha256": "98f858c061e9eacb78ef5d28322117f46032fce7f087aeb89128920f8d80dbb1",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1W",
+      "peer": "TWSE_DLY:00662",
+      "repeat": true,
+      "records": 336,
+      "metadata": 33
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (10).csv",
+      "sha256": "0a5c7a0c4c28dca58755f19ccab1218a4eeb9d11997ec68e249bebab5886862d",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1M",
+      "peer": "TWSE_DLY:00662",
+      "repeat": true,
+      "records": 103,
+      "metadata": 32
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (11).csv",
+      "sha256": "f4dae20ca74a270fc219a6e00830d5c3176bdd703e4c00e4263e909201bf13dd",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "peer": "TWSE_DLY:00662",
+      "repeat": true,
+      "records": 1508,
+      "metadata": 73
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (12).csv",
+      "sha256": "20f8ad89d306f17e8199ca58e195ae9dbcc754c5f562917d4aa7683af80da120",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1436,
+      "metadata": 5
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (13).csv",
+      "sha256": "15cc5ddb5c82ed6284f4ae8da2908fa569ab268c6bc73667d068e9b06b6fa8df",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 304,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (14).csv",
+      "sha256": "718d1784dc56852d9b77a91943c310aecf468ae93f4c2c8c4a86c810b5a0335a",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 72,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (15).csv",
+      "sha256": "6d501d37c5600a8d6d981c1180e8ff89617b9f6a588105b4dd52896b7fd5d600",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 4935,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (16).csv",
+      "sha256": "495f74c0fa5b0d3bef42ed8e502f0d473be8543dee734acf05f54eef0390cc10",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "5",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1008,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (17).csv",
+      "sha256": "e395f3bfaa378495ede619eee94f9c2906e85c151811a0a26accef59ccdc8f26",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "10",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 514,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (18).csv",
+      "sha256": "8b3750cdcfd8316d540fdd3900bbb3afed9ca186246a73cb3d3dc6e710bbeea8",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "15",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 343,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (19).csv",
+      "sha256": "358028de2cedc370f9719477f3fb192723e06008a2c55735fc57e4270512ceea",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "30",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 173,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (20).csv",
+      "sha256": "f8713f0ecee3bfea4d3dadda762bb0e84e02e495cb7ebb1ff5c29eee17fc4f90",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "60",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 96,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (21).csv",
+      "sha256": "3a4751365f8213f09c48608ad4c001304c7008b67a48a6e45a8808fc614de0a0",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 324,
+      "metadata": 21
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (22).csv",
+      "sha256": "e35402b06fc6c8efb6645f6089a41a48c0ddd25939cf586dd6dabe0319e0b8ec",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 92,
+      "metadata": 21
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (23).csv",
+      "sha256": "6f8660168211bcd1aa41074855e82ab298ca5baa7574eed7fc1d0c277a36204f",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 1455,
+      "metadata": 24
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (24).csv",
+      "sha256": "c52de305f146ad9d9bd7b10a3f57cad81744bd1c1e5502f126fd715a93c56374",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1430,
+      "metadata": 5
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (25).csv",
+      "sha256": "adfecd1b6a25665440790af50074fa382a74c68ac03f11ed1add25d9c49f631a",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 305,
+      "metadata": 3
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (26).csv",
+      "sha256": "2cd5790cf693205a29f81077b52c6a2051ff0ce6d5ed4c504fd5c3dbafa05cd4",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 77,
+      "metadata": 6
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (27).csv",
+      "sha256": "eb03803845a2c2c707935f71587b16d00a9460be2d329deadbf11f555ae46ceb",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 2111,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (28).csv",
+      "sha256": "a5f8a11b20fc19c17586bdb975d69210094b3e34533fe92640050d34f54af581",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "5",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 961,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (29).csv",
+      "sha256": "acf8d4eec98ef9dd24d5dfa788154a7b08166a53ea694561406f5e7b740e9d0b",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "10",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 571,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (30).csv",
+      "sha256": "ff9b360fde6d5e06000bd708dd460d016fb289dfa5eadffff353ce8cd93d1222",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "15",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 401,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (31).csv",
+      "sha256": "a8093d31d95f1b66ee241c90afcbaa7dc3c7a37d56df0b8d1de8511995bdfbc4",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "30",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 207,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (32).csv",
+      "sha256": "69fd9501ace84f2df088b56e956fa5fddf1de629384f4c1e85fee15548d1db15",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "60",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 116,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (33).csv",
+      "sha256": "2a7fedbdaffec9b2e97349978c196f3624b8ae9a4087bea1402406ed513297b1",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 343,
+      "metadata": 41
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (34).csv",
+      "sha256": "b21eb8f53cb3b2354e0aaf4b7ab1041ca9c28496ebeecd5fe2757198c3d2beea",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 116,
+      "metadata": 45
+    },
+    {
+      "name": "pine-logs-TW v6 stock period records (35).csv",
+      "sha256": "c4b6adcb6b7f405442d94dda17195889c5b9a01e31ddac37fa4c73817f93af3b",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 1468,
+      "metadata": 43
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-period-records-20261203-logs.json.gz",
+    "sha256": "437ea3bc1348a494a0742572bd0eb7be3135a947ef796634a01dfdc43852a185"
+  }
+}

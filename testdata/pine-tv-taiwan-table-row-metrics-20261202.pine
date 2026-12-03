@@ -1,0 +1,27 @@
+//@version=6
+indicator("TW v6 table row metrics", overlay=true, calc_bars_count=16)
+string sample = input.string("Standard", "Text sample", options=["Standard", "Extended", "Empty lines"])
+var table single = table.new(position.middle_left, 1, 6)
+var table doubleLine = table.new(position.middle_center, 1, 6)
+var table tripleLine = table.new(position.middle_right, 1, 6)
+var standard = array.from(8, 10, 12, 14, 17, 20)
+var extended = array.from(1, 5, 7, 13, 24, 36)
+paint(table grid, int group) =>
+    for row = 0 to 5
+        int pointSize = sample == "Extended" ? extended.get(row) : standard.get(row)
+        string body = row == 5 ? str.tostring(close, "0.00") : "Ag09"
+        string tail = "gY"
+        if sample == "Empty lines"
+            body := row % 2 == 0 ? "" : "Ag09"
+            tail := ""
+        string value = body + (group >= 1 ? "\n" + tail : "") + (group == 2 ? "\n" + tail : "")
+        color swatch = color.rgb(64 + group * 38, 51 + row * 23, 97)
+        table.cell(grid, 0, row, value, width=18, text_size=pointSize, text_font_family=group == 1 ? font.family_monospace : font.family_default, text_formatting=row % 2 == 0 ? text.format_none : text.format_bold, text_color=#FFF1CC, bgcolor=swatch)
+paint(single, 0)
+paint(doubleLine, 1)
+paint(tripleLine, 2)
+string packet = "ROW|" + syminfo.tickerid + "|" + timeframe.period + "|" + sample
+for v in array.from(float(time), float(time_close), open, high, low, close, volume)
+    packet += "|" + str.tostring(v, "#.##########")
+log.info(packet + "|" + str.tostring(close, "0.00"))
+plot(close, "Quote", display=display.data_window)

@@ -1,0 +1,3 @@
+ok  	twstock/internal/marketdata	7.337s
+ok  	twstock/internal/httpapi	24.560s
+ok  	twstock/internal/store	1.311s

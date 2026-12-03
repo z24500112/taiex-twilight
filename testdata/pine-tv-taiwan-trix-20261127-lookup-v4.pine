@@ -1,0 +1,3 @@
+//@version=4
+study("Taiwan TRIX lookup 4", precision=10)
+plot(trix(close, 5))

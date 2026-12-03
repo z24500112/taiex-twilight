@@ -1,0 +1,47 @@
+//@version=6
+indicator("TW v6 collection loop reads", overlay=false, calc_bars_count=2000)
+n(float value) =>
+    str.tostring(value, "#.############")
+first = array.from(open, close)
+int countAfter = 0
+int lengthsAfter = 0
+float totalAfter = 0.0
+for [i, v] in first
+    if i == 0
+        first.push(high)
+    lengthsAfter += first.size()
+    countAfter += 1
+    totalAfter += v
+second = array.from(open, low)
+int countBefore = 0
+int lengthsBefore = 0
+float totalBefore = 0.0
+for [i, v] in second
+    lengthsBefore += second.size()
+    if i == 0
+        second.push(high)
+    countBefore += 1
+    totalBefore += v
+third = array.from(open, high, low, close)
+int countPop = 0
+float popped = na
+float totalPop = 0.0
+for v in third
+    if countPop == 0
+        popped := third.pop()
+    countPop += 1
+    totalPop += v
+fourth = array.from(low, high)
+int loopVisits = 0
+float firstSum = 0.0
+for [i, v] in fourth
+    if i == 0
+        fourth.set(1, close)
+    firstSum += v
+for v in fourth
+    loopVisits += 1
+    firstSum += v
+result = totalAfter + totalBefore + totalPop + firstSum
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    log.info("CLR|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(countAfter) + "|" + n(lengthsAfter) + "|" + n(totalAfter) + "|" + n(countBefore) + "|" + n(lengthsBefore) + "|" + n(totalBefore) + "|" + n(countPop) + "|" + n(popped) + "|" + n(totalPop) + "|" + n(loopVisits) + "|" + n(firstSum) + "|" + n(result))
+plot(result, "Loop total")

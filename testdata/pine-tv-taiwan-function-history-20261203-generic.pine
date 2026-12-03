@@ -1,0 +1,35 @@
+//@version=6
+indicator("TW v6 generic overload calls", overlay=false, calc_bars_count=24)
+n(float x) =>
+    na(x) ? "na" : str.tostring(x, "#.############")
+classify(float price) =>
+    price + 0.25
+classify(bool direction) =>
+    direction ? 71.25 : 13.25
+classify(string caption) =>
+    str.length(caption) + 1.5
+up(float px) =>
+    px >= open
+caption(bool flag) =>
+    flag ? "up" : "down"
+spread(float bottom, float top) =>
+    top - bottom
+parts(float px) =>
+    [up(px), caption(up(px)), spread(low, high)]
+identity(value) =>
+    value
+dispatch(value) =>
+    classify(value)
+[direction, titleText, distance] = parts(close)
+first = dispatch(up(close))
+second = dispatch(caption(up(close)))
+third = dispatch(spread(top=high, bottom=low))
+fourth = dispatch(direction)
+fifth = dispatch(titleText)
+sixth = dispatch(distance)
+seventh = dispatch(identity(close))
+eighth = dispatch(identity(up(close)))
+ninth = dispatch(identity(caption(up(close))))
+if barstate.isconfirmed
+    log.info("FOG|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(first) + "|" + n(second) + "|" + n(third) + "|" + n(fourth) + "|" + n(fifth) + "|" + n(sixth) + "|" + n(seventh) + "|" + n(eighth) + "|" + n(ninth))
+plot(close, "Host close")

@@ -1,0 +1,6 @@
+//@version=5
+indicator("Pine v5 color after_v5", precision=8)
+tone = color.red
+plot(close, "PCR_after_v5", color=tone)
+if close > open
+    tone := color.lime

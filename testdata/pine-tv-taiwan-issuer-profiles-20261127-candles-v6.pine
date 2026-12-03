@@ -1,0 +1,15 @@
+//@version=6
+indicator("Taiwan issuer reference bars", overlay = true)
+candle() =>
+    str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open, "#.########") + "|" + str.tostring(high, "#.########") + "|" + str.tostring(low, "#.########") + "|" + str.tostring(close, "#.########") + "|" + str.tostring(volume, "#")
+p0 = request.security("TWSE:2330", "1D", candle())
+p1 = request.security("TPEX:6488", "1D", candle())
+p2 = request.security("TWSE:0050", "1D", candle())
+p3 = request.security("TPEX:00791B", "1D", candle())
+p4 = request.security("TWSE:00981A", "1D", candle())
+p5 = request.security("TWSE:2317", "1D", candle())
+p6 = request.security("TWSE:2881", "1D", candle())
+p7 = request.security("TWSE:2412", "1D", candle())
+if time >= timestamp("Asia/Taipei", 2026, 11, 24, 0, 0) and barstate.isconfirmed
+    log.info("TWREFBARS~" + str.format_time(time, "yyyy-MM-dd", "Asia/Taipei") + "~" + p0 + "~" + p1 + "~" + p2 + "~" + p3 + "~" + p4 + "~" + p5 + "~" + p6 + "~" + p7)
+plot(close, "TW reference chart close", display = display.data_window)

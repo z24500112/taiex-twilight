@@ -1,0 +1,389 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustForDividends": false,
+  "captured": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "programs": {
+    "1": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v1.pine",
+      "sha256": "e7e59926f8a327a4135660e06b879f726b54c0a061311972d7c0a9354f7442a8"
+    },
+    "2": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v2.pine",
+      "sha256": "9c811018a90aadaccd47b9111d16d56ce372eb13fc90f9e0065de66bf8b84d68"
+    },
+    "3": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v3.pine",
+      "sha256": "f487a399088ff9e9b12e67146caaa3615733e0d45078302e600762ad0fd3df17"
+    },
+    "4": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v4.pine",
+      "sha256": "afd0224412fdce1e31154d00dc377768c833e0cd45377aff4c939fa29f068984"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v5.pine",
+      "sha256": "5abb9323ce325ce12ff5857c1d4691ac76aff51fe2c3aefa4db9b7c2f8562d0f"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-chart-types-20261127-v6.pine",
+      "sha256": "eb3edda04d42b0a609e545e6f680ba2b22416ef860c293ac56368a5888c57f3a"
+    }
+  },
+  "captures": [
+    {
+      "version": 6,
+      "chartStyle": "standard",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-standard-1D-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (499).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "87a00e343884563f6f0bd8f0bcd6e5b2b2c63d6672f4192dfc1b2db9b6075c3e",
+      "packed_sha256": "7450e5dc1c45ac596cb1a7bfb1dc000a497fafb8c00d3a0d9bd22072d9fb5ce2"
+    },
+    {
+      "version": 6,
+      "chartStyle": "heikinashi",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-heikinashi-1D-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (500).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "69ba4899d6d6fabf8d521938dbc8b86cb0922624bcbc06f363654e3c8d4dfdab",
+      "packed_sha256": "aeb4416fbcf55b6252677ebef378939c5edd5f122641ca6db3e875270068a5b9"
+    },
+    {
+      "version": 5,
+      "chartStyle": "heikinashi",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-heikinashi-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (501).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "69ba4899d6d6fabf8d521938dbc8b86cb0922624bcbc06f363654e3c8d4dfdab",
+      "packed_sha256": "aeb4416fbcf55b6252677ebef378939c5edd5f122641ca6db3e875270068a5b9"
+    },
+    {
+      "version": 5,
+      "chartStyle": "standard",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-standard-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (502).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "87a00e343884563f6f0bd8f0bcd6e5b2b2c63d6672f4192dfc1b2db9b6075c3e",
+      "packed_sha256": "7450e5dc1c45ac596cb1a7bfb1dc000a497fafb8c00d3a0d9bd22072d9fb5ce2"
+    },
+    {
+      "version": 5,
+      "chartStyle": "renko",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-renko-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (503).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 142,
+      "first": 1349312400000,
+      "last": 1795482000002,
+      "csv_sha256": "09293299c5316c6c5fc54c019ec2de4fdc9ee041e7e935b009bd407722b4f697",
+      "packed_sha256": "d2e238c2cd219ab6fc24a187fb17f39b6f08ef355b313c3cc733ea179c1a17ed"
+    },
+    {
+      "version": 5,
+      "chartStyle": "kagi",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-kagi-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (504).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 106,
+      "first": 778726800000,
+      "last": 1795568400000,
+      "csv_sha256": "e6d04d08532e8d77097b561839ffcd6236c4b5dc1c4f23511d55b73327d47ba4",
+      "packed_sha256": "7ecce50b6a869c60edca046259585aaa2e6a4b41773975e65b0fa255fa6c0f0e"
+    },
+    {
+      "version": 5,
+      "chartStyle": "linebreak",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-linebreak-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (505).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1656637200000,
+      "last": 1795136400000,
+      "csv_sha256": "d1592f0639c3b4bf15c35ffa328d4145b4d86adf34ff519292af0860eeac1e17",
+      "packed_sha256": "d4d7397acad85f8c5d04299fd4e7e65dfaae79892606aedebd588f2169041352"
+    },
+    {
+      "version": 5,
+      "chartStyle": "pnf",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-pnf-1D-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (506).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 19,
+      "first": 778726800000,
+      "last": 1795482000000,
+      "csv_sha256": "20d535d0eb9bb5c2fcb4bd11eaf7c271b0c30e8f760f71439e5a57be1e193211",
+      "packed_sha256": "8f0ddd0001919275c858cba4e0ab76a221752d24a9ca2b1167c7d32dd747b046"
+    },
+    {
+      "version": 5,
+      "chartStyle": "standard",
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-chart-types-20261127-standard-30-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 30 (17).csv",
+      "columns": [
+        "Plot",
+        "standard",
+        "heikinashi",
+        "kagi",
+        "linebreak",
+        "pnf",
+        "range",
+        "renko",
+        "Standard flags",
+        "HA flags",
+        "Standard close",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1791432000000,
+      "last": 1795755600000,
+      "csv_sha256": "e7aaa66a008cad3605817560e8675a6b956639ecc9a2a7743c39c62f7fb1bd37",
+      "packed_sha256": "9f3e441e4cc2b32d3122aa821946ff96be6338c6d715445a695f7ca3a05080a6"
+    },
+    {
+      "version": 6,
+      "kind": "direct",
+      "chartStyle": "standard",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-direct-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (507).csv",
+      "columns": [
+        "Plot",
+        "Direct heikinashi",
+        "Direct linebreak",
+        "Direct renko",
+        "Direct kagi",
+        "Direct pnf",
+        "Direct standard",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "9969b1a5c0bc2c585d8d50cfa82907252126271a1a75d6ac870f1e8ccf91a5ce",
+      "packed_sha256": "874fcd8cb44fd648773bff35c3f33df4273929866f8a79829bdcbfe66f2d2887"
+    },
+    {
+      "version": 5,
+      "kind": "direct",
+      "chartStyle": "standard",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-chart-types-20261127-direct-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (508).csv",
+      "columns": [
+        "Plot",
+        "Direct heikinashi",
+        "Direct linebreak",
+        "Direct renko",
+        "Direct kagi",
+        "Direct pnf",
+        "Direct standard",
+        "HA close",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "9969b1a5c0bc2c585d8d50cfa82907252126271a1a75d6ac870f1e8ccf91a5ce",
+      "packed_sha256": "874fcd8cb44fd648773bff35c3f33df4273929866f8a79829bdcbfe66f2d2887"
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "line": 1,
+      "column": 1,
+      "message": "Error: Undeclared identifier `chart.is_standard`"
+    },
+    {
+      "version": 2,
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `chart.is_standard`"
+    },
+    {
+      "version": 3,
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `chart.is_standard`"
+    },
+    {
+      "version": 4,
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier 'chart.is_standard'"
+    }
+  ],
+  "unavailable": [
+    {
+      "chartStyle": "range",
+      "interval": "100R",
+      "version": 5,
+      "observed": "Chart #2 showed Range and the toolbar showed 100R, with no study legend or OHLC series available during inspection."
+    }
+  ],
+  "minuteReference": {
+    "file": "pine-tv-taiwan-price-sources-20261126.json",
+    "sha256": "3cc00adf045040ac92f8abbc67cbf12ccd11e4cbfd57313edf58694d35876910"
+  },
+  "chartSettings": {
+    "standard": "Candles",
+    "heikinashi": "Heikin Ashi",
+    "renko": "Renko [ATR(14), 45]",
+    "kagi": "Kagi [ATR(14), 45]",
+    "linebreak": "Line break; further parameters not observed",
+    "pnf": "Point & figure; further parameters not observed"
+  },
+  "directPrograms": {
+    "6": {
+      "file": "pine-tv-taiwan-chart-types-20261127-direct-v6.pine",
+      "sha256": "475d79e68cdec9a4f4e06314cb7a6e842881373eccc9b83ca925a6e50c41a00e"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-chart-types-20261127-direct-v5.pine",
+      "sha256": "6ee00673460e134abbd4bd7c6272b13bff38fb8b9df80b92daaa209a9fd9d782"
+    }
+  }
+}

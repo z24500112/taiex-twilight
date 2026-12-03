@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW nested chart ticker", precision=2)
+code(string id) => str.endswith(id, ":2330") ? 2330 : str.endswith(id, ":6488") ? 6488 : 0
+peer = syminfo.ticker == "2330" ? "TPEX:6488" : "TWSE_DLY:2330"
+mainClose() => request.security(syminfo.main_tickerid, "1D", close)
+localClose() => request.security(syminfo.tickerid, "1D", close)
+[p, m, back, local, o, h, l, c, v, t, e] = request.security(peer, "1D", [code(syminfo.tickerid), code(syminfo.main_tickerid), mainClose(), localClose(), open, high, low, close, volume, time / 1000, time_close / 1000])
+plot(code(syminfo.main_tickerid), "Chart ticker")
+plot(p, "Requested ticker")
+plot(m, "Main ticker inside request")
+plot(back, "Nested main close")
+plot(local, "Nested local close")
+plot(o, "Peer open")
+plot(h, "Peer high")
+plot(l, "Peer low")
+plot(c, "Peer close")
+plot(v, "Peer shares")
+plot(t, "Peer start")
+plot(e, "Peer end")
+plot(time_close / 1000, "Chart end")
+plot(volume, "Chart shares")

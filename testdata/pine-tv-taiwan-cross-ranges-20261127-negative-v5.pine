@@ -1,0 +1,5 @@
+//@version=5
+indicator("TW invalid width 5", precision=8)
+n = bar_index < 8 ? 3 : -2
+plot(volume, "Shares")
+plot(ta.range(close, n), "Width")

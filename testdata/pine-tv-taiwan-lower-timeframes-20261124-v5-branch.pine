@@ -1,0 +1,36 @@
+//@version=5
+indicator("Pine Taiwan Lower Timeframes 5", precision=12, dynamic_requests=true)
+n(x) => str.tostring(x, "#.################")
+row(t, e, o, h, l, c, v, p, s) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v) + "," + n(p) + "," + n(s)
+values() => [time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 3)]
+raw(id) => ticker.new("TWSE", id, session.regular, adjustment.none)
+[rT, rE, rO, rH, rL, rC, rV, rP, rS] = request.security(raw(syminfo.ticker), timeframe.period, values(), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, calc_bars_count=3600)
+chartAverage = ta.sma(close, 3)
+emitChild(id, resolution) =>
+    [t, e, o, h, l, c, v, p, s] = request.security_lower_tf(raw(id), resolution, values(), calc_bars_count=3600)
+    count = array.size(t)
+    content = ""
+    header = n(time) + "~" + id + "~" + resolution + "~" + n(count) + "~"
+    if count == 0
+        log.info("TWARR~" + header)
+    else
+        for k = 0 to count - 1
+            content += (k % 20 == 0 ? "" : ";") + row(t.get(k), e.get(k), o.get(k), h.get(k), l.get(k), c.get(k), v.get(k), p.get(k), s.get(k))
+            if k % 20 == 19 or k == count - 1
+                log.info("TWCHUNK~" + header + n(k - k % 20) + "~" + content)
+                content := ""
+var resolutions = array.from("1", "5", "10", "15", "30", "60")
+start = timestamp("Asia/Taipei", 2026, 11, 9, 0, 0)
+finish = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+active = (time >= timestamp("Asia/Taipei", 2026, 11, 10, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 18, 0, 0)) or (time >= timestamp("Asia/Taipei", 2026, 11, 23, 0, 0) and time < finish)
+if time >= start and time < finish and barstate.isconfirmed
+    log.info("TWMIN~" + row(time, time_close, open, high, low, close, volume, close[1], chartAverage) + "~" + row(rT, rE, rO, rH, rL, rC, rV, rP, rS))
+    if active and (syminfo.ticker == "2330" or (syminfo.ticker == "3321" and (timeframe.period == "30" or timeframe.period == "60")))
+        for resolution in resolutions
+            if timeframe.in_seconds(resolution) <= timeframe.in_seconds(timeframe.period)
+                emitChild("2330", resolution)
+                emitChild("3321", resolution)
+                emitChild("00662", resolution)
+if barstate.islast
+    log.info("TWMINMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + (chart.is_standard ? "true" : "false") + "~" + n(time))
+plot(close, "Reference close", display=display.none)

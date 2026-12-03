@@ -1,0 +1,7 @@
+//@version=4
+study("TW weekly merge values v4")
+plot(volume, title="Shares")
+plot(barmerge.gaps_off, title="gaps_off")
+plot(barmerge.gaps_on, title="gaps_on")
+plot(barmerge.lookahead_off, title="lookahead_off")
+plot(barmerge.lookahead_on, title="lookahead_on")

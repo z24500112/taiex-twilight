@@ -1,0 +1,16 @@
+//@version=6
+indicator("TW v6 filed symbol details", precision=16, calc_bars_count=24)
+n(float x) => str.tostring(x, "0.################")
+s(string x) => na(x) ? "<na>" : x
+details() => s(syminfo.tickerid) + "~" + s(syminfo.ticker) + "~" + s(syminfo.prefix) + "~" + s(syminfo.type) + "~" + s(syminfo.currency) + "~" + s(syminfo.basecurrency) + "~" + s(syminfo.timezone) + "~" + s(syminfo.session) + "~" + n(syminfo.mintick) + "~" + n(syminfo.minmove) + "~" + n(syminfo.pricescale) + "~" + n(syminfo.pointvalue) + "~" + n(syminfo.mincontract) + "~" + s(syminfo.volumetype) + "~" + s(syminfo.root) + "~" + s(syminfo.country) + "~" + s(syminfo.description)
+read(string id, string tf) =>
+    [t, e, o, h, l, c, v, p, avg, ix, meta] = request.security(id, tf, [time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 2), bar_index, details()], ignore_invalid_symbol=true)
+    if barstate.islastconfirmedhistory
+        log.info("FDI|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + id + "|" + tf + "|" + n(t) + "|" + n(e) + "|" + n(o) + "|" + n(h) + "|" + n(l) + "|" + n(c) + "|" + n(v) + "|" + n(p) + "|" + n(avg) + "|" + n(ix) + "|" + s(meta))
+    c
+var ids = array.from("FUND:TWSE;2317;TOTAL_EQUITY_FH", "FUND:TPEX;6488;CURRENT_RATIO_FH", "FUND:TWSE;2317;TOTAL_EQUITY_FQ")
+var frames = array.from("1D", "1W", "1M", "60")
+for id in ids
+    for tf in frames
+        read(id, tf)
+plot(close, "Host close")

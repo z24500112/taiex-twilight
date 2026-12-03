@@ -1,0 +1,104 @@
+{
+  "through": "2026-11-27",
+  "query": "WITH symbols(symbol) AS (VALUES ('0050'), ('6488')),\ndays(date) AS (VALUES (DATE '2026-11-02'), (DATE '2026-11-03'), (DATE '2026-11-04'),\n    (DATE '2026-11-05'), (DATE '2026-11-25'), (DATE '2026-11-26'), (DATE '2026-11-27'))\nSELECT s.symbol, d.date,\n    (SELECT count(*) FROM dataset_records r WHERE r.symbol=s.symbol AND r.date=d.date AND r.dataset='TaiwanStockPriceTick') AS tick_records,\n    (SELECT count(*) FROM official_minutes m WHERE m.symbol=s.symbol AND m.date=d.date AND m.session='regular') AS official_regular_rows,\n    (SELECT count(*) FROM sampled_minutes m WHERE m.symbol=s.symbol AND m.date=d.date AND m.session='regular') AS sampled_regular_rows\nFROM symbols s CROSS JOIN days d ORDER BY s.symbol, d.date",
+  "rows": [
+    {
+      "symbol": "0050",
+      "date": "2026-11-02",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-03",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-04",
+      "tick_records": 0,
+      "official_regular_rows": 266,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-05",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 271
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-25",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 270
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-26",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 269
+    },
+    {
+      "symbol": "0050",
+      "date": "2026-11-27",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 271
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-02",
+      "tick_records": 0,
+      "official_regular_rows": 0,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-03",
+      "tick_records": 0,
+      "official_regular_rows": 266,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-04",
+      "tick_records": 0,
+      "official_regular_rows": 247,
+      "sampled_regular_rows": 0
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-05",
+      "tick_records": 0,
+      "official_regular_rows": 266,
+      "sampled_regular_rows": 271
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-25",
+      "tick_records": 0,
+      "official_regular_rows": 262,
+      "sampled_regular_rows": 270
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-26",
+      "tick_records": 0,
+      "official_regular_rows": 260,
+      "sampled_regular_rows": 269
+    },
+    {
+      "symbol": "6488",
+      "date": "2026-11-27",
+      "tick_records": 0,
+      "official_regular_rows": 260,
+      "sampled_regular_rows": 271
+    }
+  ]
+}

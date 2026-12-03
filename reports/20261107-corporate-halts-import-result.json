@@ -1,0 +1,329 @@
+{
+    "accepted": [
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMzMxMTEuaHRtbA%3D%3D&docId=MTExMDAxMzMxMTE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6247",
+            "end_date": "2023-02-10",
+            "source_key": "tpex:證櫃監字第11100133111號:6247",
+            "start_date": "2023-02-02",
+            "delisted_on": "2023-02-10"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=38274B3F851C11EEAA0D005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "3682",
+            "end_date": "2023-12-15",
+            "source_key": "twse:38274B3F851C11EEAA0D005056BE380E:3682",
+            "start_date": "2023-12-05",
+            "delisted_on": "2023-12-15"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=CF87BF38956911ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "9188",
+            "end_date": "2022-03-18",
+            "source_key": "twse:CF87BF38956911ECB2DA005056BE380E:9188",
+            "start_date": "2022-03-04",
+            "delisted_on": "2022-03-18"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=EDB6961DF90D11ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6251",
+            "end_date": "2022-08-25",
+            "source_key": "twse:EDB6961DF90D11ECB2DA005056BE380E:6251",
+            "start_date": "2022-08-15",
+            "delisted_on": "2022-08-25"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=07AC2CE3391A11EF9A08F7AD7C67909D&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "1701",
+            "end_date": "2024-09-02",
+            "source_key": "twse:07AC2CE3391A11EF9A08F7AD7C67909D:1701",
+            "start_date": "2024-08-21",
+            "delisted_on": "2024-09-02"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=55A3AAF8528D11ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "2823",
+            "end_date": "2021-12-30",
+            "source_key": "twse:55A3AAF8528D11ECB2DA005056BE380E:2823",
+            "start_date": "2021-12-20",
+            "delisted_on": "2021-12-30"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=7E779264106411F199A2F6A8670AFEDB&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "3454",
+            "end_date": "2026-03-27",
+            "source_key": "twse:7E779264106411F199A2F6A8670AFEDB:3454",
+            "start_date": "2026-03-19",
+            "delisted_on": "2026-03-27"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEwMDAxMjIwNzQuaHRtbA%3D%3D&docId=MTEwMDAxMjIwNzQ%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "3144",
+            "end_date": "2021-12-20",
+            "source_key": "tpex:證櫃監字第11000122074號:3144",
+            "start_date": "2021-12-14",
+            "delisted_on": "2021-12-20"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=AE442EAC7F4111ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8427",
+            "end_date": "2022-03-03",
+            "source_key": "twse:AE442EAC7F4111ECB2DA005056BE380E:8427",
+            "start_date": "2022-02-24",
+            "delisted_on": "2022-03-03"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=C295593366DD11F0AC832D9568472C08&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6288",
+            "end_date": "2025-08-15",
+            "source_key": "twse:C295593366DD11F0AC832D9568472C08:6288",
+            "start_date": "2025-08-05",
+            "delisted_on": "2025-08-15"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMDcwNTEuaHRtbA%3D%3D&docId=MTExMDAxMDcwNTE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "5820",
+            "end_date": "2022-11-11",
+            "source_key": "tpex:證櫃監字第11100107051號:5820",
+            "start_date": "2022-11-01",
+            "delisted_on": "2022-11-11"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDIwMjcwNTEuaHRtbA%3D%3D&docId=MTE0MDIwMjcwNTE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6747",
+            "end_date": "2025-12-04",
+            "source_key": "tpex:證櫃監字第11402027051號:6747",
+            "start_date": "2025-11-27",
+            "delisted_on": "2025-12-04"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwMjY0MjEuaHRtbA%3D%3D&docId=MTEzMDAwMjY0MjE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "5383",
+            "end_date": "2024-05-31",
+            "source_key": "tpex:證櫃監字第11300026421號:5383",
+            "start_date": "2024-05-23",
+            "delisted_on": "2024-05-31"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=3B15793761A211EDB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8480",
+            "end_date": "2022-12-21",
+            "source_key": "twse:3B15793761A211EDB2DA005056BE380E:8480",
+            "start_date": "2022-12-15",
+            "delisted_on": "2022-12-21"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=6C012E29AE7E11ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4141",
+            "end_date": "2022-05-03",
+            "source_key": "twse:6C012E29AE7E11ECB2DA005056BE380E:4141",
+            "start_date": "2022-04-27",
+            "delisted_on": "2022-05-03"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=F6EE5E3052FE11F0AC832D9568472C08&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "2888",
+            "end_date": "2025-07-24",
+            "source_key": "twse:F6EE5E3052FE11F0AC832D9568472C08:2888",
+            "start_date": "2025-07-14",
+            "delisted_on": "2025-07-24"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDAwNTg3NDEuaHRtbA%3D%3D&docId=MTE0MDAwNTg3NDE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4945",
+            "end_date": "2025-09-08",
+            "source_key": "tpex:證櫃監字第11400058741號:4945",
+            "start_date": "2025-09-02",
+            "delisted_on": "2025-09-08"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDIwMDQ5OTEuaHRtbA%3D%3D&docId=MTExMDIwMDQ5OTE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8406",
+            "end_date": "2022-04-29",
+            "source_key": "tpex:證櫃監字第11102004991號:8406",
+            "start_date": "2022-04-21",
+            "delisted_on": "2022-04-29"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwMjQ1OTEuaHRtbA%3D%3D&docId=MTE1MDAwMjQ1OTE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4987",
+            "end_date": "2026-05-29",
+            "source_key": "tpex:證櫃監字第11500024591號:4987",
+            "start_date": "2026-05-21",
+            "delisted_on": "2026-05-29"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=FAC45D7F83BE11F0AC832D9568472C08&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "2809",
+            "end_date": "2025-10-01",
+            "source_key": "twse:FAC45D7F83BE11F0AC832D9568472C08:2809",
+            "start_date": "2025-09-18",
+            "delisted_on": "2025-10-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAxMjU0MzEuaHRtbA%3D%3D&docId=MTEyMDAxMjU0MzE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8418",
+            "end_date": "2024-01-31",
+            "source_key": "tpex:證櫃監字第11200125431號:8418",
+            "start_date": "2024-01-25",
+            "delisted_on": "2024-01-31"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDIwMTIzMDEuaHRtbA%3D%3D&docId=MTExMDIwMTIzMDE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "5102",
+            "end_date": "2022-07-15",
+            "source_key": "tpex:證櫃監字第11102012301號:5102",
+            "start_date": "2022-07-07",
+            "delisted_on": "2022-07-15"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=20F39622491211ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "2456",
+            "end_date": "2022-01-05",
+            "source_key": "twse:20F39622491211ECB2DA005056BE380E:2456",
+            "start_date": "2021-12-29",
+            "delisted_on": "2022-01-05"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAwOTkxODEuaHRtbA%3D%3D&docId=MTEyMDAwOTkxODE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4944",
+            "end_date": "2023-11-01",
+            "source_key": "tpex:證櫃監字第11200099181號:4944",
+            "start_date": "2023-10-26",
+            "delisted_on": "2023-11-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwMjU1NjEuaHRtbA%3D%3D&docId=MTE1MDAwMjU1NjE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "3426",
+            "end_date": "2026-06-08",
+            "source_key": "tpex:證櫃監字第11500025561號:3426",
+            "start_date": "2026-06-02",
+            "delisted_on": "2026-06-08"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwODc3MDEuaHRtbA%3D%3D&docId=MTEzMDAwODc3MDE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6514",
+            "end_date": "2024-10-18",
+            "source_key": "tpex:證櫃監字第11300087701號:6514",
+            "start_date": "2024-10-09",
+            "delisted_on": "2024-10-18"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDIwMDk0NzEuaHRtbA%3D%3D&docId=MTEyMDIwMDk0NzE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "1258",
+            "end_date": "2023-06-09",
+            "source_key": "tpex:證櫃監字第11202009471號:1258",
+            "start_date": "2023-06-01",
+            "delisted_on": "2023-06-09"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAxMTA4NDEuaHRtbA%3D%3D&docId=MTEzMDAxMTA4NDE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6457",
+            "end_date": "2025-01-01",
+            "source_key": "tpex:證櫃監字第11300110841號:6457",
+            "start_date": "2024-12-26",
+            "delisted_on": "2025-01-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwNTQxMzEuaHRtbA%3D%3D&docId=MTE1MDAwNTQxMzE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8183",
+            "end_date": "2026-10-01",
+            "source_key": "tpex:證櫃監字第11500054131號:8183",
+            "start_date": "2026-09-23",
+            "delisted_on": "2026-10-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDIwMTc2MzEuaHRtbA%3D%3D&docId=MTE1MDIwMTc2MzE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4130",
+            "end_date": "2026-07-28",
+            "source_key": "tpex:證櫃監字第11502017631號:4130",
+            "start_date": "2026-07-22",
+            "delisted_on": "2026-07-28"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=9D38F16C8A4E11F19A80005056BE3760&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "2867",
+            "end_date": "2026-09-01",
+            "source_key": "twse:9D38F16C8A4E11F19A80005056BE3760:2867",
+            "start_date": "2026-08-20",
+            "delisted_on": "2026-09-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAwOTkwMjEuaHRtbA%3D%3D&docId=MTEyMDAwOTkwMjE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "5281",
+            "end_date": "2023-10-31",
+            "source_key": "tpex:證櫃監字第11200099021號:5281",
+            "start_date": "2023-10-25",
+            "delisted_on": "2023-10-31"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwOTUyMjEuaHRtbA%3D%3D&docId=MTEzMDAwOTUyMjE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "8420",
+            "end_date": "2024-11-29",
+            "source_key": "tpex:證櫃監字第11300095221號:8420",
+            "start_date": "2024-11-21",
+            "delisted_on": "2024-11-29"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEyMDAwMDcyNDEuaHRtbA%3D%3D&docId=MTEyMDAwMDcyNDE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "6594",
+            "end_date": "2023-04-01",
+            "source_key": "tpex:證櫃監字第11200007241號:6594",
+            "start_date": "2023-03-24",
+            "delisted_on": "2023-04-01"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAwMzc3ODEuaHRtbA%3D%3D&docId=MTExMDAwMzc3ODE%3D",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "4429",
+            "end_date": "2022-05-31",
+            "source_key": "tpex:證櫃監字第11100037781號:4429",
+            "start_date": "2022-05-25",
+            "delisted_on": "2022-05-31"
+        },
+        {
+            "url": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=FBBE4D129F7711ECB2DA005056BE380E&response=json",
+            "reason": "企業併購／股份轉換等終止交易前停止買賣，依官方明列日期",
+            "symbol": "1507",
+            "end_date": "2022-04-21",
+            "source_key": "twse:FBBE4D129F7711ECB2DA005056BE380E:1507",
+            "start_date": "2022-04-14",
+            "delisted_on": "2022-04-21"
+        }
+    ],
+    "rejected": null
+}

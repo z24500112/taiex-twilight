@@ -1,0 +1,597 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "chart": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "version": 6,
+  "chartNumber": 2,
+  "calcBarsCount": 300,
+  "captures": [
+    {
+      "id": "twd-open",
+      "exportedAt": 1795822699355,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open.pine",
+        "sha256": "674cc83c7878197eaf7e11216a9e03e7537a8c80caa4ae4657edce7357e086b3"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (592).csv",
+        "packed_sha256": "fb7dc386b77513faefd104811a4c9b2c5597e3e9025a94538d43a683b4e7a73f",
+        "csv_sha256": "2de970b05e301b33c1b074a88106a16ed0e6f39dea1cf4bcf62573549d7db80c",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Daily to account",
+        "Daily to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open-trades.csv.gz",
+        "download": "TW_v6_cancel_TWD_open_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "44d0acbeacd2e3ac28a7fe6a9920f8662245d3d814823489c1931aba0edd802e",
+        "csv_sha256": "a547fd457e15623e352f1e65c6c1493850c4e9160707e103d4886e7015925e3c",
+        "rows": 150
+      },
+      "currency": "TWD"
+    },
+    {
+      "id": "usd-open",
+      "exportedAt": 1795822709718,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-open.pine",
+        "sha256": "a680a7642ffd0d33593fa7814edd1a91dcc1efe7297d66a2b7e000576b90e96a"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-open.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (593).csv",
+        "packed_sha256": "448ca039caa7a2e2dc219b4c5a9bb0c0a75ab19140fb668e140c6a34d15a5248",
+        "csv_sha256": "f6e407c623b428cea57186fa559b96f2f2d9596294b72e6283a0abfa23d2a771",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Daily to account",
+        "Daily to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-open-trades.csv.gz",
+        "download": "TW_v6_cancel_USD_open_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "678485824b08c0be2655479c0f5474b033546ceee6c0c507b0e2f39f85da9508",
+        "csv_sha256": "e01353a19f4bbd12bd5c7f026164c51bed5097b579340ae2a9bea45150bf8f94",
+        "rows": 150
+      },
+      "currency": "USD"
+    },
+    {
+      "id": "twd-close",
+      "exportedAt": 1795822712535,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-close.pine",
+        "sha256": "058bd4f652cfc2552f6d2bc502d5f861db095ebe2f334443309ea1f48b20a8f7"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-close.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (594).csv",
+        "packed_sha256": "362fe6fba748aa1842dc7775f58c43b4b31bc28f8cbb1c0760eec304ca146983",
+        "csv_sha256": "929ef36eed5483d95ccb9b000f0bac68db479c01285c7be25213845ef03ba207",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Daily to account",
+        "Daily to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-close-trades.csv.gz",
+        "download": "TW_v6_cancel_TWD_close_TWSE_2330_2026-11-28 (1).csv",
+        "packed_sha256": "4a8ebd06e6c67ef099edb2e351e36a0037fa255c977e4ee84759b34cbc6906bd",
+        "csv_sha256": "4a398b0366dcfa57da35a06e25b8ad591995972e6bcdf8d242a7b282d045d7a5",
+        "rows": 150
+      },
+      "currency": "TWD",
+      "previousTradeExport": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-close-previous-trades.csv.gz",
+        "download": "TW_v6_cancel_TWD_close_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "678485824b08c0be2655479c0f5474b033546ceee6c0c507b0e2f39f85da9508",
+        "csv_sha256": "e01353a19f4bbd12bd5c7f026164c51bed5097b579340ae2a9bea45150bf8f94",
+        "rows": 150
+      },
+      "verifiedTableAt": 1795822945316
+    },
+    {
+      "id": "default-direct",
+      "exportedAt": 1795822720086,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-default-direct.pine",
+        "sha256": "14678e4c706bf7ca5ef4ada1eb821bfc9e4498b4deff7f45e9b4e83d3337af22"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-default-direct.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (595).csv",
+        "packed_sha256": "1271eb50610c227c326500b36c388e2c239d52f3c2aed2d30b38e28cb9876f77",
+        "csv_sha256": "bc4a544963d839b90550fde8ad5b7797a21feec93af9f58ff854d1105e56541f",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-default-direct-trades.csv.gz",
+        "download": "TW_v6_cancel_default_close_direct_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "4a8ebd06e6c67ef099edb2e351e36a0037fa255c977e4ee84759b34cbc6906bd",
+        "csv_sha256": "4a398b0366dcfa57da35a06e25b8ad591995972e6bcdf8d242a7b282d045d7a5",
+        "rows": 150
+      },
+      "currency": "TWD"
+    },
+    {
+      "id": "none-direct",
+      "exportedAt": 1795822722791,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-none-direct.pine",
+        "sha256": "c2a5190bda26d57f7d64c62f5e6c33320dd72e07691c1db51f1bd2127312b4b0"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-none-direct.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (596).csv",
+        "packed_sha256": "1271eb50610c227c326500b36c388e2c239d52f3c2aed2d30b38e28cb9876f77",
+        "csv_sha256": "bc4a544963d839b90550fde8ad5b7797a21feec93af9f58ff854d1105e56541f",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-none-direct-trades.csv.gz",
+        "download": "TW_v6_cancel_NONE_close_direct_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "4a8ebd06e6c67ef099edb2e351e36a0037fa255c977e4ee84759b34cbc6906bd",
+        "csv_sha256": "4a398b0366dcfa57da35a06e25b8ad591995972e6bcdf8d242a7b282d045d7a5",
+        "rows": 150
+      },
+      "currency": "TWD"
+    },
+    {
+      "id": "usd-close",
+      "exportedAt": 1795822726195,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-close.pine",
+        "sha256": "ad7a96978e745d8724b8eed21802373babb41380051ce85da7cca81451cc5489"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-close.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (597).csv",
+        "packed_sha256": "e86cf46d19daae1410546183df0c9fe33678c16392d2d771e3736a4bb75bd153",
+        "csv_sha256": "547a3b9baf94bdd5b7f9e8804ca0af08473df1920c572d6d79cd6ab59456efa5",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Daily to account",
+        "Daily to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-close-trades.csv.gz",
+        "download": "TW_v6_cancel_USD_close_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "c3952a64114ef4f61c9f50d24cc4f937e240d7ef1df85ff57164b3deb7d226f2",
+        "csv_sha256": "fd2aee214def881190b5ce6e4425797d5a45209debe4cd6c7212494a90dd4518",
+        "rows": 150
+      },
+      "currency": "USD"
+    },
+    {
+      "id": "twd-open-repeat",
+      "exportedAt": 1795822735567,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open.pine",
+        "sha256": "674cc83c7878197eaf7e11216a9e03e7537a8c80caa4ae4657edce7357e086b3"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open-repeat.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (598).csv",
+        "packed_sha256": "fb7dc386b77513faefd104811a4c9b2c5597e3e9025a94538d43a683b4e7a73f",
+        "csv_sha256": "2de970b05e301b33c1b074a88106a16ed0e6f39dea1cf4bcf62573549d7db80c",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Same currency",
+        "TWD account",
+        "USD account",
+        "One to account",
+        "One to symbol",
+        "Amount to account",
+        "Amount to symbol",
+        "Daily to account",
+        "Daily to symbol",
+        "Position",
+        "Average entry",
+        "Open trades",
+        "Closed trades",
+        "First closed index",
+        "Last entry bar",
+        "Last exit bar",
+        "Last size",
+        "Last entry",
+        "Last exit",
+        "Open profit",
+        "Net profit",
+        "Last profit"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open-repeat-trades.csv.gz",
+        "download": "TW_v6_cancel_TWD_open_TWSE_2330_2026-11-28 (2).csv",
+        "packed_sha256": "44d0acbeacd2e3ac28a7fe6a9920f8662245d3d814823489c1931aba0edd802e",
+        "csv_sha256": "a547fd457e15623e352f1e65c6c1493850c4e9160707e103d4886e7015925e3c",
+        "rows": 150
+      },
+      "currency": "TWD",
+      "previousTradeExport": {
+        "file": "pine-tv-taiwan-account-currency-20261128-twd-open-repeat-previous-trades.csv.gz",
+        "download": "TW_v6_cancel_TWD_open_TWSE_2330_2026-11-28 (1).csv",
+        "packed_sha256": "c3952a64114ef4f61c9f50d24cc4f937e240d7ef1df85ff57164b3deb7d226f2",
+        "csv_sha256": "fd2aee214def881190b5ce6e4425797d5a45209debe4cd6c7212494a90dd4518",
+        "rows": 150
+      },
+      "verifiedTableAt": 1795822933656,
+      "repeatOf": "twd-open"
+    },
+    {
+      "id": "fx-reference",
+      "exportedAt": 1795822737654,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-fx-reference.pine",
+        "sha256": "c97ff73eea0520945f64844dfcb50e9c2b9891160009864f0698244232df5e26"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-fx-reference.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (599).csv",
+        "packed_sha256": "1a922b45dc0e23f1f73f787f1156241cea441d8989a7e21d7729c7f1270ac789",
+        "csv_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "TWD to USD",
+        "USD to TWD",
+        "Scaled TWD to USD",
+        "Scaled USD to TWD"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "expressions",
+      "exportedAt": 1795823387718,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-expressions.pine",
+        "sha256": "b7a5092b345c2002227e75be658d70ff49e31cadbcc14fdddb7e97c0002a9720"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-expressions.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (600).csv",
+        "packed_sha256": "ed499f07cd33567dc77472199def529f41d105d409b2b002276e12942d8a511f",
+        "csv_sha256": "133916bec7963d2b70f6e574be68f8a8504b6d684b027eb20c20d1593c56fa5b",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Chart account",
+        "Direct",
+        "Alias",
+        "Derived",
+        "Reverse",
+        "Selected",
+        "Literal NONE",
+        "Literal TWD"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-expressions-trades.csv.gz",
+        "download": "TW_v6_account_request_expressions_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "d6e7d98d1e3c470d98ebb8949fe7446a891f2dbd6bcb444ab8e4a3377873d37e",
+        "csv_sha256": "5a2412ab76aba13bc9d2be66e370d58963ad45f447d0f7480af44f8adbc12b89",
+        "rows": 2
+      },
+      "currency": "TWD"
+    },
+    {
+      "id": "usd-percent",
+      "exportedAt": 1795823413301,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-percent.pine",
+        "sha256": "09abc92307e303e341fdca8973e1c3a3854aab7fc4622ae5a2e94af63408df36"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-percent.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (601).csv",
+        "packed_sha256": "df428601df02664d8ef1cfbbb944f0b0d528fdcc4330520bb797d99f07188f93",
+        "csv_sha256": "27ef8d4c15ec9b6970e6dd74a3a41b525b6ce0dafc75b7b0ff75e3ce298f2845",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Position",
+        "Average entry",
+        "Equity",
+        "Net profit",
+        "Open profit",
+        "Gross profit",
+        "Gross loss",
+        "Closed trades",
+        "Last profit",
+        "Last return",
+        "Last fee",
+        "Last runup",
+        "Last drawdown",
+        "Open trade profit",
+        "Open fee",
+        "Open runup",
+        "Open drawdown"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-percent-trades.csv.gz",
+        "download": "TW_v6_USD_percent_accounting_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "5444f9bd02057ec62233cbddc7b65454eb078c6c7dc9fbb6fcf81d2a9d00fb77",
+        "csv_sha256": "b67f383b990e13f07d4aa1b5201efca5898283181af64f81a78623d1c0218db8",
+        "rows": 150
+      },
+      "currency": "USD"
+    },
+    {
+      "id": "usd-contract",
+      "exportedAt": 1795823430679,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-contract.pine",
+        "sha256": "240e5a189d1d16b802ea257ecf3a1955c96e6b602e1138f384efe218dd5ee2d2"
+      },
+      "data": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-contract.csv.gz",
+        "download": "TWSE_DLY_2330, 1D (602).csv",
+        "packed_sha256": "3ba209e56ef0fbd840cfa89bb6e49caf4f219f8e287bce3d843a79505c5a8781",
+        "csv_sha256": "662d1fc062955a699fd559efd4610b496575e537ecd80a916709b4e5bfdc1fa0",
+        "rows": 300
+      },
+      "columns": [
+        "Chart end",
+        "Share volume",
+        "Bar ordinal",
+        "Position",
+        "Average entry",
+        "Equity",
+        "Net profit",
+        "Open profit",
+        "Gross profit",
+        "Gross loss",
+        "Closed trades",
+        "Last profit",
+        "Last return",
+        "Last fee",
+        "Last runup",
+        "Last drawdown",
+        "Open trade profit",
+        "Open fee",
+        "Open runup",
+        "Open drawdown"
+      ],
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-account-currency-20261128-usd-contract-trades.csv.gz",
+        "download": "TW_v6_USD_cash_per_contract_accounting_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "9800f99fc66c5132a2e26a72eee6fd8618dd2ef50db4fd4ac50016c8098c71f9",
+        "csv_sha256": "4c5ec2a73c0ce2e16a0712f20039a450e22afb4b06dc5e6578ce8c12a0649ebb",
+        "rows": 150
+      },
+      "currency": "USD"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "none-close-strict",
+      "observedAt": 1795822335279,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-none-close-strict.pine",
+        "sha256": "14a327c6738cb90b38f9b7e2b62d29c60280f71d1675369aeb4ab8103c9c2508"
+      },
+      "message": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}"
+    },
+    {
+      "id": "default-close-strict",
+      "observedAt": 1795822397343,
+      "source": {
+        "file": "pine-tv-taiwan-account-currency-20261128-default-close-strict.pine",
+        "sha256": "430d31598761f6cd673e264d0911ac06e2ce9d76080f405c06914080ce1adc82"
+      },
+      "message": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}"
+    }
+  ],
+  "siteRates": {
+    "file": "pine-site-taiwan-account-currency-20261128.json",
+    "sha256": "9d3470f92dffbf9989d4d47c18e756b5d27d557f336bdc030dfecee38e1261a4"
+  },
+  "extendedRates": {
+    "source": {
+      "file": "pine-tv-taiwan-account-currency-20261128-fx-history.pine",
+      "sha256": "0b7529b7b6ed0acd2718006a0fab4d29d8ff87e36429746ee5bcb391d39c1696"
+    },
+    "data": {
+      "file": "pine-tv-taiwan-account-currency-20261128-fx-history.csv.gz",
+      "download": "TWSE_DLY_2330, 1D (603).csv",
+      "packed_sha256": "57e5cf3d7d13a48c068061c855e1ffab3d811274f00314dcd5b19f744375f923",
+      "csv_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "rows": 300
+    },
+    "calcBarsCount": 650,
+    "firstExportedIndex": 350
+  }
+}

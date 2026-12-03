@@ -1,0 +1,973 @@
+{
+  "source": "TradingView Supercharts Pine Editor, native compilation messages and chart CSV exports",
+  "captureDate": "2026-11-24",
+  "timezone": "Asia/Taipei",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "1D",
+  "chart": "Candles",
+  "session": "24x7",
+  "adjustment": "none",
+  "warmup": {
+    "file": "pine-tv-price-sizes-20261124-btc-v6.csv.gz",
+    "bars": 100,
+    "sha256": "aec2db92a982466360a84a3be760b1744752426ecdf1d066c14340b4ddfb21d6",
+    "csv_sha256": "82761dd6f41a3791cd4c169a212b58bd4aa28255b173d92dcfc9bb51d99e9093"
+  },
+  "requestedData": {
+    "id": "weekly-input",
+    "version": 4,
+    "editorSourceFNV": 1784305731,
+    "source_sha256": "e112de8502397c48d202f91d5efb9be1d0aa850712a59d5b43cae78b4a9a6066",
+    "sourceLines": [
+      "//@version=4",
+      "study(\"Pine tuple weekly source\", precision=8)",
+      "plot(time_close, \"Tuple source close time\")",
+      "plot(barstate.isrealtime ? 1 : 0, \"Tuple source forming\")",
+      ""
+    ],
+    "file": "pine-tv-request-tuples-20261124-weekly-input.csv.gz",
+    "rows": 300,
+    "plots": [
+      "Tuple source close time",
+      "Tuple source forming"
+    ],
+    "plotSamples": {
+      "Tuple source close time": {
+        "missing": 0,
+        "firstValid": 1614556800000,
+        "lastValid": 1794787200000
+      },
+      "Tuple source forming": {
+        "missing": 0,
+        "firstValid": 1614556800000,
+        "lastValid": 1794787200000
+      }
+    },
+    "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Tuple source close time,Tuple source forming",
+    "downloadedAt": "2026-11-23T23:05:15.751Z",
+    "sha256": "0fcaf42ff4d3a6110ccf4dae83b24903fe04149dbfaef2379a7d1f253cb5ec34",
+    "csv_sha256": "0d307f2797f6fa6f6f9fe2326728d596629f3af3887aba344471ad362a83b529",
+    "firstBar": 1614556800000,
+    "lastBar": 1795392000000,
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "1W",
+    "confirmedRows": 299,
+    "closeTimeColumn": "Tuple source close time",
+    "formingColumn": "Tuple source forming"
+  },
+  "captures": [
+    {
+      "id": "v4-daily-weekly",
+      "version": 4,
+      "editorSourceFNV": 595017986,
+      "source_sha256": "14859f6f2d7a7b64e24a221cdb3f45cad407799aaf9d55ac1aa4dd0a58f05655",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple values daily weekly\", precision=8)",
+        "calc(j) =>",
+        "    first = open[j]",
+        "    [first, high[j], close[1], sma(close, 3), close > open]",
+        "getDaily(j) => security(syminfo.tickerid, \"D\", close[j])",
+        "withWrapper(j) => [getDaily(j), open[j]]",
+        "withArithmetic(j) => [security(syminfo.tickerid, \"D\", close[j]) + 1, open[j]]",
+        "getRange(j) =>",
+        "    [h, l] = security(syminfo.tickerid, \"D\", [high[j], low[j]])",
+        "    [h, l]",
+        "rangeLoop = for i = 1 to 3",
+        "    if i == 1",
+        "        continue",
+        "    [a, b] = getRange(i)",
+        "    a - b + i",
+        "[daysBack, daysOpen] = withWrapper(2)",
+        "[plusOne, anotherOpen] = withArithmetic(2)",
+        "[dh, dl, df] = security(syminfo.tickerid, \"D\", expression=[high, low, close > open])",
+        "[wo, wh, wp, wa, wf] = security(syminfo.tickerid, \"1W\", calc(0), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[wt, wtc, wpc] = security(syminfo.tickerid, \"1W\", [time, time_close, close[1]], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[gapOpen, gapPrev] = security(syminfo.tickerid, \"1W\", expression=[open, close[1]], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "plot(rangeLoop, \"Tuple loop range\")",
+        "plot(daysBack, \"Tuple wrapped lookup\")",
+        "plot(plusOne, \"Tuple arithmetic\")",
+        "plot(daysOpen + anotherOpen, \"Tuple direct open offset\")",
+        "plot(dh + dl, \"Tuple daily range\")",
+        "plot(na(df) ? na : df ? 1 : 0, \"Tuple daily boolean\")",
+        "plot(wo, \"Tuple weekly open\")",
+        "plot(wh, \"Tuple weekly high\")",
+        "plot(wp, \"Tuple weekly previous\")",
+        "plot(wa, \"Tuple weekly SMA\")",
+        "plot(na(wf) ? na : wf ? 1 : 0, \"Tuple weekly boolean\")",
+        "plot(wt, \"Tuple weekly open time\")",
+        "plot(wtc, \"Tuple weekly close time\")",
+        "plot(wpc, \"Tuple weekly first gap previous\")",
+        "plot(gapOpen, \"Tuple weekly last gap open\")",
+        "plot(gapPrev, \"Tuple weekly last gap previous\")",
+        "plot(barstate.isrealtime ? 1 : 0, \"Tuple live witness\")",
+        ""
+      ],
+      "file": "pine-tv-request-tuples-20261124-v4-daily-weekly.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Tuple loop range",
+        "Tuple wrapped lookup",
+        "Tuple arithmetic",
+        "Tuple direct open offset",
+        "Tuple daily range",
+        "Tuple daily boolean",
+        "Tuple weekly open",
+        "Tuple weekly high",
+        "Tuple weekly previous",
+        "Tuple weekly SMA",
+        "Tuple weekly boolean",
+        "Tuple weekly open time",
+        "Tuple weekly close time",
+        "Tuple weekly first gap previous",
+        "Tuple weekly last gap open",
+        "Tuple weekly last gap previous",
+        "Tuple live witness"
+      ],
+      "plotSamples": {
+        "Tuple loop range": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple wrapped lookup": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple arithmetic": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple direct open offset": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple daily range": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple daily boolean": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly open": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly high": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly previous": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly SMA": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly boolean": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly open time": {
+          "missing": 257,
+          "firstValid": 1769990400000,
+          "lastValid": 1794787200000
+        },
+        "Tuple weekly close time": {
+          "missing": 257,
+          "firstValid": 1769990400000,
+          "lastValid": 1794787200000
+        },
+        "Tuple weekly first gap previous": {
+          "missing": 257,
+          "firstValid": 1769990400000,
+          "lastValid": 1794787200000
+        },
+        "Tuple weekly last gap open": {
+          "missing": 256,
+          "firstValid": 1769904000000,
+          "lastValid": 1795305600000
+        },
+        "Tuple weekly last gap previous": {
+          "missing": 256,
+          "firstValid": 1769904000000,
+          "lastValid": 1795305600000
+        },
+        "Tuple live witness": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795305600000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Tuple loop range,Tuple wrapped lookup,Tuple arithmetic,Tuple direct open offset,Tuple daily range,Tuple daily boolean,Tuple weekly open,Tuple weekly high,Tuple weekly previous,Tuple weekly SMA,Tuple weekly boolean,Tuple weekly open time,Tuple weekly close time,Tuple weekly first gap previous,Tuple weekly last gap open,Tuple weekly last gap previous,Tuple live witness",
+      "downloadedAt": "2026-11-23T23:02:35.850Z",
+      "sha256": "b062a42199cee52f9699258f28bf3105e60ef890b260f6663aea1004e62e696a",
+      "csv_sha256": "8639321bb382f563bcb27dac298758cef0f31c41305c9bb420db5876e62b07f4",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61355.9
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 27106.89858
+        }
+      ],
+      "confirmedRows": 299,
+      "formingColumn": "Tuple live witness",
+      "expectedReads": [
+        [
+          "bars",
+          "BINANCE:BTCUSDT",
+          "1W"
+        ]
+      ]
+    },
+    {
+      "id": "v5-inline",
+      "version": 5,
+      "editorSourceFNV": 2702688506,
+      "source_sha256": "2cc67e59914d70806f602ebe20fba93602cd459863e2193eeed801d24a2b051b",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine tuple inline values v5\", precision=8)",
+        "f(j) => [request.security(syminfo.tickerid, \"D\", close[j]), request.security(syminfo.tickerid, \"D\", open[j])]",
+        "[x, y] = f(2)",
+        "plot(x, \"Tuple modern close\")",
+        "plot(y, \"Tuple modern open\")",
+        ""
+      ],
+      "file": "pine-tv-request-tuples-20261124-v5-inline.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Tuple modern close",
+        "Tuple modern open"
+      ],
+      "plotSamples": {
+        "Tuple modern close": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Tuple modern open": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Tuple modern close,Tuple modern open",
+      "downloadedAt": "2026-11-23T23:05:37.681Z",
+      "sha256": "cb930153d61900a04438fd96a1df89d30b50e9343ab40c19aa7bd2a81bc7f6c3",
+      "csv_sha256": "42587fd32194f315dd6721a68243b3ba1a8918c50db0aed3a47fe92beb4c9147",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61429.29
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 27122.06671
+        }
+      ]
+    },
+    {
+      "id": "v6-inline",
+      "version": 6,
+      "editorSourceFNV": 1736307452,
+      "source_sha256": "3030c6aeb83a7a2719866cae1f8ccd07ecaecbb4f66e09883cf9ecb907c5ea20",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine tuple inline values v6\", precision=8)",
+        "f(j) => [request.security(syminfo.tickerid, \"D\", close[j]), request.security(syminfo.tickerid, \"D\", open[j])]",
+        "[x, y] = f(2)",
+        "plot(x, \"Tuple modern close\")",
+        "plot(y, \"Tuple modern open\")",
+        ""
+      ],
+      "file": "pine-tv-request-tuples-20261124-v6-inline.csv.gz",
+      "rows": 300,
+      "plots": [
+        "Tuple modern close",
+        "Tuple modern open"
+      ],
+      "plotSamples": {
+        "Tuple modern close": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        },
+        "Tuple modern open": {
+          "missing": 0,
+          "firstValid": 1769558400000,
+          "lastValid": 1795392000000
+        }
+      },
+      "csvHeader": "time,open,high,low,close,Request count,Volume,Plot,Transfer guard break head,Transfer guard break tail,Transfer guard continue head,Transfer guard continue tail,Tuple modern close,Tuple modern open",
+      "downloadedAt": "2026-11-23T23:05:47.660Z",
+      "sha256": "b6a15a39949ccea082810b319fad60601ae43f681a00cb10cae522d92025fd8e",
+      "csv_sha256": "0b49cecb1cc41ba813c2445cec88fc01d0122f7124c95b3d8edf21a89d4771a8",
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "expectedHostDifferences": [
+        {
+          "time": 1795392000000,
+          "field": "close",
+          "warmup": 61329.89,
+          "chart": 61419.43
+        },
+        {
+          "time": 1795392000000,
+          "field": "volume",
+          "warmup": 26235.95235,
+          "chart": 27122.50034
+        }
+      ]
+    }
+  ],
+  "compilations": [
+    {
+      "id": "v4-inline-global",
+      "version": 4,
+      "editorSourceFNV": 3506896942,
+      "source_sha256": "64bb0aeb4b5b3fe9afe8df5ca9063a8cb78e863821bfea2192001cc5b3d1713a",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple inline-global\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), security(syminfo.tickerid, \"D\", open[j])]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-inline-loop",
+      "version": 4,
+      "editorSourceFNV": 3757021557,
+      "source_sha256": "e79726243520519aa5758a521643f73c75628421ee6cdc7ecdd317551549c9f7",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple inline-loop\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), security(syminfo.tickerid, \"D\", open[j])]",
+        "v = for k = 1 to 3",
+        "    [x, y] = f(k)",
+        "    x + y",
+        "plot(v, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-first-only",
+      "version": 4,
+      "editorSourceFNV": 3027581603,
+      "source_sha256": "b1325a050155d8b75bafd035b060580cf91e1cc30748597d00852d52f7cf2a21",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple first-only\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-second-only",
+      "version": 4,
+      "editorSourceFNV": 2735354539,
+      "source_sha256": "6c1e7d2cc07f26422e2c48f9db2740c5046d3b035d14dc9dbbab27cd37aea493",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple second-only\", precision=8)",
+        "f(j) => [open, security(syminfo.tickerid, \"D\", close[j])]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-prefix-var",
+      "version": 4,
+      "editorSourceFNV": 3012425052,
+      "source_sha256": "631beb97e52fedbb8b933ccac911db6a4c6be82ccd8ea7f61d33aeee781248d5",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-var\", precision=8)",
+        "dummy = close + 3",
+        "one(k) => k + 4",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + one(int(dummy)), \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-prefix-request",
+      "version": 4,
+      "editorSourceFNV": 2817749687,
+      "source_sha256": "2e8fed96f3f72d6a63d4afa95d2d6eb214b7e594c18f6e5aa55f2095317adfdd",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-request\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "p = g(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-local-request",
+      "version": 4,
+      "editorSourceFNV": 1060109057,
+      "source_sha256": "559a03c9cf6ffac82e177ae944404d5f3bb4b8110639b60b0bf1a15ac57a900d",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple local-request\", precision=8)",
+        "f(j) =>",
+        "    p = security(syminfo.tickerid, \"D\", open[j])",
+        "    [security(syminfo.tickerid, \"D\", close[j]), p]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_2';"
+    },
+    {
+      "id": "v4-unreferenced-prefix",
+      "version": 4,
+      "editorSourceFNV": 320773413,
+      "source_sha256": "d650f807db708224a47e4be53219bbfafe53db284e8936316c56be19484d1841",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple unreferenced-prefix\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-global-prefix",
+      "version": 4,
+      "editorSourceFNV": 2830185128,
+      "source_sha256": "48abad806d5df6a7021db6d7984ccc495f68e7c54f32f749a4d9fe63121be062",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple global-prefix\", precision=8)",
+        "p = security(syminfo.tickerid, \"D\", open[1])",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_2';"
+    },
+    {
+      "id": "v4-two-prefix-calls",
+      "version": 4,
+      "editorSourceFNV": 3703882085,
+      "source_sha256": "df82ec1c71a0687ddafe2abeedcda9e39ce03b93482c6495c7b9f3021cb65452",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple two-prefix-calls\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "p = g(1)",
+        "q = g(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p + q, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 6,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-different-prefix-calls",
+      "version": 4,
+      "editorSourceFNV": 1189073375,
+      "source_sha256": "f69dfbd31822602cf7b890c4dadffcb566bc3ef584377d2fee859dce321d752b",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple different-prefix-calls\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "p = g(1)",
+        "q = g(2)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p + q, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 6,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-prefix-call-after-definition",
+      "version": 4,
+      "editorSourceFNV": 2169256903,
+      "source_sha256": "500035fcb686ad1645ae08ffee6abd8b3830f5dca9294938928e48099bb839f5",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-call-after-definition\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "p = g(1)",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-unused-local-request",
+      "version": 4,
+      "editorSourceFNV": 2212218892,
+      "source_sha256": "cb65bf0f8a64c5b6e86695b814d20f42427bb881167c1cc7e19a869e2d578b24",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple unused-local-request\", precision=8)",
+        "f(j) =>",
+        "    p = security(syminfo.tickerid, \"D\", open[j])",
+        "    [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-unused-global-prefix",
+      "version": 4,
+      "editorSourceFNV": 2933035422,
+      "source_sha256": "5cc193279589edad1fdf5156dcc6d7ead62ff26ee181380037c48c6e5460b035",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple unused-global-prefix\", precision=8)",
+        "p = security(syminfo.tickerid, \"D\", open[1])",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-prefix-two-requests",
+      "version": 4,
+      "editorSourceFNV": 1097910609,
+      "source_sha256": "efacc0234c2f1ec666054f00292dc98580429b3f2b04fb4f24ed4c6ea6acd9e6",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-two-requests\", precision=8)",
+        "g(j) =>",
+        "    p = security(syminfo.tickerid, \"D\", open[j])",
+        "    q = security(syminfo.tickerid, \"D\", high[j])",
+        "    p + q",
+        "p = g(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 8,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-prefix-two-frames",
+      "version": 4,
+      "editorSourceFNV": 1385202902,
+      "source_sha256": "8ed1fda6b6423e79d7195a7a0d5c68be44aa109001bb8bcf0e89acafc71b38aa",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-two-frames\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "h(j) => g(j) + 1",
+        "p = h(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 6,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-prefix-bound-one",
+      "version": 4,
+      "editorSourceFNV": 3412175928,
+      "source_sha256": "22ce261748ed32a928f1ae63dc9cfe7a6742cebbbea84ddd36f008cc4164ae77",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-bound-one\", precision=8)",
+        "g(j) =>",
+        "    p = security(syminfo.tickerid, \"D\", open[j])",
+        "    p",
+        "p = g(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 7,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_2';"
+    },
+    {
+      "id": "v4-prefix-arithmetic-one",
+      "version": 4,
+      "editorSourceFNV": 2927672449,
+      "source_sha256": "6163a51dbacf1a8628f97906b177dd4fb303d1e1e9bd6c6c44d618044b7e5369",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-arithmetic-one\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j]) + 1",
+        "p = g(1)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-inline-without-call",
+      "version": 4,
+      "editorSourceFNV": 2906436228,
+      "source_sha256": "86f734d1aaa091084e33a4d0e2c4718f3f081e6ccc91a8b4b8fed555b19b77b4",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple inline-without-call\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "plot(close, \"Tuple witness\")",
+        ""
+      ],
+      "status": "model"
+    },
+    {
+      "id": "v4-discarded-element",
+      "version": 4,
+      "editorSourceFNV": 790173318,
+      "source_sha256": "33a714ee7721126568587ff5315b4f5b60accf442ad0fa31ca06f3feaa9cfa84",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple discarded-element\", precision=8)",
+        "f(j) => [open, security(syminfo.tickerid, \"D\", close[j])]",
+        "[x, _] = f(2)",
+        "plot(x, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-prefix-two-callers",
+      "version": 4,
+      "editorSourceFNV": 4000286683,
+      "source_sha256": "f057e05f733013352d7f5e37a1f23d13e6686a693963e75183cf920b3eb7d974",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-two-callers\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "a(j) => g(j)",
+        "b(j) => g(j)",
+        "p = a(1)",
+        "q = b(2)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p + q, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 8,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-prefix-derived-index",
+      "version": 4,
+      "editorSourceFNV": 870527319,
+      "source_sha256": "1fc87eeb76f8d3c9360b4c537a7a415fc3bf594635b48e622197b39689069ffe",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-derived-index\", precision=8)",
+        "g(j, shift) => security(syminfo.tickerid, \"D\", open[j + shift])",
+        "p = g(1, 2)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_4';"
+    },
+    {
+      "id": "v4-prefix-loop-call",
+      "version": 4,
+      "editorSourceFNV": 25911489,
+      "source_sha256": "3f40f43b2521a95a6c99b91b085f7ccb186ae99682f7b8f4423405ec655c59b2",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-loop-call\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "p = for i = 1 to 3",
+        "    g(i)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 6,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-prefix-global-expression",
+      "version": 4,
+      "editorSourceFNV": 825090671,
+      "source_sha256": "ec00c5957487bb905509e2911edc94d352a81a746b8e9719263577a4dc31f635",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-global-expression\", precision=8)",
+        "p = security(syminfo.tickerid, \"D\", open[1]) + 1",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-plain-price",
+      "version": 4,
+      "editorSourceFNV": 3391842372,
+      "source_sha256": "d45d2b1f4f7f8219452280a1945564abd9b2a8d5dd57328f060aee00ac4726c6",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple plain-price\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-offset-expression",
+      "version": 4,
+      "editorSourceFNV": 1671682122,
+      "source_sha256": "7c96d20d5b1919ec0bc853aea053cebfe8094783429b115999d2cfc10ff3c002",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple offset-expression\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j + 1]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_2';"
+    },
+    {
+      "id": "v4-average-expression",
+      "version": 4,
+      "editorSourceFNV": 2691154797,
+      "source_sha256": "3af5280eb5c9fa45eef1284ca9a5485df7b223069a19d7a5bde4e9aea74bde12",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple average-expression\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", sma(close, 3)), open]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-after-inline-use",
+      "version": 4,
+      "editorSourceFNV": 3478925085,
+      "source_sha256": "60d19651dd8d1c7836eb6f1792fe66b4b62917cc1bf101311040950d1e054ba7",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple after-inline-use\", precision=8)",
+        "g(j) => security(syminfo.tickerid, \"D\", open[j])",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "p = g(1)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 4,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-suffix-global",
+      "version": 4,
+      "editorSourceFNV": 854316370,
+      "source_sha256": "d1b26f5963794473e385ff96d2ee67bfd4927247f26f5ba24865423c46a36bd1",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple suffix-global\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "p = security(syminfo.tickerid, \"D\", open)",
+        "plot(x + y + p, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_1';"
+    },
+    {
+      "id": "v4-prefix-identical-global",
+      "version": 4,
+      "editorSourceFNV": 3287633344,
+      "source_sha256": "e05f97f383eff6db76be35d42a605e45c40b1d9a4f0047abcf081cb46fa5b27c",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple prefix-identical-global\", precision=8)",
+        "p = security(syminfo.tickerid, \"D\", open)",
+        "q = security(syminfo.tickerid, \"D\", open)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(x + y + p + q, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 5,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_3';"
+    },
+    {
+      "id": "v4-unused-return",
+      "version": 4,
+      "editorSourceFNV": 4157287623,
+      "source_sha256": "880e1b390f6156b3d5c87346362d963727d5e251d41b9e9c35d849acd4693b4f",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple unused-return\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j]), open]",
+        "[x, y] = f(2)",
+        "plot(close, \"Tuple witness\")",
+        ""
+      ],
+      "status": "model"
+    },
+    {
+      "id": "v4-expression-index-pair",
+      "version": 4,
+      "editorSourceFNV": 4178903005,
+      "source_sha256": "951a8d8f8058ef0533607b4192530bbda9c49cc2503e10991c40f509bdfafbbf",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine tuple expression-index-pair\", precision=8)",
+        "f(j) => [security(syminfo.tickerid, \"D\", close[j] + open[j + 1]), high]",
+        "[x, y] = f(2)",
+        "plot(x + y, \"Tuple witness\")",
+        ""
+      ],
+      "status": "diagnostic",
+      "line": 3,
+      "column": 1,
+      "text": "Undeclared identifier '#loc_2';"
+    }
+  ]
+}

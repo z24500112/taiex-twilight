@@ -1,0 +1,3 @@
+//@version=5
+indicator("TW Window 5 percentrank length")
+plot(ta.percentrank(close, 0), "Result")

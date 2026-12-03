@@ -1,0 +1,44 @@
+//@version=6
+indicator("TW v6 channel boundary deletion", overlay = true, precision = 12, calc_bars_count = 13)
+var edges = array.new_line(3)
+var bands = array.new_linefill(3)
+var linefill emptyBand = na
+phase = bar_index % 4
+if phase == 0
+    edges.set(0, line.new(bar_index, high, bar_index + 1, close))
+    edges.set(1, line.new(bar_index, low, bar_index + 1, open))
+    edges.set(2, line.new(bar_index, open, bar_index + 2, close))
+    bands.set(0, linefill.new(edges.get(0), edges.get(1), color.teal))
+    bands.set(1, linefill.new(edges.get(0), edges.get(2), color.orange))
+    bands.set(2, linefill.new(edges.get(1), edges.get(2), color.purple))
+    emptyBand := linefill.new(line(na), edges.get(2), color.gray)
+if phase == 1
+    line.delete(edges.get(0))
+if phase == 2
+    linefill.delete(bands.get(2))
+    bands.set(2, linefill.new(edges.get(2), edges.get(1), color.aqua))
+if phase == 3
+    edges.get(1).delete()
+    edges.get(2).delete()
+count = array.size(linefill.all)
+firstBand = count > 0 ? array.first(linefill.all) : na
+lastBand = count > 0 ? array.last(linefill.all) : na
+original = bands.get(0)
+plot(time_close, "Chart end", display = display.data_window)
+plot(volume, "Share volume", display = display.data_window)
+plot(bar_index, "Bar ordinal", display = display.data_window)
+plot(barstate.isconfirmed ? 1 : 0, "Confirmed", display = display.data_window)
+plot(array.size(line.all), "Live lines", display = display.data_window)
+plot(count, "Live channels", display = display.data_window)
+plot(na(emptyBand) ? 1 : 0, "Missing edge fill", display = display.data_window)
+plot(na(original) ? 1 : 0, "Original missing", display = display.data_window)
+plot(na(linefill.get_line1(original)) ? 1 : 0, "Original first missing", display = display.data_window)
+plot(na(linefill.get_line2(original)) ? 1 : 0, "Original second missing", display = display.data_window)
+plot(count == 0 ? na : line.get_x1(linefill.get_line1(firstBand)), "firstBand line1 x1", display = display.data_window)
+plot(count == 0 ? na : line.get_y1(linefill.get_line1(firstBand)), "firstBand line1 y1", display = display.data_window)
+plot(count == 0 ? na : line.get_x2(linefill.get_line2(firstBand)), "firstBand line2 x2", display = display.data_window)
+plot(count == 0 ? na : line.get_y2(linefill.get_line2(firstBand)), "firstBand line2 y2", display = display.data_window)
+plot(count == 0 ? na : line.get_x1(linefill.get_line1(lastBand)), "lastBand line1 x1", display = display.data_window)
+plot(count == 0 ? na : line.get_y1(linefill.get_line1(lastBand)), "lastBand line1 y1", display = display.data_window)
+plot(count == 0 ? na : line.get_x2(linefill.get_line2(lastBand)), "lastBand line2 x2", display = display.data_window)
+plot(count == 0 ? na : line.get_y2(linefill.get_line2(lastBand)), "lastBand line2 y2", display = display.data_window)

@@ -1,0 +1,327 @@
+{
+  "capture": "TradingView in-app browser, Pine Editor and native Download logs",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "layout": "Pine 相容性驗證",
+  "chartType": "standard",
+  "dividendAdjustment": false,
+  "library": "relative-value",
+  "sources": {
+    "relative-value": {
+      "author": "TradingView",
+      "name": "RelativeValue",
+      "version": 4,
+      "language": 6,
+      "license": "MPL-2.0",
+      "publication": "https://www.tradingview.com/script/cZnSLls2-RelativeValue/",
+      "file": "pine-tv-library-TradingView-RelativeValue-4.pine",
+      "sha256": "fb9f1399c60dd7343054650e7a82855b93284935f354b079a7fdd7bca5526ecb",
+      "verifiedFNV1a": "e0ac4611"
+    },
+    "relative-v5": {
+      "file": "pine-tv-taiwan-library-20261124-relative-v5.pine",
+      "sha256": "1c5c4cdc0b99de7da6c43d74cdb1990c948d8ef75feccbae7781925b6d91f881",
+      "verifiedFNV1a": "e2ea17f2"
+    },
+    "relative-v6": {
+      "file": "pine-tv-taiwan-library-20261124-relative-v6.pine",
+      "sha256": "83469dd37e895b157976f8cd383691c52e07bc8941b761726476c9e289350103",
+      "verifiedFNV1a": "42971436"
+    },
+    "ta14": {
+      "file": "pine-tv-taiwan-library-20261124-ta14.pine",
+      "sha256": "9de3524349decfe839e184a550277695ce33e6d23bf567d168604bf0e5b9d816",
+      "verifiedFNV1a": "21f8de19"
+    },
+    "search-v5": {
+      "file": "pine-tv-taiwan-library-20261124-search-v5.pine",
+      "sha256": "3bdbb3b8bc88ab1caa752105e32d55e785eafe8add7de780dae4217b7bc8f78d",
+      "verifiedFNV1a": "97be4dd4"
+    },
+    "search-v6": {
+      "file": "pine-tv-taiwan-library-20261124-search-v6.pine",
+      "sha256": "cd4f271b5c0aa1fcdcd6b47c6a62ff4fd5ecc4552b960691d63e9d3a440b748f",
+      "verifiedFNV1a": "6c3a7f60"
+    },
+    "bounds-v6": {
+      "file": "pine-tv-taiwan-library-20261124-bounds-v6.pine",
+      "sha256": "fcd4815d6bf952ea3d36fd0f4616e6c30224ab657fb2514f26c181c5b02d44ca",
+      "verifiedFNV1a": "94fe0f6a"
+    }
+  },
+  "captures": [
+    {
+      "id": "ta-2330-60-v6",
+      "file": "pine-tv-taiwan-library-20261124-ta-2330-60-v6.csv.gz",
+      "csv_sha256": "7f3845d8e146ec12843a7860067658a514661d2300f970a9975a5d5164dff740",
+      "family": "ta",
+      "program": "ta14",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794276000000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "60",
+        "Asia/Taipei",
+        "regular",
+        "1",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "ta-2330-30-v6",
+      "file": "pine-tv-taiwan-library-20261124-ta-2330-30-v6.csv.gz",
+      "csv_sha256": "e08d215b05519f47231ae164dea7a39a4ee315e4c05e273dd3f31884cc77a2b3",
+      "family": "ta",
+      "program": "ta14",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794877200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "1",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "ta-3321-30-v6",
+      "file": "pine-tv-taiwan-library-20261124-ta-3321-30-v6.csv.gz",
+      "csv_sha256": "39f76dc4c3f5906130670890ff72a2809835b75bd72b9a86363bd901475ca9b3",
+      "family": "ta",
+      "program": "ta14",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794805200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:3321",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "1",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "relative-3321-30-v5",
+      "file": "pine-tv-taiwan-library-20261124-relative-3321-30-v5.csv.gz",
+      "csv_sha256": "823f26374819cf988309c61901331e7b6e019e20ecf66608eb894a0e5fedec79",
+      "family": "relative",
+      "program": "relative-v5",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "version": 5,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794805200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:3321",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "3",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "relative-2330-30-v5",
+      "file": "pine-tv-taiwan-library-20261124-relative-2330-30-v5.csv.gz",
+      "csv_sha256": "0ed22bfee88ea525f35d312e05e68cfe08d65b3b258c8effe86b126e9ffa398e",
+      "family": "relative",
+      "program": "relative-v5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "version": 5,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794877200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "3",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "relative-3321-30-v6",
+      "file": "pine-tv-taiwan-library-20261124-relative-3321-30-v6.csv.gz",
+      "csv_sha256": "823f26374819cf988309c61901331e7b6e019e20ecf66608eb894a0e5fedec79",
+      "family": "relative",
+      "program": "relative-v6",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794805200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:3321",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "3",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "relative-2330-30-v6",
+      "file": "pine-tv-taiwan-library-20261124-relative-2330-30-v6.csv.gz",
+      "csv_sha256": "0ed22bfee88ea525f35d312e05e68cfe08d65b3b258c8effe86b126e9ffa398e",
+      "family": "relative",
+      "program": "relative-v6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1794877200000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "30",
+        "Asia/Taipei",
+        "regular",
+        "3",
+        "true",
+        "1795496400000"
+      ]
+    },
+    {
+      "id": "relative-2330-1D-v6",
+      "file": "pine-tv-taiwan-library-20261124-relative-2330-1D-v6.csv.gz",
+      "csv_sha256": "831a8113af5601d89bd851e67280e4d9eceb6fef4ec94695c5a640e61040bc14",
+      "family": "relative",
+      "program": "relative-v6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 54,
+      "first": 1788397200000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "1D",
+        "Asia/Taipei",
+        "regular",
+        "3",
+        "true",
+        "1795482000000"
+      ]
+    },
+    {
+      "id": "search-2330-1D-v5",
+      "file": "pine-tv-taiwan-library-20261124-search-2330-1D-v5.csv.gz",
+      "csv_sha256": "e89f1fe46746d776d2b552b1e4a5f620a87d11e5210a84d24eac4e34f835c8ea",
+      "family": "search",
+      "program": "search-v5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 5,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 8,
+      "first": 1794531600000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "D",
+        "Asia/Taipei",
+        "regular",
+        "0",
+        "true",
+        "1795482000000"
+      ]
+    },
+    {
+      "id": "search-2330-1D-v6",
+      "file": "pine-tv-taiwan-library-20261124-search-2330-1D-v6.csv.gz",
+      "csv_sha256": "633307e03239aa9f8c62a1c267426f95e4a2e0a47cd079f084a700afbf755b09",
+      "family": "search",
+      "program": "search-v6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 8,
+      "first": 1794531600000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "1D",
+        "Asia/Taipei",
+        "regular",
+        "0",
+        "true",
+        "1795482000000"
+      ]
+    },
+    {
+      "id": "bounds-2330-1D-v6",
+      "file": "pine-tv-taiwan-library-20261124-bounds-2330-1D-v6.csv.gz",
+      "csv_sha256": "faaff6db6453db55c0aa4337de8f90a55db9466e5664548bc53e7bd263192c87",
+      "family": "bounds",
+      "program": "bounds-v6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 6,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "rows": 8,
+      "first": 1794531600000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "1D",
+        "Asia/Taipei",
+        "regular",
+        "0",
+        "true",
+        "1795482000000"
+      ]
+    }
+  ],
+  "unresolvedLibrary": {
+    "path": "TradingView/ta/14",
+    "publication": "https://www.tradingview.com/script/BICzyhq0-ta/",
+    "editor": {
+      "lines": 1155,
+      "verifiedFNV1a": "1d0e1eb6"
+    },
+    "dependency": "TradingView/RelativeValue/3",
+    "observation": "The publication source showed RelativeValue/4. Awaiting verified version 3 for a same-source replay."
+  }
+}

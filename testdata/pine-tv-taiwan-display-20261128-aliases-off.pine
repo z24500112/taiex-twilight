@@ -1,0 +1,25 @@
+//@version=6
+indicator("TW v6 display aliases-off", overlay=false, calc_bars_count=55, precision=2)
+plot(bar_index, "DS ordinal", display=display.data_window)
+plot(time, "DS time", display=display.data_window)
+plot(time_close, "DS close time", display=display.data_window)
+plot(volume, "DS volume", display=display.data_window)
+which = input.bool(false, "Use combined mode")
+shownMode = display.status_line + display.data_window
+chosenMode = which ? shownMode : display.pane
+float move = close - open
+plot(move, "DS control", display=display.status_line)
+plot(move + 10, "DS same", color=#e91e63, linewidth=3, display=display.status_line + display.status_line)
+plot(move + 20, "DS absent", color=#ff9800, linewidth=3, display=display.status_line - display.pane)
+plot(move + 30, "DS clear", color=#00bfa5, linewidth=3, display=display.all - display.all)
+plot(move + 40, "DS restore", color=#536dfe, linewidth=3, display=display.none + display.all)
+plot(move + 50, "DS minusNone", color=#aeea00, linewidth=3, display=display.data_window - display.none)
+plot(move + 60, "DS switch", color=#ab47bc, linewidth=3, display=(display.all - (display.pane + display.status_line)) + display.status_line)
+plot(move + 70, "DS screenOnly", color=#00b0ff, linewidth=3, display=(display.all - (display.pane + display.status_line + display.price_scale + display.data_window)))
+plot(move + 80, "DS screenOff", color=#f4511e, linewidth=3, display=display.all - display.pine_screener)
+plot(move + 90, "DS removeTwice", color=#607d8b, linewidth=3, display=display.all - display.data_window - display.data_window)
+plot(move + 100, "DS intersection", color=#d500f9, linewidth=3, display=display.all - (display.all - (display.pane + display.data_window)))
+plot(move + 110, "DS aliased", color=#b0bec5, linewidth=3, display=shownMode)
+plot(move + 120, "DS conditional", color=#7cb342, linewidth=3, display=chosenMode)
+plot(move + 130, "DS mix", color=#00e5ff, linewidth=3, display=(chosenMode + display.price_scale) - shownMode)
+plot(move + 140, "DS screenAdd", color=#ef5350, linewidth=3, display=display.pine_screener + display.status_line)

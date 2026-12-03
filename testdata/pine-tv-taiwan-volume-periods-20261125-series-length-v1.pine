@@ -1,0 +1,13 @@
+//@version=1
+study("Pine Taiwan Period Legacy 1", precision=10)
+src = close / 17.0
+len = month % 4 + 1
+gap = month % 3 == 0 or dayofmonth == 27
+masked = gap ? na : src
+plot(vwma(src, 3), "Period fixed")
+plot(vwma(src, len), "Period changing")
+plot(vwma(masked, len), "Period sparse")
+plot(vwap, "Period default")
+plot(vwap(src), "Period plain")
+plot(change(accdist) / 1000000.0, "Period accdist")
+plot(volume, "Period volume")

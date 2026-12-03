@@ -1,0 +1,18 @@
+//@version=3
+study("Pine Taiwan Nest Expr 3 auto", precision=10)
+inner = security("", "M", close)
+derived = inner + open
+readBound() => inner + open
+readCall() => security("", "M", close)
+plot(close, "HX")
+plot(inner, "BA")
+plot(security("TPEX:6488", "M", close), "MC")
+plot(security("TPEX:6488", "M", open), "MO")
+plot(security("TPEX:6488", "M", security("", "M", close)), "NI")
+plot(security("TPEX:6488", "M", inner), "NB")
+plot(security("TPEX:6488", "M", derived), "ND")
+plot(security("TPEX:6488", "M", inner[1]), "NP")
+plot(security("TPEX:6488", "M", readBound()), "NF")
+plot(security("TPEX:6488", "M", readCall() + open), "NU")
+plot(security("TPEX:6488", "M", security("TWSE_DLY:2330", "W", close)), "NW")
+plot(security("TPEX:6488", "M", security("", "", close)), "NE")

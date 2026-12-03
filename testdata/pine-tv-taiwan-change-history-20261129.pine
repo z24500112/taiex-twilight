@@ -1,0 +1,26 @@
+//@version=6
+indicator("TW v6 conditional change histories", overlay=false, precision=8, calc_bars_count=48)
+lag = input.int(3, "Lookback")
+x = bar_index * 5 + 2
+gate = bar_index >= 3 and bar_index % 5 != 1
+int branch = na
+int delayed = na
+if gate
+    branch := ta.change(x)
+    delayed := ta.change(x, lag)
+selected = gate ? ta.change(x) : na
+lazyOr = not gate or nz(ta.change(x), 0) == 5
+lazyAnd = gate and nz(ta.change(x, lag), 0) == 15
+plot(bar_index, "CH index")
+plot(time, "CH time")
+plot(time_close, "CH end")
+plot(volume, "CH shares")
+plot(x, "CH source")
+plot(gate ? 1 : 0, "CH gate")
+plot(ta.change(x), "CH full")
+plot(ta.change(x, lag), "CH full lag")
+plot(branch, "CH branch")
+plot(delayed, "CH branch lag")
+plot(selected, "CH selected")
+plot(lazyOr ? 1 : 0, "CH or")
+plot(lazyAnd ? 1 : 0, "CH and")

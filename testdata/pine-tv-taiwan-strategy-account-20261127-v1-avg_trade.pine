@@ -1,0 +1,3 @@
+//@version=1
+strategy("TW strategy fields v1")
+plot(strategy.avg_trade, "Field 1")

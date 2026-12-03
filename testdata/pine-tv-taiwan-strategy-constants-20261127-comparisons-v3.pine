@@ -1,0 +1,12 @@
+//@version=3
+strategy("TW strategy comparisons v3", overlay=true)
+plot(volume, title="Shares")
+plot((strategy.direction.all == "all" ? 1 : 0) + (strategy.direction.all == 'all' ? 2 : 0) + (strategy.direction.all == "a" + "ll" ? 4 : 0) + (strategy.direction.all == "" + strategy.direction.all ? 8 : 0), title="strategy.direction.all")
+plot((strategy.direction.long == "long" ? 1 : 0) + (strategy.direction.long == 'long' ? 2 : 0) + (strategy.direction.long == "l" + "ong" ? 4 : 0) + (strategy.direction.long == "" + strategy.direction.long ? 8 : 0), title="strategy.direction.long")
+plot((strategy.direction.short == "short" ? 1 : 0) + (strategy.direction.short == 'short' ? 2 : 0) + (strategy.direction.short == "s" + "hort" ? 4 : 0) + (strategy.direction.short == "" + strategy.direction.short ? 8 : 0), title="strategy.direction.short")
+plot((strategy.oca.cancel == "ONE_CANCEL_OTHERS" ? 1 : 0) + (strategy.oca.cancel == 'ONE_CANCEL_OTHERS' ? 2 : 0) + (strategy.oca.cancel == "O" + "NE_CANCEL_OTHERS" ? 4 : 0) + (strategy.oca.cancel == "" + strategy.oca.cancel ? 8 : 0), title="strategy.oca.cancel")
+plot((strategy.oca.none == "NONE" ? 1 : 0) + (strategy.oca.none == 'NONE' ? 2 : 0) + (strategy.oca.none == "N" + "ONE" ? 4 : 0) + (strategy.oca.none == "" + strategy.oca.none ? 8 : 0), title="strategy.oca.none")
+plot((strategy.oca.reduce == "REDUCE_SIZE" ? 1 : 0) + (strategy.oca.reduce == 'REDUCE_SIZE' ? 2 : 0) + (strategy.oca.reduce == "R" + "EDUCE_SIZE" ? 4 : 0) + (strategy.oca.reduce == "" + strategy.oca.reduce ? 8 : 0), title="strategy.oca.reduce")
+plot((strategy.commission.cash_per_contract == "cash_per_contract" ? 1 : 0) + (strategy.commission.cash_per_contract == 'cash_per_contract' ? 2 : 0) + (strategy.commission.cash_per_contract == "c" + "ash_per_contract" ? 4 : 0) + (strategy.commission.cash_per_contract == "" + strategy.commission.cash_per_contract ? 8 : 0), title="strategy.commission.cash_per_contract")
+plot((strategy.commission.cash_per_order == "cash_per_order" ? 1 : 0) + (strategy.commission.cash_per_order == 'cash_per_order' ? 2 : 0) + (strategy.commission.cash_per_order == "c" + "ash_per_order" ? 4 : 0) + (strategy.commission.cash_per_order == "" + strategy.commission.cash_per_order ? 8 : 0), title="strategy.commission.cash_per_order")
+plot((strategy.commission.percent == "percent" ? 1 : 0) + (strategy.commission.percent == 'percent' ? 2 : 0) + (strategy.commission.percent == "p" + "ercent" ? 4 : 0) + (strategy.commission.percent == "" + strategy.commission.percent ? 8 : 0), title="strategy.commission.percent")

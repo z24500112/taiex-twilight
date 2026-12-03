@@ -1,0 +1,10 @@
+//@version=5
+indicator("Pine Taiwan Clock Boundaries 5", overlay=true)
+stamp(float val) => str.tostring(val, "#.########")
+bounds(string tf) =>
+    stamp(time(tf)) + "," + stamp(time_close(tf))
+if barstate.islastconfirmedhistory
+    log.info("CPM~" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + stamp(last_bar_time))
+if time >= timestamp("Asia/Taipei", 2025, 12, 22, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+    log.info("CPQ~" + stamp(time) + "," + stamp(time_close) + "," + stamp(open) + "," + stamp(high) + "," + stamp(low) + "," + stamp(close) + "," + stamp(volume) + "|" + bounds("1D") + "|" + bounds("2D") + "|" + bounds("3D") + "|" + bounds("1W") + "|" + bounds("2W") + "|" + bounds("3W") + "|" + bounds("5W") + "|" + bounds("1M") + "|" + bounds("2M") + "|" + bounds("3M") + "|" + bounds("5M") + "|" + bounds("6M") + "|" + bounds("12M"))
+plot(na, display=display.none)

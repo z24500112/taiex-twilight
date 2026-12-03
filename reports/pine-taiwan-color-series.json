@@ -1,0 +1,3207 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-color-series-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "fixture": "0ac1cad034f17887c6ee78b8a701a8fe79c54f1435714b8bf264e402d03663fb",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cases": [
+    {
+      "id": "v4",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "fe0c9148e08f24357d8cea2b8bed233fa0c66a12ae108ab24694619165ea6eff",
+      "csv_sha256": "e5ecf5807ac0df252ea7ce0caf2a8ca7d19d48da358e00ffa22a45c10a3d00b3",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCPainted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCSlot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_aqua": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_black": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_blue": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_fuchsia": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_gray": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_green": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_lime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_maroon": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_navy": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_olive": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_orange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_purple": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_red": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_silver": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_teal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_white": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_yellow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "color": {
+        "compared": 297,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1756688400000,
+        "lastValid": 1795395600000,
+        "maxError": 0
+      },
+      "palette": {
+        "aqua": "00bcd4ff",
+        "black": "363a45ff",
+        "blue": "2196f3ff",
+        "fuchsia": "e040fbff",
+        "gray": "787b86ff",
+        "green": "4caf50ff",
+        "lime": "00e676ff",
+        "maroon": "880e4fff",
+        "navy": "311b92ff",
+        "olive": "808000ff",
+        "orange": "ff9800ff",
+        "purple": "9c27b0ff",
+        "red": "ff5252ff",
+        "silver": "b2b5beff",
+        "teal": "00897bff",
+        "white": "ffffffff",
+        "yellow": "ffeb3bff"
+      },
+      "totals": {
+        "compared": 12177,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "5e0b0027edefe2f5481f1ced0a51ac0792ef02f87e33bc48cbda49b022d1508a",
+      "csv_sha256": "26f9a8e1a539a7604616c323def1f6accf0df3e9ee9abd584a3e157fedaf0522",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCPainted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCSlot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_aqua": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_black": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_blue": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_fuchsia": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_gray": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_green": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_lime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_maroon": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_navy": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_olive": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_orange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_purple": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_red": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_silver": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_teal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_white": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_yellow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "color": {
+        "compared": 297,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1756688400000,
+        "lastValid": 1795395600000,
+        "maxError": 0
+      },
+      "palette": {
+        "aqua": "00bcd4ff",
+        "black": "363a45ff",
+        "blue": "2962ffff",
+        "fuchsia": "e040fbff",
+        "gray": "787b86ff",
+        "green": "4caf50ff",
+        "lime": "00e676ff",
+        "maroon": "880e4fff",
+        "navy": "311b92ff",
+        "olive": "808000ff",
+        "orange": "ff9800ff",
+        "purple": "9c27b0ff",
+        "red": "ff5252ff",
+        "silver": "b2b5beff",
+        "teal": "00897bff",
+        "white": "ffffffff",
+        "yellow": "ffeb3bff"
+      },
+      "totals": {
+        "compared": 12177,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "dc19ef49316142f21163eae50de46452c6437a38e09297d57aaa08b5d883be3c",
+      "csv_sha256": "c81c584051d2c96a8796d96f6c1675687cea9d69666f2e1f4bc3184a0be8dc72",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCPainted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCSlot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_base": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tinted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_normal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBoth": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_reversed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_equalRange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingSource": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_missingBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCT_tintedNone": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_aqua": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_black": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_blue": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_fuchsia": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_gray": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_green": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_lime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_maroon": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_navy": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_olive": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_orange": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_purple": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_red": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_silver": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_teal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_white": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWC_yellow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "color": {
+        "compared": 297,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1756688400000,
+        "lastValid": 1795395600000,
+        "maxError": 0
+      },
+      "palette": {
+        "aqua": "00bcd4ff",
+        "black": "363a45ff",
+        "blue": "2962ffff",
+        "fuchsia": "e040fbff",
+        "gray": "787b86ff",
+        "green": "4caf50ff",
+        "lime": "00e676ff",
+        "maroon": "880e4fff",
+        "navy": "311b92ff",
+        "olive": "808000ff",
+        "orange": "ff9800ff",
+        "purple": "9c27b0ff",
+        "red": "f23645ff",
+        "silver": "b2b5beff",
+        "teal": "089981ff",
+        "white": "ffffffff",
+        "yellow": "fdd835ff"
+      },
+      "totals": {
+        "compared": 12177,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-bytes",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "2f0ffdaffd522fefcc68608af87207da2e4d11211108bb9d11da22c6afd400bb",
+      "csv_sha256": "ba831102f5d4c959b59b93cea4e3ba8b39621295f4fc7830a2eae1a7dd48565d",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCR_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_rgbByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clippedByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_gradientByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_equalNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_isNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clearIsNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-bytes",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "228818cf4c226651f902568dea1a709ccad2014d664bac9d9955683d3e168f9d",
+      "csv_sha256": "24567b41269b1b6b2138dd308dc141df15b30ea50b97f073c836a994404f8271",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCR_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_rgbByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clippedByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_gradientByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_equalNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_isNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clearIsNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-bytes",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "7dfcd87dd188d38f244b287df921060b85712ab59d44b8b27cb1edd294296679",
+      "csv_sha256": "6269908a925543b523f78bd3c174863f766ce5575b283b941dbcd8ea23d01b9c",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCR_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_rgbByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clippedByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_gradientByte": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_missingT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_alphaT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_tintT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_naT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_equalNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_isNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCR_clearIsNa": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-display",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "8e68cf59a68d2de2a433ea97a2ccc1f69295ac47a0162b5bd29511020a2d9123",
+      "csv_sha256": "7548b61dcde8c2455accd758ac33dab81547a73a33543084d08b707fb01c9d49",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCD_all": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "display": {
+        "TWCD_none": {
+          "visible": false,
+          "actual": {
+            "pane": false,
+            "dataWindow": false,
+            "priceScale": false,
+            "legend": false
+          },
+          "matched": true
+        },
+        "TWCD_all": {
+          "visible": true,
+          "actual": {
+            "pane": true,
+            "dataWindow": true,
+            "priceScale": true,
+            "legend": true
+          },
+          "matched": true
+        }
+      },
+      "totals": {
+        "compared": 297,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-detail",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "3e82a822265b8eea52cbf7cc37f2daab5287861017fd1b8cc8315a242491bfec",
+      "csv_sha256": "0be33c4c757357e09899cc51bccd2af4860c501535a638d58cb74800d0f59ac3",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCQ_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-detail",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "0808ed5eb649c87fc6b203a7fae533d861a04ccb9e8d9d15c7851360f9f357c2",
+      "csv_sha256": "03156a92f1b6741edd21d7b158ff8f6e639f1c6b5a53a7afea95f4429ff7289e",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCQ_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-detail",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "7fc79e339e2c11ba03d3955a2b0edb904ed6e93c8239232ac2992679818d06c0",
+      "csv_sha256": "1e695bb8c1d4e8d96df5dbf540a348c87a7ddeb91fb1c62a38d8867e9e59f47b",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCQ_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_constantT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesRGB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_seriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedR": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedG": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedB": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCQ_clippedT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-equal",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "b84207e65c93928ed6a6a82fedc7bce3e308423c8f5db2b0f220996d1d353aec",
+      "csv_sha256": "c43469469e472ced9edc3b1a5ce00c5db0de5fc1dfeb2475fa04f1d1bad0cea5",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCE_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-equal",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "760cbc70b0b884b64e062fbf335343858810c90c26e7e2c90d94f66167ca753c",
+      "csv_sha256": "ddee8a80d79840cc62cfd98f104b224676baf916c9dec3155a2969e31eaca36f",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCE_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-equal",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "05b5c61468c90a2af13216e9ebad729f3a47129b78567ff9c8e56aca030797bd",
+      "csv_sha256": "2bfcd6ac7f289361d122be41d6fe202b7b3ef0fb6b2523508b899c24617be2fe",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCE_case": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLiteral": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_rgbLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_short": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_opaqueLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_newLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientUpper": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCE_gradientLower": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3267,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-tint",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "b09916031064bf3e75e0d0dddcb158a2bcc711207c7ac239646bf073c281d87b",
+      "csv_sha256": "d218537768290aaa61f7cc288527cfaacf8100668bc3ca73dae32eb95c5219a9",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCN_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-tint",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "48d2d1166f750d6cacf7459b184a44d2e7aa7ab0c42266bbee93cacceade417d",
+      "csv_sha256": "83ff06a6e4c132d712bed1d905a332ac116500f881b683eb707675378edfd467",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCN_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-tint",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "e30f2c5b75688abd0292e0450668547573a7b2390a1234baed48617aca2c532d",
+      "csv_sha256": "7af67c4bde948458d66284ad3e116695c05c78ee3c73bd0095ef1709bdbca339",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCN_slot": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longConstT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_shortSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_longSeriesT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCN_outsideRgbT": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-qualifier",
+      "version": 4,
+      "status": "model",
+      "source_sha256": "d5e10f178ece5e41167f69cffd6d143dcef811b8d70606577ab1d6012acd4724",
+      "csv_sha256": "721eb754da19fe52b262d6b0ba0d6fce6e7a9cf7aa005a2541a9f9e1a91a3e87",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCY_fixedExpression": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_seriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_simpleAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_heldAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2376,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-qualifier",
+      "version": 5,
+      "status": "model",
+      "source_sha256": "310bfefd9ec385ae7b9936a1290de93799ab6b3e481c4a3316f46b81f183296c",
+      "csv_sha256": "1c99ab7383cc578e0038e2a732f1c423ba765c17471851ddaf3105e73315d0a2",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCY_fixedExpression": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_seriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_simpleAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_heldAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2376,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-qualifier",
+      "version": 6,
+      "status": "model",
+      "source_sha256": "bb8697954ffbaabf1599cbf189425d9bcfd128bd264745071162ed6c658fbea2",
+      "csv_sha256": "8203b9668b27a26abc2cfcb772d030f3efad9a60f0165a285e53cf86760a9916",
+      "bars": 297,
+      "excluded": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "unmatched-history"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "unmatched-history"
+        }
+      ],
+      "checks": {
+        "TWCY_fixedExpression": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_seriesColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputColor": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_inputAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_simpleAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_heldAlpha": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionConst": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        "TWCY_functionInput": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2376,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-data-window",
+      "version": 4,
+      "source_sha256": "5c111f5363a64972a3c4a73b079abfd0501be7c3e310843cefcd8dc354942458",
+      "status": "diagnostic",
+      "native": {
+        "id": "v4-data-window",
+        "source": "v4-data-window",
+        "phase": "compile",
+        "line": 24,
+        "column": 1,
+        "message": "Undeclared identifier 'display.data_window';"
+      },
+      "message": "第 24 行，第 1 欄：Pine Script v4 Error at @L24:C0: Undeclared identifier 'display.data_window';",
+      "matched": true
+    }
+  ],
+  "summary": {
+    "nativeAndSite": {
+      "compared": 90288,
+      "missing": 0,
+      "differences": 0
+    },
+    "plotColors": {
+      "compared": 891,
+      "missing": 0,
+      "differences": 0
+    },
+    "display": 2,
+    "diagnostics": 1
+  },
+  "baseline": {
+    "sha256": "5de7c42d793921257ac591c7af47b8126b06b336b573086093ab657c1985da4e",
+    "runtime_sha256": "709e780090cbc773b7242bcfe6e03f6d9246975a9e650a73085418ec7502b580",
+    "summary": {
+      "nativeAndSite": {
+        "compared": 90288,
+        "missing": 0,
+        "differences": 25862
+      },
+      "plotColors": {
+        "compared": 891,
+        "missing": 0,
+        "differences": 143
+      },
+      "display": 0,
+      "diagnostics": 0
+    }
+  }
+}

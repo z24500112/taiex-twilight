@@ -1,0 +1,840 @@
+{
+    "accepted": [
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-12-28",
+            "symbol": "6865"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-12-28",
+            "symbol": "6873"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-12-22",
+            "symbol": "6874"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-12-08",
+            "symbol": "6859"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-30",
+            "symbol": "6861"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-26",
+            "symbol": "2254"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-26",
+            "symbol": "6870"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-22",
+            "symbol": "3135"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-12",
+            "symbol": "6517"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-12",
+            "symbol": "6844"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2021&response=json",
+            "date": "2021-11-08",
+            "symbol": "6742"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-12-27",
+            "symbol": "6931"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-12-26",
+            "symbol": "6919"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-12-15",
+            "symbol": "6906"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-12-14",
+            "symbol": "2949"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-12-09",
+            "symbol": "6929"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-11-04",
+            "symbol": "4588"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-11-01",
+            "symbol": "5548"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-10-31",
+            "symbol": "6916"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-10-21",
+            "symbol": "6925"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-10-20",
+            "symbol": "6922"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-10-06",
+            "symbol": "6913"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-30",
+            "symbol": "1294"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-30",
+            "symbol": "2646"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-30",
+            "symbol": "7610"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-26",
+            "symbol": "8162"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-21",
+            "symbol": "4772"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-15",
+            "symbol": "6895"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-09-13",
+            "symbol": "6908"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-08-08",
+            "symbol": "6904"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-07-29",
+            "symbol": "6894"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-07-25",
+            "symbol": "6881"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-07-25",
+            "symbol": "6901"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-07-19",
+            "symbol": "6903"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-29",
+            "symbol": "6899"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-24",
+            "symbol": "7575"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-23",
+            "symbol": "6885"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-22",
+            "symbol": "4773"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-22",
+            "symbol": "6526"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-22",
+            "symbol": "6872"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-06-13",
+            "symbol": "6884"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-05-26",
+            "symbol": "6898"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-04-19",
+            "symbol": "6846"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-03-03",
+            "symbol": "6877"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-02-22",
+            "symbol": "6875"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-02-18",
+            "symbol": "2645"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-02-15",
+            "symbol": "4749"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-01-26",
+            "symbol": "4441"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-01-19",
+            "symbol": "6869"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-01-13",
+            "symbol": "8041"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2022&response=json",
+            "date": "2022-01-07",
+            "symbol": "6856"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-28",
+            "symbol": "7642"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-22",
+            "symbol": "3467"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-22",
+            "symbol": "7705"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-22",
+            "symbol": "7721"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-21",
+            "symbol": "6994"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-21",
+            "symbol": "7703"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-21",
+            "symbol": "7708"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-21",
+            "symbol": "7723"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-20",
+            "symbol": "6996"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-13",
+            "symbol": "1295"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-12-01",
+            "symbol": "7704"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-11-22",
+            "symbol": "7712"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-11-09",
+            "symbol": "6983"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-10-27",
+            "symbol": "8102"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-10-17",
+            "symbol": "8272"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-09-28",
+            "symbol": "6967"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-09-28",
+            "symbol": "6982"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-09-07",
+            "symbol": "6986"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-08-31",
+            "symbol": "6968"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-31",
+            "symbol": "6961"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-25",
+            "symbol": "6955"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-24",
+            "symbol": "6971"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-21",
+            "symbol": "6947"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-17",
+            "symbol": "7631"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-07-14",
+            "symbol": "6945"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-06-30",
+            "symbol": "2751"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-06-27",
+            "symbol": "6958"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-06-26",
+            "symbol": "6953"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-06-21",
+            "symbol": "6952"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-05-24",
+            "symbol": "6951"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-05-19",
+            "symbol": "6910"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-05-11",
+            "symbol": "6722"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-05-03",
+            "symbol": "6928"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-04-27",
+            "symbol": "6944"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-03-30",
+            "symbol": "6909"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-03-30",
+            "symbol": "6923"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-03-24",
+            "symbol": "6936"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-01-16",
+            "symbol": "4949"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-01-09",
+            "symbol": "6725"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-01-06",
+            "symbol": "6914"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-01-06",
+            "symbol": "6918"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2023&response=json",
+            "date": "2023-01-06",
+            "symbol": "6937"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-12-30",
+            "symbol": "6467"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-12-18",
+            "symbol": "7792"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-12-12",
+            "symbol": "7806"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-12-05",
+            "symbol": "4178"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-12-02",
+            "symbol": "7711"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-29",
+            "symbol": "7795"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-27",
+            "symbol": "7799"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-26",
+            "symbol": "7791"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-26",
+            "symbol": "7803"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-26",
+            "symbol": "7805"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-15",
+            "symbol": "7794"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-11",
+            "symbol": "4590"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-08",
+            "symbol": "7760"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-11-06",
+            "symbol": "3616"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-31",
+            "symbol": "7769"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-30",
+            "symbol": "7767"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-30",
+            "symbol": "7788"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-28",
+            "symbol": "7780"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-25",
+            "symbol": "7786"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-23",
+            "symbol": "7782"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-17",
+            "symbol": "7740"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-10-15",
+            "symbol": "7777"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-09-26",
+            "symbol": "4585"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-09-25",
+            "symbol": "7744"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-09-12",
+            "symbol": "7770"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-09-03",
+            "symbol": "6614"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-08-29",
+            "symbol": "7753"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-08-20",
+            "symbol": "7765"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-07-19",
+            "symbol": "6883"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-06-26",
+            "symbol": "7757"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-06-25",
+            "symbol": "6934"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-06-18",
+            "symbol": "7750"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-06-13",
+            "symbol": "7738"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-06-13",
+            "symbol": "7751"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-05-28",
+            "symbol": "1623"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-05-27",
+            "symbol": "7747"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-04-23",
+            "symbol": "7743"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-28",
+            "symbol": "7716"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-27",
+            "symbol": "7736"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-18",
+            "symbol": "7728"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-18",
+            "symbol": "7730"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-14",
+            "symbol": "7734"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-03-13",
+            "symbol": "7732"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-02-22",
+            "symbol": "7718"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-26",
+            "symbol": "7722"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-23",
+            "symbol": "6938"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-12",
+            "symbol": "7715"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-09",
+            "symbol": "6997"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-08",
+            "symbol": "7709"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-04",
+            "symbol": "7714"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2024&response=json",
+            "date": "2024-01-02",
+            "symbol": "7713"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-10-28",
+            "symbol": "6604"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-10-28",
+            "symbol": "7710"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-10-16",
+            "symbol": "7867"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-10-03",
+            "symbol": "7689"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-09-26",
+            "symbol": "7855"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-09-17",
+            "symbol": "7856"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-06-26",
+            "symbol": "7772"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-06-20",
+            "symbol": "7827"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-06-10",
+            "symbol": "7842"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-05-23",
+            "symbol": "7839"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-05-13",
+            "symbol": "7834"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-05-08",
+            "symbol": "7828"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-04-22",
+            "symbol": "7820"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-04-15",
+            "symbol": "7825"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-03-31",
+            "symbol": "7768"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-03-31",
+            "symbol": "7821"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-03-27",
+            "symbol": "7822"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-02-12",
+            "symbol": "7819"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-02-07",
+            "symbol": "7818"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-01-15",
+            "symbol": "7812"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-01-09",
+            "symbol": "7814"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-01-06",
+            "symbol": "7811"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2025&response=json",
+            "date": "2025-01-03",
+            "symbol": "7810"
+        }
+    ],
+    "rejected": null
+}

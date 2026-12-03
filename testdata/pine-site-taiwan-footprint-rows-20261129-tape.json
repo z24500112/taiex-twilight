@@ -1,0 +1,9 @@
+{
+  "through": "2026-11-27",
+  "dataset": "TaiwanStockPriceTick",
+  "query": "WITH requested(symbol) AS (VALUES ('2330'), ('2317')) SELECT jsonb_agg(to_jsonb(result) ORDER BY symbol) FROM (SELECT q.symbol, count(r.date) AS records, min(r.date) AS first_date, max(r.date) AS last_date FROM requested q LEFT JOIN dataset_records r ON r.symbol=q.symbol AND r.dataset='TaiwanStockPriceTick' AND r.date<='2026-11-27' GROUP BY q.symbol) result",
+  "result": [
+    {"symbol": "2317", "records": 0, "last_date": null, "first_date": null},
+    {"symbol": "2330", "records": 0, "last_date": null, "first_date": null}
+  ]
+}

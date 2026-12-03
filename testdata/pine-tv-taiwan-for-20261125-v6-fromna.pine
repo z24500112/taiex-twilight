@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan For FromNa 6", calc_bars_count=3)
+int n = bar_index == 0 ? int(na) : 1
+log.info("TWFORDIAG~FromNa~" + str.tostring(bar_index))
+int result = for i = n to 3 by 1
+    i
+log.info("TWFORDIAGVAL~" + str.tostring(bar_index) + "~" + str.tostring(result))
+plot(result, "loop")

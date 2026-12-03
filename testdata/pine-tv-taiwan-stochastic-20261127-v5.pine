@@ -1,0 +1,17 @@
+//@version=5
+indicator("TW stochastic KD 5", precision=10)
+period = input.int(9, title="Period", minval=1)
+ready = time >= 1756688400000
+c = ready ? close : na
+h = ready ? high : na
+l = ready ? low : na
+rsv = ta.stoch(c, h, l, period)
+k = ta.sma(rsv, 3)
+d = ta.sma(k, 3)
+plot(volume, title="KD shares")
+plot(rsv, title="RSV")
+plot(k, title="K")
+plot(d, title="D")
+plot(ta.crossover(k, d) ? 1 : 0, title="Bull cross")
+plot(ta.crossunder(k, d) ? 1 : 0, title="Bear cross")
+plot(ta.stoch(c, h, l, 1), title="Single-bar RSV")

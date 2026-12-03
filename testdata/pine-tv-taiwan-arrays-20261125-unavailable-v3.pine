@@ -1,0 +1,4 @@
+//@version=3
+study("Pine Taiwan Array V3 declaration")
+values = array.new_float(1)
+plot(array.get(values, 0))

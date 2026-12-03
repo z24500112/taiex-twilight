@@ -1,0 +1,641 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartType": "standard candles",
+  "chartNumber": 2,
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "version": 6,
+  "minuteAPI": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-api.json.gz",
+    "sha256": "b55947c783b3152e5307bd7c77f7ebe57b42b0f3152e013e5eff1102bac53b5a",
+    "response_sha256": "1bdd15511e67b4fb97e6dbf7e3d9a134a00af6c64e932ecc2d82d5ae74abe6bd"
+  },
+  "minuteInputs": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-minutes.json.gz",
+    "sha256": "df52953de2ca56c949221ab735935df0f87196038635efd92967b2a83f915694"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "chart": "TWSE_DLY:2330",
+  "site": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+    "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+  },
+  "fields": [
+    "CURRENT_RATIO",
+    "QUICK_RATIO",
+    "EQUITY_TO_ASSET"
+  ],
+  "components": [
+    "TOTAL_CURRENT_ASSETS",
+    "TOTAL_CURRENT_LIABILITIES",
+    "TOTAL_INVENTORY",
+    "TOTAL_ASSETS",
+    "TOTAL_EQUITY",
+    "MINORITY_INTEREST"
+  ],
+  "periods": [
+    "FQ",
+    "FH",
+    "FY"
+  ],
+  "siteFinancials": {
+    "file": "pine-site-taiwan-balance-sheets-20261128-inputs.json.gz",
+    "sha256": "8440713b399707023aed88e6a3017729d64eed3565d9eb704e303051a29e2b71"
+  },
+  "sources": {
+    "ratios": {
+      "file": "pine-tv-taiwan-balance-ratios-20261128.pine",
+      "sha256": "9fb12f798452e784928e567b6e007e8a9f339edbb8f7024e696e048f98efcc59"
+    },
+    "strict": {
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict.pine",
+      "sha256": "579b9f30195350692cf9341ae1f8a845818240b58f0ecd61c8b6ec373aab13ea"
+    },
+    "invalid": {
+      "file": "pine-tv-taiwan-balance-ratios-20261128-invalid.pine",
+      "sha256": "e4009b95d1bbfa62b01fd7ec423471dd7769174b83ccfe7f18e915b6859a7870"
+    }
+  },
+  "captures": [
+    {
+      "id": "ratios-2330-1D-300",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (615).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1d-300.csv.gz",
+      "packed_sha256": "1134a0f965c8a325ddb241e9eee95a20357dae26d0f7e91601dbe1949447a09e",
+      "csv_sha256": "b61e436c7fd0240944509facfc70145dd39d2161d3b570ed25ff831c421597e0"
+    },
+    {
+      "id": "ratios-2317-1D-300",
+      "source": "ratios",
+      "ticker": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (616).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2317-1d-300.csv.gz",
+      "packed_sha256": "80f6a975be96cdce7dd4ff59730e26b44b885245efa2373912e6f690192d7804",
+      "csv_sha256": "40d2ca4166f4483387964ad2442bc06db6c8758166a10bc9568e557fa9453869"
+    },
+    {
+      "id": "ratios-6488-1D-300",
+      "source": "ratios",
+      "ticker": "TPEX:6488",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (617).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-6488-1d-300.csv.gz",
+      "packed_sha256": "83ef98f86f48e7b25ea8a193219c40997c02a72f67d8667ac810e6ea41b50380",
+      "csv_sha256": "d8dbe32658ecb5b937607e8d6d1c2ebe59284b6f93b105d968abc1c7563a28f4"
+    },
+    {
+      "id": "ratios-0050-1D-300",
+      "source": "ratios",
+      "ticker": "TWSE:0050",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (618).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-0050-1d-300.csv.gz",
+      "packed_sha256": "67f0a428a84b06775ee7bf3b666cd218df3a4d61231827e65dd1f82b01e14508",
+      "csv_sha256": "98550111b281624f39eda7d7ae47384349f844ce472cb1849ba1c097ce05a2fa"
+    },
+    {
+      "id": "ratios-2330-1D-300-repeat",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (619).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1d-300-repeat.csv.gz",
+      "packed_sha256": "1134a0f965c8a325ddb241e9eee95a20357dae26d0f7e91601dbe1949447a09e",
+      "csv_sha256": "b61e436c7fd0240944509facfc70145dd39d2161d3b570ed25ff831c421597e0",
+      "repeatOf": "ratios-2330-1D-300",
+      "byteIdentical": true
+    },
+    {
+      "id": "ratios-2330-1D-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (620).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1d-13.csv.gz",
+      "packed_sha256": "540ee18931388538d438e7cfcd5b944448328f20455752cfa04c6cd2536db73f",
+      "csv_sha256": "e17be5e0dae1e1ee4f1a748848cb4f50f647aff102180e61d117343954f52a37"
+    },
+    {
+      "id": "ratios-2330-1D-13-repeat",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (621).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1d-13-repeat.csv.gz",
+      "packed_sha256": "540ee18931388538d438e7cfcd5b944448328f20455752cfa04c6cd2536db73f",
+      "csv_sha256": "e17be5e0dae1e1ee4f1a748848cb4f50f647aff102180e61d117343954f52a37",
+      "repeatOf": "ratios-2330-1D-13",
+      "byteIdentical": true
+    },
+    {
+      "id": "ratios-2330-1W-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1W",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1788138000000,
+      "last": 1795395600000,
+      "original": "TWSE_DLY_2330, 1W (21).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1w-13.csv.gz",
+      "packed_sha256": "d93fb2486e466712b8dde675bf63be20440ece2b9779644accd17f4008a40d26",
+      "csv_sha256": "8488433fa11e832c5f584127bc962bc3c4d6c8613dbad1baeb6c4dcb6bfe153e"
+    },
+    {
+      "id": "ratios-2330-1W-13-repeat",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1W",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1788138000000,
+      "last": 1795395600000,
+      "original": "TWSE_DLY_2330, 1W (22).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1w-13-repeat.csv.gz",
+      "packed_sha256": "d93fb2486e466712b8dde675bf63be20440ece2b9779644accd17f4008a40d26",
+      "csv_sha256": "8488433fa11e832c5f584127bc962bc3c4d6c8613dbad1baeb6c4dcb6bfe153e",
+      "repeatOf": "ratios-2330-1W-13",
+      "byteIdentical": true
+    },
+    {
+      "id": "ratios-2330-1M-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1M",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1762131600000,
+      "last": 1793581200000,
+      "original": "TWSE_DLY_2330, 1M (21).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1m-13.csv.gz",
+      "packed_sha256": "8660dadf25f8fd27c103de60e4e5a37fb26dbd3577866b8face61954bae17278",
+      "csv_sha256": "271c4427aabb84dcc0342c124e181e369afede8396e9ca8532f743aea6bdd568"
+    },
+    {
+      "id": "ratios-2330-1M-13-repeat",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1M",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1762131600000,
+      "last": 1793581200000,
+      "original": "TWSE_DLY_2330, 1M (22).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1m-13-repeat.csv.gz",
+      "packed_sha256": "8660dadf25f8fd27c103de60e4e5a37fb26dbd3577866b8face61954bae17278",
+      "csv_sha256": "271c4427aabb84dcc0342c124e181e369afede8396e9ca8532f743aea6bdd568",
+      "repeatOf": "ratios-2330-1M-13",
+      "byteIdentical": true
+    },
+    {
+      "id": "ratios-2330-1-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795756320000,
+      "last": 1795757040000,
+      "original": "TWSE_DLY_2330, 1 (37).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1-13.csv.gz",
+      "packed_sha256": "9084d586a4bb66a4e39dd59ace7edd0df07646b131c6ab60e855cd3411e59291",
+      "csv_sha256": "d2ee460032b7bbf6fdc76a86372f77586df4b64be4436ed088608b363a5fe008"
+    },
+    {
+      "id": "ratios-2330-1-13-repeat",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "1",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795756320000,
+      "last": 1795757040000,
+      "original": "TWSE_DLY_2330, 1 (38).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-1-13-repeat.csv.gz",
+      "packed_sha256": "9084d586a4bb66a4e39dd59ace7edd0df07646b131c6ab60e855cd3411e59291",
+      "csv_sha256": "d2ee460032b7bbf6fdc76a86372f77586df4b64be4436ed088608b363a5fe008",
+      "repeatOf": "ratios-2330-1-13",
+      "byteIdentical": true
+    },
+    {
+      "id": "ratios-2330-5-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "5",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795753200000,
+      "last": 1795756800000,
+      "original": "TWSE_DLY_2330, 5 (19).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-5-13.csv.gz",
+      "packed_sha256": "011fd6482d187c2ee70a934ad77294ea7fcfd202117462a340037ac692fe61d7",
+      "csv_sha256": "87dda22c13bcd6e38cd77661974e58984f24f156fe03685064a4c53eae5e61ca"
+    },
+    {
+      "id": "ratios-2330-10-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "10",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795749600000,
+      "last": 1795756800000,
+      "original": "TWSE_DLY_2330, 10 (18).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-10-13.csv.gz",
+      "packed_sha256": "43ca68d9d1879e40cfd86db43a199091a27605022f6595aa1b571ac1743b0e4f",
+      "csv_sha256": "92c5941de3908719a4e3b3375f8ad2002d913f8b32b24772411cfef7de6c1fca"
+    },
+    {
+      "id": "ratios-2330-15-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "15",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795745700000,
+      "last": 1795756500000,
+      "original": "TWSE_DLY_2330, 15 (18).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-15-13.csv.gz",
+      "packed_sha256": "59440f5476cb06664b786acdee6ea44c3e9992432104f5cb8e189f5a1ff4da17",
+      "csv_sha256": "2c670021ab4bff1d0c56fc7d066ff50946aabad4dfa84feb8237a1bc99450f06"
+    },
+    {
+      "id": "ratios-2330-30-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "30",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795663800000,
+      "last": 1795755600000,
+      "original": "TWSE_DLY_2330, 30 (23).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-30-13.csv.gz",
+      "packed_sha256": "2c16338c319c0101dc191bae8ea12a4e68e568d62885288c7a75cab104a95851",
+      "csv_sha256": "e5903860e7592791da08fc13efcb99158f9edcf4fd59bdd4afe5d4c7011f5ad7"
+    },
+    {
+      "id": "ratios-2330-60-13",
+      "source": "ratios",
+      "ticker": "TWSE:2330",
+      "timeframe": "60",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1795575600000,
+      "last": 1795755600000,
+      "original": "TWSE_DLY_2330, 60 (71).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-ratios-2330-60-13.csv.gz",
+      "packed_sha256": "92b19e636a02e546945f2d05e17608d1cd5d208d1949473426f42100d26786c2",
+      "csv_sha256": "ccefae464d8afc0c6acd312a43aea0228c1763b6e14438a4ad3a3904ac19d14b"
+    },
+    {
+      "id": "strict-2330-FQ-1D-300",
+      "source": "strict",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (622).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-2330-fq-1d-300.csv.gz",
+      "packed_sha256": "984f5b126db52e050a00e1686f5dad50f02be6842d018ce2b2dc52f545cddd06",
+      "csv_sha256": "a167826d4cac45bb13f570bb191ff91b85160b90f9be65608e7895afb17721cd",
+      "period": "FQ"
+    },
+    {
+      "id": "strict-2330-FY-1D-300",
+      "source": "strict",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (623).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-2330-fy-1d-300.csv.gz",
+      "packed_sha256": "4c59ebc7d8092ca3f7fda4cffe926b3ed36c3d4ad19367d82385bd612c2d6d31",
+      "csv_sha256": "a207bd0ad996ee8b92f06b538b845d78c2144541b77b8d3e7430be0d4a3a52e0",
+      "period": "FY"
+    },
+    {
+      "id": "strict-2330-FH-1D-300",
+      "source": "strict",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (624).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-2330-fh-1d-300.csv.gz",
+      "packed_sha256": "f9648994b810c6adfbda5fae595160fe10eb251997735e62a960942d01960a8d",
+      "csv_sha256": "dff0a02bb4847bf5523ac4bbfdd685c40be69a338e1ba76e3bd9561bc0606a8b",
+      "period": "FH"
+    },
+    {
+      "id": "strict-0050-FQ-1D-300",
+      "source": "strict",
+      "ticker": "TWSE:0050",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (625).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-0050-fq-1d-300.csv.gz",
+      "packed_sha256": "f9648994b810c6adfbda5fae595160fe10eb251997735e62a960942d01960a8d",
+      "csv_sha256": "dff0a02bb4847bf5523ac4bbfdd685c40be69a338e1ba76e3bd9561bc0606a8b",
+      "period": "FQ"
+    },
+    {
+      "id": "strict-2317-FQ-1D-300",
+      "source": "strict",
+      "ticker": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (626).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-2317-fq-1d-300.csv.gz",
+      "packed_sha256": "703227049c3f19f3890e93ba454e5d69871fc0a84516b769b308d70818e2d6dd",
+      "csv_sha256": "58547472d87d248a3c7a9022f208c258d8b174db36706f04d783eabefd6ae851",
+      "period": "FQ"
+    },
+    {
+      "id": "strict-6488-FQ-1D-300",
+      "source": "strict",
+      "ticker": "TPEX:6488",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (627).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-6488-fq-1d-300.csv.gz",
+      "packed_sha256": "1d2a7aed8b91914bb13911f2499af76e1cebb7753ac266976a6f7c273002829b",
+      "csv_sha256": "4cb32b81bcdca68ad530ce7c55cb88bbe110e304cc04e100666fd9ca00b22b40",
+      "period": "FQ"
+    },
+    {
+      "id": "strict-6488-FH-1D-300",
+      "source": "strict",
+      "ticker": "TPEX:6488",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "exported": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (628).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-strict-6488-fh-1d-300.csv.gz",
+      "packed_sha256": "a34bbed77818830d1118cd8022a9094022210bd27cdbf479ffb8583bfa3be864",
+      "csv_sha256": "6b2cde4172a9c6366deecaee58bd2abaa2b428cb1d8f87dea2f93768e952edc3",
+      "period": "FH"
+    },
+    {
+      "id": "invalid-2330-EQUITY_TO_ASSET-1D-13",
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (629).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-invalid-2330-equity_to_asset-1d-13.csv.gz",
+      "packed_sha256": "208407cc4707f94b9a14d252e222b2bff267403d4e8d830d7de928c12e06c256",
+      "csv_sha256": "0cbbb90f420df45fa6e8b9674c4002f2583e7aff4e6a34cc105f082a0a44d9a5",
+      "metric": "EQUITY_TO_ASSET"
+    },
+    {
+      "id": "invalid-2330-QUICK_RATIO-1D-13",
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (630).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-invalid-2330-quick_ratio-1d-13.csv.gz",
+      "packed_sha256": "208407cc4707f94b9a14d252e222b2bff267403d4e8d830d7de928c12e06c256",
+      "csv_sha256": "0cbbb90f420df45fa6e8b9674c4002f2583e7aff4e6a34cc105f082a0a44d9a5",
+      "metric": "QUICK_RATIO"
+    },
+    {
+      "id": "invalid-2330-CURRENT_RATIO-1D-13",
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "exported": 300,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "original": "TWSE_DLY_2330, 1D (631).csv",
+      "file": "pine-tv-taiwan-balance-ratios-20261128-invalid-2330-current_ratio-1d-13.csv.gz",
+      "packed_sha256": "208407cc4707f94b9a14d252e222b2bff267403d4e8d830d7de928c12e06c256",
+      "csv_sha256": "0cbbb90f420df45fa6e8b9674c4002f2583e7aff4e6a34cc105f082a0a44d9a5",
+      "metric": "CURRENT_RATIO"
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "strict",
+      "ticker": "TWSE:2330",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "message": "Symbol resolve error: FUND:TWSE;2330;CURRENT_RATIO_TTM"
+    },
+    {
+      "source": "strict",
+      "ticker": "TPEX:6488",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "message": "Symbol resolve error: FUND:TPEX;6488;QUICK_RATIO_TTM"
+    },
+    {
+      "source": "strict",
+      "ticker": "TWSE:0050",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "message": "Symbol resolve error: FUND:TWSE;0050;CURRENT_RATIO_TTM"
+    },
+    {
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "metric": "CURRENT_RATIO",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "message": "Symbol resolve error: FUND:TWSE;2330;CURRENT_RATIO_TTM"
+    },
+    {
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "metric": "QUICK_RATIO",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "message": "Symbol resolve error: FUND:TWSE;2330;QUICK_RATIO_TTM"
+    },
+    {
+      "source": "invalid",
+      "ticker": "TWSE:2330",
+      "metric": "EQUITY_TO_ASSET",
+      "period": "TTM",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "message": "Symbol resolve error: FUND:TWSE;2330;EQUITY_TO_ASSET_TTM"
+    }
+  ],
+  "columns": {
+    "ratios": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "CURRENT_RATIO FQ off",
+      "CURRENT_RATIO FQ on",
+      "QUICK_RATIO FQ off",
+      "QUICK_RATIO FQ on",
+      "EQUITY_TO_ASSET FQ off",
+      "EQUITY_TO_ASSET FQ on",
+      "TOTAL_CURRENT_ASSETS FQ off",
+      "TOTAL_CURRENT_LIABILITIES FQ off",
+      "TOTAL_INVENTORY FQ off",
+      "TOTAL_ASSETS FQ off",
+      "TOTAL_EQUITY FQ off",
+      "MINORITY_INTEREST FQ off",
+      "CURRENT_RATIO FH off",
+      "CURRENT_RATIO FH on",
+      "QUICK_RATIO FH off",
+      "QUICK_RATIO FH on",
+      "EQUITY_TO_ASSET FH off",
+      "EQUITY_TO_ASSET FH on",
+      "TOTAL_CURRENT_ASSETS FH off",
+      "TOTAL_CURRENT_LIABILITIES FH off",
+      "TOTAL_INVENTORY FH off",
+      "TOTAL_ASSETS FH off",
+      "TOTAL_EQUITY FH off",
+      "MINORITY_INTEREST FH off",
+      "CURRENT_RATIO FY off",
+      "CURRENT_RATIO FY on",
+      "QUICK_RATIO FY off",
+      "QUICK_RATIO FY on",
+      "EQUITY_TO_ASSET FY off",
+      "EQUITY_TO_ASSET FY on",
+      "TOTAL_CURRENT_ASSETS FY off",
+      "TOTAL_CURRENT_LIABILITIES FY off",
+      "TOTAL_INVENTORY FY off",
+      "TOTAL_ASSETS FY off",
+      "TOTAL_EQUITY FY off",
+      "MINORITY_INTEREST FY off"
+    ],
+    "strict": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "CURRENT_RATIO off",
+      "CURRENT_RATIO on",
+      "QUICK_RATIO off",
+      "QUICK_RATIO on",
+      "EQUITY_TO_ASSET off",
+      "EQUITY_TO_ASSET on"
+    ],
+    "invalid": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "Invalid period"
+    ]
+  },
+  "supportingSources": [
+    {
+      "file": "internal/httpapi/pine_events.go",
+      "sha256_lf": "78f47e4090cea91ed583f6e496ed6b426535025fa36a9c63239130931cb75234"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_ratios.go",
+      "sha256_lf": "bb8b2efa42e9ba4434220da7a8951a7ea55a76ca8979d0cc920239341fa21b37"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_sheet.go",
+      "sha256_lf": "e4aaeb2985f56f4a043109e4f8337e856346c8bf4a6f32e20c800eed93b79481"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_components.go",
+      "sha256_lf": "f715af3278d84520a1c1262eb41b6cbf2336d78442f2797072b094e8b99658a7"
+    },
+    {
+      "file": "internal/httpapi/pine_tsmc_filings.json",
+      "sha256_lf": "0ea73aeba56d4bc2e60aa9d042b98b8a60208039b3dbeea981a7f0817037a137"
+    },
+    {
+      "file": "internal/httpapi/pine_mops_financial_filings.json",
+      "sha256_lf": "6b62949d7e33ae5ac4a52c02749b134baa6189659e7c59fd55a1a8f2e3fbcfe7"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_sheet_filings.json",
+      "sha256_lf": "f8755c8e5ab2bf448724fdd5d02268435218d853dad82b16861789412f6189b9"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_components.json",
+      "sha256_lf": "237825159e77d2d8ea0ceda53fe94f9b2669ce177821563ff614685a0f53911c"
+    }
+  ],
+  "api": {
+    "before": {
+      "file": "pine-site-taiwan-balance-ratios-20261128-before.json.gz",
+      "sha256": "ff7d4dbba52d424e5cbf20dd4f26ee8d286af55027f30adc8db8a3100587f1ff",
+      "response_sha256": "5456f5ecd676bd74d4e5faf4b972f1cba0b400d1028ae4055a521815538561d3"
+    },
+    "after": {
+      "file": "pine-site-taiwan-financial-precision-20261128-api.json.gz",
+      "sha256": "01cc8552f78ab69b253e4c2363a9d5db7fa96abb09f7755dfdcef6945a077b18",
+      "response_sha256": "538209ce0a4b7df385e3bdd20db226e067292007595cd0d12162d2fb127e37ba"
+    }
+  }
+}

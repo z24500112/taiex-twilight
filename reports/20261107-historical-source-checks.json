@@ -1,0 +1,442 @@
+{
+    "now": "2026-11-07T16:43:38.376994+08:00",
+    "jobs": [
+        {
+            "id": 3425,
+            "done": 13,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 13,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "history-audit-probe-20261107",
+                "symbols": [
+                ]
+            },
+            "report": [
+                {
+                    "rows": 292,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBrokerDailyConcentration"
+                },
+                {
+                    "rows": 0,
+                    "items": 1,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockGovernmentBankBuySell"
+                },
+                {
+                    "rows": 523,
+                    "items": 3,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+                },
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarketValueWeight"
+                },
+                {
+                    "rows": 754,
+                    "items": 3,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockPrice"
+                },
+                {
+                    "rows": 4,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockShareholding"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告"
+        },
+        {
+            "id": 3426,
+            "done": 9,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 9,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-09-30",
+                "purpose": "history-period-boundary-20261107",
+                "symbols": [
+                ]
+            },
+            "report": [
+                {
+                    "rows": 146447,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBalanceSheet"
+                },
+                {
+                    "rows": 46672,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockCashFlowsStatement"
+                },
+                {
+                    "rows": 27822,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockFinancialStatements"
+                },
+                {
+                    "rows": 69955,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 70869,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMonthPrice"
+                },
+                {
+                    "rows": 3964,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMonthRevenue"
+                },
+                {
+                    "rows": 37560,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockWeekPrice"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告"
+        },
+        {
+            "id": 3427,
+            "done": 53,
+            "kind": "official",
+            "state": "running",
+            "total": 591,
+            "failed": 0,
+            "params": {
+                "end": "2023-12-29",
+                "start": "2021-08-02",
+                "market": "psb",
+                "purpose": "history-psb-repair-20261107"
+            },
+            "report": {
+            },
+            "message": "官方戰略新板價量與股數 · 2021-10-18"
+        },
+        {
+            "id": 3428,
+            "done": 5,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 5,
+            "failed": 0,
+            "params": {
+                "end": "2023-06-05",
+                "audit": "history-broker-probe-20261107",
+                "start": "2022-01-03",
+                "purpose": "main-window",
+                "symbols": [
+                    "1234",
+                    "00679B",
+                    "1440"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 2603,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockTradingDailyReport"
+                },
+                {
+                    "rows": 0,
+                    "items": 3,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockTradingDailyReport"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告"
+        }
+    ],
+    "items": [
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "6912",
+            "dataset": "TaiwanStockPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-01-02",
+            "row_count": 1,
+            "start_date": "2022-10-19"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "7607",
+            "dataset": "TaiwanStockPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-01-02",
+            "row_count": 1,
+            "start_date": "2023-05-25"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "1435",
+            "dataset": "TaiwanStockPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2026-11-06",
+            "row_count": 752,
+            "start_date": "2022-08-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "6236",
+            "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2026-11-06",
+            "row_count": 80,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "2321",
+            "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2026-11-06",
+            "row_count": 300,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "3168",
+            "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-03-26",
+            "row_count": 143,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "3168",
+            "dataset": "TaiwanStockShareholding",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-03-26",
+            "row_count": 2,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "2941",
+            "dataset": "TaiwanStockShareholding",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-03-20",
+            "row_count": 2,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "00679B",
+            "dataset": "TaiwanStockBrokerDailyConcentration",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2023-06-26",
+            "row_count": 1,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3425,
+            "symbol": "00721B",
+            "dataset": "TaiwanStockBrokerDailyConcentration",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2024-10-09",
+            "row_count": 291,
+            "start_date": "2021-11-08"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3425,
+            "symbol": "",
+            "dataset": "TaiwanStockGovernmentBankBuySell",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2023-01-11",
+            "row_count": 0,
+            "start_date": "2023-01-11"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3425,
+            "symbol": "",
+            "dataset": "TaiwanStockMarketValueWeight",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2026-09-09",
+            "row_count": 0,
+            "start_date": "2026-09-09"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3425,
+            "symbol": "",
+            "dataset": "TaiwanStockMarketValueWeight",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2024-11-01",
+            "row_count": 0,
+            "start_date": "2024-11-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockMonthRevenue",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-10-01",
+            "row_count": 1979,
+            "start_date": "2021-10-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockMonthRevenue",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-11-01",
+            "row_count": 1985,
+            "start_date": "2021-11-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockMonthPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-10-01",
+            "row_count": 34646,
+            "start_date": "2021-10-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockMonthPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-11-01",
+            "row_count": 36223,
+            "start_date": "2021-11-01"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockFinancialStatements",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-09-30",
+            "row_count": 27822,
+            "start_date": "2021-09-30"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockBalanceSheet",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-09-30",
+            "row_count": 146447,
+            "start_date": "2021-09-30"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockCashFlowsStatement",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2021-09-30",
+            "row_count": 46672,
+            "start_date": "2021-09-30"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockHoldingSharesPer",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2026-11-06",
+            "row_count": 69955,
+            "start_date": "2026-11-06"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3426,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2026-11-02",
+            "row_count": 37560,
+            "start_date": "2026-11-02"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3428,
+            "symbol": "1234",
+            "dataset": "TaiwanStockTradingDailyReport",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2022-01-03",
+            "row_count": 0,
+            "start_date": "2022-01-03"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3428,
+            "symbol": "1234",
+            "dataset": "TaiwanStockTradingDailyReport",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2022-01-04",
+            "row_count": 111,
+            "start_date": "2022-01-04"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3428,
+            "symbol": "00679B",
+            "dataset": "TaiwanStockTradingDailyReport",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2022-01-03",
+            "row_count": 0,
+            "start_date": "2022-01-03"
+        },
+        {
+            "state": "fetched",
+            "job_id": 3428,
+            "symbol": "00679B",
+            "dataset": "TaiwanStockTradingDailyReport",
+            "message": "FinMind 原始欄位已保存；請依各資料集單位查看",
+            "end_date": "2023-06-26",
+            "row_count": 2492,
+            "start_date": "2023-06-26"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3428,
+            "symbol": "1440",
+            "dataset": "TaiwanStockTradingDailyReport",
+            "message": "來源未回傳資料，保留缺口",
+            "end_date": "2023-06-05",
+            "row_count": 0,
+            "start_date": "2023-06-05"
+        }
+    ]
+}

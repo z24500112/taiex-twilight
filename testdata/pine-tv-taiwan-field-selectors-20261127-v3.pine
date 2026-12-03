@@ -1,0 +1,8 @@
+//@version=3
+study("Taiwan stock field selectors v3", overlay=true)
+plot(volume, title="Shares")
+plot(close + 0, title="session.regular/" + session.regular)
+plot(close + 1, title="session.extended/" + session.extended)
+plot(close + 2, title="adjustment.none/" + adjustment.none)
+plot(close + 3, title="adjustment.splits/" + adjustment.splits)
+plot(close + 4, title="adjustment.dividends/" + adjustment.dividends)

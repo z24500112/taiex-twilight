@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 strict price to book", precision=8, calc_bars_count=300)
+plot(bar_index, "SB index")
+plot(time, "SB time")
+plot(time_close, "SB end")
+plot(volume, "SB volume")
+book = request.financial(syminfo.tickerid, "BOOK_VALUE_PER_SHARE", "FQ")
+common = request.financial(syminfo.tickerid, "COMMON_EQUITY_TOTAL", "FQ")
+plot(book, "SB book")
+plot(common, "SB common")
+plot(close / book, "SB price book")

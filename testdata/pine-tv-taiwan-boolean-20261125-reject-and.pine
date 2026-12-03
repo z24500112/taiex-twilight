@@ -1,0 +1,3 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject And")
+plot((close and close > open) ? 1 : 0)

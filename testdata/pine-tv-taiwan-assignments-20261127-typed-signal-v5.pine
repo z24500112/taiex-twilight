@@ -1,0 +1,11 @@
+//@version=5
+indicator("TW typed signal 5", precision=10)
+string signal = "TW:"
+signal += close > open ? "up" : close < open ? "down" : "flat"
+string copy = signal
+copy += "/2330"
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(signal == "TW:up" ? 1 : signal == "TW:down" ? -1 : signal == "TW:flat" ? 0 : 9, "Direction")
+plot(copy == signal + "/2330" ? 1 : 0, "Copy")
+plot(signal == copy ? 1 : 0, "Alias")

@@ -1,0 +1,11 @@
+//@version=6
+indicator("Pine TW Guarded Synthetic Symbol 6", overlay=true, dynamic_requests=true)
+sourceID = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.none)
+targetID = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.splits)
+invalidID = ticker.inherit(ticker.heikinashi(sourceID), targetID)
+var float price = na
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2026, 11, 9, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+    log.info("TID~before~" + str.tostring(time) + "~" + invalidID)
+    price := request.security(invalidID, "1W", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+    log.info("TID~after~" + str.tostring(time) + "~" + str.tostring(price))
+plot(price, "Requested close", display=display.none)

@@ -1,0 +1,27 @@
+//@version=5
+indicator("Pine Taiwan Nested Args 5 dynamic", precision=10, dynamic_requests=true)
+chooseSymbol() => timeframe.isdaily ? "TPEX:6488" : "TWSE_DLY:2330"
+chooseFrame() => timeframe.isdaily ? "M" : "D"
+getSymbol() => syminfo.tickerid
+getFrame() => timeframe.period
+fromPick() => request.security(chooseSymbol(), chooseFrame(), close)
+relay(s, t) => request.security(s, t, close)
+root = request.security(chooseSymbol(), chooseFrame(), close)
+rotatingSymbol() => month % 2 == 0 ? "TPEX:6488" : "TWSE_DLY:2330"
+rotatingFrame() => month % 2 == 0 ? "D" : "M"
+plot(time, "AT")
+plot(open, "AO")
+plot(high, "AH")
+plot(low, "AL")
+plot(close, "AC")
+plot(request.security("TPEX:6488", "M", close), "AM")
+plot(root, "AR")
+plot(request.security("TPEX:6488", "M", request.security(chooseSymbol(), chooseFrame(), close)), "AI")
+plot(request.security("TPEX:6488", "M", fromPick()), "AF")
+plot(request.security("TPEX:6488", "M", relay(chooseSymbol(), chooseFrame())), "AP")
+plot(request.security("TPEX:6488", "M", root), "AB")
+plot(request.security("TPEX:6488", "M", root[1]), "AY")
+plot(request.security("TPEX:6488", "M", request.security("TWSE_DLY:2330", chooseFrame(), close[1])), "AW")
+plot(request.security("TPEX:6488", "M", request.security(getSymbol(), getFrame(), close)), "AX")
+plot(request.security("TPEX:6488", "M", request.security(rotatingSymbol(), rotatingFrame(), close)), "AS")
+plot(request.security(rotatingSymbol(), rotatingFrame(), close), "AD")

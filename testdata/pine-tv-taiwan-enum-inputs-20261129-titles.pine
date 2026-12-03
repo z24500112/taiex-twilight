@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW v6 duplicate price title")
+enum PriceField
+    opening = "Market price"
+    closing = "Market price"
+PriceField basis = input.enum(PriceField.closing, "Field")
+plot(basis == PriceField.opening ? open : close)

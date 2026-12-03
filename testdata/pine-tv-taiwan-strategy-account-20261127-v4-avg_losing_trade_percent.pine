@@ -1,0 +1,3 @@
+//@version=4
+strategy("TW strategy fields v4")
+plot(strategy.avg_losing_trade_percent, "Field 1")

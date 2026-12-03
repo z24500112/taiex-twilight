@@ -1,0 +1,25 @@
+//@version=5
+indicator(
+  "Pine Taiwan Wrapped 5",
+  overlay=false)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+active = time >= timestamp("Asia/Taipei", 2026, 11, 6, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 21, 0, 0)
+changes(
+  float src,
+  int lag) =>
+    float prior = src[
+      lag]
+    [
+      src - prior,
+      prior]
+[
+  change,
+  previous] = changes(close, 3)
+var array<int> periods = array.from(1, 2, 3)
+float average = (
+  high + low + close) / periods.size()
+if active
+    log.info("SLQ~" + quote(time, time_close, open, high, low, close, volume))
+    log.info("SLV~" + n(time) + "~|"+n(change)+"/"+n(previous)+"/"+n(average)+"|")
+plot(change, "Delta")

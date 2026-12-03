@@ -1,0 +1,586 @@
+{
+  "chart": "TradingView Supercharts",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "adjustment": "splits, dividends off",
+  "precision": 2,
+  "method": "Pine Editor and chart data CSV using UTC UNIX timestamps",
+  "inputRange": [
+    "2025-01-06",
+    "2026-11-20"
+  ],
+  "halts": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d"
+  },
+  "stock": {
+    "file": "pine-site-taiwan-corporate-calendar-20261124.json.gz",
+    "sha256": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "programs": {
+    "history-v4": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v4.pine",
+      "sha256": "8f35eaf1d61df25cb22d343d87a715fd9112a54422040ddc75f02e6514df485c",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "history-v2": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v2.pine",
+      "sha256": "dc6bd5fd9e8bb39111a153022c7a2f898c6adbeae8ad7878080359e1083a1d61",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "history-v1": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v1.pine",
+      "sha256": "81939d1f21fed6e2ab81be74e922e89d97bcc9d1cf9fe44f3b7c8910a6fb6f1c",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "history-v6": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v6.pine",
+      "sha256": "0e5aeca0a31c45a43f63288fb55e8fc491e1e8c849dc2521b0c323e50b28eeb9",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "history-v3": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v3.pine",
+      "sha256": "d3687bc2aa7402e343cfe87b14b878d3b49defddce357db476bbf3220f216958",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "history-v5": {
+      "file": "pine-tv-taiwan-function-history-20261126-history-v5.pine",
+      "sha256": "b93a519c09276e6eedfd0d6d4996bcf91be761f302040afcd20c887bfb59c20e",
+      "columns": [
+        "HXClose",
+        "HXBound",
+        "HXExpr",
+        "HXNested",
+        "HXNestedExpr",
+        "HXInnerGuard",
+        "HXLocal",
+        "HXExternal",
+        "HXChart",
+        "HXDynamic",
+        "HXMeanClose",
+        "HXMeanExpr"
+      ]
+    },
+    "loop-v6": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v6.pine",
+      "sha256": "e6375be281c4a979a776921bd1c59bef7a0265d87ae096ddc7807b8969b962ed",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "loop-v4": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v4.pine",
+      "sha256": "725c890bbb598c44127f37f99a89ca7ed322415bcd63c3d6a7e6ddf8b9a8fbbc",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "loop-v5": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v5.pine",
+      "sha256": "e8e149bc92b7bb41d01442f6afec01f1830bccda4d2bc353d4883db71aa06186",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "loop-v3": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v3.pine",
+      "sha256": "d1ae2e5873ab8eada77ea75f47740e30e4c434016307647c7266a0e300b4ac61",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "loop-v2": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v2.pine",
+      "sha256": "11778d5edad2834e03775a41882288a20912bb6cf4d44c36f0517a642cc1fd52",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "offsets-v2": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v2.pine",
+      "sha256": "422444296a6b3f73ff75ba19bd6791156b869abbc51f699bf0782feab518ee10",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter",
+        "HEIfArg",
+        "HEIfLocal",
+        "HEIfOuter"
+      ]
+    },
+    "offsets-v4": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v4.pine",
+      "sha256": "b1557f23835d84980c6e8cc265442147076d81bd7aaccaa13e5c26d6d0ae3bf3",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter",
+        "HEIfArg",
+        "HEIfLocal",
+        "HEIfOuter"
+      ]
+    },
+    "offsets-v6": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v6.pine",
+      "sha256": "4e185649235f9a0be027806ca63250b3a935f2bd0dab5cfd2446ec9d5e89b42c",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter",
+        "HEIfArg",
+        "HEIfLocal",
+        "HEIfOuter"
+      ]
+    },
+    "offsets-v1": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v1.pine",
+      "sha256": "5c601d7fc07b1fe771e4a44371356d112c1c83a15147909622b4a71359ecc3bb",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter"
+      ]
+    },
+    "offsets-v3": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v3.pine",
+      "sha256": "7d5e83542b3a91c8f0937d37df7b788a138bf17ea483d0dc4f0201b044970e4b",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter",
+        "HEIfArg",
+        "HEIfLocal",
+        "HEIfOuter"
+      ]
+    },
+    "offsets-v5": {
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v5.pine",
+      "sha256": "689de3738e7ca368e2000991e484b21c7411b7f8b6d705842602dd65736ee2fb",
+      "columns": [
+        "HEArg2",
+        "HELocal2",
+        "HEOuter2",
+        "HEOuterN",
+        "HEOuterGuard",
+        "HENestedOuter",
+        "HEIfArg",
+        "HEIfLocal",
+        "HEIfOuter"
+      ]
+    },
+    "loop-v1": {
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v1.pine",
+      "sha256": "1ee60a239fe12b6b70108d16b30b6da6d1275c75284236d3433bdc510623c75b",
+      "columns": [
+        "HLFixed",
+        "HLVariable",
+        "HLBranch",
+        "HLGuarded",
+        "HLLocal",
+        "HLDynamic"
+      ]
+    },
+    "syntax-v1": {
+      "file": "pine-tv-taiwan-function-history-20261126-syntax-v1.pine",
+      "sha256": "54d0c7e9217dcc82143d29b4232516bab768873e5793605ef3d79f5f4b9e45d8",
+      "columns": [
+        "HLSyntax"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "id": "history-v4",
+      "program": "history-v4",
+      "group": "history",
+      "version": 4,
+      "editorFNV": "eba47a97",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v4.csv.gz",
+      "sha256": "48301008ec9f83da7b0c61b23d91ab1060653433632d0e5edebbaf4cf879f739",
+      "csv_sha256": "679bbb1c7ff7be22e882edee359d7dd689ede34d494329ede0b9b0c6dac931ec",
+      "exportName": "TWSE_DLY_2330, 1D (201).csv",
+      "observedAt": "2026-11-25T18:25:20.556Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "history-v2",
+      "program": "history-v2",
+      "group": "history",
+      "version": 2,
+      "editorFNV": "009e3913",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v2.csv.gz",
+      "sha256": "9e53abbd11f19bae2c7ac7b005d207bc32bde660c12de7a70f9f8411a24e6d4c",
+      "csv_sha256": "70cc2118fd366a6a605f114d6cb80aa96dfef9ade454e413db5c5e70a42ca566",
+      "exportName": "TWSE_DLY_2330, 1D (202).csv",
+      "observedAt": "2026-11-25T18:26:17.003Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "history-v1",
+      "program": "history-v1",
+      "group": "history",
+      "version": 1,
+      "editorFNV": "8478d165",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v2.csv.gz",
+      "sha256": "9e53abbd11f19bae2c7ac7b005d207bc32bde660c12de7a70f9f8411a24e6d4c",
+      "csv_sha256": "70cc2118fd366a6a605f114d6cb80aa96dfef9ade454e413db5c5e70a42ca566",
+      "exportName": "TWSE_DLY_2330, 1D (203).csv",
+      "observedAt": "2026-11-25T18:26:28.488Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "history-v6",
+      "program": "history-v6",
+      "group": "history",
+      "version": 6,
+      "editorFNV": "70b1d8f6",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v4.csv.gz",
+      "sha256": "48301008ec9f83da7b0c61b23d91ab1060653433632d0e5edebbaf4cf879f739",
+      "csv_sha256": "679bbb1c7ff7be22e882edee359d7dd689ede34d494329ede0b9b0c6dac931ec",
+      "exportName": "TWSE_DLY_2330, 1D (204).csv",
+      "observedAt": "2026-11-25T18:26:40.644Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "history-v3",
+      "program": "history-v3",
+      "group": "history",
+      "version": 3,
+      "editorFNV": "40b32215",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v2.csv.gz",
+      "sha256": "9e53abbd11f19bae2c7ac7b005d207bc32bde660c12de7a70f9f8411a24e6d4c",
+      "csv_sha256": "70cc2118fd366a6a605f114d6cb80aa96dfef9ade454e413db5c5e70a42ca566",
+      "exportName": "TWSE_DLY_2330, 1D (205).csv",
+      "observedAt": "2026-11-25T18:27:10.306Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "history-v5",
+      "program": "history-v5",
+      "group": "history",
+      "version": 5,
+      "editorFNV": "e91464a4",
+      "file": "pine-tv-taiwan-function-history-20261126-history-v4.csv.gz",
+      "sha256": "48301008ec9f83da7b0c61b23d91ab1060653433632d0e5edebbaf4cf879f739",
+      "csv_sha256": "679bbb1c7ff7be22e882edee359d7dd689ede34d494329ede0b9b0c6dac931ec",
+      "exportName": "TWSE_DLY_2330, 1D (206).csv",
+      "observedAt": "2026-11-25T18:27:22.595Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "loop-v6",
+      "program": "loop-v6",
+      "group": "loop",
+      "version": 6,
+      "editorFNV": "7ccb5b9a",
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v6.csv.gz",
+      "sha256": "d67a915ebea71328d4b2e4daf3f7dfd92cb8d16d0eb9e17e98cc487db3942201",
+      "csv_sha256": "e7f250577f4d26ce1557c71fa88c2d72e43e21d4833a9d93f65879d07e3cd31a",
+      "exportName": "TWSE_DLY_2330, 1D (207).csv",
+      "observedAt": "2026-11-25T18:27:34.952Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "loop-v4",
+      "program": "loop-v4",
+      "group": "loop",
+      "version": 4,
+      "editorFNV": "4d73ac1e",
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v6.csv.gz",
+      "sha256": "d67a915ebea71328d4b2e4daf3f7dfd92cb8d16d0eb9e17e98cc487db3942201",
+      "csv_sha256": "e7f250577f4d26ce1557c71fa88c2d72e43e21d4833a9d93f65879d07e3cd31a",
+      "exportName": "TWSE_DLY_2330, 1D (208).csv",
+      "observedAt": "2026-11-25T18:27:52.479Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "loop-v5",
+      "program": "loop-v5",
+      "group": "loop",
+      "version": 5,
+      "editorFNV": "2a5b1132",
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v6.csv.gz",
+      "sha256": "d67a915ebea71328d4b2e4daf3f7dfd92cb8d16d0eb9e17e98cc487db3942201",
+      "csv_sha256": "e7f250577f4d26ce1557c71fa88c2d72e43e21d4833a9d93f65879d07e3cd31a",
+      "exportName": "TWSE_DLY_2330, 1D (209).csv",
+      "observedAt": "2026-11-25T18:28:04.732Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "loop-v3",
+      "program": "loop-v3",
+      "group": "loop",
+      "version": 3,
+      "editorFNV": "2268eb1a",
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v3.csv.gz",
+      "sha256": "9f03d11e018e2c8880f40d6982aa98448428811f4df5930945065533c3c29a4b",
+      "csv_sha256": "9d61dd1a33eccf05f901a8a78bb681659d01928ce40da0483442a11d3189a0b6",
+      "exportName": "TWSE_DLY_2330, 1D (210).csv",
+      "observedAt": "2026-11-25T18:28:16.471Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "loop-v2",
+      "program": "loop-v2",
+      "group": "loop",
+      "version": 2,
+      "editorFNV": "4cbc6aa6",
+      "file": "pine-tv-taiwan-function-history-20261126-loop-v3.csv.gz",
+      "sha256": "9f03d11e018e2c8880f40d6982aa98448428811f4df5930945065533c3c29a4b",
+      "csv_sha256": "9d61dd1a33eccf05f901a8a78bb681659d01928ce40da0483442a11d3189a0b6",
+      "exportName": "TWSE_DLY_2330, 1D (211).csv",
+      "observedAt": "2026-11-25T18:28:34.752Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v2",
+      "program": "offsets-v2",
+      "group": "offsets",
+      "version": 2,
+      "editorFNV": "975221a3",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v2.csv.gz",
+      "sha256": "59b344b341041828c79df899edbdcd0ab3621eef11bd4589da5e9e634aaa71bd",
+      "csv_sha256": "cbeb3ea3fed169f28d108f756855e161ff984f7f9264e073d7834e90c66f3739",
+      "exportName": "TWSE_DLY_2330, 1D (212).csv",
+      "observedAt": "2026-11-25T18:33:25.916Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v4",
+      "program": "offsets-v4",
+      "group": "offsets",
+      "version": 4,
+      "editorFNV": "19beac6f",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v4.csv.gz",
+      "sha256": "519f9584a6083fb7506f2c91a26767f91c73c690b0da96ee243fe3bcd961249b",
+      "csv_sha256": "fc2a3fcade33dab5b78cdf9844cfbacc0320650237f654570c8a64eda68db365",
+      "exportName": "TWSE_DLY_2330, 1D (213).csv",
+      "observedAt": "2026-11-25T18:33:37.919Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v6",
+      "program": "offsets-v6",
+      "group": "offsets",
+      "version": 6,
+      "editorFNV": "dc667ac7",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v4.csv.gz",
+      "sha256": "519f9584a6083fb7506f2c91a26767f91c73c690b0da96ee243fe3bcd961249b",
+      "csv_sha256": "fc2a3fcade33dab5b78cdf9844cfbacc0320650237f654570c8a64eda68db365",
+      "exportName": "TWSE_DLY_2330, 1D (214).csv",
+      "observedAt": "2026-11-25T18:33:49.575Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v1",
+      "program": "offsets-v1",
+      "group": "offsets",
+      "version": 1,
+      "editorFNV": "c4e9013e",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v1.csv.gz",
+      "sha256": "245678e7ae8cf5e10c568dcbf75f2414e5b0a19644fa38bdb2db6ca5ed5fbc67",
+      "csv_sha256": "c45448c79209161752e5d7a513e1bb6229cc20623a89f8f9524602a086f0db2b",
+      "exportName": "TWSE_DLY_2330, 1D (215).csv",
+      "observedAt": "2026-11-25T18:34:04.765Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v3",
+      "program": "offsets-v3",
+      "group": "offsets",
+      "version": 3,
+      "editorFNV": "45f368e9",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v2.csv.gz",
+      "sha256": "59b344b341041828c79df899edbdcd0ab3621eef11bd4589da5e9e634aaa71bd",
+      "csv_sha256": "cbeb3ea3fed169f28d108f756855e161ff984f7f9264e073d7834e90c66f3739",
+      "exportName": "TWSE_DLY_2330, 1D (216).csv",
+      "observedAt": "2026-11-25T18:34:17.005Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "offsets-v5",
+      "program": "offsets-v5",
+      "group": "offsets",
+      "version": 5,
+      "editorFNV": "8d91d271",
+      "file": "pine-tv-taiwan-function-history-20261126-offsets-v4.csv.gz",
+      "sha256": "519f9584a6083fb7506f2c91a26767f91c73c690b0da96ee243fe3bcd961249b",
+      "csv_sha256": "fc2a3fcade33dab5b78cdf9844cfbacc0320650237f654570c8a64eda68db365",
+      "exportName": "TWSE_DLY_2330, 1D (217).csv",
+      "observedAt": "2026-11-25T18:34:29.467Z",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "loop-v1",
+      "program": "loop-v1",
+      "group": "loop",
+      "version": 1,
+      "editorFNV": "5b6d6fb2",
+      "message": "Script could not be translated from: for step = 0 to last",
+      "phase": "compile",
+      "line": 1,
+      "column": 1,
+      "observedAt": "2026-11-25T18:28:46.770Z"
+    },
+    {
+      "id": "syntax-v1",
+      "program": "syntax-v1",
+      "group": "syntax",
+      "version": 1,
+      "editorFNV": "f0b95de2",
+      "message": "Script could not be translated from: for step = 0 to 2",
+      "phase": "compile",
+      "line": 1,
+      "column": 1,
+      "observedAt": "2026-11-25T18:34:47.795Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 timestamp wordUTC", precision=0, calc_bars_count=2)
+var int first = time
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(first, "First chart open")
+plot(timestamp("27 Nov 2026 09:00 UTC"), "Probe wordUTC")

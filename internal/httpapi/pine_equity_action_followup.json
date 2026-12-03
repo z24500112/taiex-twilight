@@ -1,0 +1,13 @@
+{
+  "after": "2026-11-24",
+  "through": "2026-12-02",
+  "symbols": [
+    "TWSE:1529",
+    "TWSE:2881",
+    "TWSE:2882",
+    "TWSE:3311",
+    "TWSE:3321"
+  ],
+  "archive": "pine-official-taiwan-equity-followup-20261202.json.gz",
+  "archive_sha256": "a8f70b89893dfa5f4a1fa257a208a5497ed352edab3cf9400edc2cbfa5b8d722"
+}

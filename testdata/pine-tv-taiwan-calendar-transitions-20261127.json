@@ -1,0 +1,122 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "weeklyReference": {
+    "file": "pine-tv-taiwan-twenty-week-20261127.json",
+    "sha256": "c8ebbd890c7d7f9ed26842fbbc9dd0dbeaf4759a6070c2c59f8d5ea02cb9f04a"
+  },
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-calendar-transitions-20261127-v5.pine",
+      "source_sha256": "0018718a7da0475b915acafcf275d350d228ad726b56cb97079ea13a3e864f2f",
+      "original": "TWSE_DLY_2330, 1D (510).csv",
+      "file": "pine-tv-taiwan-calendar-transitions-20261127-v5.csv.gz",
+      "packed_sha256": "000260796dbd2f89cc3c31e6e9ca82a96495b15a0a22bbb475fe54bcd0d23abb",
+      "csv_sha256": "caaf78a31a9d98181ee2abfbbac3f44cb6f64bc2dce0cd028ccbcf4864cd11aa",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Week start",
+        "Month start",
+        "Quarter start",
+        "Year start",
+        "Requested time",
+        "Requested close",
+        "Requested month start",
+        "Requested quarter start",
+        "Input volume"
+      ],
+      "chartBars": 88,
+      "requestedWeeks": 24
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-calendar-transitions-20261127-v6.pine",
+      "source_sha256": "71d9dfea22126ab48951e4d7690fbd4bcc96048c10a70804c22dad58332a526a",
+      "original": "TWSE_DLY_2330, 1D (509).csv",
+      "file": "pine-tv-taiwan-calendar-transitions-20261127-v6.csv.gz",
+      "packed_sha256": "000260796dbd2f89cc3c31e6e9ca82a96495b15a0a22bbb475fe54bcd0d23abb",
+      "csv_sha256": "caaf78a31a9d98181ee2abfbbac3f44cb6f64bc2dce0cd028ccbcf4864cd11aa",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Week start",
+        "Month start",
+        "Quarter start",
+        "Year start",
+        "Requested time",
+        "Requested close",
+        "Requested month start",
+        "Requested quarter start",
+        "Input volume"
+      ],
+      "chartBars": 88,
+      "requestedWeeks": 24
+    },
+    {
+      "version": 5,
+      "chartBars": 300,
+      "requestedWeeks": 72,
+      "program": "pine-tv-taiwan-calendar-transitions-20261127-annual-v5.pine",
+      "source_sha256": "8b3390ded6c4c841333de0daf98275d9729f27b1342a0732b3b09286b0195adc",
+      "original": "TWSE_DLY_2330, 1D (512).csv",
+      "file": "pine-tv-taiwan-calendar-transitions-20261127-annual-v5.csv.gz",
+      "packed_sha256": "fab3074ab4d9df71c32d506e091ab5dbbf643b95f25a3452de03a918b7670122",
+      "csv_sha256": "2dc097b965dd2e5e8bbf1f409af0bdb968759e68395f7ed1afaf526a797b00a8",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Week start",
+        "Month start",
+        "Quarter start",
+        "Year start",
+        "Requested time",
+        "Requested close",
+        "Requested month start",
+        "Requested quarter start",
+        "Input volume"
+      ]
+    },
+    {
+      "version": 6,
+      "chartBars": 300,
+      "requestedWeeks": 72,
+      "program": "pine-tv-taiwan-calendar-transitions-20261127-annual-v6.pine",
+      "source_sha256": "6ff29818e8a5d26b5e39adb1d226e56d2f1fc29274737e7842a397151a24f69f",
+      "original": "TWSE_DLY_2330, 1D (511).csv",
+      "file": "pine-tv-taiwan-calendar-transitions-20261127-annual-v6.csv.gz",
+      "packed_sha256": "fab3074ab4d9df71c32d506e091ab5dbbf643b95f25a3452de03a918b7670122",
+      "csv_sha256": "2dc097b965dd2e5e8bbf1f409af0bdb968759e68395f7ed1afaf526a797b00a8",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Week start",
+        "Month start",
+        "Quarter start",
+        "Year start",
+        "Requested time",
+        "Requested close",
+        "Requested month start",
+        "Requested quarter start",
+        "Input volume"
+      ]
+    }
+  ]
+}

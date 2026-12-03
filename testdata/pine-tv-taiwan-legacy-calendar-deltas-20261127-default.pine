@@ -1,0 +1,14 @@
+study("TW legacy period changes default", precision=0)
+active = time / 1000 >= 1764550800
+w = active ? time("W") / 1000 : na
+m = active ? time("M") / 1000 : na
+q = active ? time("3M") / 1000 : na
+y = active ? time("12M") / 1000 : na
+plot(change(w), title="Week delta")
+plot(change(m), title="Month delta")
+plot(change(q), title="Quarter delta")
+plot(change(y), title="Year delta")
+plot(change(w, 2), title="Two bar delta")
+plot(security("TWSE:2330", "W", change(m)), title="Weekly month delta")
+plot(security("TWSE:2330", "W", time / 1000), title="Requested week")
+plot(volume, title="Shares")

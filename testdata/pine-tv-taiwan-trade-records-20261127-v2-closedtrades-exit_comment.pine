@@ -1,0 +1,3 @@
+//@version=2
+strategy("TW trade field v2")
+plot(na(strategy.closedtrades.exit_comment(0)) ? 1 : 0)

@@ -1,0 +1,7 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject If")
+int signal = if close
+    1
+else
+    0
+plot(signal)

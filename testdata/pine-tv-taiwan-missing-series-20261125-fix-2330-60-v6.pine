@@ -1,0 +1,61 @@
+//@version=6
+indicator("Pine Taiwan Missing Series 6 2330 60")
+sg(x) => x > 0 ? 1 : x < 0 ? -1 : 0
+ff(x) => fixnan(x)
+i = ta.cum(time >= 1793840400000 ? 1 : 0) - 1
+p = i < 0 ? -1 : i % 13
+d = close - close
+q = p < 0 ? na : p == 1 ? 1.0 / d : p == 3 ? -1.0 / d : p == 4 ? 0.0 / d : p == 8 ? 1.0 / (-d) : p == 9 ? -1.0 / (-d) : p == 2 or p == 7 or p == 10 ? na : p == 5 ? close[1] : p == 6 ? -close : p == 11 ? 0.0 : close
+fixed = fixnan(q)
+skipped = p % 3 != 1 ? fixnan(q) : na
+inside = p % 5 != 1 ? ff(q) : na
+second = ff(p % 5 == 0 ? open : na)
+h = fixnan(q[1])
+scaled = q * 2.0
+plus = q + 0.0
+half = q / 2.0
+absv = math.abs(q)
+clip = math.max(q, -1.0)
+plot(p, "TWF_p")
+plot(nz(q), "TWF_zero")
+plot(nz(q, 173.0), "TWF_alt")
+plot(q, "TWF_q")
+plot(sg(q), "TWF_q_sign")
+plot(na(q) ? 1 : 0, "TWF_q_na")
+plot(fixed, "TWF_fixed")
+plot(sg(fixed), "TWF_fixed_sign")
+plot(na(fixed) ? 1 : 0, "TWF_fixed_na")
+plot(skipped, "TWF_skipped")
+plot(sg(skipped), "TWF_skipped_sign")
+plot(na(skipped) ? 1 : 0, "TWF_skipped_na")
+plot(inside, "TWF_inside")
+plot(sg(inside), "TWF_inside_sign")
+plot(na(inside) ? 1 : 0, "TWF_inside_na")
+plot(second, "TWF_second")
+plot(sg(second), "TWF_second_sign")
+plot(na(second) ? 1 : 0, "TWF_second_na")
+plot(h, "TWF_h")
+plot(sg(h), "TWF_h_sign")
+plot(na(h) ? 1 : 0, "TWF_h_na")
+plot(scaled, "TWF_scaled")
+plot(sg(scaled), "TWF_scaled_sign")
+plot(na(scaled) ? 1 : 0, "TWF_scaled_na")
+plot(plus, "TWF_plus")
+plot(sg(plus), "TWF_plus_sign")
+plot(na(plus) ? 1 : 0, "TWF_plus_na")
+plot(half, "TWF_half")
+plot(sg(half), "TWF_half_sign")
+plot(na(half) ? 1 : 0, "TWF_half_na")
+plot(absv, "TWF_absv")
+plot(sg(absv), "TWF_absv_sign")
+plot(na(absv) ? 1 : 0, "TWF_absv_na")
+plot(clip, "TWF_clip")
+plot(sg(clip), "TWF_clip_sign")
+plot(na(clip) ? 1 : 0, "TWF_clip_na")
+plot(fixed[1], "TWF_prior")
+plot(sg(fixed[1]), "TWF_prior_sign")
+plot(na(fixed[1]) ? 1 : 0, "TWF_prior_na")
+plot(q[1], "TWF_srcprior")
+plot(sg(q[1]), "TWF_srcprior_sign")
+plot(na(q[1]) ? 1 : 0, "TWF_srcprior_na")
+plot(time_close, "TWF_end")

@@ -1,0 +1,57 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/announcement?startDate=2021%2F01%2F01&endDate=2026%2F11%2F07&cate=all&txtKeyword=1294&response=json",
+  "body": {
+    "date": "20210101~20261107",
+    "tables": [
+      {
+        "subtitle": "查詢範圍: 110/01/01~115/11/07",
+        "fields": [
+          "項次",
+          "資料日期",
+          "發文字號",
+          "主旨",
+          "詳細資料"
+        ],
+        "data": [
+          [
+            1,
+            "114/09/19",
+            "證櫃交字第11403023671號",
+            "公告上櫃股票漢田生技（證券代號：1294）自114年9月22日起得為融資融券交易。",
+            "./announce/detail.html?content_file=MTE0MDMwMjM2NzEuaHRtbA%3D%3D&docId=MTE0MDMwMjM2NzE%3D"
+          ],
+          [
+            2,
+            "114/03/21",
+            "證櫃債字第11400012941號",
+            "公告「台北富邦商業銀行股份有限公司114年度第2期無擔保主順位金融債券」計面額新台幣35.9億元整，訂於114年3月24日起在證券商營業處所...",
+            "./announce/detail.html?content_file=MTE0MDAwMTI5NDEuaHRtbA%3D%3D&docId=MTE0MDAwMTI5NDE%3D"
+          ],
+          [
+            3,
+            "113/04/08",
+            "證櫃審字第11301005991號",
+            "辦理漢田生技股份有限公司（股票代號：1294）申請股票上櫃案之意見徵詢作業。",
+            "./announce/detail.html?content_file=MTEzMDEwMDU5OTEuaHRtbA%3D%3D&docId=MTEzMDEwMDU5OTE%3D"
+          ],
+          [
+            4,
+            "112/12/27",
+            "證櫃債字第1120400773號",
+            "聯合骨科器材股份有限公司國內第四次無擔保轉換公司債(債券簡稱：聯合四；代號：41294)因發行公司行使贖回權，訂於113年2月19日終止櫃檯...",
+            "./announce/detail.html?content_file=MTEyMDQwMDc3My5odG1s&docId=MTEyMDQwMDc3Mw%3D%3D"
+          ],
+          [
+            5,
+            "112/01/16",
+            "證櫃審字第11200002011號",
+            "公告漢田生技股份有限公司（證券代號：1294）股務事項自112年3月1日起，由原委託凱基證券股份有限公司代理改為委託中國信託商業銀行股份有限...",
+            "./announce/detail.html?content_file=MTEyMDAwMDIwMTEuaHRtbA%3D%3D&docId=MTEyMDAwMDIwMTE%3D"
+          ]
+        ],
+        "totalCount": 5
+      }
+    ],
+    "stat": "ok"
+  }
+}

@@ -1,0 +1,3 @@
+//@version=3
+study("TW cmo call 3")
+plot(cmo(close, 5))

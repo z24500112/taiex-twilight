@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 incompatible price choices")
+enum PriceField
+    closing = "Closing price"
+enum OrderField
+    closing = "Closing price"
+PriceField field = input.enum(PriceField.closing, "Field")
+plot(field == OrderField.closing ? close : open)

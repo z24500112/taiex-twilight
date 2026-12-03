@@ -1,0 +1,3648 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-zigzag-periods-20261126.json",
+  "inputs": {
+    "native": "c63d65f68ca4ea663d026ab1f42254d491117feaf54f428cfc5ddbe0cd5fa94b",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "periods": "0192a12f551c6afa375a192db4c7fec3079497b900642af97e6d0645df280cff",
+    "library": "21f16843d632bc0642a959e6e703780596e7f0ca2ce70f8f9e739d5f6f7c0d92"
+  },
+  "symbol": "TWSE_DLY:2330",
+  "totals": {
+    "runs": 16,
+    "bars": 1598,
+    "values": 30040,
+    "differences": 0,
+    "inputDifferences": 0,
+    "pivots": 234,
+    "geometry": 1904,
+    "geometryDifferences": 0,
+    "labels": 234,
+    "labelDifferences": 0
+  },
+  "cases": [
+    {
+      "version": 5,
+      "timeframe": "30",
+      "period": "30",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "997bef3963fb0631bc04161c00768c460354b27623a2b81a880158248d2f88ce",
+      "first": 1794447000000,
+      "activeFirst": 1794457800000,
+      "last": 1795136400000,
+      "siteBars": 54,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 960,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1794535200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 8,
+        "labels": 8,
+        "geometry": {
+          "compared": 66,
+          "differences": []
+        },
+        "text": {
+          "compared": 8,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1",
+      "period": "1",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "7f77455615499ad9310572124ff6bafa477d7bd89c1873d7f27ff0907938e26b",
+      "first": 1794533580000,
+      "activeFirst": 1794533940000,
+      "last": 1794543480000,
+      "siteBars": 166,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 3200,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794534060000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 4,
+        "labels": 4,
+        "geometry": {
+          "compared": 34,
+          "differences": []
+        },
+        "text": {
+          "compared": 4,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "5",
+      "period": "5",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "ddc967613ff2996b67464e770becac0f546d2958e10e7c9968a35a07efe960fd",
+      "first": 1794793200000,
+      "activeFirst": 1794795000000,
+      "last": 1794882300000,
+      "siteBars": 63,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1140,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794795600000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 7,
+        "labels": 7,
+        "geometry": {
+          "compared": 58,
+          "differences": []
+        },
+        "text": {
+          "compared": 7,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "10",
+      "period": "10",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "75312ac2c38996e1e9f7b27d5eda861ccc0355d5f74c4e8f02a3103905bc2baf",
+      "first": 1794546000000,
+      "activeFirst": 1794792600000,
+      "last": 1794978000000,
+      "siteBars": 82,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1520,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794793800000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 16,
+        "labels": 16,
+        "geometry": {
+          "compared": 130,
+          "differences": []
+        },
+        "text": {
+          "compared": 16,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "15",
+      "period": "15",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "83d33706b7aec5c46696b15df87870c9516b2d668db327e049cb7b6b84b92871",
+      "first": 1794446100000,
+      "activeFirst": 1794451500000,
+      "last": 1794977100000,
+      "siteBars": 87,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1620,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794453300000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 18,
+        "labels": 18,
+        "geometry": {
+          "compared": 146,
+          "differences": []
+        },
+        "text": {
+          "compared": 18,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "period": "60",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "5d1c22e34a8522f0f1c97ebb5eb0fa45aa0b3beb3dbca00ec6aada8396774309",
+      "first": 1794448800000,
+      "activeFirst": 1794538800000,
+      "last": 1795064400000,
+      "siteBars": 29,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 460,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794546000000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 5,
+        "labels": 5,
+        "geometry": {
+          "compared": 42,
+          "differences": []
+        },
+        "text": {
+          "compared": 5,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1W",
+      "period": "W",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "ea13cdee28ca028b27f1004721d02e49260311e063891c6352440e5285b601bf",
+      "first": 1636333200000,
+      "activeFirst": 1639962000000,
+      "last": 1794790800000,
+      "siteBars": 259,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 5060,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1644195600000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 46,
+        "labels": 46,
+        "geometry": {
+          "compared": 370,
+          "differences": []
+        },
+        "text": {
+          "compared": 46,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1M",
+      "period": "M",
+      "source_sha256": "e2dee4aef6bb99e6d2705904ffa9ab3a2f73fbb97978816057945b574319eb2b",
+      "csv_sha256": "6fd59422538d8d00257217d0ca4b2fe26c24f29e5b184412e797844ce5a21bb8",
+      "first": 1638320400000,
+      "activeFirst": 1654045200000,
+      "last": 1790816400000,
+      "siteBars": 59,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1060,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1659315600000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 13,
+        "labels": 13,
+        "geometry": {
+          "compared": 106,
+          "differences": []
+        },
+        "text": {
+          "compared": 13,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "30",
+      "period": "30",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "997bef3963fb0631bc04161c00768c460354b27623a2b81a880158248d2f88ce",
+      "first": 1794447000000,
+      "activeFirst": 1794457800000,
+      "last": 1795136400000,
+      "siteBars": 54,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 960,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1794535200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 8,
+        "labels": 8,
+        "geometry": {
+          "compared": 66,
+          "differences": []
+        },
+        "text": {
+          "compared": 8,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1",
+      "period": "1",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "7f77455615499ad9310572124ff6bafa477d7bd89c1873d7f27ff0907938e26b",
+      "first": 1794533580000,
+      "activeFirst": 1794533940000,
+      "last": 1794543480000,
+      "siteBars": 166,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 3200,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794534060000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 160,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794533940000,
+          "lastValid": 1794543480000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 4,
+        "labels": 4,
+        "geometry": {
+          "compared": 34,
+          "differences": []
+        },
+        "text": {
+          "compared": 4,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "5",
+      "period": "5",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "ddc967613ff2996b67464e770becac0f546d2958e10e7c9968a35a07efe960fd",
+      "first": 1794793200000,
+      "activeFirst": 1794795000000,
+      "last": 1794882300000,
+      "siteBars": 63,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1140,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794795600000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 57,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794795000000,
+          "lastValid": 1794882300000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 7,
+        "labels": 7,
+        "geometry": {
+          "compared": 58,
+          "differences": []
+        },
+        "text": {
+          "compared": 7,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "10",
+      "period": "10",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "75312ac2c38996e1e9f7b27d5eda861ccc0355d5f74c4e8f02a3103905bc2baf",
+      "first": 1794546000000,
+      "activeFirst": 1794792600000,
+      "last": 1794978000000,
+      "siteBars": 82,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1520,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794793800000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 76,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794792600000,
+          "lastValid": 1794978000000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 16,
+        "labels": 16,
+        "geometry": {
+          "compared": 130,
+          "differences": []
+        },
+        "text": {
+          "compared": 16,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "15",
+      "period": "15",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "83d33706b7aec5c46696b15df87870c9516b2d668db327e049cb7b6b84b92871",
+      "first": 1794446100000,
+      "activeFirst": 1794451500000,
+      "last": 1794977100000,
+      "siteBars": 87,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1620,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794453300000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 81,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794451500000,
+          "lastValid": 1794977100000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 18,
+        "labels": 18,
+        "geometry": {
+          "compared": 146,
+          "differences": []
+        },
+        "text": {
+          "compared": 18,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "period": "60",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "5d1c22e34a8522f0f1c97ebb5eb0fa45aa0b3beb3dbca00ec6aada8396774309",
+      "first": 1794448800000,
+      "activeFirst": 1794538800000,
+      "last": 1795064400000,
+      "siteBars": 29,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 460,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1794546000000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794538800000,
+          "lastValid": 1795064400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 5,
+        "labels": 5,
+        "geometry": {
+          "compared": 42,
+          "differences": []
+        },
+        "text": {
+          "compared": 5,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1W",
+      "period": "1W",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "6e9d7658c0dda4e184ca67a65335c332cd1054571d7592ef1447de688d9b7aaa",
+      "first": 1636333200000,
+      "activeFirst": 1639962000000,
+      "last": 1794790800000,
+      "siteBars": 259,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 5060,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1644195600000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 253,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1639962000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 46,
+        "labels": 46,
+        "geometry": {
+          "compared": 370,
+          "differences": []
+        },
+        "text": {
+          "compared": 46,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1M",
+      "period": "1M",
+      "source_sha256": "659528e397b20c3b730f81f2a5c7d2ea457276e836e2e151efa58a288f1099a4",
+      "csv_sha256": "5ac8563bd57cb0dd340512977aee64ebd69d48f7b8f1268c8becada0415da149",
+      "first": 1638320400000,
+      "activeFirst": 1654045200000,
+      "last": 1790816400000,
+      "siteBars": 59,
+      "inputs": [],
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ],
+        [
+          "library",
+          "TradingView",
+          "ZigZag",
+          9
+        ]
+      ],
+      "parameters": [
+        {
+          "key": "depth",
+          "title": "Depth",
+          "type": "int",
+          "defval": 4,
+          "min": 2
+        },
+        {
+          "key": "reversal",
+          "title": "Minimum reversal",
+          "type": "float",
+          "defval": 0.65
+        }
+      ],
+      "compared": 1060,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1659315600000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 53,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1654045200000,
+          "lastValid": 1790816400000,
+          "maxError": 0
+        }
+      },
+      "drawing": {
+        "lines": 13,
+        "labels": 13,
+        "geometry": {
+          "compared": 106,
+          "differences": []
+        },
+        "text": {
+          "compared": 13,
+          "differences": []
+        }
+      },
+      "logComparison": {
+        "inputs": 0,
+        "values": 0,
+        "drawings": 0,
+        "text": 0
+      }
+    }
+  ],
+  "passed": true
+}

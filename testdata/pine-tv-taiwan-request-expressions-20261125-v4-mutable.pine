@@ -1,0 +1,5 @@
+//@version=4
+study("Pine Taiwan Request Mutable 4")
+countGreen = 0.0
+countGreen := close > open ? nz(countGreen[1]) + 1 : 0
+plot(security("TPEX:6488", "M", countGreen))

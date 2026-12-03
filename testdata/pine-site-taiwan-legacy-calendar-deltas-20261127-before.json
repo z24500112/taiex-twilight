@@ -1,0 +1,1357 @@
+{
+  "fixture": "pine-tv-taiwan-legacy-calendar-deltas-20261127.json",
+  "fixture_sha256": "fe36f4a7bd35b4ad9e1afcf9ed70b4942f651683475e2c07c4fc2c207b7eb019",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "compareThrough": "2026-11-20",
+  "first": 1756774800000,
+  "last": 1795136400000,
+  "days": 295,
+  "weeks": 64,
+  "firstWeek": 1756083600000,
+  "lastWeek": 1794790800000,
+  "cases": [
+    {
+      "id": "v1",
+      "version": 1,
+      "source_sha256": "3075a5c05d148dd2b826d1f42df6922ff9b99c1275f866c51dbb77ae8525558b",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "excluded": [
+        {
+          "time": 1795395600000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795482000000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795741200000,
+          "reason": "afterSiteCutoff"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "source_sha256": "96cf608efce415529c7460ae550cbeebfd101b38f4949f2b092cc48e10d0990b",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "excluded": [
+        {
+          "time": 1795395600000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795482000000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795741200000,
+          "reason": "afterSiteCutoff"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      }
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "source_sha256": "7763c7aa2710a2cc495bd14ed2772ac862ae42fb124f8bafa847888f5ce592b3",
+      "csv_sha256": "e82ff3e84d9caed7d6a614bf4937554fb86a80da01d1e5a6b9badff79abcc886",
+      "excluded": [
+        {
+          "time": 1795395600000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795482000000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795741200000,
+          "reason": "afterSiteCutoff"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 226,
+            "missing": 69,
+            "firstValid": 1765501200000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765501200000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 375,
+          "differences": 1395
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 226,
+            "missing": 69,
+            "firstValid": 1765501200000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765501200000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 375,
+          "differences": 1395
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "source_sha256": "fa7231fd89d2bd10c5362f42e665c123b15d132895fbb5a2e28ae9bc2550b64f",
+      "csv_sha256": "e82ff3e84d9caed7d6a614bf4937554fb86a80da01d1e5a6b9badff79abcc886",
+      "excluded": [
+        {
+          "time": 1795395600000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795482000000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795741200000,
+          "reason": "afterSiteCutoff"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 226,
+            "missing": 69,
+            "firstValid": 1765501200000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765501200000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 375,
+          "differences": 1395
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 226,
+            "missing": 69,
+            "firstValid": 1765501200000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765501200000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 375,
+          "differences": 1395
+        }
+      }
+    },
+    {
+      "id": "default",
+      "version": 1,
+      "source_sha256": "750c770719a9d6e6498b32b88948866e07e807bfd206dd60a8aa77edbaee8411",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "excluded": [
+        {
+          "time": 1795395600000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795482000000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795654800000,
+          "reason": "weekNotClosedAtSiteCutoff"
+        },
+        {
+          "time": 1795741200000,
+          "reason": "afterSiteCutoff"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Week delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 345600,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Month delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 2592000,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Quarter delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 7862400,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Year delta": {
+            "compared": 295,
+            "differences": 234,
+            "missing": 61,
+            "firstValid": 1764637200000,
+            "lastValid": 1795136400000,
+            "maxError": 31363200,
+            "first": {
+              "time": 1764637200000,
+              "expected": 0,
+              "actual": 86400,
+              "present": true
+            }
+          },
+          "Two bar delta": {
+            "compared": 295,
+            "differences": 233,
+            "missing": 62,
+            "firstValid": 1764723600000,
+            "lastValid": 1795136400000,
+            "maxError": 259200,
+            "first": {
+              "time": 1764723600000,
+              "expected": 0,
+              "actual": 172800,
+              "present": true
+            }
+          },
+          "Weekly month delta": {
+            "compared": 295,
+            "differences": 230,
+            "missing": 65,
+            "firstValid": 1765155600000,
+            "lastValid": 1795136400000,
+            "maxError": 2246400,
+            "first": {
+              "time": 1765155600000,
+              "expected": 0,
+              "actual": 604800,
+              "present": true
+            }
+          },
+          "Requested week": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 295,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2360,
+          "missing": 371,
+          "differences": 1399
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "7636466ba333eebc2b9d856d9440863d0fbbee17291cb2403e2bf01545c2ffa6",
+  "passed": false
+}

@@ -1,0 +1,439 @@
+package research
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+)
+
+type Position struct {
+	Symbol     string  `json:"symbol"`
+	Shares     float64 `json:"shares"`
+	Cost       float64 `json:"cost"`
+	EntryPrice float64 `json:"entry_price"`
+	EntryDate  string  `json:"entry_date"`
+	EntryKey   string  `json:"entry_key"`
+	SignalKey  string  `json:"signal_key"`
+	Days       int     `json:"days"`
+	LastPrice  float64 `json:"last_price"`
+	EntryFee   float64 `json:"entry_fee"`
+	Income     float64 `json:"income"`
+}
+type Order struct {
+	Symbol   string      `json:"symbol"`
+	Sell     bool        `json:"sell"`
+	Signal   string      `json:"signal"`
+	Reason   string      `json:"reason"`
+	Budget   float64     `json:"budget"`
+	Rank     float64     `json:"rank"`
+	Evidence Explanation `json:"evidence"`
+}
+type Receivable struct {
+	Symbol string  `json:"symbol"`
+	Date   string  `json:"date"`
+	Amount float64 `json:"amount"`
+}
+type Portfolio struct {
+	Cash        float64             `json:"cash"`
+	Positions   map[string]Position `json:"positions"`
+	Pending     map[string]Order    `json:"pending"`
+	Receivables []Receivable        `json:"receivables"`
+	Peak        float64             `json:"peak"`
+	Fees        float64             `json:"fees"`
+	Failed      bool                `json:"failed"`
+	Last        string              `json:"last"`
+}
+type Trade struct {
+	Symbol   string      `json:"symbol"`
+	Side     string      `json:"side"`
+	Key      string      `json:"key"`
+	Signal   string      `json:"signal"`
+	Shares   float64     `json:"shares"`
+	Price    float64     `json:"price"`
+	Fee      float64     `json:"fee"`
+	Tax      float64     `json:"tax"`
+	Profit   *float64    `json:"profit"`
+	HeldDays int         `json:"held_days"`
+	Reason   string      `json:"reason"`
+	Evidence Explanation `json:"evidence"`
+}
+type Diagnostic struct {
+	Symbol  string `json:"symbol"`
+	Key     string `json:"key"`
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+type Equity struct {
+	Date      string  `json:"date"`
+	Equity    float64 `json:"equity"`
+	Cash      float64 `json:"cash"`
+	Drawdown  float64 `json:"drawdown"`
+	Positions int     `json:"positions"`
+}
+type Step struct {
+	Equity      Equity       `json:"equity"`
+	Trades      []Trade      `json:"trades"`
+	Diagnostics []Diagnostic `json:"diagnostics"`
+}
+
+func NewPortfolio(d Definition) Portfolio {
+	return Portfolio{Cash: d.InitialCash, Peak: d.InitialCash, Positions: map[string]Position{}, Pending: map[string]Order{}, Receivables: []Receivable{}}
+}
+func (p Portfolio) Equity() float64 {
+	v := p.Cash
+	for _, x := range p.Positions {
+		v += x.Shares * x.LastPrice
+	}
+	for _, x := range p.Receivables {
+		v += x.Amount
+	}
+	return v
+}
+func Tick(price float64, kind string) float64 {
+	if kind == "etf" {
+		if price < 50 {
+			return .01
+		}
+		return .05
+	}
+	switch {
+	case price < 10:
+		return .01
+	case price < 50:
+		return .05
+	case price < 100:
+		return .1
+	case price < 500:
+		return .5
+	case price < 1000:
+		return 1
+	default:
+		return 5
+	}
+}
+func Tax(kind, date string, intraday, eligible bool) (float64, error) {
+	if kind == "equity_etf" && date >= "2017-01-01" && date <= "2026-12-31" {
+		return .001, nil
+	}
+	if kind == "bond_etf" && date >= "2017-01-01" && date <= "2026-12-31" {
+		return 0, nil
+	}
+	if kind == "etf" {
+		return 0, fmt.Errorf("ETF 稅別需有標的分類證據")
+	}
+	if kind != "stock" {
+		return 0, fmt.Errorf("未知證券稅別")
+	}
+	if intraday {
+		if !eligible {
+			return 0, fmt.Errorf("缺當沖資格證據")
+		}
+		if date >= "2017-04-28" && date <= "2027-12-31" {
+			return .0015, nil
+		}
+		return 0, fmt.Errorf("當沖稅率不在已驗證生效期間")
+	}
+	return .003, nil
+}
+func (d Definition) fee(amount float64) float64 {
+	return math.Max(d.MinimumFee, math.Round(amount*d.Commission))
+}
+func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order, step *Step) bool {
+	reject := func(code, msg string) bool {
+		step.Diagnostics = append(step.Diagnostics, Diagnostic{b.Symbol, b.Key, code, msg})
+		return false
+	}
+	if b.Open <= 0 || b.Volume <= 0 || b.Gap || b.Values["suspended"] == true || b.Values["terminated"] == true {
+		return reject("not_tradable", "停牌、無成交或行情不完整")
+	}
+	if !hasMarket(d, b.Market) {
+		return reject("market_ineligible", "此日期的市場不在回測股票池內")
+	}
+	up, uok := num(b.Values["limit_up"])
+	down, dok := num(b.Values["limit_down"])
+	if !uok || !dok {
+		return reject("missing_limits", "缺少當日有效漲跌停價")
+	}
+	if (!o.Sell && up > 0 && b.Open >= up) || (o.Sell && down > 0 && b.Open <= down) {
+		return reject("price_limit", "保守模型：漲停不買進、跌停不賣出")
+	}
+	factor := 1 + d.Slippage
+	if o.Sell {
+		factor = 1 - d.Slippage
+	}
+	price := b.Open * factor
+	tick := Tick(price, b.Kind)
+	if o.Sell {
+		price = math.Floor(price/tick+1e-8) * tick
+	} else {
+		price = math.Ceil(price/tick-1e-8) * tick
+	}
+	price = math.Round(price*100) / 100
+	if (up > 0 && price > up) || (down > 0 && price < down) {
+		return reject("slippage_limit", "滑價後超過有效價格限制")
+	}
+	cap := math.Floor(previousVolume*d.Participation/1000) * 1000
+	if o.Sell {
+		pos, ok := p.Positions[b.Symbol]
+		if !ok {
+			return true
+		}
+		if cap < pos.Shares {
+			return reject("liquidity", "前一期已知成交量不足以平倉；不假設全部成交")
+		}
+		taxKind := b.Kind
+		if b.Kind == "etf" {
+			taxKind = text(b.Values["tax_classification"])
+		}
+		rate, e := Tax(taxKind, b.Date, d.Type == "intraday", b.Values["daytrade_eligible"] == true)
+		if e != nil {
+			return reject("tax_unknown", e.Error())
+		}
+		amount := pos.Shares * price
+		fee := d.fee(amount)
+		tax := math.Round(amount * rate)
+		profit := amount - fee - tax - pos.Cost + pos.Income
+		p.Cash += amount - fee - tax
+		p.Fees += fee + tax
+		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "sell", Key: b.Key, Signal: o.Signal, Shares: pos.Shares, Price: price, Fee: fee, Tax: tax, Profit: &profit, HeldDays: pos.Days, Reason: o.Reason, Evidence: o.Evidence})
+		delete(p.Positions, b.Symbol)
+		return true
+	}
+	if _, ok := p.Positions[b.Symbol]; ok {
+		return true
+	}
+	if len(p.Positions) >= d.MaxPositions {
+		return reject("position_limit", "已達持股檔數上限")
+	}
+	if d.Type == "intraday" && b.Values["daytrade_eligible"] != true {
+		return reject("not_daytrade_eligible", "沒有當日可當沖資格證據")
+	}
+	budget := math.Min(o.Budget, p.Cash)
+	shares := math.Min(cap, math.Floor((budget-d.MinimumFee)/(price*(1+d.Commission))/1000)*1000)
+	if shares < 1000 {
+		return reject("cash_or_volume", "資金或前一期量能不足一張")
+	}
+	amount := shares * price
+	fee := d.fee(amount)
+	if amount+fee > p.Cash {
+		return reject("cash", "資金不足")
+	}
+	p.Cash -= amount + fee
+	p.Fees += fee
+	p.Positions[b.Symbol] = Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee}
+	step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "buy", Key: b.Key, Signal: o.Signal, Shares: shares, Price: price, Fee: fee, Reason: o.Reason, Evidence: o.Evidence})
+	return true
+}
+func orderedOrders(p *Portfolio, d Definition) []Order {
+	out := []Order{}
+	for _, o := range p.Pending {
+		out = append(out, o)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		a, b := out[i], out[j]
+		if a.Sell != b.Sell {
+			return a.Sell
+		}
+		if a.Rank != b.Rank {
+			if d.Descending {
+				return a.Rank > b.Rank
+			}
+			return a.Rank < b.Rank
+		}
+		return a.Symbol < b.Symbol
+	})
+	return out
+}
+func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
+	remain := []Receivable{}
+	for _, r := range p.Receivables {
+		if r.Date <= date {
+			p.Cash += r.Amount
+		} else {
+			remain = append(remain, r)
+		}
+	}
+	p.Receivables = remain
+	for symbol, pos := range p.Positions {
+		for _, e := range inputs[symbol].Events {
+			if e.Date != date {
+				continue
+			}
+			if e.Block != "" {
+				s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "corporate_action", e.Block})
+				p.Failed = true
+				continue
+			}
+			switch e.Kind {
+			case "dividend":
+				amount := pos.Shares * e.Cash
+				if e.PayDate <= date {
+					p.Cash += amount
+				} else {
+					p.Receivables = append(p.Receivables, Receivable{symbol, e.PayDate, amount})
+				}
+				pos.Income += amount
+			case "split":
+				shares := pos.Shares * e.Factor
+				if math.Abs(shares-math.Round(shares)) > 1e-6 {
+					p.Failed = true
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "fractional_action", "分割產生不足一股，缺現金替代規則"})
+					continue
+				}
+				pos.Shares = shares
+				pos.EntryPrice /= e.Factor
+				pos.LastPrice /= e.Factor
+			}
+			p.Positions[symbol] = pos
+		}
+	}
+}
+func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry bool) {
+	b := bars[i]
+	pos, held := p.Positions[b.Symbol]
+	if held {
+		ex := Evaluate(d.Exit, bars, i)
+		if b.Exit != nil {
+			ex = *b.Exit
+		}
+		if ex.Result == nil {
+			p.Failed = true
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
+			return
+		}
+		reason := "出場條件"
+		exit := ex.Result != nil && *ex.Result
+		r := (pos.Shares*b.Close + pos.Income - pos.Cost) / pos.Cost
+		if d.StopLoss > 0 && r <= -d.StopLoss {
+			exit = true
+			reason = "收盤確認停損"
+		}
+		if d.TakeProfit > 0 && r >= d.TakeProfit {
+			exit = true
+			reason = "收盤確認停利"
+		}
+		if d.Type != "intraday" && pos.Days >= d.HoldDays {
+			exit = true
+			reason = "持有期限"
+		}
+		if exit {
+			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: ex}
+		}
+		return
+	}
+	if !allowEntry {
+		return
+	}
+	entry := Evaluate(d.Entry, bars, i)
+	if b.Entry != nil {
+		entry = *b.Entry
+	}
+	if entry.Result == nil {
+		p.Failed = true
+		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_condition", entry.Reason})
+		return
+	}
+	if !*entry.Result {
+		return
+	}
+	rank, ok := num(Value(bars, i, d.Sort))
+	if b.Rank != nil {
+		rank = *b.Rank
+		ok = true
+	}
+	if !ok {
+		p.Failed = true
+		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_rank", "排序值缺漏"})
+		return
+	}
+	p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: "入場條件", Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry}
+}
+func finish(p *Portfolio, date string, s *Step) {
+	eq := p.Equity()
+	p.Peak = math.Max(p.Peak, eq)
+	s.Equity = Equity{date, eq, p.Cash, eq/p.Peak - 1, len(p.Positions)}
+	p.Last = date
+}
+func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string) Step {
+	s := Step{Trades: []Trade{}, Diagnostics: []Diagnostic{}}
+	p.events(date, inputs, &s)
+	if p.Failed {
+		finish(p, date, &s)
+		return s
+	}
+	indices := map[string]int{}
+	for symbol, in := range inputs {
+		i := sort.Search(len(in.Daily), func(i int) bool { return in.Daily[i].Date >= date })
+		if i < len(in.Daily) && in.Daily[i].Date == date {
+			indices[symbol] = i
+			b := in.Daily[i]
+			if b.Gap && b.Values["suspended"] != true && hasMarket(d, b.Market) {
+				p.Failed = true
+				s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "daily_gap", "市場交易日缺有效行情且沒有停牌證據；停止而不縮短區間"})
+			}
+		}
+	}
+	if p.Failed {
+		finish(p, date, &s)
+		return s
+	}
+	for _, o := range orderedOrders(p, d) {
+		in, ok := inputs[o.Symbol]
+		i, has := indices[o.Symbol]
+		if !ok || !has {
+			if !o.Sell {
+				delete(p.Pending, o.Symbol)
+			}
+			continue
+		}
+		b := in.Daily[i]
+		prev := number(b.Values["previous_volume"])
+		if i > 0 {
+			prev = in.Daily[i-1].Volume
+		}
+		done := p.execute(d, b, prev, o, &s)
+		if done || !o.Sell {
+			delete(p.Pending, o.Symbol)
+		}
+	}
+	keys := []string{}
+	for symbol := range indices {
+		keys = append(keys, symbol)
+	}
+	sort.Strings(keys)
+	for _, symbol := range keys {
+		in := inputs[symbol]
+		i := indices[symbol]
+		b := in.Daily[i]
+		if pos, ok := p.Positions[symbol]; ok {
+			pos.Days++
+			if b.Close > 0 {
+				pos.LastPrice = b.Close
+			}
+			p.Positions[symbol] = pos
+		}
+		if b.Close > 0 && !b.Gap && hasMarket(d, b.Market) {
+			p.signal(d, in.Daily, i, &s, true)
+		}
+	}
+	finish(p, date, &s)
+	return s
+}
+func clockKey(s string) string {
+	if len(s) >= 16 {
+		return s[11:16]
+	}
+	return ""
+}
+func hasMarket(d Definition, m string) bool {
+	for _, v := range d.Markets {
+		if v == m {
+			return true
+		}
+	}
+	return false
+}
+func DiagnosticText(d Diagnostic) string {
+	return strings.Join([]string{d.Key, d.Symbol, d.Code, d.Message}, " · ")
+}

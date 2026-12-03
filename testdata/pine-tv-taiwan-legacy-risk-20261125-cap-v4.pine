@@ -1,0 +1,17 @@
+//@version=4
+strategy("Pine Taiwan Risk Cap Legacy 4", initial_capital=100000, pyramiding=8, default_qty_value=8)
+i = cum(time >= 1793667600000 ? 1 : 0) - 1
+strategy.risk.max_intraday_filled_orders(2)
+strategy.entry("Open A", true, 2, when=i == 0)
+strategy.order("Open B", true, 1, when=i == 0)
+strategy.order("Waiting", false, 1, limit=close + 5, when=i == 0)
+strategy.entry("Blocked day", true, 4, when=i == 1)
+strategy.entry("Resume", true, 2, when=i == 2)
+strategy.close_all(when=i == 4)
+plot(i >= 0 and i <= 15 ? i : na, "TWRKO_at")
+plot(i >= 0 and i <= 15 ? strategy.position_size : na, "TWRKO_size")
+plot(i >= 0 and i <= 15 ? strategy.position_avg_price : na, "TWRKO_avg")
+plot(i >= 0 and i <= 15 ? strategy.opentrades : na, "TWRKO_open")
+plot(i >= 0 and i <= 15 ? strategy.closedtrades : na, "TWRKO_closed")
+plot(i >= 0 and i <= 15 ? strategy.netprofit : na, "TWRKO_net")
+plot(i >= 0 and i <= 15 ? strategy.equity : na, "TWRKO_equity")

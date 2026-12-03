@@ -1,0 +1,12 @@
+//@version=1
+study("Pine Taiwan Parameter History 1", precision=0)
+prior(src) => src[1]
+guarded(src, flag) => flag ? src[1] : na
+encode(flag) => na(flag) ? -1 : flag ? 1 : 0
+picked = time == 1794790800000 or time == 1794963600000
+signal = barstate.ishistory and time == 1794790800000
+plot(picked ? prior(close) : na, "FSClose")
+plot(picked ? prior(close - open) : na, "FSChange")
+plot(picked ? encode(prior(signal and barstate.ishistory)) : na, "FSBoolean")
+plot(guarded(close - open, picked), "FSGuardedChange")
+plot(guarded(close, picked), "FSGuardedClose")

@@ -1,0 +1,24 @@
+//@version=6
+indicator("TW v6 names in local scopes", overlay=true, precision=10, calc_bars_count=16)
+// Literal $pick and strategy.processPendingOrders() are text here.
+type PriceRange
+    float style_dashed
+    float style_dotted
+    float style_solid
+method processPendingOrders(PriceRange self) =>
+    self.style_dashed + self.style_dotted - self.style_solid
+requestKey(float color_red) =>
+    float safe_add = color_red - open
+    safe_add
+PriceRange band = PriceRange.new(high, low, close)
+float safe_add = close
+float result = band.processPendingOrders()
+if close >= open
+    float color_red = high - low
+    result += requestKey(color_red)
+string literal = "$pick:box.style_dashed:strategy.processPendingOrders()"
+string packet = "SC|" + syminfo.tickerid + "|" + timeframe.period
+for value in array.from(float(time), float(time_close), open, high, low, close, volume, safe_add, band.style_dashed, band.style_dotted, band.style_solid, result, requestKey(close), float(str.length(literal)))
+    packet += "|" + (na(value) ? "~" : str.tostring(value, "#.##########"))
+log.info(packet)
+plot(result, "Selected range")

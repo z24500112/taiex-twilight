@@ -1,0 +1,41 @@
+//@version=5
+indicator("TW typed ranges 5", precision=8)
+on = year > 2025 or (year == 2025 and month >= 11)
+step = dayofmonth % 6
+n = on and step != 0 ? -step : na
+f = n * 1.0
+iz = on ? 0 : na
+fz = on ? 0.0 : na
+sz = dayofmonth % 4 + 1
+plot(time_close, "End time")
+plot(volume, "Shares")
+nione = ta.range(n, 1)
+plot(nione, "nione")
+nithree = ta.range(n, 3)
+plot(nithree, "nithree")
+nidynamic = ta.range(n, sz)
+plot(nidynamic, "nidynamic")
+nfone = ta.range(f, 1)
+plot(nfone, "nfone")
+nfthree = ta.range(f, 3)
+plot(nfthree, "nfthree")
+nfdynamic = ta.range(f, sz)
+plot(nfdynamic, "nfdynamic")
+zione = ta.range(iz, 1)
+plot(zione, "zione")
+plot(zione * 1e300 * 1e24, "zione scaled")
+zithree = ta.range(iz, 3)
+plot(zithree, "zithree")
+plot(zithree * 1e300 * 1e24, "zithree scaled")
+zidynamic = ta.range(iz, sz)
+plot(zidynamic, "zidynamic")
+plot(zidynamic * 1e300 * 1e24, "zidynamic scaled")
+zfone = ta.range(fz, 1)
+plot(zfone, "zfone")
+plot(zfone * 1e300 * 1e24, "zfone scaled")
+zfthree = ta.range(fz, 3)
+plot(zfthree, "zfthree")
+plot(zfthree * 1e300 * 1e24, "zfthree scaled")
+zfdynamic = ta.range(fz, sz)
+plot(zfdynamic, "zfdynamic")
+plot(zfdynamic * 1e300 * 1e24, "zfdynamic scaled")

@@ -1,0 +1,6 @@
+//@version=2
+study("Pine Taiwan Legacy Share Actions 2", precision=8)
+plot(security("TPEX:5904", "W", close), "poya_base")
+plot(security("TPEX:5904", "W", volume), "poya_volume")
+plot(security("TWSE_DLY:2881", "W", close), "fubon_base")
+plot(security("TWSE_DLY:2881", "W", volume), "fubon_volume")

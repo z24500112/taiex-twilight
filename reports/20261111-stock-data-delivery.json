@@ -1,0 +1,85 @@
+{
+  "completed_on": "2026-11-11",
+  "account": "james.yu",
+  "screener": {
+    "id": 3,
+    "name": "外資千張＋投信／主力占股本",
+    "run_id": 4,
+    "date": "2026-11-10",
+    "checked": 1985,
+    "matched": 17,
+    "unmatched": 1766,
+    "unknown": 202,
+    "url": "https://stock.z24500112.tw/?screen_run=4",
+    "condition": "外資近5日淨買超 >= 1000張 AND (投信近10日占股本 >= 1% OR 主力近20日占股本 >= 2%)"
+  },
+  "strategy": {
+    "id": 2,
+    "name": "均線多頭＋法人買超（波段範例）",
+    "status": "draft",
+    "published_versions": 0,
+    "backtest_started": false,
+    "previews": [
+      {
+        "symbol": "2330",
+        "date": "2026-11-10",
+        "entry": false,
+        "exit": true,
+        "close": 2285,
+        "sma20": 2370,
+        "sma60": 2417.83,
+        "volume_ratio_display": 0.94,
+        "foreign_net_lots5": -71641.042,
+        "trust_net_lots5": 20586.834
+      },
+      {
+        "symbol": "6182",
+        "date": "2026-11-10",
+        "entry": false,
+        "exit": true,
+        "close": 80.7,
+        "sma20": 98.57,
+        "sma60": 109.37,
+        "volume_ratio_display": 1.4,
+        "foreign_net_lots5": 9854.495,
+        "trust_net_lots5": 11
+      }
+    ]
+  },
+  "validation": {
+    "frontend_tests": 65,
+    "go_and_postgresql_integration": "passed",
+    "unique_dataset_entries": 57,
+    "responsive_widths": [
+      1440,
+      390
+    ],
+    "daily_and_minute_chart_navigation": "passed",
+    "live_6182_institution_lots": {
+      "date": "2026-11-10",
+      "foreign": 1868.975,
+      "trust": 0,
+      "dealer": 55.123,
+      "total": 1924.098
+    },
+    "live_6182_income_statement_records": 314,
+    "live_ui_financial_periods": 19
+  },
+  "deployment": {
+    "updated": [
+      "api"
+    ],
+    "uninterrupted": [
+      "worker",
+      "analysis",
+      "minute",
+      "realtime",
+      "screening",
+      "backtest"
+    ],
+    "database_migration": false,
+    "local_http": 200,
+    "public_http": 200,
+    "rollback_image": "twstock-local:before-stock-data-20261111"
+  }
+}

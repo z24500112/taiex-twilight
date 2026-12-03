@@ -1,0 +1,6 @@
+//@version=4
+study("Pine Taiwan Legacy Step 4")
+stepNumber = input(-1)
+result = for i = 0 to 3 by stepNumber
+    i
+plot(result, "loop")

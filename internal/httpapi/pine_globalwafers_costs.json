@@ -1,0 +1,738 @@
+[
+  {
+    "date": "2021-09-30",
+    "available_at": "2021-11-03T17:48:04+08:00",
+    "document": "202103_6488_AI1.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2020/08/GlobalWafer_2021Q3.pdf",
+    "document_sha256": "b092b85864a9d8a87d51f3a590f41d0e346f8dd7e40421d512823c1c21bc3487",
+    "income_page": 5,
+    "expense_pages": [
+      45,
+      46
+    ],
+    "filed": {
+      "Revenue": 15363849,
+      "CostOfGoodsSold": 9353440,
+      "GrossProfit": 6010409,
+      "OperatingExpenses": 1346873,
+      "OperatingIncome": 4663536
+    },
+    "research": 545413,
+    "depreciation": {
+      "cost": 1357276,
+      "operating": 47443,
+      "quarter": 1404719,
+      "operating_year_to_date": 114950,
+      "year_to_date": 4284681
+    },
+    "amortization": {
+      "cost": 50194,
+      "operating": -317,
+      "quarter": 49877,
+      "operating_year_to_date": 2565,
+      "year_to_date": 157861
+    }
+  },
+  {
+    "date": "2021-12-31",
+    "available_at": "2022-03-16T19:28:53+08:00",
+    "document": "202104_6488_AI1.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2020/08/2021_6488合併財報.pdf",
+    "document_sha256": "95dc075b0bb348eda2451b2d1b2585763635839428a7c6d2e7df97037ae953c9",
+    "income_page": 9,
+    "expense_pages": [
+      68
+    ],
+    "filed": {
+      "Revenue": 15752445,
+      "CostOfGoodsSold": 9254345,
+      "GrossProfit": 6498100,
+      "OperatingExpenses": 1679161,
+      "OperatingIncome": 4818939
+    },
+    "research": 550545,
+    "depreciation": {
+      "cost": 1355281,
+      "operating": 46729,
+      "quarter": 1402010,
+      "operating_year_to_date": 161679,
+      "year_to_date": 5686691
+    },
+    "amortization": {
+      "cost": 51375,
+      "operating": 1157,
+      "quarter": 52532,
+      "operating_year_to_date": 3722,
+      "year_to_date": 210393
+    },
+    "prior_ytd": "2021-09-30",
+    "annual_filed": {
+      "Revenue": 61130592,
+      "CostOfGoodsSold": 37844704,
+      "GrossProfit": 23285888,
+      "OperatingExpenses": 5592496,
+      "OperatingIncome": 17693392
+    }
+  },
+  {
+    "date": "2022-03-31",
+    "available_at": "2022-05-04T19:01:50+08:00",
+    "document": "202201_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "6884b5a8a001a2032ba30662d8761a84394de46ece86eedcc11d5f0ee9545c9e",
+    "income_page": 5,
+    "expense_pages": [
+      44
+    ],
+    "filed": {
+      "Revenue": 16306525,
+      "CostOfGoodsSold": 9358700,
+      "GrossProfit": 6947825,
+      "OperatingExpenses": 1056518,
+      "OperatingIncome": 5891307
+    },
+    "research": 486993,
+    "depreciation": {
+      "cost": 1376249,
+      "operating": 38662,
+      "quarter": 1414911,
+      "operating_year_to_date": 38662,
+      "year_to_date": 1414911
+    },
+    "amortization": {
+      "cost": 48152,
+      "operating": 1172,
+      "quarter": 49324,
+      "operating_year_to_date": 1172,
+      "year_to_date": 49324
+    }
+  },
+  {
+    "date": "2022-06-30",
+    "available_at": "2022-08-03T17:40:38+08:00",
+    "document": "202202_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "7de12b1d20dac9cf38183a754abb41fce5cf24c22ce9a1083cecb7824f66f34d",
+    "income_page": 5,
+    "expense_pages": [
+      46
+    ],
+    "filed": {
+      "Revenue": 17539783,
+      "CostOfGoodsSold": 9895052,
+      "GrossProfit": 7644731,
+      "OperatingExpenses": 1243986,
+      "OperatingIncome": 6400745
+    },
+    "research": 486294,
+    "depreciation": {
+      "cost": 1419140,
+      "operating": 36300,
+      "quarter": 1455440,
+      "operating_year_to_date": 74962,
+      "year_to_date": 2870351
+    },
+    "amortization": {
+      "cost": 48150,
+      "operating": 1403,
+      "quarter": 49553,
+      "operating_year_to_date": 2575,
+      "year_to_date": 98877
+    }
+  },
+  {
+    "date": "2022-09-30",
+    "available_at": "2022-11-02T17:46:20+08:00",
+    "document": "202203_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "9deb7c2ef373413faabd6590498b867ca8600af3d9cdc17a5fcc0219b0e76a42",
+    "income_page": 5,
+    "expense_pages": [
+      47
+    ],
+    "filed": {
+      "Revenue": 18052791,
+      "CostOfGoodsSold": 10161222,
+      "GrossProfit": 7891569,
+      "OperatingExpenses": 1563046,
+      "OperatingIncome": 6328523
+    },
+    "research": 588833,
+    "depreciation": {
+      "cost": 1423006,
+      "operating": 39998,
+      "quarter": 1463004,
+      "operating_year_to_date": 114960,
+      "year_to_date": 4333355
+    },
+    "amortization": {
+      "cost": 48079,
+      "operating": 1222,
+      "quarter": 49301,
+      "operating_year_to_date": 3797,
+      "year_to_date": 148178
+    }
+  },
+  {
+    "date": "2022-12-31",
+    "available_at": "2023-03-15T18:47:05+08:00",
+    "document": "202204_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "e84b365c18517df74e3c4d873669ada6db8db6cb58c86139bb97fac055eea8d0",
+    "income_page": 9,
+    "expense_pages": [
+      69
+    ],
+    "filed": {
+      "Revenue": 18387772,
+      "CostOfGoodsSold": 10530308,
+      "GrossProfit": 7857464,
+      "OperatingExpenses": 1495026,
+      "OperatingIncome": 6362438
+    },
+    "research": 527205,
+    "depreciation": {
+      "cost": 1501069,
+      "operating": 48638,
+      "quarter": 1549707,
+      "operating_year_to_date": 163598,
+      "year_to_date": 5883062
+    },
+    "amortization": {
+      "cost": 48217,
+      "operating": 1052,
+      "quarter": 49269,
+      "operating_year_to_date": 4849,
+      "year_to_date": 197447
+    },
+    "prior_ytd": "2022-09-30",
+    "annual_filed": {
+      "Revenue": 70286871,
+      "CostOfGoodsSold": 39945282,
+      "GrossProfit": 30341589,
+      "OperatingExpenses": 5358576,
+      "OperatingIncome": 24983013
+    }
+  },
+  {
+    "date": "2023-03-31",
+    "available_at": "2023-05-03T19:04:48+08:00",
+    "document": "202301_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "32e07445494d95f584c6c23d3d1d43349d6b16b6d983749cda0adc185a8bf7a5",
+    "income_page": 5,
+    "expense_pages": [
+      46
+    ],
+    "filed": {
+      "Revenue": 18616154,
+      "CostOfGoodsSold": 11064868,
+      "GrossProfit": 7551286,
+      "OperatingExpenses": 1448656,
+      "OperatingIncome": 6102630
+    },
+    "research": 525367,
+    "depreciation": {
+      "cost": 1556886,
+      "operating": 44095,
+      "quarter": 1600981,
+      "operating_year_to_date": 44095,
+      "year_to_date": 1600981
+    },
+    "amortization": {
+      "cost": 3182,
+      "operating": 983,
+      "quarter": 4165,
+      "operating_year_to_date": 983,
+      "year_to_date": 4165
+    }
+  },
+  {
+    "date": "2023-06-30",
+    "available_at": "2023-08-02T18:08:09+08:00",
+    "document": "202302_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "20a1a002a3465aaca8450f572d0b748800802e6a2422bd0e21ee876ca03d22a8",
+    "income_page": 5,
+    "expense_pages": [
+      51
+    ],
+    "filed": {
+      "Revenue": 17896260,
+      "CostOfGoodsSold": 11152326,
+      "GrossProfit": 6743934,
+      "OperatingExpenses": 1534332,
+      "OperatingIncome": 5209602
+    },
+    "research": 583281,
+    "depreciation": {
+      "cost": 1575730,
+      "operating": 53290,
+      "quarter": 1629020,
+      "operating_year_to_date": 97385,
+      "year_to_date": 3230001
+    },
+    "amortization": {
+      "cost": 4016,
+      "operating": 964,
+      "quarter": 4980,
+      "operating_year_to_date": 1947,
+      "year_to_date": 9145
+    }
+  },
+  {
+    "date": "2023-09-30",
+    "available_at": "2023-11-08T19:30:12+08:00",
+    "document": "202303_6488_AI1.pdf",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "e50c97d83f1cc5d9b051118f9da6875626e8979a5cf8d02c76185a866e6904e4",
+    "income_page": 5,
+    "expense_pages": [
+      51
+    ],
+    "filed": {
+      "Revenue": 17375910,
+      "CostOfGoodsSold": 11014494,
+      "GrossProfit": 6361416,
+      "OperatingExpenses": 1536163,
+      "OperatingIncome": 4825253
+    },
+    "research": 622822,
+    "depreciation": {
+      "cost": 1655960,
+      "operating": 97605,
+      "quarter": 1753565,
+      "operating_year_to_date": 150895,
+      "year_to_date": 4939471
+    },
+    "amortization": {
+      "cost": 4564,
+      "operating": 584,
+      "quarter": 5148,
+      "operating_year_to_date": 2531,
+      "year_to_date": 14293
+    }
+  },
+  {
+    "date": "2023-12-31",
+    "available_at": "2024-02-29T14:44:30+08:00",
+    "document": "202304_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_FY2023-Consolidated-Financial-Statements_CN.pdf",
+    "document_sha256": "c1ad293207f74c69838727dd56624545e8e009c9575fff2c2756edf768bd4050",
+    "income_page": 9,
+    "expense_pages": [
+      74
+    ],
+    "filed": {
+      "Revenue": 16763269,
+      "CostOfGoodsSold": 10979339,
+      "GrossProfit": 5783930,
+      "OperatingExpenses": 1862854,
+      "OperatingIncome": 3921076
+    },
+    "research": 632601,
+    "depreciation": {
+      "cost": 1708296,
+      "operating": 66043,
+      "quarter": 1774339,
+      "operating_year_to_date": 216938,
+      "year_to_date": 6713810
+    },
+    "amortization": {
+      "cost": 4544,
+      "operating": 868,
+      "quarter": 5412,
+      "operating_year_to_date": 3399,
+      "year_to_date": 19705
+    },
+    "prior_ytd": "2023-09-30",
+    "annual_filed": {
+      "Revenue": 70651593,
+      "CostOfGoodsSold": 44211027,
+      "GrossProfit": 26440566,
+      "OperatingExpenses": 6382005,
+      "OperatingIncome": 20058561
+    }
+  },
+  {
+    "date": "2024-03-31",
+    "available_at": "2024-05-08T19:13:16+08:00",
+    "document": "202401_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_2024Q1-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "abf1ef39a7d4e44e363b1180c07fdb9de2b5afa1e5dd52590f046402ac8ffabb",
+    "income_page": 5,
+    "expense_pages": [
+      48
+    ],
+    "filed": {
+      "Revenue": 15087063,
+      "CostOfGoodsSold": 9919488,
+      "GrossProfit": 5167575,
+      "OperatingExpenses": 1200031,
+      "OperatingIncome": 3967544
+    },
+    "research": 544050,
+    "depreciation": {
+      "cost": 1786566,
+      "operating": 65009,
+      "quarter": 1851575,
+      "operating_year_to_date": 65009,
+      "year_to_date": 1851575
+    },
+    "amortization": {
+      "cost": 4524,
+      "operating": 843,
+      "quarter": 5367,
+      "operating_year_to_date": 843,
+      "year_to_date": 5367
+    }
+  },
+  {
+    "date": "2024-06-30",
+    "available_at": "2024-08-07T19:18:28+08:00",
+    "document": "202402_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/GlobalWafers_2024Q2-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "193cc47b856fe2da495e49d6218c87ade2e1bc4661de6bc13f59835397e1e07d",
+    "income_page": 5,
+    "expense_pages": [
+      51
+    ],
+    "filed": {
+      "Revenue": 15325629,
+      "CostOfGoodsSold": 10374242,
+      "GrossProfit": 4951387,
+      "OperatingExpenses": 1584650,
+      "OperatingIncome": 3366737
+    },
+    "research": 633818,
+    "depreciation": {
+      "cost": 1924906,
+      "operating": 55614,
+      "quarter": 1980520,
+      "operating_year_to_date": 120623,
+      "year_to_date": 3832095
+    },
+    "amortization": {
+      "cost": 4615,
+      "operating": 830,
+      "quarter": 5445,
+      "operating_year_to_date": 1673,
+      "year_to_date": 10812
+    }
+  },
+  {
+    "date": "2024-09-30",
+    "available_at": "2024-11-06T18:04:56+08:00",
+    "document": "202403_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/2024Q3_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+    "document_sha256": "a2531f318a8ffcfbf9e103eb6a9b2e2e48a74d7af9b8b5237683d8f8e2e27b88",
+    "income_page": 5,
+    "expense_pages": [
+      51,
+      52
+    ],
+    "filed": {
+      "Revenue": 15869978,
+      "CostOfGoodsSold": 11102915,
+      "GrossProfit": 4767063,
+      "OperatingExpenses": 1566928,
+      "OperatingIncome": 3200135
+    },
+    "research": 579749,
+    "depreciation": {
+      "cost": 2039971,
+      "operating": 56553,
+      "quarter": 2096524,
+      "operating_year_to_date": 177176,
+      "year_to_date": 5928619
+    },
+    "amortization": {
+      "cost": 4692,
+      "operating": 830,
+      "quarter": 5522,
+      "operating_year_to_date": 2503,
+      "year_to_date": 16334
+    }
+  },
+  {
+    "date": "2024-12-31",
+    "available_at": "2025-02-26T19:48:29+08:00",
+    "document": "202404_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/FY2024_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+    "document_sha256": "3986818dedef48fe51ae279d963f40d7cc305b05f0208f5334d8b76c6ae702b3",
+    "income_page": 9,
+    "expense_pages": [
+      74
+    ],
+    "filed": {
+      "Revenue": 16343334,
+      "CostOfGoodsSold": 11425858,
+      "GrossProfit": 4917476,
+      "OperatingExpenses": 1333707,
+      "OperatingIncome": 3583769
+    },
+    "research": 559603,
+    "depreciation": {
+      "cost": 2054320,
+      "operating": 64782,
+      "quarter": 2119102,
+      "operating_year_to_date": 241958,
+      "year_to_date": 8047721
+    },
+    "amortization": {
+      "cost": 4595,
+      "operating": 824,
+      "quarter": 5419,
+      "operating_year_to_date": 3327,
+      "year_to_date": 21753
+    },
+    "prior_ytd": "2024-09-30",
+    "annual_filed": {
+      "Revenue": 62626004,
+      "CostOfGoodsSold": 42822503,
+      "GrossProfit": 19803501,
+      "OperatingExpenses": 5685316,
+      "OperatingIncome": 14118185
+    }
+  },
+  {
+    "date": "2025-03-31",
+    "available_at": "2025-05-07T18:47:29+08:00",
+    "document": "202501_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q1-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "cd489e25e92cd214f4bd12653e84444cdd121ca8fd4cbfeb37aacfbaaf914a8f",
+    "income_page": 5,
+    "expense_pages": [
+      48
+    ],
+    "filed": {
+      "Revenue": 15594522,
+      "CostOfGoodsSold": 11482663,
+      "GrossProfit": 4111859,
+      "OperatingExpenses": 1522742,
+      "OperatingIncome": 2589117
+    },
+    "research": 611430,
+    "depreciation": {
+      "cost": 2179682,
+      "operating": 70262,
+      "quarter": 2249944,
+      "operating_year_to_date": 70262,
+      "year_to_date": 2249944
+    },
+    "amortization": {
+      "cost": 4620,
+      "operating": 737,
+      "quarter": 5357,
+      "operating_year_to_date": 737,
+      "year_to_date": 5357
+    }
+  },
+  {
+    "date": "2025-06-30",
+    "available_at": "2025-08-06T19:42:27+08:00",
+    "document": "202502_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q2-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "f86eef8a50f2ea2466d3f27c7dbc2c932670e6bf506613e66858deb216825839",
+    "income_page": 5,
+    "expense_pages": [
+      49
+    ],
+    "filed": {
+      "Revenue": 16007909,
+      "CostOfGoodsSold": 11884906,
+      "GrossProfit": 4123003,
+      "OperatingExpenses": 1684766,
+      "OperatingIncome": 2438237
+    },
+    "research": 576018,
+    "depreciation": {
+      "cost": 2378826,
+      "operating": 60723,
+      "quarter": 2439549,
+      "operating_year_to_date": 130985,
+      "year_to_date": 4689493
+    },
+    "amortization": {
+      "cost": 4584,
+      "operating": 844,
+      "quarter": 5428,
+      "operating_year_to_date": 1581,
+      "year_to_date": 10785
+    }
+  },
+  {
+    "date": "2025-09-30",
+    "available_at": "2025-11-05T19:08:24+08:00",
+    "document": "202503_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/GlobalWafers_2025Q3-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "85fe9a239051d415d169e3ea1bc7ed5bcdd8d4fddef34ea85bf4ce8f709331a0",
+    "income_page": 5,
+    "expense_pages": [
+      48,
+      49
+    ],
+    "filed": {
+      "Revenue": 14493434,
+      "CostOfGoodsSold": 11831101,
+      "GrossProfit": 2662333,
+      "OperatingExpenses": 1432533,
+      "OperatingIncome": 1229800
+    },
+    "research": 513767,
+    "depreciation": {
+      "cost": 2300049,
+      "operating": 57293,
+      "quarter": 2357342,
+      "operating_year_to_date": 188278,
+      "year_to_date": 7046835
+    },
+    "amortization": {
+      "cost": 5216,
+      "operating": 779,
+      "quarter": 5995,
+      "operating_year_to_date": 2360,
+      "year_to_date": 16780
+    }
+  },
+  {
+    "date": "2025-12-31",
+    "available_at": "2026-03-10T15:58:39+08:00",
+    "document": "202504_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/FY2025_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+    "document_sha256": "4d2c363274b285512b661677e28a9afbca8a63f7cbf827af8d1ab0d3df278170",
+    "income_page": 9,
+    "expense_pages": [
+      71
+    ],
+    "filed": {
+      "Revenue": 14502073,
+      "CostOfGoodsSold": 10775727,
+      "GrossProfit": 3726346,
+      "OperatingExpenses": 1347168,
+      "OperatingIncome": 2379178
+    },
+    "research": 516429,
+    "depreciation": {
+      "cost": 1827414,
+      "operating": 52709,
+      "quarter": 1880123,
+      "operating_year_to_date": 240987,
+      "year_to_date": 8926958
+    },
+    "amortization": {
+      "cost": 4073,
+      "operating": 799,
+      "quarter": 4872,
+      "operating_year_to_date": 3159,
+      "year_to_date": 21652
+    },
+    "prior_ytd": "2025-09-30",
+    "annual_filed": {
+      "Revenue": 60597938,
+      "CostOfGoodsSold": 45974397,
+      "GrossProfit": 14623541,
+      "OperatingExpenses": 5987209,
+      "OperatingIncome": 8636332
+    }
+  },
+  {
+    "date": "2026-03-31",
+    "available_at": "2026-05-11T16:07:12+08:00",
+    "document": "202601_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "30375d8441d746efdb292d41a9354b102bdbbd96a6495dcecf36f477218793ac",
+    "income_page": 5,
+    "expense_pages": [
+      46
+    ],
+    "filed": {
+      "Revenue": 13984798,
+      "CostOfGoodsSold": 11071298,
+      "GrossProfit": 2913500,
+      "OperatingExpenses": 1438127,
+      "OperatingIncome": 1475373
+    },
+    "research": 471114,
+    "depreciation": {
+      "cost": 2150812,
+      "operating": 48345,
+      "quarter": 2199157,
+      "operating_year_to_date": 48345,
+      "year_to_date": 2199157
+    },
+    "amortization": {
+      "cost": 4956,
+      "operating": 763,
+      "quarter": 5719,
+      "operating_year_to_date": 763,
+      "year_to_date": 5719
+    }
+  },
+  {
+    "date": "2026-06-30",
+    "available_at": "2026-08-07T15:22:28+08:00",
+    "document": "202602_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q2-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "8b23bb27baa389809c0fb27c63fec020cf6af4cb30d302e30a7afae25c3b2819",
+    "income_page": 5,
+    "expense_pages": [
+      48
+    ],
+    "filed": {
+      "Revenue": 15214310,
+      "CostOfGoodsSold": 12073871,
+      "GrossProfit": 3140439,
+      "OperatingExpenses": 1717628,
+      "OperatingIncome": 1422811
+    },
+    "research": 526145,
+    "depreciation": {
+      "cost": 2365237,
+      "operating": 42714,
+      "quarter": 2407951,
+      "operating_year_to_date": 91059,
+      "year_to_date": 4607108
+    },
+    "amortization": {
+      "cost": 4662,
+      "operating": 739,
+      "quarter": 5401,
+      "operating_year_to_date": 1502,
+      "year_to_date": 11120
+    }
+  },
+  {
+    "date": "2026-09-30",
+    "available_at": "2026-11-06T16:17:41+08:00",
+    "document": "202603_6488_AI1-issuer.pdf",
+    "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf",
+    "document_sha256": "abe8aa34ea65d7e2aa4ebc79e3d5d0f8c56ff55261ec212bd5160148b960acca",
+    "income_page": 5,
+    "expense_pages": [
+      49
+    ],
+    "filed": {
+      "Revenue": 14870753,
+      "CostOfGoodsSold": 11900332,
+      "GrossProfit": 2970421,
+      "OperatingExpenses": 1516846,
+      "OperatingIncome": 1453575
+    },
+    "research": 508551,
+    "depreciation": {
+      "cost": 2255223,
+      "operating": 41889,
+      "quarter": 2297112,
+      "operating_year_to_date": 132948,
+      "year_to_date": 6904220
+    },
+    "amortization": {
+      "cost": 4681,
+      "operating": 723,
+      "quarter": 5404,
+      "operating_year_to_date": 2225,
+      "year_to_date": 16524
+    }
+  }
+]

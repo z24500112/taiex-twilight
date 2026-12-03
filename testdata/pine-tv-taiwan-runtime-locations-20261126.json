@@ -1,0 +1,224 @@
+{
+  "source": "TradingView Pine Editor and native chart data export",
+  "nativeSymbol": "TWSE_DLY:2330",
+  "layout": "Pine 相容性驗證",
+  "timeZone": "Asia/Taipei",
+  "adjustedForDividends": false,
+  "startedAt": "2026-11-25T20:07:16.475Z",
+  "finishedAt": "2026-11-25T20:22:40.739Z",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "inputRange": [
+    "2025-01-06",
+    "2026-11-20"
+  ],
+  "stock": {
+    "file": "pine-site-taiwan-corporate-calendar-20261124.json.gz",
+    "sha256": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "halts": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d"
+  },
+  "programs": {
+    "v6-control": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-control.pine",
+      "sha256": "554c26253b0e17c219772683596700aea920178694ffa0a8983b29ab871ea0f2",
+      "columns": [
+        "RLIndex",
+        "RLClock",
+        "RLCustom",
+        "RLPositional",
+        "RLNamed",
+        "RLInstance",
+        "RLInstanceNamed"
+      ]
+    },
+    "v4-control": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v4-control.pine",
+      "sha256": "3f08e19b2eedaabdc33d35996019c7526492683d74964a04f628954bb39b6b5a",
+      "columns": [
+        "RL4Index",
+        "RL4Clock",
+        "RL4Positional",
+        "RL4Named"
+      ]
+    },
+    "v6-namespace-positional": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-namespace-positional.pine",
+      "sha256": "236dfcef575d23b3e6efd60c5233ca47a25137108f258c26de194a7dbb5b23fe",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v6-namespace-named": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-namespace-named.pine",
+      "sha256": "952ae385aa2d81c515f2bd588a4effb5b481817c8d835cf6411ee318fd87dd0e",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v6-method-positional": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-method-positional.pine",
+      "sha256": "58cc366325e33482e90bf220d32030bb0658746c9bf3d89ff2bf16387dde7c5d",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v6-method-named": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-method-named.pine",
+      "sha256": "1d334514b17cdfd36b4aeb72e19a6c46f29412c3067b1397567e34b0f89fa998",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v6-nested-method": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-nested-method.pine",
+      "sha256": "20259a89eedeeb2ca0e017c689a744e1de12830912e7ed65767decfee6d80573",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v5-method-named": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v5-method-named.pine",
+      "sha256": "290d2f29c4727e0acc60677240a4b07bf9da001c79db49c3b9b3514966a07c13",
+      "columns": [
+        "RLErrorGate"
+      ]
+    },
+    "v4-namespace-named": {
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v4-namespace-named.pine",
+      "sha256": "b06401459b950809c57a1d2b71db3d65f6746ce89d2334a36e2baa00d1875709",
+      "columns": [
+        "RLErrorGate"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "id": "v6-control",
+      "program": "v6-control",
+      "version": 6,
+      "editorFNV": "edd6992f",
+      "clipboardLength": 692,
+      "observedAt": "2026-11-25T20:07:16.475Z",
+      "exportName": "TWSE_DLY_2330, 1D (246).csv",
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v6-control.csv.gz",
+      "sha256": "ae0287fab757bfe83a25f73ac21d9b9e0d7513ce4506369601184bc1d0d7249f",
+      "csv_sha256": "738fb97bc4c0e589a42334bd5a238c2030838030173ce94a10ba09fc1d919608",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "indexColumn": "RLIndex",
+      "timeColumn": "RLClock"
+    },
+    {
+      "id": "v4-control",
+      "program": "v4-control",
+      "version": 4,
+      "editorFNV": "823ebf06",
+      "clipboardLength": 367,
+      "observedAt": "2026-11-25T20:10:02.308Z",
+      "exportName": "TWSE_DLY_2330, 1D (247).csv",
+      "file": "pine-tv-taiwan-runtime-locations-20261126-v4-control.csv.gz",
+      "sha256": "fba66151c2b82b36fe34660b57c2241d63e594b67627023c7d8c3fb0b4982382",
+      "csv_sha256": "d0902ddfbb24bbb0aa361c6d9ac44ee2da799409f65455f19b1c9f561784b670",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000,
+      "indexColumn": "RL4Index",
+      "timeColumn": "RL4Clock"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-namespace-positional",
+      "program": "v6-namespace-positional",
+      "version": 6,
+      "editorFNV": "f7c56884",
+      "clipboardLength": 279,
+      "observedAt": "2026-11-25T20:19:18.224Z",
+      "time": 1794963600000,
+      "nativeBar": 7847,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7847: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  #main () : 4"
+    },
+    {
+      "id": "v6-namespace-named",
+      "program": "v6-namespace-named",
+      "version": 6,
+      "editorFNV": "0cbf4d5e",
+      "clipboardLength": 279,
+      "observedAt": "2026-11-25T20:20:40.250Z",
+      "time": 1794963600000,
+      "nativeBar": 7847,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7847: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  #main () : 4"
+    },
+    {
+      "id": "v6-method-positional",
+      "program": "v6-method-positional",
+      "version": 6,
+      "editorFNV": "ae476663",
+      "clipboardLength": 269,
+      "observedAt": "2026-11-25T20:20:17.137Z",
+      "time": 1795136400000,
+      "nativeBar": 7849,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7849: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  #main () : 4"
+    },
+    {
+      "id": "v6-method-named",
+      "program": "v6-method-named",
+      "version": 6,
+      "editorFNV": "a5132d53",
+      "clipboardLength": 277,
+      "observedAt": "2026-11-25T20:21:02.447Z",
+      "time": 1795136400000,
+      "nativeBar": 7849,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7849: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  #main () : 4"
+    },
+    {
+      "id": "v6-nested-method",
+      "program": "v6-nested-method",
+      "version": 6,
+      "editorFNV": "2c55a60a",
+      "clipboardLength": 355,
+      "observedAt": "2026-11-25T20:21:25.407Z",
+      "time": 1794963600000,
+      "nativeBar": 7847,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7847: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  readPrice () : 5 at  outer () : 7 at  #main () : 8"
+    },
+    {
+      "id": "v5-method-named",
+      "program": "v5-method-named",
+      "version": 5,
+      "editorFNV": "914c9e93",
+      "clipboardLength": 277,
+      "observedAt": "2026-11-25T20:22:04.142Z",
+      "time": 1794963600000,
+      "nativeBar": 7847,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7847: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'. at  #main () : 4"
+    },
+    {
+      "id": "v4-namespace-named",
+      "program": "v4-namespace-named",
+      "version": 4,
+      "editorFNV": "5764cebe",
+      "clipboardLength": 275,
+      "observedAt": "2026-11-25T20:22:40.739Z",
+      "time": 1794963600000,
+      "nativeBar": 7847,
+      "dialogTitle": "Runtime error: RE10119",
+      "dialogBody": "Error on bar 7847: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'."
+    }
+  ]
+}

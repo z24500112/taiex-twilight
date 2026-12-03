@@ -1,0 +1,28 @@
+//@version=4
+study("TW stock marker values 4", overlay=true)
+body = close - open
+up = close > open
+partial = body <= 0 ? na : body
+plot(volume, title="Shares")
+plot(body, title="Body")
+plotshape(body, title="BodyRelative", style=shape.triangleup, location=location.belowbar)
+plotshape(partial, title="SparseRelative", style=shape.flag, location=location.top)
+plotshape(partial, title="SparseAbsolute", style=shape.diamond, location=location.absolute)
+plotshape(up, title="BoolAbsolute", style=shape.circle, location=location.absolute)
+plot(body, title=shape.arrowup)
+plot(body, title=shape.arrowdown)
+plot(body, title=shape.triangleup)
+plot(body, title=shape.triangledown)
+plot(body, title=shape.circle)
+plot(body, title=shape.diamond)
+plot(body, title=shape.flag)
+plot(body, title=shape.square)
+plot(body, title=shape.cross)
+plot(body, title=shape.xcross)
+plot(body, title=shape.labelup)
+plot(body, title=shape.labeldown)
+plot(body, title=location.absolute)
+plot(body, title=location.abovebar)
+plot(body, title=location.belowbar)
+plot(body, title=location.bottom)
+plot(body, title=location.top)

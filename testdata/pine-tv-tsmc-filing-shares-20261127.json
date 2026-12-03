@@ -1,0 +1,256 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "statementInputs": {
+    "file": "pine-site-tsmc-fiscal-periods-20261126.json",
+    "sha256": "20e03645a02d1c41e56d0b3f0072988420279019d349f176a378a0650e0dd1e0"
+  },
+  "previousInputs": {
+    "file": "pine-site-tsmc-financial-components-20261125.json",
+    "sha256": "12e1f6e0b70aa1fed5dd4a0ec8c6d2d7fb23936744ea432ce2270af638c4ac85"
+  },
+  "previousNative": {
+    "file": "pine-tv-taiwan-financial-components-20261125.json",
+    "sha256": "d701eafca93a519300e8ba9df4067af9c6669302260abbc23a5cfcbbd99e869f"
+  },
+  "series": [
+    {
+      "column": "basic event",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "basic carry",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "diluted event",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "diluted carry",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "EPS event",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "EPS carry",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "annual diluted",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "quarter income",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "off"
+    }
+  ],
+  "columns": [
+    "basic event",
+    "basic carry",
+    "diluted event",
+    "diluted carry",
+    "EPS event",
+    "EPS carry",
+    "annual diluted",
+    "quarter income",
+    "chart shares",
+    "bar close"
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v1.pine",
+        "sha256": "f9e157dbffd7fd17f128afb2a4c28e213a7f23e303b53d5baa8447b808655fda"
+      },
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    },
+    {
+      "version": 2,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v2.pine",
+        "sha256": "d3326affb1fd9d6cb71aed999813ede3a2887c2c2c8cba256e9ba1faa580fa9e"
+      },
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    },
+    {
+      "version": 3,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v3.pine",
+        "sha256": "b6d6485c4f444ad166a7884fbc758a4c840cd1594d6e4277fd8016da10c19d6b"
+      },
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    }
+  ],
+  "captures": [
+    {
+      "version": 4,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v4.pine",
+        "sha256": "ebc0105d8dd6b0f147eec0c24fd07da51e8a0121395da282cb2d2cb89b41f0ec"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v4.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (530).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v5.pine",
+        "sha256": "46232737ca07e7e1d8199e8cae3a6e081fd24bc1b943e4a4d8caff0d76ebedaf"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v5.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (531).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v6.pine",
+        "sha256": "afbaa3171c83c94b89556d52c80ed6a4579db599316891bab0e197f0448aea48"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v6.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (532).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "baseline": {
+    "file": "pine-site-tsmc-filing-shares-20261127-before.json",
+    "sha256": "2d489bafd2dfc93e1da92fa7db25e195439d383dd2f383a13037b8ac9d6e84f2"
+  },
+  "baselineManifest": {
+    "file": "pine-site-tsmc-filing-shares-20261127-first-capture.json",
+    "sha256": "1a60ed47a43c7df6fb8c3a6721b3bf67fe865c04236b9017cca6187cb89be43a"
+  },
+  "warmup": {
+    "date": "2025-09-01",
+    "site": {
+      "file": "pine-site-taiwan-volume-history-20261126-prices.json.gz",
+      "sha256": "89a376d62c60d3b9025c5ed755a9085b9f6a45b19bcee0253c732a97f6f1e27e"
+    },
+    "native": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v1.csv.gz",
+      "sha256": "f34a86b6eadcb05d742a64069158dc5fa7ea7ffe9c52dbc7c64fcef65c95a948"
+    }
+  },
+  "api": {
+    "file": "pine-site-tsmc-filing-shares-20261127-api.json",
+    "sha256": "3b3bccd27f228fb4c65530b3af074328aa8e2e5df11aedf48a596a36160d5459"
+  },
+  "basis": {
+    "file": "pine_tsmc_diluted_share_bases.json",
+    "sha256": "eda9d009ec276dddbacb9ae3fe2a2152e43092408933ccfea3c88a682370c120"
+  },
+  "historyControls": [
+    {
+      "id": "history",
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-history.pine",
+        "sha256": "fb10718161e74bb4473c4bfb165978acd56a06f35089d260b10ca967c06c531c"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-history.csv.gz",
+      "sha256": "f252c9f9c5f8b4993ea82b416fe35f4b2fb3880bb6bb7fa0128b8b723af69f3e",
+      "original": "TWSE_DLY_2330, 1D (533).csv",
+      "csv_sha256": "595bd3a307382a178c0849d7488f4e0e64332c0fdda08f3bab73dcc2ce9233be",
+      "columns": [
+        "diluted event",
+        "diluted carry",
+        "prior time",
+        "prior time_close",
+        "prior open",
+        "prior high",
+        "prior low",
+        "prior close",
+        "prior volume",
+        "first calculation",
+        "history index"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "limited",
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-limited.pine",
+        "sha256": "58b7f370e3e541ee76bfdbbc3c0ae4252e4758c538df240e5c3b330779bff633"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-limited.csv.gz",
+      "sha256": "08bef8b98cfa47263980fd11576002765dc86e7100ab06a5abc164f50173cb6e",
+      "original": "TWSE_DLY_2330, 1D (534).csv",
+      "csv_sha256": "a19d9bc7e1d0ebe34a0bf0e66f7038b954fb28773accac6960f06ff9a887cf51",
+      "columns": [
+        "diluted event",
+        "diluted carry",
+        "prior time",
+        "prior time_close",
+        "prior open",
+        "prior high",
+        "prior low",
+        "prior close",
+        "prior volume",
+        "first calculation",
+        "history index"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "previousChartInputs": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  }
+}

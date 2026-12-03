@@ -1,0 +1,237 @@
+{
+  "version": 6,
+  "captured": "2026-11-29",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chart": "TWSE_DLY:2330",
+  "chartNumber": 2,
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "previous": {
+    "file": "pine-tv-taiwan-common-shares-20261128.json",
+    "sha256": "f5c560f97ffe027254390741cd0564405d919951cf0e33c7ee777844e55651a7"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-annual-shares-20261129.pine",
+    "sha256": "4d4c2121f16f47f12349faefe06ce854cfd4e24c1dca5fb66467dd4a0eb12f71",
+    "editorFNV1a": "4c478005"
+  },
+  "crossChecks": {
+    "file": "pine-tv-taiwan-share-profiles-20261129.json",
+    "sha256": "6feed825917f0cc68be8d6da47bb1ad8128aa4fa55f4304610a283e33d25848b"
+  },
+  "columns": [
+    "AS index",
+    "AS time",
+    "AS end",
+    "AS volume",
+    "AS HonHai FQ",
+    "AS HonHai FY",
+    "AS HonHai release",
+    "AS GWC FQ",
+    "AS GWC FY",
+    "AS GWC release"
+  ],
+  "calcBarsCount": 300,
+  "captures": [
+    {
+      "id": "10",
+      "timeframe": "10",
+      "downloaded_at": "2026-11-28T17:16:22.244Z",
+      "downloadName": "TWSE_DLY_2330, 10 (52).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-10.csv.gz",
+      "packed_sha256": "85b5ac3c79fdc3d99a9ba76d8bc05612bc1fd2dfb5c749b75e35357bb71f4fc3",
+      "csv_sha256": "c0ba88a445d94e08804345837057a0920b7c7e8124d553c1350dfdd5236c9dc5",
+      "bars": 300,
+      "first": 1794459600000,
+      "last": 1795756800000
+    },
+    {
+      "id": "day",
+      "timeframe": "1D",
+      "downloaded_at": "2026-11-28T17:16:25.264Z",
+      "downloadName": "TWSE_DLY_2330, 1D (855).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-day.csv.gz",
+      "packed_sha256": "bd7b06cbb5c7e21954b34bb8f952f01eaa891f28abbcabec4a83d2d3d344e909",
+      "csv_sha256": "3699ca3d0b034e1f8baaee91625fd044f9511da5b288d2abe0e72f1f0d179d3e",
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "1",
+      "timeframe": "1",
+      "downloaded_at": "2026-11-28T17:16:49.458Z",
+      "downloadName": "TWSE_DLY_2330, 1 (135).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-1.csv.gz",
+      "packed_sha256": "c26ca444cc77a0ae731b3eb6ad0625816710d1b7001b700c144d21a82ca41944",
+      "csv_sha256": "26cc243c54b7e1a13ebb2b4b71f492a0d1c0045d63d106d0e370d036f2665767",
+      "bars": 300,
+      "first": 1795668060000,
+      "last": 1795757040000
+    },
+    {
+      "id": "5",
+      "timeframe": "5",
+      "downloaded_at": "2026-11-28T17:16:52.291Z",
+      "downloadName": "TWSE_DLY_2330, 5 (59).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-5.csv.gz",
+      "packed_sha256": "b7423382f459dffb3ac56f4ee472742fd113b71dd0d58760c32492d0b2d8007f",
+      "csv_sha256": "09eb66ff5f39be70c7761779fd4e021fc9b3b975ff26727dce2ad7fe0c1db1e8",
+      "bars": 300,
+      "first": 1795141800000,
+      "last": 1795756800000
+    },
+    {
+      "id": "15",
+      "timeframe": "15",
+      "downloaded_at": "2026-11-28T17:16:54.909Z",
+      "downloadName": "TWSE_DLY_2330, 15 (52).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-15.csv.gz",
+      "packed_sha256": "4e404ae92094868bcd91cc3db96158e2aa693534807340f02da0577082b05462",
+      "csv_sha256": "8550c6024262a74ce932f4b2c9c4ee80b6841abbd5f1caa990aca7d93a5b1d49",
+      "bars": 300,
+      "first": 1793845800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "30",
+      "timeframe": "30",
+      "downloaded_at": "2026-11-28T17:16:57.579Z",
+      "downloadName": "TWSE_DLY_2330, 30 (57).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-30.csv.gz",
+      "packed_sha256": "86bbcc8dc31ff55fe9f20675b6e702c514e3d55b00fa4ebd18281867f9f5d70d",
+      "csv_sha256": "e65fa143bc47986bbc6974bc94d5817af8f39ab6c447282b947c1f1072e33d9e",
+      "bars": 300,
+      "first": 1791432000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "60",
+      "timeframe": "60",
+      "downloaded_at": "2026-11-28T17:17:00.396Z",
+      "downloadName": "TWSE_DLY_2330, 60 (135).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-60.csv.gz",
+      "packed_sha256": "feb10b904dc7ae2123f913f18114a7d7ddbf7c9e1260f7d4e0a1cb5649b9e2ff",
+      "csv_sha256": "55da669174b28e400a5a4c8a7735398646b1be3f1aef8b22cb592cc665df8134",
+      "bars": 300,
+      "first": 1788138000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "1W",
+      "timeframe": "1W",
+      "downloaded_at": "2026-11-28T17:17:03.286Z",
+      "downloadName": "TWSE_DLY_2330, 1W (78).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-1W.csv.gz",
+      "packed_sha256": "af3c8d09d7a92e5c3bbd37af5af7256d7b440c859d0ecbe97c51ddd84c850821",
+      "csv_sha256": "76db42f3729b7a573ef5844fda5f98cf31a775683ab5df2c078846a421d474bb",
+      "bars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "1M",
+      "timeframe": "1M",
+      "downloaded_at": "2026-11-28T17:17:05.911Z",
+      "downloadName": "TWSE_DLY_2330, 1M (76).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-1M.csv.gz",
+      "packed_sha256": "9da5deea8984f9df07247461eff9d36bedae4176f32619fcba6e3280e955be86",
+      "csv_sha256": "647fffcf7d66ee24f4ec5b7c3079c806c214c0bbd6a3e4f8a0c8ac9d98e0ed17",
+      "bars": 300,
+      "first": 1007341200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "repeat",
+      "timeframe": "1D",
+      "downloaded_at": "2026-11-28T17:17:08.533Z",
+      "downloadName": "TWSE_DLY_2330, 1D (856).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-repeat.csv.gz",
+      "packed_sha256": "bd7b06cbb5c7e21954b34bb8f952f01eaa891f28abbcabec4a83d2d3d344e909",
+      "csv_sha256": "3699ca3d0b034e1f8baaee91625fd044f9511da5b288d2abe0e72f1f0d179d3e",
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "repeatOf": "day",
+      "byteIdentical": true
+    },
+    {
+      "id": "repeat-minute",
+      "timeframe": "1",
+      "downloaded_at": "2026-11-28T17:17:17.604Z",
+      "downloadName": "TWSE_DLY_2330, 1 (136).csv",
+      "file": "pine-tv-taiwan-annual-shares-20261129-repeat-minute.csv.gz",
+      "packed_sha256": "c26ca444cc77a0ae731b3eb6ad0625816710d1b7001b700c144d21a82ca41944",
+      "csv_sha256": "26cc243c54b7e1a13ebb2b4b71f492a0d1c0045d63d106d0e370d036f2665767",
+      "bars": 300,
+      "first": 1795668060000,
+      "last": 1795757040000,
+      "repeatOf": "1",
+      "byteIdentical": true
+    }
+  ],
+  "api": {
+    "before": {
+      "file": "pine-site-taiwan-annual-shares-20261129-before.json.gz",
+      "sha256": "c6f9a73d92ea1a7a35cd524de69ce0b798a880a85963a08f31ee5fc72e817286"
+    },
+    "after": {
+      "file": "pine-site-taiwan-annual-shares-20261129-after.json.gz",
+      "sha256": "3bfdfc51655863b8e5b1468e6a7dd18119d8fdd2d081d9d34018b8bc8c896c20"
+    }
+  },
+  "supportingSources": [
+    {
+      "file": "internal/httpapi/pine_issuer_financial_eps.go",
+      "sha256_lf": "3e83ac0b81f3dcc002826f1f53d714dbcce87fb31e73d00a3d1c9f8116e91e05"
+    },
+    {
+      "file": "internal/httpapi/pine_events.go",
+      "sha256_lf": "78f47e4090cea91ed583f6e496ed6b426535025fa36a9c63239130931cb75234"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_share_basis.json",
+      "sha256_lf": "f4bad5943641072a643f31d88533e86372dfb380b6ced78384f9c0ed939b607f"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_financial_eps.json",
+      "sha256_lf": "fec6d29b4e40aa7978dedb972bf42fd7deae3a3e30d474e4964a0d58e6d9a5f6"
+    },
+    {
+      "file": "internal/httpapi/pine_mops_financial_filings.json",
+      "sha256_lf": "6b62949d7e33ae5ac4a52c02749b134baa6189659e7c59fd55a1a8f2e3fbcfe7"
+    }
+  ],
+  "siteFilings": [
+    {
+      "file": "pine-site-taiwan-financial-filings-20261125.json",
+      "sha256": "0c32c69632d630fef62b762c6eacfcbb70d8b672685fce804e9415b237821132"
+    },
+    {
+      "file": "pine-site-taiwan-share-basis-20261125.json",
+      "sha256": "9ffc3ac654e85045e605fa56906159ca7055b86c25ed8e88cff3d28ade24b3bc"
+    },
+    {
+      "file": "pine-site-taiwan-gwc-costs-20261125.json",
+      "sha256": "475a4a8b1ca6ae10559d1bdfab3911babcbdd6e0666272660c0aa3ce64f98cc6"
+    }
+  ],
+  "market": {
+    "file": "pine-site-taiwan-share-profiles-20261129-market.json.gz",
+    "sha256": "22d82b98bf66e442c76e6eb209c4abf2cd4dfa083b4a8a18c6f664f9295d5537"
+  },
+  "events": {
+    "file": "pine-site-taiwan-share-profiles-20261129-events.json.gz",
+    "sha256": "3c859c2b562ef0654216b8328d1e07ee9a8d3f56aec6662496e976b020ec6f31"
+  }
+}

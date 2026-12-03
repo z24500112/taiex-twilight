@@ -1,0 +1,681 @@
+{
+  "source": "TradingView Pine Editor, authenticated ChatGPT in-app browser",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chart": "Candles",
+  "adjustment": "none",
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "daily": {
+    "file": "pine-site-taiwan-price-grid-20261124.json.gz",
+    "sha256": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "hourly": {
+    "file": "pine-site-taiwan-hour-data-20261125.json.gz",
+    "sha256": "3a616697e25c74b856629c706388cd0bf5c0a1b409a390c23d616509eb438224"
+  },
+  "receipt_sha256": "24282f777471deb2673297bf3aeb4e1a33374e7057a6eba8de6d5316882e330b",
+  "captures": [
+    {
+      "id": "allow-v6",
+      "kind": "allow",
+      "version": 6,
+      "title": "Pine Taiwan Risk allow 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:33:58.004Z",
+      "format": "pine-logs",
+      "rows": 33,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-allow-v6.csv.gz",
+      "sha256": "a5dfc1885d001f886662cd248cd5855814e914c09b0c7462e5452783cc7e5933",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305"
+    },
+    {
+      "id": "allow-v5",
+      "kind": "allow",
+      "version": 5,
+      "title": "Pine Taiwan Risk allow 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:39.879Z",
+      "format": "pine-logs",
+      "rows": 33,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-allow-v5.csv.gz",
+      "sha256": "a5dfc1885d001f886662cd248cd5855814e914c09b0c7462e5452783cc7e5933",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305"
+    },
+    {
+      "id": "size-v6",
+      "kind": "size",
+      "version": 6,
+      "title": "Pine Taiwan Risk size 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:34:45.148Z",
+      "format": "pine-logs",
+      "rows": 39,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-size-v6.csv.gz",
+      "sha256": "f0cc297f33d7da117f264930891e0a7d0ab16a8428be8920aae43404aefa7a66",
+      "csv_sha256": "b6bb11a5969ddd61c4c18aeb10f94f1892ad88d98a1f1a7152540b0ba455f496",
+      "properties": {
+        "observed": "2026-11-25T09:56:11.335Z",
+        "source": "Native Strategy Report Settings / Properties",
+        "values": {
+          "initial_capital": 100000,
+          "currency": "TWD",
+          "default_qty_type": "percent_of_equity",
+          "default_qty_value": 8,
+          "pyramiding": 8
+        }
+      }
+    },
+    {
+      "id": "size-v5",
+      "kind": "size",
+      "version": 5,
+      "title": "Pine Taiwan Risk size 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:46.357Z",
+      "format": "pine-logs",
+      "rows": 39,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-size-v5.csv.gz",
+      "sha256": "af6af1eca0d7e334c774dc990b74190344f8af5fee7999d020e9daeaa9c72e14",
+      "csv_sha256": "b6ff7fdf013af449bf3e60a4f18849629d8e18ba5560c01705ba3b7c6adf3d15",
+      "properties": {
+        "observed": "2026-11-25T09:56:19.376Z",
+        "source": "Native Strategy Report Settings / Properties",
+        "values": {
+          "initial_capital": 100000,
+          "currency": "TWD",
+          "default_qty_type": "fixed",
+          "default_qty_value": 8,
+          "pyramiding": 8
+        }
+      }
+    },
+    {
+      "id": "cap-v6",
+      "kind": "cap",
+      "version": 6,
+      "title": "Pine Taiwan Risk cap 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:34:51.256Z",
+      "format": "pine-logs",
+      "rows": 30,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-cap-v6.csv.gz",
+      "sha256": "4f54941a1eec29e0ea5caabdd44753c5211a566c4b46e1f9f1bf446e0daddfb8",
+      "csv_sha256": "4a04146afe2f9b38fe9531ed9800146c5be49d2bf2d47c726310835f99e4f09a"
+    },
+    {
+      "id": "cap-v5",
+      "kind": "cap",
+      "version": 5,
+      "title": "Pine Taiwan Risk cap 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:52.428Z",
+      "format": "pine-logs",
+      "rows": 30,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-cap-v5.csv.gz",
+      "sha256": "4f54941a1eec29e0ea5caabdd44753c5211a566c4b46e1f9f1bf446e0daddfb8",
+      "csv_sha256": "4a04146afe2f9b38fe9531ed9800146c5be49d2bf2d47c726310835f99e4f09a"
+    },
+    {
+      "id": "draw-v6",
+      "kind": "draw",
+      "version": 6,
+      "title": "Pine Taiwan Risk draw 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:34:57.352Z",
+      "format": "pine-logs",
+      "rows": 105,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-draw-v6.csv.gz",
+      "sha256": "87ce84fdca6e11a412bfa6aca79d210e19335b07d950a126ebf3b6c1b9e94a3e",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db"
+    },
+    {
+      "id": "draw-v5",
+      "kind": "draw",
+      "version": 5,
+      "title": "Pine Taiwan Risk draw 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:59.129Z",
+      "format": "pine-logs",
+      "rows": 105,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-draw-v5.csv.gz",
+      "sha256": "87ce84fdca6e11a412bfa6aca79d210e19335b07d950a126ebf3b6c1b9e94a3e",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db"
+    },
+    {
+      "id": "loss-v6",
+      "kind": "loss",
+      "version": 6,
+      "title": "Pine Taiwan Risk loss 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:03.636Z",
+      "format": "pine-logs",
+      "rows": 30,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-loss-v6.csv.gz",
+      "sha256": "9857677bb44b77775b00a98dab7026b5d5896441291ca7d5457488998db4e289",
+      "csv_sha256": "194123e395e1ce39f8851306a3ecc8d536bb1672e0c5b95cd5ab685ece9f251c"
+    },
+    {
+      "id": "loss-v5",
+      "kind": "loss",
+      "version": 5,
+      "title": "Pine Taiwan Risk loss 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:05.114Z",
+      "format": "pine-logs",
+      "rows": 30,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-loss-v5.csv.gz",
+      "sha256": "9857677bb44b77775b00a98dab7026b5d5896441291ca7d5457488998db4e289",
+      "csv_sha256": "194123e395e1ce39f8851306a3ecc8d536bb1672e0c5b95cd5ab685ece9f251c"
+    },
+    {
+      "id": "streak-v6",
+      "kind": "streak",
+      "version": 6,
+      "title": "Pine Taiwan Risk streak 6",
+      "onClose": true,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:35:09.869Z",
+      "format": "pine-logs",
+      "rows": 34,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-streak-v6.csv.gz",
+      "sha256": "2afa00bf06950af72b637531f2beb82f130f020e28f02bf819683caab09c451e",
+      "csv_sha256": "92a61559aae686cba79fe7f6c291014f740f71d96b7f721d60300888f891e264"
+    },
+    {
+      "id": "streak-v5",
+      "kind": "streak",
+      "version": 5,
+      "title": "Pine Taiwan Risk streak 5",
+      "onClose": true,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:10.954Z",
+      "format": "pine-logs",
+      "rows": 34,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-streak-v5.csv.gz",
+      "sha256": "2afa00bf06950af72b637531f2beb82f130f020e28f02bf819683caab09c451e",
+      "csv_sha256": "92a61559aae686cba79fe7f6c291014f740f71d96b7f721d60300888f891e264"
+    },
+    {
+      "id": "allow-late-v5",
+      "kind": "allow",
+      "version": 5,
+      "title": "Pine Taiwan Risk allow-late 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:32.671Z",
+      "format": "pine-logs",
+      "rows": 33,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-allow-late-v5.csv.gz",
+      "sha256": "a5dfc1885d001f886662cd248cd5855814e914c09b0c7462e5452783cc7e5933",
+      "csv_sha256": "a43db2fef56c8f2190ea2dfc08b9f385be813a49693e8f1db5bcc637bca9b305"
+    },
+    {
+      "id": "draw-percent-v6",
+      "kind": "draw",
+      "version": 6,
+      "title": "Pine Taiwan Risk draw-percent 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:39.066Z",
+      "format": "pine-logs",
+      "rows": 105,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-draw-percent-v6.csv.gz",
+      "sha256": "87ce84fdca6e11a412bfa6aca79d210e19335b07d950a126ebf3b6c1b9e94a3e",
+      "csv_sha256": "b2693d9a6cff98eacccf15430aa3422b2accee84f8e24f9a4e8140584f82d5db"
+    },
+    {
+      "id": "loss-percent-v5",
+      "kind": "loss",
+      "version": 5,
+      "title": "Pine Taiwan Risk loss-percent 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:45.835Z",
+      "format": "pine-logs",
+      "rows": 36,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-loss-percent-v5.csv.gz",
+      "sha256": "51530fcf67ee56c6ec48bd1d5579f2ce2811a06e58ba6a50efea22d50ee14d14",
+      "csv_sha256": "8ddb4bd9badaf90b2805090b9fcb177d7693522d34d2063ee595d59febe17b7f"
+    },
+    {
+      "id": "cap-close-v6",
+      "kind": "cap",
+      "version": 6,
+      "title": "Pine Taiwan Risk cap-close 6",
+      "onClose": true,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:36:52.777Z",
+      "format": "pine-logs",
+      "rows": 34,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-cap-close-v6.csv.gz",
+      "sha256": "98013bf10a5a9a59552ad643a5f5004002610b986ccaeb502ec8524f3a426440",
+      "csv_sha256": "ff9090e00ea6e1ae7175ae039a807289531a427172ab3dc180c64cd5e38efe94"
+    },
+    {
+      "id": "loss-60-v5",
+      "kind": "loss",
+      "version": 5,
+      "title": "Pine Taiwan Risk loss-60 5",
+      "onClose": false,
+      "first": 1794790800000,
+      "last": 1794978000000,
+      "timeframe": "60",
+      "captured": "2026-11-25T09:43:14.440Z",
+      "format": "ax-logs",
+      "rows": 27,
+      "bars": 15,
+      "file": "pine-tv-taiwan-risk-20261125-loss-60-v5.txt.gz",
+      "sha256": "b79dbd53cdbea9d538bf2f233a7602209c4e34c7bb7f616342972cf1940c023d",
+      "csv_sha256": "7e29a775aa23f4647138a786c900ac2dcf7dd7c6afedebd43d3ceda588facfcd"
+    },
+    {
+      "id": "cap-60-v6",
+      "kind": "cap",
+      "version": 6,
+      "title": "Pine Taiwan Risk cap-60 6",
+      "onClose": false,
+      "first": 1794790800000,
+      "last": 1794978000000,
+      "timeframe": "60",
+      "captured": "2026-11-25T09:44:03.448Z",
+      "format": "ax-logs",
+      "rows": 31,
+      "bars": 15,
+      "file": "pine-tv-taiwan-risk-20261125-cap-60-v6.txt.gz",
+      "sha256": "99b80fd873f80a4997dcfc684645ce7732fa47bf4823c67f17d19e5b5b425a70",
+      "csv_sha256": "93a1904c68da6ebeff07fe81a057ddee038af79cd441293069a0454b9ed0b72f"
+    },
+    {
+      "id": "size-default-v6",
+      "kind": "size",
+      "version": 6,
+      "title": "Pine Taiwan Risk size-default 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:55:52.668Z",
+      "format": "ax-logs",
+      "rows": 33,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-size-default-v6.txt.gz",
+      "sha256": "1c287fe11baa3a887f82e1472091d6ad5e591ad3f3e71f5afcabb783abc6db24",
+      "csv_sha256": "210cd4b9822f2dc7df3a47f5861bd1390d0f2e068b79b067a6490d593f1178c9",
+      "properties": {
+        "observed": "2026-11-25T09:55:52.668Z",
+        "source": "Native Strategy Report Settings / Properties",
+        "values": {
+          "initial_capital": 100000,
+          "currency": "TWD",
+          "default_qty_type": "percent_of_equity",
+          "default_qty_value": 8,
+          "pyramiding": 8
+        }
+      }
+    },
+    {
+      "id": "draw-trigger-v6",
+      "kind": "draw",
+      "version": 6,
+      "title": "Pine Taiwan Risk draw-trigger 6",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:56:41.827Z",
+      "format": "ax-logs",
+      "rows": 22,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-draw-trigger-v6.txt.gz",
+      "sha256": "9293021de118bd4361184229f58be8936dace6677dc113686b0d7a2330542aa2",
+      "csv_sha256": "5744e2cd05253b183385a4e353e44e2574c39aafbeb6830f5990c4af1e05807b"
+    },
+    {
+      "id": "draw-trigger-percent-v5",
+      "kind": "draw",
+      "version": 5,
+      "title": "Pine Taiwan Risk draw-trigger-percent 5",
+      "onClose": false,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "timeframe": "1D",
+      "captured": "2026-11-25T09:57:05.479Z",
+      "format": "ax-logs",
+      "rows": 22,
+      "bars": 16,
+      "file": "pine-tv-taiwan-risk-20261125-draw-trigger-percent-v5.txt.gz",
+      "sha256": "9293021de118bd4361184229f58be8936dace6677dc113686b0d7a2330542aa2",
+      "csv_sha256": "5744e2cd05253b183385a4e353e44e2574c39aafbeb6830f5990c4af1e05807b"
+    },
+    {
+      "id": "legacy-v4",
+      "kind": "legacy",
+      "version": 4,
+      "title": "Pine Taiwan Risk legacy 4",
+      "timeframe": "1D",
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "format": "chart-csv",
+      "captured": "2026-11-25T09:37:25.198Z",
+      "rows": 300,
+      "bars": 16,
+      "columns": [
+        "TWRKO_at",
+        "TWRKO_size",
+        "TWRKO_avg",
+        "TWRKO_open",
+        "TWRKO_closed",
+        "TWRKO_net",
+        "TWRKO_equity"
+      ],
+      "original_sha256": "da88dc40b4dc4087f35e0d5ace97aef6d44b3c03f5f0867511c2dd6c351bf91a",
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v4.csv.gz",
+      "sha256": "ec1c99b3965fd249b8be07480456ac2d6523828fd8c5c49ef17fb58c8ea6607f",
+      "csv_sha256": "d749769490624452ac7a1a96c4b88dcffc2dede8d9635a35bc7eed3f5b3af38e"
+    }
+  ],
+  "sources": {
+    "allow-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-allow-v6.pine",
+      "sha256": "4bed181e026e7480e27c997dc7ecefa89f990945a2aec57e92ebf999810f33a9",
+      "fingerprint": "d01012a1",
+      "title": "Pine Taiwan Risk allow 6",
+      "version": 6
+    },
+    "allow-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-allow-v5.pine",
+      "sha256": "d114c9f4aaa10e89ed981fe16eadc4c895f247d7cd47c89d35f150ca5e6fc6d1",
+      "fingerprint": "7ad52bf3",
+      "title": "Pine Taiwan Risk allow 5",
+      "version": 5
+    },
+    "size-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-size-v6.pine",
+      "sha256": "3926ff63213ecc1c97ca1b2df2ca78d9505f412f311029d7176c850cf08e9b78",
+      "fingerprint": "2ba227e0",
+      "title": "Pine Taiwan Risk size 6",
+      "version": 6
+    },
+    "size-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-size-v5.pine",
+      "sha256": "754937edb3313d13607f78a617701305cd9cf48b591eccf276debfc894fbe008",
+      "fingerprint": "d77589f4",
+      "title": "Pine Taiwan Risk size 5",
+      "version": 5
+    },
+    "cap-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-cap-v6.pine",
+      "sha256": "2e000d27a2a189d2e630be6b8e050ea5678e09e36fa76eb5379e300abe088cb6",
+      "fingerprint": "69aa08d4",
+      "title": "Pine Taiwan Risk cap 6",
+      "version": 6
+    },
+    "cap-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-cap-v5.pine",
+      "sha256": "26b3db79bf8f3744e839f532c4865759398ef77a1021a6f27111c94d196b0803",
+      "fingerprint": "7be397ec",
+      "title": "Pine Taiwan Risk cap 5",
+      "version": 5
+    },
+    "draw-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-draw-v6.pine",
+      "sha256": "1f2a56b7e487977166047730ec24e334f175f011ca907d59126326b2a6fe6126",
+      "fingerprint": "ce963f06",
+      "title": "Pine Taiwan Risk draw 6",
+      "version": 6
+    },
+    "draw-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-draw-v5.pine",
+      "sha256": "44c451142a6fa81a91184d806e22a5faa43793f58344ce832ca1b663c29115e0",
+      "fingerprint": "5fa773d8",
+      "title": "Pine Taiwan Risk draw 5",
+      "version": 5
+    },
+    "loss-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-loss-v6.pine",
+      "sha256": "24f1130da31a11f49f10a4f4bff623016273920f63c19fdf775fa017b8e2a7e2",
+      "fingerprint": "9d03dfb6",
+      "title": "Pine Taiwan Risk loss 6",
+      "version": 6
+    },
+    "loss-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-loss-v5.pine",
+      "sha256": "d53c33d925b85d8cf7930334aae95946e47a9869fd2eb3554e3072ad4465d7dc",
+      "fingerprint": "9568d31a",
+      "title": "Pine Taiwan Risk loss 5",
+      "version": 5
+    },
+    "streak-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-streak-v6.pine",
+      "sha256": "41ab24e9732d483ebeb2ec7096ba61eee6a0c70ee3a3d0e5b8de57716c47a508",
+      "fingerprint": "7aa36f78",
+      "title": "Pine Taiwan Risk streak 6",
+      "version": 6
+    },
+    "streak-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-streak-v5.pine",
+      "sha256": "67bc5ae6ceedd10e603c327e10d493fe017031371e55003cd7124dc6e2b39225",
+      "fingerprint": "224bf96e",
+      "title": "Pine Taiwan Risk streak 5",
+      "version": 5
+    },
+    "allow-late-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-allow-late-v5.pine",
+      "sha256": "ef8b3356aa399d64167938a1f4cd649a3116b1fef3828eda414c808c4e297b1f",
+      "fingerprint": "b555ade0",
+      "title": "Pine Taiwan Risk allow-late 5",
+      "version": 5
+    },
+    "draw-percent-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-draw-percent-v6.pine",
+      "sha256": "720c3ee55784517798a248c5fe418d96e0b8f0f1b4eef80b837a30c418cf0036",
+      "fingerprint": "67d92813",
+      "title": "Pine Taiwan Risk draw-percent 6",
+      "version": 6
+    },
+    "loss-percent-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-loss-percent-v5.pine",
+      "sha256": "ac49171bc3dfc0cdd8e967d10c6ba8f79e04722bbc668f78757cfedba4bf61fa",
+      "fingerprint": "614ed7d3",
+      "title": "Pine Taiwan Risk loss-percent 5",
+      "version": 5
+    },
+    "cap-close-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-cap-close-v6.pine",
+      "sha256": "9c3d82f5a4b80b6e4080fbb1adaa58615e04ce965a0cdb961fdb215c5f03901b",
+      "fingerprint": "f160d7fa",
+      "title": "Pine Taiwan Risk cap-close 6",
+      "version": 6
+    },
+    "loss-60-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-loss-60-v5.pine",
+      "sha256": "01ab9338072fc77f34df9161535c85af6ac65eaf870527e53a449b1f299a0d21",
+      "fingerprint": "4aa67c9b",
+      "title": "Pine Taiwan Risk loss-60 5",
+      "version": 5
+    },
+    "cap-60-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-cap-60-v6.pine",
+      "sha256": "c594259ccf97eb4e336603ad69ac2fe2e5bd02838652b9b5a652d90014c93bb5",
+      "fingerprint": "26026206",
+      "title": "Pine Taiwan Risk cap-60 6",
+      "version": 6
+    },
+    "size-default-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-size-default-v6.pine",
+      "sha256": "329e419303edff6d4461728756d49915127dd2fb42cacaadc49870ddbd8296dd",
+      "fingerprint": "fdfaea69",
+      "title": "Pine Taiwan Risk size-default 6",
+      "version": 6
+    },
+    "draw-trigger-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-draw-trigger-v6.pine",
+      "sha256": "cee17262088f1aa8a6e1d33fdbc5f192695ad0c769d3b75901c8a39fc1271b24",
+      "fingerprint": "5798bc48",
+      "title": "Pine Taiwan Risk draw-trigger 6",
+      "version": 6
+    },
+    "draw-trigger-percent-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-draw-trigger-percent-v5.pine",
+      "sha256": "d36f368636e0d0b965e3386691df72f21b6a2a49e57ca1bb3e718a239f22a05c",
+      "fingerprint": "d055a90f",
+      "title": "Pine Taiwan Risk draw-trigger-percent 5",
+      "version": 5
+    },
+    "legacy-v4": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v4.pine",
+      "sha256": "df9d207a4a44310aadd6ba33772c82306d55edc8846f67f916e128d31dc66388",
+      "fingerprint": "dda75564",
+      "title": "Pine Taiwan Risk legacy 4",
+      "version": 4
+    },
+    "legacy-v1": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v1.pine",
+      "sha256": "92584464c50b776054e8169f03134a139b695e9264112f9502deb2b85bede4c8",
+      "fingerprint": "b34dfc94",
+      "title": "Pine Taiwan Risk legacy 1",
+      "version": 1
+    },
+    "legacy-v2": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v2.pine",
+      "sha256": "bd3dc30dc4ac40c16bc6ebb7995785788180a8da97aef74380143e56a4363fd4",
+      "fingerprint": "f60bc9a8",
+      "title": "Pine Taiwan Risk legacy 2",
+      "version": 2
+    },
+    "legacy-v3": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v3.pine",
+      "sha256": "e7c2fee0837b76a2ecdbcc094093e44949869560b612631027c23000ab4c90a7",
+      "fingerprint": "6d018770",
+      "title": "Pine Taiwan Risk legacy 3",
+      "version": 3
+    },
+    "allow-local-v6": {
+      "file": "pine-tv-taiwan-risk-20261125-allow-local-v6.pine",
+      "sha256": "00242a108e1752bbdf743d8bb8b4b7e28f8b133ecd77ce5974adde1ab591e9ab",
+      "fingerprint": "55be8ba1",
+      "title": "Pine Taiwan Risk allow-local 6",
+      "version": 6
+    },
+    "allow-currency-unsupported-v5": {
+      "file": "pine-tv-taiwan-risk-20261125-allow-currency-unsupported-v5.pine",
+      "sha256": "d9e6237c818c42ca0836b7c66113a103b8f2360cd71bb9cf671f5a85193de2c3",
+      "fingerprint": "796b3e57",
+      "title": "Pine Taiwan Risk allow 5",
+      "version": 5
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "allow-local-v6",
+      "status": "compile-diagnostic",
+      "after": "2026-11-25T09:36:10.954Z",
+      "before": "2026-11-25T09:36:32.671Z",
+      "message": "Cannot use \"strategy.risk.allow_entry_in\" in local scope",
+      "line": 6,
+      "column": 5,
+      "code": "CE10188"
+    },
+    {
+      "id": "allow-currency-unsupported-v5",
+      "status": "compile-diagnostic",
+      "after": "2026-11-25T09:35:09.869Z",
+      "before": "2026-11-25T09:35:39.879Z",
+      "message": "Undeclared identifier 'currency'",
+      "line": 2,
+      "column": 106
+    }
+  ],
+  "pending": [
+    {
+      "id": "legacy-v1",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:39:09.937Z",
+      "before": "2026-11-25T09:39:24.309Z"
+    },
+    {
+      "id": "legacy-v2",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:38:55.456Z",
+      "before": "2026-11-25T09:39:09.937Z"
+    },
+    {
+      "id": "legacy-v3",
+      "status": "compiled-output-unavailable",
+      "reason": "Chart CSV download produced no saved file or download receipt",
+      "after": "2026-11-25T09:39:24.309Z",
+      "before": "2026-11-25T09:39:52.317Z"
+    }
+  ]
+}

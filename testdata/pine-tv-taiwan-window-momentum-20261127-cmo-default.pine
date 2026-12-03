@@ -1,0 +1,2 @@
+study("TW cmo call default")
+plot(cmo(close, 5))

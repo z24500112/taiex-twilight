@@ -1,0 +1,3 @@
+//@version=1
+strategy("TW sizing lookup 1")
+plot(strategy.default_entry_qty(close), "Qty v1")

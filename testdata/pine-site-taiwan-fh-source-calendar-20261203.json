@@ -1,0 +1,137 @@
+{
+  "native": {
+    "file": "pine-tv-taiwan-fh-source-calendar-20261203.json",
+    "sha256": "689bc1b213defcc45fa205fcd3f96ef405255c6413765f4fc1306c026e414ad4"
+  },
+  "exchange": {
+    "file": "pine-twse-taiwan-fh-sessions-20261203.json",
+    "sha256": "a4fec3df5eed005fec7664c9428d23d603d8a2bcd3f4b6a22ead35bc0a80b6f5"
+  },
+  "baseline": {
+    "file": "pine-site-taiwan-honhai-equity-accounts-20261203.json",
+    "sha256": "09c73ae53841a110c7541bed7f6b507a7aee969536b677881026f3e76ac139fc"
+  },
+  "api": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-api.json.gz",
+    "sha256": "f05c0f50fd74cd5c505af38b0e04128faa49e88da2b3043fe0d57db3fd17a411",
+    "response_sha256": "936e3a21351c1d6bfdf89867042f347a1da4fc8de8b115080c651d902699b649"
+  },
+  "defaultAPI": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-default.json.gz",
+    "sha256": "82f560ff535271e7f8325d7acafd7b3686b68ddee6c348670dba0fde455e8e9b",
+    "response_sha256": "c72fc9272e68c7abca0fb7e8ea5c22548c37bf8301d1afc3d2a83f23c0700f37"
+  },
+  "priorReports": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-before.json.gz",
+    "sha256": "00df49247efc65e0db2a44b4fa82f2b62d773500a14711bdb7c2e4ce4826152d",
+    "response_sha256": "1d7be4a2f317a4dad04b78ef240ca22249a12a3e3b9f0e693ed9a416a5a1f5b5"
+  },
+  "priorSources": [
+    {
+      "file": "internal/httpapi/pine_events.go",
+      "sha256_lf": "18500137f31cf15ffbce715fbd43dd9d40b50e09483658d9c43b3d428ea7982e"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_balances.go",
+      "sha256_lf": "a6273bb3f96fab6fd758fba039e994ba78280115d3793fc854fed554b34a45ff"
+    }
+  ],
+  "supportingSources": [
+    {
+      "file": "internal/httpapi/pine_events.go",
+      "sha256_lf": "c05b9e48f43efe68dba74d59932aa180b862161e5ae09e0d6c455f7242e96e48"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_financial_eps.go",
+      "sha256_lf": "371696f5f19c88f63171ba3e8463c2590766a6162ea2bd4a0171a39a9221c4fb"
+    },
+    {
+      "file": "internal/httpapi/pine_book_value.go",
+      "sha256_lf": "f39b20864fe9bf2f3d834574c9110e35e2abfd8c583e9f109f7b43c049a4fc75"
+    },
+    {
+      "file": "internal/httpapi/pine_book_value_capital.json",
+      "sha256_lf": "03c5e9df8467159b39a83e8a3636267004d77625bdf6969d6478aee21ccc50ca"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_sheet.go",
+      "sha256_lf": "e4aaeb2985f56f4a043109e4f8337e856346c8bf4a6f32e20c800eed93b79481"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_sheet_filings.json",
+      "sha256_lf": "f8755c8e5ab2bf448724fdd5d02268435218d853dad82b16861789412f6189b9"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_share_basis.json",
+      "sha256_lf": "f4bad5943641072a643f31d88533e86372dfb380b6ced78384f9c0ed939b607f"
+    },
+    {
+      "file": "internal/httpapi/pine_tsmc_common_shares.json",
+      "sha256_lf": "ffb2db4685d4675ae6fabd26914d405604c6787d01ccb9dc11dc20c3ceff9f60"
+    },
+    {
+      "file": "internal/httpapi/pine_mops_financial_filings.json",
+      "sha256_lf": "6b62949d7e33ae5ac4a52c02749b134baa6189659e7c59fd55a1a8f2e3fbcfe7"
+    },
+    {
+      "file": "internal/httpapi/pine_tsmc_filings.json",
+      "sha256_lf": "0ea73aeba56d4bc2e60aa9d042b98b8a60208039b3dbeea981a7f0817037a137"
+    },
+    {
+      "file": "internal/httpapi/pine_cashflows.go",
+      "sha256_lf": "8b2e4a1fcde65ddc3bb8e92e8dab5b38c37cf3c1dcb4771e611f95fc00cff061"
+    },
+    {
+      "file": "internal/httpapi/pine_fiscal_growth.go",
+      "sha256_lf": "501db9df031338e217b4e734e8aac22834fd15f7247d94ff7d37d78df8e94fa3"
+    },
+    {
+      "file": "internal/httpapi/pine_financial_eps.go",
+      "sha256_lf": "5bf614d1a36bf6acdd0a73adb69b57ffc878dc0f8b1ece1ff43b726ed7f6bee4"
+    },
+    {
+      "file": "internal/httpapi/pine_tsmc_growth_revenue.json",
+      "sha256_lf": "56ec09444fe6022e88b130a6ddb5ce55ecccc15f22a0ba1e32cd69f6a8c62775"
+    },
+    {
+      "file": "internal/httpapi/pine_balance_ratios.go",
+      "sha256_lf": "c0add1031041acf22598308bfbc6ce4d92fafc1b0d052da9fd77c68313da65b2"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_balances.go",
+      "sha256_lf": "cc92b496b3fd93e3be034eeffcb0ab3b01726dc4adfec2ac47106db9208450d6"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_balances.json",
+      "sha256_lf": "22b29889b5ac0b5999605fe1c8a3cea7800d0eea3533fc016120cdb762593d5f"
+    },
+    {
+      "file": "internal/httpapi/pine_data_import.go",
+      "sha256_lf": "97f2a5a568bed5043447146f3bf4b8e0d27aea075a0c22640826d03dd8b159fe"
+    },
+    {
+      "file": "scripts/pine-taiwan-half-year-inputs.sql",
+      "sha256_lf": "116879dd39fc452567210ef9c192e084a672c675590e313c0543d0ec72d0ad58"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_accounts.json",
+      "sha256_lf": "720311bbe278aa994f3a6b4b511318072f7a487792762b5c144af5ed259c18e1"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_accounts.go",
+      "sha256_lf": "16696e4950db48ca2c877c865e048c45f7c65d069d481b00baee8a07ca470477"
+    },
+    {
+      "file": "internal/httpapi/pine_half_year_sessions.json",
+      "sha256_lf": "2cb030393f83733a7b0ad75e33f802fbed3175913ae42f4477caa52bca4f52e1"
+    },
+    {
+      "file": "web/src/pine-requests.ts",
+      "sha256_lf": "94d19eef2a03ecd8ea0bd2808a7fde519fc234208beedf54a2ed8a0d451cbc78"
+    },
+    {
+      "file": "web/src/pine-events.ts",
+      "sha256_lf": "44b418ae724e84aadf86119fa2d838b2f7ac2fee963a279104247bd056001aa3"
+    }
+  ]
+}

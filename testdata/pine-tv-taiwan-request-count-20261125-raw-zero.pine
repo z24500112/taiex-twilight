@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine Taiwan Raw Zero Count 6")
+id = ticker.standard(syminfo.tickerid)
+lastBrick = request.security(id, timeframe.period, close, calc_bars_count=0)
+plot(lastBrick, "zero")
+if barstate.ishistory and bar_index >= last_bar_index - 89
+    log.info("AZERO|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(lastBrick))
+if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)
+    log.info("AMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(last_bar_index) + "," + str.tostring(syminfo.mintick) + "," + str.tostring(barstate.islastconfirmedhistory) + "," + str.tostring(timenow))

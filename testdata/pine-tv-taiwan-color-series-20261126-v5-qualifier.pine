@@ -1,0 +1,17 @@
+//@version=5
+indicator("Pine Taiwan Color Qualifier 5", precision=10)
+enteredAlpha = input.float(87.75, "Transparency")
+enteredColor = input.color(#123456, "Base color")
+fixed = 87.5 + 0.25
+var float held = 87.75
+simpleAlpha = syminfo.mintick * 0 + 87.75
+seriesColor = dayofmonth % 2 == 0 ? #1234567B : #123456
+tinted(n) => color.new(#123456, n)
+plot(color.t(color.new(#123456, fixed)), "TWCY_fixedExpression")
+plot(color.t(color.new(seriesColor, 87.75)), "TWCY_seriesColor")
+plot(color.t(color.new(enteredColor, 87.75)), "TWCY_inputColor")
+plot(color.t(color.new(#123456, enteredAlpha)), "TWCY_inputAlpha")
+plot(color.t(color.new(#123456, simpleAlpha)), "TWCY_simpleAlpha")
+plot(color.t(color.new(#123456, held)), "TWCY_heldAlpha")
+plot(color.t(tinted(87.75)), "TWCY_functionConst")
+plot(color.t(tinted(enteredAlpha)), "TWCY_functionInput")

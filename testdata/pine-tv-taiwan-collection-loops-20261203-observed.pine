@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 observed loop write", calc_bars_count=24)
+prices = array.from(open, close)
+float total = 0.0
+for [i, value] in prices
+    if i == 0
+        prices.set(99, high)
+    total += value
+if barstate.isconfirmed
+    log.info("CLY|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + str.tostring(total) + "|" + str.tostring(prices.size()))
+plot(total, "Loop total")

@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan Minute Archive 6 2330")
+n(x) => str.tostring(x, "#.################")
+if time >= 1793840400000 and barstate.isconfirmed
+    log.info("TWHMIN|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "," + n(session.ismarket ? 1 : 0))
+if barstate.islast
+    log.info("TWHMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + n(time) + "|" + n(time_close) + "|" + (barstate.isconfirmed ? "true" : "false") + "|" + n(timenow))
+plot(close, "TWHMAR_ref", display=display.none)

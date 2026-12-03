@@ -1,0 +1,17 @@
+//@version=1
+study("Pine TW Legacy Fixed Rank 1",
+  precision=10)
+active = time >= 1793667600000 and time <= 1795136400000
+fires = active and dayofmonth % 3 != 0
+payload = dayofmonth % 2 == 0 ? na : high - low
+which = 1
+held(trig, src, rank) =>
+    valuewhen(trig,
+      src, rank)
+latest = held(fires, close, 0)
+previous = valuewhen(condition=fires, source=payload, occurrence=1)
+moving = valuewhen(fires, payload, which)
+plot(active ? latest : na, "LT_value")
+plot(active ? previous : na, "LT_prev")
+plot(active ? moving : na, "LT_fixed")
+plot(active ? (valuewhen(fires, close > open, 0) ? 1 : 0) : na, "LT_bool")

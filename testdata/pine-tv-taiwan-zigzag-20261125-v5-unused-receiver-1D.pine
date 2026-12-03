@@ -1,0 +1,45 @@
+//@version=5
+indicator("Pine TW Call History 5", precision=10)
+active = time >= 1793667600000 and time <= 1795482000000
+sample = active and dayofmonth % 3 != 1
+history(series float value) =>
+    [value, value[1], value[2], close[1]]
+forward(series float value) => history(value[1])
+prior(series float value) => value[1]
+implicit(value) => value[1]
+type Holder
+    float value
+method earlier(Holder holder, series float data) => data[1]
+var Holder holder = Holder.new(close)
+[now, before, older, chartBefore] = if sample
+    history(close)
+else
+    [float(na), float(na), float(na), float(na)]
+[shiftNow, shiftBefore, shiftOlder, shiftChart] = if sample
+    forward(close)
+else
+    [float(na), float(na), float(na), float(na)]
+implicitBefore = sample ? implicit(close) : na
+methodBefore = sample ? holder.earlier(close) : na
+float first = na
+float second = na
+if active
+    for i = 0 to 1
+        result = prior(close + 100 * i)
+        if i == 0
+            first := result
+        else
+            second := result
+plot(active ? time_close : na, "TWH Clock")
+plot(active ? (sample ? 1 : 0) : na, "TWH Sample")
+plot(now, "TWH Now")
+plot(before, "TWH Before")
+plot(older, "TWH Older")
+plot(chartBefore, "TWH ChartBefore")
+plot(shiftNow, "TWH Shift")
+plot(shiftBefore, "TWH ShiftBefore")
+plot(shiftOlder, "TWH ShiftOlder")
+plot(implicitBefore, "TWH Implicit")
+plot(methodBefore, "TWH Method")
+plot(first, "TWH LoopFirst")
+plot(second, "TWH LoopSecond")

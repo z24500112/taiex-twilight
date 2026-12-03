@@ -1,0 +1,29 @@
+{
+    "window": {
+        "end": "2023-12-29",
+        "start": "2021-08-02"
+    },
+    "captured_at": "2026-11-07T16:41:27.162342+08:00",
+    "core_counts": [
+        {
+            "rows": 2697391,
+            "dataset": "shares"
+        },
+        {
+            "rows": 2589779,
+            "dataset": "institutional"
+        },
+        {
+            "rows": 3048551,
+            "dataset": "broker_daily"
+        },
+        {
+            "rows": 3092595,
+            "dataset": "prices"
+        }
+    ],
+    "source_policy": "Insert missing history; existing other-source records are not overwritten; raw responses retained.",
+    "official_endpoint": "https://www.tpex.org.tw/www/zh-tw/psb/stkQuote",
+    "psb_existing_prices": 0,
+    "psb_existing_shares": 0
+}

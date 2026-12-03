@@ -1,0 +1,53 @@
+//@version=5
+indicator("Pine TW intrabar objects v5", precision=10)
+const string peer = "TWSE_DLY:3321"
+const int dailyFirst = timestamp("03 Nov 2026 09:00 +0800")
+const int dailyEnd = timestamp("20 Nov 2026 13:25 +0800")
+const int minuteFirst = timestamp("16 Nov 2026 10:00 +0800")
+const int minuteEnd = timestamp("17 Nov 2026 10:30 +0800")
+string small = timeframe.isdaily ? "D" : "5"
+int start = timeframe.isdaily ? dailyFirst : minuteFirst
+int stop = timeframe.isdaily ? dailyEnd : minuteEnd
+type QuoteSample
+    int opened
+    int closed
+    array<float> prices
+    float quantity
+    string symbol
+capture() =>
+    QuoteSample.new(time, time_close, array.from(open, high, low, close), volume, syminfo.tickerid)
+fields(int t, int e, float o, float h, float l, float c, float v) =>
+    str.tostring(t) + "~" + str.tostring(e) + "~" + str.tostring(o) + "~" + str.tostring(h) + "~" + str.tostring(l) + "~" + str.tostring(c) + "~" + str.tostring(v)
+values(QuoteSample q) =>
+    fields(q.opened, q.closed, array.get(q.prices, 0), array.get(q.prices, 1), array.get(q.prices, 2), array.get(q.prices, 3), q.quantity)
+writeLane(string lane, array<QuoteSample> objects, array<int> starts, array<int> ends, array<float> os, array<float> hs, array<float> ls, array<float> cs, array<float> vs) =>
+    int rawCount = array.size(starts)
+    int count = array.size(objects)
+    string prefix = lane + "~" + str.tostring(time) + "~"
+    log.info("BIDG~" + prefix + str.tostring(rawCount) + "~" + str.tostring(count))
+    if rawCount > 0
+        for i = 0 to rawCount - 1
+            log.info("BIDR~" + prefix + fields(array.get(starts, i), array.get(ends, i), array.get(os, i), array.get(hs, i), array.get(ls, i), array.get(cs, i), array.get(vs, i)))
+    if count > 0
+        for item in objects
+            log.info("BIDV~" + prefix + values(item) + "~" + item.symbol + "~" + str.tostring(array.size(item.prices)) + "~" + str.tostring(array.avg(item.prices)))
+writePrevious(string lane, array<QuoteSample> objects) =>
+    string prefix = lane + "~" + str.tostring(time) + "~"
+    if na(objects) or array.size(objects) == 0
+        log.info("BIDP~" + prefix + "empty")
+    else
+        QuoteSample q = array.last(objects)
+        log.info("BIDP~" + prefix + values(q))
+[mt, me, mo, mh, ml, mc, mv] = request.security_lower_tf("", small, [time, time_close, open, high, low, close, volume], calc_bars_count=2000)
+[pt, pe, po, ph, pl, pc, pv] = request.security_lower_tf(peer, small, [time, time_close, open, high, low, close, volume], calc_bars_count=2000)
+array<QuoteSample> mine = request.security_lower_tf("", small, capture(), calc_bars_count=2000)
+array<QuoteSample> theirs = request.security_lower_tf(peer, small, capture(), calc_bars_count=2000)
+if time >= start and time < stop and barstate.isconfirmed
+    log.info("BIDB~" + timeframe.period + "~" + syminfo.tickerid + "~" + syminfo.timezone + "~" + syminfo.session + "~" + fields(time, time_close, open, high, low, close, volume))
+    writeLane("own", mine, mt, me, mo, mh, ml, mc, mv)
+    writeLane("peer", theirs, pt, pe, po, ph, pl, pc, pv)
+    if time > start
+        writePrevious("own", mine[1])
+        writePrevious("peer", theirs[1])
+plot(array.size(mine), "BID Own count")
+plot(array.size(theirs), "BID Peer count")

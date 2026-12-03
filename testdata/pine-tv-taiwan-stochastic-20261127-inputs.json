@@ -1,0 +1,112 @@
+{
+  "fixture": "pine-tv-taiwan-stochastic-20261127.json",
+  "fixture_sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "adjustForDividends": false,
+  "timezone": "Asia/Taipei",
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "inputs": {
+    "Period": 3
+  },
+  "previousInputs": {
+    "Period": 9
+  },
+  "observations": "The indicator Inputs dialog was changed from 9 to 3 on the same daily chart without editing the program. Legend strings were read from each indicator on the last bar after the recalculation.",
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-stochastic-20261127-v1.pine",
+      "source_sha256": "1b8c639003b3e34d6ca10e22d5745113da8c28fe4faf5a31ff3b9ffa0b54e35b",
+      "original": "TWSE_DLY_2330, 1D (381).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-three-v1.csv.gz",
+      "csv_sha256": "2cf54900e65b3d4a0044d7067a445fad97358fc41a9cb1db11db7bd1b87210a9",
+      "packed_sha256": "54d3f8205881ebda73affe627bed97ba33e758be9b0b54be0f78d1adea1b210a",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "legend": [
+        "44,449,745.0000000000",
+        "59.5238095238",
+        "76.2515262515",
+        "62.7812002812",
+        "0",
+        "0",
+        "50.0000000000"
+      ]
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-stochastic-20261127-v6.pine",
+      "source_sha256": "1abad173e6cf2b230b6104c8140bc7dc571da287d367cc880ae58f156029e1e0",
+      "original": "TWSE_DLY_2330, 1D (380).csv",
+      "file": "pine-tv-taiwan-stochastic-20261127-three-v6.csv.gz",
+      "csv_sha256": "2cf54900e65b3d4a0044d7067a445fad97358fc41a9cb1db11db7bd1b87210a9",
+      "packed_sha256": "54d3f8205881ebda73affe627bed97ba33e758be9b0b54be0f78d1adea1b210a",
+      "columns": [
+        "KD shares",
+        "RSV",
+        "K",
+        "D",
+        "Bull cross",
+        "Bear cross",
+        "Single-bar RSV"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "legend": [
+        "44,449,745.0000000000",
+        "59.5238095238",
+        "76.2515262515",
+        "62.7812002812",
+        "0",
+        "0",
+        "50.0000000000"
+      ]
+    }
+  ],
+  "readout": {
+    "version": 6,
+    "program": "pine-tv-taiwan-stochastic-20261127-precision.pine",
+    "source_sha256": "8de22420e98438507ef8709cbd39d40b77c81f380b70970a2a54723100013ab7",
+    "original": "TWSE_DLY_2330, 1D (382).csv",
+    "file": "pine-tv-taiwan-stochastic-20261127-precision.csv.gz",
+    "csv_sha256": "870f59e36162f1af63f87d91052a1676a629bf50ebd10e8988bf152bd26aeb82",
+    "packed_sha256": "52774a46f5493d6b3c66479647124c5da605d46f8081ff82a4146fb0747bc4e7",
+    "columns": [
+      "int zero",
+      "float zero",
+      "int one",
+      "float one",
+      "negative one",
+      "third",
+      "two decimals"
+    ],
+    "rows": 300,
+    "first": 1756688400000,
+    "last": 1795654800000,
+    "legend": [
+      "0",
+      "0",
+      "1.0000000000",
+      "1.0000000000",
+      "−1.0000000000",
+      "715.0000000000",
+      "715.00"
+    ]
+  }
+}

@@ -1,0 +1,1803 @@
+{
+  "fixture": "pine-tv-taiwan-price-math-20261127.json",
+  "fixture_sha256": "27ed070ec0df772be3bb1d161dceffc6a6b1b674027cf2a1e4af40923ad8a334",
+  "siteCutoff": "2026-11-26",
+  "bars": 300,
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-price-math-20261127-v1.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8520902,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-price-math-20261127-v2.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8538300,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-price-math-20261127-v3.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8554838,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-price-math-20261127-v4.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8503959,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-price-math-20261127-v5.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8515624,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-price-math-20261127-v6.pine",
+      "forming": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            8410115,
+            5,
+            5,
+            5,
+            1,
+            5,
+            5,
+            5,
+            2.5,
+            5,
+            -10,
+            5,
+            -2.5,
+            1,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Half body": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Signal source": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Absolute": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Direction": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Rounded": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Floor": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Ceiling": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Pair maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three minimum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Three maximum": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Four mean x4": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 70,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Short filter": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 770,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-price-math-20261127-v1-wide.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 17 行，第 6 欄：Pine Script v1 Error at @L17:C5: Cannot call `min` with arguments (series, series, series); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series;",
+      "matched": true
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-price-math-20261127-v2-wide.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 17 行，第 6 欄：Pine Script v2 Error at @L17:C5: Cannot call `min` with arguments (series, series, series); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series;",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-price-math-20261127-v3-wide.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 17 行，第 6 欄：Pine Script v3 Error at @L17:C5: Cannot call `min` with arguments (series, series, series); available overloads: min(const integer, const integer) => const integer; min(integer, integer) => integer; min(series[integer], series[integer]) => series[integer]; min(const float, const float) => const float; min(float, float) => float; min(series, series) => series;",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

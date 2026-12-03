@@ -1,0 +1,230 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartAdjustment": "dividend adjustment off",
+  "marketState": "closed",
+  "barReplay": false,
+  "calcBarsCount": 4500,
+  "siteInputs": {
+    "file": "pine-site-taiwan-closed-windows-20261203-inputs.json.gz",
+    "sha256": "ef948b5e9c1dd109e87c6c2af0c4518dc20396eb11512637f5116dde3b11405b"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-trade-minutes-20261203.pine",
+    "sha256": "3000acfad15e72f5cd0a8f07cf3d28d3e3859b09e29b962fdd82d655b617a8cf"
+  },
+  "verifiedEditorFNV": "a3967976",
+  "sourceCalcBarsCount": 20000,
+  "minuteWindowStart": "2026-11-03",
+  "captures": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 trade minutes.csv",
+      "csv_sha256": "36593359562b767b0476885396c1bf0af63f7c74db6e902ad0aca9ea0382e8cf",
+      "rows": 270,
+      "hostBars": 22,
+      "first": 1793667600000,
+      "last": 1796173200000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 trade minutes (1).csv",
+      "csv_sha256": "99344690a82bc166d41cc902c8d6a7978be631e520739508505c6e25f217cdeb",
+      "rows": 262,
+      "hostBars": 5,
+      "first": 1793581200000,
+      "last": 1796000400000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 trade minutes (2).csv",
+      "csv_sha256": "6cf88fcbdcb5e332db3564b4b7e96d1bd17492ff47884e033e6c8001f2131f07",
+      "rows": 258,
+      "hostBars": 2,
+      "first": 1793581200000,
+      "last": 1796086800000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 trade minutes (3).csv",
+      "csv_sha256": "cdbf8ab89cdebb209e2b60c7b4d2f1bc3f6b70a796abbd6833b8c2b5a92436d8",
+      "rows": 9000,
+      "hostBars": 4500,
+      "first": 1794201720000,
+      "last": 1796189040000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 trade minutes (4).csv",
+      "csv_sha256": "a29ce0ae9f5966b5eedc04164fadc9485b1da355fc1c9d90a9956af8eeda36d1",
+      "rows": 2332,
+      "hostBars": 1166,
+      "first": 1793667600000,
+      "last": 1796188800000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 trade minutes (5).csv",
+      "csv_sha256": "af7656d38604dae2d062cd57abaf1db60307312dd679fdb553010298b0760372",
+      "rows": 1188,
+      "hostBars": 594,
+      "first": 1793667600000,
+      "last": 1796188800000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 trade minutes (6).csv",
+      "csv_sha256": "ea803e32813d7feeafba6dc3de662f26bf0ce3b87f3a6856541bc2f738271995",
+      "rows": 792,
+      "hostBars": 396,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 trade minutes (7).csv",
+      "csv_sha256": "f2e459c622c1d945756c2a2db1f74cdfb51042b4fc63ddadb887c8170851a322",
+      "rows": 396,
+      "hostBars": 198,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 trade minutes (8).csv",
+      "csv_sha256": "6e78117afcfd07dc6e5cb3c38e0e4ff862e0b115cdbd2d9a1d0f0d68d1168947",
+      "rows": 318,
+      "hostBars": 110,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 trade minutes (9).csv",
+      "csv_sha256": "36593359562b767b0476885396c1bf0af63f7c74db6e902ad0aca9ea0382e8cf",
+      "rows": 270,
+      "hostBars": 22,
+      "first": 1793667600000,
+      "last": 1796173200000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 trade minutes (10).csv",
+      "csv_sha256": "9764a097f949798d564673339ef1ea3338c235ca96a2d5ab8d19642a3b434d19",
+      "rows": 270,
+      "hostBars": 22,
+      "first": 1793667600000,
+      "last": 1796173200000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 trade minutes (11).csv",
+      "csv_sha256": "b009f3ad0aedf3a1a4bb4495d1bc06953ea05dbaba880c19a93120c6c85b1d6a",
+      "rows": 262,
+      "hostBars": 5,
+      "first": 1793581200000,
+      "last": 1796000400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 trade minutes (12).csv",
+      "csv_sha256": "f77f9498a00587b0df6ca6c9271ceab25cc99d40471410f3e843b5937316b02f",
+      "rows": 258,
+      "hostBars": 2,
+      "first": 1793581200000,
+      "last": 1796086800000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 trade minutes (13).csv",
+      "csv_sha256": "d66be1ed61caa07d85037cf28bae86a5e83df259e4a9ec2f9aedc3d780a0d23e",
+      "rows": 3916,
+      "hostBars": 1958,
+      "first": 1793667600000,
+      "last": 1796188620000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 trade minutes (14).csv",
+      "csv_sha256": "f6f8d3955fa6c2c17c37cd76ac22ca27ef5d1dbd1a61abe9096d85358b9ff16f",
+      "rows": 1816,
+      "hostBars": 908,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 trade minutes (15).csv",
+      "csv_sha256": "313456ce4939d57ffb36d42eadb57f0bff0675a440e76b840011466e3e756194",
+      "rows": 1086,
+      "hostBars": 543,
+      "first": 1793667600000,
+      "last": 1796188200000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 trade minutes (16).csv",
+      "csv_sha256": "19857a8cfc438f87774c05635fa303a88cc66736ad6f7ae4822900343f465aa6",
+      "rows": 764,
+      "hostBars": 382,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 trade minutes (17).csv",
+      "csv_sha256": "b120e44fd2bc334aff75ade462f36027d2d89af715e9f2c404b76491a32ea345",
+      "rows": 394,
+      "hostBars": 197,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 trade minutes (18).csv",
+      "csv_sha256": "7c143cc62236080b953845087506ba6ef86ef7a44344c845410dc91577570a5f",
+      "rows": 318,
+      "hostBars": 110,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 trade minutes (19).csv",
+      "csv_sha256": "9764a097f949798d564673339ef1ea3338c235ca96a2d5ab8d19642a3b434d19",
+      "rows": 270,
+      "hostBars": 22,
+      "first": 1793667600000,
+      "last": 1796173200000
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-trade-minutes-20261203-logs.json.gz",
+    "sha256": "aeb1acdace10324619e377101cc2d9d4b63633f6c88a9cb74e3feb55bfa5dc5e"
+  }
+}

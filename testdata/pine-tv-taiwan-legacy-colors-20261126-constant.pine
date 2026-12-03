@@ -1,0 +1,4 @@
+//@version=4
+study("Pine v4 color constant", precision=8)
+tone = color.red
+plot(close, "PCR_constant", color=tone)

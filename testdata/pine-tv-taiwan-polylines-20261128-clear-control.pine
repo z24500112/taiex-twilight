@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW polyline read-only list v6", overlay=true, calc_bars_count=5)
+array<chart.point> points = array.from(chart.point.now(low), chart.point.from_index(bar_index + 1, high))
+polyline id = polyline.new(points)
+if bar_index == 2
+    array.clear(polyline.all)
+plot(array.size(polyline.all), "PL read-only count")

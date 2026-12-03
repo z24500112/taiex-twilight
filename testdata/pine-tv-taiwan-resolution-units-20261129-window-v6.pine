@@ -1,0 +1,31 @@
+//@version=6
+indicator("TW v6 resolution history window", overlay=false, precision=0, calc_bars_count=6, dynamic_requests=true)
+batch = input.int(0, "Resolution batch", minval=0, maxval=61)
+depth = input.int(16, "Requested history", minval=1, maxval=2048)
+peer = input.symbol("TWSE_DLY:2317", "Requested stock")
+
+bit(simple bool value) => value ? "1" : "0"
+num(float value) => str.tostring(value, "#.##########")
+
+describe() =>
+    string flags = bit(timeframe.isdaily) + bit(timeframe.isweekly) + bit(timeframe.ismonthly) + bit(timeframe.isdwm) + bit(timeframe.isintraday) + bit(timeframe.isminutes) + bit(timeframe.isseconds) + bit(timeframe.isticks)
+    string frame = syminfo.tickerid + "|" + timeframe.period + "|" + timeframe.main_period + "|" + str.tostring(timeframe.multiplier) + "|" + flags
+    frame + "|" + num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+
+resolution(int group, int member) =>
+    switch
+        group < 45 => str.tostring(32 * group + member + 1)
+        group < 57 => str.tostring(32 * (group - 45) + member + 1) + "D"
+        group < 59 => str.tostring(32 * (group - 57) + member + 1) + "W"
+        group == 59 => str.tostring(member + 1) + "M"
+        group == 60 => member == 0 ? "1S" : member == 1 ? "5S" : member == 2 ? "10S" : member == 3 ? "15S" : member == 4 ? "30S" : "45S"
+        => member == 0 ? "1T" : member == 1 ? "10T" : member == 2 ? "100T" : "1000T"
+
+int count = batch == 56 ? 13 : batch == 58 ? 20 : batch == 59 ? 12 : batch == 60 ? 6 : batch == 61 ? 4 : 32
+log.info("TFH|" + str.tostring(batch) + "|" + str.tostring(bar_index) + "|" + describe())
+for i = 0 to count - 1
+    string tf = resolution(batch, i)
+    string row = request.security(peer, tf, describe(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, calc_bars_count=depth)
+    log.info("TFR|" + str.tostring(batch) + "|" + str.tostring(time) + "|" + tf + "|" + (na(row) ? "~" : row))
+plot(time, "RU host time")
+plot(count, "RU requests")

@@ -1,0 +1,3 @@
+//@version=4
+study("Pine TW Legacy Valuewhen Negative Literal")
+plot(valuewhen(close >= open, close, -1), "LT_negative")

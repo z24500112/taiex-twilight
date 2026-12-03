@@ -1,0 +1,84 @@
+{
+    "jobs": [
+        {
+            "id": 74,
+            "done": 101773,
+            "state": "completed",
+            "total": 101773,
+            "failed": 0,
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "updated_at": "2026-11-07T16:24:35.706698+08:00"
+        },
+        {
+            "id": 3423,
+            "done": 1,
+            "state": "completed",
+            "total": 1,
+            "failed": 0,
+            "message": "休市日，無分鐘行情；依交易日曆略過本次下載與重試",
+            "updated_at": "2026-11-07T16:23:55.019606+08:00"
+        },
+        {
+            "id": 3424,
+            "done": 1,
+            "state": "completed",
+            "total": 1,
+            "failed": 0,
+            "message": "休市日，無分鐘行情；依交易日曆略過本次下載與重試",
+            "updated_at": "2026-11-07T16:23:55.033485+08:00"
+        }
+    ],
+    "note": "Batch completion does not imply every dataset and historical day has source data; existing no_data gaps are retained.",
+    "deployment": "worker only; API, realtime, backtest and screening containers were not restarted",
+    "validation": "go test ./internal/jobs ./internal/realtime passed, including PostgreSQL integration tests in isolated schemas",
+    "verified_at": "2026-11-07T16:25:12.378834+08:00",
+    "initial_error": "32 batches received upstream HTTP 500 on 2026-11-06 after 3 attempts",
+    "closed_day_jobs": [
+        {
+            "state": "no_data",
+            "job_id": 3423,
+            "symbol": "5530",
+            "message": "休市日，無分鐘行情；依交易日曆略過本次下載與重試",
+            "attempts": 1,
+            "row_count": 0,
+            "start_date": "2026-11-07"
+        },
+        {
+            "state": "no_data",
+            "job_id": 3424,
+            "symbol": "6182",
+            "message": "休市日，無分鐘行情；依交易日曆略過本次下載與重試",
+            "attempts": 1,
+            "row_count": 0,
+            "start_date": "2026-11-07"
+        }
+    ],
+    "retried_batches": [
+        {
+            "state": "fetched",
+            "batches": 9,
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "source_rows": 4959
+        },
+        {
+            "state": "fetched",
+            "batches": 15,
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "source_rows": 230023
+        },
+        {
+            "state": "fetched",
+            "batches": 1,
+            "dataset": "TaiwanStockMonthPrice",
+            "source_rows": 37446
+        },
+        {
+            "state": "fetched",
+            "batches": 7,
+            "dataset": "TaiwanStockWeekPrice",
+            "source_rows": 230475
+        }
+    ],
+    "original_no_data_batches": 17623,
+    "remaining_failed_coverage": 0
+}

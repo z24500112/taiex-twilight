@@ -1,0 +1,65 @@
+{
+  "source": "臺灣證券交易所公開資訊觀測站／財報書電子書",
+  "registry": "https://doc.twse.com.tw/server-java/t57sb01",
+  "document_lookup": {
+    "step": 9,
+    "kind": "A",
+    "co_id": "<stock code>",
+    "filename": "<file>"
+  },
+  "unit": "thousands TWD",
+  "ticker": "TWSE:2317",
+  "table": "暫時性差異金額及其所得稅影響數明細／遞延所得稅資產（負債）－非流動",
+  "column": "本期所得稅影響數",
+  "liability_line": "採權益法之國外投資收益",
+  "liability_sign": "magnitude of the parenthesized liability in the filing",
+  "filings": [
+    {
+      "file": "200604_2317_A02.pdf",
+      "sha256": "cc2c5a2103856696f8cd8f9486dff4c67b89e5bd36b27c976c61d05d6b53dc3a",
+      "filed_at": "2007-04-28T22:41:58+08:00",
+      "fiscal_end": "2006-12-31",
+      "pdf_page": 29,
+      "total_assets_as_filed": 626602149,
+      "liability_gross": 7486034,
+      "liability_net": 6981270,
+      "asset_lines": {
+        "應計退休金負債超限數": 193527,
+        "折舊費用財稅差": 11001,
+        "虧損扣抵": 82437,
+        "其他": 217799
+      }
+    },
+    {
+      "file": "200702_2317_A02.pdf",
+      "sha256": "d92642477be804e4fae617998d9a439d584a38d81ffcbf0324b1e6a2011f6937",
+      "filed_at": "2007-09-11T18:03:32+08:00",
+      "fiscal_end": "2007-06-30",
+      "pdf_page": 27,
+      "total_assets_as_filed": 726296593,
+      "liability_gross": 7056928,
+      "liability_net": 6030074,
+      "asset_lines": {
+        "應計退休金負債超限數": 195852,
+        "折舊費用財稅差": 31855,
+        "其他": 799147
+      }
+    },
+    {
+      "file": "200704_2317_A02.pdf",
+      "sha256": "fbdd142c6a6a8a660433f87d5663bf57aa7b440266f5249a196254ddde7af89a",
+      "filed_at": "2008-04-22T20:42:43+08:00",
+      "fiscal_end": "2007-12-31",
+      "pdf_page": 28,
+      "total_assets_as_filed": 867297055,
+      "liability_gross": 8708670,
+      "liability_net": 7634869,
+      "asset_lines": {
+        "應計退休金負債超限數": 198468,
+        "折舊費用財稅差": 48600,
+        "虧損扣抵": 389311,
+        "其他": 437422
+      }
+    }
+  ]
+}

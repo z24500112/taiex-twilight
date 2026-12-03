@@ -1,0 +1,22 @@
+//@version=6
+indicator("TW v6 lower resolution units", overlay=false, precision=0, calc_bars_count=6, dynamic_requests=true)
+lower = input.timeframe("5", "Lower resolution", options=["1S", "5S", "10S", "15S", "30S", "45S", "1", "5", "10", "15", "30", "60", "1D", "1W", "1M"])
+peer = input.symbol("TWSE_DLY:2317", "Requested stock")
+
+bit(simple bool value) => value ? "1" : "0"
+num(float value) => str.tostring(value, "#.##########")
+
+describe() =>
+    string flags = bit(timeframe.isdaily) + bit(timeframe.isweekly) + bit(timeframe.ismonthly) + bit(timeframe.isdwm) + bit(timeframe.isintraday) + bit(timeframe.isminutes) + bit(timeframe.isseconds) + bit(timeframe.isticks)
+    string frame = syminfo.tickerid + "|" + timeframe.period + "|" + timeframe.main_period + "|" + str.tostring(timeframe.multiplier) + "|" + flags
+    frame + "|" + num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+
+array<string> children = request.security_lower_tf(peer, lower, describe(), ignore_invalid_timeframe=true, calc_bars_count=120)
+int count = na(children) ? -1 : children.size()
+log.info("TFH|" + lower + "|" + str.tostring(bar_index) + "|" + describe())
+log.info("TFL|" + lower + "|" + str.tostring(time) + "|" + str.tostring(count))
+if count > 0
+    for [i, row] in children
+        log.info("TFC|" + lower + "|" + str.tostring(time) + "|" + str.tostring(i) + "|" + row)
+plot(time, "RU lower host time")
+plot(count, "RU intrabars")

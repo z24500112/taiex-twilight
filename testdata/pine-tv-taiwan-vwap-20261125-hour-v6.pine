@@ -1,0 +1,22 @@
+//@version=6
+indicator("Pine Taiwan VWAP Hour 6", precision=10)
+src = close / 11.0
+new_day = timeframe.change("D")
+new_week = timeframe.change("1W")
+reset = time == 1794798000000 or time == 1794880800000
+missing = time == 1794794400000 or time == 1794877200000 or time == 1794974400000
+masked = missing ? float(na) : src
+builtin = ta.vwap
+plain = ta.vwap(src)
+daily = ta.vwap(src, new_day)
+masked_default = ta.vwap(masked)
+masked_daily = ta.vwap(masked, session.isfirstbar_regular)
+[a, hi, lo] = ta.vwap(src, reset, 2.0)
+[w, w_hi, w_lo] = ta.vwap(src, new_week, 1.0)
+[c, c_hi, c_lo] = ta.vwap(100.5, new_week, 1.0)
+[z, z_hi, z_lo] = ta.vwap(src, new_week, 0.0)
+[rt, ri, rp, rw] = request.security(syminfo.tickerid, "D", [time, ta.vwap, ta.vwap(close), ta.vwap(close, timeframe.change("1W"))], lookahead=barmerge.lookahead_off)
+plot(a, "vwap")
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1794790800000 and time <= 1794978000000
+    log.info("TWVH|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + n(builtin) + "," + n(plain) + "," + n(daily) + "," + n(masked_default) + "," + n(masked_daily) + "," + n(a) + "," + n(hi) + "," + n(lo) + "," + n(w) + "," + n(w_hi) + "," + n(w_lo) + "," + n(c) + "," + n(c_hi) + "," + n(c_lo) + "," + n(z) + "," + n(z_hi) + "," + n(z_lo) + "," + n(rt) + "," + n(ri) + "," + n(rp) + "," + n(rw))

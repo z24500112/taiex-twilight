@@ -1,0 +1,432 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser, Pine Logs and UNIX chart data",
+  "adjustment": "unadjusted",
+  "cases": [
+    [
+      "denseEarly",
+      "gaps_off",
+      "lookahead_on"
+    ],
+    [
+      "sparseEarly",
+      "gaps_on",
+      "lookahead_on"
+    ],
+    [
+      "denseConfirmed",
+      "gaps_off",
+      "lookahead_off"
+    ],
+    [
+      "sparseConfirmed",
+      "gaps_on",
+      "lookahead_off"
+    ]
+  ],
+  "symbols": [
+    [
+      "tsmc",
+      "TWSE_DLY:2330"
+    ],
+    [
+      "guc",
+      "TPEX:6488"
+    ]
+  ],
+  "valueFields": [
+    "Start",
+    "End",
+    "Price",
+    "Prior",
+    "Mean",
+    "OnlyUp"
+  ],
+  "sources": {
+    "1": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v1.pine",
+      "sha256": "9db16a8de985f688fd3d29893bdb76e6f942a50fd628152b0f6b53e6f0389864"
+    },
+    "2": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v2.pine",
+      "sha256": "61ca8fe7299d27e7c9a9866bbdf936b5fc947ff7e7988ee0eac8728fc00fc243"
+    },
+    "3": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v3.pine",
+      "sha256": "3712e427793438711118d3ef3cb1981464c8aa61c4be108f797a4886b8671b35"
+    },
+    "4": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v4.pine",
+      "sha256": "f9aa58bc2fd83202e4b8e67eb972d65a60609aabddf8e3154cfcdfa1fd980303"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v5.pine",
+      "sha256": "a1d255ddabf71c7d6add9b808a213ad561248e847678dac9d4b83eb5658ca6d5"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-v6.pine",
+      "sha256": "e7451beb45789cff3be8cdf0a47b8a6821bebe6fb2093884483665628b8a737d"
+    }
+  },
+  "captures": [
+    {
+      "version": 1,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v1.csv.gz",
+      "csv_sha256": "57ae7f73a5eed7424bc69c79eba8ee854b6a0134ffe9e3d4a89742084ce38b21",
+      "bars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "columns": [
+        "TWM1_tsmc_denseEarly_Start",
+        "TWM1_tsmc_denseEarly_Price",
+        "TWM1_tsmc_denseEarly_Prior",
+        "TWM1_tsmc_denseEarly_Mean",
+        "TWM1_tsmc_denseEarly_OnlyUp",
+        "TWM1_tsmc_sparseEarly_Start",
+        "TWM1_tsmc_sparseEarly_Price",
+        "TWM1_tsmc_sparseEarly_Prior",
+        "TWM1_tsmc_sparseEarly_Mean",
+        "TWM1_tsmc_sparseEarly_OnlyUp",
+        "TWM1_guc_denseEarly_Start",
+        "TWM1_guc_denseEarly_Price",
+        "TWM1_guc_denseEarly_Prior",
+        "TWM1_guc_denseEarly_Mean",
+        "TWM1_guc_denseEarly_OnlyUp",
+        "TWM1_guc_sparseEarly_Start",
+        "TWM1_guc_sparseEarly_Price",
+        "TWM1_guc_sparseEarly_Prior",
+        "TWM1_guc_sparseEarly_Mean",
+        "TWM1_guc_sparseEarly_OnlyUp"
+      ]
+    },
+    {
+      "version": 2,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v2.csv.gz",
+      "csv_sha256": "99e24472842ee39077257210df39566f10302efcb3a722e39606c8641e4c8953",
+      "bars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "columns": [
+        "TWM2_tsmc_denseEarly_Start",
+        "TWM2_tsmc_denseEarly_Price",
+        "TWM2_tsmc_denseEarly_Prior",
+        "TWM2_tsmc_denseEarly_Mean",
+        "TWM2_tsmc_denseEarly_OnlyUp",
+        "TWM2_tsmc_sparseEarly_Start",
+        "TWM2_tsmc_sparseEarly_Price",
+        "TWM2_tsmc_sparseEarly_Prior",
+        "TWM2_tsmc_sparseEarly_Mean",
+        "TWM2_tsmc_sparseEarly_OnlyUp",
+        "TWM2_guc_denseEarly_Start",
+        "TWM2_guc_denseEarly_Price",
+        "TWM2_guc_denseEarly_Prior",
+        "TWM2_guc_denseEarly_Mean",
+        "TWM2_guc_denseEarly_OnlyUp",
+        "TWM2_guc_sparseEarly_Start",
+        "TWM2_guc_sparseEarly_Price",
+        "TWM2_guc_sparseEarly_Prior",
+        "TWM2_guc_sparseEarly_Mean",
+        "TWM2_guc_sparseEarly_OnlyUp"
+      ]
+    },
+    {
+      "version": 3,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v3.csv.gz",
+      "csv_sha256": "370bfe0bc1fca9e835a357290b7f8ac607bd1a3f030e16e2e36c21ccd8b7d05a",
+      "bars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "columns": [
+        "TWM3_tsmc_denseEarly_Start",
+        "TWM3_tsmc_denseEarly_Price",
+        "TWM3_tsmc_denseEarly_Prior",
+        "TWM3_tsmc_denseEarly_Mean",
+        "TWM3_tsmc_denseEarly_OnlyUp",
+        "TWM3_tsmc_sparseEarly_Start",
+        "TWM3_tsmc_sparseEarly_Price",
+        "TWM3_tsmc_sparseEarly_Prior",
+        "TWM3_tsmc_sparseEarly_Mean",
+        "TWM3_tsmc_sparseEarly_OnlyUp",
+        "TWM3_tsmc_denseConfirmed_Start",
+        "TWM3_tsmc_denseConfirmed_Price",
+        "TWM3_tsmc_denseConfirmed_Prior",
+        "TWM3_tsmc_denseConfirmed_Mean",
+        "TWM3_tsmc_denseConfirmed_OnlyUp",
+        "TWM3_tsmc_sparseConfirmed_Start",
+        "TWM3_tsmc_sparseConfirmed_Price",
+        "TWM3_tsmc_sparseConfirmed_Prior",
+        "TWM3_tsmc_sparseConfirmed_Mean",
+        "TWM3_tsmc_sparseConfirmed_OnlyUp",
+        "TWM3_guc_denseEarly_Start",
+        "TWM3_guc_denseEarly_Price",
+        "TWM3_guc_denseEarly_Prior",
+        "TWM3_guc_denseEarly_Mean",
+        "TWM3_guc_denseEarly_OnlyUp",
+        "TWM3_guc_sparseEarly_Start",
+        "TWM3_guc_sparseEarly_Price",
+        "TWM3_guc_sparseEarly_Prior",
+        "TWM3_guc_sparseEarly_Mean",
+        "TWM3_guc_sparseEarly_OnlyUp",
+        "TWM3_guc_denseConfirmed_Start",
+        "TWM3_guc_denseConfirmed_Price",
+        "TWM3_guc_denseConfirmed_Prior",
+        "TWM3_guc_denseConfirmed_Mean",
+        "TWM3_guc_denseConfirmed_OnlyUp",
+        "TWM3_guc_sparseConfirmed_Start",
+        "TWM3_guc_sparseConfirmed_Price",
+        "TWM3_guc_sparseConfirmed_Prior",
+        "TWM3_guc_sparseConfirmed_Mean",
+        "TWM3_guc_sparseConfirmed_OnlyUp"
+      ]
+    },
+    {
+      "version": 4,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v4.csv.gz",
+      "csv_sha256": "00301ce6dea5cb0c0bd990e873eba2d30a7f368dda6642a4b7dd56383b0406a9",
+      "bars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "columns": [
+        "TWM4_tsmc_denseEarly_Start",
+        "TWM4_tsmc_denseEarly_Price",
+        "TWM4_tsmc_denseEarly_Prior",
+        "TWM4_tsmc_denseEarly_Mean",
+        "TWM4_tsmc_denseEarly_OnlyUp",
+        "TWM4_tsmc_sparseEarly_Start",
+        "TWM4_tsmc_sparseEarly_Price",
+        "TWM4_tsmc_sparseEarly_Prior",
+        "TWM4_tsmc_sparseEarly_Mean",
+        "TWM4_tsmc_sparseEarly_OnlyUp",
+        "TWM4_tsmc_denseConfirmed_Start",
+        "TWM4_tsmc_denseConfirmed_Price",
+        "TWM4_tsmc_denseConfirmed_Prior",
+        "TWM4_tsmc_denseConfirmed_Mean",
+        "TWM4_tsmc_denseConfirmed_OnlyUp",
+        "TWM4_tsmc_sparseConfirmed_Start",
+        "TWM4_tsmc_sparseConfirmed_Price",
+        "TWM4_tsmc_sparseConfirmed_Prior",
+        "TWM4_tsmc_sparseConfirmed_Mean",
+        "TWM4_tsmc_sparseConfirmed_OnlyUp",
+        "TWM4_guc_denseEarly_Start",
+        "TWM4_guc_denseEarly_Price",
+        "TWM4_guc_denseEarly_Prior",
+        "TWM4_guc_denseEarly_Mean",
+        "TWM4_guc_denseEarly_OnlyUp",
+        "TWM4_guc_sparseEarly_Start",
+        "TWM4_guc_sparseEarly_Price",
+        "TWM4_guc_sparseEarly_Prior",
+        "TWM4_guc_sparseEarly_Mean",
+        "TWM4_guc_sparseEarly_OnlyUp",
+        "TWM4_guc_denseConfirmed_Start",
+        "TWM4_guc_denseConfirmed_Price",
+        "TWM4_guc_denseConfirmed_Prior",
+        "TWM4_guc_denseConfirmed_Mean",
+        "TWM4_guc_denseConfirmed_OnlyUp",
+        "TWM4_guc_sparseConfirmed_Start",
+        "TWM4_guc_sparseConfirmed_Price",
+        "TWM4_guc_sparseConfirmed_Prior",
+        "TWM4_guc_sparseConfirmed_Mean",
+        "TWM4_guc_sparseConfirmed_OnlyUp"
+      ]
+    },
+    {
+      "version": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v5.csv.gz",
+      "csv_sha256": "83048a675048e16853af10a95a17fdccd7370a2aaff3e71dde34d81665d28b14",
+      "bars": 320,
+      "first": 1598835600000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5
+    },
+    {
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-v5.csv.gz",
+      "csv_sha256": "320661d52f926346db8d3367dbe672be0eda961c33c83b1b4faeeedfa3758bf3",
+      "bars": 320,
+      "first": 1598835600000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-v6.csv.gz",
+      "csv_sha256": "a460400b9e5c97d288122be57b4614299c067bcc99fc6fc4411d38970e2f14d6",
+      "bars": 320,
+      "first": 1598835600000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5
+    },
+    {
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-v6.csv.gz",
+      "csv_sha256": "316cc2b28018cba794cefe000bf506bec7a9a4e6c8f3b6a0ab0af4dbb4cd6684",
+      "bars": 320,
+      "first": 1598835600000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1m-v6.csv.gz",
+      "csv_sha256": "5274d8ceb8fb9ad4e6526fd20ca9e6683e0bdee2a4bfa6c8c55f1ba59dc6d3d5",
+      "bars": 145,
+      "first": 1412125200000,
+      "last": 1790816400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1m-v6.csv.gz",
+      "csv_sha256": "69177206fcd9b2807c6228089a21e82501e3752be189a1df9f71f3e4d554c86f",
+      "bars": 320,
+      "first": 951872400000,
+      "last": 1790816400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5
+    }
+  ],
+  "warmup": [
+    {
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-2330-1w-warmup-v6.csv.gz",
+      "csv_sha256": "1f32e1cb62d82ca342539e829e9dad062ba7c5ecb77c37161b3907cde4d64f66",
+      "bars": 12,
+      "first": 1593997200000,
+      "last": 1600650000000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "program": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-warmup-v6.pine",
+        "sha256": "b7cfc4763bb707063496a935a349cee23922e99dee0a9655b70fa1977750adcd"
+      }
+    },
+    {
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-warmup-v6.csv.gz",
+      "csv_sha256": "67d866867fe97d25588cdf200afce42adcec8872faf48909c559bb8a58d41b09",
+      "bars": 12,
+      "first": 1593997200000,
+      "last": 1600650000000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "program": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-warmup-v6.pine",
+        "sha256": "b7cfc4763bb707063496a935a349cee23922e99dee0a9655b70fa1977750adcd"
+      }
+    }
+  ],
+  "startup": [
+    {
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-start-321-v6.csv.gz",
+      "csv_sha256": "140fb74e186966e162481772981bdebb896e48a86b3adf90de4dbdf687e9d89f",
+      "bars": 6,
+      "first": 1598835600000,
+      "last": 1601859600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "count": 321,
+      "program": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-start-321-v6.pine",
+        "sha256": "3fb3f4eb929356e577058823bb28198ecbd20644b347eb7e275cbc00289bd58c"
+      }
+    },
+    {
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-start-320-v6.csv.gz",
+      "csv_sha256": "2bf8b099af0a9ea54614b75339137923c81da241aaa4e3aea02c70fc8905bcc5",
+      "bars": 6,
+      "first": 1599440400000,
+      "last": 1602464400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "count": 320,
+      "program": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-start-320-v6.pine",
+        "sha256": "055e5da335bb1cd3df138b31a39346beebb93c4405c01c7294c8fb2cd50747aa"
+      }
+    }
+  ]
+}

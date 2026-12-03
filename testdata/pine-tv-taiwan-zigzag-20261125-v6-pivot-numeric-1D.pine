@@ -1,0 +1,28 @@
+//@version=6
+indicator("Pine TW Pivot Numeric 6", precision=10)
+active = time >= 1793667600000 and time <= 1795482000000
+history(series int steps) =>
+    [bar_index[steps] - bar_index, time[steps], close[steps], volume[steps]]
+forward(series int steps) => history(steps)
+[previousIndex, previousTime, previousClose, previousVolume] = if active
+    forward(2)
+else
+    [int(na), int(na), float(na), float(na)]
+zero = close > 0 ? 0.0 : 1.0
+dev(series float start, series float end) => 100 * (end - start) / math.abs(start)
+up = dev(zero, close)
+down = dev(zero, -close)
+flat = dev(zero, zero)
+plot(active ? time_close : na, "TWP Clock")
+plot(previousIndex, "TWP Index")
+plot(previousTime, "TWP Time")
+plot(previousClose, "TWP Close")
+plot(previousVolume, "TWP Volume")
+plot(active ? (na(up) ? 1 : 0) : na, "TWP UpMissing")
+plot(active ? (up >= 0.65 ? 1 : 0) : na, "TWP UpCompare")
+plot(active ? (na(down) ? 1 : 0) : na, "TWP DownMissing")
+plot(active ? (down <= -0.65 ? 1 : 0) : na, "TWP DownCompare")
+plot(active ? (na(flat) ? 1 : 0) : na, "TWP FlatMissing")
+plot(active ? (nz(up, 13) == 13 ? 1 : 0) : na, "TWP NzFallback")
+plot(active ? (up > down ? 1 : 0) : na, "TWP Ordered")
+plot(active ? (up == up ? 1 : 0) : na, "TWP Equal")

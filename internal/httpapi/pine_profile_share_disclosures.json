@@ -1,0 +1,29 @@
+[
+  {
+    "symbol": "2330", "name": "台積電", "market": "twse", "isin": "TW0002330008", "listed_on": "1994-09-05",
+    "observed_on": "2026-11-27", "registered_shares": 25932364970, "period": "2026-09-30", "published_on": "2026-11-13",
+    "ordinary_capital": 259323650000, "par_twd": 10, "treasury_shares": 0,
+    "document": "TSMC Q3 2026 consolidated financial statements, Equity",
+    "source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm"
+  },
+  {
+    "symbol": "2317", "name": "鴻海", "market": "twse", "isin": "TW0002317005", "listed_on": "1991-06-18",
+    "observed_on": "2026-11-27", "registered_shares": 14028648626, "period": "2026-09-30", "published_on": "2026-11-16",
+    "ordinary_capital": 140757465000, "par_twd": 10, "treasury_shares": 1483078,
+    "document": "202603_2317_AI1.pdf, pages 6, 69–70", "source": "https://doc.twse.com.tw/server-java/t57sb01"
+  },
+  {
+    "symbol": "6488", "name": "環球晶", "market": "tpex", "isin": "TW0006488000", "listed_on": "2015-09-25",
+    "observed_on": "2026-11-27", "registered_shares": 528113725, "period": "2026-09-30", "published_on": "2026-11-06",
+    "ordinary_capital": 5281137000, "par_twd": 10, "treasury_shares": 0,
+    "document": "環球晶 115 年第三季合併財報，第 4、27 頁",
+    "source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf"
+  },
+  {
+    "symbol": "2412", "name": "中華電", "market": "twse", "isin": "TW0002412004", "listed_on": "2000-10-27",
+    "observed_on": "2026-11-27", "registered_shares": 7757446545, "period": "2026-09-30", "published_on": "2026-11-04",
+    "ordinary_capital": 77574465000, "par_twd": 10, "treasury_shares": 0,
+    "document": "中華電信 115 年第三季合併財報，權益之普通股股本",
+    "source": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/shareholder-services/ir-calendar/20261104/3115q3ch.pdf?sc_lang=zh-tw"
+  }
+]

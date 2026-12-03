@@ -1,0 +1,21 @@
+//@version=6
+indicator("Pine Taiwan Intrabar Clock 6", overlay=true)
+id = ticker.renko("TWSE_DLY:00981A", "Traditional", 0.5, true, "OHLC")
+identityClose() => time_close
+a = request.security_lower_tf(id, "60", time_close)
+b = request.security_lower_tf(id, "60", identityClose())
+c = request.security_lower_tf(id, "60", float(time_close))
+d = request.security_lower_tf(id, "60", str.tostring(time_close))
+e = request.security_lower_tf(id, "60", time_close % 1.0)
+one(int i) =>
+    int x = array.get(a, i)
+    int y = array.get(b, i)
+    float z = array.get(c, i)
+    str.tostring(x) + "," + str.tostring(y) + "," + str.tostring(z) + "," + array.get(d, i) + "," + str.tostring(array.get(e, i)) + "," + str.tostring(x % 1.0) + "," + str.tostring(y % 1.0)
+if barstate.ishistory and array.size(a) > 0
+    log.info("SJOIN|" + str.tostring(time) + "|" + array.join(a, ";") + "|" + array.join(b, ";") + "|" + array.join(c, ";"))
+    for i = 0 to array.size(a) - 1
+        log.info("SCELL|" + str.tostring(time) + "|" + str.tostring(i) + "|" + one(i))
+if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)
+    log.info("SMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(barstate.islastconfirmedhistory) + "," + str.tostring(timenow) + "," + str.tostring(last_bar_index))
+plot(close, display=display.none)

@@ -1,0 +1,6 @@
+//@version=1
+study("Pine TW Named Rank Only 1", precision=10)
+active = time >= 1793667600000 and time <= 1795136400000
+fires = active and dayofmonth % 3 != 0
+value = valuewhen(fires, close, occurrence=1)
+plot(active ? value : na, "LR_named")

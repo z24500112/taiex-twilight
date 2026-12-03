@@ -1,0 +1,7 @@
+//@version=1
+study("Pine Taiwan Price Grid 1", precision=10)
+plot(time, "TG1_TIME")
+plot(volume, "TG1_VOL")
+plot(syminfo.mintick, "TG1_TICK")
+plot(security("TWSE_DLY:0050", "D", syminfo.mintick), "TG1_ETF")
+plot(security("TPEX:6488", "D", syminfo.mintick), "TG1_TP")

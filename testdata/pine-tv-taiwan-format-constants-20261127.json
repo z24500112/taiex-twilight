@@ -1,0 +1,86 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 4,
+      "title": "TW format constants v4",
+      "program": "pine-tv-taiwan-format-constants-20261127-v4.pine",
+      "source_sha256": "14c26759457863951b85ca4351ce8770282d98d5f456233642d3faecefafaefc",
+      "file": "pine-tv-taiwan-format-constants-20261127-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (445).csv",
+      "csv_sha256": "3729a77564562fc978081142b5612fb9ded4a839f43b7e0d57268bfdf0f61c9a",
+      "packed_sha256": "b00c7edab9d7dbcc3f6828e7aeaf00b6f118dea4ae7c646da1a2211dbfd2ac42",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "format.inherit/inherit",
+        "format.price/price",
+        "format.percent/percent",
+        "format.volume/volume",
+        "format.mintick/mintick"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "title": "TW format constants v5",
+      "program": "pine-tv-taiwan-format-constants-20261127-v5.pine",
+      "source_sha256": "792612f1562a2ca178c68840a443af8547f764441eff707e5f842845f929ae62",
+      "file": "pine-tv-taiwan-format-constants-20261127-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (444).csv",
+      "csv_sha256": "aa40846d659fbba8a2eaf36ce6cd6920ae634e40cd9d390f80594c1380447a06",
+      "packed_sha256": "da2378e3bba643e01fe8794a853b61c69d95ff2b017276a0e12cc4a70e3cdc3b",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "format.inherit/inherit",
+        "format.price/price",
+        "format.percent/percent",
+        "format.volume/volume",
+        "format.mintick/mintick"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "title": "TW format constants v6",
+      "program": "pine-tv-taiwan-format-constants-20261127-v6.pine",
+      "source_sha256": "e5ef113d59941ce8defb289cd140413420e77d5d02e9161970932383ba8bbef4",
+      "file": "pine-tv-taiwan-format-constants-20261127-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (443).csv",
+      "csv_sha256": "abd701e71456428c055ca9a39d069e98c2f0256212db3d713f968b9b45604547",
+      "packed_sha256": "129969d0a5a21c26c09da68e72aab8b3a73dc689bb90c3551ec530e509d7f5bf",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "format.inherit/inherit",
+        "format.price/price",
+        "format.percent/percent",
+        "format.volume/volume",
+        "format.mintick/mintick"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ]
+}

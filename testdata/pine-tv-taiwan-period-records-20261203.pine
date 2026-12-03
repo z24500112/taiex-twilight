@@ -1,0 +1,41 @@
+//@version=6
+indicator("TW v6 stock period records", precision=16, dynamic_requests=true)
+type Quote
+    int t
+    int e
+    float o
+    float h
+    float l
+    float c
+    float v
+    float prev
+    float mean
+f(float x) => str.tostring(x, "0.################")
+barText(int t, int e, float o, float h, float l, float c, float v) =>
+    str.tostring(t) + "," + str.tostring(e) + "," + f(o) + "," + f(h) + "," + f(l) + "," + f(c) + "," + f(v)
+method serialize(Quote q) =>
+    barText(q.t, q.e, q.o, q.h, q.l, q.c, q.v) + "," + f(q.prev) + "," + f(q.mean)
+peer = syminfo.ticker == "2330" ? "TWSE_DLY:00662" : "TWSE_DLY:2330"
+start = timestamp("Asia/Taipei", 2021, 1, 1, 0, 0)
+minutes = timestamp("Asia/Taipei", 2026, 11, 2, 0, 0)
+cutoff = timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+record = barstate.isconfirmed and time >= start and time_close < cutoff and (not timeframe.isintraday or time >= minutes)
+collect(string tf, bool emit) =>
+    array<Quote> bars = request.security_lower_tf(peer, tf, Quote.new(time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 3)), ignore_invalid_timeframe=true)
+    string result = "outside"
+    if emit
+        if na(bars)
+            result := "na"
+        else
+            result := str.tostring(bars.size())
+            for q in bars
+                result += ";" + q.serialize()
+    result
+hours = collect("60", record and time_close >= minutes)
+days = collect("1D", record)
+weeks = collect("1W", record)
+if record
+    log.info("DU6|" + syminfo.tickerid + "|" + timeframe.period + "|" + barText(time, time_close, open, high, low, close, volume) + "|" + hours + "|" + days + "|" + weeks)
+if barstate.islast
+    log.info("DUM6|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + peer + "|" + str.tostring(time) + "|" + str.tostring(time_close))
+plot(close, "Host close", display=display.data_window)

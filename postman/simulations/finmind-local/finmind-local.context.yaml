@@ -1,0 +1,65 @@
+purpose:
+  stands_in_for: FinMind Sponsor REST API, synthetic local contract fixtures
+  unblocks: Verify Go request shapes, error handling, recovery, and unit conversion without a paid token
+assumptions:
+  - id: documented-requests
+    status: supported
+    claim: Bearer authentication, dedicated broker endpoints and single-day KBar match the published contract.
+    reason: Official documentation reviewed on 2026-11-04.
+    verification: internal/provider/simulation_test.go exercises the production Go client through this simulation.
+    source: https://finmind.github.io/llms-full.txt
+    updated_at: 2026-11-04
+  - id: actual-sponsor-access
+    status: unknown
+    claim: The future user token can access every selected dataset during live market hours.
+    reason: The 2026-11-04 mock originally had no token. A real paid token is now configured; successful historical calls establish access only to the exercised datasets, not every endpoint or every date.
+    verification: Real core and broker-detail requests recorded in reports/20261107-historical-source-checks.json. Empty historical responses coexist with successful adjacent-date responses; mocks cannot establish historical completeness.
+    source: https://finmind.github.io/tutor/TaiwanMarket/RealTime/
+    updated_at: 2026-11-07
+  - id: source-gaps-versus-request-failures
+    status: supported
+    claim: A successful API response can omit historical stock dates that are present in an official exchange archive.
+    reason: Paid individual queries for 006208 and 00640L on 2026-06-11 returned no data, while the TWSE T86 response explicitly lists their buy and sell quantities. Former PSB records also use a separate TPEx archive.
+    verification: Real responses retained in reports/20261107-twse-institutions-20260611.json and reports/20261107-psb-daily-20231101.json; PostgreSQL integration tests verify explicit-row-only insertion, units, replay and preserved missing values. New TPEx HTTP path is exercised through a local HTTP server using the captured public fixture; it is outside this FinMind simulation.
+    source: https://www.tpex.org.tw/zh-tw/esb/psb/trading/info/pricing.html
+    updated_at: 2026-11-07
+  - id: owner-mock
+    status: unknown
+    claim: An owner-maintained FinMind mock is available in Postman.
+    reason: Owner search skipped because Postman CLI is signed out; this local mock follows official docs.
+    verification: No cloud workspace created or queried.
+    source: postman status
+    updated_at: 2026-11-04
+  - id: parallel-import-error-contracts
+    status: supported
+    claim: The Go client distinguishes authentication, subscription, quota, profile, format and timeout failures, and a failed connection can be retried successfully in the saved fixture scenarios.
+    reason: Concurrent imports must preserve distinct waiting, blocked and missing-data states.
+    verification: On 2026-11-09 the Windows Postman simulation runner failed during startup. Ran the same saved Node fixture on loopback port 14011 instead; TestPostmanSimulation passed all error, endpoint, empty-data and interruption-recovery cases. This does not establish live provider failure behavior. Separate Go HTTP/PostgreSQL tests verified bounded concurrency, lease fencing and shared budget enforcement.
+    source: internal/provider/simulation_test.go; internal/jobs/parallel_test.go; postman/mocks/finmind/default.js
+    updated_at: 2026-11-09
+  - id: intraday-quota-recovery
+    status: supported
+    claim: A resumed latest snapshot does not replay the outage. Official minutes close a recorded gap only after actual coverage is present.
+    reason: Snapshot and historical KBar are separate APIs; published schedules are 15:50 for stocks and TAIEX and 16:30 for futures.
+    verification: On 2026-11-17 Postman 1.83.1 simulation on loopback 14011 recorded 429 then 200 snapshots and empty, partial, complete KBar responses. TestRecoveryPostmanSimulation used the production client and market worker with isolated PostgreSQL; retries were 30 then 60 minutes and only the full 271-row response resolved the 69-minute gap.
+    source: internal/marketdata/recovery_simulation_test.go; https://finmind.github.io/tutor/TaiwanMarket/Technical/; https://finmind.github.io/tutor/TaiwanMarket/Derivative/
+    updated_at: 2026-11-17
+  - id: durable-recovery-and-current-errors
+    status: supported
+    claim: Unpublished empty responses remain scheduled after the third attempt; malformed responses remain failures, and verified sparse volume can resolve recorded stock or futures gaps without invented bars.
+    reason: Live diagnosis found delayed snapshot timestamps, different daily and intraday volume scopes, unpublished next-trading-day futures sessions, and duplicate per-day recovery jobs.
+    verification: On 2026-11-18 Postman 1.83.1 loopback 14011 served the real Go client and market worker with isolated PostgreSQL. TestPostmanSimulation and TestRecoveryPostmanSimulation passed; logs show 429 then 200 snapshots and empty, partial, complete KBar. Separate HTTP/PostgreSQL tests verify third-attempt 24-hour retry versus malformed failure, sparse volume evidence and revision revocation, stable cross-day jobs, pause preservation, and migration replay. Synthetic fixtures do not prove live source completeness.
+    source: internal/marketdata/recovery_publication_test.go; internal/jobs/intraday_recovery_test.go; internal/store/recovery_migration_test.go; reports/20261118-data-center-diagnosis.txt
+    updated_at: 2026-11-18
+  - id: index-market-activity-recovery
+    status: supported
+    claim: The client preserves missing volume across empty, throttled and partial responses, and idempotently replaces sampled activity with formal market activity independently of prices.
+    reason: Price KBar volume is a placeholder for indices. The dedicated cumulative statistics use lots and million TWD, with a different trading scope from daily market totals.
+    verification: On 2026-11-18 TestActivityPostmanSimulation passed using the actual Go worker, local Postman 1.83.1 and isolated PostgreSQL. Request events confirm the dedicated dataset path with empty 200 and 429; the test assertions verify subsequent partial, complete and replay responses through persisted state. One original job item remained; known minutes increased from 0 to 270 to 271 and replay retained 6480000 shares. Unit/integration tests cover missing observations, auction, units, price replacement and migration. Synthetic fixtures do not establish completeness of live historical dates.
+    source: internal/marketdata/activity_simulation_test.go; internal/marketdata/activity_test.go; https://finmind.github.io/tutor/TaiwanMarket/Technical/; reports/20261118-market-volume-simulation.ndjson
+    updated_at: 2026-11-18
+fingerprints:
+  - id: finmind-local
+    date: 2026-11-04
+    commit: null
+    cli: Postman 1.83.1

@@ -1,0 +1,248 @@
+{
+  "source": "TradingView Supercharts, Pine Editor and Pine Logs in the ChatGPT in-app browser",
+  "observed_on": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "Candles",
+  "adjustment": "splits, dividends off",
+  "currency": "TWD",
+  "mintick": 5,
+  "cutoff": "2026-11-24",
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "frames": [
+    "1D",
+    "2D",
+    "3D",
+    "1W",
+    "2W",
+    "3W",
+    "5W",
+    "1M",
+    "2M",
+    "5M",
+    "12M"
+  ],
+  "chartOffsets": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "programs": {
+    "combined-v6": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-combined-v6.pine",
+      "sha256": "ca9c2d15f8d850e4f3e942ea7cd10c00ef1d6797232418cde0c1c5ff53cc452b",
+      "version": 6,
+      "editor_fingerprint": "700e18b1",
+      "timeframeOffsets": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ]
+    },
+    "combined-v5": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-combined-v5.pine",
+      "sha256": "6ac589541ca1f048d23e66f40d2a0d610176cd001ba6a6ed09578679923c0ef8",
+      "version": 5,
+      "editor_fingerprint": "05bcaefd",
+      "timeframeOffsets": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ]
+    },
+    "chart-v5": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-chart-v5.pine",
+      "sha256": "633b8cfdc4c9e958ed179e9ad88fab55c4094639816ba02d0d05308a0494fb14",
+      "version": 5,
+      "editor_fingerprint": "a5b57b3b",
+      "timeframeOffsets": [
+        0
+      ]
+    },
+    "daily-v6": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-daily-v6.pine",
+      "version": 6,
+      "sha256": "c1da61ff6d0a4244149f0adfa7263eb04dc34e242603d62059e2bea1241e777b",
+      "editor_fingerprint": "3dba4ccf",
+      "frames": [
+        "1D",
+        "2D",
+        "3D",
+        "4D",
+        "5D"
+      ],
+      "chartOffsets": [
+        0
+      ],
+      "timeframeOffsets": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "close-named-v5": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-close-named-v5.pine",
+      "version": 5,
+      "sha256": "4a9b5f8d98ad145605be4711159ba655de621203ea26baadf5c1e4d9516f18b3",
+      "editor_fingerprint": "6d55afac"
+    },
+    "time-position-v5": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-time-position-v5.pine",
+      "version": 5,
+      "sha256": "e2edc7f6ed79973681c8edf24139d57ee948d51ca625c0b0e67c0ff5d6dde819",
+      "editor_fingerprint": "820f7f4c"
+    }
+  },
+  "captures": [
+    {
+      "id": "combined-v6-1D",
+      "program": "combined-v6",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-combined-v6-1d.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Combined Offsets 6.csv",
+      "csv_sha256": "f367f291b60ac226285438142a6f4bbc482a4eceed932a9937d5858e0c937d80",
+      "packed_sha256": "75e4e62a50c721327d02160062c1cbc51aa1e042da89e4927fdf37ec6c2d8ff7",
+      "nativeMeta": "CBM~TWSE_DLY:2330|1D|regular|Asia/Taipei|1795654800000",
+      "quotes": 1291,
+      "rows": 204,
+      "first": 1627866000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "combined-v6-1W",
+      "program": "combined-v6",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-combined-v6-1w.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Combined Offsets 6 (1).csv",
+      "csv_sha256": "d405c2aac2f000187eaeb8e72f6411a9f058b0a70b0e9e007bbe361946bc28d8",
+      "packed_sha256": "d1cab837f5bcf862dcbf1bfbafb03aeb634fca61cdc18b5425d7e5116d0b2ffd",
+      "nativeMeta": "CBM~TWSE_DLY:2330|1W|regular|Asia/Taipei|1795395600000",
+      "quotes": 274,
+      "rows": 45,
+      "first": 1627866000000,
+      "last": 1795395600000
+    },
+    {
+      "id": "combined-v6-1M",
+      "program": "combined-v6",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-combined-v6-1m.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Combined Offsets 6 (2).csv",
+      "csv_sha256": "2ba8bb00318dc2440ac7deeabfcf98e40b6835e52c0c31c8e0e74a108a0db9d5",
+      "packed_sha256": "ec2f9109243f7acb2f4fb611aa2a91d5930f229b5a7c8923da09769f005b0642",
+      "nativeMeta": "CBM~TWSE_DLY:2330|1M|regular|Asia/Taipei|1793581200000",
+      "quotes": 64,
+      "rows": 11,
+      "first": 1627866000000,
+      "last": 1793581200000
+    },
+    {
+      "id": "chart-v5-1D",
+      "program": "chart-v5",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-chart-v5-1d.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Chart Offsets 5.csv",
+      "csv_sha256": "6b1f6d12609d094d906c3921e750edbc508a3d91a656267fee3ea32f3ecec523",
+      "packed_sha256": "7c3af0121311d0ee9f8dfff5180b7e9e42f6b2dd88a9bc9db3f0c740ebecf5ff",
+      "nativeMeta": "CBM~TWSE_DLY:2330|D|regular|Asia/Taipei|1795654800000",
+      "quotes": 1291,
+      "rows": 204,
+      "first": 1627866000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "chart-v5-1W",
+      "program": "chart-v5",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-chart-v5-1w.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Chart Offsets 5 (1).csv",
+      "csv_sha256": "353e83e44ec37f01bb17e7984828ef3a1e61c3d8a857ca49f75721be9cacf0e2",
+      "packed_sha256": "66cf3e1a53c67e507798c0e42910195682acba80e737e307cd93f5c3f6fbb7d7",
+      "nativeMeta": "CBM~TWSE_DLY:2330|W|regular|Asia/Taipei|1795395600000",
+      "quotes": 274,
+      "rows": 45,
+      "first": 1627866000000,
+      "last": 1795395600000
+    },
+    {
+      "id": "chart-v5-1M",
+      "program": "chart-v5",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-chart-v5-1m.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Chart Offsets 5 (2).csv",
+      "csv_sha256": "96a214b1e15399c0253c2dc36e9cf1f46f80bae5739a16571b5a1b7caee091bb",
+      "packed_sha256": "f3d20108a44c53c018c552820890f52f1462086d390bb4aa27049107c6fe54d1",
+      "nativeMeta": "CBM~TWSE_DLY:2330|M|regular|Asia/Taipei|1793581200000",
+      "quotes": 64,
+      "rows": 11,
+      "first": 1627866000000,
+      "last": 1793581200000
+    },
+    {
+      "id": "daily-v6-1D",
+      "program": "daily-v6",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-daily-v6-1d.csv.gz",
+      "downloaded": "pine-logs-Pine Taiwan Daily Offsets 6.csv",
+      "csv_sha256": "0ef7c156b5ee921e5aa2e44c7a62909a48f71f950f3b5fc4b2e0de3941b65a2c",
+      "packed_sha256": "6fe5474a8634b2712eb3b33135c6479b26162496a907b69dfb8472f274527829",
+      "nativeMeta": "CBM~TWSE_DLY:2330|1D|regular|Asia/Taipei|1795654800000",
+      "quotes": 1291,
+      "rows": 198,
+      "first": 1627866000000,
+      "last": 1795482000000
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "combined-v5",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "phase": "compile",
+      "line": 4,
+      "column": 66,
+      "message": "The 'time' function does not have an argument with the name 'timeframe_bars_back'",
+      "source": "Pine Editor first of five problems, tooltip and alert read in the in-app browser; other diagnostics not captured"
+    },
+    {
+      "program": "close-named-v5",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "phase": "compile",
+      "line": 3,
+      "column": 23,
+      "message": "The 'time_close' function does not have an argument with the name 'timeframe_bars_back'",
+      "source": "Pine Editor tooltip and alert read in the in-app browser"
+    },
+    {
+      "program": "time-position-v5",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "phase": "compile",
+      "line": 3,
+      "column": 11,
+      "message": "Too many arguments passed into the `time()` function call. Passed 5 arguments but expected 4.",
+      "source": "Pine Editor tooltip and alert read in the in-app browser"
+    }
+  ]
+}

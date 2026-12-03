@@ -1,0 +1,821 @@
+{
+  "version": 6,
+  "through": "2026-11-27",
+  "captured": "2026-11-29",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "market": {
+    "file": "pine-site-taiwan-profile-capital-20261129-market.json.gz",
+    "sha256": "db1f59b75d317512c4300725aae499df8095e2d51ae5afe2caebe26c7b9d2ad8"
+  },
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-active-inputs-20261129-v6.pine",
+    "sha256": "3da89a9b78ca6a26b944be278c6f76ca1134a671b36fcf456e9868ea0d3f1e0d",
+    "editorFNV1a": "485dd1f9"
+  },
+  "candleFixture": {
+    "file": "pine-tv-taiwan-enum-inputs-20261129.json",
+    "sha256": "74ebb1f3d73784d1e7fc7633d82e1bc8c6a32dacc53af738599e800023f11727"
+  },
+  "titles": [
+    "AI index",
+    "AI time",
+    "AI enabled",
+    "AI range",
+    "AI window",
+    "AI multiplier",
+    "AI fallback",
+    "AI fixed",
+    "AI price",
+    "AI average",
+    "AI result"
+  ],
+  "fields": [
+    "Use filter",
+    "Price basis",
+    "Window",
+    "Multiplier",
+    "Show fallback",
+    "Fixed window"
+  ],
+  "dialog": [
+    {
+      "id": "default",
+      "values": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "filter-on-settled",
+      "values": [
+        true,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "range",
+      "values": [
+        true,
+        "High-low range",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "below-threshold",
+      "values": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "edited",
+      "values": [
+        true,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "locked-with-edits",
+      "values": [
+        false,
+        "High-low range",
+        4,
+        2.5,
+        false,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "default-confirmed",
+      "values": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "apply-enabled",
+      "values": [
+        true,
+        "High-low range",
+        4,
+        2.5,
+        false,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "locked-saved",
+      "values": [
+        false,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "unlocked-saved",
+      "values": [
+        true,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "after-reopen-cancel",
+      "values": [
+        false,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "after-reset",
+      "values": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    }
+  ],
+  "transientDialog": [
+    {
+      "after": "filter-on",
+      "values": [
+        true,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "after": "cancel-before-settling",
+      "values": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "enabled": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "id": "enabled-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        true,
+        "High-low range",
+        4,
+        2.5,
+        false,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-enabled-2330-1D.csv.gz",
+      "packed_sha256": "2d5e4954ce46293eea5d6a983f94dd08c2a606cc0741c513d974cca4ce7d63d9",
+      "csv_sha256": "cbdfa5a0d5287961e8a467a3d8d7674d3c76976c9d88848b0b18a6968ef20b39",
+      "downloadName": "TWSE_DLY_2330, 1D (900).csv",
+      "downloaded_at": "2026-11-28T22:27:12.632Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "locked-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        false,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-locked-2330-1D.csv.gz",
+      "packed_sha256": "9c2a20e0125a80619934a7dd87702f760a3d0258e4be2355f5c525d3411c5185",
+      "csv_sha256": "532921eed875c46a300f660479f21118467cea857e3624218243dd8fbadec00a",
+      "downloadName": "TWSE_DLY_2330, 1D (901).csv",
+      "downloaded_at": "2026-11-28T22:27:14.997Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "after-reopen-cancel-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        false,
+        "High-low range",
+        4,
+        2.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-after-reopen-cancel-2330-1D.csv.gz",
+      "packed_sha256": "9c2a20e0125a80619934a7dd87702f760a3d0258e4be2355f5c525d3411c5185",
+      "csv_sha256": "532921eed875c46a300f660479f21118467cea857e3624218243dd8fbadec00a",
+      "downloadName": "TWSE_DLY_2330, 1D (902).csv",
+      "downloaded_at": "2026-11-28T22:27:22.465Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "reset-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-reset-2330-1D.csv.gz",
+      "packed_sha256": "362748a7db7caaa5000deb3fd6322396b9dd5495eaca23c256acd291fa01a353",
+      "csv_sha256": "745fd3e6a755497039a9f0d824ebee9e917782eb19c0c8ae5de7bb98b57e04a3",
+      "downloadName": "TWSE_DLY_2330, 1D (903).csv",
+      "downloaded_at": "2026-11-28T22:27:30.859Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "default-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-1D.csv.gz",
+      "packed_sha256": "362748a7db7caaa5000deb3fd6322396b9dd5495eaca23c256acd291fa01a353",
+      "csv_sha256": "745fd3e6a755497039a9f0d824ebee9e917782eb19c0c8ae5de7bb98b57e04a3",
+      "downloadName": "TWSE_DLY_2330, 1D (899).csv",
+      "downloaded_at": "2026-11-28T22:26:56.032Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "default-2330-1W",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-1W.csv.gz",
+      "packed_sha256": "62a2ba95c95df6852115064651e6692e49ded8572f676aeeb1742299b01f0a95",
+      "csv_sha256": "67dd2efa8a13d90b2a877dcae5473b70a2ad47c240a3f82d40bc796004a71e1e",
+      "downloadName": "TWSE_DLY_2330, 1W (89).csv",
+      "downloaded_at": "2026-11-28T22:27:58.005Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "default-2330-1M",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-1M.csv.gz",
+      "packed_sha256": "9d8230784e8605977dbbae3c0db7b9304cbcecd0322bb8a9839d1c81d86aa6c2",
+      "csv_sha256": "0d9bdb16cecd8bdd82d68336139c4a205ce60e7fd2ae78a2b1d78c01edf2ad6f",
+      "downloadName": "TWSE_DLY_2330, 1M (88).csv",
+      "downloaded_at": "2026-11-28T22:27:59.606Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "default-2330-1",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-1.csv.gz",
+      "packed_sha256": "1953e81c077c4693d2ee148f7b5296551c4f9f431c8f89f57d687f761c2f6faa",
+      "csv_sha256": "444b59497d7ab6efb852b7b2e6414e25791f76356666ffa3b5c325814aa81559",
+      "downloadName": "TWSE_DLY_2330, 1 (145).csv",
+      "downloaded_at": "2026-11-28T22:28:01.260Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795754100000,
+      "last": 1795757040000
+    },
+    {
+      "id": "default-2330-5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-5.csv.gz",
+      "packed_sha256": "087ebdb5a4c024bb513daeb2659bf44583cd6e2ecf265a13b19133ac891001fc",
+      "csv_sha256": "01a6e38cb25b1e4edb6d8f82b60c5cbb0e2d78c2475c518176a0d5461af99594",
+      "downloadName": "TWSE_DLY_2330, 5 (67).csv",
+      "downloaded_at": "2026-11-28T22:28:03.071Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795742700000,
+      "last": 1795756800000
+    },
+    {
+      "id": "default-2330-10",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-10.csv.gz",
+      "packed_sha256": "4412c2192e189c19221bc8701c411f16e23aa573bf0ad34e3d3f6fad6d7d4bee",
+      "csv_sha256": "5207a7c932da6efd5e76e778e1b8fc82117ee037c0a2afa2ce4f0490c2766655",
+      "downloadName": "TWSE_DLY_2330, 10 (62).csv",
+      "downloaded_at": "2026-11-28T22:28:11.132Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "default-2330-15",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-15.csv.gz",
+      "packed_sha256": "ac815875ffb371e5d1676af4a40e2808806f7a78686899f68ba4dfca85494a06",
+      "csv_sha256": "e0c74fd3a8faf8717177724f2cf7408b071adcb914e806077b1a71b453a54084",
+      "downloadName": "TWSE_DLY_2330, 15 (60).csv",
+      "downloaded_at": "2026-11-28T22:28:12.963Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795573800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "default-2330-30",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-30.csv.gz",
+      "packed_sha256": "0888777f65d8301df6b789e5c83fc01ed84431f9ac252e599f225533df170989",
+      "csv_sha256": "b6ffd4aeaa981a78d86a32a55c2497ea9e21d9b8b9fee27c6570342f30e8497c",
+      "downloadName": "TWSE_DLY_2330, 30 (65).csv",
+      "downloaded_at": "2026-11-28T22:28:14.573Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795147200000,
+      "last": 1795755600000
+    },
+    {
+      "id": "default-2330-60",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "settings": [
+        false,
+        "Closing price",
+        3,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-default-2330-60.csv.gz",
+      "packed_sha256": "d59ee71812719c9f81d438e3945d600690c4e2cf95e4869579bc2509e12b13d1",
+      "csv_sha256": "c7723af8af10e24466ee9b484ddaaca44ac55fe1ea92f5ee04b2fcbecb1b7947",
+      "downloadName": "TWSE_DLY_2330, 60 (143).csv",
+      "downloaded_at": "2026-11-28T22:28:16.154Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1794798000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "short-2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-1D.csv.gz",
+      "packed_sha256": "2dee2dbb288f8a7dd06ffd9721361129de39d585ed3d85b18f0e95dd144234ad",
+      "csv_sha256": "0cb22adf6bf38f0bad82eedb871658b4f558b4167d9ec21d5d55e9f056082bef",
+      "downloadName": "TWSE_DLY_2330, 1D (904).csv",
+      "downloaded_at": "2026-11-28T22:28:35.067Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "short-2330-1W",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-1W.csv.gz",
+      "packed_sha256": "329f2f91d460807c9349d6db20303464ec5bdb6370395be48c662c0361c99095",
+      "csv_sha256": "d84ae8edf1a1e63936a459d7fe432995f279b980f8a7a9cbb0b5e01485528fd6",
+      "downloadName": "TWSE_DLY_2330, 1W (90).csv",
+      "downloaded_at": "2026-11-28T22:28:36.638Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "short-2330-1M",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-1M.csv.gz",
+      "packed_sha256": "733dcae58a57dfca92f8a821d524d09c476a15f0540ea5a96a913a3c4a00cb89",
+      "csv_sha256": "5ad019925f7e840ca1404e656d18925894e6cf7d6dfbdfdf2592b97a27cf7937",
+      "downloadName": "TWSE_DLY_2330, 1M (89).csv",
+      "downloaded_at": "2026-11-28T22:28:38.265Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "short-2330-1",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-1.csv.gz",
+      "packed_sha256": "c3aba551166aa49118ed21c6bd6081e5d5f262eb4c86a5d451e4fa1253040c3c",
+      "csv_sha256": "068167124913be553f8b63994afd107bb7505db634b5f7c4f68c799f305a4a91",
+      "downloadName": "TWSE_DLY_2330, 1 (146).csv",
+      "downloaded_at": "2026-11-28T22:28:39.860Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795754100000,
+      "last": 1795757040000
+    },
+    {
+      "id": "short-2330-5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-5.csv.gz",
+      "packed_sha256": "be3c05b5425c7508c3188070cf4b8386725217e0a6012b084aa3e5b6167345d7",
+      "csv_sha256": "1a2ac1067865cfe812988f1b5bf7924005f746d19826c6467bf8f1c6c8dba4b6",
+      "downloadName": "TWSE_DLY_2330, 5 (68).csv",
+      "downloaded_at": "2026-11-28T22:28:41.431Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795742700000,
+      "last": 1795756800000
+    },
+    {
+      "id": "short-2330-10",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-10.csv.gz",
+      "packed_sha256": "854afe99d9ddd8717db5ede7dbe14735b834a0d945a98f714bd0413f0ed433a5",
+      "csv_sha256": "51ac630c1af1c002a35a7f93cc818446acc0799de194b249634df0b6c889cd3d",
+      "downloadName": "TWSE_DLY_2330, 10 (63).csv",
+      "downloaded_at": "2026-11-28T22:28:28.501Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "short-2330-15",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-15.csv.gz",
+      "packed_sha256": "e0a12ad110229a5e300e7a4866576dbb6feda3308cc0dee87986822fb803c131",
+      "csv_sha256": "1f7912407db95afb64427579652740476a6bc8bd2537b5b0c6cc725b65ff54fc",
+      "downloadName": "TWSE_DLY_2330, 15 (61).csv",
+      "downloaded_at": "2026-11-28T22:28:30.077Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795573800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "short-2330-30",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-30.csv.gz",
+      "packed_sha256": "25b4afbd45f1cfaa64b9c5cbfadf35442ef67f0d3b4e36cb5c85581fb1b95abf",
+      "csv_sha256": "1158a5f9b8a8c7b019a206ede5e6b17cf34ca11292a200ea3d6294b03bf19f7d",
+      "downloadName": "TWSE_DLY_2330, 30 (66).csv",
+      "downloaded_at": "2026-11-28T22:28:31.651Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795147200000,
+      "last": 1795755600000
+    },
+    {
+      "id": "short-2330-60",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "settings": [
+        true,
+        "High-low range",
+        2,
+        1.5,
+        true,
+        7
+      ],
+      "file": "pine-tv-taiwan-active-inputs-20261129-short-2330-60.csv.gz",
+      "packed_sha256": "c516a28c8d5565d9b9c56564f2e58f67f00cadea34a4506ff6b89e41727e2f15",
+      "csv_sha256": "05e59d1844546b7051a33dc7498b104eef2f14d17d1d95128948ab18700cbaee",
+      "downloadName": "TWSE_DLY_2330, 60 (144).csv",
+      "downloaded_at": "2026-11-28T22:28:33.481Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1794798000000,
+      "last": 1795755600000
+    }
+  ],
+  "repeats": [
+    {
+      "original": "default-2330-1D",
+      "repeat": "reset-2330-1D",
+      "byteIdentical": true
+    },
+    {
+      "original": "locked-2330-1D",
+      "repeat": "after-reopen-cancel-2330-1D",
+      "byteIdentical": true
+    }
+  ]
+}

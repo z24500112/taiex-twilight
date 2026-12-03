@@ -1,0 +1,26 @@
+{
+    "cases": 2346,
+    "summary": [
+        {
+            "metric": "e",
+            "checked": 2346,
+            "computable": 1864,
+            "mismatches": 0
+        },
+        {
+            "metric": "m10",
+            "checked": 2346,
+            "computable": 2336,
+            "mismatches": 0
+        },
+        {
+            "metric": "m20",
+            "checked": 2346,
+            "computable": 2320,
+            "mismatches": 0
+        }
+    ],
+    "symbols": 2346,
+    "mismatches": null,
+    "generated_at": "2026-11-07T19:30:47.625911+08:00"
+}

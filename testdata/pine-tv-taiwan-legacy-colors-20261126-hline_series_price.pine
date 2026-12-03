@@ -1,0 +1,4 @@
+//@version=4
+study("Pine v4 color hline_series_price", precision=8)
+hline(close)
+plot(close, "PCR_hline_series_price")

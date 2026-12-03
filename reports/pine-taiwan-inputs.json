@@ -1,0 +1,1768 @@
+{
+  "fixture": "pine-tv-taiwan-inputs-20261125.json",
+  "inputs": {
+    "native": "2f1125b63d79f1b89453d57146c167cff00a88e91bd53d930ba5ad0064494bc9",
+    "site": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6",
+    "daily": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "higher": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "method": "static-parameter-updates",
+  "referenceDecimals": 10,
+  "inputSchemas": {
+    "v6": [
+      {
+        "key": "n",
+        "title": "Length",
+        "type": "int",
+        "defval": 3,
+        "min": 1,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "scale",
+        "title": "Multiplier",
+        "type": "float",
+        "defval": 1.25,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      },
+      {
+        "key": "enabled",
+        "title": "Enable",
+        "type": "bool",
+        "defval": true
+      },
+      {
+        "key": "trigger",
+        "title": "Trigger price",
+        "type": "price",
+        "defval": 2325
+      },
+      {
+        "key": "start",
+        "title": "Start time",
+        "type": "time",
+        "defval": 1793581200000
+      },
+      {
+        "key": "source",
+        "title": "Main source",
+        "type": "source",
+        "defval": "close",
+        "options": [
+          "open",
+          "high",
+          "low",
+          "close",
+          "hl2",
+          "hlc3",
+          "hlcc4",
+          "ohlc4"
+        ]
+      },
+      {
+        "key": "frame",
+        "title": "Reference timeframe",
+        "type": "timeframe",
+        "defval": "M",
+        "options": [
+          "W",
+          "M"
+        ]
+      },
+      {
+        "key": "symbol",
+        "title": "Reference symbol",
+        "type": "symbol",
+        "defval": "TPEX:6488"
+      },
+      {
+        "key": "sessionText",
+        "title": "Session",
+        "type": "session",
+        "defval": "0900-1330"
+      },
+      {
+        "key": "rule",
+        "title": "Rule",
+        "type": "string",
+        "defval": "ema",
+        "options": [
+          "ema",
+          "sma"
+        ]
+      },
+      {
+        "key": "memo",
+        "title": "Memo",
+        "type": "text_area",
+        "defval": "TW review"
+      },
+      {
+        "key": "accent",
+        "title": "Accent",
+        "type": "color",
+        "defval": "#1796F0CC"
+      },
+      {
+        "key": "mode",
+        "title": "Mode",
+        "type": "string",
+        "defval": "Spread",
+        "options": [
+          "Spread",
+          "Reference"
+        ]
+      },
+      {
+        "key": "bias",
+        "title": "Bias",
+        "type": "int",
+        "defval": 2
+      }
+    ],
+    "v5": [
+      {
+        "key": "n",
+        "title": "Length",
+        "type": "int",
+        "defval": 3,
+        "min": 1,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "scale",
+        "title": "Multiplier",
+        "type": "float",
+        "defval": 1.25,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      },
+      {
+        "key": "enabled",
+        "title": "Enable",
+        "type": "bool",
+        "defval": true
+      },
+      {
+        "key": "trigger",
+        "title": "Trigger price",
+        "type": "price",
+        "defval": 2325
+      },
+      {
+        "key": "start",
+        "title": "Start time",
+        "type": "time",
+        "defval": 1793581200000
+      },
+      {
+        "key": "source",
+        "title": "Main source",
+        "type": "source",
+        "defval": "close",
+        "options": [
+          "open",
+          "high",
+          "low",
+          "close",
+          "hl2",
+          "hlc3",
+          "hlcc4",
+          "ohlc4"
+        ]
+      },
+      {
+        "key": "frame",
+        "title": "Reference timeframe",
+        "type": "timeframe",
+        "defval": "M",
+        "options": [
+          "W",
+          "M"
+        ]
+      },
+      {
+        "key": "symbol",
+        "title": "Reference symbol",
+        "type": "symbol",
+        "defval": "TPEX:6488"
+      },
+      {
+        "key": "sessionText",
+        "title": "Session",
+        "type": "session",
+        "defval": "0900-1330"
+      },
+      {
+        "key": "rule",
+        "title": "Rule",
+        "type": "string",
+        "defval": "ema",
+        "options": [
+          "ema",
+          "sma"
+        ]
+      },
+      {
+        "key": "memo",
+        "title": "Memo",
+        "type": "text_area",
+        "defval": "TW review"
+      },
+      {
+        "key": "accent",
+        "title": "Accent",
+        "type": "color",
+        "defval": "#1796F0CC"
+      },
+      {
+        "key": "mode",
+        "title": "Mode",
+        "type": "string",
+        "defval": "Spread",
+        "options": [
+          "Spread",
+          "Reference"
+        ]
+      },
+      {
+        "key": "bias",
+        "title": "Bias",
+        "type": "int",
+        "defval": 2
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "v6-default",
+      "version": 6,
+      "source_sha256": "e2f05a4f133fb5f0fc6eb3ffac47f6f7b77d75c13c14042b1093160ef71965b0",
+      "rows": 12,
+      "settings": {},
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.average": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.length": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.multiplier": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.enable": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.price": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.start": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sessionStart": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.ema": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sma": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.selected": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.signal": {
+          "compared": 12,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "maxError": 0
+        },
+        "values.r": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.g": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.b": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.transparency": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.bias": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.timeframe": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.symbol": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.session": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.rule": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.memo": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.mode": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "plot.Signal": {
+          "compared": 12,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "maxError": 4.922640073345974e-11
+        }
+      },
+      "totals": {
+        "compared": 468,
+        "missing": 8,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-edited",
+      "version": 6,
+      "source_sha256": "e2f05a4f133fb5f0fc6eb3ffac47f6f7b77d75c13c14042b1093160ef71965b0",
+      "rows": 12,
+      "settings": {
+        "Length": 5,
+        "Multiplier": 1.75,
+        "Enable": true,
+        "Trigger price": 2280,
+        "Start time": 1793840400000,
+        "Main source": "high",
+        "Reference symbol": "TWSE_DLY:2330",
+        "Session": "1000-1300",
+        "Rule": "sma",
+        "Memo": "TW review\nWeek 2",
+        "Accent": "rgba(23, 150, 240, 0.55)",
+        "Mode": "Reference",
+        "Bias": 7,
+        "Reference timeframe": "1W"
+      },
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.average": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.length": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.multiplier": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.enable": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.price": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.start": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sessionStart": {
+          "compared": 12,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": null,
+          "maxError": 0
+        },
+        "values.ema": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sma": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.selected": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.signal": {
+          "compared": 12,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000,
+          "maxError": 0
+        },
+        "values.r": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.g": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.b": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.transparency": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.bias": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.timeframe": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.symbol": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.session": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.rule": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.memo": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.mode": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "plot.Signal": {
+          "compared": 12,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 468,
+        "missing": 26,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-default",
+      "version": 5,
+      "source_sha256": "5b4b45431b24dfa1c11ca58462f73550f791b92664d75eabc29fd0df9a7646aa",
+      "rows": 12,
+      "settings": {},
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.average": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.length": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.multiplier": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.enable": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.price": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.start": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sessionStart": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.ema": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sma": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.selected": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.signal": {
+          "compared": 12,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "maxError": 0
+        },
+        "values.r": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.g": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.b": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.transparency": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.bias": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.timeframe": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.symbol": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.session": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.rule": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.memo": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.mode": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "plot.Signal": {
+          "compared": 12,
+          "missing": 4,
+          "differences": 0,
+          "firstValid": 1793581200000,
+          "maxError": 4.922640073345974e-11
+        }
+      },
+      "totals": {
+        "compared": 468,
+        "missing": 8,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-disabled",
+      "version": 5,
+      "source_sha256": "5b4b45431b24dfa1c11ca58462f73550f791b92664d75eabc29fd0df9a7646aa",
+      "rows": 12,
+      "settings": {
+        "Enable": false
+      },
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.average": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.length": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.multiplier": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.enable": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.price": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.start": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sessionStart": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.ema": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sma": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.selected": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.signal": {
+          "compared": 12,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": null,
+          "maxError": 0
+        },
+        "values.r": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.g": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.b": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.transparency": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.bias": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.timeframe": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.symbol": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.session": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.rule": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.memo": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.mode": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "plot.Signal": {
+          "compared": 12,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": null,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 468,
+        "missing": 24,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-carried",
+      "version": 5,
+      "source_sha256": "5b4b45431b24dfa1c11ca58462f73550f791b92664d75eabc29fd0df9a7646aa",
+      "rows": 12,
+      "settings": {
+        "Length": 5,
+        "Multiplier": 1.75,
+        "Enable": true,
+        "Trigger price": 2280,
+        "Start time": 1793840400000,
+        "Main source": "high",
+        "Reference symbol": "TWSE_DLY:2330",
+        "Session": "1000-1300",
+        "Rule": "sma",
+        "Memo": "TW review\nWeek 2",
+        "Accent": "rgba(23, 150, 240, 0.55)",
+        "Mode": "Reference",
+        "Bias": 7,
+        "Reference timeframe": "M"
+      },
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "chart.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.closeTime": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.open": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.high": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.low": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.close": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.volume": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "ref.average": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.length": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.multiplier": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.enable": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.price": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.start": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.source": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sessionStart": {
+          "compared": 12,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": null,
+          "maxError": 0
+        },
+        "values.ema": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.sma": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.selected": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.signal": {
+          "compared": 12,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000,
+          "maxError": 0
+        },
+        "values.r": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.g": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.b": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.transparency": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "values.bias": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.timeframe": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.symbol": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.session": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.rule": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.memo": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "text.mode": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793062800000,
+          "maxError": 0
+        },
+        "plot.Signal": {
+          "compared": 12,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 468,
+        "missing": 26,
+        "differences": 0
+      }
+    }
+  ],
+  "summary": {
+    "compared": 2340,
+    "missing": 92,
+    "differences": 0,
+    "cases": 5,
+    "inputs": {
+      "TWSE_DLY:2330/1D": 180,
+      "TPEX:6488/1M": 59,
+      "TWSE_DLY:2330/1W": 259,
+      "TWSE_DLY:2330/1M": 59
+    },
+    "maxError": 4.922640073345974e-11
+  },
+  "passed": true
+}

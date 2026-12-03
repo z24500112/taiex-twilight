@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color alias_before", precision=8)
+tone = color.red
+shade = tone
+if close > open
+    tone := color.lime
+plot(close, "PCR_alias_before", color=shade)

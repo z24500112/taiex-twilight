@@ -1,0 +1,406 @@
+{
+  "fixture": "pine-tv-taiwan-dollar-20261126.json",
+  "fixture_sha256": "667743773a483240b9dc9963714fa400fc361d823b63016ba7af5859d48b4444",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "cases": [
+    {
+      "id": "quote-v4",
+      "version": 4,
+      "kind": "quote",
+      "source_sha256": "d29255dd7c5e2500796c6800e6bb3d0f55a879fd0cbc3603c252c2262b46e65c",
+      "csv_sha256": "d0269157d3c00588b537b3393bc990fcae4d613ea74f0d643974dd81912b4aff",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "TQ4_domestic": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ4_foreign": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 891,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "quote-v5",
+      "version": 5,
+      "kind": "quote",
+      "source_sha256": "c83b033f3d84accd48de8140ed7143baa2a541aba81b7a11d7b0090057743798",
+      "csv_sha256": "c13be8c04ceffd89ab2d8f17d928253d7846493e5940d261bc3712aac0ca7f2a",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "TQ5_domestic": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ5_foreign": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ5_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 891,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "constant-v6",
+      "version": 6,
+      "kind": "constant",
+      "source_sha256": "d06054f1252281b26f14d8992df876cad3f40ff9afaaadd117c6afb4bf2bbc9e",
+      "csv_sha256": "8d1f5c9df96be747237fd5d4ea474277d38b138d87a8348b951e65a727716cb5",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "TWD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TD6_double": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TD6_single": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TD6_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 1188,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "quote-v6",
+      "version": 6,
+      "kind": "quote",
+      "source_sha256": "340c86fcdaa3c49ced88149c1f07cc0e5f6ba40828a14a43f775ace7499465e6",
+      "csv_sha256": "74e9ed363fe58f63ac00cd95d6be731e6876b4b51d4eb8e57edd17f386a2c06d",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "TQ6_domestic": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ6_foreign": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TQ6_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 891,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "constant-v1",
+      "source_sha256": "4a230dc0e5a211e5e328083d913a9670a54c8da98f509f5b426331c0aae0e112",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "quote-v1",
+      "source_sha256": "957744631e120da505f3a602e98b85276a5e2b57460667c2849cb3e2c9e53685",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "constant-v2",
+      "source_sha256": "9ed03b3dba754ca9636287c1477a20ac729a959295c2183016d39dc427b8eb16",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "quote-v2",
+      "source_sha256": "f3cd77cfd7a796abf3bdbddba81da16290bf179b11ed2ac8ef1b7c2189b1e60e",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "constant-v3",
+      "source_sha256": "944e80b14e723aa10d72a4fb8b92c1756ef112a34ca920a2a80b3611907e6926",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "quote-v3",
+      "source_sha256": "6d8e7329015e86f45b45f4d4077e5e4bfd5703eb4f06de2d919ba88ab09a63f2",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "constant-v4",
+      "source_sha256": "f8e80cebf384cf90f8a900fef9ca6b5caaa217f7fd37f5515fd7d71a57a09f0e",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "constant-v5",
+      "source_sha256": "99a8d1a81418b7f980cb34e99bfd39402bab772417eafbb08444cd15871bb870",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.TWD'",
+      "matched": false
+    },
+    {
+      "id": "single-currency-TWD-v1",
+      "source_sha256": "de0edfd23e1d74ac03255788571079cd97b12624a60b8357365ccd762760bae6",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-currency-TWD-v2",
+      "source_sha256": "d481bafd5dfceb1e58ecbe593609725316fcbb91e35bdba4bf3b02681d2a3452",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-currency-TWD-v3",
+      "source_sha256": "e418e33bed774ec14ae8c5db01cc8035cca216c80f85f2abf10a94e4df168e88",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-currency-TWD-v4",
+      "source_sha256": "8dc9e5ed612e9a0db13cbe42f288bd9b3f876899af3fc56ebb0c561e6248c7b3",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-currency-TWD-v5",
+      "source_sha256": "d21d465b774752ca55f44608b18fc8240b80db85d6a2a7004e09937f206da7e2",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.TWD'",
+      "matched": false
+    },
+    {
+      "id": "single-syminfo-currency-v1",
+      "source_sha256": "6e2fbff68a886a3b0c9807432daa6da4ebfe926e63e97a6e9786c29a6f4b5e01",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-syminfo-currency-v2",
+      "source_sha256": "b7aabc365304b191da48f53b77646c8cbb223206330a5e5106a52243bea93438",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-syminfo-currency-v3",
+      "source_sha256": "6dcd04ea085e63b4a7ec361bf4e6ae6398237513fc79940af77f51e7d63cb7f2",
+      "status": "model",
+      "prepared": true,
+      "phase": null,
+      "actual": null,
+      "matched": false
+    },
+    {
+      "id": "single-currency-CNY-v5",
+      "source_sha256": "6356d0d3c210456b143c97d50e5251324cf56d25263191cc2632148552dfaf33",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.CNY'",
+      "matched": false
+    },
+    {
+      "id": "known-TWD-first",
+      "source_sha256": "b1b502a0ebdf473fb4efdbb01f804bf3b8e71feab91b8860ee027e827af75278",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.TWD'",
+      "matched": false
+    },
+    {
+      "id": "known-TWD-last",
+      "source_sha256": "5653699138ee9b9ec1bfa5808fdf90333a185289585d96123eed48da68057513",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.TWD'",
+      "matched": false
+    },
+    {
+      "id": "known-CNY-first",
+      "source_sha256": "37a7e15abcfe6a4abd2be55c6291c39f15567008a7f80d3a88f62fa995491604",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.CNY'",
+      "matched": false
+    },
+    {
+      "id": "known-CNY-last",
+      "source_sha256": "e724379075e83a6f0ae61472943cd468b3094250f4898e58e3be29f6849a1c17",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.CNY'",
+      "matched": false
+    },
+    {
+      "id": "prior-cny-v5",
+      "source_sha256": "0989a95570210229ec1813792bc8cbe4cad52cc32d83ca8f27108a95e55d94cd",
+      "status": "diagnostic",
+      "prepared": true,
+      "phase": "compile",
+      "actual": "Undeclared identifier 'currency.CNY'",
+      "matched": false
+    }
+  ],
+  "repeated": [
+    {
+      "file": "pine-tv-taiwan-dollar-20261126-quote-v5.csv.gz",
+      "program": "quote-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-dollar-20261126-quote-v6.csv.gz",
+      "program": "quote-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-dollar-20261126-quote-v6.csv.gz",
+      "program": "quote-v5",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 900,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "9ea0c3316fb28e6c12bf2c4b50279d7b96cc55cc638f875c9503c1dc73285539",
+  "summary": {
+    "models": 4,
+    "compared": 3861,
+    "missing": 0,
+    "differences": 0,
+    "diagnosticsMatched": 0,
+    "diagnostics": 22
+  }
+}

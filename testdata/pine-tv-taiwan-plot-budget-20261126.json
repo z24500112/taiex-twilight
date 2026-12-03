@@ -1,0 +1,813 @@
+{
+  "source": "TradingView Supercharts Pine Editor, Download chart data with UNIX timestamps and Runtime error dialog",
+  "layout": "Pine 相容性驗證",
+  "captured_at": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "exchange_timezone": "Asia/Taipei",
+  "chart_timezone": "UTC+8",
+  "chart": "candles",
+  "currency": "TWD",
+  "dividend_adjustment": false,
+  "inputs": {},
+  "limit": 64,
+  "columns": [
+    "PLC01",
+    "PLC02",
+    "PLC03",
+    "PLC04",
+    "PLC05",
+    "PLC06",
+    "PLC07",
+    "PLC08",
+    "PLC09",
+    "PLC10",
+    "PLC11",
+    "PLC12",
+    "PLC13",
+    "PLC14",
+    "PLC15",
+    "PLC16",
+    "PLC17",
+    "PLC18",
+    "PLC19",
+    "PLC20",
+    "PLC21",
+    "PLC22",
+    "PLC23",
+    "PLC24",
+    "PLC25",
+    "PLC26",
+    "PLC27",
+    "PLC28",
+    "PLC29",
+    "PLC30",
+    "PLC31",
+    "PLC32",
+    "PLC33",
+    "PLC34",
+    "PLC35",
+    "PLC36",
+    "PLC37",
+    "PLC38",
+    "PLC39",
+    "PLC40",
+    "PLC41",
+    "PLC42",
+    "PLC43",
+    "PLC44",
+    "PLC45",
+    "PLC46",
+    "PLC47",
+    "PLC48",
+    "PLC49",
+    "PLC50",
+    "PLC51",
+    "PLC52",
+    "PLC53",
+    "PLC54",
+    "PLC55",
+    "PLC56",
+    "PLC57",
+    "PLC58",
+    "PLC59",
+    "PLC60",
+    "PLC61",
+    "PLC62",
+    "PLC63",
+    "PLC64"
+  ],
+  "cases": [
+    {
+      "id": "v1-64",
+      "version": 1,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v1-64.pine",
+      "source_sha256": "24a35bde85af26967a9af3ef683d8cda921601f3ef8e1c7ed63858254288af46",
+      "editor_fnv32_lf": "a41c198f",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v1-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v1-65",
+      "version": 1,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v1-65.pine",
+      "source_sha256": "082dd161a1ecd7664f24216fc8b609b0c8c8a512a70186918b417a486647f02e",
+      "editor_fnv32_lf": "702adb7f",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v2-64",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v2-64.pine",
+      "source_sha256": "1248f8f2719d69c33964ababa36540a3d0d314ac59cb9681372d64512fee3527",
+      "editor_fnv32_lf": "ed120ff3",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v2-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v2-65",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v2-65.pine",
+      "source_sha256": "631c6518571de95ef3ffadbd3a4cd6f44502faadfb21cc007ab7aa088da88739",
+      "editor_fnv32_lf": "d6bd4713",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v3-64",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v3-64.pine",
+      "source_sha256": "2b17b1676ed0167f9e5afe0844fc139f0d2ff2323f16c11f31e08c426c9ebb0d",
+      "editor_fnv32_lf": "96fc244f",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v3-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v3-65",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v3-65.pine",
+      "source_sha256": "66f84605ccb87b8086db238490eb21da6a450f2dc0d292a7ce850ce893a9b791",
+      "editor_fnv32_lf": "8cf7023f",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v4-64",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-64.pine",
+      "source_sha256": "9a3bd7918c0897e19c82879b03ad14367189cd2921c7890589e68cdccad36b8d",
+      "editor_fnv32_lf": "3a44c833",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v4-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v4-65",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-65.pine",
+      "source_sha256": "2b21c758a175a1c0cd0303a0e1f4a1028106b487db57b7e76c83b6eed3e7311c",
+      "editor_fnv32_lf": "2bbc1e53",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v5-64",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v5-64.pine",
+      "source_sha256": "1986a5aa45e9bf9d444b88a38e2b15f1179a0ffd21d4afd6ce52b3c04152e0d4",
+      "editor_fnv32_lf": "71893d67",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v5-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v5-65",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v5-65.pine",
+      "source_sha256": "b12152af646db7bb1b643d6676588e4fdc7ce927c9eca629261acd0bc17a89b7",
+      "editor_fnv32_lf": "3e4315b7",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-64",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-64.pine",
+      "source_sha256": "2a895b9964ea114bcd867c832bf2063ef8c7218e2ee6fc8faeb97e00674ed415",
+      "editor_fnv32_lf": "652408fb",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-64.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-65",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-65.pine",
+      "source_sha256": "072f078c23bf00662c6ae8a3f3894e66fb11654eb41e65ab53870f8f601fa2c7",
+      "editor_fnv32_lf": "5a20f39b",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v1-implicit-na",
+      "version": 1,
+      "declaredVersion": false,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v1-implicit-na.pine",
+      "source_sha256": "ede21d608ff71e16d6a1afdc0f568ce1a6e3ae1db6683bb2dc77408c600bceee",
+      "editor_fnv32_lf": "32a6c382",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v2-untyped-na",
+      "version": 2,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v2-untyped-na.pine",
+      "source_sha256": "a71611f01a6599dd752b8fe3151553858ad12dd2beac73e0dc95ffb32ff3e306",
+      "editor_fnv32_lf": "4250696e",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v3-untyped-na",
+      "version": 3,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v3-untyped-na.pine",
+      "source_sha256": "e59e56cb2cf2291feadbf9a88e7acda6970dea20c378e0a2d6554fd6933a1339",
+      "editor_fnv32_lf": "9e6819ba",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v4-untyped-na",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-untyped-na.pine",
+      "source_sha256": "3d5de5acfb02944d48916a2a7d7dfbd7f8d8221a1512f88706563cf7b7b3a3a2",
+      "editor_fnv32_lf": "5127bcae",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v4-chart-series-color",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-chart-series-color.pine",
+      "source_sha256": "3fc5874b819916e5c5bed17f03e6e48652582e3ffdc8dba623b35387d5ce5f88",
+      "editor_fnv32_lf": "3e1a142c",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v4-enum-constant-color",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-enum-constant-color.pine",
+      "source_sha256": "480fe5b1980a1de2bf6a91a9acf4155c6d9ae8ece51387789e739204480e0ad3",
+      "editor_fnv32_lf": "4d751453",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v4-enum-constant-color.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v5-untyped-na",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v5-untyped-na.pine",
+      "source_sha256": "f393053190715ee44e85622b93b7320761c0c764aa5814d68d81284ba029559a",
+      "editor_fnv32_lf": "14e1c802",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-untyped-na",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-untyped-na.pine",
+      "source_sha256": "c9ffe934e6c7918029995626ba1f3f61c8e282244b0860f6c1cf1a5c7da9d5ac",
+      "editor_fnv32_lf": "93014d66",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-untyped-na.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v5-typed-na",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v5-typed-na.pine",
+      "source_sha256": "1956edaa123044af9e54fc25e08b58a771187e09419b075c46bb42239170b717",
+      "editor_fnv32_lf": "cb8010d7",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v5-typed-na.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-series-plot",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-series-plot.pine",
+      "source_sha256": "c05c946cea9bb88a78220d3add891f537d64806f333d2ed63bf2100c484a0b55",
+      "editor_fnv32_lf": "28ac8f55",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-constant-effects",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-constant-effects.pine",
+      "source_sha256": "1d68fef157da712f7577960c5788962a7659ccafe3b36ebfc6501b8a697e37c3",
+      "editor_fnv32_lf": "0a0ae924",
+      "plotCount": 66,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (66). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-series-effects",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-series-effects.pine",
+      "source_sha256": "3251a2a506044fc762829be1f68dade4477d754d516a833863e0056d6f04a74f",
+      "editor_fnv32_lf": "f2160551",
+      "plotCount": 68,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (68). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-price-visuals",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-price-visuals.pine",
+      "source_sha256": "9b46522c41d34444cb17ab90740f68b58ebb12d83cc573eae36f473bf1b2abe6",
+      "editor_fnv32_lf": "5878cdb1",
+      "plotCount": 85,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (85). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-exempt-drawings",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-exempt-drawings.pine",
+      "source_sha256": "bad2081e1b1e78db0780969b4de5fc9bcfe8a796769a23c08f210c0e6f3fa671",
+      "editor_fnv32_lf": "b9ebac4d",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-exempt-drawings.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-hidden-constant",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-hidden-constant.pine",
+      "source_sha256": "3878a1fb8caef6ce3fa6bd5bd494d441ef540545d70e5447556e0cc3be3fc3f9",
+      "editor_fnv32_lf": "88d68eef",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-input-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-input-color.pine",
+      "source_sha256": "ad74b94aa9f859658c88a44764db78618573c18b5e48dc02eadb66749b8a0338",
+      "editor_fnv32_lf": "0c2a0b23",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-gradient-fill",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-gradient-fill.pine",
+      "source_sha256": "8891a5b1a2bdee4b87f7af65c5fad90825135db6155c8515c6a4e99e08b6a0ed",
+      "editor_fnv32_lf": "036847d5",
+      "plotCount": 68,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (68). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-direct-input-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-direct-input-color.pine",
+      "source_sha256": "66a1625523d68368f2d62f9dc6e6b288b24e8be79e9573016c61491eb8382613",
+      "editor_fnv32_lf": "d38616ba",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-fixed-gradient",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-fixed-gradient.pine",
+      "source_sha256": "713333b1e3c020c383179bc9d652ad0e1655d6eac563a062c97a1a01b43cf7a3",
+      "editor_fnv32_lf": "dd36efaf",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-fixed-gradient.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-simple-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-simple-color.pine",
+      "source_sha256": "0cd2295031f7af0ed0191c40c277362efdd8b43dc68db789c50644a1da326bdd",
+      "editor_fnv32_lf": "c066fbea",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-repeated-candle-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-repeated-candle-color.pine",
+      "source_sha256": "74506f1388bad61464d49974db3896c33e8749018f99eb4e550ec21bde438e88",
+      "editor_fnv32_lf": "2174e3da",
+      "plotCount": 71,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (71). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-repeated-marker-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-repeated-marker-color.pine",
+      "source_sha256": "8a5368fd30bd5246ae0eed9bfd26903cb0a7ee821c1a98d799964fc493826897",
+      "editor_fnv32_lf": "4b7b0001",
+      "plotCount": 70,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (70). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-strategy-alertcondition",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-strategy-alertcondition.pine",
+      "source_sha256": "cb72e98ba4d7073122133495030c68df2f19d32c5901c012e57b4ec9de2b7da3",
+      "editor_fnv32_lf": "050ea454",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-strategy-alert",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "strategy",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-strategy-alert.pine",
+      "source_sha256": "7dc6a4a885167fd1bdb8b52e0e7f9e61fe183abe4542b70123c7d3a331d06d2e",
+      "editor_fnv32_lf": "faf319d3",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-folded-na",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-folded-na.pine",
+      "source_sha256": "6601f5bdeaf974d3150b8d437322da221a48ab5acf94668e291d08daffb956d1",
+      "editor_fnv32_lf": "9b59c6a4",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-folded-na.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v5-folded-na",
+      "version": 5,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v5-folded-na.pine",
+      "source_sha256": "b77d18d31448ddc5f57943a663f0f998ceaa51699b323bab2a81216ef78a5a90",
+      "editor_fnv32_lf": "bf2ac888",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v5-folded-na.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-reassigned-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-reassigned-color.pine",
+      "source_sha256": "3b4abb853f68401ef2fcf8416c1bbbca321c3c6c855cc3fb32c4e1274f57ad78",
+      "editor_fnv32_lf": "9d21124b",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-later-reassignment",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-later-reassignment.pine",
+      "source_sha256": "78972a28c65775a0dcd916de18097fe09ed2de470002d6212f899a300ff02f16",
+      "editor_fnv32_lf": "46a96ef7",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-later-reassignment.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-function-series-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-function-series-color.pine",
+      "source_sha256": "5474d4e82286ff951f79ae537bea6533eb622de9b0c92035be020b82d559f15a",
+      "editor_fnv32_lf": "5033d220",
+      "plotCount": 65,
+      "diagnostic": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64."
+      }
+    },
+    {
+      "id": "v6-function-constant-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-function-constant-color.pine",
+      "source_sha256": "d4c6b2b06ed66723583e63c43d835f00bfe38998eeab20163a4659a2a4efc43d",
+      "editor_fnv32_lf": "8541094d",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-function-constant-color.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    },
+    {
+      "id": "v6-persistent-constant-color",
+      "version": 6,
+      "declaredVersion": true,
+      "declaration": "indicator",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v6-persistent-constant-color.pine",
+      "source_sha256": "2250edb65c7838e2a6ca2a1de68516685a3f52fc7aeeea3a0de00fc5a9475989",
+      "editor_fnv32_lf": "f72c35f2",
+      "plotCount": 64,
+      "capture": {
+        "file": "pine-tv-taiwan-plot-budget-20261126-v6-persistent-constant-color.csv.gz",
+        "original_csv_sha256": "9fa62dda10de476106f0d2381c22df8db65069d7c8dc2df7a12e94a01ceef067",
+        "csv_sha256": "4ae38e427d9c9642050a6f247800196e9f48fb7c3c716caf07d7b951088e4357",
+        "rows": 300,
+        "first": 1756429200000,
+        "last": 1795568400000
+      }
+    }
+  ],
+  "export_columns": "Original chart time, OHLCV, and the 64 numeric probe plots. Unrelated chart layers are omitted.",
+  "editor_observations": [
+    {
+      "id": "v4-later-reassignment",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-later-reassignment.pine",
+      "source_sha256": "5fa29fe7f03d1ef778c17011566a71d9e514a494a5f18830a8adba8869db12e8",
+      "editor_fnv32_lf": "f6c7654f",
+      "message": "Syntax error: Incorrect hex color",
+      "stage": "editor",
+      "chart_capture": false,
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color"
+      }
+    },
+    {
+      "id": "v4-late-untyped-color",
+      "version": 4,
+      "declaredVersion": true,
+      "declaration": "study",
+      "source": "pine-tv-taiwan-plot-budget-20261126-v4-late-untyped-color.pine",
+      "source_sha256": "4b04a4e9b1b84f9a22fb95dc869879761039f3a8709564cc7bd9015410c2c0b7",
+      "editor_fnv32_lf": "203aaac0",
+      "message": "Syntax error: Incorrect hex color",
+      "stage": "editor",
+      "chart_capture": false,
+      "chart_diagnostic": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color"
+      }
+    }
+  ]
+}

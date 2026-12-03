@@ -1,0 +1,61 @@
+{
+  "base": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202.json",
+    "sha256": "b9585e4c70da0dc672a8270da7d2ed3a6d9fa3d6e02d490df0c78c10910060dd"
+  },
+  "through": "2026-12-02",
+  "beforeReport": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202-before-exchange.json.gz",
+    "sha256": "6148edba79fbcae096fd4af74df7b0bcc41e858b8a51164f3f7b9a066503f453"
+  },
+  "official": {
+    "file": "pine-official-taiwan-block-day-20261202.json.gz",
+    "sha256": "3eff0a9d9d9ea2000b3c2b8b7a5ddca0e4813b001a9930208951d3d0c138f03f"
+  },
+  "previousExchangeDays": {
+    "file": "pine-site-taiwan-exchange-block-days-20261127.json.gz",
+    "sha256": "0faabad297bb762db7f2dc3fd91881962efaacbeccd77a6a6cb6dfd007d7382d"
+  },
+  "exchangeDays": {
+    "file": "pine-site-taiwan-exchange-block-days-20261202.json.gz",
+    "sha256": "e73fff45297b00b99468d21537185d1e200f44cd226299eb5259e4b711b86fd5"
+  },
+  "api": {
+    "verified": {
+      "file": "pine-site-taiwan-trade-minutes-20261203-exchange-api.json.gz",
+      "sha256": "8fdecf0050e0fb221fb2787027494a7b1e1f47524b9bc8acc658a57a1890ebaa",
+      "response_sha256": "44fd9807ceb58f8a15906af0c8d7ceb117f8ce2d7298f89bdf30862d96c09489"
+    },
+    "without-evidence": {
+      "file": "pine-site-taiwan-trade-minutes-20261203-exchange-without-evidence-api.json.gz",
+      "sha256": "315b2d490a5d928c8ffb8b4313784dc0a7f3431f0d97a55d4d32e73bb76a5053",
+      "response_sha256": "b76479939674be9032983e7a1ec84d46dada9f14ffc024f0b73ff78cdb169c79"
+    }
+  },
+  "previousExchange": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202-exchange.json",
+    "sha256": "28a0620a2f4ad8ee7595d012327f10eeee28733793e83ce0e5deb951c78b0cf4"
+  },
+  "previousVolumeReport": {
+    "file": "pine-site-taiwan-trade-minutes-20261203-previous-volume-report.json.gz",
+    "sha256": "b6a18f1b93e29a0cb5734b7c1356d3eddc9eb2cd1af760a56972805d9f5a7ed1",
+    "response_sha256": "67c9a8b7881a27cb17b64bc5b7d41a16d763ea110266aae9f8659f6b12b96085"
+  },
+  "previousMinuteAPI": {
+    "verified": {
+      "file": "pine-site-taiwan-minute-reconciliation-20261202-exchange-api.json.gz",
+      "sha256": "23d10028e39be85069cc84ecdf678d918d82706c4e9917a2f90f2060465720ac",
+      "response_sha256": "ef5a9b867e3845f3929f4be31aa5f74d6d5d28ae1470e3d4b03b7b5597081b81"
+    },
+    "without-evidence": {
+      "file": "pine-site-taiwan-minute-reconciliation-20261202-exchange-without-evidence-api.json.gz",
+      "sha256": "106d82700306bd566f377115afb1cd33c2624415f63e92119848efc69ebc4f3c",
+      "response_sha256": "dd04eae6aaf9100b7f4582422008079dad9a261bd0ea0a978d08a277ec3a116c"
+    }
+  },
+  "momentum": {
+    "file": "pine-site-taiwan-trade-minutes-20261203-momentum-api.json.gz",
+    "sha256": "5bda1364b4206e219b87d4960d7e220b4f90a80ce7a5be9303b3c00d401fdf94",
+    "response_sha256": "cfcfde09a04c4bd52179a5088ceaa0dac90ab8055c915feb8a55943db0f2180a"
+  }
+}

@@ -1,0 +1,6 @@
+//@version=4
+study("Pine TW Function Boolean Source")
+wrap(trigger, source, rank) => valuewhen(trigger, source, rank)
+first = wrap(close > open, close, 0)
+second = wrap(close > open, close > open, 0)
+plot(first + (second ? 1 : 0), "LR_invalid")

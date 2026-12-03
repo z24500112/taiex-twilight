@@ -1,0 +1,182 @@
+package research
+
+import (
+	"fmt"
+	"twstock/internal/analysis"
+)
+
+type Field struct {
+	ScreenOnly   bool   `json:"screen_only,omitempty"`
+	DisplayUnit  string `json:"display_unit"`
+	Implemented  bool   `json:"implemented"`
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	Group        string `json:"group"`
+	Unit         string `json:"unit"`
+	Frequency    string `json:"frequency"`
+	Source       string `json:"source"`
+	Warmup       int    `json:"warmup"`
+	StockOnly    bool   `json:"stock_only"`
+	Availability string `json:"availability"`
+	Algorithm    string `json:"algorithm"`
+}
+
+var Fields = []Field{}
+
+func init() {
+	add := func(group, unit, source, frequency string, warmup int, pairs ...string) {
+		for i := 0; i < len(pairs); i += 2 {
+			Fields = append(Fields, Field{ID: pairs[i], Name: pairs[i+1], Group: group, Unit: unit, Source: source, Frequency: frequency, Warmup: warmup, Availability: "正式資料完成後；分鐘策略日資料使用前一交易日", Algorithm: EngineVersion})
+		}
+	}
+	add("價格與量能", "元", "prices / official_minutes", "bar", 1, "open", "開盤價", "high", "最高價", "low", "最低價", "close", "收盤價")
+	add("價格與量能", "小數比例", "prices", "daily", 1, "change_rate", "來源當日漲跌幅", "amplitude", "振幅")
+	add("價格與量能", "張", "prices / official_minutes", "bar", 1, "volume_lots", "成交張數")
+	add("價格與量能", "元", "prices", "daily", 1, "amount", "成交金額")
+	add("價格與量能", "倍", "prices / official_minutes", "bar", 21, "volume_ratio", "成交量／前20根平均量")
+	add("價格與量能", "小數比例", "prices / official_minutes", "bar", 21, "volume_ratio_pct", "平均成交量％比（前20根均量）")
+	add("價格與量能", "小數比例", "正式行情／官方分鐘資料", "bar", 5, "volume_sma5_pct", "五期均量百分比（含當根）")
+	add("價格與量能", "張", "正式行情／官方分鐘資料", "bar", 5, "volume_sma5_lots", "成交量均5（含當根，張）")
+	add("價格與量能", "張", "正式行情／官方分鐘資料", "bar", 20, "volume_sma20_lots", "成交量均20（含當根，張）")
+	add("技術指標", "元", "未還原正式價格", "bar", 20, "sma", "簡單移動平均線 SMA", "ema", "指數移動平均線 EMA", "boll_upper", "布林上軌", "boll_middle", "布林中軌", "boll_lower", "布林下軌", "atr", "平均真實波幅 ATR")
+	add("技術指標", "小數比例", "未還原正式價格", "bar", 20, "bias", "價格乖離率", "bandwidth", "布林帶寬")
+	add("技術指標", "布林值", "未還原正式價格", "bar", 139, "squeeze", "布林帶寬壓縮")
+	add("技術指標", "布林值", "未還原正式價格", "bar", 81, "boll_bull_horn", "布林多喇叭", "boll_bear_horn", "布林空喇叭")
+	add("技術指標", "0～100", "未還原正式價格", "bar", 9, "k", "隨機指標 K", "d", "隨機指標 D", "rsv", "未成熟隨機值 RSV", "rsi", "相對強弱指標 RSI")
+	add("技術指標", "元", "未還原正式價格", "bar", 34, "dif", "快慢指數均線差 DIF", "macd_signal", "MACD 訊號線", "osc", "MACD 柱狀差值 OSC")
+	add("法人與主力", "股", "institutional / effective_broker_daily", "daily", 1, "foreign_net", "外資淨買賣超（含外資自營）", "trust_net", "投信淨買賣超", "dealer_net", "自營商淨買賣超", "broker_net", "前15大分點主力淨買賣超")
+	add("法人與主力", "小數比例", "正式法人／主力與有效歷史股數", "daily", 5, "trust_volume3", "投信近3日淨買賣超占成交量", "foreign_volume", "外資淨買賣超占成交量", "trust_volume", "投信淨買賣超占成交量", "dealer_volume", "自營商淨買賣超占成交量", "m1", "近1日主力淨買超占成交量", "m5", "近5日主力淨買超占成交量", "m10", "近10日主力淨買超占成交量", "m20", "近20日主力淨買超占成交量")
+	for _, actor := range []struct{ id, name string }{{"foreign", "外資（含外資自營）"}, {"trust", "投信"}, {"broker", "主力（每日前15名累計）"}} {
+		for _, n := range chipPeriods {
+			add("法人與主力", "張", "正式法人／主力", "daily", n, fmt.Sprintf("%s_net_lots%d", actor.id, n), fmt.Sprintf("%s近%d日淨買賣超（張）", actor.name, n))
+			add("法人與主力", "小數比例", "正式法人／主力與有效歷史股數", "daily", n, fmt.Sprintf("%s_capital%d", actor.id, n), fmt.Sprintf("%s近%d日淨買賣超占股本（%%）", actor.name, n))
+		}
+	}
+
+	for _, n := range chipPeriods {
+		add("區間主力", "張", "完整分點日明細", "daily", n, fmt.Sprintf("broker_interval_lots%d", n), fmt.Sprintf("區間前15名主力近%d日淨買超（張）", n))
+		add("區間主力", "小數比例", "完整分點日明細與有效歷史股數", "daily", n, fmt.Sprintf("broker_interval_capital%d", n), fmt.Sprintf("區間前15名主力近%d日占股本（%%）", n))
+	}
+	for _, actor := range []struct{ id, name string }{{"foreign", "外資（含外資自營）"}, {"trust", "投信"}, {"broker", "區間前15名主力"}} {
+		for _, n := range chipPeriods {
+			add("籌碼整張累計", "張", "正式法人／完整分點日明細", "daily", n, wholeChipID(actor.id, n, false), fmt.Sprintf("%s近%d日淨買賣超（整張累計，張）", actor.name, n))
+			add("籌碼整張累計", "小數比例", "正式法人／完整分點日明細與有效歷史股數", "daily", n, wholeChipID(actor.id, n, true), fmt.Sprintf("%s近%d日占股本（整張累計，%%）", actor.name, n))
+		}
+	}
+	add("法人與主力", "交易日（賣超為負）", "institutional / effective_broker_daily", "daily", 1, "foreign_days", "外資連續買賣超天數", "trust_days", "投信連續買賣超天數", "dealer_days", "自營商連續買賣超天數", "broker_days", "主力連續買賣超天數")
+	add("其他籌碼", "張", "TaiwanStockMarginPurchaseShortSale", "daily", 1, "margin_balance", "融資餘額", "short_balance", "融券餘額", "margin_change", "融資餘額增減", "short_change", "融券餘額增減")
+	add("其他籌碼", "小數比例", "FinMind 籌碼資料", "daily", 1, "foreign_holding", "外資持股比例")
+	add("大戶持股（週）", "小數比例", "集保持股分級原始股數", "weekly", 1, "large_holder", "400張以上大戶持股比例", "large_holder1000", "1,000張以上大戶持股比例")
+	add("大戶持股（週）", "百分點", "集保持股分級原始股數", "weekly", 1, "large_holder_change400", "400張以上大戶每週增減", "large_holder_change1000", "1,000張以上大戶每週增減")
+	add("其他籌碼", "股", "FinMind 籌碼資料", "daily", 1, "lending", "借券成交股數", "bank_net", "八大行庫淨買賣超")
+	add("估值與基本面", "倍", "TaiwanStockPER", "daily", 1, "per", "本益比 PER", "pbr", "股價淨值比 PBR")
+	add("估值與基本面", "小數比例", "TaiwanStockPER", "daily", 1, "dividend_yield", "殖利率")
+	add("估值與基本面", "元", "TaiwanStockMarketValue", "daily", 1, "market_value", "已公布市值")
+	add("估值與基本面", "元", "具公告證據的 FinMind 財務資料", "published", 1, "revenue", "月營收", "eps", "每股盈餘 EPS", "operating_cashflow", "營業活動現金流")
+	add("估值與基本面", "小數比例", "具公告證據的 FinMind 財務資料", "published", 1, "revenue_mom", "月營收月增率", "revenue_yoy", "月營收年增率", "gross_margin", "毛利率", "operating_margin", "營業利益率", "net_margin", "淨利率", "roe", "股東權益報酬率 ROE", "roa", "資產報酬率 ROA", "debt_ratio", "負債比率")
+	add("事件及市場", "日", "官方掛牌事件", "daily", 1, "listing_days", "掛牌經過日數")
+	add("事件及市場", "分類", "當時市場紀錄", "daily", 1, "market", "市場別", "industry", "具歷史證據的產業分類")
+	add("事件及市場", "布林值", "官方公告／交易資格", "daily", 1, "suspended", "停止交易", "terminated", "已終止交易", "disposition", "處置期間", "ex_dividend", "除權息日", "daytrade_eligible", "當沖資格")
+	for i := range Fields {
+		f := &Fields[i]
+		f.Implemented = true
+		if f.ID == "boll_bull_horn" || f.ID == "boll_bear_horn" {
+			f.Availability = "快速選股採 P2 布林 20 期、2 倍標準差。前一根帶寬排名 ≤ 20%，當根收盤達到上升的上軌為多喇叭，達到下降的下軌為空喇叭。回看 60／120 根分別需要 81／141 根有效 K 棒。"
+		}
+		if chartVolumePeriod(f.ID) > 0 {
+			f.Algorithm = ChartVolumeAlgorithm
+			f.Availability = "與圖表一致：包含當根的固定5／20根成交量平均；日線用日K，當沖用所選週期已完成的官方分鐘K。百分比＝當根成交量／均5；均量以張顯示。有效零量計入，未確認缺段重新暖機，均5為零時百分比未知"
+		}
+		f.DisplayUnit = f.Unit
+		if f.Unit == "小數比例" {
+			f.DisplayUnit = "%"
+		}
+		if f.ID == "industry" || f.ID == "disposition" || f.ID == "ex_dividend" {
+			f.Implemented = false
+			f.Availability = "尚未完成可驗證的歷史資料介接；計算結果為未知"
+		}
+		if f.Frequency == "published" {
+			f.StockOnly = true
+			f.Availability = "必須有可驗證公告時間；缺少證據時為未知，禁止正式回測"
+		}
+		if f.ID == "industry" {
+			f.Availability = "必須有歷史有效期間證據，不以目前產業回填"
+		}
+		if holderField(f.ID) {
+			f.ScreenOnly = true
+			f.Algorithm = "tdcc-raw-units-v1"
+			f.Availability = "快速選股依截止日以前最近統計週對齊；週增減比較前一週。歷史發布時間未驗證，僅供研究選股，不可正式回測"
+		}
+		if f.ID == "operating_cashflow" {
+			f.Name = "營業活動現金流（年初至今累計）"
+		}
+		if f.ID == "roe" || f.ID == "roa" {
+			f.Availability += "；單季淨利／期初與期末平均權益或資產，不年化"
+		}
+		if f.ID == "m10" {
+			f.Warmup = 10
+		}
+		if f.ID == "m20" {
+			f.Warmup = 20
+		}
+		if _, capital, ok := intervalField(f.ID); ok {
+			f.Name += " · 精算"
+			f.StockOnly = capital
+			f.Algorithm = "broker-interval-top15-v1"
+			f.Availability = "整段期間分點重新排名；缺少完整日明細為未知。當沖使用前一交易日正式資料"
+		}
+		if f.ID == "m1" || f.ID == "m5" || f.ID == "m10" || f.ID == "m20" {
+			f.Name += "（每日前15名累計）"
+		}
+		if chip, ok := chipFieldByID(f.ID); ok {
+			f.Name += " · 精算"
+			f.StockOnly = chip.Capital
+			f.Algorithm = "daily-chip-capital-v1"
+			f.Availability = "包含截止日的市場交易日；不跳過缺漏日。當沖使用前一交易日正式籌碼"
+		}
+		if chip, ok := wholeChipFieldByID(f.ID); ok {
+			f.StockOnly = chip.Capital
+			f.Algorithm = analysis.InstitutionLotVersion
+			f.Source = "正式法人每日買進／賣出股數"
+			f.Availability = "與圖表整張累計一致：每日買進、賣出各自捨去不足一張後累計；外資先合併外資自營。此為本站口徑，未經他牌法人畫面驗證"
+			if chip.Participant == "broker" {
+				f.Algorithm = analysis.BrokerIntervalLotVersion
+				f.Source = "完整分點日明細"
+				f.Availability = "與圖表區間重新排名＋整張累計一致：分點每日合併全部價位，買賣各自取整張，跨日累計後重選買超／賣超前15名；缺完整分點日明細為未知"
+			}
+			f.Availability += "。包含截止日的市場交易日，不跳過缺日；當沖使用前一交易日正式籌碼"
+			if chip.Capital {
+				f.Source += "／截止日有效歷史股數"
+				f.Availability += "。期間整張淨股數除以截止日有效發行股數（分母不取整）；ETF不適用，輸入1代表1%"
+			}
+		}
+	}
+}
+func FieldByID(id string) (Field, bool) {
+	for _, f := range Fields {
+		if f.ID == id {
+			return f, true
+		}
+	}
+	return Field{}, false
+}
+
+func NeededFields(d Definition) map[string]bool {
+	out := map[string]bool{}
+	var walk func(Condition)
+	walk = func(c Condition) {
+		if c.Left.Field != "" {
+			out[c.Left.Field] = true
+		}
+		if c.Right.Field != "" {
+			out[c.Right.Field] = true
+		}
+		for _, ch := range c.Children {
+			walk(ch)
+		}
+	}
+	walk(d.Entry)
+	walk(d.Exit)
+	out[d.Sort.Field] = true
+	return out
+}

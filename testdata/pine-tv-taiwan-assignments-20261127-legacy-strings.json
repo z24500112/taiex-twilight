@@ -1,0 +1,53 @@
+{
+  "layout": "Pine 相容性驗證",
+  "observed": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "timeframe": "60",
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-blank-v1.pine",
+      "source_sha256": "f61e61a1ff20eaad010e5e9cd283123f420f212f27e854c6f098923e7fd37c92",
+      "surface": "Pine Editor",
+      "message": "Error: Cannot call `operator ?:` with arguments (series__bool, literal__string, literal__string); available overloads: ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, series, series) => series; ?:(bool, series__color, series__color) => series__color; ?:(bool, bool, bool) => bool; ?:(bool, string, string) => string; ?:(series__bool, integer, integer) => series__integer; ?:(series__bool, float, float) => series; ?:(series__bool, series, series) => series; ?:(series__bool, series__color, series__color) => series__color; ?:(series__bool, bool, bool) => series__bool; ?:(float, integer, integer) => integer; ?:(float, float, float) => float; ?:(float, series, series) => series; ?:(float, series__color, series__color) => series__color; ?:(float, bool, bool) => bool; ?:(float, string, string) => string; ?:(series, integer, integer) => series__integer; ?:(series, float, float) => series; ?:(series, series, series) => series; ?:(series, series__color, series__color) => series__color; ?:(series, bool, bool) => series__bool;",
+      "line": 1,
+      "column": 1,
+      "timeframe": "60"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-blank-v2.pine",
+      "source_sha256": "44e2849e7759b585ed67a0ca6784012a389eb0ccd94ce9d44877f07990707108",
+      "surface": "chart error message",
+      "message": "Cannot call `operator ?:` with arguments (series__bool, literal__string, literal__string); available overloads: ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, series, series) => series; ?:(bool, series__color, series__color) => series__color; ?:(bool, bool, bool) => bool; ?:(bool, string, string) => string; ?:(series__bool, integer, integer) => series__integer; ?:(series__bool, float, float) => series; ?:(series__bool, series, series) => series; ?:(series__bool, series__color, series__color) => series__color; ?:(series__bool, bool, bool) => series__bool; ?:(float, integer, integer) => integer; ?:(float, float, float) => float; ?:(float, series, series) => series; ?:(float, series__color, series__color) => series__color; ?:(float, bool, bool) => bool; ?:(float, string, string) => string; ?:(series, integer, integer) => series__integer; ?:(series, float, float) => series; ?:(series, series, series) => series; ?:(series, series__color, series__color) => series__color; ?:(series, bool, bool) => series__bool;",
+      "timeframe": "60",
+      "location_observed": false
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-blank-v3.pine",
+      "source_sha256": "3429616a1808f245f78bd92eefd9f537847ee6c3fc3364b8a010fc61626b8f30",
+      "surface": "Pine Editor",
+      "message": "Cannot call `operator ?:` with arguments (series[bool], literal string, literal string); available overloads: ?:(bool, bool, bool) => bool; ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, color, color) => color; ?:(bool, series, series) => series; ?:(bool, series[integer], series[integer]) => series[integer]; ?:(bool, series[color], series[color]) => series[color]; ?:(bool, string, string) => string; ?:(const bool, const bool, const bool) => const bool; ?:(const bool, const integer, const integer) => const integer; ?:(const bool, const float, const float) => const float; ?:(const bool, const string, const string) => const string; ?:(const bool, const color, const color) => const color; ?:(series[bool], bool, bool) => series[bool]; ?:(series[bool], integer, integer) => series[integer]; ?:(series[bool], float, float) => series; ?:(series[bool], color, color) => series[color]; ?:(series[bool], series[integer], series[integer]) => series[integer]; ?:(series[bool], series[color], series[color]) => series[color]; ?:(series[bool], series[bool], series[bool]) => series[bool]; ?:(series[bool], series, series) => series;",
+      "line": 3,
+      "column": 1,
+      "timeframe": "60"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-blank-v2.pine",
+      "source_sha256": "44e2849e7759b585ed67a0ca6784012a389eb0ccd94ce9d44877f07990707108",
+      "surface": "Pine Editor",
+      "message": "Cannot call `operator ?:` with arguments (series__bool, literal__string, literal__string); available overloads: ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, series, series) => series; ?:(bool, series__color, series__color) => series__color; ?:(bool, bool, bool) => bool; ?:(bool, string, string) => string; ?:(series__bool, integer, integer) => series__integer; ?:(series__bool, float, float) => series; ?:(series__bool, series, series) => series; ?:(series__bool, series__color, series__color) => series__color; ?:(series__bool, bool, bool) => series__bool; ?:(float, integer, integer) => integer; ?:(float, float, float) => float; ?:(float, series, series) => series; ?:(float, series__color, series__color) => series__color; ?:(float, bool, bool) => bool; ?:(float, string, string) => string; ?:(series, integer, integer) => series__integer; ?:(series, float, float) => series; ?:(series, series, series) => series; ?:(series, series__color, series__color) => series__color; ?:(series, bool, bool) => series__bool;",
+      "timeframe": "1D",
+      "line": 3,
+      "column": 1
+    }
+  ]
+}

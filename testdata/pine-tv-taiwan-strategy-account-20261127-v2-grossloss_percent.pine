@@ -1,0 +1,3 @@
+//@version=2
+strategy("TW strategy fields v2")
+plot(strategy.grossloss_percent, "Field 1")

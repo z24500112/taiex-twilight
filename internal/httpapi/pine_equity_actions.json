@@ -1,0 +1,145 @@
+{
+  "first": "2024-06-01",
+  "last": "2026-11-24",
+  "archive_sha256": "92120aa28972b6369a064339e9e41a5f5a1dc2b37486087f3f77aef4d6d41f13",
+  "symbols": {
+    "TWSE:1529": [
+      {
+        "date": "2024-07-25",
+        "kind": "mixed",
+        "cash": 0.3,
+        "before": 37.4
+      },
+      {
+        "date": "2025-08-26",
+        "kind": "cash",
+        "cash": 0.2,
+        "before": 26.4
+      },
+      {
+        "date": "2026-07-21",
+        "kind": "mixed",
+        "cash": 0.5,
+        "before": 20.4
+      }
+    ],
+    "TWSE:2881": [
+      {
+        "date": "2024-07-19",
+        "kind": "cash",
+        "cash": 2.5,
+        "before": 89.9
+      },
+      {
+        "date": "2024-09-09",
+        "kind": "rights"
+      },
+      {
+        "date": "2025-07-01",
+        "kind": "cash",
+        "cash": 4.25,
+        "before": 87.3
+      },
+      {
+        "date": "2025-09-25",
+        "kind": "rights"
+      },
+      {
+        "date": "2026-07-01",
+        "kind": "cash",
+        "cash": 4.25,
+        "before": 129.5
+      }
+    ],
+    "TWSE:2882": [
+      {
+        "date": "2024-07-01",
+        "kind": "cash",
+        "cash": 2,
+        "before": 59
+      },
+      {
+        "date": "2025-06-30",
+        "kind": "cash",
+        "cash": 3.5,
+        "before": 67.9
+      },
+      {
+        "date": "2026-06-30",
+        "kind": "cash",
+        "cash": 3.5,
+        "before": 101.5
+      }
+    ],
+    "TWSE:3311": [
+      {
+        "date": "2024-07-10",
+        "kind": "cash",
+        "cash": 1.2,
+        "before": 39.8
+      },
+      {
+        "date": "2025-06-19",
+        "kind": "rights"
+      },
+      {
+        "date": "2025-07-03",
+        "kind": "cash",
+        "cash": 0.3,
+        "before": 31.45
+      },
+      {
+        "date": "2026-07-02",
+        "kind": "cash",
+        "cash": 0.6,
+        "before": 38.05
+      }
+    ],
+    "TWSE:3321": [
+      {
+        "date": "2025-09-15",
+        "kind": "exchange"
+      },
+      {
+        "date": "2025-12-05",
+        "kind": "rights"
+      }
+    ],
+    "TPEX:5468": [
+      {
+        "date": "2025-08-28",
+        "kind": "rights"
+      }
+    ],
+    "TPEX:5904": [
+      {
+        "date": "2024-06-21",
+        "kind": "mixed",
+        "cash": 21,
+        "before": 526
+      },
+      {
+        "date": "2025-07-15",
+        "kind": "mixed",
+        "cash": 23,
+        "before": 509
+      },
+      {
+        "date": "2026-07-16",
+        "kind": "cash",
+        "cash": 25.5,
+        "before": 677
+      },
+      {
+        "date": "2026-08-10",
+        "kind": "exchange"
+      }
+    ],
+    "TPEX:8084": [
+      {
+        "date": "2026-08-26",
+        "kind": "rights"
+      }
+    ]
+  }
+}

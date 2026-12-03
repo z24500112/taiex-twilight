@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW v6 future constructor box", overlay=false, calc_bars_count=48)
+if barstate.islast
+    box.new(chart.point.from_index(bar_index, high), chart.point.from_index(bar_index + 501, low))
+plot(close, "BC close")

@@ -1,0 +1,20 @@
+//@version=6
+strategy("TW v6 account request expressions", precision = 12, calc_bars_count = 300)
+account = strategy.account_currency
+asText(string s) => str.substring(s + "!", 0, str.length(s))
+selected = input.string("TWD", "Quote")
+if bar_index == 1
+    strategy.entry("sample", strategy.long, qty = 1)
+if bar_index == 5
+    strategy.close_all()
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(account == "TWD" ? 1 : 0, "Chart account")
+plot(request.currency_rate("TWD", strategy.account_currency, true), "Direct")
+plot(request.currency_rate("TWD", account, true), "Alias")
+plot(request.currency_rate("TWD", asText(account), true), "Derived")
+plot(request.currency_rate(strategy.account_currency, "TWD", true), "Reverse")
+plot(request.currency_rate("TWD", selected, true), "Selected")
+plot(request.currency_rate("TWD", "NONE", true), "Literal NONE")
+plot(request.currency_rate("TWD", "TWD", true), "Literal TWD")

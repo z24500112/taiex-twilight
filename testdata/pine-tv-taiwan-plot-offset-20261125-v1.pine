@@ -1,0 +1,9 @@
+//@version=1
+study("Pine Taiwan Plot Offset 1", overlay=true, precision=6)
+shiftBars = input(3, title="Shift bars", minval=1, maxval=30)
+src = close + dayofmonth / 100.0 + minute / 10000.0
+plot(src, "PTO_RAW", color=#424242)
+fwd = plot(src + 25.0, "PTO_FWD", color=#2962FF, linewidth=3, offset=shiftBars)
+bwd = plot(src - 30.0, "PTO_BACK", color=#F23645, linewidth=2, offset=-2)
+edge = plot(src + 50.0, "PTO_EDGE", color=#089981, offset=shiftBars)
+fill(fwd, edge, #089981)

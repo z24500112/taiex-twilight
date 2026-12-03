@@ -1,0 +1,804 @@
+{
+  "fixture": "pine-tv-taiwan-nested-ticker-20261127.json",
+  "fixture_sha256": "68bae0b72e39fbc675712f73027fc6c6f1c5887b954378fb4892d0b927db1349",
+  "cutoff": "2026-11-26",
+  "history": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "recent": {
+    "file": "pine-site-taiwan-issuer-profiles-20261127.json",
+    "sha256": "de4abdbfc1692132e2075a5344d927fc8276ba830d2abe31f4e1ce17db01a82d"
+  },
+  "closing": {
+    "file": "pine-site-taiwan-nested-ticker-20261127-close.json",
+    "sha256": "a6f0c8bf86c19dd85756f5d9625a006421e082639bc4e9aa712278394dc425ad"
+  },
+  "through": "2026-11-27",
+  "source_sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21",
+  "cases": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "csv_sha256": "3d9934710997466b0f93cf46cf3bc31bfce7b4647d66098bd17f3a6251a4ebe5",
+      "excluded": [
+        {
+          "time": 1795741200000,
+          "differences": [
+            {
+              "symbol": "TWSE_DLY:2330",
+              "field": "volume",
+              "native": 39065491,
+              "site": null
+            },
+            {
+              "symbol": "TPEX:6488",
+              "field": "volume",
+              "native": 5182815,
+              "site": null
+            }
+          ]
+        }
+      ],
+      "site": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "closing": {
+        "time": 1795741200000,
+        "readout": [
+          {
+            "name": "Chart ticker",
+            "native": 2330,
+            "site": 2330
+          },
+          {
+            "name": "Requested ticker",
+            "native": 6488,
+            "site": 6488
+          },
+          {
+            "name": "Main ticker inside request",
+            "native": 2330,
+            "site": 2330
+          },
+          {
+            "name": "Nested main close",
+            "native": 2180,
+            "site": 2180
+          },
+          {
+            "name": "Nested local close",
+            "native": 511,
+            "site": 511
+          },
+          {
+            "name": "Peer open",
+            "native": 517,
+            "site": 517
+          },
+          {
+            "name": "Peer high",
+            "native": 526,
+            "site": 526
+          },
+          {
+            "name": "Peer low",
+            "native": 505,
+            "site": 505
+          },
+          {
+            "name": "Peer close",
+            "native": 511,
+            "site": 511
+          },
+          {
+            "name": "Peer shares",
+            "native": 5182815,
+            "site": null
+          },
+          {
+            "name": "Peer start",
+            "native": 1795741200,
+            "site": 1795741200
+          },
+          {
+            "name": "Peer end",
+            "native": 1795757100,
+            "site": 1795757100
+          },
+          {
+            "name": "Chart end",
+            "native": 1795757100,
+            "site": 1795757100
+          },
+          {
+            "name": "Chart shares",
+            "native": 39065491,
+            "site": null
+          }
+        ],
+        "equalPriceIdAndClock": 12
+      },
+      "native": {
+        "rows": 300,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "symbol": "TPEX:6488",
+      "csv_sha256": "8b4a4eb0807b59c3451f4a3563daa75fe6138481832e0a5da294b20028c529cf",
+      "excluded": [
+        {
+          "time": 1795741200000,
+          "differences": [
+            {
+              "symbol": "TPEX:6488",
+              "field": "volume",
+              "native": 5182815,
+              "site": null
+            },
+            {
+              "symbol": "TWSE_DLY:2330",
+              "field": "volume",
+              "native": 39065491,
+              "site": null
+            }
+          ]
+        }
+      ],
+      "site": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "closing": {
+        "time": 1795741200000,
+        "readout": [
+          {
+            "name": "Chart ticker",
+            "native": 6488,
+            "site": 6488
+          },
+          {
+            "name": "Requested ticker",
+            "native": 2330,
+            "site": 2330
+          },
+          {
+            "name": "Main ticker inside request",
+            "native": 6488,
+            "site": 6488
+          },
+          {
+            "name": "Nested main close",
+            "native": 511,
+            "site": 511
+          },
+          {
+            "name": "Nested local close",
+            "native": 2180,
+            "site": 2180
+          },
+          {
+            "name": "Peer open",
+            "native": 2145,
+            "site": 2145
+          },
+          {
+            "name": "Peer high",
+            "native": 2180,
+            "site": 2180
+          },
+          {
+            "name": "Peer low",
+            "native": 2135,
+            "site": 2135
+          },
+          {
+            "name": "Peer close",
+            "native": 2180,
+            "site": 2180
+          },
+          {
+            "name": "Peer shares",
+            "native": 39065491,
+            "site": null
+          },
+          {
+            "name": "Peer start",
+            "native": 1795741200,
+            "site": 1795741200
+          },
+          {
+            "name": "Peer end",
+            "native": 1795757100,
+            "site": 1795757100
+          },
+          {
+            "name": "Chart end",
+            "native": 1795757100,
+            "site": 1795757100
+          },
+          {
+            "name": "Chart shares",
+            "native": 5182815,
+            "site": null
+          }
+        ],
+        "equalPriceIdAndClock": 12
+      },
+      "native": {
+        "rows": 300,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "source_sha256": "2d63f7ce7e7f5190125a4be4626633829672b26bcdfe8fdba9f2fc15d111df9d",
+      "expected": "第 1 行，第 1 欄：Error: Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `syminfo.main_tickerid`",
+      "matched": true
+    },
+    {
+      "version": 2,
+      "source_sha256": "397c2bf9bd02d0fdf8b8229165350ce768b763aa631e7898e871f2f0e9bcdd5e",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "source_sha256": "c31f08bbcaacd734fd21146645a159e1386241624a212ccdd3e35a4d27f451b4",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "source_sha256": "1dcffade972740913264132909ac58c22a184a88686425bffa1d853dd2e36384",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier 'syminfo.main_tickerid'",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'syminfo.main_tickerid'",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "source_sha256": "97a3c8988c9e2989b161360446edd3fea3b35245557c09e3bdcd2cbc71b2107b",
+      "expected": "第 3 行，第 6 欄：Undeclared identifier 'syminfo'",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Undeclared identifier 'syminfo'",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

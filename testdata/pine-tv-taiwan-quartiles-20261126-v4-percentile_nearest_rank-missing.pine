@@ -1,0 +1,4 @@
+//@version=4
+study("TW Window 4 percentile_nearest_rank missing")
+n = bar_index == 3 ? int(na) : 4
+plot(percentile_nearest_rank(close, n, 50), "Result")

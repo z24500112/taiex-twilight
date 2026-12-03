@@ -1,0 +1,3103 @@
+{
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "inputs": {
+    "native": "a6e7d1408b1beda4ce8503517270c2da53fa90427a8cd23c35ae3ba5555feaec",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "input_chart": "d749769490624452ac7a1a96c4b88dcffc2dede8d9635a35bc7eed3f5b3af38e"
+  },
+  "fixture": "pine-tv-taiwan-legacy-risk-20261125.json",
+  "cases": [
+    {
+      "id": "legacy-v1",
+      "version": 1,
+      "source_sha256": "92584464c50b776054e8169f03134a139b695e9264112f9502deb2b85bede4c8",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 173,
+        "missing": 7,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "legacy-v2",
+      "version": 2,
+      "source_sha256": "bd3dc30dc4ac40c16bc6ebb7995785788180a8da97aef74380143e56a4363fd4",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 173,
+        "missing": 7,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "legacy-v3",
+      "version": 3,
+      "source_sha256": "e7c2fee0837b76a2ecdbcc094093e44949869560b612631027c23000ab4c90a7",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 173,
+        "missing": 7,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "legacy-v4",
+      "version": 4,
+      "source_sha256": "df9d207a4a44310aadd6ba33772c82306d55edc8846f67f916e128d31dc66388",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 173,
+        "missing": 7,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 7,
+          "differences": 0,
+          "firstValid": 1793840400000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "cap-v1",
+      "version": 1,
+      "rule": "strategy.risk.max_intraday_filled_orders",
+      "source_sha256": "80271a829edc6f0b8d18cf46452734d5727e55f7d6a1b9879c4a97bdaa6f99ac",
+      "inputBars": 16,
+      "nativeTrades": 4,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 4,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 161,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "cap-v2",
+      "version": 2,
+      "rule": "strategy.risk.max_intraday_filled_orders",
+      "source_sha256": "928960069ad91985d6ae8c94f7741538ec989dcdad9d3eaa3d24101bfebf97f2",
+      "inputBars": 16,
+      "nativeTrades": 4,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 4,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 161,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "cap-v3",
+      "version": 3,
+      "rule": "strategy.risk.max_intraday_filled_orders",
+      "source_sha256": "17a318e293ebfdae26237b106f47909430f9c2c14b6b330e1bfc21a732c97be7",
+      "inputBars": 16,
+      "nativeTrades": 4,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 4,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 161,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "cap-v4",
+      "version": 4,
+      "rule": "strategy.risk.max_intraday_filled_orders",
+      "source_sha256": "6de1f588e4188e0665c17d98d1df43156241f414d3e7c1654fa9c001b61454b8",
+      "inputBars": 16,
+      "nativeTrades": 4,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 4,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 161,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "draw-v1",
+      "version": 1,
+      "rule": "strategy.risk.max_drawdown",
+      "source_sha256": "16b6de51987b308a2f243b25d0e204ef501a89913d3b6a0610689c56a894abe4",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 144,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "draw-v2",
+      "version": 2,
+      "rule": "strategy.risk.max_drawdown",
+      "source_sha256": "2b66518f322ec69e962e7161bd2a227c176fabe5971e41ab68da33fea906dfd7",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 144,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "draw-v3",
+      "version": 3,
+      "rule": "strategy.risk.max_drawdown",
+      "source_sha256": "e343053bdd33777789b7ea9617f15267a14c2146d816acf95d082ccad5fb3b9c",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 144,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "draw-v4",
+      "version": 4,
+      "rule": "strategy.risk.max_drawdown",
+      "source_sha256": "5a0908556df16cbe15b0687eeca683bc879851c533e8adac05acb61aeaace4c6",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 144,
+        "missing": 12,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 12,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "loss-v1",
+      "version": 1,
+      "rule": "strategy.risk.max_intraday_loss",
+      "source_sha256": "b526a479507cd74edd21380cf4698ee84f9b88fd640e9892a716128e753d5c29",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 149,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "loss-v2",
+      "version": 2,
+      "rule": "strategy.risk.max_intraday_loss",
+      "source_sha256": "440a487229bed0cc73fc45926db75dcc1259a58858885b424ef73c737c0eb225",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 149,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "loss-v3",
+      "version": 3,
+      "rule": "strategy.risk.max_intraday_loss",
+      "source_sha256": "3899e625dfe63cbaaca7dcbf4704ec38956726f9197367603f505f2e0f43b3ec",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 149,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "loss-v4",
+      "version": 4,
+      "rule": "strategy.risk.max_intraday_loss",
+      "source_sha256": "2046b6d7ae5a4d5918848214e7703f2b6d0b395e0dcde986e5c0200bbcf55802",
+      "inputBars": 16,
+      "nativeTrades": 3,
+      "nativeOpen": 0,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 3,
+      "siteOpen": 0,
+      "totals": {
+        "compared": 149,
+        "missing": 14,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 14,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "streak-v1",
+      "version": 1,
+      "rule": "strategy.risk.max_cons_loss_days",
+      "source_sha256": "f3a5301ac5ce8acf1e8c2b517933a0ee976cdc0e2ae14c18046e9184ea140fe8",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 168,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "streak-v2",
+      "version": 2,
+      "rule": "strategy.risk.max_cons_loss_days",
+      "source_sha256": "2be8e2144d0a0328a46f676b5102da07ffde155bb8e9eaf7cf398ac1aea92514",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 168,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "streak-v3",
+      "version": 3,
+      "rule": "strategy.risk.max_cons_loss_days",
+      "source_sha256": "b35c7451204c4252d2609c82356ebf355c426d3f254277e143bc57d2723a7d36",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 168,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "streak-v4",
+      "version": 4,
+      "rule": "strategy.risk.max_cons_loss_days",
+      "source_sha256": "9545d7c1b99966c68b244c501b3c4d253f91fb539d880884d82ac84d36d0bde6",
+      "inputBars": 16,
+      "nativeTrades": 5,
+      "nativeOpen": 1,
+      "props": {
+        "initial_capital": 100000,
+        "currency": "TWD",
+        "default_qty_type": "fixed",
+        "default_qty_value": 8,
+        "pyramiding": 8,
+        "commission_type": "percent",
+        "commission_value": 0,
+        "slippage": 0
+      },
+      "status": "model",
+      "siteTrades": 5,
+      "siteOpen": 1,
+      "totals": {
+        "compared": 168,
+        "missing": 1,
+        "differences": 0
+      },
+      "checks": {
+        "TWRKO_at": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_size": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_avg": {
+          "compared": 16,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "TWRKO_open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_closed": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_net": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "TWRKO_equity": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ledger.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "ledger.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "ledger.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "compared": 3180,
+    "missing": 192,
+    "differences": 0,
+    "passed": 20,
+    "trades": 80,
+    "open": 8
+  },
+  "pending": [
+    {
+      "id": "draw-v1",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "draw-v2",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "draw-v3",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "draw-v4",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "streak-v1",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "streak-v2",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "streak-v3",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    },
+    {
+      "id": "streak-v4",
+      "trades": 1,
+      "fields": [
+        "open P&L",
+        "open duration"
+      ],
+      "nativeThrough": "2026-11-25",
+      "siteThrough": "2026-11-24",
+      "reason": "The native open positions are marked on a subsequent day outside the verified site window"
+    }
+  ],
+  "passed": true,
+  "baseline": {
+    "runtime_sha256": "1ebe16e82d7f5034f5a8701fe27edd2d3eaccb0ebaba46acc82b40021b140c46",
+    "summary": {
+      "compared": 3180,
+      "missing": 192,
+      "differences": 1400,
+      "passed": 4,
+      "trades": 80,
+      "open": 8
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "native": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.json",
+    "sha256": "1774fc920d55ad9791a31922fd0715d6667b219f587bdf6eed77a8029d6f508a"
+  },
+  "site": {
+    "file": "pine-site-taiwan-quarterly-source-20261203.json",
+    "sha256": "d8708bbeeb181fad000a759eccd06e0b4bf0f4d06c1c8df550972b9645dcf73b"
+  },
+  "through": "2026-12-02",
+  "verificationStart": "2021-01-01",
+  "before": {
+    "file": "pine-site-taiwan-quarterly-precision-20261203-before.json.gz",
+    "sha256": "df7432a72b0032800e70d7478db347659d7480358577255a98053599ee395bfe"
+  },
+  "historyBefore": {
+    "file": "pine-taiwan-quarterly-sources.json",
+    "observation_sha256": "5f8463188a0e99ca89bb3e7280de6cc7dbf06050675a4594aab84671e896af51"
+  },
+  "historyAfter": {
+    "file": "pine-site-taiwan-quarterly-precision-20261203-history.json.gz",
+    "sha256": "485ae2028f13dbb318493fef38bef7d27aa1666212e629eae5b1f9fb00f60d74"
+  },
+  "regressions": {
+    "file": "pine-site-taiwan-quarterly-precision-20261203-regressions.json.gz",
+    "sha256": "2c8281553718ed43b453c8ba9a55c5ee064d745e46d74eb8cbf21958d586ad2d"
+  },
+  "filings": [
+    {
+      "ticker": "TWSE:2317",
+      "period": "2025-03-31",
+      "pages": [
+        75,
+        76
+      ],
+      "comparativePeriod": "2024-03-31",
+      "comparativeWeightedSharesThousands": {
+        "basic": 13861508,
+        "diluted": 14057720
+      },
+      "document": "202501_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+      "available_at": "2025-05-15T18:17:13+08:00",
+      "currentWeightedSharesThousands": {
+        "basic": 13890219,
+        "diluted": 14132159
+      }
+    },
+    {
+      "ticker": "TPEX:6488",
+      "period": "2022-03-31",
+      "pages": [
+        27
+      ],
+      "employeeShareEffectThousands": 610,
+      "document": "202201_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6884b5a8a001a2032ba30662d8761a84394de46ece86eedcc11d5f0ee9545c9e",
+      "available_at": "2022-05-04T19:01:50+08:00",
+      "currentWeightedSharesThousands": {
+        "basic": 435237,
+        "diluted": 435847
+      }
+    }
+  ],
+  "replay": {
+    "file": "pine-taiwan-quarterly-precision.json",
+    "observation_sha256": "91d8248a67588ccdf3e98235b2b0326581f1679bdd1cda49935c40b751665fd5"
+  },
+  "workspace": {
+    "file": "pine-taiwan-quarterly-precision-workspace.json",
+    "observation_sha256": "5d512d129e9d7680de0d0918308ed6d70e3af528c6fbf3ab663de38724af40d3"
+  }
+}

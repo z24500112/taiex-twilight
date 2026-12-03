@@ -1,0 +1,34 @@
+//@version=6
+indicator("TW v6 momentum across stock contexts", precision=10, calc_bars_count=48, dynamic_requests=true)
+int period = input.int(6, "Period", minval=1, maxval=40)
+num(float value) => na(value) ? "~" : str.tostring(value, "#.##########")
+bit(bool value) => value ? "1" : "0"
+packet(int length) =>
+    int k = 1 + bar_index % length
+    float body = close - open
+    float sparse = bar_index % 7 == 2 ? na : body
+    float signedPrice = bar_index % 5 == 0 ? 0.0 : (bar_index % 2 == 0 ? close : -close)
+    int qty = int(volume)
+    bool up = close > open
+    string bar = syminfo.tickerid + ":" + timeframe.period + ":" + str.tostring(bar_index) + ":" + num(time) + ":" + num(time_close) + ":" + num(open) + ":" + num(high) + ":" + num(low) + ":" + num(close) + ":" + num(volume)
+    string inputs = str.tostring(length) + ":" + str.tostring(k) + ":" + num(body) + ":" + num(sparse) + ":" + num(signedPrice) + ":" + str.tostring(qty) + ":" + bit(up)
+    string prices = num(ta.mom(close, 1)) + ":" + num(ta.roc(close, 1)) + ":" + num(ta.change(close)) + ":" + num(ta.mom(source=close, length=length)) + ":" + num(ta.roc(length=length, source=close)) + ":" + num(ta.change(close, length))
+    string dynamic = num(ta.mom(body, k)) + ":" + num(ta.roc(body, k)) + ":" + num(ta.change(body, k)) + ":" + num(ta.mom(sparse, k)) + ":" + num(ta.roc(sparse, k)) + ":" + num(ta.change(sparse, k))
+    string signs = num(ta.mom(signedPrice, length)) + ":" + num(ta.roc(signedPrice, length)) + ":" + num(ta.change(signedPrice, length))
+    string typed = num(ta.mom(qty, k)) + ":" + num(ta.roc(qty, k)) + ":" + num(ta.change(qty)) + ":" + num(ta.change(qty, k)) + ":" + bit(ta.change(up)) + ":" + bit(ta.change(up, k))
+    bar + "|" + inputs + "|" + prices + ":" + dynamic + ":" + signs + ":" + typed
+string own = packet(period)
+string peer = request.security("TWSE_DLY:2317", timeframe.period, packet(period), gaps=barmerge.gaps_off, calc_bars_count=48)
+string week = request.security("TWSE_DLY:2317", "1W", packet(period), lookahead=barmerge.lookahead_off, calc_bars_count=48)
+string gaps = request.security("TWSE_DLY:2317", "1W", packet(period), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, calc_bars_count=48)
+array<string> children = request.security_lower_tf("TWSE_DLY:2317", "1", packet(period), calc_bars_count=48)
+word(string value) => na(value) ? "~" : value
+string stamp = num(time)
+log.info("MVH;" + own)
+log.info("MVR;" + stamp + ";" + word(peer) + ";" + word(week) + ";" + word(gaps))
+log.info("MVL;" + stamp + ";" + str.tostring(array.size(children)))
+for [i, child] in children
+    log.info("MVI;" + stamp + ";" + str.tostring(i) + ";" + child)
+plot(ta.mom(close, period), "Price momentum")
+plot(ta.roc(close, period), "Rate of change")
+plot(ta.change(close, period), "Price change")

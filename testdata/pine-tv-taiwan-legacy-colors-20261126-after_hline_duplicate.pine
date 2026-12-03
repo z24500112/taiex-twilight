@@ -1,0 +1,10 @@
+//@version=4
+study("Pine v4 color after_hline_duplicate", precision=8)
+tone = color.red
+level = input(1800, "Fixed level")
+hline(level, "Fixed A")
+hline(level, "Fixed B")
+hline(2000, color=tone)
+plot(close, "PCR_after_hline_duplicate")
+if close > open
+    tone := color.lime

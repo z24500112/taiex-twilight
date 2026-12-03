@@ -1,0 +1,41 @@
+//@version=4
+study("Pine Taiwan Weighted Windows 4", precision=10)
+phase = dayofmonth % 7
+value = time >= 1759712400000 ? close - open + (high - low) * 0.125 : na
+sparse = phase == 2 or phase == 5 ? na : value
+zeroPortion = phase >= 3 ? 0.0 : value
+length = 2 + phase
+gate = time >= 1759712400000 and dayofmonth % 3 != 0
+plot(value, "WWSource")
+plot(sparse, "WWSparse")
+plot(length, "WWLength")
+plot(gate ? 1 : 0, "WWGate")
+plot(time, "WWClock")
+plot(alma(value, 5, 0.7, 5), "WWAlmaBase")
+plot(alma(sparse, 5, 0.7, 5), "WWAlmaMissing")
+plot(alma(value, length, 0.7, 5), "WWAlmaLength")
+plot(alma(value, 1, 0.85, 6), "WWAlmaSingle")
+plot(alma(value, 5, 1.5, 3.0), "WWAlmaOffset")
+plot(gate ? alma(value, 5, 0.7, 5) : na, "WWAlmaGated")
+plot(cog(value, 5), "WWCogBase")
+plot(cog(sparse, 5), "WWCogMissing")
+plot(cog(value, length), "WWCogLength")
+plot(cog(zeroPortion, 3), "WWCogZero")
+plot(cog(value, 1), "WWCogSingle")
+plot(gate ? cog(value, 5) : na, "WWCogGated")
+plot(swma(value), "WWSwmaBase")
+plot(swma(sparse), "WWSwmaMissing")
+plot(swma(15.0), "WWSwmaConstant")
+plot(gate ? swma(value) : na, "WWSwmaGated")
+plot(tsi(value, 3, 5), "WWTsiBase")
+plot(tsi(sparse, 3, 5), "WWTsiMissing")
+plot(tsi(value, 5, 3), "WWTsiReverse")
+plot(tsi(zeroPortion, 1, 1), "WWTsiSingle")
+plot(tsi(15.0, 3, 5), "WWTsiConstant")
+plot(gate ? tsi(value, 3, 5) : na, "WWTsiGated")
+plot(wpr(5), "WWWprBase")
+plot(wpr(length), "WWWprLength")
+plot(wpr(1), "WWWprSingle")
+plot(gate ? wpr(5) : na, "WWWprGated")
+plot(alma(value, 5, 0.7, 5, true), "WWAlmaFloor")
+plot(alma(floor=false, offset=0.7, series=sparse, sigma=5, length=5), "WWAlmaNamed")

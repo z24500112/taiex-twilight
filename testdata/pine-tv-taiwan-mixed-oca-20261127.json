@@ -1,0 +1,192 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "chartType": "Candles",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 1,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v1.pine",
+      "source_sha256": "82eca18c89d39a5b500e7073bd0c6fcd39597a27e7899970b361bdb4ad5e21a7",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (433).csv",
+      "csv_sha256": "c7909770870b83e1902224c50d75551058b92f676b22d236531823892e2ba947",
+      "packed_sha256": "f30f09d73f3693e88bdb983e28ee95adeb1f35646d2739cd28b66c0cb024aa09",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v1-trades.csv.gz",
+        "original": "TW_mixed_OCA_v1_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    },
+    {
+      "version": 2,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v2.pine",
+      "source_sha256": "bcadc01c137aeab849a829f676cc6bfc5f236b5812fbc47e0d34bae32bc1581b",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (432).csv",
+      "csv_sha256": "c7909770870b83e1902224c50d75551058b92f676b22d236531823892e2ba947",
+      "packed_sha256": "f30f09d73f3693e88bdb983e28ee95adeb1f35646d2739cd28b66c0cb024aa09",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v2-trades.csv.gz",
+        "original": "TW_mixed_OCA_v2_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    },
+    {
+      "version": 3,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v3.pine",
+      "source_sha256": "15421f2a2927eb1688b0c255cacbad7ec176dcc5b3041862d72a053ed8bba991",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (431).csv",
+      "csv_sha256": "c7909770870b83e1902224c50d75551058b92f676b22d236531823892e2ba947",
+      "packed_sha256": "f30f09d73f3693e88bdb983e28ee95adeb1f35646d2739cd28b66c0cb024aa09",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v3-trades.csv.gz",
+        "original": "TW_mixed_OCA_v3_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    },
+    {
+      "version": 4,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v4.pine",
+      "source_sha256": "9774f050929bab6f0a48e24c1980ec756739c12e88ec317f9b4b8a48c9afaff8",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (430).csv",
+      "csv_sha256": "89b529cca72a3c0818ce27965a32a2d88b1759929b9ed4baf14ec7c3be94bcd2",
+      "packed_sha256": "34bbbf3aad46e9b92202a90c11a2361c6801f0bf0a2638feadc446a528f6bd39",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v4-trades.csv.gz",
+        "original": "TW_mixed_OCA_v4_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    },
+    {
+      "version": 5,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v5.pine",
+      "source_sha256": "0a3f9d384fc2e892193b35a3298787e8a32288179bbd546ef5bc93119b77cde3",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (429).csv",
+      "csv_sha256": "c7909770870b83e1902224c50d75551058b92f676b22d236531823892e2ba947",
+      "packed_sha256": "f30f09d73f3693e88bdb983e28ee95adeb1f35646d2739cd28b66c0cb024aa09",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v5-trades.csv.gz",
+        "original": "TW_mixed_OCA_v5_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    },
+    {
+      "version": 6,
+      "mode": "orders",
+      "program": "pine-tv-taiwan-mixed-oca-20261127-v6.pine",
+      "source_sha256": "b02b3051d1b283ce6cbd206d13703b1424445ac9dc837f6ad36ef04130be4054",
+      "file": "pine-tv-taiwan-mixed-oca-20261127-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (428).csv",
+      "csv_sha256": "c7909770870b83e1902224c50d75551058b92f676b22d236531823892e2ba947",
+      "packed_sha256": "f30f09d73f3693e88bdb983e28ee95adeb1f35646d2739cd28b66c0cb024aa09",
+      "columns": [
+        "Shares",
+        "position_size",
+        "opentrades",
+        "closedtrades",
+        "netprofit",
+        "openprofit",
+        "Plot",
+        "Plot"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "trades": {
+        "file": "pine-tv-taiwan-mixed-oca-20261127-v6-trades.csv.gz",
+        "original": "TW_mixed_OCA_v6_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "d982930f6dc5ac59e36cf355a9c591493f77d41aff5a13f097d8f054bef5e64c",
+        "packed_sha256": "9978fa220fc60335027764cc32252e9bdc6ffa0bf038fcc6cc8a3a30e9a0a92d"
+      }
+    }
+  ]
+}

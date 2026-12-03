@@ -1,0 +1,4594 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "comparisons": 326678,
+  "differences": 0,
+  "captures": [
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_core.pine",
+      "reference": "v5/golden/harness_core.BTCUSDT.1D.log",
+      "source_sha256": "2cb4652d4a4a4d627912a25fbe59ee832ba77944100ad149faefc1f442c6e969",
+      "reference_sha256": "0ffc62dc16b3f39dc99b8e01d2b9bcc006da96bfcaec72e6dd9d785a65f8a62b",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "sma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "ema_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "rma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "wma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "vwma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "swma": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578268800000,
+          "firstActualTime": 1578268800000
+        },
+        "rsi_14": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579219200000,
+          "firstActualTime": 1579219200000
+        },
+        "atr_14": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "tr_true": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "stdev_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "variance_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "dev_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "cci_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "mom_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578873600000,
+          "firstActualTime": 1578873600000
+        },
+        "roc_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578873600000,
+          "firstActualTime": 1578873600000
+        },
+        "change_1": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578096000000,
+          "firstActualTime": 1578096000000
+        },
+        "highest_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "lowest_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "highestbars_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "lowestbars_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "linreg_20_0": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "correlation_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "stoch_14": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "cog_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "wpr_14_manual": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "mfi_14_manual": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "alma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "percentrank_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579737600000,
+          "firstActualTime": 1579737600000
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_bands.pine",
+      "reference": "v5/golden/harness_bands.BTCUSDT.1D.log",
+      "source_sha256": "ddfb0673e8de5650df137574bc87602316187d663937c07fa13325b649a3072e",
+      "reference_sha256": "f8b9ebcc943e2b20d1536604ba342005067db5a7b567ed918a029b93f32b986a",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "macd_line": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580169600000,
+          "firstActualTime": 1580169600000
+        },
+        "macd_signal": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580860800000,
+          "firstActualTime": 1580860800000
+        },
+        "macd_hist": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580860800000,
+          "firstActualTime": 1580860800000
+        },
+        "bb_mid": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_upper": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_lower": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "tsi_25_13": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1581206400000,
+          "firstActualTime": 1581206400000
+        },
+        "triple_ema_9": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580083200000,
+          "firstActualTime": 1580083200000
+        },
+        "sma_of_ema_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579564800000,
+          "firstActualTime": 1579564800000
+        },
+        "ema_of_sma_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579564800000,
+          "firstActualTime": 1579564800000
+        },
+        "rsi_of_ema_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579996800000,
+          "firstActualTime": 1579996800000
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_control.pine",
+      "reference": "v5/golden/harness_control.BTCUSDT.1D.log",
+      "source_sha256": "cbb508d68eea1c073eaf9ca8e121a771cfd6e53315677bfcde8d05a01a59ed2c",
+      "reference_sha256": "faad0376faf1ec1673cdf2d694305a2433862f4c26ce27705c00871c3df00bfc",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "if_else_stmt": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "if_no_else": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "if_expr": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "nested_if": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "ternary_chain": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "probe_ternary_both_arms": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578355200000,
+          "firstActualTime": 1578355200000,
+          "basis": "v3 documented eager branches",
+          "v5ReferenceDifferences": 2376,
+          "rule": "https://www.tradingview.com/pine-script-docs/v4/release-notes/"
+        },
+        "probe_call_inside_if": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578182400000,
+          "firstActualTime": 1578182400000
+        },
+        "and_gate": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "or_gate": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "not_gate": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "probe_and_shortcircuit": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "up_streak": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "state_machine": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "barssince_cross_up": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580515200000,
+          "firstActualTime": 1580515200000
+        },
+        "valuewhen_cross_up": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1580515200000,
+          "firstActualTime": 1580515200000
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_loops.pine",
+      "reference": "v5/golden/harness_loops.BTCUSDT.1D.log",
+      "source_sha256": "269076e5991bb1e7af638bef244651b9cae9726e0d45ebfa2a4885d6e068949c",
+      "reference_sha256": "dd8fa298d74c36fa77ee736814e1048a99cb204ff53788d82eb7db9c56544db6",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "loop_mean_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "builtin_sma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "loop_break_first_down": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_continue_up_count": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_max_high_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "builtin_highest_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "loop_step_5": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579737600000,
+          "firstActualTime": 1579737600000
+        },
+        "nested_loops": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_dynamic_bound": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578441600000,
+          "firstActualTime": 1578441600000
+        },
+        "probe_empty_range": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "probe_ema_inside_loop": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "builtin_ema_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "nested_break": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_state.pine",
+      "reference": "v5/golden/harness_state.BTCUSDT.1D.log",
+      "source_sha256": "679377c6e76d7146f8ddb195cee010105fd94fc441715db1723e571575e1d388",
+      "reference_sha256": "6b16609c5c66db382e085d16b515f2716b304feb4681d01d74495e3c0450d7f3",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "cum_volume": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "sum_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "sar": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578096000000,
+          "firstActualTime": 1578096000000
+        },
+        "vwap_hlc3": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "barssince_up": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "valuewhen_up_close_0": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "valuewhen_up_close_1": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578096000000,
+          "firstActualTime": 1578096000000
+        },
+        "rising_5": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "falling_5": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "cross_10_30": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "crossover_10_30": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "crossunder_10_30": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "nz_prev_close": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "fixnan_up_close": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "iff_up": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        }
+      }
+    },
+    {
+      "version": 4,
+      "referenceVersion": 5,
+      "script": "v4/golden/harness_builtins.pine",
+      "reference": "v5/golden/harness_builtins.BTCUSDT.1D.log",
+      "source_sha256": "8d0c69a0700478a3494502c5d814253925c4d0606e25c66869974c12cb89d269",
+      "reference_sha256": "b86a65445863efb3d737a625619ea27422a3b69a8a9e6fef76c7a0976bf20f3c",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "checks": {
+        "bb_mid": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_upper": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_lower": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "wpr_14": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "mfi_14": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579132800000,
+          "firstActualTime": 1579132800000
+        },
+        "bb_mid_manual": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_upper_manual": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "bb_lower_manual": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3/golden/harness_strategy.pine",
+      "reference": "v5/golden/harness_strategy.BTCUSDT.1D.log",
+      "source_sha256": "1cd8642fa41ab11aba4ec50ae388ed15d01e6acec71575cf30109d1e72216280",
+      "reference_sha256": "a9d0d1d01667f315afc43afe9c90f512ddd2df8868412e3ce6323f5df47b8761",
+      "status": "model",
+      "bars": 2474,
+      "properties": {
+        "initial_capital": 1000000
+      },
+      "checks": {
+        "signal_long": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "signal_flat": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "position_size": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "opentrades": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "equity": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "expected_in_position": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "bars_since_entry_signal": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1585958400000,
+          "firstActualTime": 1585958400000
+        }
+      }
+    },
+    {
+      "version": 5,
+      "referenceVersion": 5,
+      "script": "v5/golden/harness_strategy.pine",
+      "reference": "v5/golden/harness_strategy.BTCUSDT.1D.log",
+      "source_sha256": "5aee2b08085a783dcfd00f7c45c3276c5d5e2c087b17babf15c914f4a5c2ea4b",
+      "reference_sha256": "a9d0d1d01667f315afc43afe9c90f512ddd2df8868412e3ce6323f5df47b8761",
+      "status": "model",
+      "bars": 2474,
+      "properties": {},
+      "loggedBars": 2474,
+      "checks": {
+        "signal_long": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "signal_flat": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "position_size": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "opentrades": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "equity": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "expected_in_position": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "bars_since_entry_signal": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1585958400000,
+          "firstActualTime": 1585958400000
+        }
+      }
+    },
+    {
+      "version": 5,
+      "referenceVersion": 5,
+      "script": "v5/golden/harness_exits.pine",
+      "reference": "v5/golden/harness_exits.BTCUSDT.1D.log",
+      "source_sha256": "0e6e6047ba0254966b42dc039832f6f1f06a25d4396468455735f1d6a945fc12",
+      "reference_sha256": "d8ee50cfd2c1f79d1a0fbd9bd788d4e86913eb05c60d4e43fabc45e347c1d925",
+      "status": "model",
+      "bars": 2474,
+      "properties": {},
+      "loggedBars": 2474,
+      "checks": {
+        "position_size": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "opentrades": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "closedtrades": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "equity": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "entry_avg_price": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "last_exit_price": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "last_entry_price": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "netprofit": {
+          "compared": 2474,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        }
+      }
+    },
+    {
+      "version": 5,
+      "referenceVersion": 5,
+      "script": "v5/golden/harness_loops.pine",
+      "reference": "v5/golden/harness_loops.BTCUSDT.1D.log",
+      "source_sha256": "129472fb88141ee7c33e8370993ae01091e4fa1cda9e1281ddb1abc362ee3aa1",
+      "reference_sha256": "dd8fa298d74c36fa77ee736814e1048a99cb204ff53788d82eb7db9c56544db6",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "loggedBars": 2475,
+      "checks": {
+        "loop_mean_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "builtin_sma_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "loop_break_first_down": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_continue_up_count": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_max_high_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "builtin_highest_20": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579651200000,
+          "firstActualTime": 1579651200000
+        },
+        "loop_step_5": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1579737600000,
+          "firstActualTime": 1579737600000
+        },
+        "nested_loops": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "loop_dynamic_bound": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578441600000,
+          "firstActualTime": 1578441600000
+        },
+        "probe_empty_range": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        },
+        "probe_ema_inside_loop": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "builtin_ema_10": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "nested_break": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578009600000,
+          "firstActualTime": 1578009600000
+        }
+      }
+    },
+    {
+      "version": 5,
+      "referenceVersion": 5,
+      "script": "v5/golden/harness_loopargs.pine",
+      "reference": "v5/golden/harness_loopargs.BTCUSDT.1D.log",
+      "source_sha256": "295c9a2517b0f40c85039ebb7aaa5e4583c88f8f72a6f49fa3746d40b6ba39ab",
+      "reference_sha256": "6e59661cb6f505e20f87adda946c214b7759505f3d69df3f4baebe4d0eef7e43",
+      "status": "model",
+      "bars": 2475,
+      "properties": {},
+      "loggedBars": 2475,
+      "checks": {
+        "published_pattern": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578960000000,
+          "firstActualTime": 1578960000000
+        },
+        "reading_first_wins": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "reading_last_wins": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578960000000,
+          "firstActualTime": 1578960000000
+        },
+        "reading_each_advances": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578960000000,
+          "firstActualTime": 1578960000000
+        },
+        "sma_0": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578787200000,
+          "firstActualTime": 1578787200000
+        },
+        "sma_1": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578873600000,
+          "firstActualTime": 1578873600000
+        },
+        "sma_2": {
+          "compared": 2475,
+          "differences": 0,
+          "firstReferenceTime": 1578960000000,
+          "firstActualTime": 1578960000000
+        }
+      }
+    }
+  ],
+  "nativeLegacy": {
+    "source": "TradingView Supercharts chart-data downloads from the browser",
+    "fixture": "testdata/pine-tv-legacy-semantics-20261123.json",
+    "fixture_sha256": "5ff9c685d539d0181e96d8fdb6d1a289428beff3562587f3e47b3cba61f16782",
+    "inputs_sha256": "67406f49cfa278253af49e2c666cea3965708ce6e115fbc1067281bb1b68f60b",
+    "chart": {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "dividendsAdjusted": false
+    },
+    "bars": 1261,
+    "firstSession": "2021-09-10",
+    "lastSession": "2026-11-23",
+    "absoluteTolerance": 1e-8,
+    "relativeTolerance": 1.4210854715202004e-14,
+    "comparisons": 244634,
+    "differences": 0,
+    "missing": 48890,
+    "changedTernaries": {
+      "sma_ternary": 1162,
+      "ema_ternary": 790,
+      "sma_iff": 0,
+      "ema_iff": 0
+    },
+    "captures": [
+      {
+        "id": "v1",
+        "version": 1,
+        "explicitVersion": true,
+        "source_sha256": "28a575dcc3422d1c1b7d3f1b10e4d338280573b4b5c77ade8975a38e19ce2ba4",
+        "chart_sha256": "8bef4fd2a4345434b2c6f77a9f52951e1c629eeffbf5d0fce9c9c181ff8d49f8",
+        "chartFile": "testdata/pine-tv-legacy-semantics-20261123-v1.csv",
+        "status": "model",
+        "bars": 1261,
+        "plotsExact": true,
+        "checks": {
+          "src": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "other": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 270,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "literal_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "is_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_zero": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_alt": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 112,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "fixnan": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "true_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "false_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma1": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "wma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 5.9543481256696396e-12
+          },
+          "rma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "vwma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sum4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "stdev4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "variance4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "high4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "low4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "highbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "lowbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "change2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "mom2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "shift2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 467,
+            "firstValid": 1641344400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cum": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cross": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "over": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "under": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when0": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "whenNA": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sma_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "id": "v2",
+        "version": 2,
+        "explicitVersion": true,
+        "source_sha256": "7a788f1584c44f551c6d4bfd9815368c557388f8d7d57e64fae9e2ba5593988d",
+        "chart_sha256": "3d7ea1291d455d18400a2aead2b9196da2ffaaf095642d6cefb55fe4bff0ceb9",
+        "chartFile": "testdata/pine-tv-legacy-semantics-20261123-v2-v3.csv",
+        "status": "model",
+        "bars": 1261,
+        "plotsExact": true,
+        "checks": {
+          "src": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "other": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 270,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "literal_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "is_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_zero": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_alt": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 112,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "fixnan": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "true_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "false_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma1": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "wma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 5.9543481256696396e-12
+          },
+          "rma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "vwma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sum4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "stdev4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "variance4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "high4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "low4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "highbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "lowbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "change2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "mom2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "shift2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 467,
+            "firstValid": 1641344400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cum": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cross": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "over": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "under": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when0": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "whenNA": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sma_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_up": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_down": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_range": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "id": "v3",
+        "version": 3,
+        "explicitVersion": true,
+        "source_sha256": "d035a1fa97ddcd7619afb68c228632a79504a44e2b07017e4664064ebb28feed",
+        "chart_sha256": "3d7ea1291d455d18400a2aead2b9196da2ffaaf095642d6cefb55fe4bff0ceb9",
+        "chartFile": "testdata/pine-tv-legacy-semantics-20261123-v2-v3.csv",
+        "status": "model",
+        "bars": 1261,
+        "plotsExact": true,
+        "checks": {
+          "src": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "other": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 270,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "literal_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "is_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_zero": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_alt": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 112,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "fixnan": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "true_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "false_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma1": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "wma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 5.9543481256696396e-12
+          },
+          "rma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "vwma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sum4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "stdev4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "variance4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "high4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "low4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "highbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "lowbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "change2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "mom2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "shift2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 467,
+            "firstValid": 1641344400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cum": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cross": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "over": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "under": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when0": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "whenNA": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sma_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_up": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_down": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_range": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "id": "v4",
+        "version": 4,
+        "explicitVersion": true,
+        "source_sha256": "88fbaeb42e3451839c015e21dc19182c32a228590b48b3f76d2e7c4d6982da23",
+        "chart_sha256": "742c8318320fb927989fb32d68dc41d15c33db243c756f38b3298007c2a426f5",
+        "chartFile": "testdata/pine-tv-legacy-semantics-20261123-v4.csv",
+        "status": "model",
+        "bars": 1261,
+        "plotsExact": true,
+        "checks": {
+          "src": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "other": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 270,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "literal_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "is_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_zero": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_alt": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 112,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "fixnan": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "true_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "false_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma1": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "wma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 5.9543481256696396e-12
+          },
+          "rma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "vwma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sum4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "stdev4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "variance4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "high4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "low4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "highbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "lowbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "change2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "mom2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "shift2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 467,
+            "firstValid": 1641344400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cum": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cross": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "over": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "under": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when0": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "whenNA": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sma_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 93,
+            "firstValid": 1642467600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 475,
+            "firstValid": 1642467600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_up": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_down": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "loop_range": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "id": "v1-default",
+        "version": 1,
+        "explicitVersion": false,
+        "source_sha256": "ba7e6cfa001383a87c74cbfee996ca50b8379e08d2c5469f8abd96db79ce0c44",
+        "chart_sha256": "8bef4fd2a4345434b2c6f77a9f52951e1c629eeffbf5d0fce9c9c181ff8d49f8",
+        "chartFile": "testdata/pine-tv-legacy-semantics-20261123-v1.csv",
+        "status": "model",
+        "bars": 1261,
+        "plotsExact": true,
+        "checks": {
+          "src": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "other": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 270,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "literal_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "is_na": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_zero": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "nz_alt": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 112,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "fixnan": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "true_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "false_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma1": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "wma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 5.9543481256696396e-12
+          },
+          "rma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 469,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "vwma4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sum4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "stdev4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "variance4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "high4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "low4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "highbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "lowbars4": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "change2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "mom2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 780,
+            "firstValid": 1641430800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "shift2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 467,
+            "firstValid": 1641344400000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cum": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 466,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "cross": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "over": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "under": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1631235600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when0": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 77,
+            "firstValid": 1641171600000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "when2": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 83,
+            "firstValid": 1641862800000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "whenNA": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 1261,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sma_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "sma_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 85,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_ternary": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          },
+          "ema_iff": {
+            "compared": 1261,
+            "differences": 0,
+            "missing": 471,
+            "firstValid": 1641949200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        }
+      }
+    ]
+  },
+  "nativeMonthly": {
+    "source": "TradingView Supercharts Pine Editor and Download chart data (UTC UNIX)",
+    "fixture": "testdata/pine-tv-monthly-start-20261123.json",
+    "fixture_sha256": "1d0dd2fe0e1d3ccda066efdba29e396d477adbc37a11c3df5146426eb30f8166",
+    "inputs_sha256": "54aed42d533d652288e77a16836729fc8f5d5b25276b0667102ea8e88f3e59a1",
+    "chart": {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "adjustments": "dividends off",
+      "range": "All",
+      "lastBarPartial": true
+    },
+    "bars": 387,
+    "firstBar": 778381200000,
+    "lastBar": 1793581200000,
+    "absoluteTolerance": 1e-9,
+    "relativeTolerance": 1.4210854715202004e-14,
+    "comparisons": 87462,
+    "missing": 12380,
+    "differences": 0,
+    "captures": [
+      {
+        "version": 1,
+        "source_sha256": "7f37d7359354acc864c2398e48215f261b88cfc753fe1a610e0594e184abbe35",
+        "chart_sha256": "b61bf6f6646b77e9bd4214081653f94b53e63e2b3961ba71fb03f94827291e32",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v1-v3.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 0
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          },
+          "offset_close": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "version": 2,
+        "source_sha256": "f1a726446f4b4766eee60617d01cc4bae28e04401f3c66e909731dd97f8115ed",
+        "chart_sha256": "b61bf6f6646b77e9bd4214081653f94b53e63e2b3961ba71fb03f94827291e32",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v1-v3.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 0
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          },
+          "offset_close": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "version": 3,
+        "source_sha256": "c407fed0a25bdec81a956ed19643b8b78c990c2be787a737e96e5702cedd22d4",
+        "chart_sha256": "b61bf6f6646b77e9bd4214081653f94b53e63e2b3961ba71fb03f94827291e32",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v1-v3.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 0
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          },
+          "offset_close": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "version": 4,
+        "source_sha256": "fdbe68b366912b9499dfa5c98775ef4d05b2a64b07beb873515358b6e7425717",
+        "chart_sha256": "7c32662e34c2682ea480fea8db8b6a6f2667aa3fcb64af9a01f8a215d6d9d0aa",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v4.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 0
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          },
+          "offset_close": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          }
+        }
+      },
+      {
+        "version": 5,
+        "source_sha256": "241c691cb8bd92f9ce1bf8519f6252b97bfd72c5f89f20d9fde627de72a4bbe1",
+        "chart_sha256": "520c2ca494c87c8c46bfe1225604f8810e0eac6359eb149e8f2e36019062da1b",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v5-v6.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 5.000000413701855e-11
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 3.33386651618639e-11
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          }
+        }
+      },
+      {
+        "version": 6,
+        "source_sha256": "434a42bbf46df5b2a22fb27a79d2ed4012ac34c01c5e1f249ba00f8578776c98",
+        "chart_sha256": "520c2ca494c87c8c46bfe1225604f8810e0eac6359eb149e8f2e36019062da1b",
+        "chartFile": "testdata/pine-tv-monthly-start-20261123-v5-v6.csv",
+        "status": "model",
+        "bars": 387,
+        "plotsExact": true,
+        "checks": {
+          "count": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "bar_open": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "length": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 778381200000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "open_back": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "dense_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sparse_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "single_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "changing_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 4,
+            "firstValid": 786243600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_high": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_low": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_highbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "default_lowbars": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 6,
+            "firstValid": 794019600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "sma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "ema": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "wma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rma": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 153,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 5.000000413701855e-11
+          },
+          "window_sum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "variance": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "stdev": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 5,
+            "firstValid": 791600400000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "cumulative": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 150,
+            "firstValid": 783651600000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "since": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 147,
+            "firstValid": 783651600000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "prior_when": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 152,
+            "firstValid": 796870800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "change": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "momentum": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 210,
+            "firstValid": 789008400000,
+            "lastValid": 1785718800000,
+            "maxError": 0
+          },
+          "rate": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 789008400000,
+            "lastValid": 1782867600000,
+            "maxError": 3.33386651618639e-11
+          },
+          "regression": {
+            "compared": 387,
+            "differences": 0,
+            "missing": 240,
+            "firstValid": 791600400000,
+            "lastValid": 1785718800000,
+            "maxError": 4.440892098500626e-16
+          }
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "series-highest-v1",
+        "version": 1,
+        "source_sha256": "54ca9258aab1c6fe64084ce5b26b40b2684fa1b42b010f3418f75d24f2527ad9",
+        "stage": "compile",
+        "nativeMessage": "Error: Cannot call `highest` with arguments (series, series__integer); available overloads: highest(series, integer) => series; highest(integer) => series",
+        "status": "diagnostic",
+        "prepared": false,
+        "rendered": false,
+        "message": "第 5 行，第 21 欄：Pine Script v1 Error at @L5:C20: highest() requires a simple int length in Pine Script v1",
+        "matched": true
+      },
+      {
+        "id": "series-highest-v2",
+        "version": 2,
+        "source_sha256": "5d38bdca4a0e8539c9394b40aba8a09a484b8fd3549bf9d97177ee8cf364732a",
+        "stage": "compile",
+        "nativeMessage": "Cannot call `highest` with arguments (series, series__integer); available overloads: highest(series, integer) => series; highest(integer) => series",
+        "status": "diagnostic",
+        "prepared": false,
+        "rendered": false,
+        "message": "第 5 行，第 21 欄：Pine Script v2 Error at @L5:C20: highest() requires a simple int length in Pine Script v2",
+        "matched": true
+      },
+      {
+        "id": "series-highest-v3",
+        "version": 3,
+        "source_sha256": "07881b903ebed78ebc01c4773bc66defad3b6a7d6c95f88da7b4c97dee2199d8",
+        "stage": "compile",
+        "nativeMessage": "Cannot call `highest` with arguments (series, series[integer]); available overloads: highest(series, integer) => series; highest(integer) => series",
+        "status": "diagnostic",
+        "prepared": false,
+        "rendered": false,
+        "message": "第 5 行，第 21 欄：Pine Script v3 Error at @L5:C20: highest() requires a simple int length in Pine Script v3",
+        "matched": true
+      },
+      {
+        "id": "series-offset-v1",
+        "version": 1,
+        "source_sha256": "922698eea2fd12f7af1b4de483bc4752dc265075101c62224fd59263c7f7f550",
+        "stage": "compile",
+        "nativeMessage": "Error: Cannot call `offset` with arguments (series, series__integer); available overloads: offset(series, integer) => series",
+        "status": "diagnostic",
+        "prepared": false,
+        "rendered": false,
+        "message": "第 45 行，第 16 欄：Pine Script v1 Error at @L45:C15: offset() requires a simple int offset in Pine Script v1",
+        "matched": true
+      },
+      {
+        "id": "zero-offset-v1",
+        "version": 1,
+        "source_sha256": "d75a29043172755469161a10ae2e00da2ec50634c8450251875c1b9dcdbcb517",
+        "stage": "runtime",
+        "nativeMessage": "Error on bar 0: Invalid value of the 'length' argument (0) in the ''offset'' function. It must be > 0.",
+        "status": "diagnostic",
+        "prepared": true,
+        "rendered": false,
+        "message": "第 44 行，第 6 欄：offset() requires a positive integer at bar 0 (received 0)",
+        "matched": true
+      },
+      {
+        "id": "zero-offset-v4",
+        "version": 4,
+        "source_sha256": "c57574a3841793a1da88d8edbb8927c48f90e188a2c204806c4c27a2946a43b8",
+        "stage": "runtime",
+        "nativeMessage": "Error on bar 0: Invalid value of the 'length' argument (0) in the ''offset'' function. It must be > 0.",
+        "status": "diagnostic",
+        "prepared": true,
+        "rendered": false,
+        "message": "第 3 行，第 6 欄：offset() requires a positive integer at bar 0 (received 0)",
+        "matched": true
+      }
+    ]
+  },
+  "rejectedV1Loops": [
+    {
+      "explicitVersion": false,
+      "source_sha256": "a657479f506d56154098eb95df836bb0160255a7c3e291055f5e4cea1404fe35",
+      "prepared": false,
+      "rendered": false,
+      "warnings": 0,
+      "status": "diagnostic",
+      "message": "for requires Pine Script v2 or later This script has no `//@version` line, so it was read as version 1. Add `//@version=5` (or 6) as the first line."
+    },
+    {
+      "explicitVersion": true,
+      "source_sha256": "48d97b89af5a440651e443233f4ebf22b3e3b2a361cc1458c0f7dc249a656865",
+      "prepared": false,
+      "rendered": false,
+      "warnings": 0,
+      "status": "diagnostic",
+      "message": "for requires Pine Script v2 or later"
+    }
+  ],
+  "loopVersionReference": "https://www.tradingview.com/pine-script-docs/v3/language/expressions-declarations-and-statements/#for-statement"
+}

@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_transform", precision=8)
+tone = color.red
+plot(close, "PCR_after_transform", color=color.new(tone, 30))
+if close > open
+    tone := color.lime

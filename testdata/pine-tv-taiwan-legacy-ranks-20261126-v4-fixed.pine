@@ -1,0 +1,15 @@
+//@version=4
+study("Pine TW Fixed Function Rank 4", precision=10)
+active = time >= 1793667600000 and time <= 1795136400000
+fires = active and dayofmonth % 3 != 0
+payload = dayofmonth % 2 == 0 ? na : high - low
+selectedRank = input(1, title="Extra events")
+raiseRank(rank) => rank + 1
+pick(trigger, source, rank) =>
+    nextRank = raiseRank(rank)
+    valuewhen(trigger, source, nextRank)
+forward(trigger, source, rank) => pick(trigger, source, rank)
+first = forward(fires, close, 0)
+second = forward(fires, payload, selectedRank)
+plot(active ? first : na, "LR_first")
+plot(active ? second : na, "LR_second")

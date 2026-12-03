@@ -1,0 +1,255 @@
+{
+  "source": "TradingView in-app browser, Pine Editor and native Download logs",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "initialCapital": 1000000,
+  "sources": {
+    "v5-close-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-close-0.pine",
+      "version": 5,
+      "sha256": "120a8ea5e0b4eb007822f67bf263d8c1fbb4f8fa1cd324d507306132c6b28204",
+      "editorFingerprint": "38fca260",
+      "name": "Pine Taiwan Stop Limit 5 Close 0"
+    },
+    "v5-close-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-close-1.pine",
+      "version": 5,
+      "sha256": "09fe19bfa0d7931c897ff54bf1a27971f3e99c0d54b4ae2b86bcb23f94f2ede9",
+      "editorFingerprint": "08f9df62",
+      "name": "Pine Taiwan Stop Limit 5 Close 1"
+    },
+    "v5-open-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-open-0.pine",
+      "version": 5,
+      "sha256": "4025cc63c9fc3553d8af07f182e4dcea1eab7dcb7084c84531dcb0deb5f652c5",
+      "editorFingerprint": "06ad1dbb",
+      "name": "Pine Taiwan Stop Limit 5 Open 0"
+    },
+    "v5-open-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-open-1.pine",
+      "version": 5,
+      "sha256": "596c7fd1d9546ac1d89e80d897676f3dacdbb6abe708c21a580cffaad820739b",
+      "editorFingerprint": "47871577",
+      "name": "Pine Taiwan Stop Limit 5 Open 1"
+    },
+    "v6-close-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-close-0.pine",
+      "version": 6,
+      "sha256": "dab0977fc8c91771e5b3abb2c55062d378eb824c4dfda163f9c714390f7b257b",
+      "editorFingerprint": "37a0767e",
+      "name": "Pine Taiwan Stop Limit 6 Close 0"
+    },
+    "v6-close-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-close-1.pine",
+      "version": 6,
+      "sha256": "13ca115f7bebbbf0f5255c5c6add27f83b3ee65ea64d67000b37174a1534cda4",
+      "editorFingerprint": "22e2ab80",
+      "name": "Pine Taiwan Stop Limit 6 Close 1"
+    },
+    "v6-open-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-open-0.pine",
+      "version": 6,
+      "sha256": "fc4a36d71a994620d743c345dd9dc99f0d3d97bcc28e18a9599e01f639d30632",
+      "editorFingerprint": "27fd0189",
+      "name": "Pine Taiwan Stop Limit 6 Open 0"
+    },
+    "v6-open-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-open-1.pine",
+      "version": 6,
+      "sha256": "fa05bacac362f69b7cbba52dea022e01085c752421d0c8e788b1f331bc1adcfc",
+      "editorFingerprint": "341c5f65",
+      "name": "Pine Taiwan Stop Limit 6 Open 1"
+    },
+    "v5-1m-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-1m-0.pine",
+      "version": 5,
+      "sha256": "1f26deb940593fb2100e98cf6c04cf5cb08a1ec862e7b4b8c01b34d68beb52e0",
+      "editorFingerprint": "b45ffab5",
+      "name": "Pine Taiwan Stop Limit 5 1m 0"
+    },
+    "v5-1m-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-1m-1.pine",
+      "version": 5,
+      "sha256": "9926522f71bc72964abeee03400b0e712c6e8329daa0e34be7437a00cbb87927",
+      "editorFingerprint": "25830e3b",
+      "name": "Pine Taiwan Stop Limit 5 1m 1"
+    },
+    "v6-1m-0": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-1m-0.pine",
+      "version": 6,
+      "sha256": "c95282a057d93b4e2413aa83d049ff6c40a459685869b478174ab8e58acaf5da",
+      "editorFingerprint": "d80c586f",
+      "name": "Pine Taiwan Stop Limit 6 1m 0"
+    },
+    "v6-1m-1": {
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-1m-1.pine",
+      "version": 6,
+      "sha256": "7af948dc3aef6e3e92048b5a9ce0f656d5b07ce096d8ac56e510bb0f53e3fc68",
+      "editorFingerprint": "398446dd",
+      "name": "Pine Taiwan Stop Limit 6 1m 1"
+    }
+  },
+  "captures": [
+    {
+      "id": "v5-close-0",
+      "version": 5,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-close-0.csv.gz",
+      "csv_sha256": "4373097a0ecb4ffb869ebb36e7b4f96e39ca329d1366daa800f4aafc12f6d717",
+      "rows": 60,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-close-1",
+      "version": 5,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-close-1.csv.gz",
+      "csv_sha256": "29269021f9cbf8709f346dc2e1d978b2902f63261de61de33d4ccb2ec8e978e4",
+      "rows": 58,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-open-0",
+      "version": 5,
+      "verify": 0,
+      "onClose": false,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-open-0.csv.gz",
+      "csv_sha256": "6a9cb9c3e2c27b72debe263136bea6c4f7b7554fee82c0c28b2e1f80a2a5ac8b",
+      "rows": 38,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-open-1",
+      "version": 5,
+      "verify": 1,
+      "onClose": false,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-open-1.csv.gz",
+      "csv_sha256": "f5dccf688bef5639e8a52e0291639df64590266a5301378804418463e9362937",
+      "rows": 36,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-close-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-close-0.csv.gz",
+      "csv_sha256": "4373097a0ecb4ffb869ebb36e7b4f96e39ca329d1366daa800f4aafc12f6d717",
+      "rows": 60,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-close-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-close-1.csv.gz",
+      "csv_sha256": "29269021f9cbf8709f346dc2e1d978b2902f63261de61de33d4ccb2ec8e978e4",
+      "rows": 58,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-open-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": false,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-open-0.csv.gz",
+      "csv_sha256": "6a9cb9c3e2c27b72debe263136bea6c4f7b7554fee82c0c28b2e1f80a2a5ac8b",
+      "rows": 38,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-open-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": false,
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-open-1.csv.gz",
+      "csv_sha256": "f5dccf688bef5639e8a52e0291639df64590266a5301378804418463e9362937",
+      "rows": 36,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-1m-0",
+      "version": 5,
+      "verify": 0,
+      "onClose": true,
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-1m-0.csv.gz",
+      "csv_sha256": "2da91a9ee0a2087e166cc3004389a62b5431f0e88894e0a34aab0ae5ab89ef42",
+      "rows": 47,
+      "bars": 29,
+      "first": 1794795600000,
+      "last": 1794797280000
+    },
+    {
+      "id": "v5-1m-1",
+      "version": 5,
+      "verify": 1,
+      "onClose": true,
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-stop-limit-20261125-v5-1m-1.csv.gz",
+      "csv_sha256": "2c1f31fc0d031673e9ac78837b081a444f2f2c08f631733e7459ce864cb2472b",
+      "rows": 47,
+      "bars": 29,
+      "first": 1794795600000,
+      "last": 1794797280000
+    },
+    {
+      "id": "v6-1m-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": true,
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-1m-0.csv.gz",
+      "csv_sha256": "2da91a9ee0a2087e166cc3004389a62b5431f0e88894e0a34aab0ae5ab89ef42",
+      "rows": 47,
+      "bars": 29,
+      "first": 1794795600000,
+      "last": 1794797280000
+    },
+    {
+      "id": "v6-1m-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-stop-limit-20261125-v6-1m-1.csv.gz",
+      "csv_sha256": "2c1f31fc0d031673e9ac78837b081a444f2f2c08f631733e7459ce864cb2472b",
+      "rows": 47,
+      "bars": 29,
+      "first": 1794795600000,
+      "last": 1794797280000
+    }
+  ]
+}

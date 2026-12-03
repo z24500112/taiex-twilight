@@ -1,0 +1,265 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "captured": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "chartType": "standard candles",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "sourceStart": 1756688400000,
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-trix-20261127-v1.pine",
+      "source_sha256": "e635cd91040f99c1e526845c7b285f60fc8d604333a2579a0b2794e7033a0ec4",
+      "original": "TWSE_DLY_2330, 1D (468).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v1.csv.gz",
+      "csv_sha256": "884873c6f242f2f51d71ddda86c4bd61745018db4f9118ade6831939ab7e6da5",
+      "packed_sha256": "facacb5e76e1a6b3ea175a98a804b63fdd856defd170481afb603b939396c7ba",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-trix-20261127-v2.pine",
+      "source_sha256": "8e79326746277de02c4ab7509bcea5640751f5ce17346e0e0e4ae6613f8da39a",
+      "original": "TWSE_DLY_2330, 1D (467).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v2.csv.gz",
+      "csv_sha256": "42ee54a4fffe2b14a4f6b54f41a4007dbd5b6970486b5b601db3b66cabdc41a3",
+      "packed_sha256": "2ba252432a3643b8c9039718c5591276d5cb613db2a93241393d30c8f9f3683b",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-trix-20261127-v3.pine",
+      "source_sha256": "d65fe61b2fd4693eef6ef2a97b3de7e5bdc46cf64c3fda994528a44c832cc513",
+      "original": "TWSE_DLY_2330, 1D (466).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v3.csv.gz",
+      "csv_sha256": "7aec9e14caa3ff9ab9c9b0b69f1d1186e5c57219351560bd4fbb2d8dab218476",
+      "packed_sha256": "40b1ba99ad9f0aab5f371d02b81a6db53d874c7176fedbef1371bc112aeaac2a",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-v4.pine",
+      "source_sha256": "24a16e29c34277e49a8440be757714a9a1362e2a3d586a78adc98cc925324720",
+      "original": "TWSE_DLY_2330, 1D (465).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v4.csv.gz",
+      "csv_sha256": "5beb947e42796587e00a64146c0b21853b510da13933aaf13e71da1a8e01f214",
+      "packed_sha256": "54d31486f6134654913495dbcd1ffc9fd30f18f96e69e280cc4da577b0f8b044",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-trix-20261127-v5.pine",
+      "source_sha256": "9922bca8b17b29c903fa8ea924d52e918e8804f25b13268a296f9a4fe0f27c31",
+      "original": "TWSE_DLY_2330, 1D (464).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v5.csv.gz",
+      "csv_sha256": "a75a1fa2593786eb3cc397c26db253620eec18e217d645870df2c3fbb89e9a0e",
+      "packed_sha256": "1267cb9245d68a486386c2281bc64e1f12777a88bb9f81d9874186d71734bb7b",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-v6.pine",
+      "source_sha256": "87ae35e0871cc2188cf718a68898feb63de938be4caebd051b0ccc344bd618f1",
+      "original": "TWSE_DLY_2330, 1D (463).csv",
+      "file": "pine-tv-taiwan-trix-20261127-v6.csv.gz",
+      "csv_sha256": "a35acfa279f7bd5e7f48389524f735133d6d8b64e8e1f160bb975a45d955b17a",
+      "packed_sha256": "1dcc637016074d208994083e1c5c70dc89019c6f0557c6d65d324dee55869876",
+      "columns": [
+        "Shares",
+        "Fast TRIX",
+        "Slow TRIX",
+        "TRIX signal",
+        "Histogram",
+        "Cross"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v1.pine",
+      "source_sha256": "41ff741f70c21501ba3bd4c526ba915121830905abe509c86175e6bd464e77fa",
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'trix'."
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v2.pine",
+      "source_sha256": "453d3c7ae72564ba78cc793017b033bc3fb6c3480f545702397348184fab50f4",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'trix'."
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v3.pine",
+      "source_sha256": "88fe818e9279284a4498c9a55c82b5c3823dfc7afa09b1a8709c3a4e877362e6",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'trix'."
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v4.pine",
+      "source_sha256": "11c2fe8c3645a4c6255757e4c0cf0a2c5f716ead2a8c4b991bab7ae8a4fb3162",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'trix'."
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v5.pine",
+      "source_sha256": "a5080b2182c21ec66ab28c553c43c289691962c83ec0ee1b133ca2344b8f597d",
+      "line": 3,
+      "column": 6,
+      "message": "Could not find function or function reference 'ta.trix'"
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v6.pine",
+      "source_sha256": "55f02340c3e11cef939225040aea2e2fbbc88877cb38b891576fbd94bd788ab1",
+      "line": 3,
+      "column": 6,
+      "message": "Could not find function or function reference 'ta.trix' (CE10271)"
+    }
+  ],
+  "components": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-components-v4.pine",
+      "source_sha256": "79bf67cb9957e828fb4418372c1feb7099313c5eddbc34edfcd193635b5477be",
+      "original": "TWSE_DLY_2330, 1D (470).csv",
+      "file": "pine-tv-taiwan-trix-20261127-components-v4.csv.gz",
+      "packed_sha256": "27fa1cf8d18e3eda8858c5c22c71b5eec4e1fe7d25d70ac8ec7ef204e47babd1",
+      "csv_sha256": "e9db9849e6335742e79a1169fce5d67cf0e45c5a2cb91b377e0df3a4fa0f78c7",
+      "columns": [
+        "Shares",
+        "Log price",
+        "First EMA",
+        "Second EMA",
+        "Third EMA",
+        "One bar change",
+        "Subtraction",
+        "Fast TRIX",
+        "Long first",
+        "Long second",
+        "Long third",
+        "Slow TRIX"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-components-v6.pine",
+      "source_sha256": "be1afc658a802cb66956f4041bd61195eb7b471e1e14fbdc798c04c63a1d5036",
+      "original": "TWSE_DLY_2330, 1D (469).csv",
+      "file": "pine-tv-taiwan-trix-20261127-components-v6.csv.gz",
+      "packed_sha256": "be0a0d0c45a3bcf77d6f893467ddea689f216de96447eefad9af65276f77e045",
+      "csv_sha256": "0e25bc7c622d3203f3445daf12d265cdc082d41dca1bc4ec5d530739acd66171",
+      "columns": [
+        "Shares",
+        "Log price",
+        "First EMA",
+        "Second EMA",
+        "Third EMA",
+        "One bar change",
+        "Subtraction",
+        "Fast TRIX",
+        "Long first",
+        "Long second",
+        "Long third",
+        "Slow TRIX"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-seed-v6.pine",
+      "source_sha256": "db4ab01084a27eda6f608260b1d31e3f69f43a78f66df9f33bc0eb16b2856c6d",
+      "original": "TWSE_DLY_2330, 1D (471).csv",
+      "file": "pine-tv-taiwan-trix-20261127-seed-v6.csv.gz",
+      "packed_sha256": "e50d75cbc847633cbb55d928ed65ec8efc6126d94d815fdcdaf0fc817b6420b0",
+      "csv_sha256": "8ae0878fc375dae4e20a4df8231af3fc68c87f5fcff3c453769c509806588768",
+      "columns": [
+        "Shares",
+        "Index",
+        "Tiny middle",
+        "Tiny last",
+        "Tiny first",
+        "Extreme unit",
+        "Extreme pair",
+        "Extreme triple"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ]
+}

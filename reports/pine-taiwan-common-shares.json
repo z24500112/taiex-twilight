@@ -1,0 +1,747 @@
+{
+  "fixture": "pine-tv-taiwan-common-shares-20261128.json",
+  "fixture_sha256": "f5c560f97ffe027254390741cd0564405d919951cf0e33c7ee777844e55651a7",
+  "site_sha256": "30f547e2970f06b113525151c1d35f258d615a1a19ce14a3daf6b81466a2fd99",
+  "filings_sha256": "ffb2db4685d4675ae6fabd26914d405604c6787d01ccb9dc11dc20c3ceff9f60",
+  "cutoff": "2026-11-27",
+  "backend_fixture_sha256": "ffc31584ea60ff5a78e8ab1015a7da86c8e639680af82bea65c1b07122979d31",
+  "cases": [
+    {
+      "id": "shares",
+      "lane": "before",
+      "api_sha256": "5bd7b870035905a6fa21b9f0ba6c5fb94567238dfe88300788144b81fbc07f61",
+      "source_sha256": "0f4b62ffe13cc36ee1b046b82a7beba5beee94631d3ec6f36899727d3b72c072",
+      "csv_sha256": "fea747b4f11deda8c5927e4370b187f318c6cd314b71ecac732458aba6661543",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "diagnostic",
+      "message": "此財報欄位或會計期間尚未對應本站資料"
+    },
+    {
+      "id": "half-year",
+      "lane": "before",
+      "api_sha256": "5bd7b870035905a6fa21b9f0ba6c5fb94567238dfe88300788144b81fbc07f61",
+      "source_sha256": "ab4892cad2ab1d47bfd8048894e8537c8c640393218876f23a044d207a421d42",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "diagnostic",
+      "message": "此財報欄位或會計期間尚未對應本站資料"
+    },
+    {
+      "id": "etf",
+      "lane": "before",
+      "api_sha256": "5bd7b870035905a6fa21b9f0ba6c5fb94567238dfe88300788144b81fbc07f61",
+      "source_sha256": "7414de9b91ef2f7acce5c52da4426ca9d68ad74f83ae7d4c45407a9c364ca6d5",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "diagnostic",
+      "message": "此財報欄位或會計期間尚未對應本站資料"
+    },
+    {
+      "id": "precision",
+      "lane": "before",
+      "api_sha256": "5bd7b870035905a6fa21b9f0ba6c5fb94567238dfe88300788144b81fbc07f61",
+      "source_sha256": "6e7838654d9b1e32f77313dadde3264e19921ff89367813a91503607044ed0a3",
+      "csv_sha256": "f507f36400efeec6c2ba7c66fc12afd7075780efde407382f2c43afda4821686",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "diagnostic",
+      "message": "此財報欄位或會計期間尚未對應本站資料"
+    },
+    {
+      "id": "shares",
+      "lane": "mapped",
+      "api_sha256": "dca4862f4990d9b5d73ead0f8931145d3be0c35901742ce7990d0185b53367ad",
+      "source_sha256": "0f4b62ffe13cc36ee1b046b82a7beba5beee94631d3ec6f36899727d3b72c072",
+      "csv_sha256": "fea747b4f11deda8c5927e4370b187f318c6cd314b71ecac732458aba6661543",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Profile shares": {
+          "compared": 300,
+          "differences": 300,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": 25932400000,
+            "actual": null,
+            "present": true
+          },
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ff5a42830d8fe23ba16fad68859283d90c8e945bf7c68ebad6e38aaaac5791ab"
+        },
+        "TSMC FQ gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 294,
+          "firstValid": 1756774800000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "replay_sha256": "6ed0dcbecaf1ac05d3debc756e567df2740d48a631768c0631d0c2bfa207bd5a"
+        },
+        "TSMC FH": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FH gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FY": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "69d6276b882d6230aa2861d86d36d983b04bf7894fa7b8c124e2dd0f6534d2aa"
+        },
+        "TSMC FY gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 298,
+          "firstValid": 1756774800000,
+          "lastValid": 1767142800000,
+          "maxError": 0,
+          "replay_sha256": "027238132dd95ab686bc9e7f40b3e50d3aa52a0eb0c1ec50729d28e7ca1d17d1"
+        },
+        "TSMC FQ market cap": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "6193189ec07232604bd180753b58d67871f89528933bbc9d421a3240677fbb17"
+        },
+        "HonHai FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "5b539334cd106cf56baea2d6fe2dc715c516408deadfbd6f8ef4a70c35b8b5d1"
+        },
+        "GWC FQ": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 5.960464477539063e-8,
+          "first": {
+            "time": 1790730000000,
+            "expected": 528113000.00000006,
+            "actual": 528113000,
+            "present": true
+          },
+          "replay_sha256": "dec779036ccc99108d2ca0357074334b8aaf24e7081b974d4d82cfe5651414e1"
+        },
+        "ETF FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "half-year",
+      "lane": "mapped",
+      "api_sha256": "dca4862f4990d9b5d73ead0f8931145d3be0c35901742ce7990d0185b53367ad",
+      "source_sha256": "ab4892cad2ab1d47bfd8048894e8537c8c640393218876f23a044d207a421d42",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Strict shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "etf",
+      "lane": "mapped",
+      "api_sha256": "dca4862f4990d9b5d73ead0f8931145d3be0c35901742ce7990d0185b53367ad",
+      "source_sha256": "7414de9b91ef2f7acce5c52da4426ca9d68ad74f83ae7d4c45407a9c364ca6d5",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Strict shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "precision",
+      "lane": "mapped",
+      "api_sha256": "dca4862f4990d9b5d73ead0f8931145d3be0c35901742ce7990d0185b53367ad",
+      "source_sha256": "6e7838654d9b1e32f77313dadde3264e19921ff89367813a91503607044ed0a3",
+      "csv_sha256": "f507f36400efeec6c2ba7c66fc12afd7075780efde407382f2c43afda4821686",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "TSMC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ff5a42830d8fe23ba16fad68859283d90c8e945bf7c68ebad6e38aaaac5791ab"
+        },
+        "TSMC integer delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TSMC millions delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "HonHai FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "5b539334cd106cf56baea2d6fe2dc715c516408deadfbd6f8ef4a70c35b8b5d1"
+        },
+        "HonHai integer delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "HonHai millions delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "GWC FQ": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 5.960464477539063e-8,
+          "first": {
+            "time": 1790730000000,
+            "expected": 528113000.00000006,
+            "actual": 528113000,
+            "present": true
+          },
+          "replay_sha256": "dec779036ccc99108d2ca0357074334b8aaf24e7081b974d4d82cfe5651414e1"
+        },
+        "GWC integer delta": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 59.604644775390625,
+          "first": {
+            "time": 1790730000000,
+            "expected": 59.604644775390625,
+            "actual": 0,
+            "present": true
+          },
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "GWC millions delta": {
+          "compared": 300,
+          "differences": 40,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 59.604644775390625,
+          "first": {
+            "time": 1790730000000,
+            "expected": 0,
+            "actual": -59.604644775390625,
+            "present": true
+          },
+          "replay_sha256": "cc6c4f0107903ad9fbeae461bd34726db3c5f2180d1a75b3744acfc4ce3646f8"
+        }
+      }
+    },
+    {
+      "id": "shares",
+      "lane": "after",
+      "api_sha256": "e7b44c0c391c1b4f6026747932bbe162b2c3aebf9fcd379fa652e5fa0ae5fd9b",
+      "source_sha256": "0f4b62ffe13cc36ee1b046b82a7beba5beee94631d3ec6f36899727d3b72c072",
+      "csv_sha256": "fea747b4f11deda8c5927e4370b187f318c6cd314b71ecac732458aba6661543",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Profile shares": {
+          "compared": 300,
+          "differences": 300,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": 25932400000,
+            "actual": null,
+            "present": true
+          },
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ff5a42830d8fe23ba16fad68859283d90c8e945bf7c68ebad6e38aaaac5791ab"
+        },
+        "TSMC FQ gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 294,
+          "firstValid": 1756774800000,
+          "lastValid": 1790730000000,
+          "maxError": 0,
+          "replay_sha256": "6ed0dcbecaf1ac05d3debc756e567df2740d48a631768c0631d0c2bfa207bd5a"
+        },
+        "TSMC FH": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FH gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "TSMC FY": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "69d6276b882d6230aa2861d86d36d983b04bf7894fa7b8c124e2dd0f6534d2aa"
+        },
+        "TSMC FY gaps": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 298,
+          "firstValid": 1756774800000,
+          "lastValid": 1767142800000,
+          "maxError": 0,
+          "replay_sha256": "027238132dd95ab686bc9e7f40b3e50d3aa52a0eb0c1ec50729d28e7ca1d17d1"
+        },
+        "TSMC FQ market cap": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "6193189ec07232604bd180753b58d67871f89528933bbc9d421a3240677fbb17"
+        },
+        "HonHai FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "5b539334cd106cf56baea2d6fe2dc715c516408deadfbd6f8ef4a70c35b8b5d1"
+        },
+        "GWC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c7d704f9df7f83c80d715fe907bc19f198c242ff8d9a49b8e464ae3a210bda12"
+        },
+        "ETF FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "half-year",
+      "lane": "after",
+      "api_sha256": "e7b44c0c391c1b4f6026747932bbe162b2c3aebf9fcd379fa652e5fa0ae5fd9b",
+      "source_sha256": "ab4892cad2ab1d47bfd8048894e8537c8c640393218876f23a044d207a421d42",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Strict shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "etf",
+      "lane": "after",
+      "api_sha256": "e7b44c0c391c1b4f6026747932bbe162b2c3aebf9fcd379fa652e5fa0ae5fd9b",
+      "source_sha256": "7414de9b91ef2f7acce5c52da4426ca9d68ad74f83ae7d4c45407a9c364ca6d5",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Strict shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        }
+      }
+    },
+    {
+      "id": "precision",
+      "lane": "after",
+      "api_sha256": "e7b44c0c391c1b4f6026747932bbe162b2c3aebf9fcd379fa652e5fa0ae5fd9b",
+      "source_sha256": "6e7838654d9b1e32f77313dadde3264e19921ff89367813a91503607044ed0a3",
+      "csv_sha256": "f507f36400efeec6c2ba7c66fc12afd7075780efde407382f2c43afda4821686",
+      "bars": 300,
+      "input_sha256": "5a35fb7971771f8e7c967df505bf11ab501b750c427237541da9aaa328822c2a",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Chart volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "TSMC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ff5a42830d8fe23ba16fad68859283d90c8e945bf7c68ebad6e38aaaac5791ab"
+        },
+        "TSMC integer delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TSMC millions delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "HonHai FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "5b539334cd106cf56baea2d6fe2dc715c516408deadfbd6f8ef4a70c35b8b5d1"
+        },
+        "HonHai integer delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "HonHai millions delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "GWC FQ": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c7d704f9df7f83c80d715fe907bc19f198c242ff8d9a49b8e464ae3a210bda12"
+        },
+        "GWC integer delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3ffe13f3f308660cf0ae3554f629beaef6aa0e6b2e43169c90e9dc47cca46560"
+        },
+        "GWC millions delta": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "financialOutputsMatch": true,
+  "complete": false
+}

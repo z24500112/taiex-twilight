@@ -1,0 +1,4078 @@
+{
+  "fixture": "pine-tv-taiwan-hour-grid-20261127.json",
+  "fixture_sha256": "d95545fe0ed7a5fc614d71fff0bdd4bc6a12046656bf0c805ea6020130b24090",
+  "site": {
+    "file": "pine-site-taiwan-hour-grid-20261127.json.gz",
+    "sha256": "9551e1bef46201d3d8d5943c250b6a1e801b25b20c7a07d9e0fe59a72eb9ac46"
+  },
+  "siteCoverage": {
+    "file": "pine-site-taiwan-hour-grid-20261127-coverage.json",
+    "sha256": "64400d69a969c3cc97d2870fca58fb6d6e01adc276e309b2aa53ef0ce8ab43fb"
+  },
+  "clock": {
+    "file": "pine-tv-taiwan-session-flags-20261127.json",
+    "sha256": "7a9b08ac0ab91c74a31f5ff5975d3787f2837f7e0131280075452d3071817d22"
+  },
+  "original": {
+    "file": "pine-tv-taiwan-price-grid-20261124.json",
+    "sha256": "f7e81bde935493b043786ca47240cad03e3fd764860033d39dbeeff3a9c254b4"
+  },
+  "repeats": [
+    {
+      "version": 1,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "identicalExport": true
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "identicalExport": true
+    }
+  ],
+  "cases": [
+    {
+      "version": 6,
+      "cutoff": "2026-11-24",
+      "native": {
+        "status": "model",
+        "chartBars": 61,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 61,
+            "totals": {
+              "compared": 963,
+              "missing": 20,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 61,
+            "totals": {
+              "compared": 435,
+              "missing": 44,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {},
+        "checks": {
+          "symbol": {
+            "compared": 1159,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "time": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "closeTime": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "open": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "high": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "low": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "close": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "volume": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mintick": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "minmove": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricescale": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pointvalue": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mincontract": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "priceMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "abovePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795496400000
+          }
+        },
+        "totals": {
+          "compared": 25184,
+          "missing": 67,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "chartBars": 80,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 46,
+            "totals": {
+              "compared": 1058,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 6,
+            "totals": {
+              "compared": 138,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 4,
+            "totals": {
+              "compared": 92,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 1,
+            "totals": {
+              "compared": 23,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 2,
+            "totals": {
+              "compared": 46,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 46,
+            "totals": {
+              "compared": 1058,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 1,
+            "totals": {
+              "compared": 23,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 4,
+            "totals": {
+              "compared": 92,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 2,
+            "totals": {
+              "compared": 46,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 5,
+            "totals": {
+              "compared": 115,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 7,
+            "totals": {
+              "compared": 161,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 4,
+            "totals": {
+              "compared": 92,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 7,
+            "totals": {
+              "compared": 161,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 3,
+            "totals": {
+              "compared": 69,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 32,
+            "totals": {
+              "compared": 736,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {
+          "chart input": {
+            "count": 285,
+            "fields": {
+              "unavailable": 19,
+              "volume": 266,
+              "open": 57,
+              "close": 76
+            },
+            "examples": [
+              {
+                "key": "1514854800000/self",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s0",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s1",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s2",
+                "fields": [
+                  "unavailable"
+                ]
+              }
+            ]
+          },
+          "secondary input": {
+            "count": 653,
+            "fields": {
+              "open": 296,
+              "low": 185,
+              "volume": 565,
+              "high": 142,
+              "close": 233,
+              "unavailable": 39
+            },
+            "examples": [
+              {
+                "key": "1794186000000/s0",
+                "fields": [
+                  "open",
+                  "low",
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794186000000/s1",
+                "fields": [
+                  "open",
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794186000000/s2",
+                "fields": [
+                  "open",
+                  "high",
+                  "close",
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794186000000/s3",
+                "fields": [
+                  "open",
+                  "volume"
+                ]
+              }
+            ]
+          },
+          "no native secondary payload": {
+            "count": 51,
+            "fields": {},
+            "examples": [
+              {
+                "key": "1794189600000/s15",
+                "fields": []
+              },
+              {
+                "key": "1794193200000/s15",
+                "fields": []
+              },
+              {
+                "key": "1794200400000/s15",
+                "fields": []
+              },
+              {
+                "key": "1794276000000/s15",
+                "fields": []
+              }
+            ]
+          }
+        },
+        "checks": {
+          "symbol": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "time": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "closeTime": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "open": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "high": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "low": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "close": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "volume": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "mintick": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "minmove": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "pricescale": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "pointvalue": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "mincontract": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "pricePlus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "priceMinus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "halfPlus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "halfMinus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "belowPlus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "belowMinus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "abovePlus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "aboveMinus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "formatPlus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "formatMinus": {
+            "compared": 170,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794186000000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795496400000
+          }
+        },
+        "totals": {
+          "compared": 3911,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 300,
+          "etf": 290,
+          "tpex": 290
+        },
+        "excluded": {
+          "ETF": 10,
+          "TP": 10
+        },
+        "checks": {
+          "TG1_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG1_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG1_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG1_ETF": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "TG1_TP": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          }
+        },
+        "totals": {
+          "compared": 1480,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 68,
+          "etf": 68,
+          "tpex": 68
+        },
+        "excluded": {
+          "chart": 232
+        },
+        "checks": {
+          "TG1_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG1_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG1_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG1_ETF": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG1_TP": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 340,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 300,
+          "etf": 290,
+          "tpex": 290
+        },
+        "excluded": {
+          "ETF": 10,
+          "TP": 10
+        },
+        "checks": {
+          "TG2_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG2_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG2_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG2_ETF": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "TG2_TP": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          }
+        },
+        "totals": {
+          "compared": 1480,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 68,
+          "etf": 68,
+          "tpex": 68
+        },
+        "excluded": {
+          "chart": 232
+        },
+        "checks": {
+          "TG2_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG2_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG2_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG2_ETF": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG2_TP": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 340,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 300,
+          "etf": 290,
+          "tpex": 290
+        },
+        "excluded": {
+          "ETF": 10,
+          "TP": 10
+        },
+        "checks": {
+          "TG3_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG3_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG3_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG3_POINT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG3_ETF": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "TG3_TP": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          }
+        },
+        "totals": {
+          "compared": 1780,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 68,
+          "etf": 68,
+          "tpex": 68
+        },
+        "excluded": {
+          "chart": 232
+        },
+        "checks": {
+          "TG3_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG3_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG3_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG3_ETF": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG3_TP": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG3_POINT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 408,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 300,
+          "etf": 290,
+          "tpex": 290
+        },
+        "excluded": {
+          "ETF": 10,
+          "TP": 10,
+          "ETFR": 10
+        },
+        "checks": {
+          "TG4_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_POINT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_PLUS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_MINUS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_PLUSNEAR": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_MINUSNEAR": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "TG4_ETF": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "TG4_TP": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "TG4_ETFR": {
+            "compared": 290,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          }
+        },
+        "totals": {
+          "compared": 3270,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "paired": {
+          "chart": 68,
+          "etf": 68,
+          "tpex": 68
+        },
+        "excluded": {
+          "chart": 232
+        },
+        "checks": {
+          "TG4_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_ETF": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_TP": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_POINT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_PLUS": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_MINUS": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_PLUSNEAR": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_MINUSNEAR": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "TG4_ETFR": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 748,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "chartBars": 61,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 61,
+            "totals": {
+              "compared": 922,
+              "missing": 20,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 61,
+            "totals": {
+              "compared": 1321,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 61,
+            "totals": {
+              "compared": 1321,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 61,
+            "totals": {
+              "compared": 418,
+              "missing": 44,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 61,
+            "totals": {
+              "compared": 1321,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 61,
+            "totals": {
+              "compared": 1342,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {},
+        "checks": {
+          "symbol": {
+            "compared": 1159,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "time": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "closeTime": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "open": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "high": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "low": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "close": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "volume": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mintick": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "minmove": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricescale": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pointvalue": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "priceMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "abovePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 24092,
+          "missing": 67,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "chartBars": 90,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 45,
+            "totals": {
+              "compared": 990,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 5,
+            "totals": {
+              "compared": 110,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 7,
+            "totals": {
+              "compared": 154,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 1,
+            "totals": {
+              "compared": 22,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 45,
+            "totals": {
+              "compared": 990,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 1,
+            "totals": {
+              "compared": 22,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 2,
+            "totals": {
+              "compared": 44,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 5,
+            "totals": {
+              "compared": 110,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 5,
+            "totals": {
+              "compared": 110,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 6,
+            "totals": {
+              "compared": 132,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 3,
+            "totals": {
+              "compared": 66,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 5,
+            "totals": {
+              "compared": 110,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 3,
+            "totals": {
+              "compared": 66,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 34,
+            "totals": {
+              "compared": 748,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {
+          "chart input": {
+            "count": 304,
+            "fields": {
+              "unavailable": 19,
+              "volume": 285,
+              "open": 57,
+              "close": 114
+            },
+            "examples": [
+              {
+                "key": "1514854800000/self",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s0",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s1",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s2",
+                "fields": [
+                  "unavailable"
+                ]
+              }
+            ]
+          },
+          "secondary input": {
+            "count": 636,
+            "fields": {
+              "volume": 547,
+              "open": 291,
+              "low": 179,
+              "high": 151,
+              "close": 228,
+              "unavailable": 39
+            },
+            "examples": [
+              {
+                "key": "1794366000000/s0",
+                "fields": [
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s1",
+                "fields": [
+                  "open",
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s2",
+                "fields": [
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s3",
+                "fields": [
+                  "open",
+                  "low",
+                  "volume"
+                ]
+              }
+            ]
+          },
+          "no native secondary payload": {
+            "count": 52,
+            "fields": {},
+            "examples": [
+              {
+                "key": "1794366000000/s7",
+                "fields": []
+              },
+              {
+                "key": "1794366000000/s15",
+                "fields": []
+              },
+              {
+                "key": "1794369600000/s7",
+                "fields": []
+              },
+              {
+                "key": "1794373200000/s7",
+                "fields": []
+              }
+            ]
+          }
+        },
+        "checks": {
+          "symbol": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "time": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "closeTime": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "open": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "high": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "low": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "close": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "volume": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "mintick": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "minmove": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pricescale": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pointvalue": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pricePlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "priceMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "halfPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "halfMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "belowPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "belowMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "abovePlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "aboveMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "formatPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "formatMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 3675,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "cutoff": "2026-11-26",
+      "native": {
+        "status": "model",
+        "chartBars": 61,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 61,
+            "totals": {
+              "compared": 963,
+              "missing": 20,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 61,
+            "totals": {
+              "compared": 435,
+              "missing": 44,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 61,
+            "totals": {
+              "compared": 1381,
+              "missing": 1,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 61,
+            "totals": {
+              "compared": 1403,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {},
+        "checks": {
+          "symbol": {
+            "compared": 1159,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "time": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "closeTime": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "open": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "high": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "low": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "close": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "volume": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mintick": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "minmove": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricescale": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pointvalue": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mincontract": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "priceMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "abovePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 25184,
+          "missing": 67,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "chartBars": 90,
+        "bySlot": {
+          "self": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 45,
+            "totals": {
+              "compared": 1035,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s0": {
+            "symbol": "TWSE_DLY:1314",
+            "paired": 5,
+            "totals": {
+              "compared": 115,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s1": {
+            "symbol": "TWSE_DLY:2610",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s2": {
+            "symbol": "TWSE_DLY:6456",
+            "paired": 7,
+            "totals": {
+              "compared": 161,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s3": {
+            "symbol": "TWSE_DLY:2412",
+            "paired": 1,
+            "totals": {
+              "compared": 23,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s4": {
+            "symbol": "TWSE_DLY:2379",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s5": {
+            "symbol": "TWSE_DLY:2330",
+            "paired": 45,
+            "totals": {
+              "compared": 1035,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s6": {
+            "symbol": "TWSE_DLY:0050",
+            "paired": 1,
+            "totals": {
+              "compared": 23,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s7": {
+            "symbol": "TWSE_DLY:00662",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s8": {
+            "symbol": "TWSE_DLY:00981A",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s9": {
+            "symbol": "TPEX:4157",
+            "paired": 2,
+            "totals": {
+              "compared": 46,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s10": {
+            "symbol": "TPEX:8415",
+            "paired": 5,
+            "totals": {
+              "compared": 115,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s11": {
+            "symbol": "TPEX:5904",
+            "paired": 5,
+            "totals": {
+              "compared": 115,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s12": {
+            "symbol": "TPEX:8069",
+            "paired": 6,
+            "totals": {
+              "compared": 138,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s13": {
+            "symbol": "TPEX:3293",
+            "paired": 3,
+            "totals": {
+              "compared": 69,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s14": {
+            "symbol": "TPEX:3529",
+            "paired": 5,
+            "totals": {
+              "compared": 115,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s15": {
+            "symbol": "TPEX:00791B",
+            "paired": 0,
+            "totals": {
+              "compared": 0,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s16": {
+            "symbol": "TPEX:00937B",
+            "paired": 3,
+            "totals": {
+              "compared": 69,
+              "missing": 0,
+              "differences": 0
+            }
+          },
+          "s17": {
+            "symbol": "TPEX:6488",
+            "paired": 34,
+            "totals": {
+              "compared": 782,
+              "missing": 0,
+              "differences": 0
+            }
+          }
+        },
+        "excluded": {
+          "chart input": {
+            "count": 304,
+            "fields": {
+              "unavailable": 19,
+              "volume": 285,
+              "open": 57,
+              "close": 114
+            },
+            "examples": [
+              {
+                "key": "1514854800000/self",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s0",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s1",
+                "fields": [
+                  "unavailable"
+                ]
+              },
+              {
+                "key": "1514854800000/s2",
+                "fields": [
+                  "unavailable"
+                ]
+              }
+            ]
+          },
+          "secondary input": {
+            "count": 636,
+            "fields": {
+              "volume": 547,
+              "open": 291,
+              "low": 179,
+              "high": 151,
+              "close": 228,
+              "unavailable": 39
+            },
+            "examples": [
+              {
+                "key": "1794366000000/s0",
+                "fields": [
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s1",
+                "fields": [
+                  "open",
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s2",
+                "fields": [
+                  "volume"
+                ]
+              },
+              {
+                "key": "1794366000000/s3",
+                "fields": [
+                  "open",
+                  "low",
+                  "volume"
+                ]
+              }
+            ]
+          },
+          "no native secondary payload": {
+            "count": 52,
+            "fields": {},
+            "examples": [
+              {
+                "key": "1794366000000/s7",
+                "fields": []
+              },
+              {
+                "key": "1794366000000/s15",
+                "fields": []
+              },
+              {
+                "key": "1794369600000/s7",
+                "fields": []
+              },
+              {
+                "key": "1794373200000/s7",
+                "fields": []
+              }
+            ]
+          }
+        },
+        "checks": {
+          "symbol": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "time": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "closeTime": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "open": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "high": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "low": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "close": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "volume": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "mintick": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "minmove": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pricescale": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pointvalue": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "mincontract": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "pricePlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "priceMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "halfPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "halfMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "belowPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "belowMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "abovePlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "aboveMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "formatPlus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "formatMinus": {
+            "compared": 167,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1794366000000/self"
+          },
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 3842,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "exportChanges": {
+    "overlap": 969,
+    "identical": 959,
+    "changed": [
+      {
+        "key": "1795395600000/s8",
+        "symbol": [
+          "TWSE_DLY:00981A",
+          "TWSE_DLY:00981A"
+        ],
+        "inputs": {
+          "high": [
+            19.4,
+            19.49
+          ],
+          "close": [
+            19.4,
+            19.39
+          ],
+          "volume": [
+            229807000,
+            234943000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            19.41,
+            19.4
+          ],
+          "priceMinus": [
+            -19.41,
+            -19.4
+          ]
+        }
+      },
+      {
+        "key": "1795399200000/s1",
+        "symbol": [
+          "TWSE_DLY:2610",
+          "TWSE_DLY:2610"
+        ],
+        "inputs": {
+          "volume": [
+            4844000,
+            4976000
+          ]
+        },
+        "outputs": {}
+      },
+      {
+        "key": "1795399200000/s8",
+        "symbol": [
+          "TWSE_DLY:00981A",
+          "TWSE_DLY:00981A"
+        ],
+        "inputs": {
+          "close": [
+            19.17,
+            19.19
+          ],
+          "volume": [
+            75708000,
+            75907000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            19.18,
+            19.2
+          ],
+          "priceMinus": [
+            -19.18,
+            -19.2
+          ],
+          "formatPlus": [
+            "19.18",
+            "19.20"
+          ],
+          "formatMinus": [
+            "-19.18",
+            "-19.20"
+          ]
+        }
+      },
+      {
+        "key": "1795402800000/s0",
+        "symbol": [
+          "TWSE_DLY:1314",
+          "TWSE_DLY:1314"
+        ],
+        "inputs": {
+          "close": [
+            6.67,
+            6.68
+          ],
+          "volume": [
+            3180000,
+            3214000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            6.68,
+            6.69
+          ],
+          "priceMinus": [
+            -6.68,
+            -6.69
+          ],
+          "formatPlus": [
+            "6.68",
+            "6.69"
+          ],
+          "formatMinus": [
+            "-6.68",
+            "-6.69"
+          ]
+        }
+      },
+      {
+        "key": "1795402800000/s1",
+        "symbol": [
+          "TWSE_DLY:2610",
+          "TWSE_DLY:2610"
+        ],
+        "inputs": {
+          "close": [
+            21.15,
+            21.1
+          ],
+          "volume": [
+            3323000,
+            3366000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            21.2,
+            21.15
+          ],
+          "priceMinus": [
+            -21.2,
+            -21.15
+          ]
+        }
+      },
+      {
+        "key": "1795406400000/s1",
+        "symbol": [
+          "TWSE_DLY:2610",
+          "TWSE_DLY:2610"
+        ],
+        "inputs": {
+          "volume": [
+            6164000,
+            6342000
+          ]
+        },
+        "outputs": {}
+      },
+      {
+        "key": "1795406400000/s3",
+        "symbol": [
+          "TWSE_DLY:2412",
+          "TWSE_DLY:2412"
+        ],
+        "inputs": {
+          "close": [
+            164.5,
+            165
+          ],
+          "volume": [
+            8383000,
+            8716000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            165,
+            165.5
+          ],
+          "priceMinus": [
+            -165,
+            -165.5
+          ],
+          "formatPlus": [
+            "165.0",
+            "165.5"
+          ],
+          "formatMinus": [
+            "-165.0",
+            "-165.5"
+          ]
+        }
+      },
+      {
+        "key": "1795406400000/s8",
+        "symbol": [
+          "TWSE_DLY:00981A",
+          "TWSE_DLY:00981A"
+        ],
+        "inputs": {
+          "close": [
+            19.93,
+            19.9
+          ],
+          "volume": [
+            54450000,
+            59311000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            19.94,
+            19.91
+          ],
+          "priceMinus": [
+            -19.94,
+            -19.91
+          ],
+          "formatPlus": [
+            "19.93",
+            "19.90"
+          ],
+          "formatMinus": [
+            "-19.93",
+            "-19.90"
+          ]
+        }
+      },
+      {
+        "key": "1795482000000/s8",
+        "symbol": [
+          "TWSE_DLY:00981A",
+          "TWSE_DLY:00981A"
+        ],
+        "inputs": {
+          "close": [
+            22.01,
+            21.93
+          ],
+          "volume": [
+            1313042000,
+            1337499000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            22.02,
+            21.94
+          ],
+          "priceMinus": [
+            -22.02,
+            -21.94
+          ],
+          "formatPlus": [
+            "22.02",
+            "21.94"
+          ],
+          "formatMinus": [
+            "-22.02",
+            "-21.94"
+          ]
+        }
+      },
+      {
+        "key": "1795489200000/s2",
+        "symbol": [
+          "TWSE_DLY:6456",
+          "TWSE_DLY:6456"
+        ],
+        "inputs": {
+          "close": [
+            67.5,
+            67.8
+          ],
+          "volume": [
+            9079000,
+            9216000
+          ]
+        },
+        "outputs": {
+          "pricePlus": [
+            67.6,
+            67.9
+          ],
+          "priceMinus": [
+            -67.6,
+            -67.9
+          ],
+          "formatPlus": [
+            "67.5",
+            "67.8"
+          ],
+          "formatMinus": [
+            "-67.5",
+            "-67.8"
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "residuals": [
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-residual-v4.pine",
+      "native": {
+        "status": "model",
+        "matched": 300,
+        "nonzeroProduct": 99,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 0,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRICE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRODUCT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_QUOTIENT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "matched": 68,
+        "nonzeroProduct": 21,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 232,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRICE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRODUCT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_QUOTIENT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 476,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v4.pine",
+      "native": {
+        "status": "model",
+        "matched": 300,
+        "nonzeroProduct": 99,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 0,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRICE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRODUCT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_QUOTIENT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "matched": 68,
+        "nonzeroProduct": 21,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 232,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRICE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRODUCT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_QUOTIENT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v5.pine",
+      "native": {
+        "status": "model",
+        "matched": 300,
+        "nonzeroProduct": 99,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 0,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRICE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRODUCT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_QUOTIENT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "matched": 68,
+        "nonzeroProduct": 21,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 232,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRICE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRODUCT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_QUOTIENT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-hour-grid-20261127-remote-v6.pine",
+      "native": {
+        "status": "model",
+        "matched": 300,
+        "nonzeroProduct": 99,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 0,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRICE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_PRODUCT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_QUOTIENT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "matched": 68,
+        "nonzeroProduct": 21,
+        "nonzeroQuotient": 0,
+        "excluded": {
+          "chart": 232,
+          "secondary": 0
+        },
+        "checks": {
+          "RES_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_VOL": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_TICK": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRICE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_PRODUCT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_QUOTIENT": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_TIME_CLOSE": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_OPEN": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_HIGH": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_LOW": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "RES_REMOTE_VOLUME": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "native": {
+      "compared": 96270,
+      "missing": 201,
+      "differences": 0
+    },
+    "independent": {
+      "compared": 16392,
+      "missing": 0,
+      "differences": 0
+    }
+  },
+  "passed": true
+}

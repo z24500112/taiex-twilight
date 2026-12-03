@@ -1,0 +1,12 @@
+//@version=2
+strategy("TW strategy fields v2")
+plot(strategy.avg_trade, "Field 1")
+plot(strategy.avg_trade_percent, "Field 2")
+plot(strategy.avg_winning_trade, "Field 3")
+plot(strategy.avg_winning_trade_percent, "Field 4")
+plot(strategy.avg_losing_trade, "Field 5")
+plot(strategy.avg_losing_trade_percent, "Field 6")
+plot(strategy.netprofit_percent, "Field 7")
+plot(strategy.openprofit_percent, "Field 8")
+plot(strategy.grossprofit_percent, "Field 9")
+plot(strategy.grossloss_percent, "Field 10")

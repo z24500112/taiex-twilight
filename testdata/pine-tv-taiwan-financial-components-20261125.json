@@ -1,0 +1,206 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "adjustment": "unadjusted",
+  "layout": "Pine 相容性驗證",
+  "requestedFrom": "2023-01-01",
+  "requestedThrough": "2026-11-24",
+  "ticker": "TWSE_DLY:2330",
+  "columns": [
+    "basic",
+    "diluted",
+    "basicFY",
+    "dilutedFY",
+    "basicTTM",
+    "dilutedTTM",
+    "genericTTM",
+    "basicShares",
+    "dilutedShares",
+    "basicSharesFY",
+    "dilutedSharesFY",
+    "income",
+    "dilutedIncome"
+  ],
+  "series": [
+    {
+      "name": "basic",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "siteKey": "tBFQ",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "diluted",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "siteKey": "tDFQ",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "basicFY",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FY",
+      "siteKey": "tBFY",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "dilutedFY",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FY",
+      "siteKey": "tDFY",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "basicTTM",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "TTM",
+      "siteKey": "tBTTM",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "dilutedTTM",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "TTM",
+      "siteKey": "tDTTM",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "genericTTM",
+      "field": "EARNINGS_PER_SHARE",
+      "period": "TTM",
+      "siteKey": "tETTM",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "basicShares",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "siteKey": "basicShares",
+      "unit": "shares"
+    },
+    {
+      "name": "dilutedShares",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "siteKey": "dilutedShares",
+      "unit": "shares"
+    },
+    {
+      "name": "basicSharesFY",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FY",
+      "siteKey": "basicSharesFY",
+      "unit": "shares"
+    },
+    {
+      "name": "dilutedSharesFY",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "siteKey": "dilutedSharesFY",
+      "unit": "shares"
+    },
+    {
+      "name": "income",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "siteKey": "income",
+      "unit": "TWD"
+    },
+    {
+      "name": "dilutedIncome",
+      "field": "DILUTED_NET_INCOME",
+      "period": "FQ",
+      "siteKey": "dilutedIncome",
+      "unit": "TWD"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWEPSINPUT",
+      "meta": "TWEPSINPUTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-components-20261125.pine",
+        "sha256": "5c8534003cc6b1db52d683d1d50e15c4424676208834b2a8c4d3e987657ef6eb",
+        "editor_fingerprint": "93206aa9"
+      },
+      "file": "pine-tv-taiwan-financial-components-20261125-2330-1D.csv.gz",
+      "csv_sha256": "a313026feeef8b7b794b1acf3fcf2a95ac77aed947245be4c6e7dc142b1fa602",
+      "rows": 31,
+      "first": 1680224400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSINPUT",
+      "meta": "TWEPSINPUTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-components-20261125.pine",
+        "sha256": "5c8534003cc6b1db52d683d1d50e15c4424676208834b2a8c4d3e987657ef6eb",
+        "editor_fingerprint": "93206aa9"
+      },
+      "file": "pine-tv-taiwan-financial-components-20261125-6488-1D.csv.gz",
+      "csv_sha256": "386be4291bc4c8f72327ddd26804062769ae1c6f3a1b04aa94ffe45472c6dddf",
+      "rows": 31,
+      "first": 1680224400000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1W",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSINPUT",
+      "meta": "TWEPSINPUTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-components-20261125.pine",
+        "sha256": "5c8534003cc6b1db52d683d1d50e15c4424676208834b2a8c4d3e987657ef6eb",
+        "editor_fingerprint": "93206aa9"
+      },
+      "file": "pine-tv-taiwan-financial-components-20261125-6488-1W.csv.gz",
+      "csv_sha256": "5db948a1b65c45e2d905c816274789d9c0b74cf14c85e7dab5e4f7a5ed23ece9",
+      "rows": 17,
+      "first": 1679878800000,
+      "last": 1794790800000
+    },
+    {
+      "id": "6488-1M",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSINPUT",
+      "meta": "TWEPSINPUTMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-components-20261125.pine",
+        "sha256": "5c8534003cc6b1db52d683d1d50e15c4424676208834b2a8c4d3e987657ef6eb",
+        "editor_fingerprint": "93206aa9"
+      },
+      "file": "pine-tv-taiwan-financial-components-20261125-6488-1M.csv.gz",
+      "csv_sha256": "c68bf1c6a803e77c4138a757daed1f50aaec4dec4e3cd978a6e91e441d3ff0ea",
+      "rows": 15,
+      "first": 1677632400000,
+      "last": 1788224400000
+    }
+  ]
+}

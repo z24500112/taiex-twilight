@@ -1,0 +1,31 @@
+study("Pine Taiwan Boolean Default")
+enc(b) => na(b) ? -1 : b ? 1 : 0
+flag = close >= open
+numberGap = time > 0 ? na : close
+gap = time > 0 ? na : flag
+flagWithGap = time < 1786323600000 ? na : flag
+sample = time < 1786323600000 ? na : close
+meanAnd = flag and sma(sample, 4) > close
+meanOr = flag or sma(sample, 5) > close
+plot(enc(flag), "TB_flag")
+plot(enc(flagWithGap[1]), "TB_history")
+plot(enc(gap), "TB_missing")
+plot(enc(not gap), "TB_not")
+plot(enc(gap and true), "TB_and_a")
+plot(enc(true and gap), "TB_and_b")
+plot(enc(gap and false), "TB_and_c")
+plot(enc(false and gap), "TB_and_d")
+plot(enc(gap and gap), "TB_and_m")
+plot(enc(gap or false), "TB_or_a")
+plot(enc(false or gap), "TB_or_b")
+plot(enc(gap or true), "TB_or_c")
+plot(enc(true or gap), "TB_or_d")
+plot(enc(gap or gap), "TB_or_m")
+plot(enc(gap == false), "TB_eq")
+plot(enc(gap != false), "TB_ne")
+plot(enc(numberGap > 0), "TB_cmp")
+plot(enc(numberGap != 0), "TB_cmp_ne")
+plot(enc(numberGap == 0), "TB_cmp_eq")
+plot(enc((close - open) and true), "TB_implicit")
+plot(enc(meanAnd), "TB_and_sma")
+plot(enc(meanOr), "TB_or_sma")

@@ -1,0 +1,17 @@
+//@version=5
+indicator("Taiwan numeric conditional returns 5", calc_bars_count=16)
+fromIf(flag) =>
+    if flag
+        7
+    else
+        close
+fromSwitch(flag) =>
+    switch
+        flag => close
+        => 3
+n(x) => str.tostring(x, "#.################")
+a = fromIf(close > open)
+b = fromSwitch(close > open)
+log.info("TWNUM~" + n(time) + "~" + n(open) + "~" + n(close) + "~" + n(a) + "~" + n(b))
+plot(a, "If return")
+plot(b, "Switch return")

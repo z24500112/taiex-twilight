@@ -1,0 +1,4 @@
+//@version=4
+study("Pine v4 color hline_direct_series", precision=8)
+hline(2000, color=close > open ? color.lime : color.red)
+plot(close, "PCR_hline_direct_series")

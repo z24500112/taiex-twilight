@@ -1,0 +1,3 @@
+//@version=2
+study("TW Window 2 percentrank length")
+plot(percentrank(close, 0), "Result")

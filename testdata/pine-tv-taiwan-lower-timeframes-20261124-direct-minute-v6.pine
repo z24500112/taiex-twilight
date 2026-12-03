@@ -1,0 +1,12 @@
+//@version=6
+indicator("Pine Taiwan Direct One Minute", precision=12)
+n(x) => str.tostring(x, "#.################")
+row(t, e, o, h, l, c, v, p, s) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v) + "," + n(p) + "," + n(s)
+values() => [time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 3)]
+[t, e, o, h, l, c, v, p, s] = request.security(ticker.new("TWSE", "2330", session.regular, adjustment.none), "1", values(), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+avg = ta.sma(close, 3)
+if time >= timestamp("Asia/Taipei", 2026, 11, 23, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 24, 0, 0) and barstate.isconfirmed
+    log.info("TWMIN~" + row(time, time_close, open, high, low, close, volume, close[1], avg) + "~" + row(t, e, o, h, l, c, v, p, s))
+if barstate.islast
+    log.info("TWMINMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + (chart.is_standard ? "true" : "false") + "~" + n(time))
+plot(close, "Reference close", display=display.none)

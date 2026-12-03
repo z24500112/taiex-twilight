@@ -1,0 +1,717 @@
+{
+  "fixture": "pine-tv-taiwan-issuer-profiles-20261127.json",
+  "fixture_sha256": "acdb01439f05442562b4da1d594b3c42c09eeaa6753c1f9ed582ad388f44b380",
+  "site": {
+    "file": "pine-site-taiwan-issuer-profiles-20261127.json",
+    "sha256": "de4abdbfc1692132e2075a5344d927fc8276ba830d2abe31f4e1ce17db01a82d"
+  },
+  "profile_source_sha256": "cd26383811de1c716710c531e491509ad72173d2566a7df958a002b180415fc3",
+  "asOf": "2026-11-27",
+  "first": "2026-11-24",
+  "last": "2026-11-26",
+  "symbols": [
+    "TWSE:2330",
+    "TPEX:6488",
+    "TWSE:0050",
+    "TPEX:00791B",
+    "TWSE:00981A",
+    "TWSE:2317",
+    "TWSE:2881",
+    "TWSE:2412"
+  ],
+  "cases": {
+    "candles": {
+      "program": "pine-tv-taiwan-issuer-profiles-20261127-candles-v6.pine",
+      "chartClose": {
+        "close": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": "2026-11-24"
+        }
+      },
+      "symbols": {
+        "TWSE:2330": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TPEX:6488": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:0050": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TPEX:00791B": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:00981A": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2317": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2881": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2412": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        }
+      },
+      "totals": {
+        "compared": 168,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    "profile": {
+      "program": "pine-tv-taiwan-issuer-profiles-20261127-profile-v6.pine",
+      "chartClose": {
+        "close": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": "2026-11-24"
+        }
+      },
+      "symbols": {
+        "TWSE:2330": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TPEX:6488": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:0050": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TPEX:00791B": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:00981A": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2317": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2881": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        },
+        "TWSE:2412": {
+          "tickerid": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "isin": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "description": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "sector": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "industry": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          },
+          "currency": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "2026-11-24"
+          }
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032"
+}

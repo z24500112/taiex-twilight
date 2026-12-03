@@ -1,0 +1,303 @@
+{
+  "source": "TradingView Pine Editor, authenticated ChatGPT in-app browser",
+  "symbol": "TWSE_DLY:00981A",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "session": "0900-1325:23456",
+  "chart": "Candles",
+  "adjustment": "none",
+  "siteArchive": "pine-site-taiwan-price-grid-20261124.json.gz",
+  "calendar": "pine-site-calendar-multiples-20261124.json",
+  "fields": [
+    "time",
+    "time_close",
+    "bar_index",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "tickers": {
+    "raw": "asset",
+    "ha": "ha",
+    "br": "lineId",
+    "kg": "kagiId",
+    "pf": "pointId",
+    "rc": "closeId",
+    "ro": "ohlcId"
+  },
+  "programs": {
+    "wide-6": {
+      "title": "Pine Taiwan Synthetic Intrabars 6",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-wide-6.pine",
+      "tag": "SLTF",
+      "keys": [
+        "Draw",
+        "Dha",
+        "Dbr",
+        "Dkg",
+        "Dpf",
+        "Drc",
+        "Dro",
+        "Hraw",
+        "Hha",
+        "Hbr",
+        "Hkg",
+        "Hpf",
+        "Hrc",
+        "Hro"
+      ],
+      "version": 6,
+      "source_sha256": "9100a35421924fa6aa6a0e509788afc37ce8bb399ebe985317f40b6f2a5e8946"
+    },
+    "wide-5": {
+      "title": "Pine Taiwan Synthetic Intrabars 5",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-wide-5.pine",
+      "tag": "SLTF",
+      "keys": [
+        "Draw",
+        "Dha",
+        "Dbr",
+        "Dkg",
+        "Dpf",
+        "Drc",
+        "Dro",
+        "Hraw",
+        "Hha",
+        "Hbr",
+        "Hkg",
+        "Hpf",
+        "Hrc",
+        "Hro"
+      ],
+      "version": 5,
+      "source_sha256": "3b6ae10251c43e52d5c3fa26b5aae4cc2f0159382856db89de49d7d1f6614370"
+    },
+    "parts-5": {
+      "title": "Pine Taiwan Synthetic Parts 5",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-parts-5.pine",
+      "tag": "SHOST",
+      "keys": [
+        "Draw",
+        "Dha",
+        "Dbr",
+        "Dkg",
+        "Dpf",
+        "Drc",
+        "Dro",
+        "Hraw",
+        "Hha",
+        "Hbr",
+        "Hkg",
+        "Hpf",
+        "Hrc",
+        "Hro"
+      ],
+      "version": 5,
+      "source_sha256": "57ba9464a3094f12d53c3c547874ebb5b0841d26cbee4305de7cd61140b0cf12"
+    },
+    "hour-6": {
+      "title": "Pine Taiwan Equal Hour 6",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-hour-6.pine",
+      "tag": "SHOUR",
+      "keys": [
+        "Hraw",
+        "Hha",
+        "Hbr",
+        "Hkg",
+        "Hpf",
+        "Hrc",
+        "Hro"
+      ],
+      "version": 6,
+      "source_sha256": "6182d52bad79895f988c271426c6dc7bf4a8651aa22e027be52bb0607a7ac14e"
+    },
+    "clock-6": {
+      "title": "Pine Taiwan Intrabar Clock 6",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-clock-6.pine",
+      "tag": "SJOIN",
+      "keys": [],
+      "version": 6,
+      "source_sha256": "1e66fb5bfa1ca7d671c1884c3edd620a645fcd95f355e999256f24860e425b10"
+    },
+    "join-5": {
+      "title": "Pine Taiwan Join Types 5",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-join-5.pine",
+      "tag": "JOBS",
+      "keys": [],
+      "version": 5,
+      "source_sha256": "29ee86786b95b55802f641d5014167d27ab21958c914fddddf5d00b6896b6e8f"
+    },
+    "join-6": {
+      "title": "Pine Taiwan Join Types 6",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-join-6.pine",
+      "tag": "JOBS",
+      "keys": [],
+      "version": 6,
+      "source_sha256": "164fa46e916a008ee3f641cae9f89e2d077bb1e83ad1b1cfdfb331802d28f9e3"
+    }
+  },
+  "captures": [
+    {
+      "id": "daily-6",
+      "program": "wide-6",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:58:26.450Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-daily-6.csv.gz",
+      "sha256": "18f8c53c11c82a1dfc03092e4b93f2b76e5332e2a7079738f923946993437785",
+      "csv_sha256": "5a598079b031fcb30edf02e943c0e7dd64e76b9ba79bbcc4b638d14af6c30c99",
+      "records": 369,
+      "bars": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    },
+    {
+      "id": "weekly-6",
+      "program": "wide-6",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1W",
+      "captured": "2026-11-25T06:58:54.684Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-weekly-6.csv.gz",
+      "sha256": "b66189f527355b9834ad37c4f25eb85952ee2eb3998a115b01fbf0468ca94b90",
+      "csv_sha256": "c4c4b3643a054bb1552065e8fd998fea319434ecdabe184a04044091e470dadb",
+      "records": 80,
+      "bars": 78,
+      "first": 1748221200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "monthly-6",
+      "program": "wide-6",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1M",
+      "captured": "2026-11-25T06:59:00.527Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-monthly-6.csv.gz",
+      "sha256": "dc9b33a5a7507224a224b0071c75a28e60b0d4aba82c675878736847bf6cb787",
+      "csv_sha256": "f63cf3358de74625b6f9c2bd1ec5b3fe279c43c24b78d07e2286a068c229dfc7",
+      "records": 21,
+      "bars": 19,
+      "first": 1746147600000,
+      "last": 1793581200000
+    },
+    {
+      "id": "cross-weekly-6",
+      "program": "wide-6",
+      "host": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "captured": "2026-11-25T06:59:27.626Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-cross-weekly-6.csv.gz",
+      "sha256": "6e16895d3531006a2a2cca382ce3d3ddeb33d398699630c7b91671307c867a90",
+      "csv_sha256": "67f7a3711eeb2defd221c4fe48126a98b0838c2269a1ae183c7c1167e901378a",
+      "records": 1662,
+      "bars": 1660,
+      "first": 778726800000,
+      "last": 1795395600000
+    },
+    {
+      "id": "daily-5",
+      "program": "wide-5",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T06:59:40.618Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-daily-5.csv.gz",
+      "sha256": "c85d6cc661bff9a977d005a07abf195c284a6212af611d8e432e0865ee9a99b5",
+      "csv_sha256": "6890390fcf33a480060323f137002e2462f0c161f05f8ab2cfdbd25a63f08fab",
+      "records": 369,
+      "bars": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    },
+    {
+      "id": "weekly-5",
+      "program": "parts-5",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1W",
+      "captured": "2026-11-25T07:01:26.309Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-weekly-5.csv.gz",
+      "sha256": "1ca2a0955fc996da71e927a5d059d71e0966d45b90fead40a5e326e21daf7922",
+      "csv_sha256": "602263f00771b7eadee7cf4578fcc982df601fa05046fcb600e06723f484e11c",
+      "records": 968,
+      "bars": 78,
+      "first": 1748221200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "monthly-5",
+      "program": "parts-5",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1M",
+      "captured": "2026-11-25T07:01:52.845Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-monthly-5.csv.gz",
+      "sha256": "4d303b80e436ff9e2f31b6ecfdc2c77fa4100bcf5cf6cdcb26135d6bdec92a8d",
+      "csv_sha256": "c9a95259c552f2025c5db9cbaa1022afdb6b790b46a843d21a605867c560f0f8",
+      "records": 539,
+      "bars": 19,
+      "first": 1746147600000,
+      "last": 1793581200000
+    },
+    {
+      "id": "hourly-6",
+      "program": "hour-6",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "captured": "2026-11-25T07:05:58.704Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-hourly-6.csv.gz",
+      "sha256": "4d2ea90956cd9ba227272b467428da5ae9cddcc266a7c32102a1114b84bac922",
+      "csv_sha256": "70359554976a0bf36d44259c4e4ab10855572e32adcbdbd8a603ca83a39394ef",
+      "records": 1836,
+      "bars": 1835,
+      "first": 1748307600000,
+      "last": 1795582800000
+    }
+  ],
+  "formatCaptures": [
+    {
+      "id": "clock-6",
+      "program": "clock-6",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "captured": "2026-11-25T07:12:20.296Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-clock-6.csv.gz",
+      "sha256": "7f628170ec8ca07ee30766d45f18e7070544816c7b6d8842db2187fe142f3b63",
+      "csv_sha256": "b548f4b19cdc72d8926299cf6d94eec83e7cd09d48bd0174d3dc9dc9ced8a454",
+      "records": 238
+    },
+    {
+      "id": "join-5",
+      "program": "join-5",
+      "host": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "captured": "2026-11-25T07:13:15.434Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-join-5.csv.gz",
+      "sha256": "a2a1876702f6d02e2e33e5b26cdc33507390d5d2f0409f488c3a6f27bf0f876d",
+      "csv_sha256": "cfde1017c79629e43e83afc4f3838ddca98714ec1ec31a04fd618c685278eae9",
+      "records": 4
+    },
+    {
+      "id": "join-6",
+      "program": "join-6",
+      "host": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "captured": "2026-11-25T07:13:02.924Z",
+      "file": "pine-tv-taiwan-synthetic-intrabars-20261125-join-6.csv.gz",
+      "sha256": "cdc73d77d2d28a9980edafdaf8fc160cabd2498574a7b9a6ccb15098504278f2",
+      "csv_sha256": "3196c64c68484b20481623f30d3c66e1e959eb5097d506f8dcbb202fc02e8cb1",
+      "records": 4
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "wide-5",
+      "symbol": "TWSE_DLY:00981A",
+      "timeframe": "1W",
+      "bar": 1,
+      "line": 27,
+      "column": 1,
+      "observed": "2026-11-25",
+      "message": "Error on bar 1: String is too long 4307, max allowed length is 4096.",
+      "stack": "at #main():27"
+    }
+  ]
+}

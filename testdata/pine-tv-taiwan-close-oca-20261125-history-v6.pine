@@ -1,0 +1,9 @@
+//@version=6
+strategy("Pine Taiwan History Tick 6", calc_on_every_history_tick=true, margin_long=0, margin_short=0)
+varip int executions = 0
+var int commits = 0
+executions += 1
+commits += 1
+if time >= timestamp("Asia/Taipei", 2026, 11, 19, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+    log.info("TWHISTORY~{0}~{1}~{2}~{3}~{4}~{5}~{6}~{7}~{8}~{9}~{10}", str.tostring(time), str.tostring(open), str.tostring(high), str.tostring(low), str.tostring(close), str.tostring(volume), str.tostring(executions), str.tostring(commits), str.tostring(barstate.isconfirmed), str.tostring(barstate.isnew), str.tostring(barstate.ishistory))
+plot(close, "Close")

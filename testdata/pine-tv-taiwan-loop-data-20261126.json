@@ -1,0 +1,277 @@
+{
+  "method": "TradingView in-app browser Pine Editor and Download logs",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chart_type": "Candles",
+  "dividendAdjustment": false,
+  "window": [
+    "2026-11-10",
+    "2026-11-21"
+  ],
+  "inputs": {},
+  "sources": {
+    "v5-ranges": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-ranges.pine",
+      "version": 5,
+      "sha256": "a5ce0141e64a1877e38693f309619bdf54e5db6908164a6a5037f49e550c7989",
+      "editor_fingerprint": "d43c8bb5"
+    },
+    "v5-intrabars": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-intrabars.pine",
+      "version": 5,
+      "sha256": "b5a61e8a39bb570b1ba51a853848718fe2d15634f4c437ba18fdf8cbabd9c4a6",
+      "editor_fingerprint": "9c7797d5"
+    },
+    "v6-ranges": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-ranges.pine",
+      "version": 6,
+      "sha256": "4c62495474465d848c73e951b12f353a929778b71057535eefe5642bf3e4a75f",
+      "editor_fingerprint": "fbe3d733"
+    },
+    "v6-intrabars": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-intrabars.pine",
+      "version": 6,
+      "sha256": "20160894bd4c2d549bae0b008ac5f19a786350ad7be73145b706d0ee367695e9",
+      "editor_fingerprint": "721891c1"
+    },
+    "v5-bounds": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-bounds.pine",
+      "version": 5,
+      "sha256": "66ff08eafb83dfb081fcbfec68147591e54e876a2816c78b9e0a6a3391bb4ab2",
+      "editor_fingerprint": "ce692d7d"
+    },
+    "v5-self-intrabars": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-self-intrabars.pine",
+      "version": 5,
+      "sha256": "0aa4d00d61e2910a410538f2decd611aa3f788f46577d74d51454053bdea9daa",
+      "editor_fingerprint": "fa5b4c80"
+    },
+    "v6-bounds": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-bounds.pine",
+      "version": 6,
+      "sha256": "f8be15fb2af9c573860a4744962b3ca777f6d9f74eaee0bbfb557723e2e9602f",
+      "editor_fingerprint": "8682b967"
+    },
+    "v6-self-intrabars": {
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-self-intrabars.pine",
+      "version": 6,
+      "sha256": "0873a0509db6464aeedcf361da38e4336838b72fa11993f2e9688c802d1bfb5a",
+      "editor_fingerprint": "b1bd1634"
+    }
+  },
+  "captures": [
+    {
+      "id": "v5-ranges",
+      "version": 5,
+      "source": "v5-ranges",
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-ranges.csv.gz",
+      "packed_sha256": "8a708514626b2c20839649381b2abf8bdd4732712a0de79d0391bb28fe0f545f",
+      "csv_sha256": "6bdfe451a4ec650c98675190774ad5231d10bfb04cfd65427558ca4f8295eb9a",
+      "exported_at": "2026-11-26T04:50:29.323Z",
+      "bars": 9,
+      "logs": 83,
+      "unique": 72,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "daily-input",
+        "weekly-input",
+        "for-direct",
+        "for-call",
+        "while",
+        "switch-frame",
+        "persistent"
+      ]
+    },
+    {
+      "id": "v6-ranges",
+      "version": 6,
+      "source": "v6-ranges",
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-ranges.csv.gz",
+      "packed_sha256": "9a1819e50455651938256211cc6413f2e4bb6da6345c85a6b385c20c683dc0ab",
+      "csv_sha256": "356e21623b735e1410159da108d3b5f5e7dfb6f3b2c67b1804d719fb6b4d4bbf",
+      "exported_at": "2026-11-26T04:50:48.503Z",
+      "bars": 9,
+      "logs": 78,
+      "unique": 72,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "daily-input",
+        "weekly-input",
+        "for-direct",
+        "for-call",
+        "while",
+        "switch-frame",
+        "persistent"
+      ]
+    },
+    {
+      "id": "v5-intrabars",
+      "version": 5,
+      "source": "v5-intrabars",
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-intrabars.csv.gz",
+      "packed_sha256": "fb5f7df3d11801bd27b705980e54526648d6b12c736568e07deeaa85ca37cb3b",
+      "csv_sha256": "17a64de9de21d27d3d489011b38e6965feebfeae68ccd1cdb95c96d6b9e0cedd",
+      "exported_at": "2026-11-26T04:51:08.132Z",
+      "bars": 9,
+      "logs": 66,
+      "unique": 54,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "host-intrabar-input",
+        "peer-intrabar-input",
+        "weighted",
+        "across",
+        "persistent"
+      ]
+    },
+    {
+      "id": "v6-intrabars",
+      "version": 6,
+      "source": "v6-intrabars",
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-intrabars.csv.gz",
+      "packed_sha256": "af21ab6b21331b68ccdd9a0ea2a945eeaae6afa61c717f8f40927fc1148871d6",
+      "csv_sha256": "89718b20a4041329e953809d24d7a5d44f78cbf0c0e17a75ed142c59a2f4f164",
+      "exported_at": "2026-11-26T04:51:20.736Z",
+      "bars": 9,
+      "logs": 60,
+      "unique": 54,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "host-intrabar-input",
+        "peer-intrabar-input",
+        "weighted",
+        "across",
+        "persistent"
+      ]
+    },
+    {
+      "id": "v5-bounds",
+      "version": 5,
+      "source": "v5-bounds",
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-bounds.csv.gz",
+      "packed_sha256": "4c3d68c1ca4ac4eaab10ace3c1215962e8a0ace6ad7a12e1f14202bfa4144550",
+      "csv_sha256": "f98a5878130c47159d18738b28e54fc8c2f2130b7543546f165d82f54f124ba9",
+      "exported_at": "2026-11-26T04:59:14.176Z",
+      "bars": 9,
+      "logs": 62,
+      "unique": 54,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "daily-input",
+        "weekly-input",
+        "descending",
+        "while-call",
+        "nested-initializer"
+      ]
+    },
+    {
+      "id": "v6-bounds",
+      "version": 6,
+      "source": "v6-bounds",
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-bounds.csv.gz",
+      "packed_sha256": "43854ffde7fd6e465f3356b661211e017d00fc162274e637be83124f1403e2c8",
+      "csv_sha256": "a033bac090e5ed3dc8d97cdb2227a2b359d2bfd68d004f8ba97b75faadddb79d",
+      "exported_at": "2026-11-26T04:59:22.744Z",
+      "bars": 9,
+      "logs": 54,
+      "unique": 54,
+      "first": 1794272400000,
+      "last": 1795136400000,
+      "fields": [
+        "daily-input",
+        "weekly-input",
+        "descending",
+        "while-call",
+        "nested-initializer"
+      ]
+    },
+    {
+      "id": "v5-self-intrabars",
+      "version": 5,
+      "source": "v5-self-intrabars",
+      "file": "pine-tv-taiwan-loop-data-20261126-v5-self-intrabars.csv.gz",
+      "packed_sha256": "a9460ed5141c612f40f44af07733d5abe12176ea5ae23c30fc4f5460cfe591b9",
+      "csv_sha256": "357945fcc1fd0c42da71194275a5bea40947cfb6124ffc39194bb20872d3f0e1",
+      "exported_at": "2026-11-26T04:59:52.760Z",
+      "bars": 5,
+      "logs": 37,
+      "unique": 30,
+      "first": 1794531600000,
+      "last": 1795050000000,
+      "fields": [
+        "host-intrabar-input",
+        "peer-intrabar-input",
+        "weighted",
+        "across",
+        "persistent"
+      ],
+      "window": [
+        "2026-11-13",
+        "2026-11-20"
+      ],
+      "quoteSources": {
+        "peer-intrabar-input": [
+          "2330",
+          "60"
+        ]
+      }
+    },
+    {
+      "id": "v6-self-intrabars",
+      "version": 6,
+      "source": "v6-self-intrabars",
+      "file": "pine-tv-taiwan-loop-data-20261126-v6-self-intrabars.csv.gz",
+      "packed_sha256": "4236e5d48ac501daf5170db9aaf5009df60a42ea89209dae54e35b66ccf2d352",
+      "csv_sha256": "a181008423a80f5b3f2352671a15452cbb8bf92cbc06ba54020ba92b4716319c",
+      "exported_at": "2026-11-26T04:59:59.709Z",
+      "bars": 5,
+      "logs": 33,
+      "unique": 30,
+      "first": 1794531600000,
+      "last": 1795050000000,
+      "fields": [
+        "host-intrabar-input",
+        "peer-intrabar-input",
+        "weighted",
+        "across",
+        "persistent"
+      ],
+      "window": [
+        "2026-11-13",
+        "2026-11-20"
+      ],
+      "quoteSources": {
+        "peer-intrabar-input": [
+          "2330",
+          "60"
+        ]
+      }
+    }
+  ],
+  "sourcesOfQuotes": {
+    "daily-input": [
+      "3321",
+      "1D"
+    ],
+    "weekly-input": [
+      "3321",
+      "1W"
+    ],
+    "host-intrabar-input": [
+      "2330",
+      "60"
+    ],
+    "peer-intrabar-input": [
+      "3321",
+      "60"
+    ]
+  }
+}

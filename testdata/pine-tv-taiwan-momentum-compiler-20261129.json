@@ -1,0 +1,121 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "10",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "through": "2026-11-27",
+  "chartNumber": 2,
+  "version": 6,
+  "marketClosed": true,
+  "parent": {
+    "file": "pine-tv-taiwan-momentum-probes-20261129.json",
+    "sha256": "070f33bac3f436f9de9afdb8db0891a0ba4a79e257c51e138480de373b189ddc"
+  },
+  "captures": [
+    {
+      "id": "literal-length",
+      "observedAt": "2026-11-29T04:41:38.092Z",
+      "source": "//@version=6\nindicator(\"TW v6 literal ROC length\")\nplot(ta.roc(close, 2.5))",
+      "raw": [
+        "- tooltip \"plot(ta.roc(close, 2.5)), Error at 3:20.\":",
+        "- alert \"plot(ta.roc(close, 2.5)), Error at 3:20.\":",
+        "- text: Cannot call \"ta.roc\" with argument \"length\"=\"2.5\". An argument of \"literal float\" type was used but a \"series int\" is expected.",
+        "- generic: (CE10123)"
+      ]
+    },
+    {
+      "id": "too-many",
+      "observedAt": "2026-11-29T04:42:05.902Z",
+      "source": "//@version=6\nindicator(\"TW v6 excess ROC arguments\")\nplot(ta.roc(close, 2, 3))",
+      "raw": [
+        "- tooltip \"plot(ta.roc(close, 2, 3)), Error at 3:13.\":",
+        "- alert \"plot(ta.roc(close, 2, 3)), Error at 3:13.\":",
+        "- text: Too many arguments passed into the \"ta.roc()\" function call. Passed 3 arguments but expected 2.",
+        "- generic: (CE10115)"
+      ]
+    },
+    {
+      "id": "missing-source",
+      "observedAt": "2026-11-29T04:42:06.525Z",
+      "source": "//@version=6\nindicator(\"TW v6 missing momentum source\")\nplot(ta.mom(length=2))",
+      "raw": [
+        "- tooltip \"plot(ta.mom(length=2)), Error at 3:13.\":",
+        "- alert \"plot(ta.mom(length=2)), Error at 3:13.\":",
+        "- text: Too many arguments passed into the \"ta.roc()\" function call. Passed 3 arguments but expected 2.",
+        "- generic: (CE10115)"
+      ]
+    },
+    {
+      "id": "missing-source",
+      "observedAt": "2026-11-29T04:42:35.759Z",
+      "source": "//@version=6\nindicator(\"TW v6 missing momentum source\")\nplot(ta.mom(length=2))",
+      "raw": [
+        "- tooltip \"plot(ta.mom(length=2)), Error at 3:6.\":",
+        "- alert \"plot(ta.mom(length=2)), Error at 3:6.\":",
+        "- text: No value assigned to the \"source\" parameter in ta.mom()",
+        "- generic: (CE10165)"
+      ]
+    },
+    {
+      "id": "missing-source",
+      "observedAt": "2026-11-29T04:42:51.767Z",
+      "source": "//@version=6\nindicator(\"TW v6 missing momentum source\")\nplot(ta.mom(length=2))",
+      "raw": [
+        "- tooltip \"plot(ta.mom(length=2)), Error at 3:6.\":",
+        "- alert \"plot(ta.mom(length=2)), Error at 3:6.\":",
+        "- text: No value assigned to the \"source\" parameter in ta.mom()",
+        "- generic: (CE10165)"
+      ]
+    },
+    {
+      "id": "extra-key",
+      "observedAt": "2026-11-29T04:42:57.427Z",
+      "source": "//@version=6\nindicator(\"TW v6 unexpected change argument\")\nplot(ta.change(source=close, length=1, shift=1))",
+      "raw": [
+        "- tooltip \"plot(ta.change(source=close, length=1, shift=1)), Error at 3:23.\":",
+        "- alert \"plot(ta.change(source=close, length=1, shift=1)), Error at 3:23.\":",
+        "- text: Too many arguments passed into the \"ta.change()\" function call. Passed 3 arguments but expected 2.",
+        "- generic: (CE10115)"
+      ]
+    },
+    {
+      "id": "duplicate-length",
+      "observedAt": "2026-11-29T04:43:27.687Z",
+      "source": "//@version=6\nindicator(\"TW v6 duplicate momentum length\")\nplot(ta.mom(close, length=1, length=2))",
+      "raw": [
+        "- tooltip \"plot(ta.mom(close, length=1, length=2)), Error at 3:13.\":",
+        "- alert \"plot(ta.mom(close, length=1, length=2)), Error at 3:13.\":",
+        "- text: Too many arguments passed into the \"ta.mom()\" function call. Passed 3 arguments but expected 2.",
+        "- generic: (CE10115)"
+      ]
+    },
+    {
+      "id": "assigned-alias",
+      "observedAt": "2026-11-29T04:43:33.838Z",
+      "source": "//@version=6\nindicator(\"TW v6 ROC alias type\")\nfloat delta = ta.roc(close, 2)\nint output = delta\nplot(output)",
+      "raw": [
+        "- tooltip \"int output = delta, Error at 4:1.\":",
+        "- alert \"int output = delta, Error at 4:1.\":",
+        "- text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.",
+        "- generic: (CE10173)"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "index": 2,
+      "reason": "The editor showed the previous ROC error against the newly pasted momentum line while validation updated. Both subsequent markers at 3:6 are preserved."
+    }
+  ],
+  "unreturned": [
+    {
+      "source": "//@version=6\nindicator(\"TW v6 momentum history probe high\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(high, depth)\nplot(value)",
+      "observation": "Chart insertion observed. The run did not return a readable runtime popup on this visit."
+    },
+    {
+      "source": "//@version=6\nindicator(\"TW v6 momentum input and history boundary\", overlay=true, calc_bars_count=12)\nint n = bar_index == 8 ? 5001 : 2\nlog.info(\"MVB;\" + str.tostring(bar_index) + \";\" + str.tostring(time) + \";\" + str.tostring(time_close) + \";\" + str.tostring(open) + \";\" + str.tostring(high) + \";\" + str.tostring(low) + \";\" + str.tostring(close) + \";\" + str.tostring(volume))\nmeasure(float src, int length) => ta.roc(src, length)\nplot(measure(high, n))",
+      "observation": "Original pasted and applied. Pine Logs showed the new title and No data; no numerical or runtime parity claimed."
+    }
+  ]
+}

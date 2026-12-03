@@ -1,0 +1,15 @@
+//@version=6
+indicator("TW equity polyline assignments only v6", overlay=true, calc_bars_count=5, precision=8)
+int start = array.size(polyline.all)
+array<chart.point> points = array.from(chart.point.now(low), chart.point.from_index(bar_index + 1, high))
+polyline.new(points)
+array<polyline> late = polyline.all
+int lateSize = array.size(late)
+plot(bar_index, "PA ordinal")
+plot(time, "PA time")
+plot(time_close, "PA close time")
+plot(volume, "PA volume")
+plot(start, "PA before")
+plot(-1, "PA saved before")
+plot(lateSize, "PA saved after")
+plot(array.size(polyline.all), "PA direct after")

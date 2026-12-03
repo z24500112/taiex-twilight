@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_candle", precision=8)
+tone = color.red
+plotcandle(open, high, low, close, color=tone)
+plot(close, "PCR_after_candle")
+if close > open
+    tone := color.lime

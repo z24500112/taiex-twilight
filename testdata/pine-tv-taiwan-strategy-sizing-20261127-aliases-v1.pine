@@ -1,0 +1,14 @@
+//@version=1
+strategy("TW sizing aliases 1", precision=0)
+a = strategy.cash
+b = strategy.commission.cash_per_order
+plot(a == strategy.cash ? 1 : 2, "Self")
+plot(b == 'cash_per_order' ? 11 : 12, "Commission name")
+plot(a == 'cash_per_order' ? 21 : 22, "Cash single")
+plot(a == 'strategy.cash' ? 31 : 32, "Cash source")
+plot(a == 'cash' ? 41 : 42, "Qty word")
+plot(a + '!' == b + '!' ? 51 : 52, "With suffix")
+plot(a == b ? 61 : 62, "Constant alias")
+plot(strategy.fixed == 'fixed' ? 71 : 72, "Fixed single")
+plot(strategy.fixed == "fixed" ? 81 : 82, "Fixed double")
+plot(b == strategy.commission.cash_per_order ? 91 : 92, "Self commission")

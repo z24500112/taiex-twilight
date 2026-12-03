@@ -1,0 +1,4 @@
+//@version=6
+indicator("TW Window 6 percentile_nearest_rank dated")
+n = time == 1795395600000 ? int(na) : 4
+plot(ta.percentile_nearest_rank(close, n, 50), "Result")

@@ -1,0 +1,12 @@
+//@version=3
+strategy("TW trade access group v3")
+plot(na(strategy.opentrades.entry_time(0)) ? 1 : 0)
+plot(na(strategy.opentrades.entry_price(0)) ? 1 : 0)
+plot(na(strategy.opentrades.max_runup(0)) ? 1 : 0)
+plot(na(strategy.opentrades.max_drawdown(0)) ? 1 : 0)
+plot(na(strategy.opentrades.profit(0)) ? 1 : 0)
+plot(na(strategy.opentrades.commission(0)) ? 1 : 0)
+plot(na(strategy.closedtrades.exit_time(0)) ? 1 : 0)
+plot(na(strategy.closedtrades.profit(0)) ? 1 : 0)
+plot(na(strategy.closedtrades.max_drawdown(0)) ? 1 : 0)
+plot(na(strategy.closedtrades.max_runup(0)) ? 1 : 0)

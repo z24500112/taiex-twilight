@@ -1,0 +1,16 @@
+//@version=5
+indicator("Pine Taiwan Boolean Values 5", calc_bars_count=72)
+enc(bool b) => na(b) ? -1 : b ? 1 : 0
+fallback(bool b) => nz(b)
+bool left = close > open
+bool right = close < open
+bool branch = if bar_index % 3 == 1
+    left
+plot(enc(nz(branch) == false), "TVB_nz_eq")
+plot(enc(nz(left[1]) == false), "TVB_nz_history_eq")
+plot(enc(nz(source=branch) == false), "TVB_nz_named_eq")
+plot(enc(nz(branch, true) == true), "TVB_nz_true_eq")
+plot(enc(fallback(branch) == false), "TVB_nz_function_eq")
+plot(str.tostring(nz(branch)) == "false" ? 1 : 0, "TVB_nz_string")
+plot(enc(left[1] == right[1]), "TVB_v5_history_eq")
+plot(bar_index, "TB_index")

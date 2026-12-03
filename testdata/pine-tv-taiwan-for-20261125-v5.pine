@@ -1,0 +1,56 @@
+//@version=5
+indicator("Pine Taiwan For 5", calc_bars_count=72)
+mark(array<int> trace, int digit, int result) =>
+    array.set(trace, 0, array.get(trace, 0) * 10 + digit)
+    result
+int window = close >= open ? 4 : 3
+array<int> growingTrace = array.new_int(1, 0)
+int upper = 0
+int stride = 1
+int growingCount = 0
+float growingSum = 0.0
+int growingLast = for i = mark(growingTrace, 1, 0) to mark(growingTrace, 2, upper) by mark(growingTrace, 3, stride)
+    growingCount += 1
+    growingSum += close + i
+    upper := window
+    stride := 2
+    mark(growingTrace, 4, i)
+int fromIndex = 8
+int toIndex = 4
+int downStep = 2
+int downPath = 0
+int downLast = for i = fromIndex to toIndex by downStep
+    downPath := downPath * 10 + i
+    fromIndex := 0
+    toIndex := window - 3
+    downStep := 1
+    i
+array<int> controlTrace = array.new_int(1, 0)
+int mutableEnd = 7
+int controlLast = for i = 0 to mark(controlTrace, 2, mutableEnd)
+    if i == 1
+        continue
+    if i == window
+        break
+    mutableEnd := 5
+    mark(controlTrace, 5, i)
+array<int> missingTrace = array.new_int(1, 0)
+int missingLast = for i = mark(missingTrace, 1, 0) to mark(missingTrace, 2, int(na)) by mark(missingTrace, 3, 1)
+    mark(missingTrace, 4, i)
+int optionalEnd = 4
+int seriesNaLast = for i = 0 to optionalEnd
+    optionalEnd := i == 1 ? int(na) : optionalEnd
+    i
+int nested = 0
+for i = 0 to 2
+    int innerEnd = 1
+    for j = 0 to innerEnd
+        nested += i + j
+        innerEnd := window - 2
+if barstate.isfirst
+    log.info("TWFORMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + str.tostring(syminfo.mintick))
+if barstate.isconfirmed
+    string inputs = str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(open) + "," + str.tostring(high) + "," + str.tostring(low) + "," + str.tostring(close) + "," + str.tostring(volume)
+    string results = str.tostring(growingCount) + "," + str.tostring(growingSum) + "," + str.tostring(growingLast) + "," + str.tostring(array.get(growingTrace, 0)) + "," + str.tostring(downPath) + "," + str.tostring(downLast) + "," + str.tostring(controlLast) + "," + str.tostring(array.get(controlTrace, 0)) + "," + str.tostring(missingLast) + "," + str.tostring(array.get(missingTrace, 0)) + "," + str.tostring(seriesNaLast) + "," + str.tostring(nested)
+    log.info("TWFOR~" + str.tostring(bar_index) + "~" + inputs + "~" + results)
+plot(growingSum, "growingSum")

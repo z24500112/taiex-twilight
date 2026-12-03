@@ -1,0 +1,110 @@
+{
+  "source": "TradingView Supercharts Pine Logs download",
+  "sourceURL": "https://tw.tradingview.com/chart/",
+  "version": 6,
+  "start": 1795398300000,
+  "end": 1795400100000,
+  "suspectTime": 1795399080000,
+  "precedingTime": 1795398960000,
+  "primaryChart": {
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "5",
+    "timezone": "Etc/UTC",
+    "displayTimezone": "Asia/Taipei",
+    "session": "24x7",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "secondaryChart": {
+    "symbol": "TWSE_DLY:2330",
+    "timezone": "Asia/Taipei",
+    "session": "0900-1330:23456",
+    "currency": "TWD",
+    "mintick": 5
+  },
+  "programs": {
+    "cross": {
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine TWSE 0958 tape recheck\", precision=10)",
+        "f(float a) => na(a) ? \"na\" : str.tostring(a, \"#.##########\")",
+        "[t1, e1, o1, h1, l1, c1, v1] = request.security_lower_tf(\"TWSE_DLY:2330\", \"1\", [time, time_close, open, high, low, close, volume], ignore_invalid_timeframe=true)",
+        "[t2, e2, o2, h2, l2, c2, v2] = request.security_lower_tf(\"TWSE_DLY:2330\", \"2\", [time, time_close, open, high, low, close, volume], ignore_invalid_timeframe=true)",
+        "if barstate.islastconfirmedhistory",
+        "    log.info(\"TWSE0958META|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + syminfo.timezone + \"|\" + syminfo.currency)",
+        "if time >= 1795398300000 and time < 1795400100000",
+        "    if syminfo.tickerid == \"TWSE_DLY:2330\"",
+        "        log.info(\"TWSE0958CHART|\" + f(time) + \",\" + f(time_close) + \",\" + f(open) + \",\" + f(high) + \",\" + f(low) + \",\" + f(close) + \",\" + f(volume))",
+        "    if not na(t1)",
+        "        if array.size(t1) > 0",
+        "            for i = 0 to array.size(t1) - 1",
+        "                log.info(\"TWSE0958R1|\" + f(time) + \"|\" + f(array.get(t1, i)) + \",\" + f(array.get(e1, i)) + \",\" + f(array.get(o1, i)) + \",\" + f(array.get(h1, i)) + \",\" + f(array.get(l1, i)) + \",\" + f(array.get(c1, i)) + \",\" + f(array.get(v1, i)))",
+        "    if not na(t2)",
+        "        if array.size(t2) > 0",
+        "            for i = 0 to array.size(t2) - 1",
+        "                log.info(\"TWSE0958R2|\" + f(time) + \"|\" + f(array.get(t2, i)) + \",\" + f(array.get(e2, i)) + \",\" + f(array.get(o2, i)) + \",\" + f(array.get(h2, i)) + \",\" + f(array.get(l2, i)) + \",\" + f(array.get(c2, i)) + \",\" + f(array.get(v2, i)))",
+        "plot(close, \"anchor\", display=display.none)"
+      ],
+      "source_sha256": "85973a01845ea0b865f70672f396022483d1498830be0e3eb1d40d0352605d33"
+    },
+    "chart": {
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine TWSE native 0958 chart tape\", precision=10)",
+        "f(float a) => na(a) ? \"na\" : str.tostring(a, \"#.##########\")",
+        "if barstate.islastconfirmedhistory",
+        "    log.info(\"TWSE0958META|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + syminfo.timezone + \"|\" + syminfo.currency)",
+        "if time >= 1795398300000 and time < 1795400100000",
+        "    log.info(\"TWSE0958CHART|\" + f(time) + \",\" + f(time_close) + \",\" + f(open) + \",\" + f(high) + \",\" + f(low) + \",\" + f(close) + \",\" + f(volume))",
+        "plot(close, \"anchor\", display=display.none)"
+      ],
+      "source_sha256": "aaf0003481f907f543e48988c680bd76b6aad2d614514681524ebdf3270069a2"
+    }
+  },
+  "exchange": {
+    "file": "pine-binance-twse-0958-replay-20261123.json",
+    "sha256": "ca4e6046920315c8f89851e6cb1aaee8097232dc5d25d3e979b72c566a7d549e",
+    "source": "Binance Spot public market data REST API",
+    "minutes": 30
+  },
+  "captures": {
+    "cross": {
+      "file": "pine-tv-twse-2330-0958-20261123-cross.csv",
+      "sha256": "63cc7083ee8db983613f6ad4d5c27da90751fd9766b8a26ae028a72a226bba68",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "downloadedAt": "2026-11-23T15:27:28.369Z",
+      "rows": 43
+    },
+    "one": {
+      "file": "pine-tv-twse-2330-0958-20261123-1m.csv",
+      "sha256": "f217dd054f1a6b6f0953822c29377e7279b3834f4c0ca21a3f34ba33b0078357",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "downloadedAt": "2026-11-23T15:30:59.077Z",
+      "rows": 29
+    },
+    "two": {
+      "file": "pine-tv-twse-2330-0958-20261123-2m.csv",
+      "sha256": "5bb6e38862ceefc1685e6dcdfdb73257f8f7006d4d369785dc95b18959e3cacc",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "2",
+      "downloadedAt": "2026-11-23T15:31:07.954Z",
+      "rows": 15
+    }
+  },
+  "previous": {
+    "chart": {
+      "file": "pine-tv-intrabars-20261123-2m.csv",
+      "sha256": "9f4de8d56ac688b95b7a67be3ff794c55c4adbbf755b6c2dfd01e7a184f87a05"
+    },
+    "v5": {
+      "file": "pine-tv-intrabar-gaps-20261123-v5.csv",
+      "sha256": "ed7d47cd4db8bb0a7e667613a6ee4e2180612a765c4a45bd00a4ca9223fc3a9a"
+    },
+    "v6": {
+      "file": "pine-tv-intrabar-gaps-20261123-v6.csv",
+      "sha256": "ed7d47cd4db8bb0a7e667613a6ee4e2180612a765c4a45bd00a4ca9223fc3a9a"
+    }
+  }
+}

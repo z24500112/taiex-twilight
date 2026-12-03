@@ -1,0 +1,9 @@
+//@version=6
+library("TW_Calculation_Mode_Probe")
+export inChart() => runtime.calculation.mode == runtime.calculation.mode.chart
+export matches(simple string expected) => runtime.calculation.mode == expected
+plot(time_close, "bar_close_time")
+plot(volume, "volume_shares")
+plot(inChart() ? close : na, "Library chart close")
+plot(matches(runtime.calculation.mode.alert) ? close : na, "Library alert close")
+plot(matches(runtime.calculation.mode.chart) ? 1 : 0, "Library matches chart")

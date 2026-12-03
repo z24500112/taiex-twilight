@@ -1,0 +1,3658 @@
+{
+  "fixture": "pine-tv-taiwan-nested-merges-20261126.json",
+  "method": "nested-stock-bar-merge-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "b35d837bbab9ee2d74e753748a52c1ae9cbc127f3c0da6d6a42807cd24e7a7c4",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "markets": {
+    "TWSE_DLY:2330/1D": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f",
+      "rows": 454
+    },
+    "TWSE_DLY:2330/1W": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1W-v6.csv.gz",
+      "csv_sha256": "d622572389370a57f4817c4dd4d6cd0b894f54d13fd1c5391d437df507974584",
+      "rows": 96
+    },
+    "TWSE_DLY:00662/1D": {
+      "file": "pine-tv-taiwan-halts-20261124-00662-1D-v6.csv.gz",
+      "csv_sha256": "ba9d2d017ed07317e9bb7af72e0b9f25dafa0d6802134de9dfc5faa6b59b3aa6",
+      "rows": 450
+    },
+    "TWSE_DLY:00662/1W": {
+      "file": "pine-tv-taiwan-halts-20261124-00662-1W-v6.csv.gz",
+      "csv_sha256": "f4b8a8703b2a4ba8fd221437ba768cfe2b18a766ac79e0235021908205746088",
+      "rows": 96
+    }
+  },
+  "summary": {
+    "compared": 76032,
+    "missing": 24392,
+    "differences": 0,
+    "cases": 8,
+    "rows": 2376,
+    "inputBars": 1096
+  },
+  "cases": [
+    {
+      "id": "v1-auto",
+      "version": 1,
+      "mode": "auto",
+      "series": "early",
+      "source_sha256": "52241658c232d46c6c89bf084890dc78e770eaa88da62257cecc3a84d6b74b5e",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 4158,
+        "missing": 940,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v2-auto",
+      "version": 2,
+      "mode": "auto",
+      "series": "early",
+      "source_sha256": "ceeaffb4fd3975b86f40ea31caf49e1a41bce6020d97988e09ec87cca24fd386",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSS": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 4158,
+        "missing": 940,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v3-auto",
+      "version": 3,
+      "mode": "auto",
+      "series": "fixed",
+      "source_sha256": "6f5297702eb76a5983b8e44429b5dfeaed901f83059f563991cb2cd8dfbcce0a",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-auto",
+      "version": 4,
+      "mode": "auto",
+      "series": "fixed",
+      "source_sha256": "39d8ee6fe2080b4380073a231858aea2bba99f2c8aae2950cb373947aaadc6d0",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-auto",
+      "version": 5,
+      "mode": "auto",
+      "series": "fixed",
+      "source_sha256": "75785c2df5e2e9b16c1b25d606cd8db7e7917c61ce65c7fa10d922a5a71afd12",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-dynamic",
+      "version": 5,
+      "mode": "dynamic",
+      "series": "dynamic",
+      "source_sha256": "7de7c06034e1c2937482963530621a11a9fcd24ab4d635bed5e30fda92e3f0a9",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-auto",
+      "version": 6,
+      "mode": "auto",
+      "series": "dynamic",
+      "source_sha256": "fd380a16d64440388651eed7aa6cd78de5a1dc8ba00acd621681b6eaa5d96bdb",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-static",
+      "version": 6,
+      "mode": "static",
+      "series": "fixed",
+      "source_sha256": "566ef368da60b9eea1f2896b07705870c5e540c65eeb7f830a65280217a6174f",
+      "rows": 297,
+      "excludedTail": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "checks": {
+        "NMTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "NMVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "LSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "LSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "HDCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCDO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSCSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HDOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HSODC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSC": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSODO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        },
+        "HSOSO": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 234,
+          "firstValid": 1756688400000,
+          "lastValid": 1794877200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 11286,
+        "missing": 3752,
+        "differences": 0
+      }
+    }
+  ],
+  "passed": true
+}

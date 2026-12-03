@@ -1,0 +1,208 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "through": "2026-12-02",
+  "session": "regular",
+  "adjustment": "none",
+  "timezone": "Asia/Taipei",
+  "calcBarsCount": 10000,
+  "history": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.json",
+    "sha256": "f75c70c194464e2ccd894c8ecbc43ffe90b55969c7efb3eb60a25aa8efc2d3a9"
+  },
+  "sources": {
+    "HFE": {
+      "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.pine",
+      "sha256": "b019be7795e9e26e8cb05cfa07edc91deb728ba43787a4e9d5066b70d2cb41fc"
+    },
+    "HFY": {
+      "file": "pine-tv-taiwan-fh-source-calendar-20261203-year-end.pine",
+      "sha256": "79f7bb0e7e921fee00bee9becd7b4a3c28fa36ee2365a95ea5623051ad73d87d",
+      "editorFNV": "64919604"
+    },
+    "HFS": {
+      "file": "pine-tv-taiwan-fh-source-calendar-20261203-source-dates.pine",
+      "sha256": "401a8946164b788371b1f30d42ecd2378b6836b14950d50670adc7701728a247",
+      "editorFNV": "b67be922"
+    }
+  },
+  "fields": {
+    "TWSE:2317": [
+      "TOTAL_EQUITY",
+      "SHRHLDRS_EQUITY",
+      "COMMON_EQUITY_TOTAL",
+      "MINORITY_INTEREST",
+      "COMMON_STOCK_PAR",
+      "ADDITIONAL_PAID_IN_CAPITAL",
+      "PAID_IN_CAPITAL",
+      "RETAINED_EARNINGS",
+      "OTHER_COMMON_EQUITY",
+      "TREASURY_STOCK_COMMON",
+      "PREFERRED_STOCK_CARRYING_VALUE",
+      "LONG_TERM_DEBT",
+      "OTHER_LIABILITIES_TOTAL",
+      "DEFERRED_TAX_LIABILITIES",
+      "TOTAL_NON_CURRENT_LIABILITIES",
+      "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE",
+      "TOTAL_LIABILITIES",
+      "TOTAL_ASSETS",
+      "EQUITY_TO_ASSET",
+      "TOTAL_CURRENT_ASSETS",
+      "TOTAL_CURRENT_LIABILITIES",
+      "TOTAL_INVENTORY",
+      "CURRENT_RATIO",
+      "QUICK_RATIO"
+    ],
+    "TPEX:6488": [
+      "TOTAL_CURRENT_ASSETS",
+      "TOTAL_CURRENT_LIABILITIES",
+      "TOTAL_INVENTORY",
+      "TOTAL_ASSETS",
+      "TOTAL_EQUITY",
+      "MINORITY_INTEREST",
+      "CURRENT_RATIO",
+      "QUICK_RATIO",
+      "EQUITY_TO_ASSET"
+    ]
+  },
+  "captures": [
+    {
+      "tag": "HFE",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH equity accounts (5).csv",
+      "downloaded": "2026-12-02T17:44:08.833Z",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "rows": 6,
+      "first": 1120093200000,
+      "last": 1199062800000
+    },
+    {
+      "tag": "HFE",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH equity accounts (6).csv",
+      "downloaded": "2026-12-02T17:44:30.458Z",
+      "csv_sha256": "d6d2532e146300d2db37a5f6affc7d414a7675d40a893e8b3e3c8cb557989992",
+      "rows": 6,
+      "first": 1119834000000,
+      "last": 1199062800000
+    },
+    {
+      "tag": "HFE",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH equity accounts (7).csv",
+      "downloaded": "2026-12-02T17:44:36.966Z",
+      "csv_sha256": "0c547c4d4d357e038d9dcc5b2fa7e5ff3c830d107da499c672c577abbbaf8ac1",
+      "rows": 6,
+      "first": 1117587600000,
+      "last": 1196643600000
+    },
+    {
+      "tag": "HFY",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH year-end calendar.csv",
+      "downloaded": "2026-12-02T17:45:42.518Z",
+      "csv_sha256": "b9e9ab5f574a116c4e6e66f5651456b7611d6351935db9126afa4466a0fe2bcf",
+      "rows": 2,
+      "first": 1133398800000,
+      "last": 1136163600000
+    },
+    {
+      "tag": "HFY",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH year-end calendar (1).csv",
+      "downloaded": "2026-12-02T17:46:30.790Z",
+      "csv_sha256": "0475d8030f5a38437808df070b820e1a22337d5834798e2cb7f82a733f41569a",
+      "rows": 6,
+      "first": 1133744400000,
+      "last": 1136768400000
+    },
+    {
+      "tag": "HFY",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH year-end calendar (2).csv",
+      "downloaded": "2026-12-02T17:46:37.189Z",
+      "csv_sha256": "1bfb2de1769d321ae6211d456a97f19a1d7d6436f7cac3802053a1302b1ad06a",
+      "rows": 25,
+      "first": 1133398800000,
+      "last": 1137114000000
+    },
+    {
+      "tag": "HFY",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH year-end calendar (3).csv",
+      "downloaded": "2026-12-02T17:47:00.896Z",
+      "csv_sha256": "aa172f2bccaf1810003cd3d2f16edacd6a362cf252a6e58a70161dde158d5eb6",
+      "rows": 32,
+      "first": 1133398800000,
+      "last": 1137114000000
+    },
+    {
+      "tag": "HFS",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH source dates.csv",
+      "downloaded": "2026-12-02T17:47:40.495Z",
+      "csv_sha256": "bd8a1c7b7ae6c13fb8ced01eba6a480c978cbcf8157b90f6a712e415613d3f85",
+      "rows": 8,
+      "first": 1120179600000,
+      "last": 1420419600000
+    },
+    {
+      "tag": "HFS",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH source dates (1).csv",
+      "downloaded": "2026-12-02T17:48:44.239Z",
+      "csv_sha256": "9de00463a84e6eb9c3bdf121c5793d053e811517294c94d9bfd9959cd908cadd",
+      "rows": 8,
+      "first": 1120438800000,
+      "last": 1420419600000
+    },
+    {
+      "tag": "HFS",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH source dates (2).csv",
+      "downloaded": "2026-12-02T17:48:51.775Z",
+      "csv_sha256": "92342b7db40c6289b5a34fdf152befaab321ef2e045467f16cc7733dee409942",
+      "rows": 8,
+      "first": 1119834000000,
+      "last": 1420419600000
+    },
+    {
+      "tag": "HFS",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH source dates (3).csv",
+      "downloaded": "2026-12-02T17:49:34.724Z",
+      "csv_sha256": "d6d3a56edd6a58d20a69d09236807048a964aa385a40d84250277290701dc1e1",
+      "rows": 8,
+      "first": 1120179600000,
+      "last": 1420419600000
+    },
+    {
+      "tag": "HFS",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH source dates (4).csv",
+      "downloaded": "2026-12-02T17:49:42.599Z",
+      "csv_sha256": "9de00463a84e6eb9c3bdf121c5793d053e811517294c94d9bfd9959cd908cadd",
+      "rows": 8,
+      "first": 1120438800000,
+      "last": 1420419600000,
+      "identicalTo": 8
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-fh-source-calendar-20261203-logs.json.gz",
+    "sha256": "d794228d8a5114ea4b394578e34bae0b5b427068b930a8552e717862da9c0e4f"
+  }
+}

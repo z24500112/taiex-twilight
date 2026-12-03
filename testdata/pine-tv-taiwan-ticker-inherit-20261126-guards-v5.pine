@@ -1,0 +1,42 @@
+//@version=5
+indicator("Pine TW Ticker Inherited Symbol Resolution 5", overlay=true, dynamic_requests=true)
+n(x) => str.tostring(x, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+emitID(key, value) => log.info("TI~" + key + "~" + value)
+emit(key, id, tf) =>
+    [t, e, o, h, l, c, v, ctx] = request.security(id, tf, [time, time_close, open, high, low, close, volume, syminfo.tickerid], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+    log.info("TIR~" + n(time) + "~" + key + "~" + quote(t, e, o, h, l, c, v) + "~" + ctx)
+from = timestamp("Asia/Taipei", 2026, 11, 9, 0, 0)
+through = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+active = barstate.isconfirmed and time >= from and time < through
+anchor = timestamp("Asia/Taipei", 2026, 11, 24, 9, 0)
+baseID = "TWSE_DLY:2330"
+targetID = "TWSE_DLY:00662"
+rawBase = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.none)
+splitBase = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.splits)
+rawTarget = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.none)
+splitTarget = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.splits)
+haBare = ticker.heikinashi(baseID)
+haTarget = ticker.heikinashi(rawTarget)
+lbTarget = ticker.linebreak(rawTarget, 3)
+haToBare = ticker.inherit(haBare, targetID)
+haToRaw = ticker.inherit(haBare, rawTarget)
+haToHa = ticker.inherit(haBare, haTarget)
+haToLine = ticker.inherit(haBare, lbTarget)
+invalid = ticker.inherit(rawBase, splitTarget)
+safeDay = request.security(invalid, "1D", close, ignore_invalid_symbol=true)
+safeIntra = request.security_lower_tf(invalid, "1D", close, ignore_invalid_symbol=true)
+guard = (na(safeDay) ? "na" : n(safeDay)) + "," + (na(safeIntra) ? "na" : n(array.size(safeIntra)))
+if active
+    log.info("TIQ~" + quote(time, time_close, open, high, low, close, volume))
+if time == anchor and barstate.isconfirmed
+    emitID("haBare", haBare)
+    emitID("haTarget", haTarget)
+    emitID("lbTarget", lbTarget)
+    emitID("haToBare", haToBare)
+    emitID("haToRaw", haToRaw)
+    emitID("haToHa", haToHa)
+    emitID("haToLine", haToLine)
+    emitID("invalid", invalid)
+    emitID("guard", guard)
+plot(close, "Reference", display=display.none)

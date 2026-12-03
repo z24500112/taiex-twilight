@@ -1,0 +1,1524 @@
+{
+  "fixture": "pine-tv-taiwan-issuer-equity-20261128.json",
+  "fixture_sha256": "64115fe9bf8c02d633b14456dac728280afe287f3dc400e97daced79fdd3c4eb",
+  "site": {
+    "file": "pine-site-taiwan-issuer-equity-20261128.json.gz",
+    "sha256": "30f547e2970f06b113525151c1d35f258d615a1a19ce14a3daf6b81466a2fd99"
+  },
+  "through": "2026-11-27",
+  "cases": [
+    {
+      "version": 6,
+      "source_sha256": "6332e17cbe3186d767df310b86f56df469843a78f32e1c49b3fac7b9d4c03909",
+      "csv_sha256": "36131dcada5790bbb6f53b3e4b861325ddc0789fdb2d363468d939cd8162f9ed",
+      "rows": 300,
+      "status": "model",
+      "inputs": {
+        "Chart": {
+          "compared": 300,
+          "gaps": 0,
+          "mismatches": []
+        },
+        "HonHai": {
+          "compared": 300,
+          "gaps": 0,
+          "mismatches": []
+        },
+        "GWC": {
+          "compared": 300,
+          "gaps": 0,
+          "mismatches": []
+        },
+        "ETF": {
+          "compared": 300,
+          "gaps": 0,
+          "mismatches": [
+            {
+              "time": 1763686800000,
+              "sourceTime": 1763686800000,
+              "fields": {
+                "volume": {
+                  "native": 327691490,
+                  "site": 327691489
+                }
+              }
+            }
+          ]
+        },
+        "Weekly": {
+          "compared": 42,
+          "gaps": 258,
+          "mismatches": []
+        }
+      },
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2317",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:2317"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:0050",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:0050"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "outputs": {
+        "Chart end": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795757100000,
+            "site": 1795757100000
+          }
+        },
+        "Chart volume": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 39065491,
+            "site": 39065491
+          }
+        },
+        "Chart index": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 299,
+            "site": 299
+          }
+        },
+        "Chart total": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 25932400000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 25932400000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 25932400000,
+            "site": null
+          }
+        },
+        "Chart float": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 24199804491.2,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 24199804491.2,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 24199804491.2,
+            "site": null
+          }
+        },
+        "Chart employees": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "Chart holders": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 64891,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 64891,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 64891,
+            "site": null
+          }
+        },
+        "Chart capital": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 30081584000000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 30081584000000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 56532632000000,
+            "site": null
+          }
+        },
+        "HonHai start": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795741200000,
+            "site": 1795741200000
+          }
+        },
+        "HonHai end": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795757100000,
+            "site": 1795757100000
+          }
+        },
+        "HonHai open": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 217.5,
+            "site": 217.5
+          }
+        },
+        "HonHai high": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 222,
+            "site": 222
+          }
+        },
+        "HonHai low": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 216,
+            "site": 216
+          }
+        },
+        "HonHai close": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 219,
+            "site": 219
+          }
+        },
+        "HonHai volume": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 29131697,
+            "site": 29131697
+          }
+        },
+        "HonHai total": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 14074216922,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 14074216922,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 14074216922,
+            "site": null
+          }
+        },
+        "HonHai float": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 11991049852.723999,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 11991049852.723999,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 11991049852.723999,
+            "site": null
+          }
+        },
+        "HonHai employees": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "HonHai holders": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 725412,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 725412,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 725412,
+            "site": null
+          }
+        },
+        "HonHai capital": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 2793732059017,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 2793732059017,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 3082253505918,
+            "site": null
+          }
+        },
+        "GWC start": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795741200000,
+            "site": 1795741200000
+          }
+        },
+        "GWC end": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795757100000,
+            "site": 1795757100000
+          }
+        },
+        "GWC open": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 517,
+            "site": 517
+          }
+        },
+        "GWC high": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 526,
+            "site": 526
+          }
+        },
+        "GWC low": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 505,
+            "site": 505
+          }
+        },
+        "GWC close": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 511,
+            "site": 511
+          }
+        },
+        "GWC volume": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 5182815,
+            "site": 5182815
+          }
+        },
+        "GWC total": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 528114000.00000006,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 528114000.00000006,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 528114000.00000006,
+            "site": null
+          }
+        },
+        "GWC float": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 278784515.11800003,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 278784515.11800003,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 278784515.11800003,
+            "site": null
+          }
+        },
+        "GWC employees": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "GWC holders": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 38244,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 38244,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 38244,
+            "site": null
+          }
+        },
+        "GWC capital": {
+          "all": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 188008584000.00003,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 300,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1756774800000,
+              "expected": 188008584000.00003,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 269866254000.00003,
+            "site": null
+          }
+        },
+        "ETF start": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795741200000,
+            "site": 1795741200000
+          }
+        },
+        "ETF end": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795757100000,
+            "site": 1795757100000
+          }
+        },
+        "ETF open": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 92.8,
+            "site": 92.8
+          }
+        },
+        "ETF high": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 93,
+            "site": 93
+          }
+        },
+        "ETF low": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 91.6,
+            "site": 91.6
+          }
+        },
+        "ETF close": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 92.4,
+            "site": 92.4
+          }
+        },
+        "ETF volume": {
+          "all": {
+            "compared": 300,
+            "differences": 1,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 1,
+            "first": {
+              "time": 1763686800000,
+              "expected": 327691490,
+              "actual": 327691489,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 111385656,
+            "site": 111385656
+          }
+        },
+        "ETF total": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "ETF float": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "ETF employees": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "ETF holders": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "ETF capital": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "Weekly start": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795395600000,
+            "site": 1795395600000
+          }
+        },
+        "Weekly end": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1795757100000,
+            "site": 1795757100000
+          }
+        },
+        "Weekly open": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1990,
+            "site": 1990
+          }
+        },
+        "Weekly high": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 2230,
+            "site": 2230
+          }
+        },
+        "Weekly low": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 1970,
+            "site": 1970
+          }
+        },
+        "Weekly close": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 2180,
+            "site": 2180
+          }
+        },
+        "Weekly volume": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0
+          },
+          "closing": {
+            "native": 247952600,
+            "site": 247952600
+          }
+        },
+        "Weekly total": {
+          "all": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 25932400000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 25932400000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 25932400000,
+            "site": null
+          }
+        },
+        "Weekly float": {
+          "all": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 24199804491.2,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 24199804491.2,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 24199804491.2,
+            "site": null
+          }
+        },
+        "Weekly employees": {
+          "all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "closing": {
+            "native": null,
+            "site": null
+          }
+        },
+        "Weekly holders": {
+          "all": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 64891,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 64891,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 64891,
+            "site": null
+          }
+        },
+        "Weekly capital": {
+          "all": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 46159672000000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "sameCandles": {
+            "compared": 300,
+            "differences": 42,
+            "missing": 258,
+            "firstValid": 1770339600000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "first": {
+              "time": 1770339600000,
+              "expected": 46159672000000,
+              "actual": null,
+              "present": true
+            }
+          },
+          "closing": {
+            "native": 56532632000000,
+            "site": null
+          }
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "complete": false
+}

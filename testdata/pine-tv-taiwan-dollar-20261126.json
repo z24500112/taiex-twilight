@@ -1,0 +1,414 @@
+{
+  "source": "TradingView Pine Editor and Download chart data in the ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "observed_on": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "cutoff": "2026-11-24",
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "programs": [
+    {
+      "id": "quote-v4",
+      "version": 4,
+      "kind": "quote",
+      "columns": [
+        "TQ4_domestic",
+        "TQ4_foreign",
+        "TQ4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v4.pine",
+        "sha256": "d29255dd7c5e2500796c6800e6bb3d0f55a879fd0cbc3603c252c2262b46e65c",
+        "editor_fingerprint": "1686ae01"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (43).csv",
+        "csv_sha256": "d0269157d3c00588b537b3393bc990fcae4d613ea74f0d643974dd81912b4aff",
+        "packed_sha256": "4884f1398742644c5d4cc49fb5a5c0d4354ec606621118da6ebb65956a8354b4",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "quote-v5",
+      "version": 5,
+      "kind": "quote",
+      "columns": [
+        "TQ5_domestic",
+        "TQ5_foreign",
+        "TQ5_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v5.pine",
+        "sha256": "c83b033f3d84accd48de8140ed7143baa2a541aba81b7a11d7b0090057743798",
+        "editor_fingerprint": "336a2c68"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v5.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (44).csv",
+        "csv_sha256": "c13be8c04ceffd89ab2d8f17d928253d7846493e5940d261bc3712aac0ca7f2a",
+        "packed_sha256": "6711c15e7002d4ebbfb1d6966e78a412975672eb8d51aa1a45fdac1c368d82da",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "constant-v6",
+      "version": 6,
+      "kind": "constant",
+      "columns": [
+        "TWD",
+        "TD6_double",
+        "TD6_single",
+        "TD6_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v6.pine",
+        "sha256": "d06054f1252281b26f14d8992df876cad3f40ff9afaaadd117c6afb4bf2bbc9e",
+        "editor_fingerprint": "90c4a9e4"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v6.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (42).csv",
+        "csv_sha256": "8d1f5c9df96be747237fd5d4ea474277d38b138d87a8348b951e65a727716cb5",
+        "packed_sha256": "43a067cfbd866778fed1890ffa192cf03db82f488887eb37925c8e447099d7d2",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "quote-v6",
+      "version": 6,
+      "kind": "quote",
+      "columns": [
+        "TQ6_domestic",
+        "TQ6_foreign",
+        "TQ6_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v6.pine",
+        "sha256": "340c86fcdaa3c49ced88149c1f07cc0e5f6ba40828a14a43f775ace7499465e6",
+        "editor_fingerprint": "38e9084b"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v6.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (45).csv",
+        "csv_sha256": "74e9ed363fe58f63ac00cd95d6be731e6876b4b51d4eb8e57edd17f386a2c06d",
+        "packed_sha256": "5aa85dd56e3134cdcd84674d38539b1aee2162f6c0f03b830f1a757cf9452d20",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "constant-v1",
+      "version": 1,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v1.pine",
+        "sha256": "4a230dc0e5a211e5e328083d913a9670a54c8da98f509f5b426331c0aae0e112",
+        "editor_fingerprint": "220532a7"
+      },
+      "phase": "compile",
+      "message": "Error: Undeclared identifier `currency.TWD`;",
+      "native_readings": 2
+    },
+    {
+      "id": "quote-v1",
+      "version": 1,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v1.pine",
+        "sha256": "957744631e120da505f3a602e98b85276a5e2b57460667c2849cb3e2c9e53685",
+        "editor_fingerprint": "b16ddb0c"
+      },
+      "phase": "compile",
+      "message": "Error: Undeclared identifier `syminfo.currency`;",
+      "native_readings": 2
+    },
+    {
+      "id": "constant-v2",
+      "version": 2,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v2.pine",
+        "sha256": "9ed03b3dba754ca9636287c1477a20ac729a959295c2183016d39dc427b8eb16",
+        "editor_fingerprint": "d2bba4d8"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `currency.TWD`;",
+      "native_readings": 2
+    },
+    {
+      "id": "quote-v2",
+      "version": 2,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v2.pine",
+        "sha256": "f3cd77cfd7a796abf3bdbddba81da16290bf179b11ed2ac8ef1b7c2189b1e60e",
+        "editor_fingerprint": "9741c317"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `syminfo.currency`;",
+      "native_readings": 2
+    },
+    {
+      "id": "constant-v3",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v3.pine",
+        "sha256": "944e80b14e723aa10d72a4fb8b92c1756ef112a34ca920a2a80b3611907e6926",
+        "editor_fingerprint": "41410469"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `currency.TWD`;",
+      "native_readings": 2
+    },
+    {
+      "id": "quote-v3",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-quote-v3.pine",
+        "sha256": "6d8e7329015e86f45b45f4d4077e5e4bfd5703eb4f06de2d919ba88ab09a63f2",
+        "editor_fingerprint": "ede04c8e"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `syminfo.currency`;",
+      "native_readings": 2
+    },
+    {
+      "id": "constant-v4",
+      "version": 4,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v4.pine",
+        "sha256": "f8e80cebf384cf90f8a900fef9ca6b5caaa217f7fd37f5515fd7d71a57a09f0e",
+        "editor_fingerprint": "dce41f02"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency.TWD';",
+      "native_readings": 2
+    },
+    {
+      "id": "constant-v5",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-constant-v5.pine",
+        "sha256": "99a8d1a81418b7f980cb34e99bfd39402bab772417eafbb08444cd15871bb870",
+        "editor_fingerprint": "9de2df2b"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 2
+    },
+    {
+      "id": "single-currency-TWD-v1",
+      "version": 1,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-TWD-v1.pine",
+        "sha256": "de0edfd23e1d74ac03255788571079cd97b12624a60b8357365ccd762760bae6",
+        "editor_fingerprint": "af07c193"
+      },
+      "phase": "compile",
+      "message": "Error: Undeclared identifier `currency.TWD`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-currency-TWD-v2",
+      "version": 2,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-TWD-v2.pine",
+        "sha256": "d481bafd5dfceb1e58ecbe593609725316fcbb91e35bdba4bf3b02681d2a3452",
+        "editor_fingerprint": "f186d379"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `currency.TWD`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-currency-TWD-v3",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-TWD-v3.pine",
+        "sha256": "e418e33bed774ec14ae8c5db01cc8035cca216c80f85f2abf10a94e4df168e88",
+        "editor_fingerprint": "9d29ea13"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `currency.TWD`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-currency-TWD-v4",
+      "version": 4,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-TWD-v4.pine",
+        "sha256": "8dc9e5ed612e9a0db13cbe42f288bd9b3f876899af3fc56ebb0c561e6248c7b3",
+        "editor_fingerprint": "875ca9f5"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency.TWD'",
+      "native_readings": 1
+    },
+    {
+      "id": "single-currency-TWD-v5",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-TWD-v5.pine",
+        "sha256": "d21d465b774752ca55f44608b18fc8240b80db85d6a2a7004e09937f206da7e2",
+        "editor_fingerprint": "8905384b"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "single-syminfo-currency-v1",
+      "version": 1,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-syminfo-currency-v1.pine",
+        "sha256": "6e2fbff68a886a3b0c9807432daa6da4ebfe926e63e97a6e9786c29a6f4b5e01",
+        "editor_fingerprint": "039ad035"
+      },
+      "phase": "compile",
+      "message": "Error: Undeclared identifier `syminfo.currency`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-syminfo-currency-v2",
+      "version": 2,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-syminfo-currency-v2.pine",
+        "sha256": "b7aabc365304b191da48f53b77646c8cbb223206330a5e5106a52243bea93438",
+        "editor_fingerprint": "141d61bf"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `syminfo.currency`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-syminfo-currency-v3",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-syminfo-currency-v3.pine",
+        "sha256": "6dcd04ea085e63b4a7ec361bf4e6ae6398237513fc79940af77f51e7d63cb7f2",
+        "editor_fingerprint": "31d700b5"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `syminfo.currency`",
+      "native_readings": 1
+    },
+    {
+      "id": "single-currency-CNY-v5",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-single-currency-CNY-v5.pine",
+        "sha256": "6356d0d3c210456b143c97d50e5251324cf56d25263191cc2632148552dfaf33",
+        "editor_fingerprint": "72c641b6"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "known-TWD-first",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-known-TWD-first.pine",
+        "sha256": "b1b502a0ebdf473fb4efdbb01f804bf3b8e71feab91b8860ee027e827af75278",
+        "editor_fingerprint": "f4b46e99"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "known-TWD-last",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-known-TWD-last.pine",
+        "sha256": "5653699138ee9b9ec1bfa5808fdf90333a185289585d96123eed48da68057513",
+        "editor_fingerprint": "8b0ccfed"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "known-CNY-first",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-known-CNY-first.pine",
+        "sha256": "37a7e15abcfe6a4abd2be55c6291c39f15567008a7f80d3a88f62fa995491604",
+        "editor_fingerprint": "ce9408e0"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "known-CNY-last",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-known-CNY-last.pine",
+        "sha256": "e724379075e83a6f0ae61472943cd468b3094250f4898e58e3be29f6849a1c17",
+        "editor_fingerprint": "dc542bb8"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    },
+    {
+      "id": "prior-cny-v5",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-dollar-20261126-prior-cny-v5.pine",
+        "sha256": "0989a95570210229ec1813792bc8cbe4cad52cc32d83ca8f27108a95e55d94cd",
+        "editor_fingerprint": "177e086e"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier 'currency'",
+      "native_readings": 1
+    }
+  ],
+  "priorDiagnostic": {
+    "fixture": "pine-tv-btcusdt-fx-20261124.json",
+    "sha256": "cf7bfbab07df9832193ceab16e833358867db5658a9895528b397e5d57cb7329",
+    "id": "constants5-cny",
+    "source_sha256": "0989a95570210229ec1813792bc8cbe4cad52cc32d83ca8f27108a95e55d94cd",
+    "message": "Undeclared identifier 'currency.CNY'",
+    "chart": "BINANCE:BTCUSDT",
+    "observedDifference": "Identical source, different chart and capture date. The cause of the different diagnostic wording is unverified."
+  },
+  "clock": {
+    "source": {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.pine",
+      "sha256": "fedfedc13bc75892d0664b0161ea2a827e2b043e3c3aecb5a4648caf0c053293",
+      "editor_fingerprint": "b5642230"
+    },
+    "columns": [
+      "CLOSE_TIME",
+      "CC_CLOCK_VOLUME"
+    ],
+    "output": {
+      "file": "pine-tv-taiwan-dollar-20261126-clock.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1D (46).csv",
+      "csv_sha256": "c14b394937170f873435cb29e86ea526022bb81c6f693d40b27087eb1c5cad6c",
+      "packed_sha256": "e5d4f2e490f2a3ee05b59e20749474c66678dcd166ca698415a37d526c17d143",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    }
+  }
+}

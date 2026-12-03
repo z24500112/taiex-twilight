@@ -1,0 +1,1889 @@
+{
+  "manifest": "pine-tv-taiwan-exchange-volume-20261127.json",
+  "manifest_sha256": "81322e6bb381a2a0375721ca4befa86c88901c5d3426fe5848a620a7f4fcf1a0",
+  "cases": [
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-nested-repeat-2330.csv.gz",
+      "chart": "TWSE_DLY:2330",
+      "source_sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21",
+      "site": {
+        "rows": 300,
+        "checks": {
+          "Chart ticker": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Requested ticker": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Main ticker inside request": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Nested main close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Nested local close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Chart end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Chart shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "last": {
+          "Chart ticker": {
+            "site": 2330,
+            "native": 2330
+          },
+          "Requested ticker": {
+            "site": 6488,
+            "native": 6488
+          },
+          "Main ticker inside request": {
+            "site": 2330,
+            "native": 2330
+          },
+          "Nested main close": {
+            "site": 2180,
+            "native": 2180
+          },
+          "Nested local close": {
+            "site": 511,
+            "native": 511
+          },
+          "Peer open": {
+            "site": 517,
+            "native": 517
+          },
+          "Peer high": {
+            "site": 526,
+            "native": 526
+          },
+          "Peer low": {
+            "site": 505,
+            "native": 505
+          },
+          "Peer close": {
+            "site": 511,
+            "native": 511
+          },
+          "Peer shares": {
+            "site": 5182815,
+            "native": 5182815
+          },
+          "Peer start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "Peer end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "Chart end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "Chart shares": {
+            "site": 39065491,
+            "native": 39065491
+          }
+        },
+        "reads": [
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "repeatedNativeIdentical": true
+    },
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-nested-repeat-6488.csv.gz",
+      "chart": "TPEX:6488",
+      "source_sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21",
+      "site": {
+        "rows": 300,
+        "checks": {
+          "Chart ticker": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Requested ticker": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Main ticker inside request": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Nested main close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Nested local close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Peer end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Chart end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Chart shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "last": {
+          "Chart ticker": {
+            "site": 6488,
+            "native": 6488
+          },
+          "Requested ticker": {
+            "site": 2330,
+            "native": 2330
+          },
+          "Main ticker inside request": {
+            "site": 6488,
+            "native": 6488
+          },
+          "Nested main close": {
+            "site": 511,
+            "native": 511
+          },
+          "Nested local close": {
+            "site": 2180,
+            "native": 2180
+          },
+          "Peer open": {
+            "site": 2145,
+            "native": 2145
+          },
+          "Peer high": {
+            "site": 2180,
+            "native": 2180
+          },
+          "Peer low": {
+            "site": 2135,
+            "native": 2135
+          },
+          "Peer close": {
+            "site": 2180,
+            "native": 2180
+          },
+          "Peer shares": {
+            "site": 39065491,
+            "native": 39065491
+          },
+          "Peer start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "Peer end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "Chart end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "Chart shares": {
+            "site": 5182815,
+            "native": 5182815
+          }
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      },
+      "repeatedNativeIdentical": true
+    },
+    {
+      "file": "pine-tv-taiwan-exchange-volume-20261127-eight-stocks.csv.gz",
+      "chart": "TWSE_DLY:2330",
+      "source_sha256": "f3b48a882bd4aa6881974d62214d25d63b5e8aeda26a4e22fa4def9789ca7260",
+      "site": {
+        "rows": 300,
+        "checks": {
+          "2330 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 16800,
+          "missing": 0,
+          "differences": 0
+        },
+        "last": {
+          "2330 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2330 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2330 open": {
+            "site": 2145,
+            "native": 2145
+          },
+          "2330 high": {
+            "site": 2180,
+            "native": 2180
+          },
+          "2330 low": {
+            "site": 2135,
+            "native": 2135
+          },
+          "2330 close": {
+            "site": 2180,
+            "native": 2180
+          },
+          "2330 shares": {
+            "site": 39065491,
+            "native": 39065491
+          },
+          "2317 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2317 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2317 open": {
+            "site": 217.5,
+            "native": 217.5
+          },
+          "2317 high": {
+            "site": 222,
+            "native": 222
+          },
+          "2317 low": {
+            "site": 216,
+            "native": 216
+          },
+          "2317 close": {
+            "site": 219,
+            "native": 219
+          },
+          "2317 shares": {
+            "site": 29131697,
+            "native": 29131697
+          },
+          "2059 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2059 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2059 open": {
+            "site": 7250,
+            "native": 7250
+          },
+          "2059 high": {
+            "site": 7385,
+            "native": 7385
+          },
+          "2059 low": {
+            "site": 6940,
+            "native": 6940
+          },
+          "2059 close": {
+            "site": 7025,
+            "native": 7025
+          },
+          "2059 shares": {
+            "site": 992089,
+            "native": 992089
+          },
+          "6488 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6488 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6488 open": {
+            "site": 517,
+            "native": 517
+          },
+          "6488 high": {
+            "site": 526,
+            "native": 526
+          },
+          "6488 low": {
+            "site": 505,
+            "native": 505
+          },
+          "6488 close": {
+            "site": 511,
+            "native": 511
+          },
+          "6488 shares": {
+            "site": 5182815,
+            "native": 5182815
+          },
+          "5274 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "5274 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "5274 open": {
+            "site": 9485,
+            "native": 9485
+          },
+          "5274 high": {
+            "site": 9700,
+            "native": 9700
+          },
+          "5274 low": {
+            "site": 9115,
+            "native": 9115
+          },
+          "5274 close": {
+            "site": 9600,
+            "native": 9600
+          },
+          "5274 shares": {
+            "site": 445742,
+            "native": 445742
+          },
+          "5347 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "5347 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "5347 open": {
+            "site": 119.5,
+            "native": 119.5
+          },
+          "5347 high": {
+            "site": 122,
+            "native": 122
+          },
+          "5347 low": {
+            "site": 118.5,
+            "native": 118.5
+          },
+          "5347 close": {
+            "site": 121.5,
+            "native": 121.5
+          },
+          "5347 shares": {
+            "site": 12883636,
+            "native": 12883636
+          },
+          "6223 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6223 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6223 open": {
+            "site": 4105,
+            "native": 4105
+          },
+          "6223 high": {
+            "site": 4230,
+            "native": 4230
+          },
+          "6223 low": {
+            "site": 3905,
+            "native": 3905
+          },
+          "6223 close": {
+            "site": 3930,
+            "native": 3930
+          },
+          "6223 shares": {
+            "site": 710465,
+            "native": 710465
+          },
+          "6664 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6664 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6664 open": {
+            "site": 251.5,
+            "native": 251.5
+          },
+          "6664 high": {
+            "site": 262.5,
+            "native": 262.5
+          },
+          "6664 low": {
+            "site": 249.5,
+            "native": 249.5
+          },
+          "6664 close": {
+            "site": 257.5,
+            "native": 257.5
+          },
+          "6664 shares": {
+            "site": 320803,
+            "native": 320803
+          }
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE:2317",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2317"
+          ],
+          [
+            "bars",
+            "TWSE:2059",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2059"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ],
+          [
+            "bars",
+            "TPEX:5274",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5274"
+          ],
+          [
+            "bars",
+            "TPEX:5347",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5347"
+          ],
+          [
+            "bars",
+            "TPEX:6223",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6223"
+          ],
+          [
+            "bars",
+            "TPEX:6664",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6664"
+          ]
+        ]
+      },
+      "beforeAdjustment": {
+        "rows": 300,
+        "checks": {
+          "2330 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2330 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2317 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "2059 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6488 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5274 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 202,
+            "firstValid": 1756774800000,
+            "examples": [
+              {
+                "time": 1756774800000,
+                "expected": 4568.17725,
+                "actual": 5025,
+                "present": true
+              },
+              {
+                "time": 1756861200000,
+                "expected": 4486.35915,
+                "actual": 4935,
+                "present": true
+              },
+              {
+                "time": 1756947600000,
+                "expected": 4554.5409,
+                "actual": 5010,
+                "present": true
+              },
+              {
+                "time": 1757034000000,
+                "expected": 4590.9045,
+                "actual": 5050,
+                "present": true
+              },
+              {
+                "time": 1757293200000,
+                "expected": 4522.72275,
+                "actual": 4975,
+                "present": true
+              },
+              {
+                "time": 1757379600000,
+                "expected": 4495.45005,
+                "actual": 4945,
+                "present": true
+              }
+            ]
+          },
+          "5274 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 202,
+            "firstValid": 1756774800000,
+            "examples": [
+              {
+                "time": 1756774800000,
+                "expected": 4577.26815,
+                "actual": 5035,
+                "present": true
+              },
+              {
+                "time": 1756861200000,
+                "expected": 4549.99545,
+                "actual": 5005,
+                "present": true
+              },
+              {
+                "time": 1756947600000,
+                "expected": 4622.72265,
+                "actual": 5085,
+                "present": true
+              },
+              {
+                "time": 1757034000000,
+                "expected": 4618.1772,
+                "actual": 5080,
+                "present": true
+              },
+              {
+                "time": 1757293200000,
+                "expected": 4545.45,
+                "actual": 5000,
+                "present": true
+              },
+              {
+                "time": 1757379600000,
+                "expected": 4495.45005,
+                "actual": 4945,
+                "present": true
+              }
+            ]
+          },
+          "5274 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 202,
+            "firstValid": 1756774800000,
+            "examples": [
+              {
+                "time": 1756774800000,
+                "expected": 4395.45015,
+                "actual": 4835,
+                "present": true
+              },
+              {
+                "time": 1756861200000,
+                "expected": 4463.6319,
+                "actual": 4910,
+                "present": true
+              },
+              {
+                "time": 1756947600000,
+                "expected": 4454.541,
+                "actual": 4900,
+                "present": true
+              },
+              {
+                "time": 1757034000000,
+                "expected": 4463.6319,
+                "actual": 4910,
+                "present": true
+              },
+              {
+                "time": 1757293200000,
+                "expected": 4399.9956,
+                "actual": 4840,
+                "present": true
+              },
+              {
+                "time": 1757379600000,
+                "expected": 4390.9047,
+                "actual": 4830,
+                "present": true
+              }
+            ]
+          },
+          "5274 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 202,
+            "firstValid": 1756774800000,
+            "examples": [
+              {
+                "time": 1756774800000,
+                "expected": 4395.45015,
+                "actual": 4835,
+                "present": true
+              },
+              {
+                "time": 1756861200000,
+                "expected": 4513.63185,
+                "actual": 4965,
+                "present": true
+              },
+              {
+                "time": 1756947600000,
+                "expected": 4486.35915,
+                "actual": 4935,
+                "present": true
+              },
+              {
+                "time": 1757034000000,
+                "expected": 4481.8137,
+                "actual": 4930,
+                "present": true
+              },
+              {
+                "time": 1757293200000,
+                "expected": 4418.1774,
+                "actual": 4860,
+                "present": true
+              },
+              {
+                "time": 1757379600000,
+                "expected": 4390.9047,
+                "actual": 4830,
+                "present": true
+              }
+            ]
+          },
+          "5274 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 202,
+            "firstValid": 1756774800000,
+            "examples": [
+              {
+                "time": 1756774800000,
+                "expected": 390066.99006699,
+                "actual": 354606,
+                "present": true
+              },
+              {
+                "time": 1756861200000,
+                "expected": 299988.999989,
+                "actual": 272717,
+                "present": true
+              },
+              {
+                "time": 1756947600000,
+                "expected": 224236.32423632,
+                "actual": 203851,
+                "present": true
+              },
+              {
+                "time": 1757034000000,
+                "expected": 242446.84244684,
+                "actual": 220406,
+                "present": true
+              },
+              {
+                "time": 1757293200000,
+                "expected": 230779.13077913,
+                "actual": 209799,
+                "present": true
+              },
+              {
+                "time": 1757379600000,
+                "expected": 279431.07943108,
+                "actual": 254028,
+                "present": true
+              }
+            ]
+          },
+          "5347 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "5347 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6223 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 end": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "6664 shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 16800,
+          "missing": 0,
+          "differences": 1010
+        },
+        "last": {
+          "2330 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2330 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2330 open": {
+            "site": 2145,
+            "native": 2145
+          },
+          "2330 high": {
+            "site": 2180,
+            "native": 2180
+          },
+          "2330 low": {
+            "site": 2135,
+            "native": 2135
+          },
+          "2330 close": {
+            "site": 2180,
+            "native": 2180
+          },
+          "2330 shares": {
+            "site": 39065491,
+            "native": 39065491
+          },
+          "2317 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2317 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2317 open": {
+            "site": 217.5,
+            "native": 217.5
+          },
+          "2317 high": {
+            "site": 222,
+            "native": 222
+          },
+          "2317 low": {
+            "site": 216,
+            "native": 216
+          },
+          "2317 close": {
+            "site": 219,
+            "native": 219
+          },
+          "2317 shares": {
+            "site": 29131697,
+            "native": 29131697
+          },
+          "2059 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "2059 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "2059 open": {
+            "site": 7250,
+            "native": 7250
+          },
+          "2059 high": {
+            "site": 7385,
+            "native": 7385
+          },
+          "2059 low": {
+            "site": 6940,
+            "native": 6940
+          },
+          "2059 close": {
+            "site": 7025,
+            "native": 7025
+          },
+          "2059 shares": {
+            "site": 992089,
+            "native": 992089
+          },
+          "6488 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6488 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6488 open": {
+            "site": 517,
+            "native": 517
+          },
+          "6488 high": {
+            "site": 526,
+            "native": 526
+          },
+          "6488 low": {
+            "site": 505,
+            "native": 505
+          },
+          "6488 close": {
+            "site": 511,
+            "native": 511
+          },
+          "6488 shares": {
+            "site": 5182815,
+            "native": 5182815
+          },
+          "5274 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "5274 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "5274 open": {
+            "site": 9485,
+            "native": 9485
+          },
+          "5274 high": {
+            "site": 9700,
+            "native": 9700
+          },
+          "5274 low": {
+            "site": 9115,
+            "native": 9115
+          },
+          "5274 close": {
+            "site": 9600,
+            "native": 9600
+          },
+          "5274 shares": {
+            "site": 445742,
+            "native": 445742
+          },
+          "5347 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "5347 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "5347 open": {
+            "site": 119.5,
+            "native": 119.5
+          },
+          "5347 high": {
+            "site": 122,
+            "native": 122
+          },
+          "5347 low": {
+            "site": 118.5,
+            "native": 118.5
+          },
+          "5347 close": {
+            "site": 121.5,
+            "native": 121.5
+          },
+          "5347 shares": {
+            "site": 12883636,
+            "native": 12883636
+          },
+          "6223 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6223 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6223 open": {
+            "site": 4105,
+            "native": 4105
+          },
+          "6223 high": {
+            "site": 4230,
+            "native": 4230
+          },
+          "6223 low": {
+            "site": 3905,
+            "native": 3905
+          },
+          "6223 close": {
+            "site": 3930,
+            "native": 3930
+          },
+          "6223 shares": {
+            "site": 710465,
+            "native": 710465
+          },
+          "6664 start": {
+            "site": 1795741200,
+            "native": 1795741200
+          },
+          "6664 end": {
+            "site": 1795757100,
+            "native": 1795757100
+          },
+          "6664 open": {
+            "site": 251.5,
+            "native": 251.5
+          },
+          "6664 high": {
+            "site": 262.5,
+            "native": 262.5
+          },
+          "6664 low": {
+            "site": 249.5,
+            "native": 249.5
+          },
+          "6664 close": {
+            "site": 257.5,
+            "native": 257.5
+          },
+          "6664 shares": {
+            "site": 320803,
+            "native": 320803
+          }
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE:2317",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2317"
+          ],
+          [
+            "bars",
+            "TWSE:2059",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2059"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ],
+          [
+            "bars",
+            "TPEX:5274",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5274"
+          ],
+          [
+            "bars",
+            "TPEX:5347",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5347"
+          ],
+          [
+            "bars",
+            "TPEX:6223",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6223"
+          ],
+          [
+            "bars",
+            "TPEX:6664",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6664"
+          ]
+        ]
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "splits": {
+    "rows": 300,
+    "checks": {
+      "5274 numerator event": {
+        "compared": 300,
+        "missing": 299,
+        "differences": 0,
+        "firstValid": 1783472400000
+      },
+      "5274 denominator event": {
+        "compared": 300,
+        "missing": 299,
+        "differences": 0,
+        "firstValid": 1783472400000
+      },
+      "5274 last numerator": {
+        "compared": 300,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1756774800000
+      },
+      "5274 last denominator": {
+        "compared": 300,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1756774800000
+      },
+      "5274 last event time": {
+        "compared": 300,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1756774800000
+      }
+    },
+    "totals": {
+      "compared": 1500,
+      "missing": 598,
+      "differences": 0
+    },
+    "last": {
+      "5274 numerator event": {
+        "site": null,
+        "native": null
+      },
+      "5274 denominator event": {
+        "site": null,
+        "native": null
+      },
+      "5274 last numerator": {
+        "site": 11,
+        "native": 11
+      },
+      "5274 last denominator": {
+        "site": 10,
+        "native": 10
+      },
+      "5274 last event time": {
+        "site": 1783472400,
+        "native": 1783472400
+      }
+    },
+    "reads": [
+      [
+        "events",
+        "splits",
+        "TPEX:5274"
+      ],
+      [
+        "events",
+        "splits",
+        "TPEX:5274"
+      ]
+    ]
+  },
+  "passed": true
+}

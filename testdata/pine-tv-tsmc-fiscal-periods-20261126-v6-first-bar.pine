@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine Taiwan Fiscal First Bar 6", precision=10, calc_bars_count=85)
+plot(request.financial("TWSE_DLY:2330", "TOTAL_REVENUE", "TTM", gaps=barmerge.gaps_on), "FFB_rev_on")
+plot(request.financial("TWSE_DLY:2330", "TOTAL_REVENUE", "TTM", gaps=barmerge.gaps_off), "FFB_rev_off")
+plot(request.financial("TWSE_DLY:2330", "PRETAX_INCOME", "FY", gaps=barmerge.gaps_on), "FFB_pretax_on")
+plot(request.financial("TWSE_DLY:2330", "PRETAX_INCOME", "FY", gaps=barmerge.gaps_off), "FFB_pretax_off")
+plot(bar_index, "FFB_index")
+plot(barstate.isfirst ? 1 : 0, "FFB_first")
+plot(time_close, "FFB_close_time")

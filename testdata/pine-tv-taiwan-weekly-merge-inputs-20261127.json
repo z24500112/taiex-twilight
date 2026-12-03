@@ -1,0 +1,263 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "peer": "TWSE_DLY:00981A",
+  "captured": "2026-11-27",
+  "siteCutoff": "2026-11-26",
+  "chartType": "Candles",
+  "adjustForDividends": false,
+  "siteInputs": {
+    "file": "pine-tv-taiwan-etf-volume-20261127.json",
+    "sha256": "3271fae0786ed6c1672bbf5d960156823a25a84ad83e95de26efc5646abe99da"
+  },
+  "captures": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3.pine",
+      "source_sha256": "52a0d62d6f9b65c559c82b67da5026005b0aae562ebc5a87eff1639cfaa0f5d7",
+      "default": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (401).csv",
+        "csv_sha256": "c7e965abfe9ae2e29dc97d9a1bc38a4c39564bc025c28454d642bdbdc3f5e50d",
+        "packed_sha256": "6e1a81d80818a784191b33ae2e914eac79edf48a2f19d321780aed250c36cea1",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Plot",
+          "gaps_off",
+          "gaps_on",
+          "lookahead_off",
+          "lookahead_on",
+          "Shares",
+          "stamp_off_off",
+          "price_off_off",
+          "stamp_off_on",
+          "price_off_on",
+          "stamp_on_off",
+          "price_on_off",
+          "stamp_on_on",
+          "price_on_on",
+          "Selected source time",
+          "Selected prior close"
+        ]
+      },
+      "reverse": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-reverse.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (402).csv",
+        "csv_sha256": "87464d5a3c18efe0b5cb565c90056581c480bd7762eb751dfba18a964f12db7b",
+        "packed_sha256": "b85b32453ef70a6b7416c2e5476a082eebfcc889f330cf6c41e5ca369988c647",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Plot",
+          "gaps_off",
+          "gaps_on",
+          "lookahead_off",
+          "lookahead_on",
+          "Shares",
+          "stamp_off_off",
+          "price_off_off",
+          "stamp_off_on",
+          "price_off_on",
+          "stamp_on_off",
+          "price_on_off",
+          "stamp_on_on",
+          "price_on_on",
+          "Selected source time",
+          "Selected prior close"
+        ]
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4.pine",
+      "source_sha256": "6149bb42eae0526d9db7c9ffd3f9a4b2060f5eaeaeb1f0c8f09139d0224bf827",
+      "default": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (399).csv",
+        "csv_sha256": "bc207886c7ae4560ed6fddec5c296b09f2620e37725aa97036d349584f23828f",
+        "packed_sha256": "892f361c3b16560ec3657e4c9e19e3b76ea0a215209b6620b1c5e1402a08618e",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Plot",
+          "gaps_off",
+          "gaps_on",
+          "lookahead_off",
+          "lookahead_on",
+          "Shares",
+          "stamp_off_off",
+          "price_off_off",
+          "stamp_off_on",
+          "price_off_on",
+          "stamp_on_off",
+          "price_on_off",
+          "stamp_on_on",
+          "price_on_on",
+          "Selected source time",
+          "Selected prior close"
+        ]
+      },
+      "reverse": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-reverse.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (400).csv",
+        "csv_sha256": "6b4516f4cb71e56d4ac9e6bcd76f4fc4937b6a52bf349eb5c27bf5418f66f241",
+        "packed_sha256": "c090303ba475a8c92530a33c4818f135903830cfde32414f253c5ba1c47100b9",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Plot",
+          "gaps_off",
+          "gaps_on",
+          "lookahead_off",
+          "lookahead_on",
+          "Shares",
+          "stamp_off_off",
+          "price_off_off",
+          "stamp_off_on",
+          "price_off_on",
+          "stamp_on_off",
+          "price_on_off",
+          "stamp_on_on",
+          "price_on_on",
+          "Selected source time",
+          "Selected prior close"
+        ]
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-invalid.pine",
+      "source_sha256": "9fdc4af6bb1f143bed6e62768b5de5ca3bd571a2b5eb1c6d951df84341f7eb00",
+      "message": "Cannot call `security` with arguments (literal string, literal string, series, gaps=bool, lookahead=bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color];"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-invalid.pine",
+      "source_sha256": "0c98f000b0c953eb8e9e215a7fb8c47f91bd1ef773ccface2f5359fc965c96cf",
+      "message": "Cannot call 'security' with 'gaps'=input bool. The argument should be of type: const bool"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-values.pine",
+      "source_sha256": "12df1f2a2a0cb6e00b10db1499ea4022c3874fb4da89660821dadd2f542a0654",
+      "message": "root_data expression of plot_1 has invalid type: series__bool expected series;"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-lookahead.pine",
+      "source_sha256": "b6a38b794320eac70dd28449ad7d72757197eeb2158e1acdc0fbebb1ed90bed5",
+      "message": "Cannot call `security` with arguments (literal string, literal string, series, lookahead=bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color]"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-series.pine",
+      "source_sha256": "6db740b9b89b0958797d7174b10cbe6e2fbb882c141abcb10cd64af6ea49a47e",
+      "message": "Cannot call `security` with arguments (literal string, literal string, series, series[bool], const bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color]"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-values.pine",
+      "source_sha256": "eb35f876a30bdad514fbad25f5f2eda7e1a9a5e9500cd46f76a041004ac76d4c",
+      "message": "Cannot call 'plot' with 'series'=const bool. The argument should be of type: series[float];"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-lookahead.pine",
+      "source_sha256": "ce509d642731ae6a7b13bd8150741ee013cb0aeabf5039510f3b4bc22623ec72",
+      "message": "Cannot call 'security' with 'lookahead'=input bool. The argument should be of type: const bool"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-series.pine",
+      "source_sha256": "bfce15ca130ef3f01431ac33cbd5ee49e5fef0338fc841079c1c8f66a39df4a0",
+      "message": "Cannot call 'security' with 'gaps'=series[bool]. The argument should be of type: const bool"
+    }
+  ],
+  "comparisons": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-compare.pine",
+      "source_sha256": "8fdc50c34ca7de2224bc53eadc2bfd05ea59242534bf37691848ef1deaabccb5",
+      "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-compare.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (403).csv",
+      "csv_sha256": "480eafaf5395e03be06b30f29614a5f4b2842a43b0d65e5f6a295ae4a5c44e09",
+      "packed_sha256": "0a33a54865cfc95b91c3a5e8d5cabc4376c600289f5668ca8ab7984735b47507",
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "gaps_off not",
+        "gaps_off true",
+        "gaps_off false",
+        "gaps_off same",
+        "gaps_on not",
+        "gaps_on true",
+        "gaps_on false",
+        "gaps_on same",
+        "lookahead_off not",
+        "lookahead_off true",
+        "lookahead_off false",
+        "lookahead_off same",
+        "lookahead_on not",
+        "lookahead_on true",
+        "lookahead_on false",
+        "lookahead_on same"
+      ]
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-compare.pine",
+      "source_sha256": "15bfe0e3b38bbc440a28fbb3d48e5a207d950a0089dd05e3eec4d86279861eab",
+      "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-compare.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (404).csv",
+      "csv_sha256": "726124f2c6f5bb24880ecf8df43d80de7269267b71d31e8632b38e9a1e64e232",
+      "packed_sha256": "9fdc22f89ddfbfc718df315cb00c9f6860e817b0f188c6e3c245ffd7167500b9",
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "gaps_off not",
+        "gaps_off true",
+        "gaps_off false",
+        "gaps_off same",
+        "gaps_on not",
+        "gaps_on true",
+        "gaps_on false",
+        "gaps_on same",
+        "lookahead_off not",
+        "lookahead_off true",
+        "lookahead_off false",
+        "lookahead_off same",
+        "lookahead_on not",
+        "lookahead_on true",
+        "lookahead_on false",
+        "lookahead_on same"
+      ]
+    }
+  ]
+}

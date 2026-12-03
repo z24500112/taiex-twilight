@@ -1,0 +1,13 @@
+//@version=2
+study("TW True Range 2", overlay=false)
+r = tr
+t = tr(true)
+f = tr(false)
+plot(r, "TR2_value")
+plot(r[1], "TR2_prior")
+plot(t, "TR2_allow")
+plot(f, "TR2_strict")
+plot(t[1], "TR2_allow_prior")
+plot(f[1], "TR2_strict_prior")
+plot(close[1], "TR2_previous_close")
+plot(volume, "TR2_volume")

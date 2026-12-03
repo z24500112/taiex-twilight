@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine Taiwan Direction 6 Down to Zero Range", precision=12, calc_bars_count=80)
+[p, m, a] = ta.dmi(1, 1)
+plot(p, "TTD_FLAT_DI_UP_ONE")
+plot(m, "TTD_FLAT_DI_DOWN_ONE")
+plot(a, "TTD_FLAT_ADX_ONE")
+plot(ta.tr, "TTD_TR")
+plot(bar_index, "TTD_INDEX")
+plot(time_close, "TTD_END")

@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 timestamp seriesText", precision=0, calc_bars_count=2)
+var int first = time
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(first, "First chart open")
+plot(timestamp(bar_index % 2 == 0 ? "26 Nov 2026" : "27 Nov 2026"), "Probe seriesText")

@@ -1,0 +1,157 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "calcBarsCount": 24,
+  "previous": {
+    "file": "pine-tv-taiwan-filed-source-20261203.json",
+    "sha256": "9693ae0191a2c620951f426f650ef8799d13983623a28fbd2581cce25ab506d8"
+  },
+  "sources": {
+    "FDP": {
+      "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+      "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+      "editorFNV": "40a9321b"
+    },
+    "FDI": {
+      "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+      "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+      "editorFNV": "e93fb71b"
+    },
+    "FDF": {
+      "file": "pine-tv-taiwan-filed-source-20261203-fields.pine",
+      "sha256": "89549cea16f40b7a77764d579a07ed6eece3d74e1aa94045d514a93a11c62ebb",
+      "editorFNV": "99cbf1ad"
+    }
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-filed-source-context-20261203-logs.json.gz",
+    "sha256": "71d2d3a2675f5a67866f3e70c2e9128e96e1c84f951a2abeb1cbf919bb738319"
+  },
+  "captures": [
+    {
+      "tag": "FDP",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 filed source window (9).csv",
+      "rows": 48,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:04:37.671Z",
+      "csv_sha256": "5c6a6a63a90ec0ad413954052859e07e87bdf7b9859b3c3252669d9ba688e63f"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 filed symbol details.csv",
+      "rows": 12,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:05:06.209Z",
+      "csv_sha256": "8ef92e58d37da13f4870c52ce5a9cc67f5c48cf1ebca9cc7ab835f2d000af5fb"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 filed symbol details (1).csv",
+      "rows": 12,
+      "first": 1795395600000,
+      "last": 1795395600000,
+      "downloaded": "2026-12-02T19:05:08.337Z",
+      "csv_sha256": "069cad3608d6c630f73cfa8160c9dbdf0a95abc0880aa7d158161a71a3615de0"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 filed symbol details (2).csv",
+      "rows": 12,
+      "first": 1793581200000,
+      "last": 1793581200000,
+      "downloaded": "2026-12-02T19:05:09.983Z",
+      "csv_sha256": "4b59a4cbb224294b1365cc3d51fd97fbfffb7b3adb25e15583c99e1f1e9dd81c"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 filed symbol details (3).csv",
+      "rows": 12,
+      "first": 1796189040000,
+      "last": 1796189040000,
+      "downloaded": "2026-12-02T19:05:14.940Z",
+      "csv_sha256": "755d9fa4722783d264dcecd8ca3ab6a608df78f7eba078514eea23672656e3f6"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 filed symbol details (4).csv",
+      "rows": 12,
+      "first": 1796188800000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T19:05:16.109Z",
+      "csv_sha256": "d4a19fed0a3713b5f803b2ed8e0396295870a79306ca052fef51fd430894163d"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 filed symbol details (5).csv",
+      "rows": 12,
+      "first": 1796188800000,
+      "last": 1796188800000,
+      "downloaded": "2026-12-02T19:05:17.426Z",
+      "csv_sha256": "d3119cbcd2e5e7b50e5baa5039c0c72b35e550da2abf5f90cbcf3e0fd5652d6a"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 filed symbol details (6).csv",
+      "rows": 12,
+      "first": 1796188500000,
+      "last": 1796188500000,
+      "downloaded": "2026-12-02T19:05:18.689Z",
+      "csv_sha256": "486c1638e67e498f737c86ce67177b45c25358665224de9eb04d391efd338a28"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 filed symbol details (7).csv",
+      "rows": 12,
+      "first": 1796187600000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T19:05:20.032Z",
+      "csv_sha256": "228b812bfc0a9bec54eccb75b8d12fb04244630eda048e93160136b551ae1b57"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 filed symbol details (8).csv",
+      "rows": 12,
+      "first": 1796187600000,
+      "last": 1796187600000,
+      "downloaded": "2026-12-02T19:05:21.217Z",
+      "csv_sha256": "72959f94f06489d1b5cf87909a31255a1e3541ea3afd6104884cb08a256fef10"
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 filed symbol details (9).csv",
+      "rows": 12,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:06:09.905Z",
+      "csv_sha256": "8ef92e58d37da13f4870c52ce5a9cc67f5c48cf1ebca9cc7ab835f2d000af5fb"
+    },
+    {
+      "tag": "FDF",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 filed source fields.csv",
+      "rows": 33,
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "downloaded": "2026-12-02T19:06:41.408Z",
+      "csv_sha256": "19396f9980f51a1f1c6db6993d81fff23a6ea6a7f2892f45759d2cb1885987cf"
+    }
+  ]
+}

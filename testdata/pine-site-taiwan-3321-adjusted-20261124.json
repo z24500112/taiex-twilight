@@ -1,0 +1,130 @@
+{
+  "last": "2026-11-24",
+  "rows": [
+    {
+      "date": "2023-08-23",
+      "payload": {
+        "max": 21.532052,
+        "min": 20.360455,
+        "date": "2023-08-23",
+        "open": 20.360455,
+        "close": 20.645437,
+        "spread": 0.379976,
+        "stock_id": "3321",
+        "Trading_money": 756758,
+        "Trading_Volume": 114626,
+        "Trading_turnover": 207
+      }
+    },
+    {
+      "date": "2023-08-31",
+      "payload": {
+        "max": 21.394942,
+        "min": 18.942019,
+        "date": "2023-08-31",
+        "open": 19.214566,
+        "close": 19.418976,
+        "spread": -1.226461,
+        "stock_id": "3321",
+        "Trading_money": 3573767,
+        "Trading_Volume": 248642,
+        "Trading_turnover": 398
+      }
+    },
+    {
+      "date": "2023-11-27",
+      "payload": {
+        "max": 21.803763,
+        "min": 21.531216,
+        "date": "2023-11-27",
+        "open": 21.735626,
+        "close": 21.803763,
+        "spread": 0.136274,
+        "stock_id": "3321",
+        "Trading_money": 3402781,
+        "Trading_Volume": 214170,
+        "Trading_turnover": 236
+      }
+    },
+    {
+      "date": "2023-11-28",
+      "payload": {
+        "max": 23.679822,
+        "min": 23.378168,
+        "date": "2023-11-28",
+        "open": 23.528994,
+        "close": 23.604408,
+        "spread": 1.800645,
+        "stock_id": "3321",
+        "Trading_money": 2909365,
+        "Trading_Volume": 186735,
+        "Trading_turnover": 174
+      }
+    },
+    {
+      "date": "2025-09-05",
+      "payload": {
+        "max": 11.613671,
+        "min": 11.191355,
+        "date": "2025-09-05",
+        "open": 11.251686,
+        "close": 11.493009,
+        "spread": 0.090496,
+        "stock_id": "3321",
+        "Trading_money": 650956,
+        "Trading_Volume": 85800,
+        "Trading_turnover": 227
+      }
+    },
+    {
+      "date": "2025-09-15",
+      "payload": {
+        "max": 12.623334,
+        "min": 11.550763,
+        "date": "2025-09-15",
+        "open": 11.839532,
+        "close": 12.169554,
+        "spread": 0.676545,
+        "stock_id": "3321",
+        "Trading_money": 3749167,
+        "Trading_Volume": 250270,
+        "Trading_turnover": 273
+      }
+    },
+    {
+      "date": "2025-12-04",
+      "payload": {
+        "max": 18.976253,
+        "min": 17.037375,
+        "date": "2025-12-04",
+        "open": 17.656166,
+        "close": 18.976253,
+        "spread": 1.691362,
+        "stock_id": "3321",
+        "Trading_money": 36177640,
+        "Trading_Volume": 1643111,
+        "Trading_turnover": 1609
+      }
+    },
+    {
+      "date": "2025-12-05",
+      "payload": {
+        "max": 21.9,
+        "min": 19.3,
+        "date": "2025-12-05",
+        "open": 21.75,
+        "close": 20.65,
+        "spread": 1.673747,
+        "stock_id": "3321",
+        "Trading_money": 25733595,
+        "Trading_Volume": 1235049,
+        "Trading_turnover": 842
+      }
+    }
+  ],
+  "count": 1216,
+  "first": "2021-11-04",
+  "cutoff": "2026-11-24",
+  "source": "本站 PostgreSQL TaiwanStockPriceAdj，唯讀擷取",
+  "symbol": "3321"
+}

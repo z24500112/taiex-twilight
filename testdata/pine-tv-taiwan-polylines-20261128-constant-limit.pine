@@ -1,0 +1,5 @@
+//@version=6
+const int step = 25
+const int drawingLimit = 4 * step + 1
+indicator("TW equity polyline constant limit v6", max_polylines_count=drawingLimit)
+plot(close)

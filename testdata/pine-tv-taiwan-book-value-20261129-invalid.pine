@@ -1,0 +1,3 @@
+//@version=6
+indicator("TW v6 book value invalid period")
+plot(request.financial(syminfo.tickerid, "BOOK_VALUE_PER_SHARE", "TTM"))

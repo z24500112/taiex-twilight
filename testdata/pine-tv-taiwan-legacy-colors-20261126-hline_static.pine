@@ -1,0 +1,5 @@
+//@version=4
+study("Pine v4 color hline_static", precision=8)
+tone = color.red
+hline(2000, color=tone)
+plot(close, "PCR_hline_static")

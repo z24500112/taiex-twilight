@@ -1,0 +1,300 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "requestedSymbol": "TWSE:2330",
+  "requestedTimeframe": "1W",
+  "chartType": "standard candles",
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v1.pine",
+      "source_sha256": "c852214e9a27f0e78c4bbab6e6f449f246de75847fbd91f55e9f84aec10ce2b8",
+      "original": "TWSE_DLY_2330, 1D (454).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v1.csv.gz",
+      "csv_sha256": "d340a0203862b32290789920a3f27285a12d526996ff07a709143d021377c31f",
+      "packed_sha256": "e132b1312b26855d79351b604e61e8ce09f61253ba81402750635f6f47243600",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (456).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v1-replay.csv.gz",
+        "csv_sha256": "2529c1bb5b60c8b32aa4876bbec02cbfc16b4e84494856267a25eed7308aa7e3",
+        "packed_sha256": "776d4c78867853f03277eb08b141bed3038539a981b52614ae34a6adf6c1fbd6",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v2.pine",
+      "source_sha256": "bc79a3a1f41cada8a7971508cf2db41989c3e64548a8f032b9d1d518554cf10b",
+      "original": "TWSE_DLY_2330, 1D (453).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v2.csv.gz",
+      "csv_sha256": "3a74c32843d9a6f260233a4445691142b6714ca7e67167cfa75cffdf7a7c85f5",
+      "packed_sha256": "1c8496879e48d24360e57f1bc98ff7353edcf74ab3681c8ddb0cdf7ac8ff711c",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (455).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v2-replay.csv.gz",
+        "csv_sha256": "2529c1bb5b60c8b32aa4876bbec02cbfc16b4e84494856267a25eed7308aa7e3",
+        "packed_sha256": "776d4c78867853f03277eb08b141bed3038539a981b52614ae34a6adf6c1fbd6",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v3.pine",
+      "source_sha256": "062d866ca3f85d5dbddce3fdbf918939883f468b3dfbdab4a580dba360b04779",
+      "original": "TWSE_DLY_2330, 1D (452).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v3.csv.gz",
+      "csv_sha256": "29162a5dd5c623d80adbdbf65a1d87648d688fb91fb16980554b92afa9031338",
+      "packed_sha256": "4d2c4b32d4ab781e55c0e15004e4a10cd102c0814f874170ba3c1732bfa01625",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (460).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v3-replay.csv.gz",
+        "csv_sha256": "ab1b48be70300155b75be0d7cc23559a893baed1e221bb5c360c757312c9db9b",
+        "packed_sha256": "09ce4e364ecbac897c0aa36f5477e27c6faf3c88724202f896da363baede5367",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v4.pine",
+      "source_sha256": "2188191628fac03e39a2612b3761868d2b24f61443e337c5adec6b5ee6d25bdf",
+      "original": "TWSE_DLY_2330, 1D (451).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v4.csv.gz",
+      "csv_sha256": "f1ab07962de78d82b78505a47b6b6f6a3ce1f6513901560bb9203216c91ffc8f",
+      "packed_sha256": "41a6cb049642b05be08cdfdfe420b86b2d8a1dfe40531d1e6c7e569cd05327c1",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (459).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v4-replay.csv.gz",
+        "csv_sha256": "ab1b48be70300155b75be0d7cc23559a893baed1e221bb5c360c757312c9db9b",
+        "packed_sha256": "09ce4e364ecbac897c0aa36f5477e27c6faf3c88724202f896da363baede5367",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v5.pine",
+      "source_sha256": "ae9d6f242919fe6b4f5d5cc08fdb64d8c5f94d87bc1f72b2479c18d074b36851",
+      "original": "TWSE_DLY_2330, 1D (450).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v5.csv.gz",
+      "csv_sha256": "853537563276892847928f17fe94420ef9fbbe5926a6a7290044c174077b6a18",
+      "packed_sha256": "3a064658c598f8ba96c237cfe7f50119b2c3768721b7ef2b7101bad857efddd9",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (458).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v5-replay.csv.gz",
+        "csv_sha256": "ab1b48be70300155b75be0d7cc23559a893baed1e221bb5c360c757312c9db9b",
+        "packed_sha256": "09ce4e364ecbac897c0aa36f5477e27c6faf3c88724202f896da363baede5367",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v6.pine",
+      "source_sha256": "cf8a40d84b4d054fb0df196454f60c3665627ce3b248169e8d247556f3bf4094",
+      "original": "TWSE_DLY_2330, 1D (449).csv",
+      "file": "pine-tv-taiwan-twenty-week-20261127-v6.csv.gz",
+      "csv_sha256": "58f2c723ed3f8969585910b125a63a178e167d706ebf56c5848a1d92d85e026c",
+      "packed_sha256": "69fee917d860565334d5718c0139d616802a156d2a9caf13cb7e5493797d46c9",
+      "columns": [
+        "Shares",
+        "Week open time",
+        "Weekly close",
+        "Twenty week SMA",
+        "SMA from September",
+        "Weighted price",
+        "Volume weighted price"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "replay": {
+        "original": "TWSE_DLY_2330, 1D (457).csv",
+        "file": "pine-tv-taiwan-twenty-week-20261127-v6-replay.csv.gz",
+        "csv_sha256": "ab1b48be70300155b75be0d7cc23559a893baed1e221bb5c360c757312c9db9b",
+        "packed_sha256": "09ce4e364ecbac897c0aa36f5477e27c6faf3c88724202f896da363baede5367",
+        "columns": [
+          "Shares",
+          "Week open time",
+          "Weekly close",
+          "Twenty week SMA",
+          "SMA from September",
+          "Weighted price",
+          "Volume weighted price"
+        ],
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    }
+  ],
+  "weeklyInputs": {
+    "program": "pine-tv-taiwan-twenty-week-20261127-input.pine",
+    "source_sha256": "a05b9e866c9e0f3cd8e2831a8bca7b2c9f017c83722a4aa8e641ffab2384c309",
+    "original": "TWSE_DLY_2330, 1W (16).csv",
+    "file": "pine-tv-taiwan-twenty-week-20261127-input.csv.gz",
+    "csv_sha256": "653528daf35a9b0c1ada7115f2940347e2dc7241830a7aa96c4ea720118ed89e",
+    "packed_sha256": "0d273fe515c83d5bf0276da3d02bf5f27ac2689bdbf7cb98c50376a291057b03",
+    "columns": [
+      "Weekly time",
+      "Weekly close time",
+      "Weekly open",
+      "Weekly high",
+      "Weekly low",
+      "Weekly close",
+      "Weekly shares"
+    ],
+    "rows": 300,
+    "first": 1611536400000,
+    "last": 1795395600000
+  },
+  "replay": {
+    "selectedDate": "2026-11-27",
+    "selectedTime": "00:00",
+    "lastDailyBar": "2026-11-26",
+    "mode": "TradingView Bar Replay"
+  },
+  "replayInputs": {
+    "program": "pine-tv-taiwan-twenty-week-20261127-replay-input.pine",
+    "source_sha256": "2d033a338578629b22af7b466dc4178e1584030b90e6fb3087428469f3008373",
+    "original": "TWSE_DLY_2330, 1D (461).csv",
+    "file": "pine-tv-taiwan-twenty-week-20261127-replay-input.csv.gz",
+    "csv_sha256": "592aaa12324da70f2a93bcf3743c66db93ed298390b10b4b636b95a5a567da26",
+    "packed_sha256": "38e03d4d89c85afb5f237ec7891b2bc2291b18cd5e5935d97a0607c59ac0eea0",
+    "columns": [
+      "Shares",
+      "Requested time",
+      "Requested open",
+      "Requested high",
+      "Requested low",
+      "Requested close",
+      "Requested volume"
+    ],
+    "rows": 300,
+    "first": 1756688400000,
+    "last": 1795654800000
+  }
+}

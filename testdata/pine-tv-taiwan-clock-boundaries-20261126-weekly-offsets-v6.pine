@@ -1,0 +1,14 @@
+//@version=6
+indicator("Pine Taiwan Weekly Offsets 6", overlay=true)
+stamp(float value) => str.tostring(value, "#.########")
+probe(string tf, int shift) => stamp(time(tf, timeframe_bars_back=shift)) + "," + stamp(time_close(tf, timeframe_bars_back=shift))
+if barstate.islastconfirmedhistory
+    log.info("WOM~" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + stamp(last_bar_time))
+if time >= timestamp("Asia/Taipei", 2021, 12, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0) and (month == 12 or month <= 3 or year == 2026 and month == 11)
+    string output = "WOQ~" + stamp(time) + "," + stamp(time_close) + "," + stamp(open) + "," + stamp(high) + "," + stamp(low) + "," + stamp(close) + "," + stamp(volume)
+    for weeks = 1 to 52
+        string tf = str.tostring(weeks) + "W"
+        for shift = -4 to 4
+            output += "|" + probe(tf, shift)
+    log.info(output)
+plot(na, display=display.none)

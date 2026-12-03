@@ -1,0 +1,142 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "calcBarsCount": 300,
+  "source": {
+    "file": "pine-tv-taiwan-holder-profiles-20261128-v6.pine",
+    "sha256": "3227ee989d2a79e49b10cda000505819a77c5e0490b46e731a08c99153fed84f"
+  },
+  "timeframe": "1D",
+  "captures": [
+    {
+      "chart": "TWSE_DLY:2330",
+      "version": 6,
+      "download": "TWSE_DLY_2330, 1D (556).csv",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "6bfbdf6e606f052b64a4a0e94ad7cbdddb5fe4fa8c53ccd322f8a1655c7912e0",
+      "file": "pine-tv-taiwan-holder-profiles-20261128-2330-1D.csv.gz",
+      "sha256": "7f11d96b91c36b377b28258a1650110ae32c1b4894f4745bf213eee56b233565"
+    },
+    {
+      "chart": "TPEX:5425",
+      "version": 6,
+      "download": "TPEX_5425, 1D.csv",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "csv_sha256": "daf3db3030e06c2914c4762b9a46bf6a058247d92ca766e194b08c70987c65dd",
+      "file": "pine-tv-taiwan-holder-profiles-20261128-5425-1D.csv.gz",
+      "sha256": "6dd0792d68cf938484aeab6d3c49e1e5427925374de73e65cc699c3310d73593"
+    }
+  ],
+  "requests": [
+    {
+      "label": "HonHai",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D"
+    },
+    {
+      "label": "GWC",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D"
+    },
+    {
+      "label": "TSC",
+      "symbol": "TPEX:5425",
+      "timeframe": "1D"
+    },
+    {
+      "label": "ETF",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D"
+    },
+    {
+      "label": "HonHaiW",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1W"
+    }
+  ],
+  "columns": [
+    "Chart start",
+    "Chart end",
+    "Chart open",
+    "Chart high",
+    "Chart low",
+    "Chart close",
+    "Chart volume",
+    "Chart holders",
+    "Chart index",
+    "HonHai start",
+    "HonHai end",
+    "HonHai open",
+    "HonHai high",
+    "HonHai low",
+    "HonHai close",
+    "HonHai volume",
+    "HonHai holders",
+    "GWC start",
+    "GWC end",
+    "GWC open",
+    "GWC high",
+    "GWC low",
+    "GWC close",
+    "GWC volume",
+    "GWC holders",
+    "TSC start",
+    "TSC end",
+    "TSC open",
+    "TSC high",
+    "TSC low",
+    "TSC close",
+    "TSC volume",
+    "TSC holders",
+    "ETF start",
+    "ETF end",
+    "ETF open",
+    "ETF high",
+    "ETF low",
+    "ETF close",
+    "ETF volume",
+    "ETF holders",
+    "HonHaiW start",
+    "HonHaiW end",
+    "HonHaiW open",
+    "HonHaiW high",
+    "HonHaiW low",
+    "HonHaiW close",
+    "HonHaiW volume",
+    "HonHaiW holders"
+  ],
+  "before": {
+    "file": "pine-site-taiwan-holder-profiles-20261128-before.json.gz",
+    "sha256": "3364e835e67ed6e88b923f3c3a3c7b783d5fe352d8fa9853ed5efadbc33c71fe"
+  },
+  "after": {
+    "file": "pine-site-taiwan-holder-profiles-20261128-after.json.gz",
+    "sha256": "994cd6fa030882c9877690777540e6dd711924f07c44fb303ff0480e2b6d548d"
+  },
+  "records": {
+    "file": "pine-site-taiwan-holder-register-20261128.json",
+    "sha256": "85195ac5cd69305b635c35054a5ee46a004f291a78c929206336436eea8759d7"
+  },
+  "disclosures": {
+    "file": "internal/httpapi/pine_shareholder_disclosures.json",
+    "sha256": "9a28b0148e98505578cb88c42bc79d6ff5471b2ef21c3ff1cac334db40ceddbf"
+  },
+  "etfVolume": {
+    "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20251121&stockNo=0050&response=json",
+    "raw_sha256": "4e9ccb8ee3d6a05e28fe9b9f0beb4000975b178ff80274b8c5dced20bedddcbd",
+    "file": "pine-twse-0050-volume-20251121.json.gz",
+    "sha256": "f76acc67f178e0d527515c9fcdb3fadcbd6f43f605d3ab54f792087db83afdf0"
+  }
+}

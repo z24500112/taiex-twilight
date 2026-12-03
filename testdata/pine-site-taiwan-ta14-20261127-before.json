@@ -1,0 +1,109 @@
+{
+  "runtime_sha256": "2827b988cb309545589bdf1c2a94bb9989cf1a5548d9d39e6adca7dee18306df",
+  "inputs": {
+    "native": "d37731562a3e240e7dea9140c6a279de0aa0fe408f4e7890a1f0874c0ac2cffa",
+    "library": "fb9f1399c60dd7343054650e7a82855b93284935f354b079a7fdd7bca5526ecb",
+    "ta14": "6f92f49c988fe037403611d988c8e8ca84bbe8fde74bde2fa52ffdc4abae5180",
+    "relativeValue3": "b214b53ac29a7d732d9da4b5deee0ee3ab0a678163e8254095b60fda01b15a7e",
+    "nativeMinutes": {
+      "2330": "c884798d76e0c8562dd9965af1c4656ee130c0cb231ebbd8ff9f48511a395d1e",
+      "3321": "2f5ff58efd43ad3506577c870afcf2d46397265a190201c4b062c243b1891da3"
+    },
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cases": [
+    {
+      "id": "ta-2330-60-v6",
+      "status": "diagnostic",
+      "message": "Undeclared identifier \"tickPosVol\"",
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ta-2330-30-v6",
+      "status": "diagnostic",
+      "message": "Undeclared identifier \"tickPosVol\"",
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ta-3321-30-v6",
+      "status": "diagnostic",
+      "message": "Undeclared identifier \"tickPosVol\"",
+      "reads": [
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ],
+        [
+          "library",
+          "TradingView",
+          "ta",
+          14
+        ],
+        [
+          "library",
+          "TradingView",
+          "RelativeValue",
+          3
+        ]
+      ]
+    }
+  ]
+}

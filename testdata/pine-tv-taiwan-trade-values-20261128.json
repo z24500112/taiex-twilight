@@ -1,0 +1,410 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "captured": "2026-11-28",
+  "columns": [
+    "Chart close time",
+    "Chart shares",
+    "Chart index",
+    "Open count",
+    "Closed count",
+    "Position",
+    "Held capital",
+    "first open entry_price",
+    "first open entry_time",
+    "first open size",
+    "first open commission",
+    "first open profit",
+    "first open profit_percent",
+    "first open max_runup",
+    "first open max_runup_percent",
+    "first open max_drawdown",
+    "first open max_drawdown_percent",
+    "last open entry_price",
+    "last open entry_time",
+    "last open size",
+    "last open commission",
+    "last open profit",
+    "last open profit_percent",
+    "last open max_runup",
+    "last open max_runup_percent",
+    "last open max_drawdown",
+    "last open max_drawdown_percent",
+    "first closed entry_price",
+    "first closed entry_time",
+    "first closed size",
+    "first closed commission",
+    "first closed profit",
+    "first closed profit_percent",
+    "first closed max_runup",
+    "first closed max_runup_percent",
+    "first closed max_drawdown",
+    "first closed max_drawdown_percent",
+    "first closed exit_price",
+    "first closed exit_time",
+    "last closed entry_price",
+    "last closed entry_time",
+    "last closed size",
+    "last closed commission",
+    "last closed profit",
+    "last closed profit_percent",
+    "last closed max_runup",
+    "last closed max_runup_percent",
+    "last closed max_drawdown",
+    "last closed max_drawdown_percent",
+    "last closed exit_price",
+    "last closed exit_time",
+    "Before open profit",
+    "After open fee",
+    "After closed loss",
+    "Before closed return"
+  ],
+  "precisionColumns": [
+    "Scaled open max_drawdown",
+    "Scaled closed max_drawdown",
+    "Scaled open max_runup",
+    "Scaled closed max_runup",
+    "Scaled open commission",
+    "Scaled closed commission",
+    "Scaled open profit",
+    "Scaled closed profit"
+  ],
+  "captures": [
+    {
+      "version": 5,
+      "kind": "gross",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-gross-v5.pine",
+        "sha256": "8e0283d227413fe14367ddaafa428f19ffc266db7ec8665371eaad1f88ac270d",
+        "editor_fingerprint": "55f8b528"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-gross-v5.csv.gz",
+      "sha256": "2c936706108bf046664f94b3f97d25f8f7c7d0a066f98388ca11a488075c501c",
+      "original": "TWSE_DLY_2330, 1D (548).csv",
+      "csv_sha256": "fd82105f16c2f43a46029a033cb9400412c6b01ec16cf07f074cab741f157fbd",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-gross-v5-trades.csv.gz",
+        "sha256": "84cbf197928b477974c9152893e8eab6a2c1db2b6a715ef5bdf1e567ad3f5f83",
+        "original": "TW_trade_values_gross_v5_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "f986650b90cdf8afba7b80733c49e429c616bc2f8919005430f6b21f37388963"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "gross",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-gross-v6.pine",
+        "sha256": "44efcda86bf99e58475165e0da50e8b44d3b106331b6ac3514f764b182c6baf2",
+        "editor_fingerprint": "a1544be2"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-gross-v6.csv.gz",
+      "sha256": "2c936706108bf046664f94b3f97d25f8f7c7d0a066f98388ca11a488075c501c",
+      "original": "TWSE_DLY_2330, 1D (545).csv",
+      "csv_sha256": "fd82105f16c2f43a46029a033cb9400412c6b01ec16cf07f074cab741f157fbd",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-gross-v6-trades.csv.gz",
+        "sha256": "84cbf197928b477974c9152893e8eab6a2c1db2b6a715ef5bdf1e567ad3f5f83",
+        "original": "TW_trade_values_gross_v6_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "f986650b90cdf8afba7b80733c49e429c616bc2f8919005430f6b21f37388963"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "kind": "percent",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-percent-v5.pine",
+        "sha256": "3b59319f37eb25452bfdf7cb7561a3a4a2b3ea50b20821dd7b8d50dbc8449633",
+        "editor_fingerprint": "a08feb6b"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-percent-v5.csv.gz",
+      "sha256": "fdd27aa8171585df7f58a3aa91ed4bcf04c943a5e43ab719787db2681d718ee7",
+      "original": "TWSE_DLY_2330, 1D (542).csv",
+      "csv_sha256": "924863810e0d6a8847bdec28933667c52fa36ac31093434389958ca5e5c8ce27",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-percent-v5-trades.csv.gz",
+        "sha256": "88cab6febcc74fe6d4ad59de63efc2e59dbfb75ad6b1ce3a6ce60ce427a19f53",
+        "original": "TW_trade_values_percent_v5_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "e9daef0fd3c8337a35162bf9fc7ee8f0313b42bbfeb0c52494e03c1a6557bb22"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "percent",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-percent-v6.pine",
+        "sha256": "b972c7cf788c6068f1293276616fc77461ba40aae7ad5dd6603bef37f16ad180",
+        "editor_fingerprint": "f75e0c9d"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-percent-v6.csv.gz",
+      "sha256": "fdd27aa8171585df7f58a3aa91ed4bcf04c943a5e43ab719787db2681d718ee7",
+      "original": "TWSE_DLY_2330, 1D (541).csv",
+      "csv_sha256": "924863810e0d6a8847bdec28933667c52fa36ac31093434389958ca5e5c8ce27",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-percent-v6-trades.csv.gz",
+        "sha256": "88cab6febcc74fe6d4ad59de63efc2e59dbfb75ad6b1ce3a6ce60ce427a19f53",
+        "original": "TW_trade_values_percent_v6_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "e9daef0fd3c8337a35162bf9fc7ee8f0313b42bbfeb0c52494e03c1a6557bb22"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "kind": "fixed",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-fixed-v5.pine",
+        "sha256": "a7c2a463ba9510cf14ec1cd3af372351f7dea4ae4580e8ac09a9bb19e803d002",
+        "editor_fingerprint": "d03c68bf"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-fixed-v5.csv.gz",
+      "sha256": "5a67006e0befcd7885fc1f168fc21b8486531dfd01adff9d7b21efaf6090e8c7",
+      "original": "TWSE_DLY_2330, 1D (544).csv",
+      "csv_sha256": "0e3829f0c3b4a56f020bdb4c0246a1c8f9f6edc17b5740e1c05996961fe027d5",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-fixed-v5-trades.csv.gz",
+        "sha256": "92373a5346887da90364bc8ef3cf3793a9db507ddaf45077db1d72c6f8c09991",
+        "original": "TW_trade_values_fixed_v5_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "fixed",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-fixed-v6.pine",
+        "sha256": "80f152bd86f01cf94f456e82fb04a53f81d1398c9293861010bdbf336f6c9c35",
+        "editor_fingerprint": "9c051535"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-fixed-v6.csv.gz",
+      "sha256": "5a67006e0befcd7885fc1f168fc21b8486531dfd01adff9d7b21efaf6090e8c7",
+      "original": "TWSE_DLY_2330, 1D (543).csv",
+      "csv_sha256": "0e3829f0c3b4a56f020bdb4c0246a1c8f9f6edc17b5740e1c05996961fe027d5",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-fixed-v6-trades.csv.gz",
+        "sha256": "92373a5346887da90364bc8ef3cf3793a9db507ddaf45077db1d72c6f8c09991",
+        "original": "TW_trade_values_fixed_v6_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "kind": "precision",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-precision-v5.pine",
+        "sha256": "fc28efb460b0e4b946ca65f793eb96d999e0f6f79eb92ede251639eb3e9bd2a8",
+        "editor_fingerprint": "abd74e84"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-precision-v5.csv.gz",
+      "sha256": "0b5374a21bbf11a56dcb9ed96f6e01440d2c0057e3d5e955b77750ac46784de1",
+      "original": "TWSE_DLY_2330, 1D (547).csv",
+      "csv_sha256": "bcc607d69f42c18577bed8e3f5991d4233ad2a1d0526641aa907726f97fc9643",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-precision-v5-trades.csv.gz",
+        "sha256": "92373a5346887da90364bc8ef3cf3793a9db507ddaf45077db1d72c6f8c09991",
+        "original": "TW_trade_values_precision_v5_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "precision",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-precision-v6.pine",
+        "sha256": "1cd0f94b9555a5fdece8d230df503321afdc5680b34aa6edeb1f123467ca2f18",
+        "editor_fingerprint": "9b31606a"
+      },
+      "file": "pine-tv-taiwan-trade-values-20261128-precision-v6.csv.gz",
+      "sha256": "0b5374a21bbf11a56dcb9ed96f6e01440d2c0057e3d5e955b77750ac46784de1",
+      "original": "TWSE_DLY_2330, 1D (546).csv",
+      "csv_sha256": "bcc607d69f42c18577bed8e3f5991d4233ad2a1d0526641aa907726f97fc9643",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-values-20261128-precision-v6-trades.csv.gz",
+        "sha256": "92373a5346887da90364bc8ef3cf3793a9db507ddaf45077db1d72c6f8c09991",
+        "original": "TW_trade_values_precision_v6_TWSE_2330_2026-11-28.csv",
+        "csv_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "field": "strategy.closedtrades.exit_price",
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v1-closedtrades-exit_price.pine",
+        "sha256": "7794682614fd465da42685424bf5054c71a01358367a6122e967c88f3edebc17",
+        "editor_fingerprint": "947d7c89"
+      }
+    },
+    {
+      "version": 1,
+      "field": "strategy.opentrades.entry_price",
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v1-opentrades-entry_price.pine",
+        "sha256": "bc9aebb2f7c6cb3989942218a1dc1334b7322847dd436942825e024d308d6b27",
+        "editor_fingerprint": "392d7c57"
+      }
+    },
+    {
+      "version": 1,
+      "field": "strategy.opentrades.entry_time",
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v1-opentrades-entry_time.pine",
+        "sha256": "fd13624489287f02c91c7a83af29a8128dcdda4da0f1de196c811e1d62da1835",
+        "editor_fingerprint": "b8df64f1"
+      }
+    },
+    {
+      "version": 2,
+      "field": "strategy.closedtrades.exit_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v2-closedtrades-exit_price.pine",
+        "sha256": "9e537b8f9dda8ecc5456827af7d3628293889f201410430f41acd5112cbf390c",
+        "editor_fingerprint": "b587d025"
+      }
+    },
+    {
+      "version": 2,
+      "field": "strategy.opentrades.entry_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v2-opentrades-entry_price.pine",
+        "sha256": "c77ed81b7f139bbe301ae71f13ea8016e4e1a0db338bbf0aa9c6b6786c2272e7",
+        "editor_fingerprint": "c1d3a373"
+      }
+    },
+    {
+      "version": 2,
+      "field": "strategy.opentrades.entry_time",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v2-opentrades-entry_time.pine",
+        "sha256": "0e314b50201f5144f7114d4d3e20e3e0e21c563c22c35cb2949ceb6057522b90",
+        "editor_fingerprint": "f3d7a76f"
+      }
+    },
+    {
+      "version": 3,
+      "field": "strategy.closedtrades.exit_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v3-closedtrades-exit_price.pine",
+        "sha256": "0dd34653b0604d2cada8e0b112f85994dbf0029a5eff22703708deb1e86a1c2a",
+        "editor_fingerprint": "1fae355d"
+      }
+    },
+    {
+      "version": 3,
+      "field": "strategy.opentrades.entry_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v3-opentrades-entry_price.pine",
+        "sha256": "6ab61bcca26d7bd9c6064a0d04c68981f2e89b73ba60171bc2782ed2ccaa9011",
+        "editor_fingerprint": "6fc3324b"
+      }
+    },
+    {
+      "version": 3,
+      "field": "strategy.opentrades.entry_time",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v3-opentrades-entry_time.pine",
+        "sha256": "107f43a41d474167b81cd8681641cf9afca67ff37c90d4c0d79781ffb285dcee",
+        "editor_fingerprint": "78ad13fd"
+      }
+    },
+    {
+      "version": 4,
+      "field": "strategy.closedtrades.exit_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v4-closedtrades-exit_price.pine",
+        "sha256": "b3ed32dcd1d0830f8500e5828595f8b36fde756c536ef6d1f61245962cf797b1",
+        "editor_fingerprint": "eff2ca49"
+      }
+    },
+    {
+      "version": 4,
+      "field": "strategy.opentrades.entry_price",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v4-opentrades-entry_price.pine",
+        "sha256": "532a3f31bd7a2e8f8d9192b0b352a579f1682a7e73e22b237c5dbe8259b7926f",
+        "editor_fingerprint": "e4f30d17"
+      }
+    },
+    {
+      "version": 4,
+      "field": "strategy.opentrades.entry_time",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-values-20261128-v4-opentrades-entry_time.pine",
+        "sha256": "cd7fdf1c9ba6655adf1892224a6296af7beb595dd71c29e7c71de5b1242caac5",
+        "editor_fingerprint": "0864b94f"
+      }
+    }
+  ]
+}

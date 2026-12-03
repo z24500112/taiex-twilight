@@ -1,0 +1,20 @@
+//@version=4
+study("Pine Taiwan Nest Bound 4 auto", precision=10)
+bound = security("", "D", close)
+derived = bound + open
+symbolKey = syminfo.tickerid
+frameKey = timeframe.period
+readBound() => bound + open
+readCall(sym, tf) => security(sym, tf, close)
+plot(close, "HX")
+plot(bound, "BA")
+plot(security("TPEX:6488", "M", close), "MC")
+plot(security("TPEX:6488", "M", open), "MO")
+plot(security("TPEX:6488", "M", security("", "D", close)), "NI")
+plot(security("TPEX:6488", "M", bound), "NB")
+plot(security("TPEX:6488", "M", derived), "ND")
+plot(security("TPEX:6488", "M", bound[1]), "NP")
+plot(security("TPEX:6488", "M", readBound()), "NF")
+plot(security("TPEX:6488", "M", readCall(syminfo.tickerid, timeframe.period) + open), "NU")
+plot(security("TPEX:6488", "M", security(syminfo.tickerid, timeframe.period, close)), "NW")
+plot(security("TPEX:6488", "M", security(symbolKey, frameKey, close)), "NE")

@@ -1,0 +1,3 @@
+//@version=6
+indicator("TW v6 mode plot title")
+plot(close, title=runtime.calculation.mode)

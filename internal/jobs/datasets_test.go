@@ -1,0 +1,191 @@
+package jobs
+
+import (
+	"context"
+	"errors"
+	"testing"
+	"time"
+	"twstock/internal/provider"
+	"twstock/internal/realtime"
+)
+
+func TestDatasetPriorityAndSharedBudget(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	backfill, err := QueueDatasets(ctx, s, Params{Start: "2021-01-01", End: "2025-01-02", Datasets: []string{"TaiwanStockPER"}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	all, e := QueueDatasets(ctx, s, Params{Start: "2025-01-01", End: "2025-01-02", Datasets: []string{"TaiwanStockPER"}}, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	target, e := QueueDatasets(ctx, s, Params{Start: "2025-01-01", End: "2025-01-02", Datasets: []string{"TaiwanStockPER"}, Symbols: []string{"2330"}}, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	j, e := w.claim(ctx)
+	if e != nil || j.ID != target {
+		t.Fatal("targeted job priority", j.ID, e)
+	}
+	j, e = w.claim(ctx)
+	if e != nil || j.ID != all {
+		t.Fatal("null symbols must be claimable", j.ID, e)
+	}
+	j, e = w.claim(ctx)
+	if e != nil || j.ID != backfill {
+		t.Fatal("recent global updates must precede historical backfill", j.ID, e)
+	}
+	_, e = s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000; INSERT INTO provider_budget(id,hour,used) VALUES('finmind',date_trunc('hour',now()),4800)`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var pe *provider.Error
+	if e = provider.WaitBudget(ctx, s, false); !errors.As(e, &pe) || !pe.QuotaWait() {
+		t.Fatal("background consumed realtime reserve", e)
+	}
+	if e = provider.WaitBudget(ctx, s, true); e != nil {
+		t.Fatal("realtime reserve unavailable", e)
+	}
+	provider.BlockBudget(ctx, s, time.Minute)
+	if e = provider.WaitBudget(ctx, s, true); !errors.As(e, &pe) || !pe.QuotaWait() {
+		t.Fatal("upstream pause ignored", e)
+	}
+}
+
+func TestHistoryBatchPublicationDates(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	p := Params{Start: "2026-09-01", End: "2026-10-04", Datasets: []string{"TaiwanStockWeekPrice", "TaiwanStockMonthPrice", "TaiwanStockFinancialStatements", "TaiwanStockMonthRevenue"}}
+	id, err := QueueDatasets(ctx, s, p, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+	if err = w.prepareDatasets(ctx, job{ID: id, Params: p}); err != nil {
+		t.Fatal(err)
+	}
+	for dataset, want := range map[string]int{"TaiwanStockWeekPrice": 5, "TaiwanStockMonthPrice": 2, "TaiwanStockFinancialStatements": 2, "TaiwanStockMonthRevenue": 34} {
+		var count, symbols int
+		if err = s.DB.QueryRow(ctx, `SELECT count(*),count(*) FILTER(WHERE symbol<>'') FROM job_items WHERE job_id=$1 AND dataset=$2`, id, dataset).Scan(&count, &symbols); err != nil || count != want || symbols != 0 {
+			t.Fatalf("%s: count=%d expected=%d individual symbols=%d error=%v", dataset, count, want, symbols, err)
+		}
+	}
+	// Sunday publications remain eligible; financial periods use quarter-end dates.
+	var n int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1 AND dataset='TaiwanStockMonthRevenue' AND start_date='2026-10-04'`, id).Scan(&n)
+	if n != 1 {
+		t.Fatal("non-trading publication date excluded")
+	}
+	for ds, date := range map[string]string{"TaiwanStockWeekPrice": "2026-08-31", "TaiwanStockFinancialStatements": "2026-06-30"} {
+		s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1 AND dataset=$2 AND start_date=$3`, id, ds, date).Scan(&n)
+		if n != 1 {
+			t.Fatal("leading period was skipped", ds, date)
+		}
+	}
+}
+
+func TestSponsorStorageAndCollector(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	if _, e := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('0050','ETF','twse','etf'),('2330','stock','twse','stock'),('7777','emerging','emerging','stock')`); e != nil {
+		t.Fatal(e)
+	}
+	date := "2026-11-04"
+	now, _ := realtime.ParseTime(date + " 09:00:10")
+	c := realtime.Collector{S: s}
+	rows := []map[string]any{{"stock_id": "0050", "date": date + " 09:00:09", "close": 100., "high": 999., "low": 1., "total_volume": 10.}}
+	if _, e := c.Save(ctx, rows, now); e != nil {
+		t.Fatal(e)
+	}
+	rows[0]["close"] = 102.
+	rows[0]["date"] = date + " 09:00:19"
+	rows[0]["total_volume"] = 12.
+	if _, e := c.Save(ctx, rows, now.Add(10*time.Second)); e != nil {
+		t.Fatal(e)
+	}
+	var o, h, l, close float64
+	var volume *int64
+	if e := s.DB.QueryRow(ctx, `SELECT open,high,low,close,volume FROM sampled_minutes WHERE symbol='0050'`).Scan(&o, &h, &l, &close, &volume); e != nil {
+		t.Fatal(e)
+	}
+	if o != 100 || h != 102 || l != 100 || close != 102 || volume != nil {
+		t.Fatalf("sampled extrema/unknown initial volume: %v %v %v %v %v", o, h, l, close, volume)
+	}
+	// A replay and an older snapshot must not add another observation.
+	if _, e := c.Save(ctx, rows, now.Add(10*time.Second)); e != nil {
+		t.Fatal(e)
+	}
+	var observations int
+	s.DB.QueryRow(ctx, "SELECT observations FROM sampled_minutes WHERE symbol='0050'").Scan(&observations)
+	if observations != 2 {
+		t.Fatal(observations)
+	}
+	d, _ := provider.Lookup("TaiwanStockKBar")
+	official := []map[string]any{{"date": date, "stock_id": "0050", "minute": "09:00:00", "open": 99., "high": 105., "low": 98., "close": 104., "volume": 15.}}
+	for i := 0; i < 2; i++ {
+		if e := w.saveExtended(ctx, d, "0050", date, official); e != nil {
+			t.Fatal(e)
+		}
+	}
+	var count int
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM official_minutes WHERE symbol='0050'").Scan(&count)
+	if count != 1 {
+		t.Fatal("replay duplicated minutes")
+	}
+	var qty int64
+	s.DB.QueryRow(ctx, "SELECT volume FROM official_minutes WHERE symbol='0050'").Scan(&qty)
+	if qty != 15000 {
+		t.Fatal("lots not converted", qty)
+	}
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM sampled_minutes WHERE symbol='0050'").Scan(&count)
+	if count != 1 {
+		t.Fatal("official correction destroyed sampled audit")
+	}
+	tick, _ := provider.Lookup("TaiwanStockPriceTick")
+	trade := map[string]any{"stock_id": "0050", "date": date, "Time": "09:00:00", "deal_price": 100., "volume": 1.}
+	if e := w.saveExtended(ctx, tick, "0050", date, []map[string]any{trade, trade}); e != nil {
+		t.Fatal(e)
+	}
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM dataset_records WHERE dataset='TaiwanStockPriceTick'").Scan(&count)
+	if count != 2 {
+		t.Fatal("identical trades lost")
+	}
+	branch, _ := provider.Lookup("TaiwanStockTradingDailyReportSecIdAgg")
+	for _, id := range []string{"9A00", "9a00", "9A00"} {
+		if e := w.saveExtended(ctx, branch, "0050", date, []map[string]any{{"date": date, "stock_id": "0050", "securities_trader_id": id, "buy_volume": 10.}}); e != nil {
+			t.Fatal(e)
+		}
+	}
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM dataset_records WHERE dataset='TaiwanStockTradingDailyReportSecIdAgg'").Scan(&count)
+	if count != 2 {
+		t.Fatal("branch refresh erased another case-sensitive branch", count)
+	}
+	directory, _ := provider.Lookup("TaiwanSecuritiesTraderInfo")
+	if e := w.saveExtended(ctx, directory, "", date, []map[string]any{{"date": "0000-00-00", "securities_trader_id": "9a00"}}); e != nil {
+		t.Fatal("directory registration date must not stop imports", e)
+	}
+	p := Params{Start: date, End: date, Symbols: []string{"0050"}, Datasets: []string{"TaiwanStockKBar"}}
+	id, e := QueueDatasets(ctx, s, p, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	again, e := QueueDatasets(ctx, s, p, nil)
+	if e != nil || again != id {
+		t.Fatal("duplicate job", id, again, e)
+	}
+	if e = c.Cleanup(ctx, now.AddDate(0, 0, 92)); e != nil {
+		t.Fatal(e)
+	}
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM sampled_minutes").Scan(&count)
+	if count != 0 {
+		t.Fatal("retention failed")
+	}
+	s.DB.QueryRow(ctx, "SELECT count(*) FROM official_minutes").Scan(&count)
+	if count != 1 {
+		t.Fatal("official history removed")
+	}
+}

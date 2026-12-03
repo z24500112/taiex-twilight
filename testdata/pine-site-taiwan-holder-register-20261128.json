@@ -1,0 +1,86 @@
+[
+  {
+    "date": "2024-04-02",
+    "symbol": "2317",
+    "payload": {
+      "date": "2024-04-02",
+      "note": "",
+      "stock_id": "2317",
+      "stock_name": "鴻海",
+      "InternationalCode": "TW0002317005",
+      "RecentlyDeclareDate": "2023-05-26",
+      "NumberOfSharesIssued": 13862990609,
+      "ForeignInvestmentShares": 5610524132,
+      "ForeignInvestmentRemainRatio": 59.52,
+      "ForeignInvestmentSharesRatio": 40.47,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 8252466477,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1793906589500714,
+    "record_key": "0"
+  },
+  {
+    "date": "2024-04-19",
+    "symbol": "5425",
+    "payload": {
+      "date": "2024-04-19",
+      "note": "",
+      "stock_id": "5425",
+      "stock_name": "台半",
+      "InternationalCode": "",
+      "RecentlyDeclareDate": "2023-05-17",
+      "NumberOfSharesIssued": 263485486,
+      "ForeignInvestmentShares": 24440457,
+      "ForeignInvestmentRemainRatio": 90.72,
+      "ForeignInvestmentSharesRatio": 9.27,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 239045029,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1793905597945043,
+    "record_key": "0"
+  },
+  {
+    "date": "2024-04-22",
+    "symbol": "5425",
+    "payload": {
+      "date": "2024-04-22",
+      "note": "",
+      "stock_id": "5425",
+      "stock_name": "台半",
+      "InternationalCode": "",
+      "RecentlyDeclareDate": "2023-05-17",
+      "NumberOfSharesIssued": 263485486,
+      "ForeignInvestmentShares": 24299457,
+      "ForeignInvestmentRemainRatio": 90.77,
+      "ForeignInvestmentSharesRatio": 9.22,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 239186029,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1793905486918295,
+    "record_key": "0"
+  },
+  {
+    "date": "2023-04-21",
+    "symbol": "6488",
+    "payload": {
+      "date": "2023-04-21",
+      "note": "",
+      "stock_id": "6488",
+      "stock_name": "環球晶",
+      "InternationalCode": "",
+      "RecentlyDeclareDate": "2022-11-09",
+      "NumberOfSharesIssued": 435237000,
+      "ForeignInvestmentShares": 110512155,
+      "ForeignInvestmentRemainRatio": 74.6,
+      "ForeignInvestmentSharesRatio": 25.39,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 324724845,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1793945068633116,
+    "record_key": "0"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "feature": "30 trading-day chip fields in quick screening and strategy research",
+  "new_fields": 14,
+  "backend_checks": {
+    "research_package": "passed",
+    "chip_analysis_and_http_integration": "passed on isolated PostgreSQL",
+    "coverage": ["29/30-session boundary", "chart parity including existing periods", "exact and daily whole-lot rounding", "daily and interval broker ranking", "cutoff-date historical shares", "missing data remains unknown", "new listings", "ETF ratio not applicable", "screening/full-load parity", "intraday prior-day alignment", "preflight dependencies"]
+  },
+  "browser_checks": {
+    "environment": "disposable localhost:8081 fixture; separate host from production authentication",
+    "all_14_fields_available": true,
+    "quick_screening": "matched 2330 fixture on 2026-11-13",
+    "fixture_values": {"foreign_whole_lots30": 30, "trust_whole_capital30_percent": -0.3, "broker_interval_whole_capital30_percent": 0.6, "broker_interval_whole_lots30": 60},
+    "strategy_copy_entry_and_exit_preview": "passed",
+    "saved_screen_and_strategy_reload": "passed",
+    "mobile": {"viewport_width": 390, "document_scroll_width": 375},
+    "final_console_errors": [],
+    "screenshots": ["20261115-research30-screening.jpg", "20261115-research30-strategy.jpg", "20261115-research30-mobile.jpg"]
+  },
+  "deployment": {
+    "production_image_build": "passed",
+    "services_updated": ["api", "screening", "backtest"],
+    "api_healthcheck": "passed",
+    "database_migration": false,
+    "historical_data_redownload": false
+  }
+}

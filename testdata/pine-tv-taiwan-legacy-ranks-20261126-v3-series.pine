@@ -1,0 +1,8 @@
+//@version=3
+study("Pine TW Series Function Rank 3")
+seriesRank = dayofmonth % 2
+pick(trigger, source, rank) =>
+    valuewhen(trigger, source, rank)
+first = pick(close >= open, close, 0)
+second = pick(close >= open, close, seriesRank)
+plot(first + second, "LR_invalid")

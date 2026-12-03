@@ -1,0 +1,116 @@
+{
+  "tables": [
+    {
+      "title": "日統計",
+      "fields": [
+        "文件名稱",
+        "資料日期",
+        "下載",
+        "檢視網頁",
+        "備註"
+      ],
+      "data": [
+        [
+          "日行情表(電腦議價點選成交)",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdes010.20211108-C.csv",
+          "./day/com-pricing.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "日行情表(系統外議價成交)",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdcs002.20211108-C.csv",
+          "./day/out-pricing.html?date=2021/11/08",
+          "本資訊自民國100年03月起開始提供"
+        ],
+        [
+          "證券商總分支據點營業額統計表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss001.20211108-C.csv",
+          "./day/sf-branch.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "全體證券商營業額日統計表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss002.20211108-C.csv",
+          "./day/sf-summary.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "推薦證券商營業額統計表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss003.20211108-C.csv",
+          "./day/rsf-summary.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "買賣日報表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss004.20211108-C.csv",
+          "./day/report.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "外資投資持股統計",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss005.20211108-C.csv",
+          "./day/foreign-invest.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "主要機構法人投資興櫃股票日彙總表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss006.20211108-C.csv",
+          "./day/major-inst.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "熱門股券商進出排行",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss007.20211108-C.csv",
+          "./day/active.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ],
+        [
+          "興櫃股票推薦證券商家數排行",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdes003.20211108-C.csv",
+          "./day/rsf-rank.html?date=2021/11/08",
+          "本資訊自民國102年03月起開始提供"
+        ],
+        [
+          "興櫃股票漲幅排行",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdes004.20211108-C.csv",
+          "./day/advance.html?date=2021/11/08",
+          "本資訊自民國102年03月起開始提供"
+        ],
+        [
+          "興櫃股票跌幅排行",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdes005.20211108-C.csv",
+          "./day/decline.html?date=2021/11/08",
+          "本資訊自民國102年03月起開始提供"
+        ],
+        [
+          "各推薦證券商推薦興櫃股票一覽表",
+          "110/11/08",
+          "/zh-tw/emerging/dailyDl?name=EMdss008.20211108-C.csv",
+          "./day/rsf.html?date=2021/11/08",
+          "本資訊自民國96年01月起開始提供，民國91年01月至95年12月資訊<a href=\"https://hist.tpex.org.tw/Hist/EMERGINGSTOCK/HISTORICAL/NSHISTORY.HTML\" target=\"_blank\">由此查詢</a>"
+        ]
+      ],
+      "date": "110/11/08",
+      "aDateTitle": "110年11",
+      "keyWord": "月資訊",
+      "date2": "2021/11/08",
+      "summary": [],
+      "notes": []
+    }
+  ],
+  "date": "20211108",
+  "template": "/template/emerging/dailyList",
+  "stat": "ok"
+}

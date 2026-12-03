@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW v6 signed volume log check", precision=0, calc_bars_count=5)
+[t, q] = request.security_lower_tf(syminfo.tickerid, "1", [time, volume], calc_bars_count=4000)
+log.info("VDTEST|" + syminfo.tickerid + "|" + str.tostring(time) + "|" + str.tostring(volume) + "|" + str.tostring(t.size()) + "|" + str.tostring(q.sum()))
+plot(q.sum(), "Volume log check")

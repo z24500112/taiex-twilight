@@ -1,0 +1,130 @@
+{
+  "from": "2026-08-29",
+  "through": "2026-11-27",
+  "session": "regular",
+  "volume_unit": "shares",
+  "endpoint": "GET /realtime/candles/{symbol}?date=2026-11-27&interval={minutes}&include_closing_auction=false",
+  "inputs": {
+    "file": "pine-site-taiwan-momentum-20261129-minutes.json.gz",
+    "sha256": "a7c12d4f5cd52558cbda421975103df3125de4eabdcfb80fb2e7a115e4b46958"
+  },
+  "response": {
+    "file": "pine-site-taiwan-trade-minutes-20261203-momentum-api.json.gz",
+    "sha256": "5bda1364b4206e219b87d4960d7e220b4f90a80ce7a5be9303b3c00d401fdf94",
+    "response_sha256": "cfcfde09a04c4bd52179a5088ceaa0dac90ab8055c915feb8a55943db0f2180a"
+  },
+  "symbols": {
+    "6488": {
+      "official": {
+        "rows": 4681,
+        "days": 19,
+        "from": "2026-11-03",
+        "to": "2026-11-27"
+      },
+      "sampled": {
+        "rows": 0,
+        "days": 0,
+        "from": null,
+        "to": null
+      },
+      "intervals": {
+        "1": {
+          "rows": 4662,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:24:00+08:00",
+          "confirmed": 4662
+        },
+        "5": {
+          "rows": 985,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 859
+        },
+        "10": {
+          "rows": 508,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 420
+        },
+        "15": {
+          "rows": 342,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:15:00+08:00",
+          "confirmed": 271
+        },
+        "30": {
+          "rows": 171,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 124
+        },
+        "60": {
+          "rows": 95,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 63
+        }
+      }
+    },
+    "0050": {
+      "official": {
+        "rows": 266,
+        "days": 1,
+        "from": "2026-11-04",
+        "to": "2026-11-04"
+      },
+      "sampled": {
+        "rows": 4480,
+        "days": 17,
+        "from": "2026-11-05",
+        "to": "2026-11-27"
+      },
+      "intervals": {
+        "1": {
+          "rows": 4648,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:24:00+08:00",
+          "confirmed": 4619
+        },
+        "5": {
+          "rows": 935,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 903
+        },
+        "10": {
+          "rows": 478,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 443
+        },
+        "15": {
+          "rows": 320,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:15:00+08:00",
+          "confirmed": 285
+        },
+        "30": {
+          "rows": 160,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 127
+        },
+        "60": {
+          "rows": 89,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 61
+        }
+      }
+    }
+  },
+  "previous": {
+    "file": "pine-site-taiwan-momentum-20261129-minute-sources.json",
+    "sha256": "43dac758959318940d6974edde79129585c1e707506d6ea61c674a9ed43e5c48"
+  },
+  "priorReport": {
+    "file": "pine-site-taiwan-trade-minutes-20261203-previous-momentum-report.json.gz",
+    "sha256": "20f3f06aa9642b3367e82ca945931f0aa73e7b037eafb840362172578792e1a3"
+  }
+}

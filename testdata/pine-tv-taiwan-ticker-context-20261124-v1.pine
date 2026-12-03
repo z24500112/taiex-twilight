@@ -1,0 +1,5 @@
+//@version=1
+study("Pine Taiwan Legacy Ticker 1", precision=10)
+plot(volume, "LTC_Volume")
+plot(security("TWSE_DLY:0050", "D", close), "LTC_DefaultClose")
+plot(security("TWSE_DLY:0050", "D", volume), "LTC_DefaultVolume")

@@ -1,0 +1,4 @@
+//@version=3
+study("TW weekly merge lookahead v3")
+ahead = input(false)
+plot(security("TWSE_DLY:00981A", "W", close, lookahead=ahead))

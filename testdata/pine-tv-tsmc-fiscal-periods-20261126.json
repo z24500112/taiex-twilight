@@ -1,0 +1,344 @@
+{
+  "source": "TradingView Supercharts Pine Editor, Download chart data using UNIX timestamps",
+  "layout": "Pine 相容性驗證",
+  "captured_at": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "exchange_timezone": "Asia/Taipei",
+  "chart_timezone": "UTC+8",
+  "session": "regular",
+  "chart": "candles",
+  "currency": "TWD",
+  "dividend_adjustment": false,
+  "inputs": {},
+  "series": [
+    {
+      "column": "FP_rev_FY_on",
+      "field": "TOTAL_REVENUE",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_rev_FY_off",
+      "field": "TOTAL_REVENUE",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_rev_TTM_on",
+      "field": "TOTAL_REVENUE",
+      "period": "TTM",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_rev_TTM_off",
+      "field": "TOTAL_REVENUE",
+      "period": "TTM",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_rev_FH_on",
+      "field": "TOTAL_REVENUE",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_rev_FH_off",
+      "field": "TOTAL_REVENUE",
+      "period": "FH",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_gross_FY_on",
+      "field": "GROSS_PROFIT",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_gross_FY_off",
+      "field": "GROSS_PROFIT",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_gross_TTM_on",
+      "field": "GROSS_PROFIT",
+      "period": "TTM",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_gross_TTM_off",
+      "field": "GROSS_PROFIT",
+      "period": "TTM",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_gross_FH_on",
+      "field": "GROSS_PROFIT",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_gross_FH_off",
+      "field": "GROSS_PROFIT",
+      "period": "FH",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_oper_FY_on",
+      "field": "OPER_INCOME",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_oper_FY_off",
+      "field": "OPER_INCOME",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_oper_TTM_on",
+      "field": "OPER_INCOME",
+      "period": "TTM",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_oper_TTM_off",
+      "field": "OPER_INCOME",
+      "period": "TTM",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_oper_FH_on",
+      "field": "OPER_INCOME",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_oper_FH_off",
+      "field": "OPER_INCOME",
+      "period": "FH",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_pretax_FY_on",
+      "field": "PRETAX_INCOME",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_pretax_FY_off",
+      "field": "PRETAX_INCOME",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_pretax_TTM_on",
+      "field": "PRETAX_INCOME",
+      "period": "TTM",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_pretax_TTM_off",
+      "field": "PRETAX_INCOME",
+      "period": "TTM",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_pretax_FH_on",
+      "field": "PRETAX_INCOME",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_pretax_FH_off",
+      "field": "PRETAX_INCOME",
+      "period": "FH",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_net_FY_on",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_net_FY_off",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_net_TTM_on",
+      "field": "NET_INCOME",
+      "period": "TTM",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_net_TTM_off",
+      "field": "NET_INCOME",
+      "period": "TTM",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_net_FH_on",
+      "field": "NET_INCOME",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_net_FH_off",
+      "field": "NET_INCOME",
+      "period": "FH",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_retained_FY_on",
+      "field": "RETAINED_EARNINGS",
+      "period": "FY",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_retained_FY_off",
+      "field": "RETAINED_EARNINGS",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "FP_retained_FH_on",
+      "field": "RETAINED_EARNINGS",
+      "period": "FH",
+      "gaps": "on"
+    },
+    {
+      "column": "FP_retained_FH_off",
+      "field": "RETAINED_EARNINGS",
+      "period": "FH",
+      "gaps": "off"
+    }
+  ],
+  "programs": {
+    "v4": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v4.pine",
+      "sha256": "f77f2d9917938a263fdec4fa6546524ff4d844e15458de383020db4168cc94f2",
+      "editor_fnv32_lf": "2d2b4012"
+    },
+    "v5": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v5.pine",
+      "sha256": "1d0387c6c33e0b9a78266282793fcc840ddfad665b71af60a9bfa08f0b12fad9",
+      "editor_fnv32_lf": "3951eb60"
+    },
+    "v6": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v6.pine",
+      "sha256": "044bb64e9253ce5606b79c0d3aa2238425cb6c7c71a9b35f1619c7a0ef0d3ecf",
+      "editor_fnv32_lf": "2ce2b310"
+    },
+    "v5-transparent": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v5-transparent.pine",
+      "sha256": "96b0152a7171f6e9a3b73a9aec646b20ecf9bc80fe794a3aa8b2444576161af8",
+      "editor_fnv32_lf": "9d54de8e"
+    },
+    "v6-transparent": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v6-transparent.pine",
+      "sha256": "e1f08ff35224433e8550e84634ba85341fa3d175b10b176f2c0b0690c7d2da85",
+      "editor_fnv32_lf": "c5fb897e"
+    },
+    "v6-first-bar": {
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-v6-first-bar.pine",
+      "sha256": "7a6cb3184e3e8f4f4925697336a372ab833e4b899672dda78360c29c5b9ad719",
+      "editor_fnv32_lf": "3d80756e"
+    }
+  },
+  "captures": [
+    {
+      "id": "1D-v4",
+      "program": "v4",
+      "version": 4,
+      "timeframe": "1D",
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-1D-v4.csv.gz",
+      "csv_sha256": "9cafec9a1851750746632416e60e5dcaedea25aa873a5c54475c6aa5a5eb1750",
+      "original_csv_sha256": "122cd09170c47e53253078bd7be0450030fd7562d064b67acbc445d9dae4a68b",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "1D-v5",
+      "program": "v5",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-1D-v5.csv.gz",
+      "csv_sha256": "9cafec9a1851750746632416e60e5dcaedea25aa873a5c54475c6aa5a5eb1750",
+      "original_csv_sha256": "122cd09170c47e53253078bd7be0450030fd7562d064b67acbc445d9dae4a68b",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "1D-v6",
+      "program": "v6",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-1D-v6.csv.gz",
+      "csv_sha256": "9cafec9a1851750746632416e60e5dcaedea25aa873a5c54475c6aa5a5eb1750",
+      "original_csv_sha256": "122cd09170c47e53253078bd7be0450030fd7562d064b67acbc445d9dae4a68b",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "60-v6",
+      "program": "v6",
+      "version": 6,
+      "timeframe": "60",
+      "file": "pine-tv-tsmc-fiscal-periods-20261126-60-v6.csv.gz",
+      "csv_sha256": "252c717246ddc935b7a7cbfccd204b841c063fb84b0e328cc04c7eb36f86b40c",
+      "original_csv_sha256": "c1160a90730e1b74a813ae9025252ec81aa4d30a2ce106f243a680151c25c8b8",
+      "rows": 300,
+      "first": 1787792400000,
+      "last": 1795582800000
+    }
+  ],
+  "preliminary_capture": {
+    "id": "1D-v6-transparent",
+    "program": "v6-transparent",
+    "version": 6,
+    "timeframe": "1D",
+    "file": "pine-tv-tsmc-fiscal-periods-20261126-1D-v6-transparent.csv.gz",
+    "csv_sha256": "9cafec9a1851750746632416e60e5dcaedea25aa873a5c54475c6aa5a5eb1750",
+    "original_csv_sha256": "122cd09170c47e53253078bd7be0450030fd7562d064b67acbc445d9dae4a68b",
+    "rows": 300,
+    "first": 1756429200000,
+    "last": 1795568400000
+  },
+  "preliminary_diagnostic": {
+    "version": 5,
+    "program": "v5-transparent",
+    "timeframe": "1D",
+    "code": "RE10140",
+    "message": "The script creates too many plots (72). The limit is 64."
+  },
+  "export_columns": "Original chart time, OHLCV, and the exact values of the fiscal plots. Unrelated chart layers are omitted.",
+  "first_bar_capture": {
+    "id": "60-v6-first-bar",
+    "program": "v6-first-bar",
+    "version": 6,
+    "timeframe": "60",
+    "file": "pine-tv-tsmc-fiscal-periods-20261126-60-v6-first-bar.csv.gz",
+    "csv_sha256": "28e5f0bf11c5a2da7ffa9d25c6db131c030fed15ed25febf1d260aec9a7fb115",
+    "original_csv_sha256": "340a9ad70ba267c25d04b0f5a1e08cae6e2e4364d7389c54aaef3a06c9e243e5",
+    "rows": 300,
+    "first": 1787792400000,
+    "last": 1795582800000,
+    "calc_bars_count": 85,
+    "firstCalculatedTime": 1793667600000,
+    "columns": [
+      "FFB_rev_on",
+      "FFB_rev_off",
+      "FFB_pretax_on",
+      "FFB_pretax_off",
+      "FFB_index",
+      "FFB_first",
+      "FFB_close_time"
+    ]
+  }
+}

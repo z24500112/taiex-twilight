@@ -1,0 +1,8 @@
+//@version=6
+indicator("Taiwan conditional switch types 6")
+emit(flag) =>
+    switch
+        flag => log.info("TWCOND~side effect")
+        => str.tostring(close)
+emit(close > open)
+plot(close)

@@ -1,0 +1,210 @@
+{
+  "fixture": "pine-tv-taiwan-legacy-merge-options-20261126.json",
+  "fixture_sha256": "37906e2e07821373d45a744f2d8265a3b0432d27f48e564c97ff439aeac9bd69",
+  "diagnostics": [
+    {
+      "source_sha256": "15fb1e7a729921d0e4f45a769e50a1c815f48582591a2fdafd76c1c7504a214e",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Undeclared identifier `barmerge.gaps_off`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "b5944f54432f2172bac97c96792190a41cd7779812dbe622bafd125170929904",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Undeclared identifier `barmerge.lookahead_on`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "66bd174bff6054db9365237a7a9f150ceca177452133f1633bf7369dd881e791",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.gaps_off`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "4608c12eab58b2e57037d1feb3ac58868904f7f0e3641af9972292176f4bd961",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.lookahead_on`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "6b451b2afa0d828b74a1cab87912e45431d2bf169759c4ab10aa7e5495c5e166",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.gaps_off`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "f3621c6d515168285535cb06d211bb4eabab42ec9faceb9de1e5c0ead177d31a",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.lookahead_on`;",
+      "matched": true
+    },
+    {
+      "source_sha256": "63088ee6b792ae8722f1db385ca20df408cba5c214fdac772fe279e3d79763a5",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.gaps_off`",
+      "matched": true
+    },
+    {
+      "source_sha256": "80bae39508f520a00562cd05d6db674f6e7546948c8b192b64946209e705ea6c",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.lookahead_on`",
+      "matched": true
+    },
+    {
+      "source_sha256": "8d2a5a4424ba43e8eecfe816ce1e26e6b5aa73e4b9e9ca470a726a7b1cec237c",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Undeclared identifier `barmerge.gaps_off`",
+      "matched": true
+    },
+    {
+      "source_sha256": "c643ffc0111ecb985b786838c0587a27b0fe5e6c7081135595048ed0a43a3ed1",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Undeclared identifier `barmerge.lookahead_on`",
+      "matched": true
+    },
+    {
+      "source_sha256": "00f8143c847e62a728ad852e98cc95e701d63cdca13860a25a55f7ba41904775",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.gaps_off`",
+      "matched": true
+    },
+    {
+      "source_sha256": "3b32179f345c1b9491fbb2e2e0f936dd886a7c4f5efd64f27aa02b9ec1dc769a",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `barmerge.lookahead_on`",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "v3": {
+    "status": "model",
+    "reads": [
+      [
+        "bars",
+        "TWSE_DLY:00981A",
+        "1W"
+      ],
+      [
+        "symbol",
+        "TWSE_DLY:00981A"
+      ]
+    ],
+    "closedWeeks": 21,
+    "unpairedWeeks": [
+      1795395600000
+    ],
+    "firstDay": 1783299600000,
+    "lastDay": 1795136400000,
+    "eligibleDays": 94,
+    "checks": {
+      "Volume shares": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_off_time": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_off_close": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_off_volume": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_on_time": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_on_close": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "off_on_volume": {
+        "compared": 94,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "on_off_time": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783558800000
+      },
+      "on_off_close": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783558800000
+      },
+      "on_off_volume": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783558800000
+      },
+      "on_on_time": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "on_on_close": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783299600000
+      },
+      "on_on_volume": {
+        "compared": 94,
+        "missing": 74,
+        "differences": 0,
+        "firstValid": 1783299600000
+      }
+    },
+    "totals": {
+      "compared": 1222,
+      "missing": 444,
+      "differences": 0
+    }
+  },
+  "passed": true
+}

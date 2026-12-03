@@ -1,0 +1,5870 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "hashes": {
+    "native": "e8ffe1bf29077e241c1b88f83ed661510762c9f167a76bcb18d8c9593252887d",
+    "clocks": "3dd0fbbc3b6b25606346d4db920cb8d65d419b6cc225e124f7e12ebde2bba1a8",
+    "site": "c677e3d2c223b0850e39718960c5088d9d093c81875ac281539e2627883b2d70",
+    "daily": "71f177c832e2880893ac26a20b22ea5c9f48af10cbac5dd6e01dcadcae62826e"
+  },
+  "fixture": "pine-tv-taiwan-bands-20261125.json",
+  "cutoff": "2026-11-24",
+  "cases": [
+    {
+      "id": "2330-1D-v6-bands",
+      "version": 6,
+      "timeframe": "1D",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4-legacy",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "legacy",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v5-bands",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v3-bands",
+      "version": 3,
+      "timeframe": "1D",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1D-v2-bands",
+      "version": 2,
+      "timeframe": "1D",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1D-v1-bands",
+      "version": 1,
+      "timeframe": "1D",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 59,
+            "differences": 0,
+            "firstValid": 1757379600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": 1757638800000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1756947600000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1M-v4-legacy",
+      "version": 4,
+      "timeframe": "1M",
+      "kind": "legacy",
+      "rows": 387,
+      "prefix": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 386,
+            "missing": 334,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 386,
+            "missing": 331,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_FULL_BASIS": {
+            "compared": 386,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": 794019600000
+          },
+          "TCB_KC_FULL_UP": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_FULL_DOWN": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "open-bar": 1
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 63,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 63,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1M-v5-bands",
+      "version": 5,
+      "timeframe": "1M",
+      "kind": "bands",
+      "rows": 387,
+      "prefix": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 386,
+            "missing": 334,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 386,
+            "missing": 331,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_FULL_BASIS": {
+            "compared": 386,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": 794019600000
+          },
+          "TCB_KC_FULL_UP": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_FULL_DOWN": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "open-bar": 1
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 63,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 63,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1M-v6-bands",
+      "version": 6,
+      "timeframe": "1M",
+      "kind": "bands",
+      "rows": 387,
+      "prefix": 0,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 386,
+            "missing": 338,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 386,
+            "missing": 334,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 386,
+            "missing": 331,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 386,
+            "missing": 332,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 386,
+            "missing": 333,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_FULL_BASIS": {
+            "compared": 386,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": 794019600000
+          },
+          "TCB_KC_FULL_UP": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_FULL_DOWN": {
+            "compared": 386,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 796870800000
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 386,
+            "missing": 335,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 386,
+            "missing": 386,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "open-bar": 1
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_SIGNAL": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_HIST": {
+            "compared": 63,
+            "missing": 15,
+            "differences": 0,
+            "firstValid": 1667264400000
+          },
+          "TCB_CCI": {
+            "compared": 63,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1656637200000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 63,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1648774800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_UP": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 63,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1651539600000
+          },
+          "TCB_BBW": {
+            "compared": 63,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1654045200000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_TR": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_HL": {
+            "compared": 63,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1659315600000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 63,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-site-bar": 323,
+            "missing-initial-history": 63,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "missing-site-bar": 323,
+            "open-bar": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1W-v6-bands",
+      "version": 6,
+      "timeframe": "1W",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 10,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 7245,
+          "missing": 6105,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_SIGNAL": {
+            "compared": 315,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1762736400000
+          },
+          "TCB_HIST": {
+            "compared": 315,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1762736400000
+          },
+          "TCB_CCI": {
+            "compared": 315,
+            "missing": 273,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 315,
+            "missing": 255,
+            "differences": 0,
+            "firstValid": 1758502800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_UP": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BBW": {
+            "compared": 315,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 315,
+            "missing": 315,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_TR": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_HL": {
+            "compared": 315,
+            "missing": 263,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 315,
+            "missing": 315,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 315,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 315,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 315,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "open-bar": 1
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 6279,
+          "missing": 5139,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_SIGNAL": {
+            "compared": 273,
+            "missing": 224,
+            "differences": 0,
+            "firstValid": 1762736400000
+          },
+          "TCB_HIST": {
+            "compared": 273,
+            "missing": 224,
+            "differences": 0,
+            "firstValid": 1762736400000
+          },
+          "TCB_CCI": {
+            "compared": 273,
+            "missing": 231,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 273,
+            "missing": 213,
+            "differences": 0,
+            "firstValid": 1758502800000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_UP": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BBW": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 273,
+            "missing": 273,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_TR": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_HL": {
+            "compared": 273,
+            "missing": 221,
+            "differences": 0,
+            "firstValid": 1760922000000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 273,
+            "missing": 273,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_SIGNAL": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_HIST": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_CCI": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_CCI_ZERO": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_BASIS": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_UP": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_DOWN": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BB_TIGHT": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BBW": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_BBW_ZERO": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-site-bar": 42,
+            "missing-initial-history": 273,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-site-bar": 42,
+            "missing-initial-history": 273,
+            "open-bar": 1
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-site-bar": 42,
+            "missing-initial-history": 273,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_BASIS": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_UP": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_TR_DOWN": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_BASIS": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_UP": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KC_HL_DOWN": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KCW_TR": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KCW_HL": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          },
+          "TCB_KCW_ZERO": {
+            "missing-site-bar": 42,
+            "open-bar": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6-bands",
+      "version": 6,
+      "timeframe": "15",
+      "kind": "bands",
+      "rows": 316,
+      "prefix": 10,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 7268,
+          "missing": 4390,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_SIGNAL": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1794456000000
+          },
+          "TCB_HIST": {
+            "compared": 316,
+            "missing": 191,
+            "differences": 0,
+            "firstValid": 1794456000000
+          },
+          "TCB_CCI": {
+            "compared": 316,
+            "missing": 255,
+            "differences": 0,
+            "firstValid": 1794456900000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 316,
+            "missing": 157,
+            "differences": 0,
+            "firstValid": 1794447900000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 316,
+            "missing": 160,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_UP": {
+            "compared": 316,
+            "missing": 160,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 316,
+            "missing": 160,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 316,
+            "missing": 158,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 316,
+            "missing": 158,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 316,
+            "missing": 158,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 316,
+            "missing": 158,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BBW": {
+            "compared": 316,
+            "missing": 160,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_TR": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_HL": {
+            "compared": 316,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 316,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_KC_FULL_BASIS": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-initial-history": 316
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-initial-history": 316
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 5561,
+          "missing": 3547,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_MACD": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_SIGNAL": {
+            "compared": 239,
+            "missing": 156,
+            "differences": 0,
+            "firstValid": 1794456000000
+          },
+          "TCB_HIST": {
+            "compared": 239,
+            "missing": 156,
+            "differences": 0,
+            "firstValid": 1794456000000
+          },
+          "TCB_CCI": {
+            "compared": 247,
+            "missing": 203,
+            "differences": 0,
+            "firstValid": 1794456900000
+          },
+          "TCB_CCI_ZERO": {
+            "compared": 239,
+            "missing": 129,
+            "differences": 0,
+            "firstValid": 1794447900000
+          },
+          "TCB_BB_BASIS": {
+            "compared": 247,
+            "missing": 132,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_UP": {
+            "compared": 247,
+            "missing": 132,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_DOWN": {
+            "compared": 247,
+            "missing": 132,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "compared": 244,
+            "missing": 130,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "compared": 244,
+            "missing": 130,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "compared": 244,
+            "missing": 130,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BB_TIGHT": {
+            "compared": 248,
+            "missing": 130,
+            "differences": 0,
+            "firstValid": 1794448800000
+          },
+          "TCB_BBW": {
+            "compared": 247,
+            "missing": 132,
+            "differences": 0,
+            "firstValid": 1794450600000
+          },
+          "TCB_BBW_ZERO": {
+            "compared": 239,
+            "missing": 239,
+            "differences": 0,
+            "firstValid": null
+          },
+          "TCB_KC_TR_BASIS": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_TR_UP": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_TR_DOWN": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_BASIS": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_UP": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KC_HL_DOWN": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_TR": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_HL": {
+            "compared": 239,
+            "missing": 153,
+            "differences": 0,
+            "firstValid": 1794453300000
+          },
+          "TCB_KCW_ZERO": {
+            "compared": 239,
+            "missing": 239,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "TCB_MACD": {
+            "missing-site-bar": 46,
+            "different-price-history": 31
+          },
+          "TCB_SIGNAL": {
+            "missing-site-bar": 46,
+            "different-price-history": 31
+          },
+          "TCB_HIST": {
+            "missing-site-bar": 46,
+            "different-price-history": 31
+          },
+          "TCB_CCI": {
+            "missing-site-bar": 46,
+            "different-price-history": 23
+          },
+          "TCB_CCI_ZERO": {
+            "missing-site-bar": 46,
+            "missing-initial-history": 31
+          },
+          "TCB_BB_BASIS": {
+            "missing-site-bar": 46,
+            "different-price-history": 23
+          },
+          "TCB_BB_UP": {
+            "missing-site-bar": 46,
+            "different-price-history": 23
+          },
+          "TCB_BB_DOWN": {
+            "missing-site-bar": 46,
+            "different-price-history": 23
+          },
+          "TCB_BB_DYNAMIC_BASIS": {
+            "missing-site-bar": 46,
+            "different-price-history": 26
+          },
+          "TCB_BB_DYNAMIC_UP": {
+            "missing-site-bar": 46,
+            "different-price-history": 26
+          },
+          "TCB_BB_DYNAMIC_DOWN": {
+            "missing-site-bar": 46,
+            "different-price-history": 26
+          },
+          "TCB_BB_TIGHT": {
+            "missing-site-bar": 46,
+            "different-price-history": 22
+          },
+          "TCB_BBW": {
+            "missing-site-bar": 46,
+            "different-price-history": 23
+          },
+          "TCB_BBW_ZERO": {
+            "missing-site-bar": 46,
+            "missing-initial-history": 31
+          },
+          "TCB_KC_FULL_BASIS": {
+            "missing-site-bar": 46,
+            "missing-initial-history": 270
+          },
+          "TCB_KC_FULL_UP": {
+            "missing-site-bar": 46,
+            "missing-initial-history": 270
+          },
+          "TCB_KC_FULL_DOWN": {
+            "missing-site-bar": 46,
+            "missing-initial-history": 270
+          },
+          "TCB_KC_TR_BASIS": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KC_TR_UP": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KC_TR_DOWN": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KC_HL_BASIS": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KC_HL_UP": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KC_HL_DOWN": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KCW_TR": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KCW_HL": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          },
+          "TCB_KCW_ZERO": {
+            "missing-site-bar": 46,
+            "different-range-history": 31
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v6-cross",
+      "version": 6,
+      "timeframe": "1D",
+      "kind": "cross",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-bar": 2
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-request-bar": 2
+          }
+        }
+      },
+      "reads": {
+        "native": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ]
+        ],
+        "site": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2330-1D-v5-cross",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "cross",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-bar": 2
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-request-bar": 2
+          }
+        }
+      },
+      "reads": {
+        "native": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ]
+        ],
+        "site": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "W"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2330-1D-v4-cross",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "cross",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-bar": 2
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_DENSE_WOPEN": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_WCLOSE": {
+            "compared": 314,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_DENSE_BASIS": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_UPPER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_LOWER": {
+            "compared": 314,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_DENSE_MACD": {
+            "compared": 314,
+            "missing": 99,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_DENSE_SIGNAL": {
+            "compared": 314,
+            "missing": 114,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "TCB_GAP_WOPEN": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_WCLOSE": {
+            "compared": 314,
+            "missing": 247,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "TCB_GAP_BASIS": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_UPPER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_LOWER": {
+            "compared": 314,
+            "missing": 256,
+            "differences": 0,
+            "firstValid": 1759971600000
+          },
+          "TCB_GAP_MACD": {
+            "compared": 314,
+            "missing": 269,
+            "differences": 0,
+            "firstValid": 1761181200000
+          },
+          "TCB_GAP_SIGNAL": {
+            "compared": 314,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1763082000000
+          }
+        },
+        "excluded": {
+          "TCB_DENSE_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_DENSE_SIGNAL": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WOPEN": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_WCLOSE": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_BASIS": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_UPPER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_LOWER": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_MACD": {
+            "open-request-bar": 2
+          },
+          "TCB_GAP_SIGNAL": {
+            "open-request-bar": 2
+          }
+        }
+      },
+      "reads": {
+        "native": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "site": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2330-1D-v6-precision",
+      "version": 6,
+      "timeframe": "1D",
+      "kind": "precision",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4740,
+          "missing": 323,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UNBIASED": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4740,
+          "missing": 323,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UNBIASED": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1D-v4-precision",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "precision",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4424,
+          "missing": 301,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4424,
+          "missing": 301,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 316,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 316,
+            "missing": 23,
+            "differences": 0,
+            "firstValid": 1757293200000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 316,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1757034000000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1W-v6-precision",
+      "version": 6,
+      "timeframe": "1W",
+      "kind": "precision",
+      "rows": 300,
+      "prefix": 26,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 4485,
+          "missing": 3592,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 299,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 299,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_UNBIASED": {
+            "compared": 299,
+            "missing": 240,
+            "differences": 0,
+            "firstValid": 1759194000000
+          }
+        },
+        "excluded": {
+          "TCB_PREC_X": {
+            "open-bar": 1
+          },
+          "TCB_PREC_X2": {
+            "open-bar": 1
+          },
+          "TCB_PREC_BASIS": {
+            "open-bar": 1
+          },
+          "TCB_PREC_UPPER": {
+            "open-bar": 1
+          },
+          "TCB_PREC_WIDTH": {
+            "open-bar": 1
+          },
+          "TCB_PREC_SMA": {
+            "open-bar": 1
+          },
+          "TCB_PREC_SMASQ": {
+            "open-bar": 1
+          },
+          "TCB_PREC_VAR": {
+            "open-bar": 1
+          },
+          "TCB_PREC_DEV": {
+            "open-bar": 1
+          },
+          "TCB_PREC_SUM": {
+            "open-bar": 1
+          },
+          "TCB_PREC_SUMSQ": {
+            "open-bar": 1
+          },
+          "TCB_PREC_MOMENTS": {
+            "open-bar": 1
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "open-bar": 1
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "open-bar": 1
+          },
+          "TCB_PREC_UNBIASED": {
+            "open-bar": 1
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 4095,
+          "missing": 3202,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_PREC_X": {
+            "compared": 273,
+            "missing": 210,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_X2": {
+            "compared": 273,
+            "missing": 210,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "TCB_PREC_BASIS": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_UPPER": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_WIDTH": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SMA": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SMASQ": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_VAR": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_DEV": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SUM": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_SUMSQ": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_MOMENTS": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          },
+          "TCB_PREC_UNBIASED": {
+            "compared": 273,
+            "missing": 214,
+            "differences": 0,
+            "firstValid": 1759194000000
+          }
+        },
+        "excluded": {
+          "TCB_PREC_X": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_X2": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_BASIS": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_UPPER": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_WIDTH": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_SMA": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_SMASQ": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_VAR": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_DEV": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_SUM": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_SUMSQ": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_MOMENTS": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_DYNAMIC_WIDTH": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_WIDTH_PC": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          },
+          "TCB_PREC_UNBIASED": {
+            "missing-site-bar": 26,
+            "open-bar": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4-tuple-call",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "tuple-call",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_BRANCH_BASIS": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_UP": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_DOWN": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_BRANCH_BASIS": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_UP": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_DOWN": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        },
+        "excluded": {}
+      }
+    },
+    {
+      "id": "2330-1D-v4-tuple-literal",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "tuple-literal",
+      "rows": 316,
+      "prefix": 872,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_BRANCH_BASIS": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_UP": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_DOWN": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        },
+        "excluded": {}
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TCB_BRANCH_BASIS": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_UP": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "TCB_BRANCH_DOWN": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          }
+        },
+        "excluded": {}
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "expected": {
+        "version": 4,
+        "program": "v4-tuple-if",
+        "fp": "e8074500",
+        "length": 2195,
+        "line": 32,
+        "column": 1,
+        "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [input float, input float, input float])"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 32 行，第 1 欄：Pine Script v4 Error at @L32:C0: Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [input float, input float, input float])"
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "version": 4,
+        "program": "v4-tuple-if-series",
+        "fp": "8a2b80ac",
+        "length": 2207,
+        "line": 32,
+        "column": 1,
+        "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 32 行，第 1 欄：Pine Script v4 Error at @L32:C0: Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "version": 4,
+        "program": "v4-tuple-mixed",
+        "fp": "b3837510",
+        "length": 252,
+        "line": 3,
+        "column": 1,
+        "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+      },
+      "matched": true
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 99898,
+      "missing": 50798,
+      "differences": 0
+    },
+    "site": {
+      "compared": 71074,
+      "missing": 26252,
+      "differences": 0
+    },
+    "diagnosticsMatched": 3
+  },
+  "baseline": {
+    "runtime_sha256": "b55c0c2681b50072e79885ce1ddb025ac4384b79abae17da302dc360714eb792",
+    "summary": {
+      "native": {
+        "compared": 98950,
+        "missing": 50798,
+        "differences": 10559
+      },
+      "site": {
+        "compared": 70126,
+        "missing": 26252,
+        "differences": 10407
+      },
+      "diagnosticsMatched": 0
+    },
+    "diagnostics": [
+      {
+        "expected": {
+          "version": 4,
+          "program": "v4-tuple-if",
+          "fp": "e8074500",
+          "length": 2195,
+          "line": 32,
+          "column": 1,
+          "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [input float, input float, input float])"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": ""
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "version": 4,
+          "program": "v4-tuple-if-series",
+          "fp": "8a2b80ac",
+          "length": 2207,
+          "line": 32,
+          "column": 1,
+          "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": ""
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "version": 4,
+          "program": "v4-tuple-mixed",
+          "fp": "b3837510",
+          "length": 252,
+          "line": 3,
+          "column": 1,
+          "message": "Return type of one of the 'if' blocks is not compatible with return type of other block(s) ([series[float], series[float], series[float]]; [series[float], series[float], series[float]])"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": ""
+        },
+        "matched": false
+      }
+    ],
+    "cases": [
+      {
+        "id": "2330-1D-v6-bands",
+        "native": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 884
+        },
+        "site": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 884
+        }
+      },
+      {
+        "id": "2330-1D-v4-legacy",
+        "native": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 2468
+        },
+        "site": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 2454
+        }
+      },
+      {
+        "id": "2330-1D-v5-bands",
+        "native": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 884
+        },
+        "site": {
+          "compared": 7268,
+          "missing": 1678,
+          "differences": 884
+        }
+      },
+      {
+        "id": "2330-1D-v3-bands",
+        "native": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        },
+        "site": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        }
+      },
+      {
+        "id": "2330-1D-v2-bands",
+        "native": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        },
+        "site": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        }
+      },
+      {
+        "id": "2330-1D-v1-bands",
+        "native": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        },
+        "site": {
+          "compared": 1580,
+          "missing": 395,
+          "differences": 295
+        }
+      },
+      {
+        "id": "2330-1M-v4-legacy",
+        "native": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 443
+        },
+        "site": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 399
+        }
+      },
+      {
+        "id": "2330-1M-v5-bands",
+        "native": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 165
+        },
+        "site": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 164
+        }
+      },
+      {
+        "id": "2330-1M-v6-bands",
+        "native": {
+          "compared": 10036,
+          "missing": 7808,
+          "differences": 165
+        },
+        "site": {
+          "compared": 1449,
+          "missing": 359,
+          "differences": 164
+        }
+      },
+      {
+        "id": "2330-1W-v6-bands",
+        "native": {
+          "compared": 7245,
+          "missing": 6105,
+          "differences": 179
+        },
+        "site": {
+          "compared": 6279,
+          "missing": 5139,
+          "differences": 179
+        }
+      },
+      {
+        "id": "2330-15-v6-bands",
+        "native": {
+          "compared": 7268,
+          "missing": 4390,
+          "differences": 462
+        },
+        "site": {
+          "compared": 5561,
+          "missing": 3547,
+          "differences": 338
+        }
+      },
+      {
+        "id": "2330-1D-v6-cross",
+        "native": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "site": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-1D-v5-cross",
+        "native": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        },
+        "site": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-1D-v4-cross",
+        "native": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 609
+        },
+        "site": {
+          "compared": 4396,
+          "missing": 2148,
+          "differences": 642
+        }
+      },
+      {
+        "id": "2330-1D-v6-precision",
+        "native": {
+          "compared": 4740,
+          "missing": 323,
+          "differences": 1866
+        },
+        "site": {
+          "compared": 4740,
+          "missing": 323,
+          "differences": 1866
+        }
+      },
+      {
+        "id": "2330-1D-v4-precision",
+        "native": {
+          "compared": 4424,
+          "missing": 301,
+          "differences": 1172
+        },
+        "site": {
+          "compared": 4424,
+          "missing": 301,
+          "differences": 1171
+        }
+      },
+      {
+        "id": "2330-1W-v6-precision",
+        "native": {
+          "compared": 4485,
+          "missing": 3592,
+          "differences": 377
+        },
+        "site": {
+          "compared": 4095,
+          "missing": 3202,
+          "differences": 377
+        }
+      },
+      {
+        "id": "2330-1D-v4-tuple-call",
+        "native": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        },
+        "site": {
+          "compared": 948,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-1D-v4-tuple-literal",
+        "native": {
+          "status": "diagnostic",
+          "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Multi-variable assignment must originate directly from a supported built-in function call."
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Multi-variable assignment must originate directly from a supported built-in function call."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "chartFixture": {
+    "file": "pine-tv-taiwan-weekly-merge-inputs-20261127.json",
+    "sha256": "b773282e31b1acbab456b8e44dc51bd56d5cd49ca4497f290bf2119a9906c653"
+  },
+  "captures": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v3.pine",
+      "source_sha256": "5e3cbf4f3486016c2c51bd288e7e35fd3f477f6ef50c4fa996a6855dd17c6b91",
+      "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (405).csv",
+      "csv_sha256": "c5a9eee105a47707224559eab2fa1066250584b02836fa4a049aac8dfd49b934",
+      "packed_sha256": "10102b2817fa54ab1cbf1e35137978e0978271d9d12817039362059535285529",
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "gaps_off price",
+        "gaps_off true",
+        "gaps_on price",
+        "gaps_on true",
+        "lookahead_off price",
+        "lookahead_off true",
+        "lookahead_on price",
+        "lookahead_on true"
+      ],
+      "checkboxes": {
+        "Gaps_off": false,
+        "Gaps_on": true,
+        "Lookahead_off": false,
+        "Lookahead_on": true
+      },
+      "changed": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v3-changed.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (407).csv",
+        "csv_sha256": "95f444f34e10c57dc22a5e0c938da135f7874dfbcfd8b616b54429fa8b9ecd27",
+        "packed_sha256": "d54f2541f30e4ff105311d9210ef219b9e562b1b728e3bab1d6272ceab6d4faa",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Shares",
+          "gaps_off price",
+          "gaps_off true",
+          "gaps_on price",
+          "gaps_on true",
+          "lookahead_off price",
+          "lookahead_off true",
+          "lookahead_on price",
+          "lookahead_on true"
+        ],
+        "checkboxes": {
+          "Gaps_off": true,
+          "Gaps_on": false,
+          "Lookahead_off": true,
+          "Lookahead_on": false
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v4.pine",
+      "source_sha256": "01ed5c24510e5ea7d5b99824242e8c711a2e42a34bf12412633b85ad61df913e",
+      "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (406).csv",
+      "csv_sha256": "c05312292410669e60fb46460ec26ca51a896f61b39539ac4fb2481fce719f20",
+      "packed_sha256": "7a930d1cfc6e492d2ff0a9b2d84dd20fcefac4df0d633326218fbb0098f2cf88",
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "gaps_off price",
+        "gaps_off true",
+        "gaps_on price",
+        "gaps_on true",
+        "lookahead_off price",
+        "lookahead_off true",
+        "lookahead_on price",
+        "lookahead_on true"
+      ],
+      "checkboxes": {
+        "Gaps_off": false,
+        "Gaps_on": true,
+        "Lookahead_off": false,
+        "Lookahead_on": true
+      },
+      "changed": {
+        "file": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v4-changed.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (408).csv",
+        "csv_sha256": "89a438d73558def4d201aac3fa0735f3d92888ee50b4e50897a4b04c7b8b856b",
+        "packed_sha256": "839d53a3e8687364372ddd477ec7bb329a1327589e9a59fd4cc931494183b6fc",
+        "rows": 301,
+        "first": 1756688400000,
+        "last": 1795741200000,
+        "columns": [
+          "Plot",
+          "Plot",
+          "Shares",
+          "gaps_off price",
+          "gaps_off true",
+          "gaps_on price",
+          "gaps_on true",
+          "lookahead_off price",
+          "lookahead_off true",
+          "lookahead_on price",
+          "lookahead_on true"
+        ],
+        "checkboxes": {
+          "Gaps_off": true,
+          "Gaps_on": false,
+          "Lookahead_off": true,
+          "Lookahead_on": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+//@version=6
+indicator("TW equity polyline id methods v6", overlay=true, max_polylines_count=3, calc_bars_count=36, precision=8)
+var array<polyline> remembered = array.new<polyline>()
+polyline missing = na
+polyline.delete(id=missing)
+array<chart.point> p = array.from(chart.point.now(open), chart.point.from_index(bar_index + 1, close))
+polyline x = polyline.new(points=p, line_style=line.style_dotted, line_width=2, force_overlay=true)
+remembered.push(x)
+int initial = polyline.all.size()
+if bar_index % 3 == 0
+    x.delete()
+    polyline.delete(id=x)
+if bar_index >= 2 and bar_index % 3 == 1
+    remembered.get(bar_index - 2).delete()
+plot(bar_index, "PM ordinal")
+plot(time, "PM time")
+plot(time_close, "PM close time")
+plot(volume, "PM volume")
+plot(initial, "PM created")
+plot(polyline.all.size(), "PM left")
+plot(na(missing) ? 1 : 0, "PM cast missing")
+plot(na(x) ? 1 : 0, "PM deleted")
+plot(polyline.all.indexof(x), "PM position")

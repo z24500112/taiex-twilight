@@ -1,0 +1,31 @@
+//@version=6
+strategy("Pine Taiwan Risk size-default 6", initial_capital=100000, pyramiding=8, default_qty_value=8, currency=currency.TWD, margin_long=0, margin_short=0, process_orders_on_close=false)
+n(x) => str.tostring(x, "#.################")
+i = ta.cum(time >= 1793667600000 ? 1 : 0) - 1
+strategy.risk.max_position_size(5)
+if i == 0
+    strategy.entry("Default short", strategy.short)
+if i == 2
+    strategy.close_all()
+if i == 4
+    strategy.entry("Default long", strategy.long, qty=na)
+if i == 6
+    strategy.entry("Default add", strategy.long)
+if i == 8
+    strategy.close_all()
+if i == 10
+    strategy.entry("Explicit", strategy.long, 5)
+if i == 12
+    strategy.entry("Default reverse", strategy.short)
+if i == 14
+    strategy.close_all()
+if time >= 1793667600000 and time <= 1795482000000
+    log.info("TWRK~" + n(time) + "~" + n(time_close) + "~" + n(open) + "~" + n(high) + "~" + n(low) + "~" + n(close) + "~" + n(volume) + "~" + n(syminfo.mintick) + "~" + n(strategy.position_size) + "~" + n(strategy.position_avg_price) + "~" + n(strategy.opentrades) + "~" + n(strategy.closedtrades) + "~" + n(strategy.netprofit) + "~" + n(strategy.equity) + "~" + str.tostring(barstate.isconfirmed))
+    if strategy.opentrades > 0
+        for k = 0 to strategy.opentrades - 1
+            log.info("TWENTRY~" + n(time) + "~" + n(k) + "~" + strategy.opentrades.entry_id(k) + "~" + n(strategy.opentrades.entry_time(k)) + "~" + n(strategy.opentrades.entry_price(k)) + "~" + n(strategy.opentrades.size(k)))
+    if strategy.closedtrades > nz(strategy.closedtrades[1])
+        for k = nz(strategy.closedtrades[1]) to strategy.closedtrades - 1
+            log.info("TWEXIT~" + n(time) + "~" + n(k) + "~" + strategy.closedtrades.entry_id(k) + "~" + strategy.closedtrades.exit_id(k) + "~" + n(strategy.closedtrades.entry_time(k)) + "~" + n(strategy.closedtrades.exit_time(k)) + "~" + n(strategy.closedtrades.entry_price(k)) + "~" + n(strategy.closedtrades.exit_price(k)) + "~" + n(strategy.closedtrades.size(k)) + "~" + n(strategy.closedtrades.profit(k)))
+plot(strategy.position_size, "Position")
+plot(strategy.netprofit, "Net profit")

@@ -1,0 +1,9 @@
+//@version=6
+indicator("TW v6 display numeric-arg", overlay=false, calc_bars_count=55, precision=2)
+plot(bar_index, "DS ordinal", display=display.data_window)
+plot(time, "DS time", display=display.data_window)
+plot(time_close, "DS close time", display=display.data_window)
+plot(volume, "DS volume", display=display.data_window)
+float move = close - open
+plot(move, "DS control", display=display.status_line)
+plot(close, "DS invalid", display=3)

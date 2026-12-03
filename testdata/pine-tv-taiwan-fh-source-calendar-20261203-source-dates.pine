@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW v6 FH source dates", precision=16, calc_bars_count=10000)
+n(float x) => str.tostring(x, "0.################")
+host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume)
+var honHai = array.from("TOTAL_EQUITY", "SHRHLDRS_EQUITY", "COMMON_EQUITY_TOTAL", "MINORITY_INTEREST", "COMMON_STOCK_PAR", "ADDITIONAL_PAID_IN_CAPITAL", "PAID_IN_CAPITAL", "RETAINED_EARNINGS", "OTHER_COMMON_EQUITY", "TREASURY_STOCK_COMMON", "PREFERRED_STOCK_CARRYING_VALUE", "LONG_TERM_DEBT", "OTHER_LIABILITIES_TOTAL", "DEFERRED_TAX_LIABILITIES", "TOTAL_NON_CURRENT_LIABILITIES", "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE", "TOTAL_LIABILITIES", "TOTAL_ASSETS", "EQUITY_TO_ASSET", "TOTAL_CURRENT_ASSETS", "TOTAL_CURRENT_LIABILITIES", "TOTAL_INVENTORY", "CURRENT_RATIO", "QUICK_RATIO")
+var wafers = array.from("TOTAL_CURRENT_ASSETS", "TOTAL_CURRENT_LIABILITIES", "TOTAL_INVENTORY", "TOTAL_ASSETS", "TOTAL_EQUITY", "MINORITY_INTEREST", "CURRENT_RATIO", "QUICK_RATIO", "EQUITY_TO_ASSET")
+key(string ticker, string field) => "FUND:" + str.replace_all(ticker, ":", ";") + ";" + field + "_FH"
+emit(string issuer, array<string> fields) =>
+    string data = ""
+    for field in fields
+        [t, e, v] = request.security(key(issuer, field), "1D", [time, time_close, close], gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+        data += "|" + field + "," + n(t) + "," + n(e) + "," + n(v)
+    log.info("HFS|" + issuer + "|" + host + data)
+ht = request.security(key("TWSE:2317", "TOTAL_EQUITY"), "1D", time, ignore_invalid_symbol=true)
+wt = request.security(key("TPEX:6488", "TOTAL_EQUITY"), "1D", time, ignore_invalid_symbol=true)
+if not na(ht) and (na(ht[1]) or ht != ht[1]) and year(ht) >= 2005 and year(ht) <= 2007
+    emit("TWSE:2317", honHai)
+if not na(wt) and (na(wt[1]) or wt != wt[1]) and year(wt) == 2014
+    emit("TPEX:6488", wafers)
+plot(ht, "Hon Hai source opening time")
+plot(wt, "GlobalWafers source opening time")

@@ -1,0 +1,6 @@
+//@version=5
+indicator("Taiwan Dollar v5", overlay=true)
+plot(close, title=currency.TWD)
+plot(currency.TWD == "TWD" ? close : -close, "TD5_double")
+plot(currency.TWD == 'TWD' ? close : -close, "TD5_single")
+plot(volume, "TD5_volume")

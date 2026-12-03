@@ -1,0 +1,792 @@
+{
+  "source": "TradingView Pine Editor and Download chart data in the ChatGPT in-app browser",
+  "observed_on": "2026-11-26",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "peer": "TWSE_DLY:00662",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "currency": "TWD",
+  "mintick": 5,
+  "dividend_adjustment": false,
+  "cutoff": "2026-11-24",
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "peerInputs": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d"
+  },
+  "peerClocks": {
+    "1D": {
+      "downloaded": "TWSE_DLY_00662, 1D.csv",
+      "file": "pine-tv-taiwan-peer-prices-20261126-00662-1D.csv.gz",
+      "packed_sha256": "6ddd59cc5264ed69d437c06d327e7dd038074486c5d34bf124b74d0a6c4936d1",
+      "csv_sha256": "72e6ce247ecb62e45d0baa86bbd506681e6c669007aa8729d1a9412a94a8b6cf",
+      "rows": 300,
+      "first": 1756170000000,
+      "last": 1795654800000,
+      "columns": [
+        "PS_CLOSE_TIME",
+        "PS_VOLUME"
+      ]
+    },
+    "1W": {
+      "downloaded": "TWSE_DLY_00662, 1W.csv",
+      "file": "pine-tv-taiwan-peer-prices-20261126-00662-1W.csv.gz",
+      "packed_sha256": "92fcae2259b20fcec81e9ec63da185078f0ea892093e6c70701e315db37b43b6",
+      "csv_sha256": "62c099351f419db44067a55e0c7ef8ff9a87fdc6bf822b357f24d6a42b15c1af",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "columns": [
+        "PS_CLOSE_TIME",
+        "PS_VOLUME"
+      ]
+    }
+  },
+  "programs": {
+    "1": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v1.pine",
+      "sha256": "31e7f9cb646e583ac6de0c170cd3546e6979456543ac0250bc144536e0dc5a7f",
+      "editor_fingerprint": "41171912",
+      "columns": [
+        "TF1_C_time",
+        "TF1_C_isdaily",
+        "TF1_C_isweekly",
+        "TF1_C_ismonthly",
+        "TF1_C_isintraday",
+        "TF1_C_mult",
+        "TF1_C_period",
+        "TF1_C_branch",
+        "TF1_D_time",
+        "TF1_D_isdaily",
+        "TF1_D_isweekly",
+        "TF1_D_ismonthly",
+        "TF1_D_isintraday",
+        "TF1_D_mult",
+        "TF1_D_period",
+        "TF1_D_branch",
+        "TF1_W_time",
+        "TF1_W_isdaily",
+        "TF1_W_isweekly",
+        "TF1_W_ismonthly",
+        "TF1_W_isintraday",
+        "TF1_W_mult",
+        "TF1_W_period",
+        "TF1_W_branch"
+      ]
+    },
+    "2": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v2.pine",
+      "sha256": "7b8878729badd426cf122fd0ee18ca457dad6d2b2c49c74b022f265ccf0b45f0",
+      "editor_fingerprint": "eb24da3c",
+      "columns": [
+        "TF2_C_time",
+        "TF2_C_isdaily",
+        "TF2_C_isweekly",
+        "TF2_C_ismonthly",
+        "TF2_C_isintraday",
+        "TF2_C_mult",
+        "TF2_C_period",
+        "TF2_C_branch",
+        "TF2_D_time",
+        "TF2_D_isdaily",
+        "TF2_D_isweekly",
+        "TF2_D_ismonthly",
+        "TF2_D_isintraday",
+        "TF2_D_mult",
+        "TF2_D_period",
+        "TF2_D_branch",
+        "TF2_W_time",
+        "TF2_W_isdaily",
+        "TF2_W_isweekly",
+        "TF2_W_ismonthly",
+        "TF2_W_isintraday",
+        "TF2_W_mult",
+        "TF2_W_period",
+        "TF2_W_branch"
+      ]
+    },
+    "3": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v3.pine",
+      "sha256": "a7e96a869a6f9fb77281abb48ae62d08db109cfd350be90fcb8eff4587242f53",
+      "editor_fingerprint": "52b8718e",
+      "columns": [
+        "TF3_C_time",
+        "TF3_C_isdaily",
+        "TF3_C_isweekly",
+        "TF3_C_ismonthly",
+        "TF3_C_isintraday",
+        "TF3_C_isdwm",
+        "TF3_C_isminutes",
+        "TF3_C_isseconds",
+        "TF3_C_mult",
+        "TF3_C_period",
+        "TF3_C_branch",
+        "TF3_D_time",
+        "TF3_D_isdaily",
+        "TF3_D_isweekly",
+        "TF3_D_ismonthly",
+        "TF3_D_isintraday",
+        "TF3_D_isdwm",
+        "TF3_D_isminutes",
+        "TF3_D_isseconds",
+        "TF3_D_mult",
+        "TF3_D_period",
+        "TF3_D_branch",
+        "TF3_W_time",
+        "TF3_W_isdaily",
+        "TF3_W_isweekly",
+        "TF3_W_ismonthly",
+        "TF3_W_isintraday",
+        "TF3_W_isdwm",
+        "TF3_W_isminutes",
+        "TF3_W_isseconds",
+        "TF3_W_mult",
+        "TF3_W_period",
+        "TF3_W_branch"
+      ]
+    },
+    "4": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v4.pine",
+      "sha256": "6c5c3ebd2595cecc9054f6725d652261ed83faf0ddb725a037116d612d420e05",
+      "editor_fingerprint": "5955bf1f",
+      "columns": [
+        "TF4_C_time",
+        "TF4_C_isdaily",
+        "TF4_C_isweekly",
+        "TF4_C_ismonthly",
+        "TF4_C_isintraday",
+        "TF4_C_isdwm",
+        "TF4_C_isminutes",
+        "TF4_C_isseconds",
+        "TF4_C_mult",
+        "TF4_C_period",
+        "TF4_C_branch",
+        "TF4_D_time",
+        "TF4_D_isdaily",
+        "TF4_D_isweekly",
+        "TF4_D_ismonthly",
+        "TF4_D_isintraday",
+        "TF4_D_isdwm",
+        "TF4_D_isminutes",
+        "TF4_D_isseconds",
+        "TF4_D_mult",
+        "TF4_D_period",
+        "TF4_D_branch",
+        "TF4_W_time",
+        "TF4_W_isdaily",
+        "TF4_W_isweekly",
+        "TF4_W_ismonthly",
+        "TF4_W_isintraday",
+        "TF4_W_isdwm",
+        "TF4_W_isminutes",
+        "TF4_W_isseconds",
+        "TF4_W_mult",
+        "TF4_W_period",
+        "TF4_W_branch"
+      ]
+    },
+    "5": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v5.pine",
+      "sha256": "5834c20303e806dc4e7e62c1ec9d06845cf80cb1fd1ba2ee5017ec1a926b26f7",
+      "editor_fingerprint": "1e946cf8",
+      "columns": [
+        "TF5_C_time",
+        "TF5_C_isdaily",
+        "TF5_C_isweekly",
+        "TF5_C_ismonthly",
+        "TF5_C_isintraday",
+        "TF5_C_isdwm",
+        "TF5_C_isminutes",
+        "TF5_C_isseconds",
+        "TF5_C_isticks",
+        "TF5_C_mult",
+        "TF5_C_period",
+        "TF5_C_branch",
+        "TF5_D_time",
+        "TF5_D_isdaily",
+        "TF5_D_isweekly",
+        "TF5_D_ismonthly",
+        "TF5_D_isintraday",
+        "TF5_D_isdwm",
+        "TF5_D_isminutes",
+        "TF5_D_isseconds",
+        "TF5_D_isticks",
+        "TF5_D_mult",
+        "TF5_D_period",
+        "TF5_D_branch",
+        "TF5_W_time",
+        "TF5_W_isdaily",
+        "TF5_W_isweekly",
+        "TF5_W_ismonthly",
+        "TF5_W_isintraday",
+        "TF5_W_isdwm",
+        "TF5_W_isminutes",
+        "TF5_W_isseconds",
+        "TF5_W_isticks",
+        "TF5_W_mult",
+        "TF5_W_period",
+        "TF5_W_branch"
+      ]
+    },
+    "6": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-v6.pine",
+      "sha256": "c1340b12640e7f83cac778ca8563174ed74b68a505b85012c81ac6d0aa87908e",
+      "editor_fingerprint": "47f89939",
+      "columns": [
+        "TF6_C_time",
+        "TF6_C_isdaily",
+        "TF6_C_isweekly",
+        "TF6_C_ismonthly",
+        "TF6_C_isintraday",
+        "TF6_C_isdwm",
+        "TF6_C_isminutes",
+        "TF6_C_isseconds",
+        "TF6_C_isticks",
+        "TF6_C_mult",
+        "TF6_C_period",
+        "TF6_C_main",
+        "TF6_C_branch",
+        "TF6_D_time",
+        "TF6_D_isdaily",
+        "TF6_D_isweekly",
+        "TF6_D_ismonthly",
+        "TF6_D_isintraday",
+        "TF6_D_isdwm",
+        "TF6_D_isminutes",
+        "TF6_D_isseconds",
+        "TF6_D_isticks",
+        "TF6_D_mult",
+        "TF6_D_period",
+        "TF6_D_main",
+        "TF6_D_branch",
+        "TF6_W_time",
+        "TF6_W_isdaily",
+        "TF6_W_isweekly",
+        "TF6_W_ismonthly",
+        "TF6_W_isintraday",
+        "TF6_W_isdwm",
+        "TF6_W_isminutes",
+        "TF6_W_isseconds",
+        "TF6_W_isticks",
+        "TF6_W_mult",
+        "TF6_W_period",
+        "TF6_W_main",
+        "TF6_W_branch",
+        "TF6_C_volume",
+        "TF6_C_end"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1D.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1D (54).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1738544400000,
+      "last": 1795654800000,
+      "csv_sha256": "f564b97ccf702655b0603ab2f0eea81b2feb64c110adb0f11b5470c14ab8d6a7",
+      "packed_sha256": "853ed133cecc6021da2d21f033aaf8aebc483e44788c6f14519606bbe3a1c210"
+    },
+    {
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1W.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1W (8).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1523235600000,
+      "last": 1795395600000,
+      "csv_sha256": "1bcc392195c597658ac6fa98f9408932497fa25ba06495c6c5fcaeda440ce819",
+      "packed_sha256": "b6a5aad2aae6439843206e78ecb4813d82ffe1c8eee46e998cc6ab7ef8395955"
+    },
+    {
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1M.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1M (8).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000,
+      "csv_sha256": "64dd080fd6433ba06094450aabb21d68f13bcd1eb5002bfd761eeb29f49df95e",
+      "packed_sha256": "e05da089b1842ab9ed1ec562e30b03c27c227465ecbafaf5f54971919c10b61a"
+    },
+    {
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-60.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 60 (8).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1784509200000,
+      "last": 1795669200000,
+      "csv_sha256": "5f47df7953b4ab4ae38f132070e8f50d08eba940b9ab6cc28301b2792205020f",
+      "packed_sha256": "0c4c175e7a35283ade1666bb0f207cd8093574b53e4ccfc26d5693a83cd1740c"
+    },
+    {
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-30.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 30 (8).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1789097400000,
+      "last": 1795669200000,
+      "csv_sha256": "8773b9d715047c49fd802a805b5caa746ea8704891e06c4fc96f1bfd8eddf40a",
+      "packed_sha256": "3bb843435ff9c71ab1dcd3672a3fd78e6c7624bd82d44def49986a323e6d76f6"
+    },
+    {
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-15.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 15 (7).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1792548900000,
+      "last": 1795670100000,
+      "csv_sha256": "df8cd31d2a6a39242564226b7e122bd4887e80bda44303396f5e76148522f61b",
+      "packed_sha256": "54d8cd8de64442b0a3711e1a22f54074648ee97d86c6eecf3b234a15972db584"
+    },
+    {
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-10.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 10 (7).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1793762400000,
+      "last": 1795670400000,
+      "csv_sha256": "b443faed1285024c44c65edd2d7e5e24259d446d8596c5e48b3e5c24b7de716f",
+      "packed_sha256": "1b0af070a3083713313fed9fe04d1bb97adadb30bbc2c380c0fe0787f857b1d4"
+    },
+    {
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-5.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 5 (8).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1794800400000,
+      "last": 1795670400000,
+      "csv_sha256": "cf34379eae35351bb6d08b333b372ed7d1e28f0735266ccdde013ecb6edf7c15",
+      "packed_sha256": "fba551c703a8f0ef135fa62437853fdb6ca402400c5cc6edba0b5300db16c0d6"
+    },
+    {
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1 (12).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1795573080000,
+      "last": 1795670640000,
+      "csv_sha256": "235ab402f7a8fd09d27a66866ffc11b241a46fd1dfbbcbcc1025d31502bb40f3",
+      "packed_sha256": "61abe032cfccbae3fb08f9c8464d4bfcac95c6ff45f16b3011b9d31287c431d6"
+    },
+    {
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-history-1.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1 (16).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "rows": 1848,
+      "first": 1794892380000,
+      "last": 1795670640000,
+      "window": {
+        "start": 1794963600000,
+        "end": 1795152240000
+      },
+      "csv_sha256": "f9ae64569e2b877bb2c9a16631c51f3442c918902c6e3d2fc0dfe9f7daa79c3c",
+      "packed_sha256": "df747c1be6fa02f01eb14454e15912d1c93ee045b1463bd6fb8f21bf458972da"
+    }
+  ],
+  "repeats": [
+    {
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1-repeat1.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1 (13).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1795573080000,
+      "last": 1795670640000,
+      "csv_sha256": "235ab402f7a8fd09d27a66866ffc11b241a46fd1dfbbcbcc1025d31502bb40f3",
+      "packed_sha256": "61abe032cfccbae3fb08f9c8464d4bfcac95c6ff45f16b3011b9d31287c431d6"
+    },
+    {
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-1-repeat2.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1 (14).csv",
+      "versions": [
+        6,
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      "rows": 445,
+      "first": 1795573080000,
+      "last": 1795670640000,
+      "csv_sha256": "235ab402f7a8fd09d27a66866ffc11b241a46fd1dfbbcbcc1025d31502bb40f3",
+      "packed_sha256": "61abe032cfccbae3fb08f9c8464d4bfcac95c6ff45f16b3011b9d31287c431d6"
+    }
+  ],
+  "diagnostic": {
+    "file": "pine-tv-taiwan-timeframe-flags-20261126-v4-ticks.pine",
+    "sha256": "e56d0880680af9c71896195ace385c065dfc93ce4b1d93c0eba63e381f827e88",
+    "editor_fingerprint": "dc746ed2",
+    "columns": [
+      "TF4_C_time",
+      "TF4_C_isdaily",
+      "TF4_C_isweekly",
+      "TF4_C_ismonthly",
+      "TF4_C_isintraday",
+      "TF4_C_isdwm",
+      "TF4_C_isminutes",
+      "TF4_C_isseconds",
+      "TF4_C_isticks",
+      "TF4_C_mult",
+      "TF4_C_period",
+      "TF4_C_branch",
+      "TF4_D_time",
+      "TF4_D_isdaily",
+      "TF4_D_isweekly",
+      "TF4_D_ismonthly",
+      "TF4_D_isintraday",
+      "TF4_D_isdwm",
+      "TF4_D_isminutes",
+      "TF4_D_isseconds",
+      "TF4_D_isticks",
+      "TF4_D_mult",
+      "TF4_D_period",
+      "TF4_D_branch",
+      "TF4_W_time",
+      "TF4_W_isdaily",
+      "TF4_W_isweekly",
+      "TF4_W_ismonthly",
+      "TF4_W_isintraday",
+      "TF4_W_isdwm",
+      "TF4_W_isminutes",
+      "TF4_W_isseconds",
+      "TF4_W_isticks",
+      "TF4_W_mult",
+      "TF4_W_period",
+      "TF4_W_branch"
+    ],
+    "version": 4,
+    "timeframe": "1D",
+    "kind": "Compilation error",
+    "message": "Undeclared identifier 'timeframe.isticks';"
+  },
+  "recent": {
+    "file": "pine-site-taiwan-timeframe-flags-20261126-recent.json.gz",
+    "packed_sha256": "06a0a1fc88eedc29ab2dec0ef02a56b690ecaa8bb7dd178f878cddf0b9e4d492",
+    "baseline": {
+      "file": "pine-site-taiwan-volume-history-20261126-prices.json.gz",
+      "packed_sha256": "89a376d62c60d3b9025c5ed755a9085b9f6a45b19bcee0253c732a97f6f1e27e"
+    },
+    "peerBaseline": {
+      "file": "pine-site-taiwan-volume-history-20261126-peer.json",
+      "sha256": "37c626426b1e22ea07b2dea6245411e94191e1247062958bdff8ce15ea3e58de"
+    }
+  },
+  "earlyPrograms": {
+    "1": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-v1.pine",
+      "sha256": "74feb2be737efd4048eed6c80c7144dcea2b3e570ce943cbb556531c6ebea685",
+      "editor_fingerprint": "896afc69",
+      "columns": [
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ]
+    },
+    "2": {
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-v2.pine",
+      "sha256": "4817c8f08ad5a5d00cf8145edfa9fd3900fb8ebc5e274c921c92cd90d25e8f40",
+      "editor_fingerprint": "c9de273c",
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds"
+      ]
+    }
+  },
+  "earlyCaptures": [
+    {
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-1D.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1D (55).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1738544400000,
+      "last": 1795654800000,
+      "csv_sha256": "cc890ede874b921d27120002ea4e746e0e86212e52978f6765e2ffe210014a47",
+      "packed_sha256": "96eda905c0f3346c744afa0c1843a84436441892b2cccd75f04867fc374f8c88"
+    },
+    {
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-1W.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1W (9).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1523235600000,
+      "last": 1795395600000,
+      "csv_sha256": "2b1df1e34546ee5c5462004f4489c2850d9b4dc4856927402240a86f88f2af22",
+      "packed_sha256": "db552c072379f13dc0aa91601dfd83ed2cff25a62dce872dd7533d26edfa1372"
+    },
+    {
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-1M.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1M (9).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 387,
+      "first": 778381200000,
+      "last": 1793581200000,
+      "csv_sha256": "92109d8bbcaa81fd17842efc4e8635d58002279a6466fe1de19d4119590c1022",
+      "packed_sha256": "a9176053d0f7e99d408d7d710e1b0bbc6c44b9b49457a6c62b08e9154c522aea"
+    },
+    {
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-60.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 60 (9).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1784509200000,
+      "last": 1795669200000,
+      "csv_sha256": "6791d0029864e675bfdfff892a44614c27cf5fb0b2aa9be710a4c42fa11a7037",
+      "packed_sha256": "dc61b1b4b1a2b54d038860872ecf61b9a51f240b5eed06da53665fc170531648"
+    },
+    {
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-30.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 30 (9).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1789097400000,
+      "last": 1795669200000,
+      "csv_sha256": "945dbfd79980c7a7ab55b6a116b07495f424abfc4b20caf574f19bee22d96593",
+      "packed_sha256": "5bffb41f6aaa416c36b89b9b02356f03c988f4aa3b63c0395aabc870a50c7d57"
+    },
+    {
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-15.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 15 (8).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1792548900000,
+      "last": 1795670100000,
+      "csv_sha256": "0b1b3da1df40b92ca74142a209e89a855fcddb6ce697a1423ad72ef0160ff15c",
+      "packed_sha256": "f67a618f9eeab29a6fbaadb40fbf560c4193b63b35f8fa68a9904f9cc46745d1"
+    },
+    {
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-10.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 10 (8).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1793762400000,
+      "last": 1795670400000,
+      "csv_sha256": "41bfcb7161a7fffedb8f95c0e94df28f9e041f46b42b53ec6a8dc8919762c2df",
+      "packed_sha256": "61d5d5e6bf18822b9302bc4fcb7c3e0c2d3733ab01b7d215d182b1ab7eda8668"
+    },
+    {
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-5.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 5 (9).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1794800400000,
+      "last": 1795670400000,
+      "csv_sha256": "5ba501a528d8539c0dfe3109eee25dac3e1b548b18ec933166f89ad4ffeb1ac8",
+      "packed_sha256": "3351103f7ffcecb1bb097ed5309a7d250e5f63b0b40aa73131a3c086a8960201"
+    },
+    {
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-timeframe-flags-20261126-early-1.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1 (15).csv",
+      "versions": [
+        2,
+        1
+      ],
+      "columns": [
+        "EF2_isdwm",
+        "EF2_isminutes",
+        "EF2_isseconds",
+        "EF1_isdwm",
+        "EF1_isminutes",
+        "EF1_isseconds"
+      ],
+      "rows": 445,
+      "first": 1795573080000,
+      "last": 1795670640000,
+      "csv_sha256": "5effb9d64ad3de2c951844d53f17211fa6f94940b055846d1790d9840c57848d",
+      "packed_sha256": "859c0d7e796e0f7720e6a939d58d7d2b69e3bd0838671cb0459c56dc877be150"
+    }
+  ]
+}

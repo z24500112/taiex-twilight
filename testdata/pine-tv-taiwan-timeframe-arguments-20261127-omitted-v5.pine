@@ -1,0 +1,6 @@
+//@version=5
+indicator("TW default seconds v5", calc_bars_count=12)
+string tf = timeframe.from_seconds()
+if bar_index == 2
+    runtime.error("default=[" + tf + "]")
+plot(volume, "Shares")

@@ -1,0 +1,36 @@
+//@version=5
+indicator("Pine Taiwan Color Inputs 5", precision=10)
+lower = input.color(#e6cf1920, "lower shade 5")
+upper = input.color(#E6CF1920, "upper shade 5")
+other = input.color(#1234567B, "other shade 5")
+opaque = input.color(#123456, "opaque shade 5")
+exact = input.color(#12345666, "exact shade 5")
+same(a, b) => a == b
+alphaByte(c) =>
+    found = -1
+    if time >= timestamp("Asia/Taipei", 2025, 9, 1, 0, 0)
+        for i = 0 to 255
+            candidate = color.rgb(color.r(c), color.g(c), color.b(c), 100.0 * (255 - i) / 255.0)
+            if c == candidate
+                found := i
+    found
+plot(color.t(lower), "TWCI_lowerTransparency")
+plot(alphaByte(lower), "TWCI_lowerByte")
+plot(color.t(upper), "TWCI_upperTransparency")
+plot(alphaByte(upper), "TWCI_upperByte")
+plot(color.t(other), "TWCI_otherTransparency")
+plot(alphaByte(other), "TWCI_otherByte")
+plot(color.t(opaque), "TWCI_opaqueTransparency")
+plot(alphaByte(opaque), "TWCI_opaqueByte")
+plot(color.t(exact), "TWCI_exactTransparency")
+plot(alphaByte(exact), "TWCI_exactByte")
+plot(lower == #e6cf1920 ? 1 : 0, "TWCI_lowerLower")
+plot(lower == #E6CF1920 ? 1 : 0, "TWCI_lowerUpper")
+plot(upper == #E6CF1920 ? 1 : 0, "TWCI_upperUpper")
+plot(lower == #E6CF1921 ? 1 : 0, "TWCI_lower33")
+plot(upper == #E6CF1921 ? 1 : 0, "TWCI_upper33")
+plot(lower == upper ? 1 : 0, "TWCI_paired")
+plot(same(lower, upper) ? 1 : 0, "TWCI_inside")
+plot(other == #1234567B ? 1 : 0, "TWCI_other")
+plot(opaque == #123456FF ? 1 : 0, "TWCI_opaque")
+plot(exact == #12345666 ? 1 : 0, "TWCI_exact")

@@ -1,0 +1,3783 @@
+{
+  "fixture_sha256": "bca09b38e26a43c741f8483bbdaf975fae507d93e555404f62b0012e390d1ff9",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "input": {
+    "chart": {
+      "matched": 11,
+      "native": 12,
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 2230,
+            "high": 2230,
+            "low": 2230,
+            "close": 2230,
+            "volume": 11501344
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 2230,
+            "high": 2230,
+            "low": 2230,
+            "close": 2230,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "rawDay": {
+      "ticker": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "rawWeek": {
+      "ticker": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": []
+    },
+    "haDay": {
+      "ticker": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 25.130996830046037,
+            "high": 25.130996830046037,
+            "low": 22.53,
+            "close": 22.810000000000002,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 25.130996830046037,
+            "high": 25.130996830046037,
+            "low": 22.53,
+            "close": 22.810000000000002,
+            "volume": null
+          }
+        }
+      ],
+      "seedTime": 1794186000000,
+      "seedEqual": true,
+      "rawClockRows": 12,
+      "verifiedInputRows": 10
+    },
+    "haWeek": {
+      "ticker": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": [],
+      "seedTime": 1793581200000,
+      "seedEqual": true,
+      "rawClockRows": 12,
+      "verifiedInputRows": 8
+    },
+    "splitDay": {
+      "ticker": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "splitWeek": {
+      "ticker": "TWSE_DLY:00662",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": []
+    }
+  },
+  "captures": [
+    {
+      "id": "options-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "rawID": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawOn": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawOff": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawAuto": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawBack": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawSettlement": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedOff": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedDefault": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedAuto": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedBack": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedSettle": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedSplit": {
+          "expected": "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inherited": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "cashMixed": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "synthetic": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "syntheticStandard": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "syntheticAuto": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "flaggedDaily": [
+            1795482000000
+          ],
+          "flaggedWeek": [
+            1795482000000
+          ],
+          "defaultWeek": [
+            1795482000000
+          ],
+          "splitWeek": [
+            1795482000000
+          ],
+          "inheritedDay": [
+            1795482000000
+          ],
+          "cashDay": [
+            1795482000000
+          ],
+          "standardWeek": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 781,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 18,
+      "idsEqual": 18
+    },
+    {
+      "id": "options-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedDaily.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "flaggedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "defaultWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "splitWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "inheritedDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "cashDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "rawID": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawOn": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawOff": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawAuto": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawBack": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "rawSettlement": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedOff": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedDefault": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedAuto": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedBack": {
+          "expected": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedSettle": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":false,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "changedSplit": {
+          "expected": "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"splits\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inherited": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "cashMixed": {
+          "expected": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "synthetic": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "syntheticStandard": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "syntheticAuto": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"backadjustment\":\"default\",\"settlement-as-close\":true,\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "flaggedDaily": [
+            1795482000000
+          ],
+          "flaggedWeek": [
+            1795482000000
+          ],
+          "defaultWeek": [
+            1795482000000
+          ],
+          "splitWeek": [
+            1795482000000
+          ],
+          "inheritedDay": [
+            1795482000000
+          ],
+          "cashDay": [
+            1795482000000
+          ],
+          "standardWeek": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 781,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 18,
+      "idsEqual": 18
+    },
+    {
+      "id": "fixed-never-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 429,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 15
+    },
+    {
+      "id": "series-never-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 429,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 15
+    },
+    {
+      "id": "literal-never-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 429,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 15
+    },
+    {
+      "id": "unused-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 429,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 15
+    },
+    {
+      "id": "uncalled-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "matched": true
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 429,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 15
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "trace-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "1W"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "first-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "1W"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "wrapped-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "1D"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "synthetic-v5",
+      "version": 5,
+      "status": "diagnostic",
+      "message": "Internal server study error",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Internal server study error",
+      "phase": "runtime",
+      "attempts": 2,
+      "matched": true
+    },
+    {
+      "id": "synthetic-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "guard-v5",
+      "version": 5,
+      "status": "diagnostic",
+      "message": "Internal server study error",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Internal server study error",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "guard-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "lower-v5",
+      "version": 5,
+      "status": "diagnostic",
+      "message": "Internal server study error",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Internal server study error",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "lower-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "conditional-v5",
+      "version": 5,
+      "status": "diagnostic",
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "1W"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "conditional-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "synthetic-first-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "fixed-never-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": true
+    },
+    {
+      "id": "conditional-series-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "1W"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 2,
+      "matched": false,
+      "observed": [
+        "Symbol resolve error: ={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+        "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+      ],
+      "matchedObservations": 1,
+      "pending": "TradingView showed the two invalid standard IDs in different runs of the same source and chart settings."
+    },
+    {
+      "id": "original-v6",
+      "version": 6,
+      "status": "diagnostic",
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "reads": [],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 3,
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "summary": {
+    "models": 7,
+    "quotesCompared": 3707,
+    "quoteDifferences": 0,
+    "idsCompared": 111,
+    "idDifferences": 0,
+    "diagnosticsEqual": 14,
+    "diagnosticsPending": [
+      "conditional-series-v6"
+    ]
+  },
+  "baseline": {
+    "file": "pine-site-taiwan-ticker-stock-options-20261126-before.json",
+    "sha256": "4d70b1e568a540aee8785324c78b01702880bbd5f9178204af70bd3f101646ce",
+    "runtime_sha256": "72a04adae1aea753b83f47c4337e9ca7585a5886b1a576a05b85cc96a3526839",
+    "summary": {
+      "models": 5,
+      "quotesCompared": 2145,
+      "quoteDifferences": 0,
+      "idsCompared": 75,
+      "idDifferences": 0,
+      "diagnosticsEqual": 4,
+      "diagnosticsPending": [
+        "synthetic-v5",
+        "synthetic-v6",
+        "guard-v5",
+        "guard-v6",
+        "lower-v5",
+        "lower-v6",
+        "conditional-v6",
+        "synthetic-first-v6",
+        "fixed-never-v6",
+        "conditional-series-v6",
+        "original-v6"
+      ]
+    }
+  }
+}

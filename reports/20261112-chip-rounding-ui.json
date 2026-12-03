@@ -1,0 +1,11 @@
+{
+  "default": "daily_lots",
+  "period": 5,
+  "foreign": "+5 張",
+  "trust": "−5 張",
+  "broker": "+10 張",
+  "pinned": "2026-09-17",
+  "overflow": false,
+  "calls": 9,
+  "errors": []
+}

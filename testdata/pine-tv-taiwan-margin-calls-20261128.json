@@ -1,0 +1,186 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "captured": "2026-11-28",
+  "layoutName": "Pine 相容性驗證",
+  "version": 6,
+  "calcBarsCount": 300,
+  "currency": "TWD",
+  "chartNumber": 2,
+  "volumeColumn": "Share volume",
+  "indexColumn": "Bar ordinal",
+  "marginLong": 25,
+  "marginShort": 25,
+  "barMagnifier": false,
+  "calcOnOrderFills": false,
+  "captures": [
+    {
+      "kind": "next-open",
+      "source": {
+        "file": "pine-tv-taiwan-margin-calls-20261128-next-open-v6.pine",
+        "sha256": "695bcf8e4660174ea84c8770ca05c9a376f83e07d39477ded69dea10b64a08e7"
+      },
+      "initialCapital": 100000,
+      "percentCommission": 0,
+      "processOrdersOnClose": false,
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (563).csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-next-open-v6.csv.gz",
+        "sha256": "c0ea25964c3a0bc0d9f277e2abc3cf25e8d17a860f7144ee35fe40ebbbddd594",
+        "csv_sha256": "b1e81ef85c17e80705e2d95a6422c705b8a3685b8a555a002f0659168995dd97",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "trades": {
+        "download": "TW_Margin_Next_Open_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-next-open-v6-trades.csv.gz",
+        "sha256": "f7fb1022278b13bdab97228a8a823d05830b0eca0e8f0a57a362a6544f5a1324",
+        "csv_sha256": "8c5b33380d207c0eb47166faac80857ceac6f1beb7573bed59f237f1e15fcaa8",
+        "rows": 134,
+        "trades": 67,
+        "marginCalls": 35
+      }
+    },
+    {
+      "kind": "close-fee",
+      "source": {
+        "file": "pine-tv-taiwan-margin-calls-20261128-close-fee-v6.pine",
+        "sha256": "347ed073ca3da7695002688ec4aa1336f636fe9197e127ce995fb7ee7cd8ecdc"
+      },
+      "initialCapital": 100000,
+      "percentCommission": 0.1,
+      "processOrdersOnClose": true,
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (564).csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-close-fee-v6.csv.gz",
+        "sha256": "9bca3f132a1d5254b8e05b34a200285f8378f62a87d479a96694475f79e5b154",
+        "csv_sha256": "46ea09bf0662ac2d0d150e99d49016ee6a3c158e8500dd68002d5246d39470b8",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "trades": {
+        "download": "TW_Margin_Close_Fee_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-close-fee-v6-trades.csv.gz",
+        "sha256": "10475fc398ef96a95114115f19cbaacc704f6994cec298fd564febb208e9b833",
+        "csv_sha256": "be4b9d8db75a6200d6808de0a3868ad01cac2c90b79c4b51634a479eb7f3d16d",
+        "rows": 146,
+        "trades": 73,
+        "marginCalls": 39
+      }
+    },
+    {
+      "kind": "size-precision",
+      "source": {
+        "file": "pine-tv-taiwan-margin-calls-20261128-size-precision-v6.pine",
+        "sha256": "56f7ad8d87436411fda7f702a9d41b031d05c447b5736f4f4f277702018dcf93"
+      },
+      "initialCapital": 12345678901,
+      "percentCommission": 0.123456789,
+      "processOrdersOnClose": true,
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (565).csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-size-precision-v6.csv.gz",
+        "sha256": "19bd40a6565fc914bb755483d70d550a12c2e9c3644ac54f23948fe2df42bb0f",
+        "csv_sha256": "69a4944e0a1621118b1f5b966ac71d7bfee5fc30b950287915f14c04e291ac9d",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "additionalColumns": [
+        "Last profit",
+        "Open fee"
+      ],
+      "trades": {
+        "download": "TW_Margin_Size_Precision_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-size-precision-v6-trades.csv.gz",
+        "sha256": "79706f0c315798edd4b53243e2b64eaa98efee7b77564a2dc6f380a9319fe1c3",
+        "csv_sha256": "93d9229a3a6ddfc1d30e7f3fa34586d17880905fd5904ca32aab1077f32312d3",
+        "rows": 138,
+        "trades": 69,
+        "marginCalls": 35,
+        "moneyFormat": "compact"
+      }
+    },
+    {
+      "kind": "trade-values",
+      "source": {
+        "file": "pine-tv-taiwan-margin-calls-20261128-trade-values-v6.pine",
+        "sha256": "a2bdd6d524a8c2d46e4c611ee878c789ef3d0fe5130cf0cddbb7f45d654cee4a"
+      },
+      "initialCapital": 12345678901,
+      "percentCommission": 0.123456789,
+      "processOrdersOnClose": true,
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (566).csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-trade-values-v6.csv.gz",
+        "sha256": "b4a3c599272eb3d7037d8cfbdd6bd490ceb58badffe6f3c9c75b0f5408ff3089",
+        "csv_sha256": "a2d149cbc98a9facae7b5d6a6b98c2a15804f4bea7a483a4b59019a53ab266df",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "additionalColumns": [
+        "Last profit",
+        "Open fee",
+        "Previous profit",
+        "Previous fee",
+        "Previous drawdown",
+        "Previous runup",
+        "Open trade profit"
+      ],
+      "trades": {
+        "download": "TW_Margin_Trade_Values_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-margin-calls-20261128-trade-values-v6-trades.csv.gz",
+        "sha256": "79706f0c315798edd4b53243e2b64eaa98efee7b77564a2dc6f380a9319fe1c3",
+        "csv_sha256": "93d9229a3a6ddfc1d30e7f3fa34586d17880905fd5904ca32aab1077f32312d3",
+        "rows": 138,
+        "trades": 69,
+        "marginCalls": 35,
+        "moneyFormat": "compact"
+      }
+    }
+  ],
+  "columns": [
+    "Chart end",
+    "Bar ordinal",
+    "Share volume",
+    "Position",
+    "Average entry",
+    "Liquidation price",
+    "Equity",
+    "Net profit",
+    "Open profit",
+    "Gross profit",
+    "Gross loss",
+    "Account drawdown",
+    "Account drawdown percent",
+    "Account runup",
+    "Account runup percent",
+    "Open trades",
+    "Closed trades",
+    "Last size",
+    "Last entry",
+    "Last exit",
+    "Last drawdown",
+    "Last runup",
+    "Last fee",
+    "Open size",
+    "Open drawdown",
+    "Open runup"
+  ]
+}

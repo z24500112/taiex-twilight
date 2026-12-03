@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW session bars 6", precision=0)
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(session.ismarket ? 1 : 0, "ismarket")
+plot(session.ispremarket ? 1 : 0, "ispremarket")
+plot(session.ispostmarket ? 1 : 0, "ispostmarket")
+plot(session.isfirstbar ? 1 : 0, "isfirstbar")
+plot(session.isfirstbar_regular ? 1 : 0, "isfirstbar_regular")
+plot(session.islastbar ? 1 : 0, "islastbar")
+plot(session.islastbar_regular ? 1 : 0, "islastbar_regular")

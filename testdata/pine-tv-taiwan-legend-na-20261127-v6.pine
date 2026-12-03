@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW plot missing legend", precision=2, calc_bars_count=5)
+plot(close, "NA Last")
+plot(bar_index == 4 ? na : low, "NA Gap")
+plot(high, "NA High")
+plot(float(na), "NA Empty")
+plot(volume, "NA Hidden", display=display.none)
+plot(0, "NA Zero")

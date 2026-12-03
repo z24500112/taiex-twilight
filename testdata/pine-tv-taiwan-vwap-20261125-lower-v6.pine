@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan VWAP Lower 6", precision=10)
+[t, tc, o, h, l, c, v, implicit, plain, weekly] = request.security_lower_tf(syminfo.tickerid, "60", [time, time_close, open, high, low, close, volume, ta.vwap, ta.vwap(close / 11.0), ta.vwap(close / 11.0, timeframe.change("1W"))])
+plot(array.size(t), "Hour count")
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1794790800000 and time <= 1794963600000
+    for i = 0 to array.size(t) - 1
+        log.info("TWVL|" + n(array.get(t, i)) + "," + n(array.get(tc, i)) + "," + n(array.get(o, i)) + "," + n(array.get(h, i)) + "," + n(array.get(l, i)) + "," + n(array.get(c, i)) + "," + n(array.get(v, i)) + "|" + n(time) + "," + n(array.size(t)) + "," + n(array.get(implicit, i)) + "," + n(array.get(plain, i)) + "," + n(array.get(weekly, i)))

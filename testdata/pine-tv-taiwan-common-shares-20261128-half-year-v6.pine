@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW common shares strict half year v6", precision=6, calc_bars_count=300)
+plot(time_close, "Chart end")
+plot(volume, "Chart volume")
+plot(request.financial("TWSE_DLY:2330", "TOTAL_SHARES_OUTSTANDING", "FH", ignore_invalid_symbol=false), "Strict shares")

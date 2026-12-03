@@ -1,0 +1,16 @@
+//@version=5
+indicator("TW timeframe selection v5", precision=0, calc_bars_count=88)
+var values = array.from(1, 2, 4, 5, 6, 9, 10, 11, 14, 15, 16, 29, 30, 31, 44, 45, 46, 59, 60, 61, 89, 90, 91, 119, 120, 121, 299, 300, 301, 599, 600, 601, 899, 900, 901, 1799, 1800, 1801, 3599, 3600, 3601, 86339, 86340, 86341, 86399, 86400, 86401, 172799, 172800, 172801, 604799, 604800, 604801, 1209599, 1209600, 1209601, 2419200, 2505600, 2592000, 2628000, 2628002, 2628003, 2628004, 2678400, 2678401, 31536000, 31536036, 31622400, 2147483647)
+int seconds = array.get(values, bar_index % array.size(values))
+string tf = timeframe.from_seconds(seconds)
+int n = str.length(tf)
+string suffix = str.substring(tf, n - 1, n)
+int unit = suffix == "S" ? 1 : suffix == "D" ? 2 : suffix == "W" ? 3 : suffix == "M" ? 4 : 0
+string digits = unit == 0 ? tf : str.substring(tf, 0, n - 1)
+plot(seconds, "Input seconds")
+plot(unit, "Unit code")
+plot(str.length(digits) == 0 ? 0 : str.tonumber(digits), "Multiplier text")
+plot(timeframe.in_seconds(tf), "Round trip")
+plot(timeframe.in_seconds(), "Chart seconds")
+plot(request.security(syminfo.tickerid, timeframe.from_seconds(604800), timeframe.in_seconds()), "Requested seconds")
+plot(volume, "Input volume")

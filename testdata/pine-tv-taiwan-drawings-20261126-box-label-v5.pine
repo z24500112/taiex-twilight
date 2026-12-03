@@ -1,0 +1,51 @@
+//@version=5
+indicator("Pine Taiwan Box And Label 5", overlay=true, precision=10, max_boxes_count=24, max_labels_count=24)
+active = time >= 1759712400000 and time <= 1795136400000
+var box zone = na
+var box twin = na
+var label early = na
+var label later = na
+var label removed = na
+var int boxes = na
+var int labels = na
+if active
+    if na(zone)
+        zone := box.new(left=bar_index + 1, top=low, right=bar_index - 2, bottom=high, border_color=color.blue, bgcolor=color.new(color.blue, 80))
+        twin := box.copy(zone)
+        early := label.new(bar_index, open, "Original", color=color.orange, textcolor=color.white)
+        later := label.copy(early)
+    box.set_left(zone, bar_index + 1)
+    box.set_right(zone, bar_index - 2)
+    box.set_top(zone, low)
+    box.set_bottom(zone, high)
+    box.set_left(twin, bar_index - 1)
+    box.set_right(twin, bar_index + 2)
+    box.set_top(twin, high + 5)
+    box.set_bottom(twin, low - 5)
+    label.set_xy(early, bar_index - 1, open[1])
+    label.set_text(early, "Start")
+    label.set_xloc(later, time, xloc.bar_time)
+    label.set_y(later, close + 5)
+    label.set_text(later, "Finish")
+    removed := label.new(bar_index, high + 10, "Removed")
+    label.delete(removed)
+    boxes := array.size(box.all)
+    labels := array.size(label.all)
+plot(active ? (time) : na, "DBClock")
+plot(active ? (box.get_left(zone) - bar_index) : na, "DBLeft")
+plot(active ? (box.get_right(zone) - bar_index) : na, "DBRight")
+plot(active ? (box.get_top(zone)) : na, "DBTop")
+plot(active ? (box.get_bottom(zone)) : na, "DBBottom")
+plot(active ? (box.get_left(twin) - bar_index) : na, "DBCopyLeft")
+plot(active ? (box.get_right(twin) - bar_index) : na, "DBCopyRight")
+plot(active ? (box.get_top(twin)) : na, "DBCopyTop")
+plot(active ? (box.get_bottom(twin)) : na, "DBCopyBottom")
+plot(active ? (label.get_x(early) - bar_index) : na, "DBStartX")
+plot(active ? (label.get_y(early)) : na, "DBStartY")
+plot(active ? (label.get_text(early) == "Start" ? 1 : 0) : na, "DBStartText")
+plot(active ? (label.get_x(later)) : na, "DBEndX")
+plot(active ? (label.get_y(later)) : na, "DBEndY")
+plot(active ? (label.get_text(later) == "Finish" ? 1 : 0) : na, "DBEndText")
+plot(active ? (label.get_y(removed)) : na, "DBDeleted")
+plot(active ? (boxes) : na, "DBBoxes")
+plot(active ? (labels) : na, "DBLabels")

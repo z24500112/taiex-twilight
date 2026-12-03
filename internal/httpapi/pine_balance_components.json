@@ -1,0 +1,727 @@
+{
+  "TWSE:2330": [
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2024-12-31",
+      "published_at": "2025-02-27T06:02:03-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000019/tsmc2024q4consolidatedfina.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2127627043,
+        "CurrentFVTPL": 207700,
+        "CurrentFVOCI": 192202657,
+        "CurrentAmortizedCost": 101971322,
+        "CapitalSurplus": 73260765,
+        "SharePremium": 24809704,
+        "DonatedCapital": 11275,
+        "UnappropriatedEarnings": 3606105124,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4108958,
+        "AssociateEquityChange": 1172396,
+        "RetainedEarnings": 3917252023,
+        "PledgedDeposits": 132077
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-03-31",
+      "published_at": "2025-05-15T06:09:20-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000059/tsmc2025q1consolidatdfinan.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2394804250,
+        "CurrentFVTPL": 54369,
+        "CurrentFVOCI": 189928311,
+        "CurrentAmortizedCost": 118298376,
+        "CapitalSurplus": 73307187,
+        "SharePremium": 25586161,
+        "DonatedCapital": 11275,
+        "UnappropriatedEarnings": 3851130370,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4097157,
+        "AssociateEquityChange": 1229442,
+        "RetainedEarnings": 4162277269,
+        "PledgedDeposits": 134029
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-06-30",
+      "published_at": "2025-08-14T06:12:55-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000097/tsmc2025q2consolidatedfina.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2364524340,
+        "CurrentFVTPL": 1765904,
+        "CurrentFVOCI": 163637740,
+        "CurrentAmortizedCost": 104501262,
+        "CapitalSurplus": 73326265,
+        "SharePremium": 25586161,
+        "DonatedCapital": 11275,
+        "UnappropriatedEarnings": 4119740394,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4093849,
+        "AssociateEquityChange": 1251828,
+        "RetainedEarnings": 4430887293,
+        "PledgedDeposits": 120669
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-09-30",
+      "published_at": "2025-11-14T06:05:01-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/a2025q3consolidatedreport-.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2470759384,
+        "CurrentFVTPL": 20955,
+        "CurrentFVOCI": 171753602,
+        "CurrentAmortizedCost": 108521394,
+        "CapitalSurplus": 73361113,
+        "SharePremium": 26343550,
+        "DonatedCapital": 11275,
+        "UnappropriatedEarnings": 4260828797,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4093849,
+        "AssociateEquityChange": 1307625,
+        "RetainedEarnings": 4753530544,
+        "PledgedDeposits": 125817
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-12-31",
+      "published_at": "2026-02-26T06:02:01-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2767856402,
+        "CurrentFVTPL": 100200,
+        "CurrentFVOCI": 175692690,
+        "CurrentAmortizedCost": 124945519,
+        "CapitalSurplus": 73445601,
+        "SharePremium": 26343550,
+        "DonatedCapital": 11280,
+        "UnappropriatedEarnings": 4705070165,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4093999,
+        "AssociateEquityChange": 1365250,
+        "RetainedEarnings": 5103501560,
+        "PledgedDeposits": 129385
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-03-31",
+      "published_at": "2026-05-15T07:54:38-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3035637228,
+        "CurrentFVTPL": 5408,
+        "CurrentFVOCI": 194897632,
+        "CurrentAmortizedCost": 153049764,
+        "CapitalSurplus": 73665831,
+        "SharePremium": 26726501,
+        "DonatedCapital": 11280,
+        "UnappropriatedEarnings": 5193142174,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4093999,
+        "AssociateEquityChange": 1646064,
+        "RetainedEarnings": 5520488484,
+        "PledgedDeposits": 381920
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-06-30",
+      "published_at": "2026-08-14T06:02:33-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3134218213,
+        "CurrentFVTPL": 226375,
+        "CurrentFVOCI": 193182690,
+        "CurrentAmortizedCost": 190385845,
+        "CapitalSurplus": 72290839,
+        "SharePremium": 26726501,
+        "DonatedCapital": 11280,
+        "UnappropriatedEarnings": 5739966200,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4093999,
+        "AssociateEquityChange": 271072,
+        "RetainedEarnings": 6051113099,
+        "PledgedDeposits": 381814
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-09-30",
+      "published_at": "2026-11-13T06:02:30-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+      "tables": [
+        "Consolidated balance sheets",
+        "Capital surplus",
+        "Pledged assets"
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3621893991,
+        "CurrentFVTPL": 236536,
+        "CurrentFVOCI": 187366007,
+        "CurrentAmortizedCost": 207462769,
+        "CapitalSurplus": 72318974,
+        "SharePremium": 27091581,
+        "DonatedCapital": 11280,
+        "UnappropriatedEarnings": 6321997681,
+        "MergerSurplus": 22800434,
+        "DisposalSurplus": 8411566,
+        "SubsidiaryEquityChange": 4122083,
+        "AssociateEquityChange": 271072,
+        "RetainedEarnings": 6633144580,
+        "PledgedDeposits": 382083
+      }
+    }
+  ],
+  "TWSE:2317": [
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-12-31",
+      "published_at": "2025-03-17T18:54:55+08:00",
+      "document": "202404_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+      "pages": [
+        12,
+        13,
+        46,
+        62,
+        73
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 937108093,
+        "CurrentFVTPL": 7233944,
+        "CapitalSurplus": 197922008,
+        "CurrentAmortizedCost": 371477333,
+        "PropertyPlantAndEquipment": 468837633,
+        "RightOfUseAssets": 55494116,
+        "CurrentHedgingAssets": 15496,
+        "RetainedEarnings": 1350982253,
+        "UnappropriatedEarnings": 1024330213,
+        "CurrentRestrictedDeposits": 164838,
+        "EquipmentPrepayments": 9491317,
+        "SharePremium": 93428920,
+        "SubsidiaryEquityChange": 93545052,
+        "AssociateEquityChange": 6842412
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-03-31",
+      "published_at": "2025-05-15T18:17:13+08:00",
+      "document": "202501_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+      "pages": [
+        5,
+        6,
+        41,
+        58,
+        69
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 929283294,
+        "CurrentFVTPL": 4021197,
+        "CapitalSurplus": 199241063,
+        "CurrentAmortizedCost": 410116684,
+        "PropertyPlantAndEquipment": 492003028,
+        "RightOfUseAssets": 59318237,
+        "CurrentHedgingAssets": 78705,
+        "RetainedEarnings": 1312638629,
+        "UnappropriatedEarnings": 985986589,
+        "CurrentRestrictedDeposits": 26516,
+        "EquipmentPrepayments": 15071854,
+        "SharePremium": 93428920,
+        "SubsidiaryEquityChange": 94976157,
+        "AssociateEquityChange": 6730362
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-06-30",
+      "published_at": "2025-08-14T16:32:48+08:00",
+      "document": "202502_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+      "pages": [
+        6,
+        7,
+        43,
+        61,
+        72
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 870519926,
+        "CurrentFVTPL": 3726088,
+        "CapitalSurplus": 198653366,
+        "CurrentAmortizedCost": 327518459,
+        "PropertyPlantAndEquipment": 458117557,
+        "RightOfUseAssets": 53921362,
+        "CurrentHedgingAssets": 71977,
+        "RetainedEarnings": 1356552493,
+        "UnappropriatedEarnings": 1084839989,
+        "CurrentRestrictedDeposits": 22607,
+        "EquipmentPrepayments": 7759128,
+        "SharePremium": 93434108,
+        "SubsidiaryEquityChange": 94369284,
+        "AssociateEquityChange": 6744446
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-09-30",
+      "published_at": "2025-11-14T15:35:05+08:00",
+      "document": "202503_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "381507eac36fdf688e8421011fb85e3bf391bca372405d61dd22e29115731ae2",
+      "pages": [
+        5,
+        6,
+        43,
+        61,
+        73
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 865251541,
+        "CurrentFVTPL": 9390060,
+        "CapitalSurplus": 221510648,
+        "CurrentAmortizedCost": 420431199,
+        "PropertyPlantAndEquipment": 491835361,
+        "RightOfUseAssets": 55320400,
+        "CurrentHedgingAssets": 0,
+        "RetainedEarnings": 1413719005,
+        "UnappropriatedEarnings": 1142006501,
+        "CurrentRestrictedDeposits": 53466,
+        "EquipmentPrepayments": 5968734,
+        "SharePremium": 116212292,
+        "SubsidiaryEquityChange": 93863513,
+        "AssociateEquityChange": 7329315
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-12-31",
+      "published_at": "2026-03-16T18:37:49+08:00",
+      "document": "202504_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+      "pages": [
+        12,
+        13,
+        46,
+        61,
+        73
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 1016439967,
+        "CurrentFVTPL": 10244873,
+        "CapitalSurplus": 226699123,
+        "CurrentAmortizedCost": 570118722,
+        "PropertyPlantAndEquipment": 543392999,
+        "RightOfUseAssets": 61225702,
+        "CurrentHedgingAssets": 0,
+        "RetainedEarnings": 1459373480,
+        "UnappropriatedEarnings": 1187660977,
+        "CurrentRestrictedDeposits": 41212,
+        "EquipmentPrepayments": 8966620,
+        "SharePremium": 121230069,
+        "SubsidiaryEquityChange": 93774747,
+        "AssociateEquityChange": 7681903
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-03-31",
+      "published_at": "2026-05-15T17:36:43+08:00",
+      "document": "202601_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+      "pages": [
+        5,
+        6,
+        41,
+        57,
+        67
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 986317310,
+        "CurrentFVTPL": 9509244,
+        "CapitalSurplus": 229671697,
+        "CurrentAmortizedCost": 589321754,
+        "PropertyPlantAndEquipment": 562220104,
+        "RightOfUseAssets": 60888498,
+        "CurrentHedgingAssets": 0,
+        "RetainedEarnings": 1413917377,
+        "UnappropriatedEarnings": 1142204874,
+        "CurrentRestrictedDeposits": 87783,
+        "EquipmentPrepayments": 17182997,
+        "SharePremium": 124463172,
+        "SubsidiaryEquityChange": 93588697,
+        "AssociateEquityChange": 7667426
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-06-30",
+      "published_at": "2026-08-14T17:47:54+08:00",
+      "document": "202602_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+      "pages": [
+        6,
+        7,
+        45,
+        62,
+        72
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 963002077,
+        "CurrentFVTPL": 9376393,
+        "CapitalSurplus": 241985664,
+        "CurrentAmortizedCost": 559115211,
+        "PropertyPlantAndEquipment": 576855286,
+        "RightOfUseAssets": 62136553,
+        "CurrentHedgingAssets": 0,
+        "RetainedEarnings": 1474252130,
+        "UnappropriatedEarnings": 1172928024,
+        "CurrentRestrictedDeposits": 136102,
+        "EquipmentPrepayments": 16482789,
+        "SharePremium": 130197405,
+        "SubsidiaryEquityChange": 95446205,
+        "AssociateEquityChange": 12496072
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-09-30",
+      "published_at": "2026-11-16T16:52:24+08:00",
+      "document": "202603_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7024ecf1b637771fa0218cd33cdf055d1079a6f8599635ceb6d3dd44fe37be67",
+      "pages": [
+        5,
+        6,
+        44,
+        60,
+        70
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 888099656,
+        "CurrentFVTPL": 4941698,
+        "CapitalSurplus": 242249193,
+        "CurrentAmortizedCost": 556898115,
+        "PropertyPlantAndEquipment": 654971674,
+        "RightOfUseAssets": 64663926,
+        "CurrentHedgingAssets": 0,
+        "RetainedEarnings": 1551835965,
+        "UnappropriatedEarnings": 1250511859,
+        "CurrentRestrictedDeposits": 170029,
+        "EquipmentPrepayments": 10807601,
+        "SharePremium": 130494849,
+        "SubsidiaryEquityChange": 94002663,
+        "AssociateEquityChange": 13911219
+      }
+    }
+  ],
+  "TPEX:6488": [
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-12-31",
+      "published_at": "2024-02-29T14:44:30+08:00",
+      "document": "202304_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_FY2023-Consolidated-Financial-Statements_CN.pdf",
+      "document_sha256": "c1ad293207f74c69838727dd56624545e8e009c9575fff2c2756edf768bd4050",
+      "pages": [
+        8,
+        70
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 9359353,
+        "InventoryPurchasePrepayments": 59709
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-12-31",
+      "published_at": "2025-02-26T19:48:29+08:00",
+      "document": "202404_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/FY2024_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "3986818dedef48fe51ae279d963f40d7cc305b05f0208f5334d8b76c6ae702b3",
+      "pages": [
+        8,
+        10,
+        53,
+        71,
+        73
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 11238246,
+        "InventoryPurchasePrepayments": 11440,
+        "CashAndCashEquivalents": 38929337,
+        "CurrentFVTPL": 28751,
+        "CapitalSurplus": 45720158,
+        "UnappropriatedEarnings": 30574066,
+        "RetainedEarnings": 47641022,
+        "SharePremium": 43677693,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 185,
+        "CurrentRestrictedDeposits": 9999425
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-03-31",
+      "published_at": "2025-05-07T18:47:29+08:00",
+      "document": "202501_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "cd489e25e92cd214f4bd12653e84444cdd121ca8fd4cbfeb37aacfbaaf914a8f",
+      "pages": [
+        4,
+        6,
+        28,
+        47
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 28845567,
+        "CurrentFVTPL": 3521,
+        "CapitalSurplus": 45720158,
+        "UnappropriatedEarnings": 29161664,
+        "RetainedEarnings": 46228620,
+        "SharePremium": 43677693,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 185,
+        "CurrentRestrictedDeposits": 11787807
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-06-30",
+      "published_at": "2025-08-06T19:42:27+08:00",
+      "document": "202502_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "f86eef8a50f2ea2466d3f27c7dbc2c932670e6bf506613e66858deb216825839",
+      "pages": [
+        4,
+        6,
+        28,
+        48
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 22220325,
+        "CurrentFVTPL": 34473,
+        "CapitalSurplus": 45720158,
+        "UnappropriatedEarnings": 29713732,
+        "RetainedEarnings": 47910365,
+        "SharePremium": 43677693,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 185,
+        "CurrentRestrictedDeposits": 18881850
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-09-30",
+      "published_at": "2025-11-05T19:08:24+08:00",
+      "document": "202503_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/GlobalWafers_2025Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "85fe9a239051d415d169e3ea1bc7ed5bcdd8d4fddef34ea85bf4ce8f709331a0",
+      "pages": [
+        4,
+        6,
+        28,
+        47
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 15947373,
+        "CurrentFVTPL": 381,
+        "CapitalSurplus": 45720158,
+        "UnappropriatedEarnings": 31682923,
+        "RetainedEarnings": 49879556,
+        "SharePremium": 43677693,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 185,
+        "CurrentRestrictedDeposits": 26395353
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-12-31",
+      "published_at": "2026-03-10T15:58:39+08:00",
+      "document": "202504_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/FY2025_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "4d2c363274b285512b661677e28a9afbca8a63f7cbf827af8d1ab0d3df278170",
+      "pages": [
+        8,
+        10,
+        51,
+        68,
+        70
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 10398696,
+        "InventoryPurchasePrepayments": 0,
+        "CashAndCashEquivalents": 19484156,
+        "CurrentFVTPL": 1433,
+        "CapitalSurplus": 44763934,
+        "UnappropriatedEarnings": 27213387,
+        "RetainedEarnings": 52139099,
+        "SharePremium": 42721466,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 188,
+        "CurrentRestrictedDeposits": 17144621
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-03-31",
+      "published_at": "2026-05-11T16:07:12+08:00",
+      "document": "202601_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "30375d8441d746efdb292d41a9354b102bdbbd96a6495dcecf36f477218793ac",
+      "pages": [
+        4,
+        6,
+        27,
+        45
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 24127568,
+        "CurrentFVTPL": 21033,
+        "CapitalSurplus": 44763934,
+        "UnappropriatedEarnings": 26383960,
+        "RetainedEarnings": 51309672,
+        "SharePremium": 42721466,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 188,
+        "CurrentRestrictedDeposits": 8864569
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-06-30",
+      "published_at": "2026-08-07T15:22:28+08:00",
+      "document": "202602_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "8b23bb27baa389809c0fb27c63fec020cf6af4cb30d302e30a7afae25c3b2819",
+      "pages": [
+        4,
+        6,
+        27,
+        47
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 23776098,
+        "CurrentFVTPL": 2090,
+        "CapitalSurplus": 44763934,
+        "UnappropriatedEarnings": 34882092,
+        "RetainedEarnings": 55088756,
+        "SharePremium": 42721466,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 188,
+        "CurrentRestrictedDeposits": 18019276
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-09-30",
+      "published_at": "2026-11-06T16:17:41+08:00",
+      "document": "202603_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abe8aa34ea65d7e2aa4ebc79e3d5d0f8c56ff55261ec212bd5160148b960acca",
+      "pages": [
+        4,
+        6,
+        28,
+        47
+      ],
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 60799885,
+        "CurrentFVTPL": 11822,
+        "CapitalSurplus": 89329507,
+        "UnappropriatedEarnings": 36383446,
+        "RetainedEarnings": 56590110,
+        "SharePremium": 87287030,
+        "ShareExchangePremium": 429157,
+        "SubsidiaryEquityChange": 3940,
+        "DonatedCapital": 197,
+        "CurrentRestrictedDeposits": 61791446
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "cutoff": "2026-11-24",
+  "source": "本站 PostgreSQL 唯讀查詢",
+  "symbol": "5904",
+  "records": [
+    {
+      "date": "2024-06-21",
+      "dataset": "TaiwanStockDividendResult",
+      "payload": {
+        "date": "2024-06-21",
+        "stock_id": "5904",
+        "max_price": 550,
+        "min_price": 450,
+        "open_price": 500,
+        "after_price": 500,
+        "before_price": 526,
+        "reference_price": 500,
+        "stock_or_cache_dividend": "除權息",
+        "stock_and_cache_dividend": 25.999996
+      },
+      "revision": 1793898294906860
+    },
+    {
+      "date": "2024-06-29",
+      "dataset": "TaiwanStockDividend",
+      "payload": {
+        "date": "2024-06-29",
+        "year": "112年",
+        "stock_id": "5904",
+        "AnnouncementDate": "2024-06-05",
+        "AnnouncementTime": "10:42:56",
+        "CashStatutorySurplus": 0,
+        "StockStatutorySurplus": 0,
+        "CashDividendPaymentDate": "2024-08-09",
+        "CashEarningsDistribution": 21,
+        "CashExDividendTradingDate": "2024-06-21",
+        "StockEarningsDistribution": 0.1,
+        "TotalEmployeeCashDividend": 0,
+        "StockExDividendTradingDate": "2024-06-21",
+        "TotalEmployeeStockDividend": 0,
+        "CashIncreaseSubscriptionRate": 0,
+        "RatioOfEmployeeStockDividend": 0,
+        "CashIncreaseSubscriptionpRrice": 0,
+        "TotalEmployeeStockDividendAmount": 0,
+        "TotalNumberOfCashCapitalIncrease": 0,
+        "RatioOfEmployeeStockDividendOfTotal": 0,
+        "ParticipateDistributionOfTotalShares": 103492971,
+        "RemunerationOfDirectorsAndSupervisors": 0
+      },
+      "revision": 1793897853817551
+    },
+    {
+      "date": "2025-07-15",
+      "dataset": "TaiwanStockDividendResult",
+      "payload": {
+        "date": "2025-07-15",
+        "stock_id": "5904",
+        "max_price": 529,
+        "min_price": 433.5,
+        "open_price": 481,
+        "after_price": 481.19,
+        "before_price": 509,
+        "reference_price": 481.19,
+        "stock_or_cache_dividend": "除權息",
+        "stock_and_cache_dividend": 27.81188
+      },
+      "revision": 1793857461976490
+    },
+    {
+      "date": "2025-07-21",
+      "dataset": "TaiwanStockDividend",
+      "payload": {
+        "date": "2025-07-21",
+        "year": "113年",
+        "stock_id": "5904",
+        "AnnouncementDate": "2025-06-30",
+        "AnnouncementTime": "18:02:42",
+        "CashStatutorySurplus": 0,
+        "StockStatutorySurplus": 0,
+        "CashDividendPaymentDate": "2025-08-15",
+        "CashEarningsDistribution": 23,
+        "CashExDividendTradingDate": "2025-07-15",
+        "StockEarningsDistribution": 0.1,
+        "TotalEmployeeCashDividend": 0,
+        "StockExDividendTradingDate": "2025-07-15",
+        "TotalEmployeeStockDividend": 0,
+        "CashIncreaseSubscriptionRate": 0,
+        "RatioOfEmployeeStockDividend": 0,
+        "CashIncreaseSubscriptionpRrice": 0,
+        "TotalEmployeeStockDividendAmount": 0,
+        "TotalNumberOfCashCapitalIncrease": 0,
+        "RatioOfEmployeeStockDividendOfTotal": 0,
+        "ParticipateDistributionOfTotalShares": 104936216,
+        "RemunerationOfDirectorsAndSupervisors": 0
+      },
+      "revision": 1793857147347694
+    },
+    {
+      "date": "2026-08-10",
+      "dataset": "TaiwanStockSplitPrice",
+      "payload": {
+        "date": "2026-08-10",
+        "type": "面額變更",
+        "stock_id": "5904",
+        "max_price": 79.2,
+        "min_price": 64.8,
+        "open_price": 72,
+        "after_price": 72,
+        "before_price": 720
+      },
+      "revision": 1793819212583542
+    }
+  ]
+}

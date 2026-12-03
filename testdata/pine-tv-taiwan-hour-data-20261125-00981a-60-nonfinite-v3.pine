@@ -1,0 +1,18 @@
+//@version=3
+study("Pine Taiwan Legacy Nonfinite 3")
+i = cum(time >= 1793840400000 ? 1 : 0) - 1
+j = i < 0 ? 0 : i % 30
+x = j % 4 == 0 ? na : 22.04
+y = 21.92 + 0.04 * (j % 5)
+c = correlation(x, y, 3)
+q = (j % 2 == 0 ? 1.0 : -1.0) / (j % 5 == 0 ? 1.0 : close - close)
+plot(c, "TWNF_corr")
+plot(na(c) ? 1 : 0, "TWNF_corr_na")
+plot(c > 0 ? 1 : c < 0 ? -1 : 0, "TWNF_corr_sign")
+plot(nz(c, 79), "TWNF_corr_nz")
+plot(fixnan(c), "TWNF_corr_fix")
+plot(q, "TWNF_div")
+plot(na(q) ? 1 : 0, "TWNF_div_na")
+plot(q > 0 ? 1 : q < 0 ? -1 : 0, "TWNF_div_sign")
+plot(nz(q, 81), "TWNF_div_nz")
+plot(fixnan(q), "TWNF_div_fix")

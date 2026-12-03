@@ -1,0 +1,1336 @@
+{
+  "TWSE:2317": [
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-03-31",
+      "published_at": "2022-05-12T14:00:06+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "2",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 1407553167,
+        "GrossProfit": 84765678,
+        "OperatingIncome": 36669304,
+        "PreTaxIncome": 36927335,
+        "EquityAttributableToOwnersOfParent": 29450302
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3893456163,
+        "Liabilities": 2308368077,
+        "EquityAttributableToOwnersOfParent": 1386125930,
+        "Equity": 1585088086,
+        "NoncontrollingInterests": 198962156,
+        "TotalLiabilitiesEquity": 3893456163
+      },
+      "thousands_twd": {
+        "Revenue": 1407553167,
+        "GrossProfit": 84765678,
+        "OperatingIncome": 36669304,
+        "PreTaxIncome": 36927335,
+        "EquityAttributableToOwnersOfParent": 29450302,
+        "TotalNonoperatingIncomeAndExpense": 258031,
+        "CostOfGoodsSold": 1322787489,
+        "OperatingExpenses": 48096374
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-06-30",
+      "published_at": "2022-08-10T14:15:05+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 2917363759,
+        "GrossProfit": 181393402,
+        "OperatingIncome": 81005832,
+        "PreTaxIncome": 83864568,
+        "EquityAttributableToOwnersOfParent": 62744281
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3943224443,
+        "Liabilities": 2358185032,
+        "EquityAttributableToOwnersOfParent": 1390766104,
+        "Equity": 1585039411,
+        "NoncontrollingInterests": 194273307,
+        "TotalLiabilitiesEquity": 3943224443
+      },
+      "thousands_twd": {
+        "Revenue": 1509810592,
+        "GrossProfit": 96627724,
+        "OperatingIncome": 44336528,
+        "PreTaxIncome": 46937233,
+        "EquityAttributableToOwnersOfParent": 33293979,
+        "TotalNonoperatingIncomeAndExpense": 2600705,
+        "CostOfGoodsSold": 1413182868,
+        "OperatingExpenses": 52291196
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-09-30",
+      "published_at": "2022-11-10T14:15:04+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 4663968546,
+        "GrossProfit": 289021119,
+        "OperatingIncome": 129555276,
+        "PreTaxIncome": 135060880,
+        "EquityAttributableToOwnersOfParent": 101503473
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4388909134,
+        "Liabilities": 2740033810,
+        "EquityAttributableToOwnersOfParent": 1448997482,
+        "Equity": 1648875324,
+        "NoncontrollingInterests": 199877842,
+        "TotalLiabilitiesEquity": 4388909134
+      },
+      "thousands_twd": {
+        "Revenue": 1746604787,
+        "GrossProfit": 107627717,
+        "OperatingIncome": 48549444,
+        "PreTaxIncome": 51196312,
+        "EquityAttributableToOwnersOfParent": 38759192,
+        "TotalNonoperatingIncomeAndExpense": 2646868,
+        "CostOfGoodsSold": 1638977070,
+        "OperatingExpenses": 59078273
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-12-31",
+      "published_at": "2023-03-15T14:15:06+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 6626996750,
+        "GrossProfit": 400085158,
+        "OperatingIncome": 173787842,
+        "PreTaxIncome": 187511486,
+        "EquityAttributableToOwnersOfParent": 141482714
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4133974280,
+        "Liabilities": 2483443241,
+        "EquityAttributableToOwnersOfParent": 1450544916,
+        "Equity": 1650531039,
+        "NoncontrollingInterests": 199986123,
+        "TotalLiabilitiesEquity": 4133974280
+      },
+      "thousands_twd": {
+        "Revenue": 1963028204,
+        "GrossProfit": 111064039,
+        "OperatingIncome": 44232566,
+        "PreTaxIncome": 52450606,
+        "EquityAttributableToOwnersOfParent": 39979241,
+        "TotalNonoperatingIncomeAndExpense": 8218040,
+        "CostOfGoodsSold": 1851964165,
+        "OperatingExpenses": 66831473
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-03-31",
+      "published_at": "2023-05-11T14:15:04+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 1462437334,
+        "GrossProfit": 88334455,
+        "OperatingIncome": 40523025,
+        "PreTaxIncome": 20403285,
+        "EquityAttributableToOwnersOfParent": 12824695
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3659319249,
+        "Liabilities": 2056560894,
+        "EquityAttributableToOwnersOfParent": 1400854722,
+        "Equity": 1602758355,
+        "NoncontrollingInterests": 201903633,
+        "TotalLiabilitiesEquity": 3659319249
+      },
+      "thousands_twd": {
+        "Revenue": 1462437334,
+        "GrossProfit": 88334455,
+        "OperatingIncome": 40523025,
+        "PreTaxIncome": 20403285,
+        "EquityAttributableToOwnersOfParent": 12824695,
+        "TotalNonoperatingIncomeAndExpense": -20119740,
+        "CostOfGoodsSold": 1374102879,
+        "OperatingExpenses": 47811430
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-06-30",
+      "published_at": "2023-08-14T14:15:08+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 2766985529,
+        "GrossProfit": 171911639,
+        "OperatingIncome": 71448420,
+        "PreTaxIncome": 68108529,
+        "EquityAttributableToOwnersOfParent": 45825242
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3762581179,
+        "Liabilities": 2178280798,
+        "EquityAttributableToOwnersOfParent": 1392707428,
+        "Equity": 1584300381,
+        "NoncontrollingInterests": 191592953,
+        "TotalLiabilitiesEquity": 3762581179
+      },
+      "thousands_twd": {
+        "Revenue": 1304548195,
+        "GrossProfit": 83577184,
+        "OperatingIncome": 30925395,
+        "PreTaxIncome": 47705244,
+        "EquityAttributableToOwnersOfParent": 33000547,
+        "TotalNonoperatingIncomeAndExpense": 16779849,
+        "CostOfGoodsSold": 1220971011,
+        "OperatingExpenses": 52651789
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-09-30",
+      "published_at": "2023-11-14T14:15:10+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 4310149182,
+        "GrossProfit": 274665136,
+        "OperatingIncome": 117598322,
+        "PreTaxIncome": 125325930,
+        "EquityAttributableToOwnersOfParent": 88953088
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4063389195,
+        "Liabilities": 2376251282,
+        "EquityAttributableToOwnersOfParent": 1484999679,
+        "Equity": 1687137913,
+        "NoncontrollingInterests": 202138234,
+        "TotalLiabilitiesEquity": 4063389195
+      },
+      "thousands_twd": {
+        "Revenue": 1543163653,
+        "GrossProfit": 102753497,
+        "OperatingIncome": 46149902,
+        "PreTaxIncome": 57217401,
+        "EquityAttributableToOwnersOfParent": 43127846,
+        "TotalNonoperatingIncomeAndExpense": 11067499,
+        "CostOfGoodsSold": 1440410156,
+        "OperatingExpenses": 56603595
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-12-31",
+      "published_at": "2024-03-14T14:15:42+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 6162221359,
+        "GrossProfit": 387947469,
+        "OperatingIncome": 166528495,
+        "PreTaxIncome": 192224213,
+        "EquityAttributableToOwnersOfParent": 142098208
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3939788977,
+        "Liabilities": 2253545331,
+        "EquityAttributableToOwnersOfParent": 1493109102,
+        "Equity": 1686243646,
+        "NoncontrollingInterests": 193134544,
+        "TotalLiabilitiesEquity": 3939788977
+      },
+      "thousands_twd": {
+        "Revenue": 1852072177,
+        "GrossProfit": 113282333,
+        "OperatingIncome": 48930173,
+        "PreTaxIncome": 66898283,
+        "EquityAttributableToOwnersOfParent": 53145120,
+        "TotalNonoperatingIncomeAndExpense": 17968110,
+        "CostOfGoodsSold": 1738789844,
+        "OperatingExpenses": 64352160
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-03-31",
+      "published_at": "2024-05-14T14:15:04+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 1323991647,
+        "GrossProfit": 83662240,
+        "OperatingIncome": 36750532,
+        "PreTaxIncome": 32508698,
+        "EquityAttributableToOwnersOfParent": 22008730
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3773639705,
+        "Liabilities": 2082809079,
+        "EquityAttributableToOwnersOfParent": 1489731930,
+        "Equity": 1690830626,
+        "NoncontrollingInterests": 201098696,
+        "TotalLiabilitiesEquity": 3773639705
+      },
+      "thousands_twd": {
+        "Revenue": 1323991647,
+        "GrossProfit": 83662240,
+        "OperatingIncome": 36750532,
+        "PreTaxIncome": 32508698,
+        "EquityAttributableToOwnersOfParent": 22008730,
+        "TotalNonoperatingIncomeAndExpense": -4241834,
+        "CostOfGoodsSold": 1240329407,
+        "OperatingExpenses": 46911708
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-06-30",
+      "published_at": "2024-08-14T14:15:06+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 2874542542,
+        "GrossProfit": 183168863,
+        "OperatingIncome": 81354995,
+        "PreTaxIncome": 80908535,
+        "EquityAttributableToOwnersOfParent": 57054123
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 3966849068,
+        "Liabilities": 2245179005,
+        "EquityAttributableToOwnersOfParent": 1526416829,
+        "Equity": 1721670063,
+        "NoncontrollingInterests": 195253234,
+        "TotalLiabilitiesEquity": 3966849068
+      },
+      "thousands_twd": {
+        "Revenue": 1550550895,
+        "GrossProfit": 99506623,
+        "OperatingIncome": 44604463,
+        "PreTaxIncome": 48399837,
+        "EquityAttributableToOwnersOfParent": 35045393,
+        "TotalNonoperatingIncomeAndExpense": 3795374,
+        "CostOfGoodsSold": 1451044272,
+        "OperatingExpenses": 54902160
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-09-30",
+      "published_at": "2024-11-14T14:15:06+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 4729111661,
+        "GrossProfit": 297902350,
+        "OperatingIncome": 136126369,
+        "PreTaxIncome": 148561746,
+        "EquityAttributableToOwnersOfParent": 106379192
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4272282549,
+        "Liabilities": 2474515948,
+        "EquityAttributableToOwnersOfParent": 1596329625,
+        "Equity": 1797766601,
+        "NoncontrollingInterests": 201436976,
+        "TotalLiabilitiesEquity": 4272282549
+      },
+      "thousands_twd": {
+        "Revenue": 1854569119,
+        "GrossProfit": 114733487,
+        "OperatingIncome": 54771374,
+        "PreTaxIncome": 67653211,
+        "EquityAttributableToOwnersOfParent": 49325069,
+        "TotalNonoperatingIncomeAndExpense": 12881837,
+        "CostOfGoodsSold": 1739835632,
+        "OperatingExpenses": 59962113
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-12-31",
+      "published_at": "2025-03-14T14:15:20+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 6859615493,
+        "GrossProfit": 428945918,
+        "OperatingIncome": 200607227,
+        "PreTaxIncome": 211875157,
+        "EquityAttributableToOwnersOfParent": 152705066
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4394499511,
+        "Liabilities": 2542911463,
+        "EquityAttributableToOwnersOfParent": 1645201565,
+        "Equity": 1851588048,
+        "NoncontrollingInterests": 206386483,
+        "TotalLiabilitiesEquity": 4394499511
+      },
+      "thousands_twd": {
+        "Revenue": 2130503832,
+        "GrossProfit": 131043568,
+        "OperatingIncome": 64480858,
+        "PreTaxIncome": 63313411,
+        "EquityAttributableToOwnersOfParent": 46325874,
+        "TotalNonoperatingIncomeAndExpense": -1167447,
+        "CostOfGoodsSold": 1999460264,
+        "OperatingExpenses": 66562710
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-03-31",
+      "published_at": "2025-05-14T14:17:47+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 1644315563,
+        "GrossProfit": 100548427,
+        "OperatingIncome": 46499962,
+        "PreTaxIncome": 59120357,
+        "EquityAttributableToOwnersOfParent": 42108054
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4586773793,
+        "Liabilities": 2747385466,
+        "EquityAttributableToOwnersOfParent": 1641859904,
+        "Equity": 1839388327,
+        "NoncontrollingInterests": 197528423,
+        "TotalLiabilitiesEquity": 4586773793
+      },
+      "thousands_twd": {
+        "Revenue": 1644315563,
+        "GrossProfit": 100548427,
+        "OperatingIncome": 46499962,
+        "PreTaxIncome": 59120357,
+        "EquityAttributableToOwnersOfParent": 42108054,
+        "TotalNonoperatingIncomeAndExpense": 12620395,
+        "CostOfGoodsSold": 1543767136,
+        "OperatingExpenses": 54048465
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-06-30",
+      "published_at": "2025-08-14T14:15:05+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 3437783609,
+        "GrossProfit": 214077423,
+        "OperatingIncome": 103096179,
+        "PreTaxIncome": 124269767,
+        "EquityAttributableToOwnersOfParent": 86468612
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4138942274,
+        "Liabilities": 2507334694,
+        "EquityAttributableToOwnersOfParent": 1460387759,
+        "Equity": 1631607580,
+        "NoncontrollingInterests": 171219821,
+        "TotalLiabilitiesEquity": 4138942274
+      },
+      "thousands_twd": {
+        "Revenue": 1793468046,
+        "GrossProfit": 113528996,
+        "OperatingIncome": 56596217,
+        "PreTaxIncome": 65149410,
+        "EquityAttributableToOwnersOfParent": 44360558,
+        "TotalNonoperatingIncomeAndExpense": 8553193,
+        "CostOfGoodsSold": 1679939050,
+        "OperatingExpenses": 56932779
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-09-30",
+      "published_at": "2025-11-12T14:16:10+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 5496732736,
+        "GrossProfit": 344834065,
+        "OperatingIncome": 173632375,
+        "PreTaxIncome": 211163019,
+        "EquityAttributableToOwnersOfParent": 144141397
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 4894454915,
+        "Liabilities": 3072530184,
+        "EquityAttributableToOwnersOfParent": 1636166359,
+        "Equity": 1821924731,
+        "NoncontrollingInterests": 185758372,
+        "TotalLiabilitiesEquity": 4894454915
+      },
+      "thousands_twd": {
+        "Revenue": 2058949127,
+        "GrossProfit": 130756642,
+        "OperatingIncome": 70536196,
+        "PreTaxIncome": 86893252,
+        "EquityAttributableToOwnersOfParent": 57672785,
+        "TotalNonoperatingIncomeAndExpense": 16357056,
+        "CostOfGoodsSold": 1928192485,
+        "OperatingExpenses": 60220446
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-12-31",
+      "published_at": "2026-03-16T14:15:14+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 8103104763,
+        "GrossProfit": 498161036,
+        "OperatingIncome": 259222960,
+        "PreTaxIncome": 293444866,
+        "EquityAttributableToOwnersOfParent": 189353852
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 5104672223,
+        "Liabilities": 3133908868,
+        "EquityAttributableToOwnersOfParent": 1772771627,
+        "Equity": 1970763355,
+        "NoncontrollingInterests": 197991728,
+        "TotalLiabilitiesEquity": 5104672223
+      },
+      "thousands_twd": {
+        "Revenue": 2606372027,
+        "GrossProfit": 153326971,
+        "OperatingIncome": 85590585,
+        "PreTaxIncome": 82281847,
+        "EquityAttributableToOwnersOfParent": 45212455,
+        "TotalNonoperatingIncomeAndExpense": -3308738,
+        "CostOfGoodsSold": 2453045056,
+        "OperatingExpenses": 67736386
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-03-31",
+      "published_at": "2026-05-14T14:15:12+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 2119533391,
+        "GrossProfit": 130980560,
+        "OperatingIncome": 75648689,
+        "PreTaxIncome": 74031230,
+        "EquityAttributableToOwnersOfParent": 49919449
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 5230479067,
+        "Liabilities": 3241680598,
+        "EquityAttributableToOwnersOfParent": 1779930229,
+        "Equity": 1988798469,
+        "NoncontrollingInterests": 208868240,
+        "TotalLiabilitiesEquity": 5230479067
+      },
+      "thousands_twd": {
+        "Revenue": 2119533391,
+        "GrossProfit": 130980560,
+        "OperatingIncome": 75648689,
+        "PreTaxIncome": 74031230,
+        "EquityAttributableToOwnersOfParent": 49919449,
+        "TotalNonoperatingIncomeAndExpense": -1617459,
+        "CostOfGoodsSold": 1988552831,
+        "OperatingExpenses": 55331871
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-06-30",
+      "published_at": "2026-08-12T14:15:01+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 4645427824,
+        "GrossProfit": 285513881,
+        "OperatingIncome": 170451721,
+        "PreTaxIncome": 168897620,
+        "EquityAttributableToOwnersOfParent": 109893220
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 5622576474,
+        "Liabilities": 3502988890,
+        "EquityAttributableToOwnersOfParent": 1907936607,
+        "Equity": 2119587584,
+        "NoncontrollingInterests": 211650977,
+        "TotalLiabilitiesEquity": 5622576474
+      },
+      "thousands_twd": {
+        "Revenue": 2525894433,
+        "GrossProfit": 154533321,
+        "OperatingIncome": 94803032,
+        "PreTaxIncome": 94866390,
+        "EquityAttributableToOwnersOfParent": 59973771,
+        "TotalNonoperatingIncomeAndExpense": 63358,
+        "CostOfGoodsSold": 2371361112,
+        "OperatingExpenses": 59730289
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-09-30",
+      "published_at": "2026-11-12T14:15:06+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "sii",
+      "income_ytd_thousands_twd": {
+        "Revenue": 7661061739,
+        "GrossProfit": 467027173,
+        "OperatingIncome": 285802170,
+        "PreTaxIncome": 287609642,
+        "EquityAttributableToOwnersOfParent": 187416909
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 6194099176,
+        "Liabilities": 3991301136,
+        "EquityAttributableToOwnersOfParent": 1979712446,
+        "Equity": 2202798040,
+        "NoncontrollingInterests": 223085594,
+        "TotalLiabilitiesEquity": 6194099176
+      },
+      "thousands_twd": {
+        "Revenue": 3015633915,
+        "GrossProfit": 181513292,
+        "OperatingIncome": 115350449,
+        "PreTaxIncome": 118712022,
+        "EquityAttributableToOwnersOfParent": 77523689,
+        "TotalNonoperatingIncomeAndExpense": 3361573,
+        "CostOfGoodsSold": 2834120623,
+        "OperatingExpenses": 66162843
+      }
+    }
+  ],
+  "TPEX:6488": [
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2022-03-31",
+      "published_at": "2022-05-03T15:08:34+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 16306525,
+        "GrossProfit": 6947825,
+        "OperatingIncome": 5891307,
+        "PreTaxIncome": 303687,
+        "EquityAttributableToOwnersOfParent": 1745836
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 149805627,
+        "Liabilities": 102519814,
+        "EquityAttributableToOwnersOfParent": 47285813,
+        "Equity": 47285813,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 149805627
+      },
+      "thousands_twd": {
+        "Revenue": 16306525,
+        "GrossProfit": 6947825,
+        "OperatingIncome": 5891307,
+        "PreTaxIncome": 303687,
+        "EquityAttributableToOwnersOfParent": 1745836,
+        "TotalNonoperatingIncomeAndExpense": -5587620,
+        "CostOfGoodsSold": 9358700,
+        "OperatingExpenses": 1056518
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2022-06-30",
+      "published_at": "2022-08-02T15:00:44+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 33846308,
+        "GrossProfit": 14592556,
+        "OperatingIncome": 12292052,
+        "PreTaxIncome": 4318662,
+        "EquityAttributableToOwnersOfParent": 4461905
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 155328888,
+        "Liabilities": 110439934,
+        "EquityAttributableToOwnersOfParent": 44888954,
+        "Equity": 44888954,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 155328888
+      },
+      "thousands_twd": {
+        "Revenue": 17539783,
+        "GrossProfit": 7644731,
+        "OperatingIncome": 6400745,
+        "PreTaxIncome": 4014975,
+        "EquityAttributableToOwnersOfParent": 2716069,
+        "TotalNonoperatingIncomeAndExpense": -2385770,
+        "CostOfGoodsSold": 9895052,
+        "OperatingExpenses": 1243986
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2022-09-30",
+      "published_at": "2022-11-01T15:01:09+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "2",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 51899099,
+        "GrossProfit": 22484125,
+        "OperatingIncome": 18620575,
+        "PreTaxIncome": 11337054,
+        "EquityAttributableToOwnersOfParent": 9573043
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 158235223,
+        "Liabilities": 108144666,
+        "EquityAttributableToOwnersOfParent": 50090557,
+        "Equity": 50090557,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 158235223
+      },
+      "thousands_twd": {
+        "Revenue": 18052791,
+        "GrossProfit": 7891569,
+        "OperatingIncome": 6328523,
+        "PreTaxIncome": 7018392,
+        "EquityAttributableToOwnersOfParent": 5111138,
+        "TotalNonoperatingIncomeAndExpense": 689869,
+        "CostOfGoodsSold": 10161222,
+        "OperatingExpenses": 1563046
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2022-12-31",
+      "published_at": "2023-03-14T15:05:13+08:00",
+      "report_start": "2022-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "2",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 70286871,
+        "GrossProfit": 30341589,
+        "OperatingIncome": 24983013,
+        "PreTaxIncome": 20106928,
+        "EquityAttributableToOwnersOfParent": 15367386
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 169495978,
+        "Liabilities": 115171973,
+        "EquityAttributableToOwnersOfParent": 54324005,
+        "Equity": 54324005,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 169495978
+      },
+      "thousands_twd": {
+        "Revenue": 18387772,
+        "GrossProfit": 7857464,
+        "OperatingIncome": 6362438,
+        "PreTaxIncome": 8769874,
+        "EquityAttributableToOwnersOfParent": 5794343,
+        "TotalNonoperatingIncomeAndExpense": 2407436,
+        "CostOfGoodsSold": 10530308,
+        "OperatingExpenses": 1495026
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-03-31",
+      "published_at": "2023-05-02T16:11:17+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 18616154,
+        "GrossProfit": 7551286,
+        "OperatingIncome": 6102630,
+        "PreTaxIncome": 6885428,
+        "EquityAttributableToOwnersOfParent": 5000228
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 175970911,
+        "Liabilities": 117802231,
+        "EquityAttributableToOwnersOfParent": 58168680,
+        "Equity": 58168680,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 175970911
+      },
+      "thousands_twd": {
+        "Revenue": 18616154,
+        "GrossProfit": 7551286,
+        "OperatingIncome": 6102630,
+        "PreTaxIncome": 6885428,
+        "EquityAttributableToOwnersOfParent": 5000228,
+        "TotalNonoperatingIncomeAndExpense": 782798,
+        "CostOfGoodsSold": 11064868,
+        "OperatingExpenses": 1448656
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-06-30",
+      "published_at": "2023-08-01T15:02:20+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 36512414,
+        "GrossProfit": 14295220,
+        "OperatingIncome": 11312232,
+        "PreTaxIncome": 13650992,
+        "EquityAttributableToOwnersOfParent": 9789589
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 173110876,
+        "Liabilities": 114066402,
+        "EquityAttributableToOwnersOfParent": 59038544,
+        "Equity": 59044474,
+        "NoncontrollingInterests": 5930,
+        "TotalLiabilitiesEquity": 173110876
+      },
+      "thousands_twd": {
+        "Revenue": 17896260,
+        "GrossProfit": 6743934,
+        "OperatingIncome": 5209602,
+        "PreTaxIncome": 6765564,
+        "EquityAttributableToOwnersOfParent": 4789361,
+        "TotalNonoperatingIncomeAndExpense": 1555962,
+        "CostOfGoodsSold": 11152326,
+        "OperatingExpenses": 1534332
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-09-30",
+      "published_at": "2023-11-07T15:07:57+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 53888324,
+        "GrossProfit": 20656636,
+        "OperatingIncome": 16137485,
+        "PreTaxIncome": 20798807,
+        "EquityAttributableToOwnersOfParent": 15328831
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 182443389,
+        "Liabilities": 116255770,
+        "EquityAttributableToOwnersOfParent": 66182262,
+        "Equity": 66187619,
+        "NoncontrollingInterests": 5357,
+        "TotalLiabilitiesEquity": 182443389
+      },
+      "thousands_twd": {
+        "Revenue": 17375910,
+        "GrossProfit": 6361416,
+        "OperatingIncome": 4825253,
+        "PreTaxIncome": 7147815,
+        "EquityAttributableToOwnersOfParent": 5539242,
+        "TotalNonoperatingIncomeAndExpense": 2322562,
+        "CostOfGoodsSold": 11014494,
+        "OperatingExpenses": 1536163
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-12-31",
+      "published_at": "2024-02-27T15:00:53+08:00",
+      "report_start": "2023-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 70651593,
+        "GrossProfit": 26440566,
+        "OperatingIncome": 20058561,
+        "PreTaxIncome": 26496457,
+        "EquityAttributableToOwnersOfParent": 19772048
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 188988001,
+        "Liabilities": 122534376,
+        "EquityAttributableToOwnersOfParent": 66449565,
+        "Equity": 66453625,
+        "NoncontrollingInterests": 4060,
+        "TotalLiabilitiesEquity": 188988001
+      },
+      "thousands_twd": {
+        "Revenue": 16763269,
+        "GrossProfit": 5783930,
+        "OperatingIncome": 3921076,
+        "PreTaxIncome": 5697650,
+        "EquityAttributableToOwnersOfParent": 4443217,
+        "TotalNonoperatingIncomeAndExpense": 1776574,
+        "CostOfGoodsSold": 10979339,
+        "OperatingExpenses": 1862854
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-03-31",
+      "published_at": "2024-05-07T15:02:55+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 15087063,
+        "GrossProfit": 5167575,
+        "OperatingIncome": 3967544,
+        "PreTaxIncome": 4557949,
+        "EquityAttributableToOwnersOfParent": 3533833
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 202783085,
+        "Liabilities": 131261633,
+        "EquityAttributableToOwnersOfParent": 71518075,
+        "Equity": 71521452,
+        "NoncontrollingInterests": 3377,
+        "TotalLiabilitiesEquity": 202783085
+      },
+      "thousands_twd": {
+        "Revenue": 15087063,
+        "GrossProfit": 5167575,
+        "OperatingIncome": 3967544,
+        "PreTaxIncome": 4557949,
+        "EquityAttributableToOwnersOfParent": 3533833,
+        "TotalNonoperatingIncomeAndExpense": 590405,
+        "CostOfGoodsSold": 9919488,
+        "OperatingExpenses": 1200031
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-06-30",
+      "published_at": "2024-08-06T15:02:02+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 30412692,
+        "GrossProfit": 10118962,
+        "OperatingIncome": 7334281,
+        "PreTaxIncome": 8089412,
+        "EquityAttributableToOwnersOfParent": 6413415
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 234824792,
+        "Liabilities": 144036125,
+        "EquityAttributableToOwnersOfParent": 90786264,
+        "Equity": 90788667,
+        "NoncontrollingInterests": 2403,
+        "TotalLiabilitiesEquity": 234824792
+      },
+      "thousands_twd": {
+        "Revenue": 15325629,
+        "GrossProfit": 4951387,
+        "OperatingIncome": 3366737,
+        "PreTaxIncome": 3531463,
+        "EquityAttributableToOwnersOfParent": 2879582,
+        "TotalNonoperatingIncomeAndExpense": 164726,
+        "CostOfGoodsSold": 10374242,
+        "OperatingExpenses": 1584650
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-09-30",
+      "published_at": "2024-11-05T15:01:03+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 46282670,
+        "GrossProfit": 14886025,
+        "OperatingIncome": 10534416,
+        "PreTaxIncome": 11632582,
+        "EquityAttributableToOwnersOfParent": 9367333
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 230133539,
+        "Liabilities": 135726470,
+        "EquityAttributableToOwnersOfParent": 94406312,
+        "Equity": 94407069,
+        "NoncontrollingInterests": 757,
+        "TotalLiabilitiesEquity": 230133539
+      },
+      "thousands_twd": {
+        "Revenue": 15869978,
+        "GrossProfit": 4767063,
+        "OperatingIncome": 3200135,
+        "PreTaxIncome": 3543170,
+        "EquityAttributableToOwnersOfParent": 2953918,
+        "TotalNonoperatingIncomeAndExpense": 343035,
+        "CostOfGoodsSold": 11102915,
+        "OperatingExpenses": 1566928
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-12-31",
+      "published_at": "2025-02-25T15:34:54+08:00",
+      "report_start": "2024-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 62626004,
+        "GrossProfit": 19803501,
+        "OperatingIncome": 14118185,
+        "PreTaxIncome": 12428566,
+        "EquityAttributableToOwnersOfParent": 9846070
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 224580571,
+        "Liabilities": 133552780,
+        "EquityAttributableToOwnersOfParent": 91030916,
+        "Equity": 91027791,
+        "NoncontrollingInterests": -3125,
+        "TotalLiabilitiesEquity": 224580571
+      },
+      "thousands_twd": {
+        "Revenue": 16343334,
+        "GrossProfit": 4917476,
+        "OperatingIncome": 3583769,
+        "PreTaxIncome": 795984,
+        "EquityAttributableToOwnersOfParent": 478737,
+        "TotalNonoperatingIncomeAndExpense": -2787785,
+        "CostOfGoodsSold": 11425858,
+        "OperatingExpenses": 1333707
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-03-31",
+      "published_at": "2025-05-06T15:13:03+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 15594522,
+        "GrossProfit": 4111859,
+        "OperatingIncome": 2589117,
+        "PreTaxIncome": 2133405,
+        "EquityAttributableToOwnersOfParent": 1456280
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 228126037,
+        "Liabilities": 136449245,
+        "EquityAttributableToOwnersOfParent": 91680566,
+        "Equity": 91676792,
+        "NoncontrollingInterests": -3774,
+        "TotalLiabilitiesEquity": 228126037
+      },
+      "thousands_twd": {
+        "Revenue": 15594522,
+        "GrossProfit": 4111859,
+        "OperatingIncome": 2589117,
+        "PreTaxIncome": 2133405,
+        "EquityAttributableToOwnersOfParent": 1456280,
+        "TotalNonoperatingIncomeAndExpense": -455712,
+        "CostOfGoodsSold": 11482663,
+        "OperatingExpenses": 1522742
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-06-30",
+      "published_at": "2025-08-05T15:03:03+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 31602431,
+        "GrossProfit": 8234862,
+        "OperatingIncome": 5027354,
+        "PreTaxIncome": 4421962,
+        "EquityAttributableToOwnersOfParent": 3138025
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 206361205,
+        "Liabilities": 121480383,
+        "EquityAttributableToOwnersOfParent": 84884113,
+        "Equity": 84880822,
+        "NoncontrollingInterests": -3291,
+        "TotalLiabilitiesEquity": 206361205
+      },
+      "thousands_twd": {
+        "Revenue": 16007909,
+        "GrossProfit": 4123003,
+        "OperatingIncome": 2438237,
+        "PreTaxIncome": 2288557,
+        "EquityAttributableToOwnersOfParent": 1681745,
+        "TotalNonoperatingIncomeAndExpense": -149680,
+        "CostOfGoodsSold": 11884906,
+        "OperatingExpenses": 1684766
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-09-30",
+      "published_at": "2025-11-04T15:03:40+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 46095865,
+        "GrossProfit": 10897195,
+        "OperatingIncome": 6257154,
+        "PreTaxIncome": 6609220,
+        "EquityAttributableToOwnersOfParent": 5107216
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 215046585,
+        "Liabilities": 125276226,
+        "EquityAttributableToOwnersOfParent": 89773723,
+        "Equity": 89770359,
+        "NoncontrollingInterests": -3364,
+        "TotalLiabilitiesEquity": 215046585
+      },
+      "thousands_twd": {
+        "Revenue": 14493434,
+        "GrossProfit": 2662333,
+        "OperatingIncome": 1229800,
+        "PreTaxIncome": 2187258,
+        "EquityAttributableToOwnersOfParent": 1969191,
+        "TotalNonoperatingIncomeAndExpense": 957458,
+        "CostOfGoodsSold": 11831101,
+        "OperatingExpenses": 1432533
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-12-31",
+      "published_at": "2026-03-03T16:05:19+08:00",
+      "report_start": "2025-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 60597938,
+        "GrossProfit": 14623541,
+        "OperatingIncome": 8636332,
+        "PreTaxIncome": 9516376,
+        "EquityAttributableToOwnersOfParent": 7312028
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 218342817,
+        "Liabilities": 125047759,
+        "EquityAttributableToOwnersOfParent": 93298545,
+        "Equity": 93295058,
+        "NoncontrollingInterests": -3487,
+        "TotalLiabilitiesEquity": 218342817
+      },
+      "thousands_twd": {
+        "Revenue": 14502073,
+        "GrossProfit": 3726346,
+        "OperatingIncome": 2379178,
+        "PreTaxIncome": 2907156,
+        "EquityAttributableToOwnersOfParent": 2204812,
+        "TotalNonoperatingIncomeAndExpense": 527978,
+        "CostOfGoodsSold": 10775727,
+        "OperatingExpenses": 1347168
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-03-31",
+      "published_at": "2026-05-05T15:11:12+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 13984798,
+        "GrossProfit": 2913500,
+        "OperatingIncome": 1475373,
+        "PreTaxIncome": 2346731,
+        "EquityAttributableToOwnersOfParent": 1895821
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 211036922,
+        "Liabilities": 117657464,
+        "EquityAttributableToOwnersOfParent": 93383013,
+        "Equity": 93379458,
+        "NoncontrollingInterests": -3555,
+        "TotalLiabilitiesEquity": 211036922
+      },
+      "thousands_twd": {
+        "Revenue": 13984798,
+        "GrossProfit": 2913500,
+        "OperatingIncome": 1475373,
+        "PreTaxIncome": 2346731,
+        "EquityAttributableToOwnersOfParent": 1895821,
+        "TotalNonoperatingIncomeAndExpense": 871358,
+        "CostOfGoodsSold": 11071298,
+        "OperatingExpenses": 1438127
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-06-30",
+      "published_at": "2026-08-04T15:16:23+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "1",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 29199108,
+        "GrossProfit": 6053939,
+        "OperatingIncome": 2898184,
+        "PreTaxIncome": 6931628,
+        "EquityAttributableToOwnersOfParent": 5674905
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 219220426,
+        "Liabilities": 122499929,
+        "EquityAttributableToOwnersOfParent": 96724096,
+        "Equity": 96720497,
+        "NoncontrollingInterests": -3599,
+        "TotalLiabilitiesEquity": 219220426
+      },
+      "thousands_twd": {
+        "Revenue": 15214310,
+        "GrossProfit": 3140439,
+        "OperatingIncome": 1422811,
+        "PreTaxIncome": 4584897,
+        "EquityAttributableToOwnersOfParent": 3779084,
+        "TotalNonoperatingIncomeAndExpense": 3162086,
+        "CostOfGoodsSold": 12073871,
+        "OperatingExpenses": 1717628
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-09-30",
+      "published_at": "2026-11-03T14:20:20+08:00",
+      "report_start": "2026-01-01",
+      "source": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "mops_serial": "3",
+      "mops_market": "otc",
+      "income_ytd_thousands_twd": {
+        "Revenue": 44069861,
+        "GrossProfit": 9024360,
+        "OperatingIncome": 4351759,
+        "PreTaxIncome": 8621643,
+        "EquityAttributableToOwnersOfParent": 7176259
+      },
+      "balance_thousands_twd": {
+        "TotalAssets": 301635986,
+        "Liabilities": 155767745,
+        "EquityAttributableToOwnersOfParent": 145868241,
+        "Equity": 145868241,
+        "NoncontrollingInterests": 0,
+        "TotalLiabilitiesEquity": 301635986
+      },
+      "thousands_twd": {
+        "Revenue": 14870753,
+        "GrossProfit": 2970421,
+        "OperatingIncome": 1453575,
+        "PreTaxIncome": 1690015,
+        "EquityAttributableToOwnersOfParent": 1501354,
+        "TotalNonoperatingIncomeAndExpense": 236440,
+        "CostOfGoodsSold": 11900332,
+        "OperatingExpenses": 1516846
+      }
+    }
+  ]
+}

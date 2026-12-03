@@ -1,0 +1,4637 @@
+{
+  "fixture_sha256": "e66d9e46276f9354523ea8a3429d680f0d88f53c62c0ea2a52ada8c60fd02ce1",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "input": {
+    "chart": {
+      "matched": 11,
+      "native": 12,
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 2230,
+            "high": 2230,
+            "low": 2230,
+            "close": 2230,
+            "volume": 11501344
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 2230,
+            "high": 2230,
+            "low": 2230,
+            "close": 2230,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "rawDay": {
+      "ticker": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "rawWeek": {
+      "ticker": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": []
+    },
+    "haDay": {
+      "ticker": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 25.130996830046037,
+            "high": 25.130996830046037,
+            "low": 22.53,
+            "close": 22.810000000000002,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 25.130996830046037,
+            "high": 25.130996830046037,
+            "low": 22.53,
+            "close": 22.810000000000002,
+            "volume": null
+          }
+        }
+      ],
+      "seedTime": 1794186000000,
+      "seedEqual": true,
+      "rawClockRows": 12,
+      "verifiedInputRows": 10
+    },
+    "haWeek": {
+      "ticker": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": [],
+      "seedTime": 1793581200000,
+      "seedEqual": true,
+      "rawClockRows": 12,
+      "verifiedInputRows": 8
+    },
+    "splitDay": {
+      "ticker": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+      "frame": "1D",
+      "matched": 11,
+      "native": 12,
+      "siteBars": 1287,
+      "examples": [
+        {
+          "time": 1795482000000,
+          "expected": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": 79228613
+          },
+          "actual": {
+            "time": 1795482000000,
+            "closeTime": 1795497900000,
+            "forming": false,
+            "missing": true,
+            "gapBefore": false,
+            "auctionCloseTime": 1795498439999,
+            "open": 22.88,
+            "high": 23.18,
+            "low": 22.53,
+            "close": 22.65,
+            "volume": null
+          }
+        }
+      ]
+    },
+    "splitWeek": {
+      "ticker": "TWSE_DLY:00662",
+      "frame": "1W",
+      "matched": 12,
+      "native": 12,
+      "siteBars": 274,
+      "examples": []
+    }
+  },
+  "captures": [
+    {
+      "id": "named-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "haNamedDay.time": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.closeTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.open": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.high": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.low": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.close": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.volume": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.tickerid": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            }
+          ]
+        },
+        "standardNamedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "inheritPos": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inheritMixed": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inheritNamed": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haPos": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haNamed": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardPos": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "standardNamed": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "standardDefault": {
+          "expected": "TWSE_DLY:2330",
+          "actual": "TWSE_DLY:2330",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "mixedDay": [
+            1795482000000
+          ],
+          "namedWeek": [
+            1795482000000
+          ],
+          "haNamedDay": [
+            1794186000000,
+            1795482000000
+          ],
+          "standardNamedWeek": [
+            1795482000000
+          ],
+          "standardDefaultDay": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 509,
+        "missing": 0,
+        "differences": 10
+      },
+      "idsCompared": 8,
+      "idsEqual": 8
+    },
+    {
+      "id": "ids-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {}
+      },
+      "totals": {
+        "compared": 77,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 6
+    },
+    {
+      "id": "pass-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114.65,
+              "actual": 22.93,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114.4,
+              "actual": 22.88,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 9231276,
+              "actual": 46156380,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 11,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareRawWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareRawWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 11,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.time": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "bareHaDay.closeTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "bareHaDay.open": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 116.38189856147312,
+              "actual": 23,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.high": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 116.38189856147312,
+              "actual": 23.19,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.low": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.close": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 23.055,
+              "actual": 23.1,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.volume": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.tickerid": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.time": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794531600000
+        },
+        "bareHaWeek.closeTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794531600000
+        },
+        "bareHaWeek.open": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 117.81434911667336,
+              "actual": 23,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.high": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 117.81434911667336,
+              "actual": 23.28,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.low": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.close": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 22.634999999999998,
+              "actual": 22.15,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.volume": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.tickerid": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "bareToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "bareRawWeek": [
+            1795482000000
+          ],
+          "bareHaDay": [
+            1794186000000,
+            1795482000000
+          ],
+          "bareHaWeek": [
+            1794186000000,
+            1794272400000,
+            1794358800000,
+            1794445200000,
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 653,
+        "missing": 0,
+        "differences": 185
+      },
+      "idsCompared": 16,
+      "idsEqual": 6
+    },
+    {
+      "id": "guards-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "haBare": {
+          "expected": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "haToBare": {
+          "expected": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "invalid": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "guard": {
+          "expected": "na,na",
+          "actual": "22.65,1",
+          "matched": false
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {}
+      },
+      "totals": {
+        "compared": 77,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 9,
+      "idsEqual": 4
+    },
+    {
+      "id": "named-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "mixedDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "namedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "haNamedDay.time": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.closeTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.open": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.high": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.low": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.close": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.volume": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "haNamedDay.tickerid": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"};heikinashi",
+              "present": true
+            }
+          ]
+        },
+        "standardNamedWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardNamedWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardDefaultDay.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "inheritPos": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inheritMixed": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "inheritNamed": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haPos": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haNamed": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "standardPos": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "standardNamed": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "standardDefault": {
+          "expected": "TWSE_DLY:2330",
+          "actual": "TWSE_DLY:2330",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "mixedDay": [
+            1795482000000
+          ],
+          "namedWeek": [
+            1795482000000
+          ],
+          "haNamedDay": [
+            1794186000000,
+            1795482000000
+          ],
+          "standardNamedWeek": [
+            1795482000000
+          ],
+          "standardDefaultDay": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 509,
+        "missing": 0,
+        "differences": 10
+      },
+      "idsCompared": 8,
+      "idsEqual": 8
+    },
+    {
+      "id": "ids-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {}
+      },
+      "totals": {
+        "compared": 77,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 15,
+      "idsEqual": 6
+    },
+    {
+      "id": "pass-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "raw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "split.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareToRaw.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.6,
+              "actual": 23.52,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114.65,
+              "actual": 22.93,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.25,
+              "actual": 23.45,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 114.4,
+              "actual": 22.88,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 6,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 9231276,
+              "actual": 46156380,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            }
+          ]
+        },
+        "bareToRaw.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 11,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareRawWeek.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "bareRawWeek.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 119.8,
+              "actual": 23.96,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 114,
+              "actual": 22.8,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 120.2,
+              "actual": 24.04,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 113.25,
+              "actual": 22.65,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 113.35,
+              "actual": 22.67,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.8,
+              "actual": 23.56,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 9,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 31605431,
+              "actual": 158027155,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            }
+          ]
+        },
+        "bareRawWeek.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 11,
+          "firstValid": 1794186000000,
+          "examples": [
+            {
+              "time": 1794186000000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794272400000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.time": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "bareHaDay.closeTime": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "bareHaDay.open": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.10129712294622,
+              "actual": 23.52,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 116.38189856147312,
+              "actual": 23,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.high": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 118,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 116.38189856147312,
+              "actual": 23.19,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.low": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.10129712294622,
+              "actual": 23.45,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.close": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 117.66250000000001,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 23.055,
+              "actual": 23.1,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.volume": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 5520237,
+              "actual": 27601185,
+              "present": true
+            }
+          ]
+        },
+        "bareHaDay.tickerid": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 10,
+          "firstValid": 1794272400000,
+          "examples": [
+            {
+              "time": 1794272400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794358800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794445200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.time": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794531600000
+        },
+        "bareHaWeek.closeTime": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794531600000
+        },
+        "bareHaWeek.open": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 119.91619823334669,
+              "actual": 22.8,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 117.81434911667336,
+              "actual": 23,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.high": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 119.91619823334669,
+              "actual": 23.6,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 117.81434911667336,
+              "actual": 23.28,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.low": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 113.05,
+              "actual": 22.61,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.close": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 115.7125,
+              "actual": 23.56,
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": 22.634999999999998,
+              "actual": 22.15,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.volume": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 5,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": 14751513,
+              "actual": 73757565,
+              "present": true
+            }
+          ]
+        },
+        "bareHaWeek.tickerid": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1794531600000,
+          "examples": [
+            {
+              "time": 1794531600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794790800000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794877200000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1794963600000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1795050000000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            },
+            {
+              "time": 1795136400000,
+              "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+              "actual": "TWSE_DLY:00662",
+              "present": true
+            }
+          ]
+        },
+        "standardized.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "standardized.tickerid": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "extBase": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}",
+          "matched": true
+        },
+        "extTarget": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": true
+        },
+        "haBase": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "bareToRaw": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "bareToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        },
+        "rawToSplit": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "splitToRaw": {
+          "expected": "={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"session\\\":\\\"extended\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "extendedToRaw": {
+          "expected": "={\"session\":\"extended\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "rawToHa": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "standardized": {
+          "expected": "TWSE_DLY:00662",
+          "actual": "TWSE_DLY:00662",
+          "matched": true
+        },
+        "bareToExtended": {
+          "expected": "={\"adjustment\":\"none\",\"session\":\"extended\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "actual": "TWSE_DLY:00662",
+          "matched": false
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {
+          "raw": [
+            1795482000000
+          ],
+          "split": [
+            1795482000000
+          ],
+          "bareToRaw": [
+            1795482000000
+          ],
+          "bareRawWeek": [
+            1795482000000
+          ],
+          "bareHaDay": [
+            1794186000000,
+            1795482000000
+          ],
+          "bareHaWeek": [
+            1794186000000,
+            1794272400000,
+            1794358800000,
+            1794445200000,
+            1795482000000
+          ],
+          "standardized": [
+            1795482000000
+          ]
+        }
+      },
+      "totals": {
+        "compared": 653,
+        "missing": 0,
+        "differences": 185
+      },
+      "idsCompared": 16,
+      "idsEqual": 6
+    },
+    {
+      "id": "guards-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "chart.time": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.closeTime": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.open": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.high": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.low": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.close": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "chart.volume": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794186000000
+        }
+      },
+      "ids": {
+        "haBare": {
+          "expected": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haTarget": {
+          "expected": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "lbTarget": {
+          "expected": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "actual": "={\"inputs\":{\"lb\":3},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"}",
+          "matched": true
+        },
+        "haToBare": {
+          "expected": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": true
+        },
+        "haToRaw": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToHa": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "haToLine": {
+          "expected": "={\"inputs\":{},\"symbol\":\"={\\\"inputs\\\":{\\\"lb\\\":3},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetPriceBreak@tv-prostudies-34!\\\"}\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "actual": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:00662\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "matched": false
+        },
+        "invalid": {
+          "expected": "={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+          "actual": "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "matched": false
+        },
+        "guard": {
+          "expected": "na,na",
+          "actual": "22.65,1",
+          "matched": false
+        }
+      },
+      "excluded": {
+        "chart": [
+          1795482000000
+        ],
+        "requests": {}
+      },
+      "totals": {
+        "compared": 77,
+        "missing": 0,
+        "differences": 0
+      },
+      "idsCompared": 9,
+      "idsEqual": 4
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "merge-v5",
+      "version": 5,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "phase": "runtime",
+      "attempts": 1,
+      "matched": false
+    },
+    {
+      "id": "merge-v6",
+      "version": 6,
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00662"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1W"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"}",
+          "1D"
+        ],
+        [
+          "bars",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}",
+          "1D"
+        ],
+        [
+          "symbol",
+          "={\"inputs\":{},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00662\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00662",
+          "1D"
+        ]
+      ],
+      "checks": {},
+      "ids": {},
+      "excluded": {
+        "chart": [],
+        "requests": {}
+      },
+      "expected": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "phase": "runtime",
+      "attempts": 2,
+      "matched": false,
+      "pending": "TradingView displayed the same generic indicator error after removing and adding the exact source again"
+    }
+  ],
+  "runtime_sha256": "a1a1312a3477ada02a61776d2998374e4d8aff785f95f318374c5f9598646c2c",
+  "summary": {
+    "models": 8,
+    "quotesCompared": 2632,
+    "quoteDifferences": 390,
+    "idsCompared": 96,
+    "idDifferences": 48,
+    "diagnosticsEqual": 0,
+    "diagnosticsPending": [
+      "merge-v5",
+      "merge-v6"
+    ]
+  }
+}

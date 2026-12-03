@@ -1,0 +1,16 @@
+//@version=6
+indicator("TW annual reported shares v6", precision=8, calc_bars_count=300)
+reported(string ticker, string period) =>
+    request.financial(ticker, "TOTAL_SHARES_OUTSTANDING", period)
+annualRelease(string ticker) =>
+    request.financial(ticker, "TOTAL_SHARES_OUTSTANDING", "FY", gaps=barmerge.gaps_on)
+plot(bar_index, "AS index")
+plot(time, "AS time")
+plot(time_close, "AS end")
+plot(volume, "AS volume")
+plot(reported("TWSE_DLY:2317", "FQ"), "AS HonHai FQ")
+plot(reported("TWSE_DLY:2317", "FY"), "AS HonHai FY")
+plot(annualRelease("TWSE:2317"), "AS HonHai release")
+plot(reported("TPEX:6488", "FQ"), "AS GWC FQ")
+plot(reported("TPEX:6488", "FY"), "AS GWC FY")
+plot(annualRelease("TPEX:6488"), "AS GWC release")

@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan Runtime Location Nested 6", precision=10)
+line sample = time == 1794963600000 ? line.new(time, open, time + 86400000, close, xloc=xloc.bar_time) : na
+readPrice(line item) =>
+    item.get_price(x=bar_index)
+outer(line item) =>
+    readPrice(item)
+plot(time == 1794963600000 ? outer(sample) : close, "RLErrorGate")

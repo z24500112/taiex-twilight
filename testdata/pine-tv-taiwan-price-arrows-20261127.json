@@ -1,0 +1,124 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "columns": [
+    "body arrow",
+    "reverse arrow",
+    "raw body"
+  ],
+  "closingLegend": {
+    "version": 6,
+    "date": "2026-11-27",
+    "study": "TW price arrows v6",
+    "displayed": [
+      "35.00",
+      "−35.00",
+      "35.00"
+    ]
+  },
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v1.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 1,
+      "original": "TWSE_DLY_2330, 1D (524).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v1.pine",
+        "sha256": "b1b7ebf48b28524650f37735cc6e3440b6cb5d446d1d3efe376691bd7b35ea95"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v2.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 2,
+      "original": "TWSE_DLY_2330, 1D (525).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v2.pine",
+        "sha256": "03a21448118b7dfe5efb9005fc561e730ca4c522e81e2b9607a59855b38af29b"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v3.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 3,
+      "original": "TWSE_DLY_2330, 1D (526).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v3.pine",
+        "sha256": "c61450733347efd7a02d6accefd0edbd6ecaaab9e0505bbb862f895087ff836e"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v4.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 4,
+      "original": "TWSE_DLY_2330, 1D (527).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v4.pine",
+        "sha256": "9e880fc90eafab9f280c0e7e31a3f5f65097da2d00ece66b5512dd7651381270"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v5.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 5,
+      "original": "TWSE_DLY_2330, 1D (528).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v5.pine",
+        "sha256": "b0aaa251ed4864bde3c5ed9060112e008f249b3a39f930e2f26067f5e409b51a"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "file": "pine-tv-taiwan-price-arrows-20261127-v6.csv.gz",
+      "sha256": "bd71f6f03c3899cfed389137922e4b8bfe384b8761a35a0a59100d3faab7b25c",
+      "version": 6,
+      "original": "TWSE_DLY_2330, 1D (529).csv",
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "source": {
+        "file": "pine-tv-taiwan-price-arrows-20261127-v6.pine",
+        "sha256": "322fb44a52bf6912aa1a98e99d134a1b169701f3c5b468c611a0326df0070445"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  }
+}

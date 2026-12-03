@@ -1,0 +1,5 @@
+//@version=3
+study("TW assignment control 3")
+x = close
+x /= 2
+plot(x)

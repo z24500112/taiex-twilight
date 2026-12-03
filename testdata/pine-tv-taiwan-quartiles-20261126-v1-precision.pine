@@ -1,0 +1,15 @@
+//@version=1
+study("TW Percent Rank Precision 1", precision=12)
+src = close - open
+plot(percentrank(src, 3), "Rank3")
+plot(percentrank(src, 6), "Rank6")
+plot(percentrank(src, 7), "Rank7")
+plot(percentrank(src, 9), "Rank9")
+plot(percentrank(src, 11), "Rank11")
+plot(percentrank(src, 13), "Rank13")
+plot(percentrank(src, 17), "Rank17")
+plot(percentrank(src, 19), "Rank19")
+plot(percentrank(src, 21), "Rank21")
+plot(percentrank(src, 23), "Rank23")
+plot(percentrank(src, 27), "Rank27")
+plot(percentrank(src, 29), "Rank29")

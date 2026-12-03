@@ -1,0 +1,72 @@
+//@version=5
+indicator("Pine Taiwan Color Calls 5", precision=10)
+lowCase = #e6cf1920
+upperCase = #E6CF1920
+shortCase = #e6cf19
+fullCase = #E6CF19FF
+seriesShade = dayofmonth % 2 == 0 ? lowCase : upperCase
+seriesOpaque = dayofmonth % 2 == 0 ? shortCase : fullCase
+seriesAlpha = dayofmonth % 2 == 0 ? 87.75 : 87.25
+enteredShade = input.color(lowCase, "Shade")
+enteredAlpha = input.float(87.75, "Alpha")
+simpleShade = syminfo.mintick > 0 ? lowCase : upperCase
+liveRgb = color.rgb(230, 207, 25, dayofmonth % 2 == 0 ? 87.5 : 0)
+gradient = color.from_gradient(1, 0, 4, na, color.rgb(230, 207, 25, 50))
+same(a, b) => a == b
+different(a, b) => a != b
+tint(c, a) => color.new(transp=a, color=c)
+pass(a) => a
+nested(c, a) => tint(pass(c), pass(a))
+localTint(col, amount) =>
+    fraction = amount + 0.125
+    swatch = col
+    color.new(swatch, fraction)
+withState(c, a) =>
+    var int n = 0
+    n := n + (time >= timestamp("Asia/Taipei", 2025, 9, 1, 0, 0) ? 1 : 0)
+    [color.t(tint(c, a)), n]
+[fixedTint, fixedCount] = withState(#123456, 87.75)
+[liveTint, liveCount] = withState(#123456, seriesAlpha)
+typedTint(float a) => color.new(#123456, a)
+simpleTint(simple float a) => color.new(#123456, a)
+seriesTint(series float a) => color.new(#123456, a)
+defaultTint(float a = 87.75) => color.new(#123456, a)
+plot(lowCase == upperCase ? 1 : 0, "TWCC_case")
+plot(shortCase == fullCase ? 1 : 0, "TWCC_short")
+plot(seriesShade == lowCase ? 1 : 0, "TWCC_seriesHex")
+plot(lowCase == seriesShade ? 1 : 0, "TWCC_reversed")
+plot(seriesShade != upperCase ? 1 : 0, "TWCC_unequal")
+plot(seriesOpaque == shortCase ? 1 : 0, "TWCC_seriesShort")
+plot(seriesOpaque == fullCase ? 1 : 0, "TWCC_seriesOpaque")
+plot(enteredShade == upperCase ? 1 : 0, "TWCC_inputHex")
+plot(simpleShade == upperCase ? 1 : 0, "TWCC_simpleHex")
+plot(liveRgb == upperCase ? 1 : 0, "TWCC_rgbHex")
+plot(gradient == lowCase ? 1 : 0, "TWCC_gradientEqual")
+plot(gradient != lowCase ? 1 : 0, "TWCC_gradientUnequal")
+plot(gradient == fullCase ? 1 : 0, "TWCC_gradientDifferent")
+plot(same(lowCase, upperCase) ? 1 : 0, "TWCC_genericLiteral")
+plot(same(seriesShade, upperCase) ? 1 : 0, "TWCC_genericSeries")
+plot(different(seriesShade, upperCase) ? 1 : 0, "TWCC_genericUnequal")
+plot(same(enteredShade, upperCase) ? 1 : 0, "TWCC_genericInput")
+plot(same(gradient, lowCase) ? 1 : 0, "TWCC_genericGradient")
+plot(same("#e6cf1920", "#E6CF1920") ? 1 : 0, "TWCC_genericString")
+plot(same(color.rgb(230, 207, 25, 87.5), upperCase) ? 1 : 0, "TWCC_genericConstRgb")
+plot(color.t(tint(#123456, 87.75)), "TWCC_tintConst")
+plot(color.t(tint(a=87.75, c=#123456)), "TWCC_tintReverse")
+plot(color.t(tint(#123456, enteredAlpha)), "TWCC_tintInput")
+plot(color.t(tint(enteredShade, 87.75)), "TWCC_tintInputColor")
+plot(color.t(tint(#123456, seriesAlpha)), "TWCC_tintSeries")
+plot(color.t(tint(seriesShade, 87.75)), "TWCC_tintSeriesColor")
+plot(color.t(nested(#123456, 87.75)), "TWCC_nestedConst")
+plot(color.t(nested(#123456, enteredAlpha)), "TWCC_nestedInput")
+plot(color.t(nested(#123456, seriesAlpha)), "TWCC_nestedSeries")
+plot(color.t(localTint(#123456, 87.625)), "TWCC_localConst")
+plot(color.t(localTint(#123456, seriesAlpha)), "TWCC_localSeries")
+plot(fixedTint, "TWCC_fixedTint")
+plot(liveTint, "TWCC_liveTint")
+plot(fixedCount, "TWCC_fixedCount")
+plot(liveCount, "TWCC_liveCount")
+plot(color.t(typedTint(87.75)), "TWCC_typedTint")
+plot(color.t(simpleTint(87.75)), "TWCC_simpleTint")
+plot(color.t(seriesTint(87.75)), "TWCC_seriesTint")
+plot(color.t(defaultTint()), "TWCC_defaultTint")

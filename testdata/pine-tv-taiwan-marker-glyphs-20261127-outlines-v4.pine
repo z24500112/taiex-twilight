@@ -1,0 +1,9 @@
+//@version=4
+study("TW stock arrow outlines 4")
+signal = dayofmonth == 15
+plot(4, title="Upper")
+plot(-3, title="Lower")
+plotshape(signal ? 2.0 : na, title="arrowup", style=shape.arrowup, location=location.absolute, color=color.fuchsia, size=size.small)
+plotshape(signal ? 1.0 : na, title="arrowdown", style=shape.arrowdown, location=location.absolute, color=color.fuchsia, size=size.small)
+plotshape(signal ? 0.0 : na, title="triangleup", style=shape.triangleup, location=location.absolute, color=color.aqua, size=size.small)
+plotshape(signal ? -1.0 : na, title="triangledown", style=shape.triangledown, location=location.absolute, color=color.aqua, size=size.small)

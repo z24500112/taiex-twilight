@@ -1,0 +1,7 @@
+//@version=4
+study("Pine Taiwan for in v4")
+items = array.new_float(2, close)
+result = 0.0
+for item in items
+    result := result + item
+plot(result)

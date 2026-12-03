@@ -1,0 +1,7 @@
+//@version=5
+indicator("Pine TW Object read 5", calc_bars_count=8)
+type Box
+    float closeValue
+var Box present = Box.new(0)
+Box target = time < 1795050000000 ? present : na
+plot(time >= 1794963600000 ? target.closeValue : na, "Read")

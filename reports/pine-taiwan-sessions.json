@@ -1,0 +1,4282 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "cutoff": "2026-11-23",
+  "manifest": "pine-tv-taiwan-session-20261124.json",
+  "manifest_sha256": "d9921fd7c5af505601b13210ac30daae9c1d3cdf4cfe40e888d49731fcfa3071",
+  "dataHashes": {
+    "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+    "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a",
+    "minute-candles.json": "fd5f49be4421204ed02e90ab39da52c11ace8dbbe95d87416061141427e3c49f",
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c"
+  },
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-d.csv.gz",
+      "csv_sha256": "2d3b5fcdeb177315c22f01f0665973ffef613ba862a41971de18c865cf167e13",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1753923600000,
+      "last": 1795482000000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 1,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 0
+      },
+      "comparableBars": 319,
+      "inputComparison": {
+        "open": {
+          "compared": 319,
+          "differences": 0
+        },
+        "high": {
+          "compared": 319,
+          "differences": 0
+        },
+        "low": {
+          "compared": 319,
+          "differences": 0
+        },
+        "close": {
+          "compared": 319,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "inputDifferences": [],
+      "localClocks": {
+        "closeTime": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 319,
+          "differences": 319,
+          "first": {
+            "time": 1753923600000,
+            "expected": 1753939500000,
+            "actual": 1753939800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 319,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 319,
+          "differences": 0
+        },
+        "open": {
+          "compared": 319,
+          "differences": 0
+        },
+        "high": {
+          "compared": 319,
+          "differences": 0
+        },
+        "low": {
+          "compared": 319,
+          "differences": 0
+        },
+        "close": {
+          "compared": 319,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 319,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2025
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-5.csv.gz",
+      "csv_sha256": "a1b409f5754250da0b559db8b723dc4abfdddd13c93bee3911de01a74952da3b",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1794806100000,
+      "last": 1795497600000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 53,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 42
+      },
+      "comparableBars": 225,
+      "inputComparison": {
+        "open": {
+          "compared": 267,
+          "differences": 9,
+          "first": {
+            "time": 1794882900000,
+            "expected": 2200,
+            "actual": 2195
+          }
+        },
+        "high": {
+          "compared": 267,
+          "differences": 2,
+          "first": {
+            "time": 1795398900000,
+            "expected": 2015,
+            "actual": 2020
+          }
+        },
+        "low": {
+          "compared": 267,
+          "differences": 0
+        },
+        "close": {
+          "compared": 267,
+          "differences": 11,
+          "first": {
+            "time": 1794977400000,
+            "expected": 2170,
+            "actual": 2165
+          }
+        },
+        "volume": {
+          "compared": 267,
+          "differences": 39,
+          "first": {
+            "time": 1794882600000,
+            "expected": 637000,
+            "actual": 638000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1794882600000,
+          "prices": {
+            "volume": {
+              "expected": 637000,
+              "actual": 638000
+            }
+          }
+        },
+        {
+          "time": 1794882900000,
+          "prices": {
+            "open": {
+              "expected": 2200,
+              "actual": 2195
+            },
+            "volume": {
+              "expected": 1063000,
+              "actual": 1062000
+            }
+          }
+        },
+        {
+          "time": 1794965400000,
+          "prices": {
+            "volume": {
+              "expected": 920000,
+              "actual": 921000
+            }
+          }
+        },
+        {
+          "time": 1794965700000,
+          "prices": {
+            "volume": {
+              "expected": 372000,
+              "actual": 371000
+            }
+          }
+        },
+        {
+          "time": 1794977400000,
+          "prices": {
+            "close": {
+              "expected": 2170,
+              "actual": 2165
+            },
+            "volume": {
+              "expected": 472000,
+              "actual": 473000
+            }
+          }
+        },
+        {
+          "time": 1794977700000,
+          "prices": {
+            "volume": {
+              "expected": 663000,
+              "actual": 662000
+            }
+          }
+        },
+        {
+          "time": 1794978000000,
+          "prices": {
+            "volume": {
+              "expected": 1098000,
+              "actual": 1099000
+            }
+          }
+        },
+        {
+          "time": 1794978300000,
+          "prices": {
+            "open": {
+              "expected": 2160,
+              "actual": 2165
+            },
+            "volume": {
+              "expected": 978000,
+              "actual": 977000
+            }
+          }
+        },
+        {
+          "time": 1794978600000,
+          "prices": {
+            "volume": {
+              "expected": 988000,
+              "actual": 989000
+            }
+          }
+        },
+        {
+          "time": 1794978900000,
+          "prices": {
+            "open": {
+              "expected": 2155,
+              "actual": 2160
+            }
+          }
+        },
+        {
+          "time": 1794979200000,
+          "prices": {
+            "volume": {
+              "expected": 1436000,
+              "actual": 1435000
+            }
+          }
+        },
+        {
+          "time": 1795050300000,
+          "prices": {
+            "volume": {
+              "expected": 1122000,
+              "actual": 1132000
+            }
+          }
+        },
+        {
+          "time": 1795050600000,
+          "prices": {
+            "volume": {
+              "expected": 970000,
+              "actual": 960000
+            }
+          }
+        },
+        {
+          "time": 1795060800000,
+          "prices": {
+            "close": {
+              "expected": 2145,
+              "actual": 2150
+            },
+            "volume": {
+              "expected": 374000,
+              "actual": 376000
+            }
+          }
+        },
+        {
+          "time": 1795061100000,
+          "prices": {
+            "volume": {
+              "expected": 432000,
+              "actual": 430000
+            }
+          }
+        },
+        {
+          "time": 1795065300000,
+          "prices": {
+            "close": {
+              "expected": 2100,
+              "actual": 2105
+            },
+            "volume": {
+              "expected": 978000,
+              "actual": 980000
+            }
+          }
+        },
+        {
+          "time": 1795065600000,
+          "prices": {
+            "volume": {
+              "expected": 1777000,
+              "actual": 1775000
+            }
+          }
+        },
+        {
+          "time": 1795139400000,
+          "prices": {
+            "close": {
+              "expected": 2015,
+              "actual": 2010
+            },
+            "volume": {
+              "expected": 951000,
+              "actual": 952000
+            }
+          }
+        },
+        {
+          "time": 1795139700000,
+          "prices": {
+            "volume": {
+              "expected": 1695000,
+              "actual": 1696000
+            }
+          }
+        },
+        {
+          "time": 1795140000000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 1237000,
+              "actual": 1235000
+            }
+          }
+        },
+        {
+          "time": 1795141500000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 908000,
+              "actual": 909000
+            }
+          }
+        },
+        {
+          "time": 1795141800000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2010
+            }
+          }
+        },
+        {
+          "time": 1795142100000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 1016000,
+              "actual": 1015000
+            }
+          }
+        },
+        {
+          "time": 1795143000000,
+          "prices": {
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 762000,
+              "actual": 763000
+            }
+          }
+        },
+        {
+          "time": 1795143300000,
+          "prices": {
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "open": {
+              "expected": 2000,
+              "actual": 1995
+            },
+            "volume": {
+              "expected": 457000,
+              "actual": 456000
+            }
+          }
+        },
+        {
+          "time": 1795146000000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 880000,
+              "actual": 886000
+            }
+          }
+        },
+        {
+          "time": 1795146300000,
+          "prices": {
+            "volume": {
+              "expected": 704000,
+              "actual": 698000
+            }
+          }
+        },
+        {
+          "time": 1795149600000,
+          "prices": {
+            "volume": {
+              "expected": 940000,
+              "actual": 941000
+            }
+          }
+        },
+        {
+          "time": 1795149900000,
+          "prices": {
+            "volume": {
+              "expected": 965000,
+              "actual": 969000
+            }
+          }
+        },
+        {
+          "time": 1795150200000,
+          "prices": {
+            "volume": {
+              "expected": 1026000,
+              "actual": 1021000
+            }
+          }
+        },
+        {
+          "time": 1795150800000,
+          "prices": {
+            "volume": {
+              "expected": 1292000,
+              "actual": 1293000
+            }
+          }
+        },
+        {
+          "time": 1795151100000,
+          "prices": {
+            "volume": {
+              "expected": 1526000,
+              "actual": 1525000
+            }
+          }
+        },
+        {
+          "time": 1795151400000,
+          "prices": {
+            "volume": {
+              "expected": 2103000,
+              "actual": 2105000
+            }
+          }
+        },
+        {
+          "time": 1795151700000,
+          "prices": {
+            "open": {
+              "expected": 1980,
+              "actual": 1985
+            },
+            "volume": {
+              "expected": 1235000,
+              "actual": 1233000
+            }
+          }
+        },
+        {
+          "time": 1795398900000,
+          "prices": {
+            "high": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 212000,
+              "actual": 434000
+            }
+          }
+        },
+        {
+          "time": 1795399200000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "volume": {
+              "expected": 598000,
+              "actual": 593000
+            }
+          }
+        },
+        {
+          "time": 1795402500000,
+          "prices": {
+            "high": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 153000,
+              "actual": 326000
+            }
+          }
+        },
+        {
+          "time": 1795406100000,
+          "prices": {
+            "volume": {
+              "expected": 129000,
+              "actual": 211000
+            }
+          }
+        },
+        {
+          "time": 1795409700000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 406000,
+              "actual": 542000
+            }
+          }
+        },
+        {
+          "time": 1795410900000,
+          "prices": {
+            "volume": {
+              "expected": 574000,
+              "actual": 575000
+            }
+          }
+        },
+        {
+          "time": 1795411200000,
+          "prices": {
+            "volume": {
+              "expected": 1059000,
+              "actual": 1058000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 267,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 267,
+          "differences": 0
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 225,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 225,
+          "differences": 0
+        },
+        "open": {
+          "compared": 225,
+          "differences": 0
+        },
+        "high": {
+          "compared": 225,
+          "differences": 0
+        },
+        "low": {
+          "compared": 225,
+          "differences": 0
+        },
+        "close": {
+          "compared": 225,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 225,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 225,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 225,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 225,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 225,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-60.csv.gz",
+      "csv_sha256": "fa519714bb17ba7d7fcca5fb6283b869a2c8bb16631bde06ff3e7fe2213f928a",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1787187600000,
+      "last": 1795496400000,
+      "ignored": {
+        "beforeSiteHistory": 240,
+        "afterCutoff": 5,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 17
+      },
+      "comparableBars": 58,
+      "inputComparison": {
+        "open": {
+          "compared": 75,
+          "differences": 3,
+          "first": {
+            "time": 1795140000000,
+            "expected": 2005,
+            "actual": 2000
+          }
+        },
+        "high": {
+          "compared": 75,
+          "differences": 0
+        },
+        "low": {
+          "compared": 75,
+          "differences": 0
+        },
+        "close": {
+          "compared": 75,
+          "differences": 4,
+          "first": {
+            "time": 1795140000000,
+            "expected": 1995,
+            "actual": 2000
+          }
+        },
+        "volume": {
+          "compared": 75,
+          "differences": 17,
+          "first": {
+            "time": 1793757600000,
+            "expected": 5435000,
+            "actual": 5441000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1793757600000,
+          "prices": {
+            "volume": {
+              "expected": 5435000,
+              "actual": 5441000
+            }
+          }
+        },
+        {
+          "time": 1793840400000,
+          "prices": {
+            "volume": {
+              "expected": 13544000,
+              "actual": 13566000
+            }
+          }
+        },
+        {
+          "time": 1793844000000,
+          "prices": {
+            "volume": {
+              "expected": 4025000,
+              "actual": 4043000
+            }
+          }
+        },
+        {
+          "time": 1793930400000,
+          "prices": {
+            "volume": {
+              "expected": 18585000,
+              "actual": 18610000
+            }
+          }
+        },
+        {
+          "time": 1793934000000,
+          "prices": {
+            "volume": {
+              "expected": 10735000,
+              "actual": 10749000
+            }
+          }
+        },
+        {
+          "time": 1794272400000,
+          "prices": {
+            "volume": {
+              "expected": 13161000,
+              "actual": 13165000
+            }
+          }
+        },
+        {
+          "time": 1794279600000,
+          "prices": {
+            "volume": {
+              "expected": 3511000,
+              "actual": 3553000
+            }
+          }
+        },
+        {
+          "time": 1794358800000,
+          "prices": {
+            "volume": {
+              "expected": 10554000,
+              "actual": 10561000
+            }
+          }
+        },
+        {
+          "time": 1794362400000,
+          "prices": {
+            "volume": {
+              "expected": 3933000,
+              "actual": 3934000
+            }
+          }
+        },
+        {
+          "time": 1794445200000,
+          "prices": {
+            "volume": {
+              "expected": 10227000,
+              "actual": 10231000
+            }
+          }
+        },
+        {
+          "time": 1795136400000,
+          "prices": {
+            "volume": {
+              "expected": 25371000,
+              "actual": 25373000
+            }
+          }
+        },
+        {
+          "time": 1795140000000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 12978000,
+              "actual": 12977000
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "open": {
+              "expected": 2000,
+              "actual": 1995
+            },
+            "volume": {
+              "expected": 7944000,
+              "actual": 7943000
+            }
+          }
+        },
+        {
+          "time": 1795395600000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 33552000,
+              "actual": 33774000
+            }
+          }
+        },
+        {
+          "time": 1795399200000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 7771000,
+              "actual": 7939000
+            }
+          }
+        },
+        {
+          "time": 1795402800000,
+          "prices": {
+            "volume": {
+              "expected": 8636000,
+              "actual": 8718000
+            }
+          }
+        },
+        {
+          "time": 1795406400000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 4735000,
+              "actual": 4871000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 75,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 75,
+          "differences": 15,
+          "first": {
+            "time": 1793682000000,
+            "expected": 1793683500000,
+            "actual": 1793683860000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 58,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 58,
+          "differences": 0
+        },
+        "open": {
+          "compared": 58,
+          "differences": 0
+        },
+        "high": {
+          "compared": 58,
+          "differences": 0
+        },
+        "low": {
+          "compared": 58,
+          "differences": 0
+        },
+        "close": {
+          "compared": 58,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 58,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 58,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 58,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 58,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 58,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 75,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-w.csv.gz",
+      "csv_sha256": "bd5542a6765a8bbc4d40bd8156cb0b4d1651a63f3cd42916c17f6d8096e02dee",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1599440400000,
+      "last": 1795395600000,
+      "ignored": {
+        "beforeSiteHistory": 46,
+        "afterCutoff": 0,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 1,
+        "differentOHLCV": 14
+      },
+      "comparableBars": 259,
+      "inputComparison": {
+        "open": {
+          "compared": 273,
+          "differences": 0
+        },
+        "high": {
+          "compared": 273,
+          "differences": 0
+        },
+        "low": {
+          "compared": 273,
+          "differences": 0
+        },
+        "close": {
+          "compared": 273,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 273,
+          "differences": 14,
+          "first": {
+            "time": 1627866000000,
+            "expected": 97231834,
+            "actual": null
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1627866000000,
+          "prices": {
+            "volume": {
+              "expected": 97231834,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1628470800000,
+          "prices": {
+            "volume": {
+              "expected": 94184417,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1629075600000,
+          "prices": {
+            "volume": {
+              "expected": 186672341,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1629680400000,
+          "prices": {
+            "volume": {
+              "expected": 160341449,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1630285200000,
+          "prices": {
+            "volume": {
+              "expected": 202553514,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1630890000000,
+          "prices": {
+            "volume": {
+              "expected": 160114418,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1631494800000,
+          "prices": {
+            "volume": {
+              "expected": 118282010,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1632272400000,
+          "prices": {
+            "volume": {
+              "expected": 81740283,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1632704400000,
+          "prices": {
+            "volume": {
+              "expected": 158469088,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1633309200000,
+          "prices": {
+            "volume": {
+              "expected": 138165471,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1634000400000,
+          "prices": {
+            "volume": {
+              "expected": 115369418,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1634518800000,
+          "prices": {
+            "volume": {
+              "expected": 85166160,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1635123600000,
+          "prices": {
+            "volume": {
+              "expected": 95311260,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1635728400000,
+          "prices": {
+            "volume": {
+              "expected": 94543193,
+              "actual": null
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 273,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 273,
+          "differences": 273,
+          "first": {
+            "time": 1627866000000,
+            "expected": 1628227500000,
+            "actual": 1628227800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 259,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 259,
+          "differences": 0
+        },
+        "open": {
+          "compared": 259,
+          "differences": 0
+        },
+        "high": {
+          "compared": 259,
+          "differences": 0
+        },
+        "low": {
+          "compared": 259,
+          "differences": 0
+        },
+        "close": {
+          "compared": 259,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 259,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 259,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 274,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2021
+        ],
+        [
+          "calendar",
+          2022
+        ],
+        [
+          "calendar",
+          2023
+        ],
+        [
+          "calendar",
+          2024
+        ],
+        [
+          "calendar",
+          2025
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-m.csv.gz",
+      "csv_sha256": "2204640da665afcb4e3431d8c7fe10f63724cf9ce2bc179a3857b557da400a58",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 954723600000,
+      "last": 1793581200000,
+      "ignored": {
+        "beforeSiteHistory": 256,
+        "afterCutoff": 0,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 1,
+        "differentOHLCV": 4
+      },
+      "comparableBars": 59,
+      "inputComparison": {
+        "open": {
+          "compared": 63,
+          "differences": 0
+        },
+        "high": {
+          "compared": 63,
+          "differences": 0
+        },
+        "low": {
+          "compared": 63,
+          "differences": 0
+        },
+        "close": {
+          "compared": 63,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 63,
+          "differences": 4,
+          "first": {
+            "time": 1627866000000,
+            "expected": 631156269,
+            "actual": null
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1627866000000,
+          "prices": {
+            "volume": {
+              "expected": 631156269,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1630458000000,
+          "prices": {
+            "volume": {
+              "expected": 589615961,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1633050000000,
+          "prices": {
+            "volume": {
+              "expected": 472829433,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1635728400000,
+          "prices": {
+            "volume": {
+              "expected": 509144064,
+              "actual": null
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 63,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 63,
+          "differences": 63,
+          "first": {
+            "time": 1627866000000,
+            "expected": 1630387500000,
+            "actual": 1630387800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 59,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 59,
+          "differences": 0
+        },
+        "open": {
+          "compared": 59,
+          "differences": 0
+        },
+        "high": {
+          "compared": 59,
+          "differences": 0
+        },
+        "low": {
+          "compared": 59,
+          "differences": 0
+        },
+        "close": {
+          "compared": 59,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 59,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 59,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 59,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 59,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 59,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 64,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "calendar",
+          2021
+        ],
+        [
+          "calendar",
+          2022
+        ],
+        [
+          "calendar",
+          2023
+        ],
+        [
+          "calendar",
+          2024
+        ],
+        [
+          "calendar",
+          2025
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-6488-d.csv.gz",
+      "csv_sha256": "9f18f053c12eb6b641f7b3898301536575ea59b03aea5f3e81c609fa2bab672a",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "bars": 320,
+      "first": 1753923600000,
+      "last": 1795482000000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 1,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 0
+      },
+      "comparableBars": 319,
+      "inputComparison": {
+        "open": {
+          "compared": 319,
+          "differences": 0
+        },
+        "high": {
+          "compared": 319,
+          "differences": 0
+        },
+        "low": {
+          "compared": 319,
+          "differences": 0
+        },
+        "close": {
+          "compared": 319,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "inputDifferences": [],
+      "localClocks": {
+        "closeTime": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 319,
+          "differences": 319,
+          "first": {
+            "time": 1753923600000,
+            "expected": 1753939500000,
+            "actual": 1753939800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 319,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 319,
+          "differences": 0
+        },
+        "open": {
+          "compared": 319,
+          "differences": 0
+        },
+        "high": {
+          "compared": 319,
+          "differences": 0
+        },
+        "low": {
+          "compared": 319,
+          "differences": 0
+        },
+        "close": {
+          "compared": 319,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 319,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 319,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 319,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "calendar",
+          2025
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-6488-5.csv.gz",
+      "csv_sha256": "1bcc909936842ca72a754fa9da26f4c23cb682df5ed5f877487d71e2dba5ae56",
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "bars": 320,
+      "first": 1794800100000,
+      "last": 1795497600000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 33,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 28
+      },
+      "comparableBars": 259,
+      "inputComparison": {
+        "open": {
+          "compared": 287,
+          "differences": 2,
+          "first": {
+            "time": 1794884700000,
+            "expected": 540,
+            "actual": 541
+          }
+        },
+        "high": {
+          "compared": 287,
+          "differences": 0
+        },
+        "low": {
+          "compared": 287,
+          "differences": 1,
+          "first": {
+            "time": 1794805200000,
+            "expected": 579,
+            "actual": 578
+          }
+        },
+        "close": {
+          "compared": 287,
+          "differences": 3,
+          "first": {
+            "time": 1794805200000,
+            "expected": 579,
+            "actual": 578
+          }
+        },
+        "volume": {
+          "compared": 287,
+          "differences": 28,
+          "first": {
+            "time": 1794802500000,
+            "expected": 35000,
+            "actual": null
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1794802500000,
+          "prices": {
+            "volume": {
+              "expected": 35000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1794805200000,
+          "prices": {
+            "low": {
+              "expected": 579,
+              "actual": 578
+            },
+            "close": {
+              "expected": 579,
+              "actual": 578
+            },
+            "volume": {
+              "expected": 156000,
+              "actual": 159000
+            }
+          }
+        },
+        {
+          "time": 1794805500000,
+          "prices": {
+            "volume": {
+              "expected": 141000,
+              "actual": 138000
+            }
+          }
+        },
+        {
+          "time": 1794806400000,
+          "prices": {
+            "volume": {
+              "expected": 287000,
+              "actual": 288000
+            }
+          }
+        },
+        {
+          "time": 1794884400000,
+          "prices": {
+            "close": {
+              "expected": 539,
+              "actual": 540
+            },
+            "volume": {
+              "expected": 104000,
+              "actual": 105000
+            }
+          }
+        },
+        {
+          "time": 1794884700000,
+          "prices": {
+            "open": {
+              "expected": 540,
+              "actual": 541
+            },
+            "volume": {
+              "expected": 110000,
+              "actual": 109000
+            }
+          }
+        },
+        {
+          "time": 1794976800000,
+          "prices": {
+            "volume": {
+              "expected": 124000,
+              "actual": 125000
+            }
+          }
+        },
+        {
+          "time": 1794977100000,
+          "prices": {
+            "open": {
+              "expected": 546,
+              "actual": 544
+            },
+            "volume": {
+              "expected": 105000,
+              "actual": 104000
+            }
+          }
+        },
+        {
+          "time": 1795062600000,
+          "prices": {
+            "volume": {
+              "expected": 60000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795064700000,
+          "prices": {
+            "volume": {
+              "expected": 21000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795065000000,
+          "prices": {
+            "volume": {
+              "expected": 16000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795065300000,
+          "prices": {
+            "volume": {
+              "expected": 9000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795065600000,
+          "prices": {
+            "volume": {
+              "expected": 37000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795142100000,
+          "prices": {
+            "volume": {
+              "expected": 20000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795142700000,
+          "prices": {
+            "volume": {
+              "expected": 9000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "volume": {
+              "expected": 6000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795143900000,
+          "prices": {
+            "volume": {
+              "expected": 21000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795144200000,
+          "prices": {
+            "volume": {
+              "expected": 12000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795144800000,
+          "prices": {
+            "volume": {
+              "expected": 11000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795145100000,
+          "prices": {
+            "volume": {
+              "expected": 12000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795145400000,
+          "prices": {
+            "volume": {
+              "expected": 6000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795145700000,
+          "prices": {
+            "volume": {
+              "expected": 7000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795146000000,
+          "prices": {
+            "volume": {
+              "expected": 18000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795395600000,
+          "prices": {
+            "volume": {
+              "expected": 1680000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795395900000,
+          "prices": {
+            "volume": {
+              "expected": 1157000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795396200000,
+          "prices": {
+            "volume": {
+              "expected": 578000,
+              "actual": null
+            }
+          }
+        },
+        {
+          "time": 1795408800000,
+          "prices": {
+            "close": {
+              "expected": 458.5,
+              "actual": 458
+            },
+            "volume": {
+              "expected": 111000,
+              "actual": 112000
+            }
+          }
+        },
+        {
+          "time": 1795409100000,
+          "prices": {
+            "volume": {
+              "expected": 186000,
+              "actual": 185000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 287,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 287,
+          "differences": 0
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 259,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 259,
+          "differences": 0
+        },
+        "open": {
+          "compared": 259,
+          "differences": 0
+        },
+        "high": {
+          "compared": 259,
+          "differences": 0
+        },
+        "low": {
+          "compared": 259,
+          "differences": 0
+        },
+        "close": {
+          "compared": 259,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 259,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 259,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 259,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-1.csv.gz",
+      "csv_sha256": "284343e525c60aac3ba10e8fc81b9ca4f3c0669c43ad98f338e3b05537e33070",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1795407780000,
+      "last": 1795497840000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 260,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 9
+      },
+      "comparableBars": 51,
+      "inputComparison": {
+        "open": {
+          "compared": 60,
+          "differences": 2,
+          "first": {
+            "time": 1795411080000,
+            "expected": 2025,
+            "actual": 2030
+          }
+        },
+        "high": {
+          "compared": 60,
+          "differences": 0
+        },
+        "low": {
+          "compared": 60,
+          "differences": 0
+        },
+        "close": {
+          "compared": 60,
+          "differences": 4,
+          "first": {
+            "time": 1795408860000,
+            "expected": 2040,
+            "actual": 2035
+          }
+        },
+        "volume": {
+          "compared": 60,
+          "differences": 9,
+          "first": {
+            "time": 1795408860000,
+            "expected": 43000,
+            "actual": 44000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1795408860000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 43000,
+              "actual": 44000
+            }
+          }
+        },
+        {
+          "time": 1795408920000,
+          "prices": {
+            "volume": {
+              "expected": 31000,
+              "actual": 30000
+            }
+          }
+        },
+        {
+          "time": 1795409820000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 31000,
+              "actual": 58000
+            }
+          }
+        },
+        {
+          "time": 1795410480000,
+          "prices": {
+            "close": {
+              "expected": 2035,
+              "actual": 2030
+            },
+            "volume": {
+              "expected": 393000,
+              "actual": 394000
+            }
+          }
+        },
+        {
+          "time": 1795410540000,
+          "prices": {
+            "volume": {
+              "expected": 178000,
+              "actual": 177000
+            }
+          }
+        },
+        {
+          "time": 1795411020000,
+          "prices": {
+            "close": {
+              "expected": 2030,
+              "actual": 2025
+            },
+            "volume": {
+              "expected": 86000,
+              "actual": 87000
+            }
+          }
+        },
+        {
+          "time": 1795411080000,
+          "prices": {
+            "open": {
+              "expected": 2025,
+              "actual": 2030
+            },
+            "volume": {
+              "expected": 84000,
+              "actual": 85000
+            }
+          }
+        },
+        {
+          "time": 1795411140000,
+          "prices": {
+            "open": {
+              "expected": 2025,
+              "actual": 2030
+            },
+            "volume": {
+              "expected": 122000,
+              "actual": 121000
+            }
+          }
+        },
+        {
+          "time": 1795411260000,
+          "prices": {
+            "volume": {
+              "expected": 153000,
+              "actual": 152000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 60,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 60,
+          "differences": 0
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 51,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 51,
+          "differences": 0
+        },
+        "open": {
+          "compared": 51,
+          "differences": 0
+        },
+        "high": {
+          "compared": 51,
+          "differences": 0
+        },
+        "low": {
+          "compared": 51,
+          "differences": 0
+        },
+        "close": {
+          "compared": 51,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 51,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 51,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 51,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 51,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 51,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-10.csv.gz",
+      "csv_sha256": "0fd61ae9f481cd6bbc4935c47caf090253d38c071b85326f23a2ea52cb6d867b",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1794188400000,
+      "last": 1795497600000,
+      "ignored": {
+        "beforeSiteHistory": 0,
+        "afterCutoff": 27,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 39
+      },
+      "comparableBars": 254,
+      "inputComparison": {
+        "open": {
+          "compared": 293,
+          "differences": 7,
+          "first": {
+            "time": 1794198600000,
+            "expected": 2260,
+            "actual": 2255
+          }
+        },
+        "high": {
+          "compared": 293,
+          "differences": 1,
+          "first": {
+            "time": 1795402200000,
+            "expected": 1995,
+            "actual": 2000
+          }
+        },
+        "low": {
+          "compared": 293,
+          "differences": 0
+        },
+        "close": {
+          "compared": 293,
+          "differences": 7,
+          "first": {
+            "time": 1794458400000,
+            "expected": 2360,
+            "actual": 2365
+          }
+        },
+        "volume": {
+          "compared": 293,
+          "differences": 39,
+          "first": {
+            "time": 1794198000000,
+            "expected": 555000,
+            "actual": 557000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1794198000000,
+          "prices": {
+            "volume": {
+              "expected": 555000,
+              "actual": 557000
+            }
+          }
+        },
+        {
+          "time": 1794198600000,
+          "prices": {
+            "open": {
+              "expected": 2260,
+              "actual": 2255
+            },
+            "volume": {
+              "expected": 612000,
+              "actual": 610000
+            }
+          }
+        },
+        {
+          "time": 1794272400000,
+          "prices": {
+            "volume": {
+              "expected": 7540000,
+              "actual": 7544000
+            }
+          }
+        },
+        {
+          "time": 1794276600000,
+          "prices": {
+            "volume": {
+              "expected": 169000,
+              "actual": 174000
+            }
+          }
+        },
+        {
+          "time": 1794277200000,
+          "prices": {
+            "volume": {
+              "expected": 369000,
+              "actual": 364000
+            }
+          }
+        },
+        {
+          "time": 1794282000000,
+          "prices": {
+            "volume": {
+              "expected": 713000,
+              "actual": 755000
+            }
+          }
+        },
+        {
+          "time": 1794358800000,
+          "prices": {
+            "volume": {
+              "expected": 5308000,
+              "actual": 5309000
+            }
+          }
+        },
+        {
+          "time": 1794359400000,
+          "prices": {
+            "volume": {
+              "expected": 586000,
+              "actual": 592000
+            }
+          }
+        },
+        {
+          "time": 1794362400000,
+          "prices": {
+            "volume": {
+              "expected": 401000,
+              "actual": 402000
+            }
+          }
+        },
+        {
+          "time": 1794445200000,
+          "prices": {
+            "volume": {
+              "expected": 5558000,
+              "actual": 5562000
+            }
+          }
+        },
+        {
+          "time": 1794448800000,
+          "prices": {
+            "volume": {
+              "expected": 479000,
+              "actual": 480000
+            }
+          }
+        },
+        {
+          "time": 1794449400000,
+          "prices": {
+            "volume": {
+              "expected": 1080000,
+              "actual": 1079000
+            }
+          }
+        },
+        {
+          "time": 1794458400000,
+          "prices": {
+            "close": {
+              "expected": 2360,
+              "actual": 2365
+            },
+            "volume": {
+              "expected": 560000,
+              "actual": 561000
+            }
+          }
+        },
+        {
+          "time": 1794459000000,
+          "prices": {
+            "open": {
+              "expected": 2365,
+              "actual": 2360
+            },
+            "volume": {
+              "expected": 1753000,
+              "actual": 1752000
+            }
+          }
+        },
+        {
+          "time": 1794543000000,
+          "prices": {
+            "volume": {
+              "expected": 467000,
+              "actual": 468000
+            }
+          }
+        },
+        {
+          "time": 1794543600000,
+          "prices": {
+            "open": {
+              "expected": 2360,
+              "actual": 2355
+            },
+            "volume": {
+              "expected": 748000,
+              "actual": 747000
+            }
+          }
+        },
+        {
+          "time": 1794544800000,
+          "prices": {
+            "volume": {
+              "expected": 694000,
+              "actual": 695000
+            }
+          }
+        },
+        {
+          "time": 1794545400000,
+          "prices": {
+            "volume": {
+              "expected": 805000,
+              "actual": 804000
+            }
+          }
+        },
+        {
+          "time": 1794978600000,
+          "prices": {
+            "volume": {
+              "expected": 2276000,
+              "actual": 2277000
+            }
+          }
+        },
+        {
+          "time": 1794979200000,
+          "prices": {
+            "volume": {
+              "expected": 1436000,
+              "actual": 1435000
+            }
+          }
+        },
+        {
+          "time": 1795050000000,
+          "prices": {
+            "volume": {
+              "expected": 5647000,
+              "actual": 5657000
+            }
+          }
+        },
+        {
+          "time": 1795050600000,
+          "prices": {
+            "volume": {
+              "expected": 1430000,
+              "actual": 1420000
+            }
+          }
+        },
+        {
+          "time": 1795065000000,
+          "prices": {
+            "close": {
+              "expected": 2100,
+              "actual": 2105
+            },
+            "volume": {
+              "expected": 1911000,
+              "actual": 1913000
+            }
+          }
+        },
+        {
+          "time": 1795065600000,
+          "prices": {
+            "volume": {
+              "expected": 1777000,
+              "actual": 1775000
+            }
+          }
+        },
+        {
+          "time": 1795139400000,
+          "prices": {
+            "volume": {
+              "expected": 2646000,
+              "actual": 2648000
+            }
+          }
+        },
+        {
+          "time": 1795140000000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 2144000,
+              "actual": 2142000
+            }
+          }
+        },
+        {
+          "time": 1795141200000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 1780000,
+              "actual": 1781000
+            }
+          }
+        },
+        {
+          "time": 1795141800000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2010
+            },
+            "volume": {
+              "expected": 2091000,
+              "actual": 2090000
+            }
+          }
+        },
+        {
+          "time": 1795143000000,
+          "prices": {
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 1973000,
+              "actual": 1974000
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "open": {
+              "expected": 2000,
+              "actual": 1995
+            },
+            "volume": {
+              "expected": 1138000,
+              "actual": 1137000
+            }
+          }
+        },
+        {
+          "time": 1795149600000,
+          "prices": {
+            "volume": {
+              "expected": 1905000,
+              "actual": 1910000
+            }
+          }
+        },
+        {
+          "time": 1795150200000,
+          "prices": {
+            "volume": {
+              "expected": 2617000,
+              "actual": 2612000
+            }
+          }
+        },
+        {
+          "time": 1795398600000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 799000,
+              "actual": 1021000
+            }
+          }
+        },
+        {
+          "time": 1795399200000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "volume": {
+              "expected": 1608000,
+              "actual": 1603000
+            }
+          }
+        },
+        {
+          "time": 1795402200000,
+          "prices": {
+            "high": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 548000,
+              "actual": 721000
+            }
+          }
+        },
+        {
+          "time": 1795405800000,
+          "prices": {
+            "volume": {
+              "expected": 651000,
+              "actual": 733000
+            }
+          }
+        },
+        {
+          "time": 1795409400000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 629000,
+              "actual": 765000
+            }
+          }
+        },
+        {
+          "time": 1795410600000,
+          "prices": {
+            "volume": {
+              "expected": 1249000,
+              "actual": 1250000
+            }
+          }
+        },
+        {
+          "time": 1795411200000,
+          "prices": {
+            "volume": {
+              "expected": 1059000,
+              "actual": 1058000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 293,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 293,
+          "differences": 11,
+          "first": {
+            "time": 1794201600000,
+            "expected": 1794201900000,
+            "actual": 1794202200000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 254,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 254,
+          "differences": 0
+        },
+        "open": {
+          "compared": 254,
+          "differences": 0
+        },
+        "high": {
+          "compared": 254,
+          "differences": 0
+        },
+        "low": {
+          "compared": 254,
+          "differences": 0
+        },
+        "close": {
+          "compared": 254,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 254,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 254,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 254,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 254,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 254,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 320,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-15.csv.gz",
+      "csv_sha256": "f5a6c605f737c0a6777aee6875e3686dfedc3226820e0e48855637cceefceb0c",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1793325600000,
+      "last": 1795497300000,
+      "ignored": {
+        "beforeSiteHistory": 32,
+        "afterCutoff": 18,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 44
+      },
+      "comparableBars": 226,
+      "inputComparison": {
+        "open": {
+          "compared": 270,
+          "differences": 10,
+          "first": {
+            "time": 1793677500000,
+            "expected": 2320,
+            "actual": 2315
+          }
+        },
+        "high": {
+          "compared": 270,
+          "differences": 1,
+          "first": {
+            "time": 1795401900000,
+            "expected": 1995,
+            "actual": 2000
+          }
+        },
+        "low": {
+          "compared": 270,
+          "differences": 0
+        },
+        "close": {
+          "compared": 270,
+          "differences": 8,
+          "first": {
+            "time": 1793676600000,
+            "expected": 2315,
+            "actual": 2320
+          }
+        },
+        "volume": {
+          "compared": 270,
+          "differences": 44,
+          "first": {
+            "time": 1793676600000,
+            "expected": 1070000,
+            "actual": 1071000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1793676600000,
+          "prices": {
+            "close": {
+              "expected": 2315,
+              "actual": 2320
+            },
+            "volume": {
+              "expected": 1070000,
+              "actual": 1071000
+            }
+          }
+        },
+        {
+          "time": 1793677500000,
+          "prices": {
+            "open": {
+              "expected": 2320,
+              "actual": 2315
+            },
+            "volume": {
+              "expected": 2809000,
+              "actual": 2808000
+            }
+          }
+        },
+        {
+          "time": 1793760300000,
+          "prices": {
+            "volume": {
+              "expected": 1577000,
+              "actual": 1583000
+            }
+          }
+        },
+        {
+          "time": 1793840400000,
+          "prices": {
+            "volume": {
+              "expected": 7135000,
+              "actual": 7148000
+            }
+          }
+        },
+        {
+          "time": 1793841300000,
+          "prices": {
+            "volume": {
+              "expected": 2010000,
+              "actual": 2013000
+            }
+          }
+        },
+        {
+          "time": 1793843100000,
+          "prices": {
+            "volume": {
+              "expected": 2834000,
+              "actual": 2840000
+            }
+          }
+        },
+        {
+          "time": 1793844000000,
+          "prices": {
+            "volume": {
+              "expected": 1088000,
+              "actual": 1090000
+            }
+          }
+        },
+        {
+          "time": 1793844900000,
+          "prices": {
+            "volume": {
+              "expected": 1075000,
+              "actual": 1091000
+            }
+          }
+        },
+        {
+          "time": 1793928600000,
+          "prices": {
+            "volume": {
+              "expected": 5471000,
+              "actual": 5472000
+            }
+          }
+        },
+        {
+          "time": 1793929500000,
+          "prices": {
+            "open": {
+              "expected": 2090,
+              "actual": 2085
+            },
+            "volume": {
+              "expected": 6527000,
+              "actual": 6526000
+            }
+          }
+        },
+        {
+          "time": 1793930400000,
+          "prices": {
+            "volume": {
+              "expected": 4093000,
+              "actual": 4094000
+            }
+          }
+        },
+        {
+          "time": 1793931300000,
+          "prices": {
+            "volume": {
+              "expected": 6508000,
+              "actual": 6519000
+            }
+          }
+        },
+        {
+          "time": 1793932200000,
+          "prices": {
+            "volume": {
+              "expected": 4691000,
+              "actual": 4704000
+            }
+          }
+        },
+        {
+          "time": 1793934000000,
+          "prices": {
+            "volume": {
+              "expected": 3321000,
+              "actual": 3335000
+            }
+          }
+        },
+        {
+          "time": 1794197700000,
+          "prices": {
+            "volume": {
+              "expected": 786000,
+              "actual": 788000
+            }
+          }
+        },
+        {
+          "time": 1794198600000,
+          "prices": {
+            "open": {
+              "expected": 2260,
+              "actual": 2255
+            },
+            "volume": {
+              "expected": 943000,
+              "actual": 941000
+            }
+          }
+        },
+        {
+          "time": 1794272400000,
+          "prices": {
+            "volume": {
+              "expected": 8889000,
+              "actual": 8893000
+            }
+          }
+        },
+        {
+          "time": 1794276000000,
+          "prices": {
+            "close": {
+              "expected": 2270,
+              "actual": 2265
+            },
+            "volume": {
+              "expected": 700000,
+              "actual": 701000
+            }
+          }
+        },
+        {
+          "time": 1794276900000,
+          "prices": {
+            "open": {
+              "expected": 2265,
+              "actual": 2270
+            },
+            "volume": {
+              "expected": 466000,
+              "actual": 465000
+            }
+          }
+        },
+        {
+          "time": 1794282300000,
+          "prices": {
+            "volume": {
+              "expected": 920000,
+              "actual": 962000
+            }
+          }
+        },
+        {
+          "time": 1794286800000,
+          "prices": {
+            "volume": {
+              "expected": 1593000,
+              "actual": 1594000
+            }
+          }
+        },
+        {
+          "time": 1794287700000,
+          "prices": {
+            "volume": {
+              "expected": 1361000,
+              "actual": 1360000
+            }
+          }
+        },
+        {
+          "time": 1794358800000,
+          "prices": {
+            "volume": {
+              "expected": 5721000,
+              "actual": 5728000
+            }
+          }
+        },
+        {
+          "time": 1794362400000,
+          "prices": {
+            "volume": {
+              "expected": 840000,
+              "actual": 841000
+            }
+          }
+        },
+        {
+          "time": 1794445200000,
+          "prices": {
+            "volume": {
+              "expected": 6518000,
+              "actual": 6522000
+            }
+          }
+        },
+        {
+          "time": 1794978000000,
+          "prices": {
+            "volume": {
+              "expected": 3064000,
+              "actual": 3065000
+            }
+          }
+        },
+        {
+          "time": 1794978900000,
+          "prices": {
+            "open": {
+              "expected": 2155,
+              "actual": 2160
+            },
+            "volume": {
+              "expected": 2724000,
+              "actual": 2723000
+            }
+          }
+        },
+        {
+          "time": 1795139100000,
+          "prices": {
+            "volume": {
+              "expected": 3541000,
+              "actual": 3543000
+            }
+          }
+        },
+        {
+          "time": 1795140000000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 2883000,
+              "actual": 2881000
+            }
+          }
+        },
+        {
+          "time": 1795140900000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 2256000,
+              "actual": 2257000
+            }
+          }
+        },
+        {
+          "time": 1795141800000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2010
+            },
+            "volume": {
+              "expected": 4344000,
+              "actual": 4343000
+            }
+          }
+        },
+        {
+          "time": 1795142700000,
+          "prices": {
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 3495000,
+              "actual": 3496000
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "open": {
+              "expected": 2000,
+              "actual": 1995
+            },
+            "volume": {
+              "expected": 2041000,
+              "actual": 2040000
+            }
+          }
+        },
+        {
+          "time": 1795145400000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 1522000,
+              "actual": 1528000
+            }
+          }
+        },
+        {
+          "time": 1795146300000,
+          "prices": {
+            "volume": {
+              "expected": 1770000,
+              "actual": 1764000
+            }
+          }
+        },
+        {
+          "time": 1795149000000,
+          "prices": {
+            "volume": {
+              "expected": 2302000,
+              "actual": 2303000
+            }
+          }
+        },
+        {
+          "time": 1795149900000,
+          "prices": {
+            "volume": {
+              "expected": 3582000,
+              "actual": 3581000
+            }
+          }
+        },
+        {
+          "time": 1795150800000,
+          "prices": {
+            "volume": {
+              "expected": 4921000,
+              "actual": 4923000
+            }
+          }
+        },
+        {
+          "time": 1795151700000,
+          "prices": {
+            "open": {
+              "expected": 1980,
+              "actual": 1985
+            },
+            "volume": {
+              "expected": 3776000,
+              "actual": 3774000
+            }
+          }
+        },
+        {
+          "time": 1795398300000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 3051000,
+              "actual": 3273000
+            }
+          }
+        },
+        {
+          "time": 1795399200000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "volume": {
+              "expected": 3337000,
+              "actual": 3332000
+            }
+          }
+        },
+        {
+          "time": 1795401900000,
+          "prices": {
+            "high": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 1235000,
+              "actual": 1408000
+            }
+          }
+        },
+        {
+          "time": 1795405500000,
+          "prices": {
+            "volume": {
+              "expected": 1062000,
+              "actual": 1144000
+            }
+          }
+        },
+        {
+          "time": 1795409100000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 975000,
+              "actual": 1111000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 270,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 270,
+          "differences": 15,
+          "first": {
+            "time": 1793682900000,
+            "expected": 1793683500000,
+            "actual": 1793683800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 226,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 226,
+          "differences": 0
+        },
+        "open": {
+          "compared": 226,
+          "differences": 0
+        },
+        "high": {
+          "compared": 226,
+          "differences": 0
+        },
+        "low": {
+          "compared": 226,
+          "differences": 0
+        },
+        "close": {
+          "compared": 226,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 226,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 226,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 226,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 226,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 226,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 270,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    },
+    {
+      "file": "pine-tv-taiwan-session-20261124-2330-30.csv.gz",
+      "csv_sha256": "bd599ed46a365ea5d7017eca329c9e0fb5e5b261b0407170f37438cfa573c080",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "bars": 320,
+      "first": 1790823600000,
+      "last": 1795496400000,
+      "ignored": {
+        "beforeSiteHistory": 176,
+        "afterCutoff": 9,
+        "sourceBarsMissing": 0,
+        "unconfirmed": 0,
+        "differentOHLCV": 23
+      },
+      "comparableBars": 112,
+      "inputComparison": {
+        "open": {
+          "compared": 135,
+          "differences": 5,
+          "first": {
+            "time": 1794198600000,
+            "expected": 2260,
+            "actual": 2255
+          }
+        },
+        "high": {
+          "compared": 135,
+          "differences": 0
+        },
+        "low": {
+          "compared": 135,
+          "differences": 0
+        },
+        "close": {
+          "compared": 135,
+          "differences": 5,
+          "first": {
+            "time": 1795140000000,
+            "expected": 2010,
+            "actual": 2015
+          }
+        },
+        "volume": {
+          "compared": 135,
+          "differences": 22,
+          "first": {
+            "time": 1793759400000,
+            "expected": 3649000,
+            "actual": 3655000
+          }
+        }
+      },
+      "inputDifferences": [
+        {
+          "time": 1793759400000,
+          "prices": {
+            "volume": {
+              "expected": 3649000,
+              "actual": 3655000
+            }
+          }
+        },
+        {
+          "time": 1793840400000,
+          "prices": {
+            "volume": {
+              "expected": 9145000,
+              "actual": 9161000
+            }
+          }
+        },
+        {
+          "time": 1793842200000,
+          "prices": {
+            "volume": {
+              "expected": 4399000,
+              "actual": 4405000
+            }
+          }
+        },
+        {
+          "time": 1793844000000,
+          "prices": {
+            "volume": {
+              "expected": 2163000,
+              "actual": 2181000
+            }
+          }
+        },
+        {
+          "time": 1793930400000,
+          "prices": {
+            "volume": {
+              "expected": 10601000,
+              "actual": 10613000
+            }
+          }
+        },
+        {
+          "time": 1793932200000,
+          "prices": {
+            "volume": {
+              "expected": 7984000,
+              "actual": 7997000
+            }
+          }
+        },
+        {
+          "time": 1793934000000,
+          "prices": {
+            "volume": {
+              "expected": 7489000,
+              "actual": 7503000
+            }
+          }
+        },
+        {
+          "time": 1794196800000,
+          "prices": {
+            "volume": {
+              "expected": 1762000,
+              "actual": 1764000
+            }
+          }
+        },
+        {
+          "time": 1794198600000,
+          "prices": {
+            "open": {
+              "expected": 2260,
+              "actual": 2255
+            },
+            "volume": {
+              "expected": 2711000,
+              "actual": 2709000
+            }
+          }
+        },
+        {
+          "time": 1794272400000,
+          "prices": {
+            "volume": {
+              "expected": 10568000,
+              "actual": 10572000
+            }
+          }
+        },
+        {
+          "time": 1794281400000,
+          "prices": {
+            "volume": {
+              "expected": 2157000,
+              "actual": 2199000
+            }
+          }
+        },
+        {
+          "time": 1794358800000,
+          "prices": {
+            "volume": {
+              "expected": 6863000,
+              "actual": 6870000
+            }
+          }
+        },
+        {
+          "time": 1794362400000,
+          "prices": {
+            "volume": {
+              "expected": 1778000,
+              "actual": 1779000
+            }
+          }
+        },
+        {
+          "time": 1794445200000,
+          "prices": {
+            "volume": {
+              "expected": 7549000,
+              "actual": 7553000
+            }
+          }
+        },
+        {
+          "time": 1795138200000,
+          "prices": {
+            "volume": {
+              "expected": 9973000,
+              "actual": 9975000
+            }
+          }
+        },
+        {
+          "time": 1795140000000,
+          "prices": {
+            "open": {
+              "expected": 2005,
+              "actual": 2000
+            },
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 5139000,
+              "actual": 5138000
+            }
+          }
+        },
+        {
+          "time": 1795141800000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2010
+            },
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            }
+          }
+        },
+        {
+          "time": 1795143600000,
+          "prices": {
+            "open": {
+              "expected": 2000,
+              "actual": 1995
+            },
+            "volume": {
+              "expected": 4652000,
+              "actual": 4651000
+            }
+          }
+        },
+        {
+          "time": 1795397400000,
+          "prices": {
+            "close": {
+              "expected": 2010,
+              "actual": 2015
+            },
+            "volume": {
+              "expected": 8389000,
+              "actual": 8611000
+            }
+          }
+        },
+        {
+          "time": 1795399200000,
+          "prices": {
+            "open": {
+              "expected": 2015,
+              "actual": 2020
+            },
+            "volume": {
+              "expected": 4907000,
+              "actual": 4902000
+            }
+          }
+        },
+        {
+          "time": 1795401000000,
+          "prices": {
+            "close": {
+              "expected": 1995,
+              "actual": 2000
+            },
+            "volume": {
+              "expected": 2864000,
+              "actual": 3037000
+            }
+          }
+        },
+        {
+          "time": 1795404600000,
+          "prices": {
+            "volume": {
+              "expected": 2968000,
+              "actual": 3050000
+            }
+          }
+        },
+        {
+          "time": 1795408200000,
+          "prices": {
+            "close": {
+              "expected": 2040,
+              "actual": 2035
+            },
+            "volume": {
+              "expected": 2001000,
+              "actual": 2137000
+            }
+          }
+        }
+      ],
+      "localClocks": {
+        "closeTime": {
+          "compared": 135,
+          "differences": 0
+        }
+      },
+      "earlierClock": {
+        "closeTime": {
+          "compared": 135,
+          "differences": 15,
+          "first": {
+            "time": 1793682000000,
+            "expected": 1793683500000,
+            "actual": 1793683800000
+          }
+        }
+      },
+      "runtime": {
+        "time": {
+          "compared": 112,
+          "differences": 0
+        },
+        "closeTime": {
+          "compared": 112,
+          "differences": 0
+        },
+        "open": {
+          "compared": 112,
+          "differences": 0
+        },
+        "high": {
+          "compared": 112,
+          "differences": 0
+        },
+        "low": {
+          "compared": 112,
+          "differences": 0
+        },
+        "close": {
+          "compared": 112,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 112,
+          "differences": 0
+        },
+        "dailyClose": {
+          "compared": 112,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 112,
+          "differences": 0
+        },
+        "monthlyClose": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestDailyOpen": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestDailyClose": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestWeeklyOpen": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestWeeklyClose": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestMonthlyOpen": {
+          "compared": 112,
+          "differences": 0
+        },
+        "requestMonthlyClose": {
+          "compared": 112,
+          "differences": 0
+        }
+      },
+      "status": "model",
+      "replayRows": 135,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "calendar",
+          2026
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ]
+      ]
+    }
+  ],
+  "calendarSource": "Site observed trading calendar and saved exchange schedule",
+  "summary": {
+    "captures": 11,
+    "nativeBars": 3520,
+    "comparedCloses": 2361,
+    "previousCloseDifferences": 1030,
+    "closeDifferences": 0,
+    "matchedOHLCV": 2141,
+    "differentOHLCV": 220,
+    "runtimeComparisons": 34256,
+    "runtimeDifferences": 0
+  }
+}

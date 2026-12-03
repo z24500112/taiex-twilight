@@ -1,0 +1,28 @@
+//@version=6
+indicator("Pine Taiwan Period Volume 6", precision=10)
+src = close / 17.0
+len = month % 4 + 1
+gap = month % 3 == 0 or dayofmonth == 27
+masked = gap ? float(na) : src
+fixed = ta.vwma(src, 3)
+changing = ta.vwma(src, len)
+sparse = ta.vwma(masked, len)
+normal = ta.vwap
+plain = ta.vwap(src)
+[quarter, upper, lower] = ta.vwap(src, timeframe.change("3M"), 1.25)
+flow = ta.mfi(src, 3)
+ob = ta.change(ta.obv)
+ad = ta.change(ta.accdist) / 1000000.0
+pv = ta.change(ta.pvt) / 1000000.0
+wv = ta.wvad / 1000000.0
+ii = ta.iii / 1000000.0
+wa = ta.change(ta.wad)
+nv = ta.nvi / ta.nvi[1]
+pi = ta.pvi / ta.pvi[1]
+mt = time("1M")
+mc = timeframe.change("1M") ? 1 : 0
+[xt, xe, xo, xh, xl, xc, xv, xavg, xma, xob, xii] = request.security("TPEX:6488", "1M", [time, time_close, open, high, low, close, volume, ta.vwap, ta.vwma(close, month % 4 + 1), ta.change(ta.obv), ta.iii / 1000000.0], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+plot(fixed, "VWMA fixed")
+fmt(float x) => str.tostring(x, "#.##########")
+if timeframe.ismonthly ? (time >= 1764550800000 and time <= 1790816400000) : (time >= 1788138000000 and time <= 1794790800000)
+    log.info("TWPV|" + fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume) + "|" + fmt(len) + "," + fmt(fixed) + "," + fmt(changing) + "," + fmt(sparse) + "," + fmt(normal) + "," + fmt(plain) + "," + fmt(quarter) + "," + fmt(upper) + "," + fmt(lower) + "," + fmt(flow) + "," + fmt(ob) + "," + fmt(ad) + "," + fmt(pv) + "," + fmt(wv) + "," + fmt(ii) + "," + fmt(wa) + "," + fmt(nv) + "," + fmt(pi) + "," + fmt(mt) + "," + fmt(mc) + "|" + fmt(xt) + "," + fmt(xe) + "," + fmt(xo) + "," + fmt(xh) + "," + fmt(xl) + "," + fmt(xc) + "," + fmt(xv) + "," + fmt(xavg) + "," + fmt(xma) + "," + fmt(xob) + "," + fmt(xii))

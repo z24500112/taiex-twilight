@@ -1,0 +1,435 @@
+{
+  "runtime_sha256": "06d7eca1a14bd575b2fb4506fda72a577dff33a3d4531208c64f1d2b9fe69d0a",
+  "fixture": "pine-tv-taiwan-quartiles-20261126.json",
+  "fixture_sha256": "7a967fcda474eb590d1e36d09d303490d52685cf6a8bafe59ba28a4985ab00b0",
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v1-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v2-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v3-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_nearest_rank-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentile_linear_interpolation-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v4-percentrank-missing.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_nearest_rank-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentile_linear_interpolation-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-length.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-dynamic.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-percentrank-missing.pine",
+      "prepared": true,
+      "status": "model",
+      "message": ""
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-nearest.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-linear.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named-rank.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-nearest.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-linear.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named-rank.pine",
+      "prepared": true,
+      "status": "model",
+      "message": null
+    }
+  ],
+  "precisionWindows": [
+    {
+      "version": 1,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 1128
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 99,
+        "Rank9": 81,
+        "Rank11": 68,
+        "Rank13": 39,
+        "Rank17": 157,
+        "Rank19": 123,
+        "Rank21": 117,
+        "Rank23": 41,
+        "Rank27": 87,
+        "Rank29": 11
+      }
+    },
+    {
+      "version": 2,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 1128
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 99,
+        "Rank9": 81,
+        "Rank11": 68,
+        "Rank13": 39,
+        "Rank17": 157,
+        "Rank19": 123,
+        "Rank21": 117,
+        "Rank23": 41,
+        "Rank27": 87,
+        "Rank29": 11
+      }
+    },
+    {
+      "version": 3,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 1128
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 99,
+        "Rank9": 81,
+        "Rank11": 68,
+        "Rank13": 39,
+        "Rank17": 157,
+        "Rank19": 123,
+        "Rank21": 117,
+        "Rank23": 41,
+        "Rank27": 87,
+        "Rank29": 11
+      }
+    },
+    {
+      "version": 4,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 1128
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 99,
+        "Rank9": 81,
+        "Rank11": 68,
+        "Rank13": 39,
+        "Rank17": 157,
+        "Rank19": 123,
+        "Rank21": 117,
+        "Rank23": 41,
+        "Rank27": 87,
+        "Rank29": 11
+      }
+    },
+    {
+      "version": 5,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 2679
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 211,
+        "Rank9": 227,
+        "Rank11": 232,
+        "Rank13": 235,
+        "Rank17": 243,
+        "Rank19": 244,
+        "Rank21": 243,
+        "Rank23": 244,
+        "Rank27": 247,
+        "Rank29": 248
+      }
+    },
+    {
+      "version": 6,
+      "status": "model",
+      "totals": {
+        "compared": 3415,
+        "missing": 0,
+        "differences": 2679
+      },
+      "columns": {
+        "Rank3": 141,
+        "Rank6": 164,
+        "Rank7": 211,
+        "Rank9": 227,
+        "Rank11": 232,
+        "Rank13": 235,
+        "Rank17": 243,
+        "Rank19": 244,
+        "Rank21": 243,
+        "Rank23": 244,
+        "Rank27": 247,
+        "Rank29": 248
+      }
+    }
+  ],
+  "namedRank": [
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v5-named.pine",
+      "compared": 19,
+      "missing": 0,
+      "differences": 8,
+      "firstValid": 1793581200000,
+      "nonidentical": 8,
+      "maxAbsoluteError": 3.33386651618639e-11,
+      "examples": [
+        {
+          "time": 1793840400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1794272400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1794358800000,
+          "expected": 66.66666666666667,
+          "actual": 66.6666666667,
+          "present": true
+        },
+        {
+          "time": 1794531600000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1795050000000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1795136400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        }
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-quartiles-20261126-v6-named.pine",
+      "compared": 19,
+      "missing": 0,
+      "differences": 8,
+      "firstValid": 1793581200000,
+      "nonidentical": 8,
+      "maxAbsoluteError": 3.33386651618639e-11,
+      "examples": [
+        {
+          "time": 1793840400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1794272400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1794358800000,
+          "expected": 66.66666666666667,
+          "actual": 66.6666666667,
+          "present": true
+        },
+        {
+          "time": 1794531600000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1795050000000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        },
+        {
+          "time": 1795136400000,
+          "expected": 33.333333333333336,
+          "actual": 33.3333333333,
+          "present": true
+        }
+      ]
+    }
+  ]
+}

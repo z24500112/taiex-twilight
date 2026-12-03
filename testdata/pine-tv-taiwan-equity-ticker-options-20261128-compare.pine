@@ -1,0 +1,14 @@
+//@version=6
+indicator("TW v6 ticker option comparisons", precision=12, calc_bars_count=24)
+phase = bar_index % 3
+back = phase == 0 ? backadjustment.inherit : phase == 1 ? backadjustment.on : backadjustment.off
+settle = phase == 0 ? settlement_as_close.inherit : phase == 1 ? settlement_as_close.on : settlement_as_close.off
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(back == backadjustment.inherit ? close : na, "Back inherit")
+plot(settle == settlement_as_close.inherit ? close : na, "Settlement inherit")
+plot(back == backadjustment.on ? close : na, "Back on")
+plot(settle == settlement_as_close.on ? close : na, "Settlement on")
+plot(back == backadjustment.off ? close : na, "Back off")
+plot(settle == settlement_as_close.off ? close : na, "Settlement off")

@@ -1,0 +1,867 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "capturedOn": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "chartAdjustment": "dividend adjustment off",
+  "barReplay": false,
+  "marketAtCapture": "open, delayed",
+  "sources": {
+    "halts": {
+      "title": "Pine Taiwan Halt Comparison 6",
+      "file": "pine-tv-taiwan-halts-20261124-v6.pine",
+      "sha256": "bb47d35dc3c032775304436a5e4407d8315b69b79f6f92596e4b8c327e1ada03",
+      "priorEditorSha256": "340a468c66ed487e16e136e8724834d11329efb5605c65e82421f628ab9de6eb",
+      "nativeManifest": {
+        "file": "pine-tv-taiwan-halts-20261124.json",
+        "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d"
+      }
+    },
+    "warmup": {
+      "title": "Pine Taiwan W-M warmup v6",
+      "file": "pine-tv-taiwan-weekly-monthly-20261124-warmup-v6.pine",
+      "sha256": "4215e88337e8898be2ceafe8df18b6f924f54617a8cd745a6f059baca044b8f8",
+      "priorEditorSha256": "b7cfc4763bb707063496a935a349cee23922e99dee0a9655b70fa1977750adcd",
+      "nativeManifest": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+        "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+      }
+    },
+    "strategy": {
+      "title": "Pine Taiwan Tick Slippage 6",
+      "file": "pine-tv-taiwan-price-grid-20261124-strategy-v6.pine",
+      "sha256": "af8e4ff4a90fafeac4b89f487c008de93fd07c55266cc71fc07cceb24892b522",
+      "priorEditorSha256": "68e82bc408c8bfa8ca48f8189c7a78aaee9d73619a92cfd60c8c1b86320ea088",
+      "nativeManifest": {
+        "file": "pine-tv-taiwan-price-grid-20261124.json",
+        "sha256": "f7e81bde935493b043786ca47240cad03e3fd764860033d39dbeeff3a9c254b4"
+      }
+    }
+  },
+  "collection": "Already installed chart studies recalculated on symbol and timeframe changes. Titles and native records link to the archived programs. The editor source was not recaptured in this session.",
+  "siteInputs": {
+    "file": "pine-site-taiwan-cross-market-fills-20261203-inputs.json.gz",
+    "sha256": "c114d9577ec29357baf30bd54765226c8a3d343abaf41e684c6f7d7a5994ea78"
+  },
+  "preciseHosts": {
+    "file": "pine-tv-taiwan-color-channels-20261203.json",
+    "sha256": "c66302bd784bbedc74411a66d19e26950535364279519cf031581d72b026cf54"
+  },
+  "captures": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6.csv",
+          "sha256": "237b1d5f543c13cfa1930868d70d40c78bd4944c749e275eb05882dab654c0db",
+          "records": 2018,
+          "tags": {
+            "TWHP": 1601,
+            "TWHL": 17,
+            "TWHMETA": 200,
+            "TWHLAST": 200
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6.csv",
+          "sha256": "80e2023df4f88d5f8e78ba44e1e304411261c0d7077ca09778294a8216f721a9",
+          "records": 26,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 14
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6.csv",
+          "sha256": "60a99e81c2726da5454d67c62d998766a3fcd62336fbed5d9b924d23113f7c99",
+          "records": 26,
+          "tags": {
+            "TWTS": 26
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03.csv",
+        "sha256": "08c1921cf5d22ca5bc245304c67589add9ff166734c0ae77f067a16d45f790c3",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1W",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (1).csv",
+          "sha256": "665f5de259d0b320a85eb5626d9b475ed3891f826cd29933ad74a9f840ba2b1c",
+          "records": 1605,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 4,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (1).csv",
+          "sha256": "ce10586a04aff613cb7c189bc76ad76da79bd822b6a6ceece58247fb15d7186e",
+          "records": 13,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 1
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (1).csv",
+          "sha256": "7bae49a44e105cd65a6354275bc76d9cc58b18342c633006bd6cfb13e8a8db30",
+          "records": 6,
+          "tags": {
+            "TWTS": 6
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (1).csv",
+        "sha256": "1ae4bd8837550770fc0441683ca84a85e379a6f4c893c0ea1c70f7d5edbd2b21",
+        "entries": 2
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1M",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (2).csv",
+          "sha256": "75cbdf91a87c0336e688bcbdcfe2db1a5bebec5fedf0134f3f4941d018fb3844",
+          "records": 462,
+          "tags": {
+            "TWHP": 387,
+            "TWHL": 1,
+            "TWHMETA": 37,
+            "TWHLAST": 37
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (2).csv",
+          "sha256": "d981e78e133398ff32da4d38ca42a67572742e45c8000257ac6dba739d91805b",
+          "records": 13,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 1
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (2).csv",
+          "sha256": "727134437fa237ec7575ff58102f473394b67f68f63d16de2a421e8cd8ddce92",
+          "records": 1,
+          "tags": {
+            "TWTS": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (2).csv",
+        "sha256": "28c7287b3c423d0a9e5c71c6203911f8912102e99fd126e5b8546a62f192bfde",
+        "entries": 1
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (3).csv",
+          "sha256": "f1eeac8f33c866f42306cb5af6c33b11f2df843236cf916f7049528d47617727",
+          "records": 1613,
+          "tags": {
+            "TWHP": 1600,
+            "TWHL": 11,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (3).csv",
+          "sha256": "5cd14731cdc5ffebdc8dc0898bf25492e183ae1b95c1db3d2a582c3a1c5cafec",
+          "records": 27,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 15
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (3).csv",
+          "sha256": "c58144472b97ad8a5e93f8eb853491fc703d9c4304eb701773bfb9b6a4a7fd04",
+          "records": 3181,
+          "tags": {
+            "TWTS": 3180,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (3).csv",
+        "sha256": "c86bad4480663ca97639d560a8f8d249b44bec283c39ff3260b4331fddc05de7",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "5",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (4).csv",
+          "sha256": "ebc892ea951b9998eb411ded2d98fa2ca36ff3e2278a7c382911051184f20371",
+          "records": 2503,
+          "tags": {
+            "TWHP": 1600,
+            "TWHL": 901,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (4).csv",
+          "sha256": "1a3cdc24fcafc5c38488b93710a3f6fde13051a5418b6cf6ee9524ca7701aa02",
+          "records": 20,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 8
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (4).csv",
+          "sha256": "ba53181c8ab0e1c51f6002fe2f139f08839bc327a077b87d8ca47508ed0f93ae",
+          "records": 637,
+          "tags": {
+            "TWTS": 636,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (4).csv",
+        "sha256": "221e4a2d8c530aec37f04d9b56fc47d86f6f218fb226131e06013f252ab00e59",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "10",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (5).csv",
+          "sha256": "1a82f45f413364b61d0d8fad7611b8fd93dbb5a660bbdca5f1dd135ebe8bab30",
+          "records": 2061,
+          "tags": {
+            "TWHP": 1600,
+            "TWHL": 459,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (5).csv",
+          "sha256": "cf472cb87d6f924fc7fa9b9c35ac9c5cce44b64c4d38fd530e154cf6e6878c5e",
+          "records": 23,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 11
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (5).csv",
+          "sha256": "f1cc71c1cb8761b2b7f8bd1512a744cdce34cbd156e673876dddd26822ee0890",
+          "records": 325,
+          "tags": {
+            "TWTS": 324,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (5).csv",
+        "sha256": "f6f2d699a045e8999d52093b0b4bd4e699114d53545174e01bde73abaf8d232f",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "15",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (6).csv",
+          "sha256": "82407c680e7df9212f6e02fe8fd765a090e84a0e152eddc9f3c7468d90e9fa0b",
+          "records": 1907,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 306,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (6).csv",
+          "sha256": "985db32b8320be357715c26ade6bc12f1650ad06f8a56a068e52aeabb311bfb1",
+          "records": 24,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 12
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (6).csv",
+          "sha256": "420b325a77999dbb367e6cebf33a0526ef209154e2e4fd25474b659d650c2ca5",
+          "records": 216,
+          "tags": {
+            "TWTS": 216
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (6).csv",
+        "sha256": "1974b6837239f87e06ef7f0903a744a2cb179e7c11c8be81fa3f6c4dd9a90b89",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "30",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (7).csv",
+          "sha256": "4efca2d9dda7d0fac59ed3304d0e063c040c3112d0c171068980f98117af3309",
+          "records": 1754,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 153,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (7).csv",
+          "sha256": "98f5de4dea172dc27ed03d4795b01755597a30ae482097a4e88cc647e07224fb",
+          "records": 23,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 11
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (7).csv",
+          "sha256": "458d89bbfe0233c7b6257ec84ae0956258c5f9647e3299fa0d2abffa2bc12311",
+          "records": 234,
+          "tags": {
+            "TWTS": 234
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (7).csv",
+        "sha256": "ce9485fc687f59ea9dbdb3b6f7533387d7c7ab537b19e6baf10edd8988cff228",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "60",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (8).csv",
+          "sha256": "38ed5c8d70ad22daf1f602e731573a1d5ec29bd77a11b1c3d5f346ecb968f4f7",
+          "records": 1688,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 85,
+            "TWHMETA": 2,
+            "TWHLAST": 2
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (8).csv",
+          "sha256": "decf5128c95219dbfe03f72dac166e75a40dd4b6f5e8fee38cae41ff8ccd220b",
+          "records": 36,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 24
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (8).csv",
+          "sha256": "433c2fd0a9bd1d1f9ae89143d019a9cd82e392f1f8f5f64c2f28b503a581b765",
+          "records": 130,
+          "tags": {
+            "TWTS": 130
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (8).csv",
+        "sha256": "b01040b1947e2ed2763f9f9879ab3d90577dea8035af32aebf7b2d506ab7109e",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "repeat": true,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (9).csv",
+          "sha256": "0c8f6745548b85a61ff7e699ddbad201edde4951a2bc1f415ad22972190f3d7b",
+          "records": 1618,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 17,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (9).csv",
+          "sha256": "8f6c7d7498add4d14b136c46a7b0f36793f712f7f66dadbab63f24ae1cf3e6a3",
+          "records": 16,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 4
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (9).csv",
+          "sha256": "60a99e81c2726da5454d67c62d998766a3fcd62336fbed5d9b924d23113f7c99",
+          "records": 26,
+          "tags": {
+            "TWTS": 26
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_2330_2026-12-03 (9).csv",
+        "sha256": "08c1921cf5d22ca5bc245304c67589add9ff166734c0ae77f067a16d45f790c3",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (10).csv",
+          "sha256": "f2cfc8384d6f5f5c821c2878c1e1a33af0fd4825bc0abe16d199209580256bd4",
+          "records": 1618,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 17,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (10).csv",
+          "sha256": "06665455418fe7135b46243c25623e2c7a2ac6dd8010f58c04a0ac48e24c35a7",
+          "records": 22,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 10
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (10).csv",
+          "sha256": "e9630d74542030010136491b29e0daa5e0835a005750195f598ad558f5df4e87",
+          "records": 26,
+          "tags": {
+            "TWTS": 26
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03.csv",
+        "sha256": "86236a0617d8983540696c28ffc0e07d02431167567c8cbe0e21430b0dede65e",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1W",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (11).csv",
+          "sha256": "72707d9d6b145ccf8e3208f6ba7f5d8dda50d3a2d7028f654b3c964971c720d9",
+          "records": 569,
+          "tags": {
+            "TWHP": 563,
+            "TWHL": 4,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (11).csv",
+          "sha256": "88432ea32e8fe751928036b4d820aeea1f0129417cfa6bea10022446ce4d6ebf",
+          "records": 25,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 13
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (11).csv",
+          "sha256": "828b3d5842c414d2e3158f5aaf139d894f60d0ddfb7300d53317bf9beb9a83b1",
+          "records": 6,
+          "tags": {
+            "TWTS": 6
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (1).csv",
+        "sha256": "baea919b5d70c6948465dd566d98e70be9c9f3e2d99aad4e9c054b801657b7be",
+        "entries": 2
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1M",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (12).csv",
+          "sha256": "bf33dabd3d8eacf6c3bf5ed6d3efd8eb11054aeb1777d9810e2b35d62a0e90b3",
+          "records": 135,
+          "tags": {
+            "TWHP": 132,
+            "TWHL": 1,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (12).csv",
+          "sha256": "d14338993cd04b8ebe1170a33acf24bde5a6dcad37771dce930d6350d503867c",
+          "records": 10,
+          "tags": {
+            "TWMMETA6": 10
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (12).csv",
+          "sha256": "cd30ae1c2c3efd18891295aa41a7bd0cff583d3fd06f9e490b8b9487bbd064bf",
+          "records": 1,
+          "tags": {
+            "TWTS": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (2).csv",
+        "sha256": "aff4a6e3ba202d5139ad121dc8aeb0ed0e926917c644c0bcfc896dec60f8b4c8",
+        "entries": 1
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (13).csv",
+          "sha256": "7b739a125a343a457b42acc90f09f5c5d151804336788c528e1080a2b879b96b",
+          "records": 2888,
+          "tags": {
+            "TWHP": 1600,
+            "TWHL": 1286,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (13).csv",
+          "sha256": "875348586daf9e7ea5d398372cb4f5e6eb457c356dbf9ce272b4a3f3bd87c2ca",
+          "records": 20,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 8
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (13).csv",
+          "sha256": "8b40b98bbe8c656cfd5bd9ccabe45b785a20ede89b6ccb00a0fe7b8196d6c677",
+          "records": 1062,
+          "tags": {
+            "TWTS": 1061,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (3).csv",
+        "sha256": "fb3bd3a033d781755d3007daae60bc9b77ba7b9dcb0a27285cd77f2570d646dd",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "5",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (14).csv",
+          "sha256": "e699cf2c4483a7bcb51ddb45e08f294af4816cfe8b92e52427c342baff22aac7",
+          "records": 2373,
+          "tags": {
+            "TWHP": 1602,
+            "TWHL": 765,
+            "TWHMETA": 3,
+            "TWHLAST": 3
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (14).csv",
+          "sha256": "0db5b27ac4914b38a477647240b445053f44e69572ffe6941c93daa79c288817",
+          "records": 24,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 12
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (14).csv",
+          "sha256": "61fb880288b65b53817870347bb4d208e46aff6d8606b2cb21b346c67880f468",
+          "records": 513,
+          "tags": {
+            "TWTS": 512,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (4).csv",
+        "sha256": "cb351f2b829e2eb4bccf477270cd75fc8833697e2c0a4eb835fd2b06bb8d7704",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "10",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (15).csv",
+          "sha256": "9dc2af3240757bd6d9b617745d8e058cd914794f557a363a6e23f3119d29ad36",
+          "records": 2049,
+          "tags": {
+            "TWHP": 1603,
+            "TWHL": 438,
+            "TWHMETA": 4,
+            "TWHLAST": 4
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (15).csv",
+          "sha256": "23687b2d20453d26697e626d25a2ce228e43538b8ce5022a460a26a1020c37f9",
+          "records": 21,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 9
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (15).csv",
+          "sha256": "92a33be5a700adc47d5718544604cd03843758404dbf303df4d3a83c9ca69b29",
+          "records": 305,
+          "tags": {
+            "TWTS": 304,
+            "TWTSMETA": 1
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (5).csv",
+        "sha256": "3dfb7d9ccf105c706232fdc39d34d7c0413367bb41c5f059bae969879bb984d7",
+        "entries": 3
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "15",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (16).csv",
+          "sha256": "5acb51d9f04d20d78dae9806bd75f1f6f1b6326604f378e7ad24d9379baa0136",
+          "records": 1901,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 300,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (16).csv",
+          "sha256": "b1a545e60b3bd4501a4505dfc13769c239cf25ea467e18da9d2dafd05e8acc01",
+          "records": 22,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 10
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (16).csv",
+          "sha256": "a8252ec6568d655a874a7cfbd592012475c865be91f5e54ecdb078f43f70659e",
+          "records": 462,
+          "tags": {
+            "TWTS": 462
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (6).csv",
+        "sha256": "89de20d44f823b56a7aaec263f9a8e7b212ae5fe0858a7efd7b86e6a95a65fe3",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "30",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (17).csv",
+          "sha256": "080a9b451ff5fbd672d3cff06c06b83a82eabcc3dbe9dabb78bdf7d1087f0e24",
+          "records": 1753,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 152,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (17).csv",
+          "sha256": "934a1af35e7d7f4f246c17a9e8d0b5e1047817d186494710e26376ec5e461f79",
+          "records": 25,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 13
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (17).csv",
+          "sha256": "7174a952647c1a2d367da06434e4fff5f6076f856d27640c23d34071ab8a2203",
+          "records": 233,
+          "tags": {
+            "TWTS": 233
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (7).csv",
+        "sha256": "cb986923c0117c0172fc2b079f2dee1b476e133ce0233dd52589810e3207b2ee",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "60",
+      "repeat": false,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (18).csv",
+          "sha256": "64fe4670d7af5ba36b1293c261e51a021a651c99fcca2063bc81c618048f9bb6",
+          "records": 1686,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 85,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (18).csv",
+          "sha256": "ce4506a4898908d11a0078ee40e9d7077b8fc5f46981d990ef7d9c9c7175942e",
+          "records": 21,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 9
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (18).csv",
+          "sha256": "dd95fc925660776a1a9794ed4faf2d047aa267253ad28e2a97fe2b6b2f2eedcf",
+          "records": 130,
+          "tags": {
+            "TWTS": 130
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (8).csv",
+        "sha256": "6bbfb8f5525b5b172eace73a4ddba627d1326b24f1aafadd69ed7ceb08d7bf73",
+        "entries": 6
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "repeat": true,
+      "logs": {
+        "halts": {
+          "name": "pine-logs-Pine Taiwan Halt Comparison 6 (19).csv",
+          "sha256": "993572b2a2ee3abc679e7707d2d6f6e44dab348b17fd0ae69a95eff108f09560",
+          "records": 1618,
+          "tags": {
+            "TWHP": 1599,
+            "TWHL": 17,
+            "TWHMETA": 1,
+            "TWHLAST": 1
+          }
+        },
+        "warmup": {
+          "name": "pine-logs-Pine Taiwan W-M warmup v6 (19).csv",
+          "sha256": "5574d3a57a46f6aa5b9120fecf4a2883a649e3d8d4909bc7dd11145a6e32fa9a",
+          "records": 18,
+          "tags": {
+            "TWM6": 12,
+            "TWMMETA6": 6
+          }
+        },
+        "strategy": {
+          "name": "pine-logs-Pine Taiwan Tick Slippage 6 (19).csv",
+          "sha256": "e9630d74542030010136491b29e0daa5e0835a005750195f598ad558f5df4e87",
+          "records": 26,
+          "tags": {
+            "TWTS": 26
+          }
+        }
+      },
+      "trades": {
+        "name": "Pine_Taiwan_Tick_Slippage_6_TWSE_3321_2026-12-03 (9).csv",
+        "sha256": "86236a0617d8983540696c28ffc0e07d02431167567c8cbe0e21430b0dede65e",
+        "entries": 6
+      }
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-cross-market-fills-20261203-exports.json.gz",
+    "sha256": "8bed0d8cc815658bfb08ea488caa8f013cd220079728f750169faae548462f13"
+  }
+}

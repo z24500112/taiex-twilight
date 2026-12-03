@@ -1,0 +1,52 @@
+//@version=5
+strategy("TW trade records v5", initial_capital=1000000, pyramiding=3, precision=4, calc_bars_count=300)
+tag(string s) =>
+    na(s) ? -1 : s == "" ? 0 : s == "A" ? 1 : s == "B" ? 2 : s == "S" ? 3 : s == "C" ? 4 : s == "Open" ? 5 : s == "Bracket" ? 6 : s == "StopOut" ? 7 : s == "Alpha" ? 8 : s == "Trim" ? 9 : s == "TP" ? 10 : s == "SL" ? 11 : s == "Flat" ? 12 : s == "Hold" ? 13 : s == "Base" ? 14 : s == "Close entry(s) order A" ? 15 : s == "Close entry(s) order C" ? 16 : s == "Close position order" ? 17 : -2
+if time == 1793581200000
+    strategy.entry("A", strategy.long, qty=3, comment="Alpha")
+if time == 1793754000000
+    strategy.entry("B", strategy.long, qty=2)
+if time == 1793926800000
+    strategy.close("A", qty=1, comment="Trim")
+if time == 1794186000000
+    strategy.exit("Bracket", "A", limit=2280, stop=2100, comment="Base", comment_profit="TP", comment_loss="SL")
+if time == 1794358800000
+    strategy.exit("StopOut", "B", limit=2480, stop=2355, comment="Base", comment_profit="TP", comment_loss="SL")
+if time == 1794531600000
+    strategy.entry("S", strategy.short, qty=2, comment="")
+if time == 1794877200000
+    strategy.close_all(comment="Flat")
+if time == 1795050000000
+    strategy.entry("C", strategy.long, qty=1)
+if time == 1795395600000
+    strategy.close("C")
+if time == 1795568400000
+    strategy.entry("Open", strategy.long, qty=1, comment="Hold")
+plot(time_close, title="Chart close")
+plot(volume, title="Chart shares")
+plot(bar_index, title="Chart index")
+plot(strategy.position_size, title="Size")
+plot(strategy.opentrades, title="Open count")
+plot(strategy.closedtrades, title="Closed count")
+plot(tag(strategy.opentrades.entry_id(0)), title="First open entry_id")
+plot(tag(strategy.opentrades.entry_comment(0)), title="First open entry_comment")
+plot(strategy.opentrades.entry_bar_index(0), title="First open entry_bar_index")
+plot(tag(strategy.opentrades.entry_id(strategy.opentrades - 1)), title="Last open entry_id")
+plot(tag(strategy.opentrades.entry_comment(strategy.opentrades - 1)), title="Last open entry_comment")
+plot(strategy.opentrades.entry_bar_index(strategy.opentrades - 1), title="Last open entry_bar_index")
+plot(tag(strategy.closedtrades.entry_id(0)), title="First closed entry_id")
+plot(tag(strategy.closedtrades.entry_comment(0)), title="First closed entry_comment")
+plot(strategy.closedtrades.entry_bar_index(0), title="First closed entry_bar_index")
+plot(tag(strategy.closedtrades.exit_id(0)), title="First closed exit_id")
+plot(tag(strategy.closedtrades.exit_comment(0)), title="First closed exit_comment")
+plot(strategy.closedtrades.exit_bar_index(0), title="First closed exit_bar_index")
+plot(tag(strategy.closedtrades.entry_id(strategy.closedtrades - 1)), title="Last closed entry_id")
+plot(tag(strategy.closedtrades.entry_comment(strategy.closedtrades - 1)), title="Last closed entry_comment")
+plot(strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1), title="Last closed entry_bar_index")
+plot(tag(strategy.closedtrades.exit_id(strategy.closedtrades - 1)), title="Last closed exit_id")
+plot(tag(strategy.closedtrades.exit_comment(strategy.closedtrades - 1)), title="Last closed exit_comment")
+plot(strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1), title="Last closed exit_bar_index")
+plot(tag(strategy.opentrades.entry_comment(trade_num=strategy.opentrades)), title="Outside open note")
+plot(tag(strategy.closedtrades.exit_comment(trade_num=strategy.closedtrades)), title="Outside closed note")
+plot(strategy.opentrades.entry_bar_index(-1), title="Negative open bar")
+plot(strategy.closedtrades.exit_bar_index(-1), title="Negative closed bar")

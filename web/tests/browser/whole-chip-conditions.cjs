@@ -1,0 +1,91 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHART_QA_CHROME||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],report={};
+ page.on('pageerror',e=>errors.push(e.message));
+ async function leaf(node,field,value,op='gte'){
+  await node.getByLabel('欄位或常數').nth(0).selectOption(field);
+  await node.getByLabel('比較方式').selectOption(op);
+  await node.getByLabel('欄位或常數').nth(1).selectOption('$constant');
+  await node.getByLabel('比較值',{exact:true}).fill(String(value));
+ }
+ try{
+  await page.goto('http://127.0.0.1:8081/__qa/enter');await page.getByTestId('candle-plot').waitFor();
+  await page.goto('http://127.0.0.1:8081/');
+  await page.getByRole('button',{name:'快速選股',exact:true}).click();
+  const editor=page.locator('.screener-editor'),root=editor.locator(':scope > .condition-group');await root.waitFor();
+  const options=await root.getByLabel('欄位或常數').first().locator('option').evaluateAll(els=>els.map(e=>({id:e.value,text:e.textContent,group:e.parentElement.label})));
+  const whole=options.filter(o=>/^(foreign|trust|broker_interval)_whole_(lots|capital)(1|5|10|20)$/.test(o.id));
+  assert.equal(whole.length,24);assert.ok(whole.every(o=>o.text.includes('整張累計')&&o.group==='籌碼整張累計'));
+  const exact=options.filter(o=>/^(foreign|trust|broker)_(net_lots|capital)(1|5|10|20)$/.test(o.id)||/^broker_interval_(lots|capital)(1|5|10|20)$/.test(o.id));
+  assert.equal(exact.length,32);assert.ok(exact.every(o=>o.text.includes('精算')));
+  const actions=root.locator(':scope > .condition-children > .condition-actions');
+  await leaf(root.locator('.is-leaf').first(),'foreign_whole_lots5',5);
+  await actions.getByRole('button',{name:'＋新增群組',exact:true}).click();
+  const inner=root.locator('.is-group').first();await inner.getByLabel('群組關係').first().selectOption('or');
+  await leaf(inner.locator('.is-leaf').first(),'trust_whole_capital10',1);
+  await inner.getByRole('button',{name:'＋新增條件',exact:true}).click();
+  await leaf(inner.locator('.is-leaf').nth(1),'broker_interval_whole_capital20',.2);
+  await actions.getByRole('button',{name:'＋新增條件',exact:true}).click();
+  await leaf(root.locator('.is-leaf').nth(3),'foreign_net_lots5',5,'lt');
+  await actions.getByRole('button',{name:'＋新增條件',exact:true}).click();
+  await leaf(root.locator('.is-leaf').nth(4),'volume_sma5_pct',100);
+  await root.getByLabel('群組關係').first().selectOption('or');assert.equal(await root.locator('.is-leaf').count(),5);
+  await root.getByLabel('群組關係').first().selectOption('and');
+  await editor.getByLabel('指定代號（逗號或空格分隔）',{exact:true}).fill('2330');
+  // The fixture contains today too; preview correctly rejects unpublished dates.
+  const cutoff=new Date();cutoff.setDate(cutoff.getDate()-1);
+  while([0,6].includes(cutoff.getDay()))cutoff.setDate(cutoff.getDate()-1);
+  const cutoffDate=[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,'0'),String(cutoff.getDate()).padStart(2,'0')].join('-');
+  await editor.getByLabel('分析日期（留白為最新正式資料日）',{exact:true}).fill(cutoffDate);
+  await editor.locator(':scope > .operand-card').getByLabel('欄位或常數').selectOption('broker_interval_whole_lots20');
+  const saved=page.waitForResponse(r=>r.url().endsWith('/api/v1/screeners')&&r.request().method()==='POST');
+  await editor.getByRole('button',{name:'保存範本',exact:true}).click();const response=await saved;assert.equal(response.status(),200);
+  const payload=response.request().postDataJSON().definition;
+  assert.equal(payload.condition.children[1].op,'or');assert.equal(payload.condition.children[1].children[0].right.value,.01);assert.equal(payload.condition.children[1].children[1].right.value,.002);
+  assert.equal(payload.condition.children[3].right.value,1);assert.equal(payload.sort.field,'broker_interval_whole_lots20');
+  const created=page.waitForResponse(r=>r.url().endsWith('/api/v1/screening-runs')&&r.request().method()==='POST');
+  await editor.getByRole('button',{name:'開始選股',exact:true}).click();const run=await(await created).json();
+  await page.waitForFunction(()=>document.querySelector('.screening-values')?.textContent.includes('整張累計'));
+  const result=await(await page.request.get(`http://127.0.0.1:8081/api/v1/screening-runs/${run.id}/results/2330`)).json();
+  assert.equal(result.status,'matched');assert.equal(result.values.foreign_whole_lots5,5);assert.equal(result.values.foreign_net_lots5,4.99);
+  assert.equal(result.sort_value,40);assert.equal(result.engine_version,'research-v6-whole-lot-chips');
+  await page.getByRole('button',{name:'逐條判斷',exact:true}).click();
+  assert.match(await page.locator('.screening-explanation').innerText(),/區間前15名重新排名/);
+  assert.match(await page.locator('.screening-values').innerText(),/分母 10,000,000 股/);
+  report.screening={definition:payload,date:result.date,values:result.values,status:result.status,sortValue:result.sort_value};
+  await page.getByRole('dialog').getByRole('button',{name:'關閉明細'}).click();
+  await root.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261112-whole-chip-desktop.png'});
+  await page.setViewportSize({width:390,height:844});await root.scrollIntoViewIfNeeded();
+  const width=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(width.scroll<=width.width+1);report.mobile=width;
+  await page.screenshot({path:'reports/20261112-whole-chip-mobile.png'});
+  await page.setViewportSize({width:1440,height:1000});
+  await page.getByText('與策略研究互通',{exact:true}).click();await page.getByRole('button',{name:'複製成策略草稿',exact:true}).click();
+  await page.getByRole('button',{name:'查看條件值',exact:true}).waitFor();
+  const strategy=page.locator('.strategy-editor'),exit=strategy.locator(':scope > .condition-group').nth(1);
+  await exit.getByLabel('群組關係').first().selectOption('or');
+  await leaf(exit.locator('.is-leaf').first(),'trust_whole_lots5',0,'lt');
+  await exit.locator(':scope > .condition-children > .condition-actions').getByRole('button',{name:'＋新增條件',exact:true}).click();
+  await leaf(exit.locator('.is-leaf').nth(1),'broker_interval_whole_lots20',0,'lt');
+  const strategySaved=page.waitForResponse(r=>/\/api\/v1\/strategies\/\d+$/.test(r.url())&&r.request().method()==='PUT');
+  await strategy.getByRole('button',{name:'保存草稿',exact:true}).click();const savedResponse=await strategySaved;assert.equal(savedResponse.status(),200);
+  const savedDefinition=savedResponse.request().postDataJSON().definition;
+  // Go encodes zero-value group operands as {}, which do not change the tree.
+  const canonical=x=>JSON.parse(JSON.stringify(x,(key,value)=>['left','right'].includes(key)&&value&&Object.keys(value).length===0?undefined:value));
+  assert.deepEqual(canonical(savedDefinition.entry),canonical(payload.condition));assert.equal(savedDefinition.exit.op,'or');
+  await page.getByLabel('預覽股票',{exact:true}).fill('2330');await page.getByLabel('預覽日期',{exact:true}).fill(result.date);
+  const previewResponse=page.waitForResponse(r=>r.url().endsWith('/api/v1/strategies/preview'));
+  await page.getByRole('button',{name:'查看條件值',exact:true}).click();const previewResult=await previewResponse;const preview=await previewResult.json();assert.equal(previewResult.status(),200,JSON.stringify(preview));
+  assert.equal(preview.entry.result,true);assert.equal(preview.exit.result,true);assert.equal(preview.values.foreign_whole_lots5,5);assert.equal(preview.values.trust_whole_lots5,-5);
+  assert.deepEqual(preview.entry,result.explanation);report.strategy={date:preview.date,entry:preview.entry,exit:preview.exit};
+  await page.setViewportSize({width:390,height:844});await exit.scrollIntoViewIfNeeded();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.screenshot({path:'reports/20261112-whole-chip-strategy-mobile.png'});
+  assert.deepEqual(errors,[]);report.errors=errors;
+  fs.writeFileSync('reports/20261112-whole-chip-ui-qa.json',JSON.stringify(report,null,2));
+  console.log(JSON.stringify({newFields:whole.length,existingExactFields:exact.length,date:result.date,screening:result.status,strategyEntry:preview.entry.result,strategyExit:preview.exit.result,mobile:width,errors}));
+ }catch(e){await page.screenshot({path:'reports/20261112-whole-chip-failure.png'});console.error(e);console.error((await page.locator('body').innerText()).slice(-3000));process.exitCode=1}
+ finally{await browser.close()}
+})();

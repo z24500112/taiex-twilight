@@ -1,0 +1,435 @@
+{
+  "fixture": "pine-tv-taiwan-format-constants-20261127.json",
+  "fixture_sha256": "7c49151a536fa3d4e2b9a8aaec351990f3244d279f4a1b96344004accd2f38ca",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-format-constants-20261127-v4.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-format-constants-20261127-v5.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-format-constants-20261127-v6.pine",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "format.inherit/inherit",
+          "format.price/price",
+          "format.percent/percent",
+          "format.volume/volume",
+          "format.mintick/mintick"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.inherit/inherit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.price/price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.percent/percent": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.volume/volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "format.mintick/mintick": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

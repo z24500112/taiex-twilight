@@ -1,0 +1,105 @@
+{
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividendAdjustment": false,
+  "observedDate": "2026-11-27",
+  "marketClosed": true,
+  "library": "TradingView/RelativeValue/3",
+  "publication": "https://www.tradingview.com/script/cZnSLls2-RelativeValue/",
+  "programs": {
+    "v5": {
+      "file": "pine-tv-taiwan-relative-v3-20261127-v5.pine",
+      "sha256": "d16ceec1cf57606291b3cf7538e2fd5187156467b496337a5660ff42122e105d",
+      "editor_fingerprint": "5a64633d"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-relative-v3-20261127-v6.pine",
+      "sha256": "1a863f55df6cc4d9c0ce1b58e30f8d53284b82743aee925fe108a1b0e32925c3",
+      "editor_fingerprint": "b77b325"
+    },
+    "v6-first-reset": {
+      "file": "pine-tv-taiwan-relative-v3-20261127-v6-first-reset.pine",
+      "sha256": "0602499902af266c80f9f26d173f12dbcfd91d6e070583969faf190492f75773",
+      "editor_fingerprint": "e1e0817c"
+    }
+  },
+  "titles": [
+    "RV3 CloseTime",
+    "RV3 Index",
+    "RV3 InputVolume",
+    "RV3 Sum",
+    "RV3 MissingSum",
+    "RV3 AnchorSum",
+    "RV3 AnchorPoint",
+    "RV3 WeeklySum",
+    "RV3 DailyPoint"
+  ],
+  "captures": [
+    {
+      "program": "v6",
+      "timeframe": "1D",
+      "original": "TWSE_DLY_2330, 1D (485).csv",
+      "file": "pine-tv-taiwan-relative-v3-20261127-v6-1D.csv.gz",
+      "csv_sha256": "a981bf483a7f5d459d6eaf950c01823ed37d67c6d2db80975e4a8dffe8e9fb2f",
+      "rows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000
+    },
+    {
+      "program": "v5",
+      "timeframe": "1D",
+      "original": "TWSE_DLY_2330, 1D (486).csv",
+      "file": "pine-tv-taiwan-relative-v3-20261127-v5-1D.csv.gz",
+      "csv_sha256": "a981bf483a7f5d459d6eaf950c01823ed37d67c6d2db80975e4a8dffe8e9fb2f",
+      "rows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000
+    },
+    {
+      "program": "v5",
+      "timeframe": "30",
+      "original": "TWSE_DLY_2330, 30 (15).csv",
+      "file": "pine-tv-taiwan-relative-v3-20261127-v5-30.csv.gz",
+      "csv_sha256": "a0898f426ad85ae2f4d7261530d9dbbf17e81d6948864be5822b583999d6bc4c",
+      "rows": 64,
+      "first": 1794978000000,
+      "last": 1795755600000
+    },
+    {
+      "program": "v6",
+      "timeframe": "30",
+      "original": "TWSE_DLY_2330, 30 (16).csv",
+      "file": "pine-tv-taiwan-relative-v3-20261127-v6-30.csv.gz",
+      "csv_sha256": "a0898f426ad85ae2f4d7261530d9dbbf17e81d6948864be5822b583999d6bc4c",
+      "rows": 64,
+      "first": 1794978000000,
+      "last": 1795755600000
+    }
+  ],
+  "diagnostic": {
+    "program": "v6-first-reset",
+    "timeframe": "1D",
+    "phase": "runtime",
+    "code": "RE10108",
+    "message": "Error on bar 0: Cannot call `last()` if array is empty.",
+    "stack": [
+      "rv.calcAverageByTime():56",
+      "rv.averageAtTime():105",
+      "#main():12"
+    ]
+  },
+  "publicTa": {
+    "file": "pine-tv-library-TradingView-ta-14.pine",
+    "version": 14,
+    "dependency": "TradingView/RelativeValue/3",
+    "lines": 1155,
+    "sha256": "6f92f49c988fe037403611d988c8e8ca84bbe8fde74bde2fa52ffdc4abae5180",
+    "editor_fingerprint": "1d0e1eb6",
+    "publication": "https://www.tradingview.com/script/BICzyhq0-ta/"
+  }
+}

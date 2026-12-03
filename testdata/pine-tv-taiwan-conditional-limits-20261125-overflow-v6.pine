@@ -1,0 +1,15 @@
+//@version=6
+indicator("Taiwan string overflow 6", calc_bars_count=16)
+unit = input.string("x", "Chunk")
+doubled(seed, steps) =>
+    string buffer = seed
+    for i = 1 to steps
+        buffer += buffer
+    buffer
+first = doubled(unit, 15)
+string value = first + doubled(unit, 13)
+if bar_index == 3
+    value += unit
+length = str.length(value)
+log.info("TWSTR~" + str.tostring(time) + "~" + str.tostring(bar_index) + "~" + str.tostring(str.length(unit)) + "~" + str.tostring(length))
+plot(length, "String length")

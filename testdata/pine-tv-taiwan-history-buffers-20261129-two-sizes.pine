@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 buffer two-sizes", precision=8, calc_bars_count=12)
+float delta = high - low
+max_bars_back(delta, 9)
+max_bars_back(delta, 2)
+float out = delta[5]
+log.info("HBC|two-sizes|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + (na(out) ? "~" : str.tostring(out,"#.########")))
+plot(out)

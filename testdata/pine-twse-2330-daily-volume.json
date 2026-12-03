@@ -1,0 +1,10 @@
+{
+  "source": "FinMind rows saved on this installation in prices, dataset_records (TaiwanStockBlockTrade) and successful market-wide coverage",
+  "exchangeReport": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261101&response=html&stockNo=2330",
+  "datasetDefinitions": "https://github.com/FinMind/FinMind-MCP/blob/master/knowledge/datasets.md",
+  "items": [
+    {"market":"twse","symbol":"2330","date":"2026-11-18","source":"finmind","open":2200,"high":2210,"low":2150,"close":2175,"totalVolume":50794225,"blockVolumes":[20000,15000,915000,504000,20000,690000,225000,26000,120000,186000,124000,256000,124000,1839000,10000,140000,114000,8000,75000,59000,20000],"batchRows":39},
+    {"market":"twse","symbol":"2330","date":"2026-11-19","source":"finmind","open":2165,"high":2190,"low":2085,"close":2100,"totalVolume":56582314,"blockVolumes":[10000,20000,10200,19800,125000,31800,18200,15713,14287,96800,123000,181500,37500,75200,12750,12250,232000,288000,2381000,9000],"batchRows":41},
+    {"market":"twse","symbol":"2330","date":"2026-11-20","source":"finmind","open":2035,"high":2060,"low":1970,"close":2000,"totalVolume":88179393,"blockVolumes":[356880,87120,14000,10000,8000,79000,78000],"batchRows":36}
+  ]
+}

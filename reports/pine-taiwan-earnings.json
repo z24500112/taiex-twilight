@@ -1,0 +1,2830 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-earnings-20261124.json",
+  "fixture_sha256": "776f753a1c8a1981b0f6bf10b5297108ecc172fbd65f70be6c3856bb81301abc",
+  "siteHashes": {
+    "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c",
+    "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a",
+    "minute-candles.json": "fd5f49be4421204ed02e90ab39da52c11ace8dbbe95d87416061141427e3c49f"
+  },
+  "completeFrom": {
+    "g": 0,
+    "h": 1711933200000,
+    "t": 1714525200000
+  },
+  "clocks": {
+    "g": [
+      {
+        "date": "2024-02-29",
+        "width": 15,
+        "time": 1709187300000,
+        "closeTime": 1709188200000,
+        "value": 8.84
+      },
+      {
+        "date": "2024-05-08",
+        "width": 15,
+        "time": 1715130000000,
+        "closeTime": 1715130900000,
+        "value": 8.1
+      },
+      {
+        "date": "2024-08-06",
+        "width": 15,
+        "time": 1722906000000,
+        "closeTime": 1722906900000,
+        "value": 6.02
+      },
+      {
+        "date": "2024-11-05",
+        "width": 15,
+        "time": 1730768400000,
+        "closeTime": 1730769300000,
+        "value": 6.18
+      },
+      {
+        "date": "2025-03-10",
+        "width": 15,
+        "time": 1741589100000,
+        "closeTime": 1741590000000,
+        "value": 0.36
+      },
+      {
+        "date": "2025-05-06",
+        "width": 15,
+        "time": 1746493200000,
+        "closeTime": 1746494100000,
+        "value": 3.05
+      },
+      {
+        "date": "2025-08-05",
+        "width": 15,
+        "time": 1754355600000,
+        "closeTime": 1754356500000,
+        "value": 3.52
+      },
+      {
+        "date": "2025-11-04",
+        "width": 15,
+        "time": 1762218000000,
+        "closeTime": 1762218900000,
+        "value": 4.12
+      },
+      {
+        "date": "2026-03-19",
+        "width": 5,
+        "time": 1773882000000,
+        "closeTime": 1773882300000,
+        "value": 4.57
+      },
+      {
+        "date": "2026-05-26",
+        "width": 5,
+        "time": 1779778500000,
+        "closeTime": 1779778800000,
+        "value": 3.97
+      },
+      {
+        "date": "2026-08-04",
+        "width": 5,
+        "time": 1785826500000,
+        "closeTime": 1785826800000,
+        "value": 7.9
+      },
+      {
+        "date": "2026-11-03",
+        "width": 5,
+        "time": 1793688900000,
+        "closeTime": 1793689200000,
+        "value": 3.13
+      }
+    ],
+    "h": [
+      {
+        "date": "2024-03-15",
+        "width": 15,
+        "time": 1710464400000,
+        "closeTime": 1710465300000,
+        "value": 3.83
+      },
+      {
+        "date": "2024-05-14",
+        "width": 15,
+        "time": 1715648400000,
+        "closeTime": 1715649300000,
+        "value": 1.59
+      },
+      {
+        "date": "2024-08-15",
+        "width": 15,
+        "time": 1723683600000,
+        "closeTime": 1723684500000,
+        "value": 2.5
+      },
+      {
+        "date": "2024-11-14",
+        "width": 15,
+        "time": 1731546000000,
+        "closeTime": 1731546900000,
+        "value": 3.55
+      },
+      {
+        "date": "2025-03-14",
+        "width": 15,
+        "time": 1741914000000,
+        "closeTime": 1741914900000,
+        "value": 3.34
+      },
+      {
+        "date": "2025-05-16",
+        "width": 15,
+        "time": 1747377900000,
+        "closeTime": 1747378800000,
+        "value": 3.03
+      },
+      {
+        "date": "2025-08-14",
+        "width": 15,
+        "time": 1755153900000,
+        "closeTime": 1755154800000,
+        "value": 3.16
+      },
+      {
+        "date": "2025-11-13",
+        "width": 15,
+        "time": 1762995600000,
+        "closeTime": 1762996500000,
+        "value": 4.15
+      },
+      {
+        "date": "2026-03-16",
+        "width": 5,
+        "time": 1773622800000,
+        "closeTime": 1773623100000,
+        "value": 3.23
+      },
+      {
+        "date": "2026-05-14",
+        "width": 5,
+        "time": 1778720400000,
+        "closeTime": 1778720700000,
+        "value": 3.52
+      },
+      {
+        "date": "2026-08-12",
+        "width": 5,
+        "time": 1786496400000,
+        "closeTime": 1786496700000,
+        "value": 4.27
+      },
+      {
+        "date": "2026-11-12",
+        "width": 5,
+        "time": 1794445200000,
+        "closeTime": 1794445500000,
+        "value": 5.51
+      }
+    ]
+  },
+  "tsmc": {
+    "fixture": "testdata/pine-tv-tsmc-earnings-clock-20261124.json",
+    "fixture_sha256": "7c71a6adc605cb8e720942a7f317361b4c968b658b24709f205c9e2f7c4c7391",
+    "observations": "internal/httpapi/pine_tsmc_earnings_observations.json",
+    "observations_sha256": "a6dcdd31fb8b61d7fc1f2f9b68233cd7abae94f77d3584a11a5e373263b13edd",
+    "captures": [
+      {
+        "id": "continuous",
+        "file": "pine-tv-tsmc-earnings-clock-20261124-continuous.csv",
+        "sha256": "01fb94746a952ff88cdd6f455f19e5ec1b9ad4ba61588360b69a056b7dc5c4be",
+        "source_sha256": "920f4f90adaa54de70fb900218735e791c9276c209a08f23fac8712b141a88a7",
+        "rows": 31,
+        "pulses": 15
+      },
+      {
+        "id": "exchange",
+        "file": "pine-tv-tsmc-earnings-clock-20261124-exchange.csv",
+        "sha256": "dc910a69251eb08ca1ffadd9927f89d9e7c26c0b4402d577bbbf89d185af818f",
+        "source_sha256": "cc76a2f3501b73691da5ad90715ac301ba9c4a933af63d3f71bf2f1245720c68",
+        "rows": 121,
+        "pulses": 89
+      }
+    ]
+  },
+  "siteValidatedSeries": [
+    "TWSE_DLY:2330"
+  ],
+  "sourceAudit": {
+    "snapshot": "pine-site-taiwan-earnings-20261124.json",
+    "snapshot_sha256": "0a393adafc9054e54e3d33445db8464dda3627bd41281424de74ccb27fdc541c",
+    "publicationSource": "https://mops.twse.com.tw/mops/#/web/t05st01",
+    "amountDifferences": 6,
+    "dateDifferences": 9,
+    "matchingAmountAndDate": 13,
+    "siteRecordsWithPublication": 0,
+    "checks": [
+      {
+        "ticker": "TPEX:6488",
+        "period": "2023-12-31",
+        "siteBasic": 10.19,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-02-27T15:00:53+08:00",
+        "nativeActual": 8.84,
+        "nativeReportDate": "2024-02-29",
+        "sameAmount": false,
+        "sameDate": false
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2024-03-31",
+        "siteBasic": 8.1,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-05-07T15:02:55+08:00",
+        "nativeActual": 8.1,
+        "nativeReportDate": "2024-05-08",
+        "sameAmount": true,
+        "sameDate": false
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2024-06-30",
+        "siteBasic": 6.02,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-08-06T15:02:02+08:00",
+        "nativeActual": 6.02,
+        "nativeReportDate": "2024-08-06",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2024-09-30",
+        "siteBasic": 6.18,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-11-05T15:01:03+08:00",
+        "nativeActual": 6.18,
+        "nativeReportDate": "2024-11-05",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2024-12-31",
+        "siteBasic": 0.87,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-02-25T15:34:54+08:00",
+        "nativeActual": 0.36,
+        "nativeReportDate": "2025-03-10",
+        "sameAmount": false,
+        "sameDate": false
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2025-03-31",
+        "siteBasic": 3.05,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-05-06T15:13:03+08:00",
+        "nativeActual": 3.05,
+        "nativeReportDate": "2025-05-06",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2025-06-30",
+        "siteBasic": 3.52,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-08-05T15:03:03+08:00",
+        "nativeActual": 3.52,
+        "nativeReportDate": "2025-08-05",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2025-09-30",
+        "siteBasic": 4.12,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-11-04T15:03:40+08:00",
+        "nativeActual": 4.12,
+        "nativeReportDate": "2025-11-04",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2025-12-31",
+        "siteBasic": 4.61,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-03-03T16:05:19+08:00",
+        "nativeActual": 4.57,
+        "nativeReportDate": "2026-03-19",
+        "sameAmount": false,
+        "sameDate": false
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2026-03-31",
+        "siteBasic": 3.97,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-05-05T15:11:12+08:00",
+        "nativeActual": 3.97,
+        "nativeReportDate": "2026-05-26",
+        "sameAmount": true,
+        "sameDate": false
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2026-06-30",
+        "siteBasic": 7.9,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-08-04T15:16:23+08:00",
+        "nativeActual": 7.9,
+        "nativeReportDate": "2026-08-04",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2026-09-30",
+        "siteBasic": 3.13,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-11-03T14:20:20+08:00",
+        "nativeActual": 3.13,
+        "nativeReportDate": "2026-11-03",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2023-12-31",
+        "siteBasic": 3.83,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-03-14T14:15:42+08:00",
+        "nativeActual": 3.83,
+        "nativeReportDate": "2024-03-15",
+        "sameAmount": true,
+        "sameDate": false
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2024-03-31",
+        "siteBasic": 1.59,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-05-14T14:15:04+08:00",
+        "nativeActual": 1.59,
+        "nativeReportDate": "2024-05-14",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2024-06-30",
+        "siteBasic": 2.53,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-08-14T14:15:06+08:00",
+        "nativeActual": 2.5,
+        "nativeReportDate": "2024-08-15",
+        "sameAmount": false,
+        "sameDate": false
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2024-09-30",
+        "siteBasic": 3.55,
+        "sitePublication": null,
+        "mopsPublishedAt": "2024-11-14T14:15:06+08:00",
+        "nativeActual": 3.55,
+        "nativeReportDate": "2024-11-14",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2024-12-31",
+        "siteBasic": 3.34,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-03-14T14:15:20+08:00",
+        "nativeActual": 3.34,
+        "nativeReportDate": "2025-03-14",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2025-03-31",
+        "siteBasic": 3.03,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-05-14T14:17:47+08:00",
+        "nativeActual": 3.03,
+        "nativeReportDate": "2025-05-16",
+        "sameAmount": true,
+        "sameDate": false
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2025-06-30",
+        "siteBasic": 3.19,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-08-14T14:15:05+08:00",
+        "nativeActual": 3.16,
+        "nativeReportDate": "2025-08-14",
+        "sameAmount": false,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2025-09-30",
+        "siteBasic": 4.15,
+        "sitePublication": null,
+        "mopsPublishedAt": "2025-11-12T14:16:10+08:00",
+        "nativeActual": 4.15,
+        "nativeReportDate": "2025-11-13",
+        "sameAmount": true,
+        "sameDate": false
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2025-12-31",
+        "siteBasic": 3.23,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-03-16T14:15:14+08:00",
+        "nativeActual": 3.23,
+        "nativeReportDate": "2026-03-16",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-03-31",
+        "siteBasic": 3.56,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-05-14T14:15:12+08:00",
+        "nativeActual": 3.52,
+        "nativeReportDate": "2026-05-14",
+        "sameAmount": false,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-06-30",
+        "siteBasic": 4.27,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-08-12T14:15:01+08:00",
+        "nativeActual": 4.27,
+        "nativeReportDate": "2026-08-12",
+        "sameAmount": true,
+        "sameDate": true
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-09-30",
+        "siteBasic": 5.51,
+        "sitePublication": null,
+        "mopsPublishedAt": "2026-11-12T14:15:06+08:00",
+        "nativeActual": 5.51,
+        "nativeReportDate": "2026-11-12",
+        "sameAmount": true,
+        "sameDate": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "tsmc-1w-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-tsmc-1w-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-tsmc-1w-v6.pine",
+        "sha256": "9ef2d8f42f28a5cba3511456f0d8817825025d7051741d071862ee230459bd18"
+      },
+      "version": 6,
+      "timeframe": "1W",
+      "symbol": "TWSE_DLY:2330",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 139,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1710118800000
+          },
+          "gactualSE": {
+            "compared": 139,
+            "missing": 128,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "gactualOC": {
+            "compared": 139,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1710118800000
+          },
+          "gactualSC": {
+            "compared": 139,
+            "missing": 128,
+            "differences": 0,
+            "firstValid": 1715562000000
+          },
+          "hactualOE": {
+            "compared": 136,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 136,
+            "missing": 125,
+            "differences": 0,
+            "firstValid": 1715562000000
+          },
+          "hactualOC": {
+            "compared": 136,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 136,
+            "missing": 125,
+            "differences": 0,
+            "firstValid": 1716166800000
+          },
+          "tactualOE": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSE": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721005200000
+          },
+          "tactualOC": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSC": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721610000000
+          }
+        },
+        "excluded": {
+          "window": 44,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 140
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSE": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721005200000
+          },
+          "tactualOC": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSC": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721610000000
+          }
+        },
+        "excluded": {
+          "window": 32,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 273
+      }
+    },
+    {
+      "id": "tsmc-1d-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-tsmc-1d-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-tsmc-1d-v6.pine",
+        "sha256": "a114beff4643e5d52fbeb487e0ffac6e7c47cc886787317a4924e8cf6d5dd02d"
+      },
+      "version": 6,
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSE": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSC": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715216400000
+          },
+          "hactualOE": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715734800000
+          },
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 240,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 664
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 160,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 1290
+      }
+    },
+    {
+      "id": "gwc-1d-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1d-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v6.pine",
+        "sha256": "96cf7ec0d1038882cd49c3a5ea829bd705674bc039ff3fc584f60c9ebe3a4b6f"
+      },
+      "version": 6,
+      "timeframe": "1D",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSE": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSC": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715216400000
+          },
+          "hactualOE": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715734800000
+          },
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 240,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 664
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 160,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 1290
+      }
+    },
+    {
+      "id": "gwc-1d-v5",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1d-v5.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v5.pine",
+        "sha256": "167851624b8dbad27a31c9f0ffc8cb0f6da5478b1038189a9b37dd11c6f2f2af"
+      },
+      "version": 5,
+      "timeframe": "1D",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSE": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSC": {
+            "compared": 663,
+            "missing": 652,
+            "differences": 0,
+            "firstValid": 1715216400000
+          },
+          "hactualOE": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 643,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 643,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": 1715734800000
+          },
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 240,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 664
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 160,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 1290
+      }
+    },
+    {
+      "id": "gwc-1d-v4",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1d-v4.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v4.pine",
+        "sha256": "7e5f89009b7ac9507e808fb1c148bfb01085ff44017ba5105ad27651bf0be8ae"
+      },
+      "version": 4,
+      "timeframe": "1D",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [
+        {
+          "time": 1795482000000,
+          "reason": "missing closeTime"
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "gactualSE": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1762218000000
+          },
+          "gactualOC": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "gactualSC": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1762304400000
+          },
+          "hactualOE": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "hactualSE": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1762995600000
+          },
+          "hactualOC": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "hactualSC": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1763082000000
+          },
+          "tactualOE": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "tactualSE": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1760576400000
+          },
+          "tactualOC": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "tactualSC": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1760662800000
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 299
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "tactualSE": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1760576400000
+          },
+          "tactualOC": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "tactualSC": {
+            "compared": 298,
+            "missing": 293,
+            "differences": 0,
+            "firstValid": 1760662800000
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 1290
+      }
+    },
+    {
+      "id": "gwc-1w-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1w-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1w-v6.pine",
+        "sha256": "b9b94cb23150cc06cf285e958a381889997598b97bc7684a269c3b73290709b9"
+      },
+      "version": 6,
+      "timeframe": "1W",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 139,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1710118800000
+          },
+          "gactualSE": {
+            "compared": 139,
+            "missing": 128,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "gactualOC": {
+            "compared": 139,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1710118800000
+          },
+          "gactualSC": {
+            "compared": 139,
+            "missing": 128,
+            "differences": 0,
+            "firstValid": 1715562000000
+          },
+          "hactualOE": {
+            "compared": 136,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 136,
+            "missing": 125,
+            "differences": 0,
+            "firstValid": 1715562000000
+          },
+          "hactualOC": {
+            "compared": 136,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 136,
+            "missing": 125,
+            "differences": 0,
+            "firstValid": 1716166800000
+          },
+          "tactualOE": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSE": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721005200000
+          },
+          "tactualOC": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSC": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721610000000
+          }
+        },
+        "excluded": {
+          "window": 44,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 140
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSE": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721005200000
+          },
+          "tactualOC": {
+            "compared": 131,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714957200000
+          },
+          "tactualSC": {
+            "compared": 131,
+            "missing": 121,
+            "differences": 0,
+            "firstValid": 1721610000000
+          }
+        },
+        "excluded": {
+          "window": 32,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 273
+      }
+    },
+    {
+      "id": "gwc-1m-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1m-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1m-v6.pine",
+        "sha256": "53bb38e6df0ef76dcf683129546f383ff45b36124007d95257755e75f271bb88"
+      },
+      "version": 6,
+      "timeframe": "1M",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "gactualSE": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "gactualOC": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "gactualSC": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "hactualOE": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "hactualOC": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 31,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "tactualOE": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1719795600000
+          },
+          "tactualOC": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1714611600000
+          }
+        },
+        "excluded": {
+          "window": 4,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 32
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1719795600000
+          },
+          "tactualOC": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1714611600000
+          }
+        },
+        "excluded": {
+          "window": 4,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 63
+      }
+    },
+    {
+      "id": "gwc-60-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-60-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v6.pine",
+        "sha256": "8e3026a84457afb3ead62fe3ab42d956f805f5efe0d0d3cf6efc21f35eb5f7d0"
+      },
+      "version": 6,
+      "timeframe": "60",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 3324,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSE": {
+            "compared": 3324,
+            "missing": 3313,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 3324,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSC": {
+            "compared": 3324,
+            "missing": 3313,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "hactualOE": {
+            "compared": 3220,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 3220,
+            "missing": 3209,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 3220,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 3220,
+            "missing": 3209,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "tactualOE": {
+            "compared": 3120,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 3120,
+            "missing": 3110,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tactualOC": {
+            "compared": 3120,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 3120,
+            "missing": 3110,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 1232,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 3325
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 37,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tactualSE": {
+            "compared": 37,
+            "missing": 37,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 37,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tactualSC": {
+            "compared": 37,
+            "missing": 37,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 3275,
+          "context": 13
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 75
+      }
+    },
+    {
+      "id": "gwc-60-v5",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-60-v5.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v5.pine",
+        "sha256": "d99b2583e44874a98e8d6040e5caccbecfc1d81b5ad99ddea4952d0923e961a8"
+      },
+      "version": 5,
+      "timeframe": "60",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 3324,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSE": {
+            "compared": 3324,
+            "missing": 3313,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 3324,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSC": {
+            "compared": 3324,
+            "missing": 3313,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "hactualOE": {
+            "compared": 3220,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 3220,
+            "missing": 3209,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 3220,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 3220,
+            "missing": 3209,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "tactualOE": {
+            "compared": 3120,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 3120,
+            "missing": 3110,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tactualOC": {
+            "compared": 3120,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 3120,
+            "missing": 3110,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 1232,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 3325
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 37,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tactualSE": {
+            "compared": 37,
+            "missing": 37,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 37,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          },
+          "tactualSC": {
+            "compared": 37,
+            "missing": 37,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 3275,
+          "context": 13
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 75
+      }
+    },
+    {
+      "id": "gwc-5-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-5-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-5-v6.pine",
+        "sha256": "0d1b7a1bf83eed6ee14d00e4fecea7dd2d447f1cc1cbeb83cdc772f63e858cbe"
+      },
+      "version": 6,
+      "timeframe": "5",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "gactualSE": {
+            "compared": 5999,
+            "missing": 5996,
+            "differences": 0,
+            "firstValid": 1779843600000
+          },
+          "gactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "gactualSC": {
+            "compared": 5999,
+            "missing": 5996,
+            "differences": 0,
+            "firstValid": 1779843600000
+          },
+          "hactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "hactualSE": {
+            "compared": 5999,
+            "missing": 5997,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "hactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "hactualSC": {
+            "compared": 5999,
+            "missing": 5997,
+            "differences": 0,
+            "firstValid": 1786496400000
+          },
+          "tactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "tactualSE": {
+            "compared": 5999,
+            "missing": 5997,
+            "differences": 0,
+            "firstValid": 1784250000000
+          },
+          "tactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1779156600000
+          },
+          "tactualSC": {
+            "compared": 5999,
+            "missing": 5997,
+            "differences": 0,
+            "firstValid": 1784250000000
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 6000
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 632,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667900000
+          },
+          "tactualSE": {
+            "compared": 632,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 632,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667900000
+          },
+          "tactualSC": {
+            "compared": 632,
+            "missing": 632,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 5323,
+          "context": 45
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 793
+      }
+    },
+    {
+      "id": "gwc-1-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-1-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1-v6.pine",
+        "sha256": "8ee82420fc39050f420c83d08c1a78d3ff3b7ce91efad28cd9f39ee9397cac96"
+      },
+      "version": 6,
+      "timeframe": "1",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "gactualSE": {
+            "compared": 5999,
+            "missing": 5998,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "gactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "gactualSC": {
+            "compared": 5999,
+            "missing": 5998,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "hactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "hactualSE": {
+            "compared": 5999,
+            "missing": 5998,
+            "differences": 0,
+            "firstValid": 1794445200000
+          },
+          "hactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "hactualSC": {
+            "compared": 5999,
+            "missing": 5998,
+            "differences": 0,
+            "firstValid": 1794445200000
+          },
+          "tactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "tactualSE": {
+            "compared": 5999,
+            "missing": 5999,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1792386540000
+          },
+          "tactualSC": {
+            "compared": 5999,
+            "missing": 5999,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 6000
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 3634,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667660000
+          },
+          "tactualSE": {
+            "compared": 3634,
+            "missing": 3634,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 3634,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667660000
+          },
+          "tactualSC": {
+            "compared": 3634,
+            "missing": 3634,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 2297,
+          "context": 69
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 3823
+      }
+    },
+    {
+      "id": "gwc-15-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-gwc-15-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-15-v6.pine",
+        "sha256": "de98bdfc3f74b45db830d5ce582cd3321c48994ffdf095a240996b1e1380ba02"
+      },
+      "version": 6,
+      "timeframe": "15",
+      "symbol": "TPEX:6488",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "gactualSE": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1754355600000
+          },
+          "gactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "gactualSC": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1754355600000
+          },
+          "hactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "hactualSE": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1755219600000
+          },
+          "hactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "hactualSC": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1755219600000
+          },
+          "tactualOE": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "tactualSE": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1752800400000
+          },
+          "tactualOC": {
+            "compared": 5999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751854500000
+          },
+          "tactualSC": {
+            "compared": 5999,
+            "missing": 5993,
+            "differences": 0,
+            "firstValid": 1752800400000
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 6000
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 188,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668500000
+          },
+          "tactualSE": {
+            "compared": 188,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 188,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668500000
+          },
+          "tactualSC": {
+            "compared": 188,
+            "missing": 188,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "excluded": {
+          "window": 0,
+          "inputs": 5790,
+          "context": 22
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 270
+      }
+    },
+    {
+      "id": "honhai-1d-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-honhai-1d-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-1d-v6.pine",
+        "sha256": "b95d42aa1de0b93063b58b964bf9147a1c2aeb52bd47f972c7a7bbc01b7d3479"
+      },
+      "version": 6,
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2317",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 662,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSE": {
+            "compared": 662,
+            "missing": 651,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 662,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709514000000
+          },
+          "gactualSC": {
+            "compared": 662,
+            "missing": 651,
+            "differences": 0,
+            "firstValid": 1715216400000
+          },
+          "hactualOE": {
+            "compared": 642,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 642,
+            "missing": 631,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 642,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 642,
+            "missing": 631,
+            "differences": 0,
+            "firstValid": 1715734800000
+          },
+          "tactualOE": {
+            "compared": 622,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 622,
+            "missing": 612,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 622,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 622,
+            "missing": 612,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 240,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 663
+      }
+    },
+    {
+      "id": "honhai-60-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-honhai-60-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-60-v6.pine",
+        "sha256": "7f4e90437fed4a32e11c5cbda543a3c9637873177660b9e1b2056a02e1e54afd"
+      },
+      "version": 6,
+      "timeframe": "60",
+      "symbol": "TWSE_DLY:2317",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 3319,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSE": {
+            "compared": 3319,
+            "missing": 3308,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "gactualOC": {
+            "compared": 3319,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1709258400000
+          },
+          "gactualSC": {
+            "compared": 3319,
+            "missing": 3308,
+            "differences": 0,
+            "firstValid": 1715130000000
+          },
+          "hactualOE": {
+            "compared": 3215,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 3215,
+            "missing": 3204,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "hactualOC": {
+            "compared": 3215,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 3215,
+            "missing": 3204,
+            "differences": 0,
+            "firstValid": 1715648400000
+          },
+          "tactualOE": {
+            "compared": 3115,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 3115,
+            "missing": 3105,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tactualOC": {
+            "compared": 3115,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 3115,
+            "missing": 3105,
+            "differences": 0,
+            "firstValid": 1721350800000
+          }
+        },
+        "excluded": {
+          "window": 1232,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 3320
+      }
+    },
+    {
+      "id": "honhai-1m-v6",
+      "reference": "pine-tv-taiwan-earnings-20261124-honhai-1m-v6.csv.gz",
+      "source": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-1m-v6.pine",
+        "sha256": "a13ca15f19fa63762200c6013bd8f9ca777cdb60dfd6b213a49a74231dfebe39"
+      },
+      "version": 6,
+      "timeframe": "1M",
+      "symbol": "TWSE_DLY:2317",
+      "excludedInputs": [],
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "gactualSE": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "gactualOC": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "gactualSC": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "hactualOE": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSE": {
+            "compared": 31,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "hactualOC": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "hactualSC": {
+            "compared": 31,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1711933200000
+          },
+          "tactualOE": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1719795600000
+          },
+          "tactualOC": {
+            "compared": 30,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 30,
+            "missing": 20,
+            "differences": 0,
+            "firstValid": 1714611600000
+          }
+        },
+        "excluded": {
+          "window": 4,
+          "inputs": 0,
+          "context": 1
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "chartBars": 32
+      }
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 370284,
+      "missing": 184360,
+      "differences": 0
+    },
+    "site": {
+      "compared": 27948,
+      "missing": 13844,
+      "differences": 0
+    }
+  },
+  "regression": {
+    "runtime_sha256": "4630f1c4580e3df34949c3a931f5bee7dbebbbd022de40fb6ebeb1bdcf338f82",
+    "summary": {
+      "native": {
+        "compared": 370284,
+        "missing": 184360,
+        "differences": 581
+      },
+      "site": {
+        "compared": 27948,
+        "missing": 13844,
+        "differences": 90
+      }
+    }
+  }
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "period": "2021-09-30",
+    "records": [
+      {
+        "key": "52",
+        "payload": {
+          "date": "2021-09-30",
+          "type": "CapitalStock",
+          "value": 259303805000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1794040540391550
+      },
+      {
+        "key": "96",
+        "payload": {
+          "date": "2021-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1794040540391550
+      }
+    ],
+    "price_date": "2021-09-30"
+  },
+  {
+    "period": "2021-12-31",
+    "records": [
+      {
+        "key": "52",
+        "payload": {
+          "date": "2021-12-31",
+          "type": "CapitalStock",
+          "value": 259303805000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1794021426225506
+      },
+      {
+        "key": "96",
+        "payload": {
+          "date": "2021-12-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1794021426225506
+      }
+    ],
+    "price_date": "2021-12-30"
+  },
+  {
+    "period": "2022-03-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2022-03-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 1387000,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1794010623564812
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2022-03-31",
+          "type": "CapitalStock",
+          "value": 259317675000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1794010623564812
+      }
+    ],
+    "price_date": "2022-03-31"
+  },
+  {
+    "period": "2022-06-30",
+    "records": [
+      {
+        "key": "102",
+        "payload": {
+          "date": "2022-06-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793997960777627
+      },
+      {
+        "key": "74",
+        "payload": {
+          "date": "2022-06-30",
+          "type": "CapitalStock",
+          "value": 259303805000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793997960777627
+      }
+    ],
+    "price_date": "2022-06-30"
+  },
+  {
+    "period": "2022-09-30",
+    "records": [
+      {
+        "key": "58",
+        "payload": {
+          "date": "2022-09-30",
+          "type": "CapitalStock",
+          "value": 259303805000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793970015813534
+      },
+      {
+        "key": "96",
+        "payload": {
+          "date": "2022-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793970015813534
+      }
+    ],
+    "price_date": "2022-09-30"
+  },
+  {
+    "period": "2022-12-31",
+    "records": [
+      {
+        "key": "102",
+        "payload": {
+          "date": "2022-12-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793960307549543
+      },
+      {
+        "key": "74",
+        "payload": {
+          "date": "2022-12-31",
+          "type": "CapitalStock",
+          "value": 259303805000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793960307549543
+      }
+    ],
+    "price_date": "2022-12-30"
+  },
+  {
+    "period": "2023-03-31",
+    "records": [
+      {
+        "key": "102",
+        "payload": {
+          "date": "2023-03-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793946355737221
+      },
+      {
+        "key": "74",
+        "payload": {
+          "date": "2023-03-31",
+          "type": "CapitalStock",
+          "value": 259320710000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793946355737221
+      }
+    ],
+    "price_date": "2023-03-31"
+  },
+  {
+    "period": "2023-06-30",
+    "records": [
+      {
+        "key": "102",
+        "payload": {
+          "date": "2023-06-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793936488953250
+      },
+      {
+        "key": "74",
+        "payload": {
+          "date": "2023-06-30",
+          "type": "CapitalStock",
+          "value": 259320710000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793936488953250
+      }
+    ],
+    "price_date": "2023-06-30"
+  },
+  {
+    "period": "2023-09-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2023-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793926555402717
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2023-09-30",
+          "type": "CapitalStock",
+          "value": 259320710000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793926555402717
+      }
+    ],
+    "price_date": "2023-09-28"
+  },
+  {
+    "period": "2023-12-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2023-12-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793915898782735
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2023-12-31",
+          "type": "CapitalStock",
+          "value": 259320710000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793915898782735
+      }
+    ],
+    "price_date": "2023-12-29"
+  },
+  {
+    "period": "2024-03-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2024-03-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793906725695159
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2024-03-31",
+          "type": "CapitalStock",
+          "value": 259336292000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793906725695159
+      }
+    ],
+    "price_date": "2024-03-29"
+  },
+  {
+    "period": "2024-06-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2024-06-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 3249000,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793897832313822
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2024-06-30",
+          "type": "CapitalStock",
+          "value": 259336292000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793897832313822
+      }
+    ],
+    "price_date": "2024-06-28"
+  },
+  {
+    "period": "2024-09-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2024-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793880576084694
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2024-09-30",
+          "type": "CapitalStock",
+          "value": 259327332000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793880576084694
+      }
+    ],
+    "price_date": "2024-09-30"
+  },
+  {
+    "period": "2024-12-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2024-12-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793872687726531
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2024-12-31",
+          "type": "CapitalStock",
+          "value": 259327332000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793872687726531
+      }
+    ],
+    "price_date": "2024-12-31"
+  },
+  {
+    "period": "2025-03-31",
+    "records": [
+      {
+        "key": "70",
+        "payload": {
+          "date": "2025-03-31",
+          "type": "CapitalStock",
+          "value": 259326155000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793865593794391
+      },
+      {
+        "key": "96",
+        "payload": {
+          "date": "2025-03-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793865593794391
+      }
+    ],
+    "price_date": "2025-03-31"
+  },
+  {
+    "period": "2025-06-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2025-06-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793858331835713
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2025-06-30",
+          "type": "CapitalStock",
+          "value": 259326155000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793858331835713
+      }
+    ],
+    "price_date": "2025-06-30"
+  },
+  {
+    "period": "2025-09-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2025-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1793851037511991
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2025-09-30",
+          "type": "CapitalStock",
+          "value": 259325245000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1793851037511991
+      }
+    ],
+    "price_date": "2025-09-30"
+  },
+  {
+    "period": "2025-12-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2025-12-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1795787436991824
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2025-12-31",
+          "type": "CapitalStock",
+          "value": 259325245000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1795787436991824
+      }
+    ],
+    "price_date": "2025-12-31"
+  },
+  {
+    "period": "2026-03-31",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2026-03-31",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1795787445802885
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2026-03-31",
+          "type": "CapitalStock",
+          "value": 259323701000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1795787445802885
+      }
+    ],
+    "price_date": "2026-03-31"
+  },
+  {
+    "period": "2026-06-30",
+    "records": [
+      {
+        "key": "70",
+        "payload": {
+          "date": "2026-06-30",
+          "type": "CapitalStock",
+          "value": 259323701000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1795787439726526
+      },
+      {
+        "key": "98",
+        "payload": {
+          "date": "2026-06-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1795787439726526
+      }
+    ],
+    "price_date": "2026-06-30"
+  },
+  {
+    "period": "2026-09-30",
+    "records": [
+      {
+        "key": "100",
+        "payload": {
+          "date": "2026-09-30",
+          "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+          "value": 0,
+          "stock_id": "2330",
+          "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+        },
+        "revision": 1795787436413021
+      },
+      {
+        "key": "72",
+        "payload": {
+          "date": "2026-09-30",
+          "type": "CapitalStock",
+          "value": 259323650000,
+          "stock_id": "2330",
+          "origin_name": "股本合計"
+        },
+        "revision": 1795787436413021
+      }
+    ],
+    "price_date": "2026-09-30"
+  }
+]

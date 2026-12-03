@@ -1,0 +1,26 @@
+//@version=6
+strategy("TW v6 dated stock entries", overlay=true, precision=2, currency=currency.TWD, initial_capital=1000000, calc_bars_count=300)
+start = input.time(timestamp("8 Sep 2025 09:00 +0800"), "Backtest start")
+finish = input.time(timestamp("27 Nov 2026 13:30 +0800"), "Backtest end")
+var int first = time
+entryDate = timestamp(syminfo.timezone, year, month, 8, 9, 0)
+exitDate = timestamp(year, month, 20, 9, 0)
+inside = time >= start and time < finish
+enter = bar_index > 0 and inside and time >= entryDate and time[1] < entryDate
+leave = bar_index > 0 and inside and time >= exitDate and time[1] < exitDate
+if enter
+    strategy.entry("dated", strategy.long, qty=2)
+if leave
+    strategy.close("dated")
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(first, "First chart open")
+plot(entryDate, "Monthly entry time")
+plot(exitDate, "Monthly exit time")
+plot(inside ? 1 : 0, "Inside window")
+plot(enter ? 1 : 0, "Entry signal")
+plot(leave ? 1 : 0, "Exit signal")
+plot(strategy.position_size, "Dated position")
+plot(strategy.closedtrades, "Closed dated trades")
+plot(strategy.netprofit, "Dated profit")

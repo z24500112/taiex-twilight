@@ -1,0 +1,15 @@
+//@version=6
+indicator("Pine Taiwan For State 6", calc_bars_count=3)
+observe(array<int> calls, int bound) =>
+    var int count = 0
+    count += 1
+    array.push(calls, count)
+    bound
+array<int> ascendingCalls = array.new_int()
+int ascending = for i = 0 to observe(ascendingCalls, 2)
+    i
+array<int> descendingCalls = array.new_int()
+int descending = for i = 2 to observe(descendingCalls, 0)
+    i
+log.info("TWFORSTATE~" + str.tostring(bar_index) + "~" + array.join(ascendingCalls, ",") + "~" + array.join(descendingCalls, ","))
+plot(ascending + descending, "iterations")

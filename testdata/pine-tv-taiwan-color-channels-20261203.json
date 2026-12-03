@@ -1,0 +1,399 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartAdjustment": "dividend adjustment off",
+  "marketState": "closed",
+  "barReplay": false,
+  "siteInputs": {
+    "file": "pine-site-taiwan-closed-windows-20261203-inputs.json.gz",
+    "sha256": "ef948b5e9c1dd109e87c6c2af0c4518dc20396eb11512637f5116dde3b11405b"
+  },
+  "minuteWindowStart": "2026-11-03",
+  "sources": {
+    "channels": {
+      "file": "pine-tv-taiwan-color-channels-20261203.pine",
+      "sha256": "79f53207df3de45cda63dfd9d225ea81c5e29d419f0783b4f85dd4291325c787",
+      "editorFNV": "27f2c94b",
+      "tag": "PC6"
+    },
+    "rounding": {
+      "file": "pine-tv-taiwan-color-rounding-20261203.pine",
+      "sha256": "7e8f39bacbedd8e3b569fc224676300918b12fd17a1990527830cd5e7cca23b7",
+      "editorFNV": "9f2ce22",
+      "tag": "PX6"
+    },
+    "alphaBytes": {
+      "file": "pine-tv-taiwan-color-alpha-bytes-20261203.pine",
+      "sha256": "30945a809395c9a2a5579bba28ce60bfe9f151a3c13d43034784e3d1b1ff1b29",
+      "editorFNV": "b6af2295",
+      "tag": "PA6"
+    },
+    "operands": {
+      "file": "pine-tv-taiwan-color-operands-20261203.pine",
+      "sha256": "0a37937b7d2dfb649232e56e5a983bce9405133e05f5209272c9657265f15829",
+      "editorFNV": "a10801c4",
+      "tag": "PO6"
+    }
+  },
+  "captures": [
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color channels.csv",
+      "csv_sha256": "a5695a282ee52b96a7fa67306702c72e0b7056b8f874ee921e28fe5f330c6d90",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 color channels (1).csv",
+      "csv_sha256": "28cd245375230763bdadfc91b4154a9c1d9946d13f849137792aa8856527c068",
+      "rows": 304,
+      "first": 1609722000000,
+      "last": 1796000400000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 color channels (2).csv",
+      "csv_sha256": "a4917525933faed9a9dec70640d5de1cc9b0fb8e533f6ebfbcfd9451b9bdb4a9",
+      "rows": 72,
+      "first": 1609722000000,
+      "last": 1796086800000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color channels (3).csv",
+      "csv_sha256": "8efea39b7087e1d6c18518d7d38d5fe235ff15c2e4771a23985cd3b283f9b22d",
+      "rows": 5822,
+      "first": 1793667600000,
+      "last": 1796189040000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 color channels (4).csv",
+      "csv_sha256": "a34d3e7d8d8857732ff2f9df4726ba8189349a0decd93084cc7618734811f657",
+      "rows": 1166,
+      "first": 1793667600000,
+      "last": 1796188800000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 color channels (5).csv",
+      "csv_sha256": "9daa39a47be40788937cb43e0dbcacea9e91b050c991c4882cd843a27f0663ac",
+      "rows": 594,
+      "first": 1793667600000,
+      "last": 1796188800000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 color channels (6).csv",
+      "csv_sha256": "d94d3fdd0033a7573ff1fb83ea0da896322776517da03c75eab31d017dac8890",
+      "rows": 396,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 color channels (7).csv",
+      "csv_sha256": "ad80485d154fe89043fffeb74622002bce177fd6b9e2b43e3e5a11e986b8d6f6",
+      "rows": 198,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 color channels (8).csv",
+      "csv_sha256": "ae4054c570644ca44c4a026e79248a56c0209064d4117e92cfb25474bd680151",
+      "rows": 110,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color channels (9).csv",
+      "csv_sha256": "a5695a282ee52b96a7fa67306702c72e0b7056b8f874ee921e28fe5f330c6d90",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color channels (10).csv",
+      "csv_sha256": "3b0c463cb6e19faa4773c1644a9e928060f72af820ae7ce8f2ffbf1d194b14c1",
+      "rows": 1425,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 color channels (11).csv",
+      "csv_sha256": "bef5080a03b21a06c5fc1cea7e6ad6c9ac36fc500b5c1893bf2cfb214c137939",
+      "rows": 303,
+      "first": 1609722000000,
+      "last": 1796000400000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 color channels (12).csv",
+      "csv_sha256": "a67cefac9613da6a13f26af6b0dcb9bef71e0a722824fd30b31c7e63775fba8d",
+      "rows": 72,
+      "first": 1609722000000,
+      "last": 1796086800000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color channels (13).csv",
+      "csv_sha256": "6482c00f9d856d5ffc719b8cea9d8519b25aedd99076bb64ad9139703aa8033f",
+      "rows": 1958,
+      "first": 1793667600000,
+      "last": 1796188620000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 color channels (14).csv",
+      "csv_sha256": "152a8005235e40aa1ddd552987d9a8bb42b7a9c8a1b160faf329650ae5896e3d",
+      "rows": 908,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 color channels (15).csv",
+      "csv_sha256": "117f8667b71e7db23a81091f9568101fc20ccdd972d0e8746b5ed097e905f3b6",
+      "rows": 543,
+      "first": 1793667600000,
+      "last": 1796188200000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 color channels (16).csv",
+      "csv_sha256": "1a0974073f516a8f4164b34a0bacaa84563f7e48aec55d44edc6975de1b3af26",
+      "rows": 382,
+      "first": 1793667600000,
+      "last": 1796188500000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 color channels (17).csv",
+      "csv_sha256": "5b2b8adb6908e7617d2ad1fcac827206d1685d557d33f005b194478e6830798b",
+      "rows": 197,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 color channels (18).csv",
+      "csv_sha256": "f4a6e23ecb94863757a6a54010f327763db3481f7ab60a2b21bec1eb9455f895",
+      "rows": 110,
+      "first": 1793667600000,
+      "last": 1796187600000
+    },
+    {
+      "source": "channels",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color channels (19).csv",
+      "csv_sha256": "3b0c463cb6e19faa4773c1644a9e928060f72af820ae7ce8f2ffbf1d194b14c1",
+      "rows": 1425,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color rounding.csv",
+      "csv_sha256": "dc090204d3c1b12c513763800180f50b76b0165a7c7fb413980db9956cda5bf0",
+      "rows": 1688,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color rounding (1).csv",
+      "csv_sha256": "e046beea391cbd923b1ebe8685384bd61ae380221e09cbdf3fe71c085f589614",
+      "rows": 1688,
+      "first": 1796188620000,
+      "last": 1796188620000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color rounding (2).csv",
+      "csv_sha256": "dc090204d3c1b12c513763800180f50b76b0165a7c7fb413980db9956cda5bf0",
+      "rows": 1688,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color rounding (3).csv",
+      "csv_sha256": "fb4a7d3dd7c0af9bbc227ff529c9b15e978f4bd087a62d9bf9adbe32443168c4",
+      "rows": 1688,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color rounding (4).csv",
+      "csv_sha256": "ba92fbf87546c4dcd0e61902ca7e0bd249a1d3da8d05c1c20d263349c5f121d7",
+      "rows": 1688,
+      "first": 1796189040000,
+      "last": 1796189040000
+    },
+    {
+      "source": "rounding",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color rounding (5).csv",
+      "csv_sha256": "fb4a7d3dd7c0af9bbc227ff529c9b15e978f4bd087a62d9bf9adbe32443168c4",
+      "rows": 1688,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color alpha bytes.csv",
+      "csv_sha256": "511a83e0b4eaacb891e8b4087addc8ba7db59b3c547832962397cab325b7feb7",
+      "rows": 1422,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color alpha bytes (1).csv",
+      "csv_sha256": "a901b1aff1804d9079a56f24c973c515d1201089e18f315addd11990a1852d60",
+      "rows": 1422,
+      "first": 1796189040000,
+      "last": 1796189040000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color alpha bytes (2).csv",
+      "csv_sha256": "511a83e0b4eaacb891e8b4087addc8ba7db59b3c547832962397cab325b7feb7",
+      "rows": 1422,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color alpha bytes (3).csv",
+      "csv_sha256": "3e77353f748b2fac5feddcac437c59d5237c84a928fd16aba7f0bbc69903a52c",
+      "rows": 1422,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color alpha bytes (4).csv",
+      "csv_sha256": "86c77825522c7f3662dad78a3ba68fbea97c6873bbc4ed259bb2039310fc9bee",
+      "rows": 1422,
+      "first": 1796188620000,
+      "last": 1796188620000
+    },
+    {
+      "source": "alphaBytes",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color alpha bytes (5).csv",
+      "csv_sha256": "3e77353f748b2fac5feddcac437c59d5237c84a928fd16aba7f0bbc69903a52c",
+      "rows": 1422,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "operands",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color operands.csv",
+      "csv_sha256": "995cf4e64720e664a20a8acf743960b90b7c708f2051542c117d6f7e99707f95",
+      "rows": 370,
+      "first": 1796173200000,
+      "last": 1796173200000
+    },
+    {
+      "source": "operands",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 color operands (1).csv",
+      "csv_sha256": "abbef302dda279f6fba9bbf7b5d54d75429a2338b49e188dacdfe9754f8881eb",
+      "rows": 370,
+      "first": 1796189040000,
+      "last": 1796189040000
+    },
+    {
+      "source": "operands",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 color operands (2).csv",
+      "csv_sha256": "995cf4e64720e664a20a8acf743960b90b7c708f2051542c117d6f7e99707f95",
+      "rows": 370,
+      "first": 1796173200000,
+      "last": 1796173200000
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-color-channels-20261203-logs.json.gz",
+    "sha256": "c45a3fb5d1433c910ac0cf8bae44cf9dd95612d29ae4caad48b37854c1e9d047"
+  }
+}

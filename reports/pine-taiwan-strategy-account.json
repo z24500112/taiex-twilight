@@ -1,0 +1,3131 @@
+{
+  "fixture": "pine-tv-taiwan-strategy-account-20261127.json",
+  "fixture_sha256": "1754e67381effcb20ed3e65ea040f237c7b816a2c386beebf5504ef2bc6bf63a",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "bars": 300,
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v6.pine",
+      "version": 6,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v5.pine",
+      "version": 5,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v4.pine",
+      "version": 4,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v3.pine",
+      "version": 3,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v2.pine",
+      "version": 2,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-account-v1.pine",
+      "version": 1,
+      "kind": "account",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_position_avg_price": {
+            "compared": 300,
+            "missing": 291,
+            "differences": 0,
+            "firstValid": 1793754000000
+          },
+          "S_initial_capital": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_equity": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_netprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_opentrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_closedtrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_wintrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_losstrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_eventrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4500,
+          "missing": 291,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-returns-v6.pine",
+      "version": 6,
+      "kind": "returns",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_avg_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_losing_trade": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_avg_losing_trade_percent": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_netprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 3600,
+          "missing": 1720,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_avg_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_losing_trade": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_avg_losing_trade_percent": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_netprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 3600,
+          "missing": 1720,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-returns-v5.pine",
+      "version": 5,
+      "kind": "returns",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_avg_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_losing_trade": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_avg_losing_trade_percent": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_netprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 3600,
+          "missing": 1720,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_avg_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_winning_trade_percent": {
+            "compared": 300,
+            "missing": 285,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "S_avg_losing_trade": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_avg_losing_trade_percent": {
+            "compared": 300,
+            "missing": 290,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "S_netprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_openprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossprofit_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "S_grossloss_percent": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 3600,
+          "missing": 1720,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 43,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-returns-v4.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 12 行，第 1 欄：Undeclared identifier 'strategy.avg_trade';\n第 13 行，第 1 欄：Undeclared identifier 'strategy.avg_trade_percent';\n第 14 行，第 1 欄：Undeclared identifier 'strategy.avg_winning_trade';\n第 15 行，第 1 欄：Undeclared identifier 'strategy.avg_winning_trade_percent';\n第 16 行，第 1 欄：Undeclared identifier 'strategy.avg_losing_trade';\n第 17 行，第 1 欄：Undeclared identifier 'strategy.avg_losing_trade_percent';\n第 18 行，第 1 欄：Undeclared identifier 'strategy.netprofit_percent';\n第 19 行，第 1 欄：Undeclared identifier 'strategy.openprofit_percent';\n第 20 行，第 1 欄：Undeclared identifier 'strategy.grossprofit_percent';\n第 21 行，第 1 欄：Undeclared identifier 'strategy.grossloss_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_trade'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_trade_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_trade_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_winning_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_winning_trade'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_winning_trade_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_winning_trade_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_losing_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_losing_trade'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-avg_losing_trade_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.avg_losing_trade_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-netprofit_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.netprofit_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-openprofit_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.openprofit_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-grossprofit_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.grossprofit_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v4-grossloss_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier 'strategy.grossloss_percent'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-avg_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.avg_trade`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-grossloss_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-avg_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_trade`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-avg_trade.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.avg_trade`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-grossloss_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-grossloss_percent.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v2-fields.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.avg_trade`;\n第 4 行，第 1 欄：Undeclared identifier `strategy.avg_trade_percent`;\n第 5 行，第 1 欄：Undeclared identifier `strategy.avg_winning_trade`;\n第 6 行，第 1 欄：Undeclared identifier `strategy.avg_winning_trade_percent`;\n第 7 行，第 1 欄：Undeclared identifier `strategy.avg_losing_trade`;\n第 8 行，第 1 欄：Undeclared identifier `strategy.avg_losing_trade_percent`;\n第 9 行，第 1 欄：Undeclared identifier `strategy.netprofit_percent`;\n第 10 行，第 1 欄：Undeclared identifier `strategy.openprofit_percent`;\n第 11 行，第 1 欄：Undeclared identifier `strategy.grossprofit_percent`;\n第 12 行，第 1 欄：Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v3-fields.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `strategy.avg_trade`;\n第 4 行，第 1 欄：Undeclared identifier `strategy.avg_trade_percent`;\n第 5 行，第 1 欄：Undeclared identifier `strategy.avg_winning_trade`;\n第 6 行，第 1 欄：Undeclared identifier `strategy.avg_winning_trade_percent`;\n第 7 行，第 1 欄：Undeclared identifier `strategy.avg_losing_trade`;\n第 8 行，第 1 欄：Undeclared identifier `strategy.avg_losing_trade_percent`;\n第 9 行，第 1 欄：Undeclared identifier `strategy.netprofit_percent`;\n第 10 行，第 1 欄：Undeclared identifier `strategy.openprofit_percent`;\n第 11 行，第 1 欄：Undeclared identifier `strategy.grossprofit_percent`;\n第 12 行，第 1 欄：Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-account-20261127-v1-fields.pine",
+      "timeframe": "60",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_trade`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_trade_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_winning_trade`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_winning_trade_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_losing_trade`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.avg_losing_trade_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.netprofit_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.openprofit_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.grossprofit_percent`;\n第 1 行，第 1 欄：Error: Undeclared identifier `strategy.grossloss_percent`",
+      "matched": true
+    }
+  ],
+  "totals": {
+    "native": {
+      "totals": {
+        "compared": 34200,
+        "missing": 5186,
+        "differences": 0
+      },
+      "ledger": {
+        "compared": 344,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    "independent": {
+      "totals": {
+        "compared": 34200,
+        "missing": 5186,
+        "differences": 0
+      },
+      "ledger": {
+        "compared": 344,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,2886 @@
+{
+  "TaiwanStockInfo": {
+    "fields": {
+      "industry_category": {
+        "label": "產業類別",
+        "description": "產業類別",
+        "kind": "text"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "type": {
+        "label": "交易市場",
+        "description": "交易市場",
+        "kind": "enum",
+        "values": {
+          "twse": "上市",
+          "tpex": "上櫃",
+          "emerging": "興櫃",
+          "sii": "上市",
+          "otc": "上櫃",
+          "rotc": "興櫃"
+        }
+      },
+      "date": {
+        "label": "更新日期",
+        "description": "更新日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDelisting": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockTotalReturnIndex": {
+    "fields": {
+      "price": {
+        "label": "報酬指數",
+        "description": "報酬指數",
+        "kind": "number",
+        "unit": "指數點"
+      },
+      "stock_id": {
+        "label": "指數代碼",
+        "description": "指數代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockTotalMarginPurchaseShortSale": {
+    "fields": {
+      "TodayBalance": {
+        "label": "今日餘額",
+        "description": "今日餘額",
+        "kind": "number"
+      },
+      "YesBalance": {
+        "label": "昨日餘額",
+        "description": "昨日餘額",
+        "kind": "number"
+      },
+      "buy": {
+        "label": "買進",
+        "description": "買進",
+        "kind": "number"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "name": {
+        "label": "融資融券項目",
+        "description": "融資融券項目",
+        "kind": "enum",
+        "values": {
+          "MarginPurchase": "融資股數",
+          "MarginPurchaseMoney": "融資金額",
+          "ShortSale": "融券股數"
+        }
+      },
+      "Return": {
+        "label": "償還數量／金額",
+        "description": "償還數量／金額",
+        "kind": "number"
+      },
+      "sell": {
+        "label": "賣出",
+        "description": "賣出",
+        "kind": "number"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockTotalInstitutionalInvestors": {
+    "fields": {
+      "buy": {
+        "label": "買進金額",
+        "description": "買進金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "name": {
+        "label": "法人類別",
+        "description": "外資、自營商依來源當日市場分類。上市自二〇一七年十二月十八日、上櫃自二〇一八年一月十五日起外資與外資自營商分列；更早資料沿用當時合併口徑。",
+        "kind": "enum",
+        "values": {
+          "Foreign_Investor": "外資",
+          "Foreign_Dealer_Self": "外資自營商",
+          "Investment_Trust": "投信",
+          "Dealer": "自營商（合併）",
+          "Dealer_self": "自營商自行買賣",
+          "Dealer_Hedging": "自營商避險",
+          "ForeignInvestor": "外資",
+          "InvestmentTrust": "投信",
+          "DealerSelf": "自營商自行買賣",
+          "DealerHedging": "自營商避險",
+          "total": "法人合計"
+        }
+      },
+      "sell": {
+        "label": "賣出金額",
+        "description": "賣出金額",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanTotalExchangeMarginMaintenance": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "TotalExchangeMarginMaintenance": {
+        "label": "大盤融資維持率",
+        "description": "大盤融資維持率",
+        "kind": "number",
+        "unit": "百分點"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockStatisticsOfOrderBookAndTrade": {
+    "fields": {
+      "Time": {
+        "label": "時間",
+        "description": "時間",
+        "kind": "date"
+      },
+      "TotalBuyOrder": {
+        "label": "累積委託買進筆數",
+        "description": "累積委託買進筆數",
+        "kind": "text",
+        "unit": "筆"
+      },
+      "TotalBuyVolume": {
+        "label": "累積委託買進數量",
+        "description": "累積委託買進數量",
+        "kind": "number"
+      },
+      "TotalSellOrder": {
+        "label": "累積委託賣出筆數",
+        "description": "累積委託賣出筆數",
+        "kind": "number",
+        "unit": "筆"
+      },
+      "TotalSellVolume": {
+        "label": "累積委託賣出數量",
+        "description": "累積委託賣出數量",
+        "kind": "number"
+      },
+      "TotalDealOrder": {
+        "label": "累積成交筆數",
+        "description": "累積成交筆數",
+        "kind": "number",
+        "unit": "筆"
+      },
+      "TotalDealVolume": {
+        "label": "累積成交數量",
+        "description": "累積成交數量",
+        "kind": "number"
+      },
+      "TotalDealMoney": {
+        "label": "累積成交金額",
+        "description": "累積成交金額",
+        "kind": "number"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanVariousIndicators5Seconds": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "TAIEX": {
+        "label": "加權指數",
+        "description": "加權指數",
+        "kind": "number",
+        "unit": "指數點"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockEvery5SecondsIndex": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "time": {
+        "label": "時間",
+        "description": "時間",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "產業代碼",
+        "description": "產業代碼",
+        "kind": "identifier"
+      },
+      "price": {
+        "label": "價格",
+        "description": "價格",
+        "kind": "number",
+        "unit": "指數點"
+      },
+      "kind": {
+        "label": "市場別",
+        "description": "市場別",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockPrice": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "Trading_Volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "Trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "max": {
+        "label": "最高價",
+        "description": "最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min": {
+        "label": "最低價",
+        "description": "最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "spread": {
+        "label": "漲跌價差",
+        "description": "漲跌價差",
+        "kind": "number",
+        "unit": "元"
+      },
+      "Trading_turnover": {
+        "label": "交易筆數",
+        "description": "交易筆數",
+        "kind": "number",
+        "unit": "筆"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockPriceAdj": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "Trading_Volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "Trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "max": {
+        "label": "最高價",
+        "description": "最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min": {
+        "label": "最低價",
+        "description": "最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "spread": {
+        "label": "漲跌價差",
+        "description": "漲跌價差",
+        "kind": "number",
+        "unit": "元"
+      },
+      "Trading_turnover": {
+        "label": "交易筆數",
+        "description": "交易筆數",
+        "kind": "number",
+        "unit": "筆"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockWeekPrice": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "yweek": {
+        "label": "週日期",
+        "description": "週日期",
+        "kind": "text"
+      },
+      "max": {
+        "label": "最高價",
+        "description": "最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min": {
+        "label": "最低價",
+        "description": "最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "trading_volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "trading_turnover": {
+        "label": "交易筆數",
+        "description": "交易筆數",
+        "kind": "number",
+        "unit": "筆"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "spread": {
+        "label": "漲跌價差",
+        "description": "漲跌價差",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMonthPrice": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "ymonth": {
+        "label": "月日期",
+        "description": "月日期",
+        "kind": "text"
+      },
+      "max": {
+        "label": "最高價",
+        "description": "最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min": {
+        "label": "最低價",
+        "description": "最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "trading_volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "trading_turnover": {
+        "label": "交易筆數",
+        "description": "交易筆數",
+        "kind": "number",
+        "unit": "筆"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "spread": {
+        "label": "漲跌價差",
+        "description": "漲跌價差",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockPER": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "dividend_yield": {
+        "label": "現金殖利率",
+        "description": "現金殖利率",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "PER": {
+        "label": "本益比",
+        "description": "本益比",
+        "kind": "number",
+        "unit": "倍"
+      },
+      "PBR": {
+        "label": "股價淨值比",
+        "description": "股價淨值比",
+        "kind": "number",
+        "unit": "倍"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMarketValue": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "market_value": {
+        "label": "市值",
+        "description": "市值",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMarketValueWeight": {
+    "fields": {
+      "rank": {
+        "label": "排名",
+        "description": "排名",
+        "kind": "number",
+        "unit": "名"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "weight_per": {
+        "label": "權重百分比",
+        "description": "權重百分比",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "type": {
+        "label": "交易市場",
+        "description": "交易市場",
+        "kind": "enum",
+        "values": {
+          "twse": "上市",
+          "tpex": "上櫃",
+          "emerging": "興櫃",
+          "sii": "上市",
+          "otc": "上櫃",
+          "rotc": "興櫃"
+        }
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStock10Year": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "close": {
+        "label": "股價",
+        "description": "股價",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockPriceLimit": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "reference_price": {
+        "label": "參考價",
+        "description": "參考價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "limit_up": {
+        "label": "漲停價",
+        "description": "漲停價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "limit_down": {
+        "label": "跌停價",
+        "description": "跌停價",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDayTrading": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "BuyAfterSale": {
+        "label": "可否當沖",
+        "description": "可否當沖",
+        "kind": "text"
+      },
+      "Volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "BuyAmount": {
+        "label": "買進金額",
+        "description": "買進金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "SellAmount": {
+        "label": "賣出金額",
+        "description": "賣出金額",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockAfterHoursFixedPriceTrading": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "market": {
+        "label": "交易市場",
+        "description": "交易市場",
+        "kind": "enum",
+        "values": {
+          "twse": "上市",
+          "tpex": "上櫃",
+          "emerging": "興櫃",
+          "sii": "上市",
+          "otc": "上櫃",
+          "rotc": "興櫃"
+        }
+      },
+      "price": {
+        "label": "盤後定價成交價",
+        "description": "盤後定價成交價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "張（外幣基金依交易單位）"
+      },
+      "trading_turnover": {
+        "label": "成交筆數",
+        "description": "成交筆數",
+        "kind": "number",
+        "unit": "筆"
+      },
+      "trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "unfilled_buy_volume": {
+        "label": "未成交買量",
+        "description": "未成交買量",
+        "kind": "number",
+        "unit": "張（外幣基金依交易單位）"
+      },
+      "unfilled_sell_volume": {
+        "label": "未成交賣量",
+        "description": "未成交賣量",
+        "kind": "number",
+        "unit": "張（外幣基金依交易單位）"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockInstitutionalInvestorsBuySell": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "buy": {
+        "label": "買進股數",
+        "description": "買進股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "name": {
+        "label": "法人類別",
+        "description": "外資、自營商依來源當日市場分類。上市自二〇一七年十二月十八日、上櫃自二〇一八年一月十五日起外資與外資自營商分列；更早資料沿用當時合併口徑。",
+        "kind": "enum",
+        "values": {
+          "Foreign_Investor": "外資",
+          "Foreign_Dealer_Self": "外資自營商",
+          "Investment_Trust": "投信",
+          "Dealer": "自營商（合併）",
+          "Dealer_self": "自營商自行買賣",
+          "Dealer_Hedging": "自營商避險",
+          "ForeignInvestor": "外資",
+          "InvestmentTrust": "投信",
+          "DealerSelf": "自營商自行買賣",
+          "DealerHedging": "自營商避險",
+          "total": "法人合計"
+        }
+      },
+      "sell": {
+        "label": "賣出股數",
+        "description": "賣出股數",
+        "kind": "number",
+        "unit": "股"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockShareholding": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "InternationalCode": {
+        "label": "國際股票邊碼",
+        "description": "國際股票邊碼",
+        "kind": "identifier"
+      },
+      "ForeignInvestmentRemainingShares": {
+        "label": "外資尚可投資股數",
+        "description": "外資尚可投資股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "ForeignInvestmentShares": {
+        "label": "外資持有股數",
+        "description": "外資持有股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "ForeignInvestmentRemainRatio": {
+        "label": "外資尚可投資比例",
+        "description": "外資尚可投資比例",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "ForeignInvestmentSharesRatio": {
+        "label": "外資持股比例",
+        "description": "外資持股比例",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "ForeignInvestmentUpperLimitRatio": {
+        "label": "外資投資上限",
+        "description": "外資投資上限",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "ChineseInvestmentUpperLimitRatio": {
+        "label": "陸資投資上限",
+        "description": "陸資投資上限",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "NumberOfSharesIssued": {
+        "label": "發行股數",
+        "description": "發行股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "RecentlyDeclareDate": {
+        "label": "最近一次異動申報日期",
+        "description": "最近一次異動申報日期",
+        "kind": "date"
+      },
+      "note": {
+        "label": "註",
+        "description": "註",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockBrokerDailyConcentration": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "top_k": {
+        "label": "買超／賣超分點數",
+        "description": "各取前幾大淨買超與淨賣超分點",
+        "kind": "number",
+        "unit": "家"
+      },
+      "top_buy_volume": {
+        "label": "前段買超分點淨買超股數合計",
+        "description": "前段買超分點淨買超股數合計",
+        "kind": "number",
+        "unit": "股"
+      },
+      "top_sell_volume": {
+        "label": "前段賣超分點淨賣超股數合計",
+        "description": "前段賣超分點淨賣超股數合計",
+        "kind": "number",
+        "unit": "股"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMarginPurchaseShortSale": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "MarginPurchaseBuy": {
+        "label": "融資買進",
+        "description": "融資買進",
+        "kind": "number",
+        "unit": "張"
+      },
+      "MarginPurchaseCashRepayment": {
+        "label": "融資現金償還",
+        "description": "融資現金償還",
+        "kind": "number",
+        "unit": "張"
+      },
+      "MarginPurchaseLimit": {
+        "label": "融資限額",
+        "description": "融資限額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "MarginPurchaseSell": {
+        "label": "融資賣出",
+        "description": "融資賣出",
+        "kind": "number",
+        "unit": "張"
+      },
+      "MarginPurchaseTodayBalance": {
+        "label": "融資今日餘額",
+        "description": "融資今日餘額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "MarginPurchaseYesterdayBalance": {
+        "label": "融資昨日餘額",
+        "description": "融資昨日餘額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "Note": {
+        "label": "註記",
+        "description": "註記",
+        "kind": "text"
+      },
+      "OffsetLoanAndShort": {
+        "label": "資券互抵",
+        "description": "資券互抵",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleBuy": {
+        "label": "融券買進",
+        "description": "融券買進",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleCashRepayment": {
+        "label": "融券償還",
+        "description": "融券償還",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleLimit": {
+        "label": "融券限額",
+        "description": "融券限額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleSell": {
+        "label": "融券賣出",
+        "description": "融券賣出",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleTodayBalance": {
+        "label": "融券今日餘額",
+        "description": "融券今日餘額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "ShortSaleYesterdayBalance": {
+        "label": "融券昨日餘額",
+        "description": "融券昨日餘額",
+        "kind": "number",
+        "unit": "張"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMarginMaintenance": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date",
+        "unit": ""
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier",
+        "unit": ""
+      },
+      "margin_balance": {
+        "label": "融資餘額",
+        "description": "融資餘額",
+        "kind": "number",
+        "unit": "張"
+      },
+      "margin_cost": {
+        "label": "融資成本線",
+        "description": "融資成本線",
+        "kind": "number",
+        "unit": "元"
+      },
+      "margin_ratio": {
+        "label": "計算所採用的融資成數",
+        "description": "計算所採用的融資成數",
+        "kind": "number",
+        "unit": "比例小數"
+      },
+      "margin_maintenance": {
+        "label": "融資維持率",
+        "description": "融資維持率",
+        "kind": "number",
+        "unit": "百分點"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockHoldingSharesPer": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "HoldingSharesLevel": {
+        "label": "持股級距",
+        "description": "持股級距",
+        "kind": "holding_range"
+      },
+      "people": {
+        "label": "持有人數",
+        "description": "持有人數",
+        "kind": "number",
+        "unit": "人"
+      },
+      "percent": {
+        "label": "持股比例",
+        "description": "持股比例",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "unit": {
+        "label": "持有股數",
+        "description": "持有股數",
+        "kind": "number",
+        "unit": "股"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockSecuritiesLending": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "transaction_type": {
+        "label": "借券交易類型",
+        "description": "借券交易類型",
+        "kind": "text"
+      },
+      "volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "股"
+      },
+      "fee_rate": {
+        "label": "成交費率",
+        "description": "成交費率",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "original_return_date": {
+        "label": "約定還券日期",
+        "description": "約定還券日期",
+        "kind": "date"
+      },
+      "original_lending_period": {
+        "label": "約定借券天數",
+        "description": "約定借券天數",
+        "kind": "number",
+        "unit": "天"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanDailyShortSaleBalances": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "MarginShortSalesPreviousDayBalance": {
+        "label": "融券前日餘額",
+        "description": "融券前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginShortSalesShortSales": {
+        "label": "融券賣出",
+        "description": "融券賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginShortSalesShortCovering": {
+        "label": "融券買進",
+        "description": "融券買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginShortSalesStockRedemption": {
+        "label": "融券現券",
+        "description": "融券現券",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginShortSalesCurrentDayBalance": {
+        "label": "融券今日餘額",
+        "description": "融券今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginShortSalesQuota": {
+        "label": "融券限額",
+        "description": "融券限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesPreviousDayBalance": {
+        "label": "借券賣出前日餘額",
+        "description": "借券賣出前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesShortSales": {
+        "label": "借券賣出賣出",
+        "description": "借券賣出賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesReturns": {
+        "label": "借券賣出還券",
+        "description": "借券賣出還券",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesAdjustments": {
+        "label": "借券賣出當日調整",
+        "description": "借券賣出當日調整",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesCurrentDayBalance": {
+        "label": "借券賣出當日餘額",
+        "description": "借券賣出當日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesQuota": {
+        "label": "借券賣出限額",
+        "description": "借券賣出限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SBLShortSalesShortCovering": {
+        "label": "借券賣出庫存異動",
+        "description": "借券賣出庫存異動",
+        "kind": "number",
+        "unit": "股"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockGovernmentBankBuySell": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "buy_amount": {
+        "label": "買進金額",
+        "description": "買進金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "sell_amount": {
+        "label": "賣出金額",
+        "description": "賣出金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "buy": {
+        "label": "買進股數",
+        "description": "買進股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "sell": {
+        "label": "賣出股數",
+        "description": "賣出股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "bank_name": {
+        "label": "銀行名稱",
+        "description": "銀行名稱",
+        "kind": "name"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockLoanCollateralBalance": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "market": {
+        "label": "市場別",
+        "description": "市場別",
+        "kind": "enum",
+        "values": {
+          "twse": "上市",
+          "tpex": "上櫃",
+          "emerging": "興櫃",
+          "sii": "上市",
+          "otc": "上櫃",
+          "rotc": "興櫃"
+        }
+      },
+      "MarginPreviousDayBalance": {
+        "label": "融資-前日餘額",
+        "description": "融資-前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginBuy": {
+        "label": "融資-買進",
+        "description": "融資-買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginSell": {
+        "label": "融資-賣出",
+        "description": "融資-賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginCashRedemption": {
+        "label": "融資-現償",
+        "description": "融資-現償",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginCurrentDayBalance": {
+        "label": "融資-今日餘額",
+        "description": "融資-今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "MarginNextDayQuota": {
+        "label": "融資-次一營業日限額",
+        "description": "融資-次一營業日限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanPreviousDayBalance": {
+        "label": "證券商證券業務借貸款項-前日餘額",
+        "description": "證券商證券業務借貸款項-前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanBuy": {
+        "label": "證券商證券業務借貸款項-買進",
+        "description": "證券商證券業務借貸款項-買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanSell": {
+        "label": "證券商證券業務借貸款項-賣出",
+        "description": "證券商證券業務借貸款項-賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanCashRedemption": {
+        "label": "證券商證券業務借貸款項-現償",
+        "description": "證券商證券業務借貸款項-現償",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanReplacement": {
+        "label": "證券商證券業務借貸款項-更換",
+        "description": "證券商證券業務借貸款項-更換",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanCurrentDayBalance": {
+        "label": "證券商證券業務借貸款項-今日餘額",
+        "description": "證券商證券業務借貸款項-今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFirmLoanNextDayQuota": {
+        "label": "證券商證券業務借貸款項-次一營業日限額",
+        "description": "證券商證券業務借貸款項-次一營業日限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanPreviousDayBalance": {
+        "label": "證券商不限用途款項借貸-前日餘額",
+        "description": "證券商不限用途款項借貸-前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanBuy": {
+        "label": "證券商不限用途款項借貸-買進",
+        "description": "證券商不限用途款項借貸-買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanSell": {
+        "label": "證券商不限用途款項借貸-賣出",
+        "description": "證券商不限用途款項借貸-賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanCashRedemption": {
+        "label": "證券商不限用途款項借貸-現償",
+        "description": "證券商不限用途款項借貸-現償",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanReplacement": {
+        "label": "證券商不限用途款項借貸-更換",
+        "description": "證券商不限用途款項借貸-更換",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanCurrentDayBalance": {
+        "label": "證券商不限用途款項借貸-今日餘額",
+        "description": "證券商不限用途款項借貸-今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "UnrestrictedLoanNextDayQuota": {
+        "label": "證券商不限用途款項借貸-次一營業日限額",
+        "description": "證券商不限用途款項借貸-次一營業日限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanPreviousDayBalance": {
+        "label": "證金擔保放款-前日餘額",
+        "description": "證金擔保放款-前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanBuy": {
+        "label": "證金擔保放款-買進",
+        "description": "證金擔保放款-買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanSell": {
+        "label": "證金擔保放款-賣出",
+        "description": "證金擔保放款-賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanCashRedemption": {
+        "label": "證金擔保放款-現償",
+        "description": "證金擔保放款-現償",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanReplacement": {
+        "label": "證金擔保放款-更換",
+        "description": "證金擔保放款-更換",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanCurrentDayBalance": {
+        "label": "證金擔保放款-今日餘額",
+        "description": "證金擔保放款-今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SecuritiesFinanceSecuredLoanNextDayQuota": {
+        "label": "證金擔保放款-次一營業日限額",
+        "description": "證金擔保放款-次一營業日限額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginPreviousDayBalance": {
+        "label": "證金交割融資-前日餘額",
+        "description": "證金交割融資-前日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginBuy": {
+        "label": "證金交割融資-買進",
+        "description": "證金交割融資-買進",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginSell": {
+        "label": "證金交割融資-賣出",
+        "description": "證金交割融資-賣出",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginCashRedemption": {
+        "label": "證金交割融資-現償",
+        "description": "證金交割融資-現償",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginReplacement": {
+        "label": "證金交割融資-更換",
+        "description": "證金交割融資-更換",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginCurrentDayBalance": {
+        "label": "證金交割融資-今日餘額",
+        "description": "證金交割融資-今日餘額",
+        "kind": "number",
+        "unit": "股"
+      },
+      "SettlementMarginNextDayQuota": {
+        "label": "證金交割融資-次一營業日限額",
+        "description": "證金交割融資-次一營業日限額",
+        "kind": "number",
+        "unit": "股"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanSecuritiesTraderInfo": {
+    "fields": {
+      "securities_trader_id": {
+        "label": "券商代碼",
+        "description": "券商代碼",
+        "kind": "identifier"
+      },
+      "securities_trader": {
+        "label": "券商名稱",
+        "description": "券商名稱",
+        "kind": "name"
+      },
+      "date": {
+        "label": "開業日",
+        "description": "開業日",
+        "kind": "date"
+      },
+      "address": {
+        "label": "地址",
+        "description": "地址",
+        "kind": "text"
+      },
+      "phone": {
+        "label": "電話",
+        "description": "電話",
+        "kind": "identifier"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockTradingDailyReport": {
+    "fields": {
+      "securities_trader": {
+        "label": "券商名稱",
+        "description": "券商名稱",
+        "kind": "name"
+      },
+      "price": {
+        "label": "成交價",
+        "description": "成交價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "buy": {
+        "label": "買進股數",
+        "description": "買進股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "sell": {
+        "label": "賣出股數",
+        "description": "賣出股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "securities_trader_id": {
+        "label": "券商代碼",
+        "description": "券商代碼",
+        "kind": "identifier"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockTradingDailyReportSecIdAgg": {
+    "fields": {
+      "securities_trader": {
+        "label": "券商名稱",
+        "description": "券商名稱",
+        "kind": "name"
+      },
+      "securities_trader_id": {
+        "label": "券商代碼",
+        "description": "券商代碼",
+        "kind": "identifier"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "buy_volume": {
+        "label": "買進總股數",
+        "description": "買進總股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "sell_volume": {
+        "label": "賣出總股數",
+        "description": "賣出總股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "buy_price": {
+        "label": "買進均價",
+        "description": "買進均價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "sell_price": {
+        "label": "賣出均價",
+        "description": "賣出均價",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockBlockTrade": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "trade_type": {
+        "label": "鉅額交易類型",
+        "description": "鉅額交易類型",
+        "kind": "text"
+      },
+      "price": {
+        "label": "成交價",
+        "description": "成交價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "volume": {
+        "label": "成交股數",
+        "description": "成交股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "trading_money": {
+        "label": "成交金額",
+        "description": "成交金額",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockBlockTradingDailyReport": {
+    "fields": {
+      "securities_trader": {
+        "label": "券商",
+        "description": "券商",
+        "kind": "name"
+      },
+      "price": {
+        "label": "價格",
+        "description": "價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "buy": {
+        "label": "買進股數",
+        "description": "買進股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "sell": {
+        "label": "賣出股數",
+        "description": "賣出股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "trade_type": {
+        "label": "鉅額交易類型",
+        "description": "鉅額交易類型",
+        "kind": "text"
+      },
+      "securities_trader_id": {
+        "label": "券商代號",
+        "description": "券商代號",
+        "kind": "identifier"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMonthRevenue": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "country": {
+        "label": "國家",
+        "description": "國家",
+        "kind": "enum",
+        "values": {
+          "Taiwan": "台灣",
+          "China": "中國",
+          "Hong Kong": "香港",
+          "USA": "美國",
+          "Japan": "日本"
+        }
+      },
+      "revenue": {
+        "label": "營收",
+        "description": "營收",
+        "kind": "number",
+        "unit": "元"
+      },
+      "revenue_month": {
+        "label": "營收月份",
+        "description": "營收月份",
+        "kind": "text"
+      },
+      "revenue_year": {
+        "label": "營收年份",
+        "description": "營收年份",
+        "kind": "text"
+      },
+      "create_time": {
+        "label": "建立時間",
+        "description": "建立時間",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockFinancialStatements": {
+    "fields": {
+      "date": {
+        "label": "報表期末日（非公告日）",
+        "description": "報表期末日（非公告日）",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "type": {
+        "label": "財報科目",
+        "description": "財報科目",
+        "kind": "financial",
+        "values": {
+          "BadDebts": "呆帳費用、承諾及保證責任準備提存",
+          "OtherComprehensiveIncomeAfterTaxThePeriod": "本期其他綜合損益（稅後淨額）",
+          "EquityAttributableToOwnersOfParent": "淨利（淨損）歸屬於母公司業主",
+          "NetInterestIncome": "利息淨收益",
+          "PreTaxIncome": "稅前淨利（淨損）",
+          "TAX": "所得稅（費用）利益",
+          "TotalConsolidatedProfitForThePeriod": "本期綜合損益總額",
+          "GrossProfit": "營業毛利（毛損）",
+          "NetNonInterestIncome": "利息以外淨收益",
+          "IncomeFromContinuingOperations": "繼續營業單位本期淨利（淨損）",
+          "CostOfGoodsSold": "營業成本",
+          "OperatingExpenses": "營業費用",
+          "EPS": "基本每股盈餘",
+          "IncomeAfterTaxes": "本期淨利（淨損）",
+          "OperatingIncome": "營業利益（損失）",
+          "Revenue": "營業收入",
+          "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest": "綜合損益總額歸屬於非控制權益",
+          "保險其他營業成本": "保險其他營業成本",
+          "IncomeAfterTax": "本期稅後淨利（淨損）",
+          "NoncontrollingInterests": "淨利（淨損）歸屬於非控制權益",
+          "OTHNOE": "其他收益及費損淨額",
+          "TotalNonoperatingIncomeAndExpense": "營業外收入及支出",
+          "OtherComprehensiveIncome": "其他綜合損益（淨額）"
+        }
+      },
+      "value": {
+        "label": "金額／每股盈餘",
+        "description": "金額／每股盈餘",
+        "kind": "number",
+        "unit": "元；每股盈餘為元／股"
+      },
+      "origin_name": {
+        "label": "財報原始中文科目",
+        "description": "財報原始中文科目",
+        "kind": "financial"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockBalanceSheet": {
+    "fields": {
+      "date": {
+        "label": "報表期末日（非公告日）",
+        "description": "報表期末日（非公告日）",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "type": {
+        "label": "財報科目",
+        "description": "財報科目",
+        "kind": "financial",
+        "values": {
+          "PropertyPlantAndEquipment_per": "不動產、廠房及設備",
+          "BondsPayable": "應付公司債",
+          "FinancialAssetsAtAmortizedCostNonCurrent_per": "按攤銷後成本衡量之金融資產－非流動",
+          "PropertyPlantAndEquipment": "不動產、廠房及設備",
+          "CurrentDerivativeFinancialLiabilitiesForHedging_per": "避險之金融負債－流動",
+          "CurrentLiabilities_per": "流動負債合計",
+          "NonCurrentFinancialAssetsAtFairvalueThroughProfitOrLoss_per": "透過損益按公允價值衡量之金融資產－非流動",
+          "FinancialAssetsAtAmortizedCostNonCurrent": "按攤銷後成本衡量之金融資產－非流動",
+          "Inventories": "存貨",
+          "InvestmentAccountedForUsingEquityMethod_per": "採用權益法之投資",
+          "OtherNoncurrentAssets_per": "其他非流動資產",
+          "CurrentDerivativeFinancialLiabilitiesForHedging": "避險之金融負債－流動",
+          "CurrentTaxLiabilities": "本期所得稅負債",
+          "CurrentLiabilities": "流動負債合計",
+          "CurrentFinancialAssetsAtFairvalueThroughProfitOrLoss": "透過損益按公允價值衡量之金融資產－流動",
+          "NonCurrentFinancialAssetsAtFairvalueThroughProfitOrLoss": "透過損益按公允價值衡量之金融資產－非流動",
+          "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncomeNonCurrent": "透過其他綜合損益按公允價值衡量之金融資產－非流動",
+          "FinancialAssetsAtAmortizedCost_per": "按攤銷後成本衡量之金融資產－流動",
+          "AccountsReceivableDuefromRelatedPartiesNet": "應收帳款－關係人淨額",
+          "OtherReceivablesDueFromRelatedParties_per": "其他應收款－關係人淨額",
+          "OtherCurrentAssets_per": "其他流動資產",
+          "InvestmentAccountedForUsingEquityMethod": "採用權益法之投資",
+          "IntangibleAssets": "無形資產",
+          "OtherNoncurrentAssets": "其他非流動資產",
+          "TotalAssets": "資產總額",
+          "CurrentFinancialLiabilitiesAtFairValueThroughProfitOrLoss_per": "透過損益按公允價值衡量之金融負債－流動",
+          "AccountsPayableToRelatedParties": "應付帳款－關係人",
+          "OtherPayables_per": "其他應付款",
+          "OtherCurrentLiabilities": "其他流動負債",
+          "OtherCurrentLiabilities_per": "其他流動負債",
+          "CashAndCashEquivalents": "現金及約當現金",
+          "CashAndCashEquivalents_per": "現金及約當現金",
+          "CurrentFinancialAssetsAtFairvalueThroughProfitOrLoss_per": "透過損益按公允價值衡量之金融資產－流動",
+          "DeferredTaxAssets_per": "遞延所得稅資產",
+          "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncome": "透過其他綜合損益按公允價值衡量之金融資產－流動",
+          "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncome_per": "透過其他綜合損益按公允價值衡量之金融資產－流動",
+          "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncomeNonCurrent_per": "透過其他綜合損益按公允價值衡量之金融資產－非流動",
+          "FinancialAssetsAtAmortizedCost": "按攤銷後成本衡量之金融資產－流動",
+          "AccountsReceivableNet": "應收帳款淨額",
+          "AccountsReceivableNet_per": "應收帳款淨額",
+          "AccountsReceivableDuefromRelatedPartiesNet_per": "應收帳款－關係人淨額",
+          "OtherReceivablesDueFromRelatedParties": "其他應收款－關係人淨額",
+          "Inventories_per": "存貨",
+          "OtherCurrentAssets": "其他流動資產",
+          "CurrentAssets": "流動資產合計",
+          "CurrentAssets_per": "流動資產合計",
+          "RightOfUseAsset": "使用權資產",
+          "RightOfUseAsset_per": "使用權資產",
+          "IntangibleAssets_per": "無形資產",
+          "DeferredTaxAssets": "遞延所得稅資產",
+          "NoncurrentAssets": "非流動資產合計",
+          "NoncurrentAssets_per": "非流動資產合計",
+          "TotalAssets_per": "資產總額",
+          "CurrentFinancialLiabilitiesAtFairValueThroughProfitOrLoss": "透過損益按公允價值衡量之金融負債－流動",
+          "AccountsPayable": "應付帳款",
+          "AccountsPayable_per": "應付帳款",
+          "AccountsPayableToRelatedParties_per": "應付帳款－關係人",
+          "OtherPayables": "其他應付款",
+          "CurrentTaxLiabilities_per": "本期所得稅負債",
+          "BondsPayable_per": "應付公司債"
+        }
+      },
+      "value": {
+        "label": "金額／每股盈餘",
+        "description": "金額／每股盈餘",
+        "kind": "number",
+        "unit": "元；每股盈餘為元／股"
+      },
+      "origin_name": {
+        "label": "財報原始中文科目",
+        "description": "財報原始中文科目",
+        "kind": "financial"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockCashFlowsStatement": {
+    "fields": {
+      "date": {
+        "label": "報表期末日（非公告日）",
+        "description": "報表期末日（非公告日）",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "type": {
+        "label": "財報科目",
+        "description": "財報科目",
+        "kind": "financial",
+        "values": {
+          "RedemptionOfBonds": "償還公司債",
+          "AccountsPayable": "應付帳款",
+          "NetIncomeBeforeTax": "本期稅前淨利（淨損）",
+          "CashBalancesEndOfPeriod": "期末現金及約當現金餘額",
+          "PropertyAndPlantAndEquipment": "取得不動產、廠房及設備",
+          "AmortizationExpense": "攤銷費用",
+          "CashReceivedThroughOperations": "營運產生之現金流入（流出）",
+          "OtherInvestingActivities": "其他投資活動",
+          "Depreciation": "折舊費用",
+          "CashBalancesIncrease": "本期現金及約當現金增加（減少）數",
+          "ProceedsFromLongTermDebt": "舉借長期借款",
+          "EffectOfExchangeRateChangesOnCashAndCashEquivalents": "匯率變動對現金及約當現金之影響",
+          "PayTheInterest": "支付之利息",
+          "RepaymentOfLongTermDebt": "償還長期借款",
+          "InterestExpense": "利息費用",
+          "InventoryIncrease": "存貨（增加）減少",
+          "ReceivableIncrease": "應收帳款（增加）減少",
+          "CashFlowsFromOperatingActivities": "營業活動之淨現金流入（流出）",
+          "CashProvidedByInvestingActivities": "投資活動之淨現金流入（流出）",
+          "CashFlowsProvidedFromFinancingActivities": "籌資活動之淨現金流入（流出）",
+          "TotalIncomeLossItems": "收益費損項目合計",
+          "RentalPrincipalRepayments": "租賃本金償還",
+          "DecreaseInDepositDeposit": "存出保證金減少",
+          "IncomeBeforeIncomeTaxFromContinuingOperations": "繼續營業單位稅前淨利（淨損）",
+          "CashBalancesBeginningOfPeriod": "期初現金及約當現金餘額",
+          "NetCashInflowFromOperatingActivities": "營業活動之淨現金流入",
+          "DecreaseInShortTermLoans": "短期借款減少",
+          "InterestIncome": "利息收入",
+          "HedgingFinancialLiabilities": "除列避險之金融負債"
+        }
+      },
+      "value": {
+        "label": "金額／每股盈餘",
+        "description": "金額／每股盈餘",
+        "kind": "number",
+        "unit": "元；每股盈餘為元／股"
+      },
+      "origin_name": {
+        "label": "財報原始中文科目",
+        "description": "財報原始中文科目",
+        "kind": "financial"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDividend": {
+    "fields": {
+      "date": {
+        "label": "權利分派基準日",
+        "description": "權利分派基準日",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "year": {
+        "label": "股利所屬年度",
+        "description": "股利所屬年度",
+        "kind": "text"
+      },
+      "StockEarningsDistribution": {
+        "label": "盈餘轉增資配股",
+        "description": "盈餘轉增資配股",
+        "kind": "number",
+        "unit": "元"
+      },
+      "StockStatutorySurplus": {
+        "label": "公積轉增資配股",
+        "description": "公積轉增資配股",
+        "kind": "number",
+        "unit": "元"
+      },
+      "StockExDividendTradingDate": {
+        "label": "除權交易日",
+        "description": "除權交易日",
+        "kind": "date"
+      },
+      "TotalEmployeeStockDividend": {
+        "label": "員工配股",
+        "description": "員工配股",
+        "kind": "number",
+        "unit": "股"
+      },
+      "TotalEmployeeStockDividendAmount": {
+        "label": "員工配股金額",
+        "description": "員工配股金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "RatioOfEmployeeStockDividendOfTotal": {
+        "label": "配股總股數佔盈餘配股總股數之比例",
+        "description": "配股總股數佔盈餘配股總股數之比例",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "RatioOfEmployeeStockDividend": {
+        "label": "員工紅利配股率",
+        "description": "員工紅利配股率",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "CashEarningsDistribution": {
+        "label": "盈餘配發現金股利",
+        "description": "盈餘配發現金股利",
+        "kind": "number",
+        "unit": "元"
+      },
+      "CashStatutorySurplus": {
+        "label": "公積配發現金股利",
+        "description": "公積配發現金股利",
+        "kind": "number",
+        "unit": "元"
+      },
+      "CashExDividendTradingDate": {
+        "label": "除息交易日",
+        "description": "除息交易日",
+        "kind": "date"
+      },
+      "CashDividendPaymentDate": {
+        "label": "現金股利發放日",
+        "description": "現金股利發放日",
+        "kind": "date"
+      },
+      "TotalEmployeeCashDividend": {
+        "label": "員工紅利總金額",
+        "description": "員工紅利總金額",
+        "kind": "number",
+        "unit": "元"
+      },
+      "TotalNumberOfCashCapitalIncrease": {
+        "label": "現金增資總股數",
+        "description": "現金增資總股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "CashIncreaseSubscriptionRate": {
+        "label": "現金增資認股比率",
+        "description": "現金增資認股比率",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "CashIncreaseSubscriptionpRrice": {
+        "label": "現金增資認購價",
+        "description": "現金增資認購價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "RemunerationOfDirectorsAndSupervisors": {
+        "label": "董監酬勞",
+        "description": "董監酬勞",
+        "kind": "number",
+        "unit": "元"
+      },
+      "ParticipateDistributionOfTotalShares": {
+        "label": "參加分派總股數",
+        "description": "參加分派總股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "AnnouncementDate": {
+        "label": "公告日期",
+        "description": "公告日期",
+        "kind": "date"
+      },
+      "AnnouncementTime": {
+        "label": "公告時間",
+        "description": "公告時間",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDividendResult": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "before_price": {
+        "label": "除權息前收盤價",
+        "description": "除權息前收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_price": {
+        "label": "除權息後收盤價",
+        "description": "除權息後收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "stock_and_cache_dividend": {
+        "label": "權息值",
+        "description": "權息值",
+        "kind": "number",
+        "unit": "元"
+      },
+      "stock_or_cache_dividend": {
+        "label": "除權息類別",
+        "description": "權/息",
+        "kind": "text",
+        "unit": ""
+      },
+      "max_price": {
+        "label": "漲停價格",
+        "description": "漲停價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min_price": {
+        "label": "跌停價格",
+        "description": "跌停價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open_price": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "reference_price": {
+        "label": "減除股利參考價",
+        "description": "減除股利參考價",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockCapitalReductionReferencePrice": {
+    "fields": {
+      "date": {
+        "label": "資料日期",
+        "description": "資料日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代號",
+        "description": "股票代號",
+        "kind": "identifier"
+      },
+      "ClosingPriceonTheLastTradingDay": {
+        "label": "減資前最後交易日收盤價",
+        "description": "減資前最後交易日收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "PostReductionReferencePrice": {
+        "label": "減資後參考價",
+        "description": "減資後參考價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "LimitUp": {
+        "label": "漲停價",
+        "description": "漲停價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "LimitDown": {
+        "label": "跌停價",
+        "description": "跌停價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "OpeningReferencePrice": {
+        "label": "開盤競價基準",
+        "description": "開盤競價基準",
+        "kind": "number",
+        "unit": "元"
+      },
+      "ExrightReferencePrice": {
+        "label": "除權參考價",
+        "description": "除權參考價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "ReasonforCapitalReduction": {
+        "label": "減資原因",
+        "description": "減資原因",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockSplitPrice": {
+    "fields": {
+      "date": {
+        "label": "分割日期",
+        "description": "分割日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "type": {
+        "label": "分割類型",
+        "description": "分割類型",
+        "kind": "text"
+      },
+      "before_price": {
+        "label": "分割前價格",
+        "description": "分割前價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_price": {
+        "label": "分割後價格",
+        "description": "分割後價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "max_price": {
+        "label": "分割後最高價",
+        "description": "分割後最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "min_price": {
+        "label": "分割後最低價",
+        "description": "分割後最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "open_price": {
+        "label": "分割後開盤價",
+        "description": "分割後開盤價",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockParValueChange": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "before_close": {
+        "label": "停止買賣前收盤價格",
+        "description": "停止買賣前收盤價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_ref_close": {
+        "label": "恢復買賣參考價",
+        "description": "恢復買賣參考價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_ref_max": {
+        "label": "漲停價格",
+        "description": "漲停價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_ref_min": {
+        "label": "跌停價格",
+        "description": "跌停價格",
+        "kind": "number",
+        "unit": "元"
+      },
+      "after_ref_open": {
+        "label": "開盤競價基準",
+        "description": "開盤競價基準",
+        "kind": "number",
+        "unit": "元"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockSuspended": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "暫停交易日期",
+        "description": "暫停交易日期",
+        "kind": "date"
+      },
+      "suspension_time": {
+        "label": "暫停交易時間",
+        "description": "暫停交易時間",
+        "kind": "text"
+      },
+      "resumption_date": {
+        "label": "恢復交易日期",
+        "description": "恢復交易日期",
+        "kind": "date"
+      },
+      "resumption_time": {
+        "label": "恢復交易時間",
+        "description": "恢復交易時間",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDispositionSecuritiesPeriod": {
+    "fields": {
+      "date": {
+        "label": "公布日期",
+        "description": "公布日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "disposition_cnt": {
+        "label": "累計次數",
+        "description": "累計次數",
+        "kind": "number",
+        "unit": "次"
+      },
+      "condition": {
+        "label": "處置條件",
+        "description": "處置條件",
+        "kind": "text"
+      },
+      "measure": {
+        "label": "處置內容",
+        "description": "處置內容",
+        "kind": "text"
+      },
+      "period_start": {
+        "label": "處置開始日期",
+        "description": "處置開始日期",
+        "kind": "date"
+      },
+      "period_end": {
+        "label": "處置結束日期",
+        "description": "處置結束日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDayTradingSuspension": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "停止先賣後買開始日",
+        "description": "停止先賣後買開始日",
+        "kind": "date"
+      },
+      "end_date": {
+        "label": "停止先賣後買結束日",
+        "description": "停止先賣後買結束日",
+        "kind": "date"
+      },
+      "reason": {
+        "label": "原因",
+        "description": "原因",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockMarginShortSaleSuspension": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "date": {
+        "label": "開始日期",
+        "description": "開始日期",
+        "kind": "date"
+      },
+      "end_date": {
+        "label": "結束日期",
+        "description": "結束日期",
+        "kind": "date"
+      },
+      "reason": {
+        "label": "停券原因",
+        "description": "停券原因",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockActiveETFInfo": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "指數股票型基金 代號",
+        "description": "指數股票型基金 代號",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "指數股票型基金 名稱",
+        "description": "指數股票型基金 名稱",
+        "kind": "name"
+      },
+      "category": {
+        "label": "指數股票型基金 分類",
+        "description": "指數股票型基金 分類",
+        "kind": "enum",
+        "values": {
+          "domestic": "國內型",
+          "foreign": "海外型",
+          "international": "海外型"
+        }
+      },
+      "type": {
+        "label": "市場別",
+        "description": "市場別",
+        "kind": "enum",
+        "values": {
+          "twse": "上市",
+          "tpex": "上櫃",
+          "emerging": "興櫃",
+          "sii": "上市",
+          "otc": "上櫃",
+          "rotc": "興櫃"
+        }
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockActiveETFHolding": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "指數股票型基金代號",
+        "description": "指數股票型基金代號",
+        "kind": "identifier"
+      },
+      "component_stock_id": {
+        "label": "成份標的代號",
+        "description": "成份標的代號",
+        "kind": "identifier"
+      },
+      "component_stock_name": {
+        "label": "成份標的名稱",
+        "description": "成份標的名稱",
+        "kind": "name"
+      },
+      "asset_type": {
+        "label": "資產類別",
+        "description": "資產類別",
+        "kind": "enum",
+        "values": {
+          "stock": "股票",
+          "bond": "債券",
+          "futures": "期貨",
+          "future": "期貨",
+          "option": "選擇權",
+          "cash": "現金",
+          "etf": "指數股票型基金",
+          "repo": "附買回交易",
+          "other": "其他資產"
+        }
+      },
+      "shares": {
+        "label": "股數",
+        "description": "股數",
+        "kind": "number",
+        "unit": "股；債券為面額，期貨為口數"
+      },
+      "weight": {
+        "label": "權重",
+        "description": "權重",
+        "kind": "number",
+        "unit": "百分點"
+      },
+      "market_value": {
+        "label": "市值",
+        "description": "市值",
+        "kind": "number",
+        "unit": "來源幣別元"
+      },
+      "currency": {
+        "label": "幣別",
+        "description": "幣別",
+        "kind": "enum",
+        "values": {
+          "TWD": "新台幣",
+          "NTD": "新台幣",
+          "USD": "美元",
+          "JPY": "日圓",
+          "HKD": "港幣",
+          "CNY": "人民幣",
+          "CNH": "離岸人民幣",
+          "EUR": "歐元",
+          "GBP": "英鎊",
+          "AUD": "澳幣",
+          "CHF": "瑞士法郎",
+          "SGD": "新加坡幣"
+        }
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockActiveETFHoldingChange": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "指數股票型基金代號",
+        "description": "指數股票型基金代號",
+        "kind": "identifier"
+      },
+      "component_stock_id": {
+        "label": "成份標的代號",
+        "description": "成份標的代號",
+        "kind": "identifier"
+      },
+      "component_stock_name": {
+        "label": "成份標的名稱",
+        "description": "成份標的名稱",
+        "kind": "name"
+      },
+      "buy": {
+        "label": "當日買進股數",
+        "description": "當日買進股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "sell": {
+        "label": "當日賣出股數",
+        "description": "當日賣出股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "value": {
+        "label": "數值",
+        "description": "數值",
+        "kind": "number"
+      },
+      "row": {
+        "label": "持股異動明細",
+        "description": "持股異動明細",
+        "kind": "text"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockIndustryChain": {
+    "fields": {
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "industry": {
+        "label": "所屬產業",
+        "description": "所屬產業",
+        "kind": "text"
+      },
+      "sub_industry": {
+        "label": "子類別",
+        "description": "子類別",
+        "kind": "text"
+      },
+      "date": {
+        "label": "更新日期",
+        "description": "更新日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockIndustryChainMoneyFlow": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "industry": {
+        "label": "產業鏈",
+        "description": "產業鏈",
+        "kind": "text"
+      },
+      "sub_industry": {
+        "label": "子產業；空字串代表該產業鏈總計列",
+        "description": "子產業；空字串代表該產業鏈總計列",
+        "kind": "text"
+      },
+      "stock_count": {
+        "label": "成分股數",
+        "description": "成分股數",
+        "kind": "number",
+        "unit": "檔"
+      },
+      "trading_volume": {
+        "label": "成交股數合計",
+        "description": "成交股數合計",
+        "kind": "number",
+        "unit": "股"
+      },
+      "trading_money": {
+        "label": "成交金額合計",
+        "description": "成交金額合計",
+        "kind": "number",
+        "unit": "元"
+      },
+      "trading_money_pct": {
+        "label": "佔當日全市場個股成交金額比重",
+        "description": "佔當日全市場個股成交金額比重",
+        "kind": "number",
+        "unit": "百分點"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockNews": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "description": {
+        "label": "描述",
+        "description": "描述",
+        "kind": "text"
+      },
+      "link": {
+        "label": "連結",
+        "description": "連結",
+        "kind": "link"
+      },
+      "source": {
+        "label": "來源",
+        "description": "來源",
+        "kind": "text"
+      },
+      "title": {
+        "label": "標題",
+        "description": "標題",
+        "kind": "name"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockKBar": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "minute": {
+        "label": "成交分鐘",
+        "description": "成交分鐘",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "open": {
+        "label": "開盤價",
+        "description": "開盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "high": {
+        "label": "最高價",
+        "description": "最高價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "low": {
+        "label": "最低價",
+        "description": "最低價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "close": {
+        "label": "收盤價",
+        "description": "收盤價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "張（興櫃為股）"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockPriceTick": {
+    "fields": {
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "deal_price": {
+        "label": "成交價",
+        "description": "成交價",
+        "kind": "number",
+        "unit": "元"
+      },
+      "volume": {
+        "label": "成交量",
+        "description": "成交量",
+        "kind": "number",
+        "unit": "張（興櫃為股）"
+      },
+      "Time": {
+        "label": "時間",
+        "description": "時間",
+        "kind": "date"
+      },
+      "TickType": {
+        "label": "內外盤別",
+        "description": "內外盤別",
+        "kind": "enum",
+        "values": {
+          "0": "無法判定內外盤",
+          "1": "外盤（主動買進）",
+          "2": "內盤（主動賣出）"
+        }
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  },
+  "TaiwanStockDayTradingBorrowingFeeRate": {
+    "fields": {
+      "date": {
+        "label": "公布日期",
+        "description": "公布日期",
+        "kind": "date"
+      },
+      "stock_id": {
+        "label": "股票代碼",
+        "description": "股票代碼",
+        "kind": "identifier"
+      },
+      "stock_name": {
+        "label": "股票名稱",
+        "description": "股票名稱",
+        "kind": "name"
+      },
+      "InvestorBorrowedShares": {
+        "label": "借券股數",
+        "description": "借券股數",
+        "kind": "number",
+        "unit": "股"
+      },
+      "InvestorBorrowingFeeRate": {
+        "label": "借券費率",
+        "description": "借券費率",
+        "kind": "number",
+        "unit": "百分點"
+      }
+    },
+    "reviewed_at": "2026-11-06"
+  }
+}

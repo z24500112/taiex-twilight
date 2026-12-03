@@ -1,0 +1,759 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "clock": {
+    "capture": {
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.csv.gz",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    "columns": [
+      "Plot"
+    ],
+    "end": "End",
+    "volume": "Shares"
+  },
+  "captures": [
+    {
+      "group": "outlines",
+      "version": 4,
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v4.pine",
+      "source_sha256": "e39e34b0b94c239125938eb0f6d5f5d63de657a538837a00daa4752f54f501d5",
+      "original": "TWSE_DLY_2330, 1D (353).csv",
+      "file": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v4.csv.gz",
+      "csv_sha256": "d72ce3585a60899e0a10701711cebdeac6b8933577a99d1645fde2fc0be9df80",
+      "packed_sha256": "9a2a0d1a252ec6f35880f7baf7c37e09ae2aa8d3ceef89538db16193f46fed24",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "arrowup",
+        "arrowdown",
+        "triangleup",
+        "triangledown"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "images": [
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v4-zoom.png",
+          "original": "2330_2026-11-27_06-48-06.png",
+          "original_sha256": "fe5a52cf11a6210779e92f5f31c6230808af3fd442362097fc644cfdcb3734e8",
+          "sha256": "003d190b6aa95a9b1d3b09a3370a2f6fe431ec65a4703eb98f24c9ff357621a5",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ]
+        }
+      ]
+    },
+    {
+      "group": "outlines",
+      "version": 6,
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v6.pine",
+      "source_sha256": "9b0a29f3087b6a1f6cf1ac3b3ac78813cf7940a7b7763b5db37ad25b711f7cd3",
+      "original": "TWSE_DLY_2330, 1D (352).csv",
+      "file": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v6.csv.gz",
+      "csv_sha256": "d72ce3585a60899e0a10701711cebdeac6b8933577a99d1645fde2fc0be9df80",
+      "packed_sha256": "9a2a0d1a252ec6f35880f7baf7c37e09ae2aa8d3ceef89538db16193f46fed24",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "arrowup",
+        "arrowdown",
+        "triangleup",
+        "triangledown"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "images": [
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v6-wide.png",
+          "original": "2330_2026-11-27_06-47-04.png",
+          "original_sha256": "10d2a451c0b7b9c4fb23d28574835eec2ef7c8442e8a25494f7b4e2f490c13c8",
+          "sha256": "5c858de639845e639cc8792062bf8035ad77b7e72d1c0eaa3d9894857e79782d",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v6-zoom.png",
+          "original": "2330_2026-11-27_06-47-16.png",
+          "original_sha256": "7f6896c740e781ac908fc0e3f54bd1edfff5775304bb93c30358c30d58729144",
+          "sha256": "3e3d8354c870eb6f268215d8bea86c88d6bda530cee08f60619c80aba9531a10",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ]
+        }
+      ]
+    },
+    {
+      "group": "sizes",
+      "version": 6,
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-sizes-v6.pine",
+      "source_sha256": "436f8e658b20cf8ccbce45dbd1091bdf9306be8e0a64007515defca5d1b01068",
+      "original": "TWSE_DLY_2330, 1D (354).csv",
+      "file": "pine-tv-taiwan-marker-glyphs-20261127-sizes-v6.csv.gz",
+      "csv_sha256": "a0fb8510a107e3ad3654f3c4044892147b1fbe299847d738b18c33dace503b97",
+      "packed_sha256": "b89a2f44331e0089369935a167520084af26c0f4da6f9400757e7bcfeb6bbe96",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "images": [
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-sizes-v6-wide.png",
+          "original": "2330_2026-11-27_06-50-03.png",
+          "original_sha256": "d96babe2a5075a4b7ffc01a7f6aa8ae8a22d70a6ea61be3d7f3cbbe54374a020",
+          "sha256": "7e85d940f0f70fc2be3dc61bb5f536b06c813e403ba0156158630eb3ce89a84c",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ]
+        }
+      ]
+    },
+    {
+      "group": "spacing",
+      "version": 6,
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6.pine",
+      "source_sha256": "89f951486ff3c2768e596de1f3e824ba7267e9d30c8091a05180f9bfdb50f132",
+      "original": "TWSE_DLY_2330, 1D (355).csv",
+      "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6.csv.gz",
+      "csv_sha256": "c3bb28bc6d93ae760309577086fe589c2b076788b1ca5f7f8ce271ff99ee58c2",
+      "packed_sha256": "9e904caa625a80992a5087e54c54c43e1728699a9120446f3e9cfc2fcfbabed7",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "images": [
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-wide.png",
+          "original": "2330_2026-11-27_06-50-50.png",
+          "original_sha256": "41abefc7fac294cbc6162c03994b08ba64c2cc9c0ce8f08b4344fa9d4e438769",
+          "sha256": "324927cbe3cf7c038f379b2a41afdf303436a1d520a046eb2d9c8e8de47db78e",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 4,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up auto",
+              "box": [
+                84,
+                152,
+                3,
+                3
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                161,
+                179,
+                3,
+                12
+              ]
+            },
+            {
+              "title": "up small",
+              "box": [
+                99,
+                205,
+                3,
+                24
+              ]
+            },
+            {
+              "title": "up normal",
+              "box": [
+                106,
+                229,
+                3,
+                39
+              ]
+            },
+            {
+              "title": "up large",
+              "box": [
+                44,
+                252,
+                3,
+                57
+              ]
+            },
+            {
+              "title": "up huge",
+              "box": [
+                128,
+                274,
+                3,
+                76
+              ]
+            },
+            {
+              "title": "down auto",
+              "box": [
+                235,
+                152,
+                3,
+                3
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                88,
+                179,
+                3,
+                12
+              ]
+            },
+            {
+              "title": "down small",
+              "box": [
+                26,
+                205,
+                3,
+                24
+              ]
+            },
+            {
+              "title": "down normal",
+              "box": [
+                110,
+                229,
+                3,
+                39
+              ]
+            },
+            {
+              "title": "down large",
+              "box": [
+                48,
+                252,
+                3,
+                57
+              ]
+            },
+            {
+              "title": "down huge",
+              "box": [
+                55,
+                274,
+                3,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-medium.png",
+          "original": "2330_2026-11-27_06-53-30.png",
+          "original_sha256": "5fee2fc12dfb57c34afdebec26c085b45a52a10717da17af27808a16fa42bed5",
+          "sha256": "8b1f34da73f578c1852fe425ebbbc6f98d26a9c45496787ce623e9641331bc6a",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 15,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up auto",
+              "box": [
+                272,
+                149,
+                5,
+                9
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                27,
+                179,
+                5,
+                12
+              ]
+            },
+            {
+              "title": "up small",
+              "box": [
+                364,
+                205,
+                5,
+                24
+              ]
+            },
+            {
+              "title": "up normal",
+              "box": [
+                103,
+                229,
+                5,
+                39
+              ]
+            },
+            {
+              "title": "up large",
+              "box": [
+                456,
+                252,
+                5,
+                57
+              ]
+            },
+            {
+              "title": "up huge",
+              "box": [
+                195,
+                274,
+                5,
+                76
+              ]
+            },
+            {
+              "title": "down auto",
+              "box": [
+                287,
+                149,
+                5,
+                9
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                42,
+                179,
+                5,
+                12
+              ]
+            },
+            {
+              "title": "down small",
+              "box": [
+                379,
+                205,
+                5,
+                24
+              ]
+            },
+            {
+              "title": "down normal",
+              "box": [
+                119,
+                229,
+                5,
+                39
+              ]
+            },
+            {
+              "title": "down large",
+              "box": [
+                149,
+                252,
+                5,
+                57
+              ]
+            },
+            {
+              "title": "down huge",
+              "box": [
+                502,
+                274,
+                5,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-large.png",
+          "original": "2330_2026-11-27_06-53-39.png",
+          "original_sha256": "4cd19e88eef90fe15e2bf35c7373743f6f4fa1c20a402595fa5d8ec2bacf1e32",
+          "sha256": "76c61a82030ec69cb7d975d1a1ef5271160217e47fac1b7f307f4a33a1fc25e3",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 27,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up tiny",
+              "box": [
+                38,
+                179,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up small",
+              "box": [
+                92,
+                205,
+                17,
+                24
+              ]
+            },
+            {
+              "title": "up large",
+              "box": [
+                255,
+                252,
+                17,
+                57
+              ]
+            },
+            {
+              "title": "down small",
+              "box": [
+                119,
+                205,
+                17,
+                24
+              ]
+            },
+            {
+              "title": "down large",
+              "box": [
+                282,
+                252,
+                17,
+                57
+              ]
+            },
+            {
+              "title": "down huge",
+              "box": [
+                336,
+                274,
+                17,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-large-early.png",
+          "original": "2330_2026-11-27_06-53-43.png",
+          "original_sha256": "dccaef62c845f1f8c8d67eee9fc2405981384ad2a2476583597fbc7c8a7f6303",
+          "sha256": "bdc737c0a75ec420e19aeb542103b96700bcdca77d8fed090fec4efe96f2887a",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 27,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up auto",
+              "box": [
+                199,
+                146,
+                17,
+                15
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                308,
+                179,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up small",
+              "box": [
+                362,
+                205,
+                17,
+                24
+              ]
+            },
+            {
+              "title": "up large",
+              "box": [
+                525,
+                252,
+                17,
+                57
+              ]
+            },
+            {
+              "title": "up huge",
+              "box": [
+                63,
+                274,
+                17,
+                76
+              ]
+            },
+            {
+              "title": "down auto",
+              "box": [
+                226,
+                146,
+                17,
+                15
+              ]
+            },
+            {
+              "title": "down small",
+              "box": [
+                389,
+                205,
+                17,
+                24
+              ]
+            },
+            {
+              "title": "down large",
+              "box": [
+                552,
+                252,
+                17,
+                57
+              ]
+            },
+            {
+              "title": "down huge",
+              "box": [
+                606,
+                274,
+                17,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-xl.png",
+          "original": "2330_2026-11-27_06-53-47.png",
+          "original_sha256": "b97e9bf7fa23c6329f0a4baa33c96bc9523afe3d77aa40f112bfda463c0461eb",
+          "sha256": "00f46baec38154a679f0b5931fc005f1e213ab6f1a86e05604ccc0b5e1cf32ee",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 48,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up small",
+              "box": [
+                95,
+                205,
+                25,
+                24
+              ]
+            },
+            {
+              "title": "up large",
+              "box": [
+                383,
+                252,
+                25,
+                57
+              ]
+            },
+            {
+              "title": "down small",
+              "box": [
+                143,
+                205,
+                25,
+                24
+              ]
+            },
+            {
+              "title": "down large",
+              "box": [
+                432,
+                252,
+                25,
+                57
+              ]
+            },
+            {
+              "title": "down huge",
+              "box": [
+                528,
+                274,
+                25,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-xl-early.png",
+          "original": "2330_2026-11-27_06-53-56.png",
+          "original_sha256": "d44e62b816485043789d45ca9e33fae586f8feda6a93dfcabb9db22e30e9d3ec",
+          "sha256": "0085fafd63859f55095ecda50fa9a2dab811234d8da942a9df8a11e851dbcba1",
+          "crop": [
+            0,
+            39,
+            807,
+            626
+          ],
+          "slotPixels": 48,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up auto",
+              "box": [
+                274,
+                141,
+                25,
+                25
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                467,
+                179,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up small",
+              "box": [
+                563,
+                205,
+                25,
+                24
+              ]
+            },
+            {
+              "title": "up huge",
+              "box": [
+                34,
+                274,
+                25,
+                76
+              ]
+            },
+            {
+              "title": "down auto",
+              "box": [
+                322,
+                141,
+                25,
+                25
+              ]
+            }
+          ]
+        }
+      ],
+      "repeat": {
+        "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-repeat.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (356).csv",
+        "csv_sha256": "c3bb28bc6d93ae760309577086fe589c2b076788b1ca5f7f8ce271ff99ee58c2",
+        "packed_sha256": "c7b2325cd2399517e0b5f418a37ca3d59c85608bced1f79c6a449aa5f07160d9",
+        "rows": 300
+      }
+    }
+  ]
+}

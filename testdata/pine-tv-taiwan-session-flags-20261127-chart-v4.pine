@@ -1,0 +1,7 @@
+//@version=4
+study("TW session bars 4", precision=0)
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(session.ismarket ? 1 : 0, "ismarket")
+plot(session.ispremarket ? 1 : 0, "ispremarket")
+plot(session.ispostmarket ? 1 : 0, "ispostmarket")

@@ -1,0 +1,6 @@
+//@version=1
+study("Taiwan Dollar v1", overlay=true)
+plot(close, title=currency.TWD)
+plot(currency.TWD == "TWD" ? close : -close, "TD1_double")
+plot(currency.TWD == 'TWD' ? close : -close, "TD1_single")
+plot(volume, "TD1_volume")

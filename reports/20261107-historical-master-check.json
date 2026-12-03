@@ -1,0 +1,13 @@
+{
+  "tpex_terminated_or_transferred_checked": 39,
+  "tpex_missing": [],
+  "recovered_emerging_symbols": 27,
+  "excluded_other_security_types": [
+    {
+      "symbol": "912398",
+      "name": "友佳-DR",
+      "kind": "臺灣存託憑證",
+      "reason": "目前主檔識別規則未支援六位碼臺灣存託憑證；未納入本次普通股與ETF完整率"
+    }
+  ]
+}

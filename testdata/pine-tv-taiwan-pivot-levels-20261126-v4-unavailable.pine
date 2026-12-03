@@ -1,0 +1,4 @@
+//@version=4
+study("TW Pivot check 4 unavailable")
+levels = pivot_point_levels("Woodie", dayofmonth == 12, false)
+plot(array.get(levels, 0))

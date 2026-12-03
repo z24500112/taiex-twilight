@@ -1,0 +1,153 @@
+# Research API contract
+
+All routes are under `/api/v1`, require the existing session cookie, and every
+mutation requires `X-CSRF-Token`. Strategies, versions, runs and layout preferences
+are isolated by the authenticated user. Foreign-owned identifiers return 404.
+
+* `GET /rule-fields`: `{items: Field[], defaults: Definition, engine_version}`.
+* `GET/POST /strategies`: list / create `{name, definition}` draft.
+* `PUT /strategies/{id}`: update owned draft `{name, definition}`.
+* `GET/POST /strategies/{id}/versions`: list / publish current immutable draft.
+* `POST /strategies/preview`: `{definition, symbol, date}`, returns entry/exit
+  explanation trees with nullable boolean result, observed values and reasons.
+* `POST /backtests/preflight`: `{version_id,start,end}`, returns readiness,
+  missing inputs, estimated provider requests and explicit blocking reasons.
+* `POST /backtests`: `{version_id,start,end,fill_missing}`, returns run/job IDs.
+  No result is represented as complete while required inputs are missing.
+* `GET /backtests`: owned runs, paginated. `GET /backtests/{id}`: summary.
+* `GET /backtests/{id}/{trades,equity,diagnostics,export}`: immutable results;
+  paginated JSON for rows and safe CSV for export.
+* `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
+* `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.
+
+Condition grammar is a bounded JSON tree, never executable source. Leaves have
+`op`, `left`, `right`, optional `upper`. Operands specify `field` or `value`,
+optional `period`, `lag`, `window`, and `aggregate` (sum/mean/min/max).
+Groups use `children`; consecutive/count use `window` and count threshold.
+Unknown values propagate through NOT; cross uses <= then >, or >= then <.
+
+Definitions include intraday/short/swing, market/symbol universe, entry/exit,
+ranking operand, capital, allocation, holding periods, fees and intraday times.
+Rates use decimals, prices TWD, canonical quantity shares; UI lots divide by 1000.
+Run snapshots store the definition, values and source revisions used. Current
+source revisions are not represented as vintage point-in-time database content.
+
+Errors: 400 invalid definition/date/range, 401 session absent, 403 CSRF failure,
+404 not found/not owned, 409 version or data not ready, 500 storage failure.
+Long-running operations are durable jobs, not synchronous HTTP computations.
+
+## Legacy Excel SOP compatibility
+
+`GET/POST /rules`, original signal precedence, six thresholds, old `rules` rows and
+historical `signals` remain separate from strategies/strategy_versions.
+Publishing a research strategy cannot change the legacy rule table. The frontend
+retains an independent Excel analysis page and source/version selectors.
+File upload/import routes and UI are removed; previously imported evidence remains.
+
+## Strict data gates
+
+ETF runs require dated tax classification evidence. Financial/revenue criteria
+require verified publication evidence; ingestion time is not substituted.
+Corporate action coverage must be queried; unknown conversion ratios block runs.
+Missing condition values produce incomplete results, not a successful zero-trade
+backtest. The preflight estimates download gaps; per-bar validation runs again
+against the captured inputs. A ready preflight is not a guarantee of completion.
+Tax policy source: https://www.twse.com.tw/zh/about/company/guide.html (checked 2026-11-06).
+
+## Daily screening
+
+`GET/POST /screeners`, `GET/PUT /screeners/{id}` save owned named ScreenDefinition templates.
+With `watch_only: true`, omitting `watch_group_ids` selects the full watchlist. Supply 1–50 owned group IDs to select their combined membership. The server counts each stock once and applies the remaining scope filters. An empty group has zero candidates. An empty ID list or an unavailable group returns 400. Templates retain group IDs, and queued runs keep their frozen candidate lists.
+`POST /screening-universe` accepts the same body as run creation and returns `{date,symbols}` for copying the current scope into a strategy draft.
+`POST /screening-runs` accepts a definition and either a single `date` or inclusive `start` and `end` dates. Omit dates for the latest official price day. Single-date requests retain the previous-session fallback. Ranges use sessions within the bounds through the latest price day and reject an empty interval (400). The 202 response includes `id`, `job_id`, the final effective `date`, and `total` stock/date evaluations. The universe preview uses the last effective date.
+For refinement, supply `parent_run_id` and the displayed `date` (defaults to the parent's last day). The server intersects that day's saved matches with the new scope. A date outside the parent returns 400, an unfinished or matchless day returns 409, and an inaccessible parent returns 404.
+GET the run for overall progress, requested range, frozen definition, and `days` in ascending order. Each day contains its date, total, done, matched/unmatched/unknown counts and completed_at. The legacy `counts` field describes the selected day.
+`GET /screening-runs/{id}/results` accepts date (defaults to the final effective day), status=matched/unmatched/unknown, page,
+page_size=25/50/100, sort=sort_value/symbol/close/change_rate/volume_lots/amount/paid_capital and direction=asc/desc.
+`GET /screening-runs/{id}/export?format=xlsx|csv|json` exports all pages. Supply `date` for one completed day or `scope=range` for the completed run. Whole-range files use ascending dates and the selected sorting within each date. Omitted status defaults to matched, an empty status exports all. Only the owner's results can be exported (404 if inaccessible, 409 if unfinished).
+Excel stores symbols as text and ratios as numeric percentages. CSV uses UTF-8 BOM. JSON returns `{columns,items}` with stable base keys, ordered operand descriptors for the `condition_N` columns, canonical decimal ratios, and null for missing values. Empty exports retain their column headers.
+`GET /screening-runs/{id}/results/{symbol}?date=YYYY-MM-DD` returns the selected day's stored explanation, source evidence and revisions. Omitting date selects the final day.
+One job evaluates the frozen daily universes, using stored date/symbol results to resume partial days.
+Members have read-only access to their own screening/backtest job progress. Only administrators may pause, resume or retry accessible jobs via /jobs/{id}/control; administrators cannot access another member’s research jobs. Completed runs cannot be reset.
+No provider requests are made. Unknown branches retain their reasons even if OR is true.
+Financial evidence requirements match strategy preview. ETF stock-only values are unknown.
+A run preserves its universe and per-symbol revision provenance; a later data revision
+marks results stale without rewriting them. The research engine represents stored revisions,
+not a claim of recovering the original vintage of historical source data.
+Canonical proportion values remain decimal; the shared editor displays percentage points.
+
+## Daily chip conditions (research-v2-chip-capital)
+
+The shared catalog exposes 24 fields: `foreign`, `trust`, `broker` combined with
+`_net_lots1/5/10/20` and `_capital1/5/10/20`. Lot values already divide shares by
+1,000; clients must not divide again. Ratios remain decimals (1% = 0.01). Existing
+`*_capital5` IDs are reused, `*_net` stays in shares, and `m1/m5/m10/m20` retains
+its volume denominator. Fields support the same groups, comparisons, ranking,
+lag and aggregation as the existing shared condition editor.
+
+Calculations use `daily-chip-capital-v1`, also used by the daily chart: N market
+sessions including the cutoff, historical shares effective at the cutoff, no
+skipping missing days, no inference of zero without evidence. Missing shares
+block only capital ratios. ETF capital ratios are inapplicable. Intraday signals
+inherit the previous market day's values and evidence, never same-day chips.
+
+Preview adds `field_info`. Explanation leaves add `left_info` / `right_info`;
+stored screening operands add `info`, containing cutoff, window, missing dates,
+issued shares/date when applicable, source revisions and calculation version.
+Unknown branches keep reasons even when another OR branch succeeds. Display
+rounding (three decimals for lots, two for percentages) does not round comparisons.
+
+New runs record `research-v2-chip-capital`. Incomplete `research-v1` runs retain
+the original five-day calculation and version on resume. Saved results and Excel
+SOP are unchanged. No new migration, upstream request or background recompute is
+required. Deploy API, screening-worker and backtest-worker together.
+
+## Whole-lot chip conditions (research-v6-whole-lot-chips)
+
+Add 24 separate daily fields; existing exact field IDs and saved values are unchanged:
+
+| Participant | Net lots | Capital ratio |
+| --- | --- | --- |
+| Foreign, including foreign dealers | `foreign_whole_lots{N}` | `foreign_whole_capital{N}` |
+| Investment trust | `trust_whole_lots{N}` | `trust_whole_capital{N}` |
+| Interval top-15 branches | `broker_interval_whole_lots{N}` | `broker_interval_whole_capital{N}` |
+
+`N` is 1, 5, 10 or 20 market sessions including the cutoff. Daily buy and sell
+shares are each floored to lots before subtraction and accumulation. Foreign
+dealer buys/sells are merged with foreign institutional buys/sells first.
+Broker price rows are merged by branch/day before flooring, and the interval
+is ranked afterwards. These are the same functions as the chart's `daily_lots`
+mode, not a rounding of the final exact result or a sum of daily top-15 rankings.
+Ratios divide whole-lot net shares by exact effective issued shares at cutoff;
+1% is stored as 0.01. Negative values and actual zeros remain valid.
+
+All 24 support nested AND/OR/NOT, entry, exit, comparison, lag, aggregation and
+sorting. A missing day stays unknown, missing shares block ratios only, and
+ETF capital ratios are inapplicable. Intraday uses previous-session daily
+chips. No request to these APIs triggers a new provider download.
+
+`field_info`, explanation operand evidence and saved screening operands include
+`rounding: daily_lots`, the window dates, algorithm, revisions and (for ratios)
+`issued_shares`, `shares_date`, `shares_source`. Main-branch evidence includes the
+same interval ranking as the chart. Catalog units, warmups and availability
+are authoritative. UI percentages remain percentage points; values are never
+rounded for comparison. Previous v1–v5 jobs continue using their recorded engines;
+v5 inclusive-volume behavior remains intact. No database migration is needed.
+
+## P2 Bollinger horns
+
+Quick screening uses official daily bars for `boll_bull_horn` and
+`boll_bear_horn`. The screen definition's `horn_lookback` is 60 by default
+and also accepts 120. Both use 20 closes and two population standard deviations.
+The previous bar's bandwidth ranks at or below 20% when at most one fifth of
+the preceding widths are less than or equal to it. A bull signal then requires
+a close at or above the rising upper band. A bear signal requires a close at
+or below the falling lower band. Each qualifying bar signals independently.
+The first result requires 81 or 141 valid bars. Unconfirmed gaps restart
+the window. Confirmed no-trade bars are skipped.
+
+Templates and new runs store the lookback. Opening a P2 screen result uses
+that run's lookback for the daily chart. A copied strategy carries the same
+setting. Existing strategy definitions without this setting retain the
+two-band opening rule. Runs saved as `research-v7-bollinger-horns` replay
+their original rule. New runs use `research-v8-p2-horns`.

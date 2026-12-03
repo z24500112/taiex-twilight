@@ -1,0 +1,9 @@
+//@version=4
+study("Pine v4 color after_hline_unrelated", precision=8)
+tone = color.red
+level = input(1800, "Price offset")
+plot(close + level, "Other plot")
+hline(2000, color=tone)
+plot(close, "PCR_after_hline_unrelated")
+if close > open
+    tone := color.lime

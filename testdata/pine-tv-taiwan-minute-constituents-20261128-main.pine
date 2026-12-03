@@ -1,0 +1,52 @@
+//@version=6
+indicator("TW v6 Taiwan minute reconciliation", overlay=false, calc_bars_count=300, precision=8)
+target = input.symbol("TWSE:2330", "Minute stock")
+[ts, ends, os, hs, ls, cs, vs] = request.security_lower_tf(target, "1", [time, time_close, open, high, low, close, volume], calc_bars_count=800)
+int n = array.size(ts)
+float qty = 0.0
+float turnover = 0.0
+int holes = 0
+if n > 0
+    for i = 0 to n - 1
+        int t = ts.get(i)
+        int e = ends.get(i)
+        float o = os.get(i)
+        float h = hs.get(i)
+        float l = ls.get(i)
+        float c = cs.get(i)
+        float v = vs.get(i)
+        qty += v
+        turnover += v * (h + l + c) / 3.0
+        if i > 0 and t != ends.get(i - 1)
+            holes += 1
+        log.info("TWMIN|" + str.tostring(time) + "|" + str.tostring(i) + "|" + str.tostring(t) + "|" + str.tostring(e) + "|" + str.tostring(o) + "|" + str.tostring(h) + "|" + str.tostring(l) + "|" + str.tostring(c) + "|" + str.tostring(v))
+plot(bar_index, "MR Ordinal")
+plot(time, "MR Main time")
+plot(time_close, "MR Main close time")
+plot(volume, "MR Main shares")
+plot(hl2, "MR HL2")
+plot(hlc3, "MR HLC3")
+plot(ohlc4, "MR OHLC4")
+plot(hlcc4, "MR HLCC4")
+plot(n, "MR Count")
+plot(n > 0 ? ts.first() : na, "MR First time")
+plot(n > 0 ? ends.last() : na, "MR Last close time")
+plot(os.size() > 0 ? os.first() : na, "MR First open")
+plot(hs.max(), "MR Maximum high")
+plot(ls.min(), "MR Minimum low")
+plot(cs.size() > 0 ? cs.last() : na, "MR Last close")
+plot(vs.sum(), "MR Array sum")
+plot(qty, "MR Loop sum")
+plot(qty > 0 ? turnover / qty : na, "MR Minute VWAP")
+plot(holes, "MR Gaps")
+plot(n > 0 ? volume - qty : na, "MR Chart minus minutes")
+plot(n > 0 ? ts.get(0) : na, "MR Child 0 time")
+plot(n > 0 ? vs.get(0) : na, "MR Child 0 shares")
+plot(n > 1 ? ts.get(1) : na, "MR Child 1 time")
+plot(n > 1 ? vs.get(1) : na, "MR Child 1 shares")
+plot(n > 2 ? ts.get(2) : na, "MR Child 2 time")
+plot(n > 2 ? vs.get(2) : na, "MR Child 2 shares")
+plot(n > 3 ? ts.get(3) : na, "MR Child 3 time")
+plot(n > 3 ? vs.get(3) : na, "MR Child 3 shares")
+plot(n > 4 ? ts.get(4) : na, "MR Child 4 time")
+plot(n > 4 ? vs.get(4) : na, "MR Child 4 shares")

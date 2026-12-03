@@ -1,0 +1,7 @@
+//@version=5
+indicator("TW missing period value v5", calc_bars_count=12)
+int seconds = bar_index == 2 ? int(na) : 60
+string tf = timeframe.from_seconds(seconds)
+if bar_index == 2
+    runtime.error("period=[" + tf + "], length=" + str.tostring(str.length(tf)))
+plot(volume, "Shares")

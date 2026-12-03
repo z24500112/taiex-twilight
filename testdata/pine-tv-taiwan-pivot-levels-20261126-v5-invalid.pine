@@ -1,0 +1,4 @@
+//@version=5
+indicator("TW Pivot check 5 invalid")
+levels = ta.pivot_point_levels("Unlisted", dayofmonth == 12, false)
+plot(array.get(levels, 0))

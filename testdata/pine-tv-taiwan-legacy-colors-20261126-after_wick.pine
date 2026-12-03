@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_wick", precision=8)
+tone = color.red
+plotcandle(open, high, low, close, wickcolor=tone)
+plot(close, "PCR_after_wick")
+if close > open
+    tone := color.lime

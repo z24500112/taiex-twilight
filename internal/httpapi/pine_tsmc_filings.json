@@ -1,0 +1,588 @@
+[
+  {
+    "symbol": "2330",
+    "period": "2021-09-30",
+    "filing_date": "2021-11-12",
+    "accepted_et": "2021-11-12T06:10:17-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459021056389/0001564590-21-056389-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459021056389/tsm-6k_20211112.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2021/TSMC%202021Q3%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 733961405,
+        "CashProvidedByInvestingActivities": -591022571,
+        "CashFlowsProvidedFromFinancingActivities": 54324420
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2021-12-31",
+    "filing_date": "2022-02-25",
+    "accepted_et": "2022-02-25T06:12:18-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022006898/0001564590-22-006898-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022006898/tsm-6k_20220225.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2021/TSMC%202021Q4%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 12,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1112160722,
+        "CashProvidedByInvestingActivities": -836365863,
+        "CashFlowsProvidedFromFinancingActivities": 136608438
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2022-03-31",
+    "filing_date": "2022-05-13",
+    "accepted_et": "2022-05-13T06:18:22-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022019989/0001564590-22-019989-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022019989/tsm-6k_20220513.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q1%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 3,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 372169688,
+        "CashProvidedByInvestingActivities": -288073791,
+        "CashFlowsProvidedFromFinancingActivities": -19086188
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2022-06-30",
+    "filing_date": "2022-08-12",
+    "accepted_et": "2022-08-12T06:04:07-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022029201/0001564590-22-029201-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022029201/tsm-6k_20220812.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q2%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 6,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 711019117,
+        "CashProvidedByInvestingActivities": -564005897,
+        "CashFlowsProvidedFromFinancingActivities": -5734
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2022-09-30",
+    "filing_date": "2022-11-14",
+    "accepted_et": "2022-11-14T06:05:47-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022037471/0001564590-22-037471-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022037471/tsm-6k_20221114.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q3%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1123717284,
+        "CashProvidedByInvestingActivities": -848396222,
+        "CashFlowsProvidedFromFinancingActivities": -130412487
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2022-12-31",
+    "filing_date": "2023-02-24",
+    "accepted_et": "2023-02-24T07:06:08-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000156459023002381/0001564590-23-002381-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000156459023002381/tsm-6k_20230224.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2022/TSMC%202022Q4%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 12,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1610599188,
+        "CashProvidedByInvestingActivities": -1190928235,
+        "CashFlowsProvidedFromFinancingActivities": -200244032
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2023-03-31",
+    "filing_date": "2023-05-12",
+    "accepted_et": "2023-05-12T07:31:40-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023017752/0001628280-23-017752-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023017752/tsm-fsx20230515x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q1%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 3,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 385244745,
+        "CashProvidedByInvestingActivities": -272231795,
+        "CashFlowsProvidedFromFinancingActivities": -64487030
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2023-06-30",
+    "filing_date": "2023-08-14",
+    "accepted_et": "2023-08-14T06:06:50-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023029161/0001628280-23-029161-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023029161/tsm-fsx20230814x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q2%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 6,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 552492724,
+        "CashProvidedByInvestingActivities": -531557871,
+        "CashFlowsProvidedFromFinancingActivities": -91075915
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2023-09-30",
+    "filing_date": "2023-11-14",
+    "accepted_et": "2023-11-14T06:15:28-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617923000023/0001046179-23-000023-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617923000023/tsm-fsx20231114x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q3%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 847138000,
+        "CashProvidedByInvestingActivities": -773801094,
+        "CashFlowsProvidedFromFinancingActivities": -129527119
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2023-12-31",
+    "filing_date": "2024-02-29",
+    "accepted_et": "2024-02-29T06:13:29-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000020/0001046179-24-000020-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000020/tsm-fsx20240229x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2023/TSMC%202023Q4%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 12,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1241967347,
+        "CashProvidedByInvestingActivities": -906120596,
+        "CashFlowsProvidedFromFinancingActivities": -204894252
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2024-03-31",
+    "filing_date": "2024-05-15",
+    "accepted_et": "2024-05-15T06:09:21-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000061/0001046179-24-000061-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000061/tsm-fsx20240515x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2024/TSMC%202024Q1%20Consolidatd%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 3,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 436311108,
+        "CashProvidedByInvestingActivities": -159806991,
+        "CashFlowsProvidedFromFinancingActivities": -71685617
+      }
+    },
+    "income_thousands_twd": {
+      "Revenue": 592644201,
+      "GrossProfit": 314505269,
+      "OperatingIncome": 249018306,
+      "PreTaxIncome": 266543204,
+      "ShareOfProfitsOfAssociates": 878001
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2024-06-30",
+    "filing_date": "2024-08-14",
+    "accepted_et": "2024-08-14T06:08:18-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000094/0001046179-24-000094-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000094/tsm-fsx20240814x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2024/TSMC%202024Q2%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 6,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 813979318,
+        "CashProvidedByInvestingActivities": -357414321,
+        "CashFlowsProvidedFromFinancingActivities": -161930200
+      }
+    },
+    "income_thousands_twd": {
+      "Revenue": 673510177,
+      "GrossProfit": 358124478,
+      "OperatingIncome": 286555542,
+      "PreTaxIncome": 306310575,
+      "ShareOfProfitsOfAssociates": 1152225
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2024-09-30",
+    "filing_date": "2024-11-14",
+    "accepted_et": "2024-11-14T06:02:52-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000126/0001046179-24-000126-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000126/tsm-fsx20241114x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2024/TSMC%202024Q3%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1205971785,
+        "CashProvidedByInvestingActivities": -552924242,
+        "CashFlowsProvidedFromFinancingActivities": -245568487
+      }
+    },
+    "income_thousands_twd": {
+      "Revenue": 759692143,
+      "GrossProfit": 439345666,
+      "OperatingIncome": 360766289,
+      "PreTaxIncome": 384186852,
+      "ShareOfProfitsOfAssociates": 1560733
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2024-12-31",
+    "filing_date": "2025-02-27",
+    "accepted_et": "2025-02-27T06:02:03-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000019/0001046179-25-000019-index.htm",
+    "filing": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000019/tsm-fsx20250227x6k.htm",
+    "statement": "https://investor.tsmc.com/sites/ir/financial-report/2024/TSMC%202024Q4%20Consolidated%20Financial%20Statements_E.pdf",
+    "cash_flow": {
+      "period_months": 12,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1826177068,
+        "CashProvidedByInvestingActivities": -864842769,
+        "CashFlowsProvidedFromFinancingActivities": -346300910
+      }
+    },
+    "income_thousands_twd": {
+      "Revenue": 868461178,
+      "GrossProfit": 512378151,
+      "OperatingIncome": 425712913,
+      "PreTaxIncome": 448798004,
+      "ShareOfProfitsOfAssociates": 1288408
+    },
+    "income_derivation": {
+      "basis": "full year less first nine months",
+      "prior_statement": "https://investor.tsmc.com/sites/ir/financial-report/2024/TSMC%202024Q3%20Consolidated%20Financial%20Statements_E.pdf",
+      "year_to_date": {
+        "Revenue": 2894307699,
+        "GrossProfit": 1624353564,
+        "OperatingIncome": 1322053050,
+        "PreTaxIncome": 1405838635,
+        "ShareOfProfitsOfAssociates": 4879367
+      },
+      "prior_year_to_date": {
+        "Revenue": 2025846521,
+        "GrossProfit": 1111975413,
+        "OperatingIncome": 896340137,
+        "PreTaxIncome": 957040631,
+        "ShareOfProfitsOfAssociates": 3590959
+      }
+    },
+    "balance_thousands_twd": {
+      "RetainedEarnings": 3917252023
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2025-03-31",
+    "balance_thousands_twd": {
+      "CurrentTaxLiabilities": 217332999,
+      "NoncontrollingInterests": 37461877,
+      "TotalLiabilitiesEquity": 7133287420,
+      "CapitalSurplus": 73307187,
+      "PropertyPlantAndEquipment": 3400806154,
+      "RightOfUseAssets": 41303416,
+      "RetainedEarnings": 4162277269
+    },
+    "published_at": "2025-05-13T17:40:17+08:00",
+    "mops_serial": "4",
+    "board_statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000054/tsm-boardx20250513x6k.htm",
+    "filing_date": "2025-05-15",
+    "accepted_et": "2025-05-15T06:09:20-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/0001046179-25-000059-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000059/tsmc2025q1consolidatdfinan.htm",
+    "thousands_twd": {
+      "Revenue": 839253664,
+      "GrossProfit": 493395076,
+      "OperatingIncome": 407080808,
+      "PreTaxIncome": 430895412,
+      "TotalNonoperatingIncomeAndExpense": 23814604
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 345858588,
+      "OperatingExpenses": 85186056,
+      "Revenue": 839253664,
+      "GrossProfit": 493395076,
+      "OperatingIncome": 407080808,
+      "PreTaxIncome": 430895412,
+      "ShareOfProfitsOfAssociates": 1368307
+    },
+    "cash_flow": {
+      "period_months": 3,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 625573672,
+        "CashProvidedByInvestingActivities": -290192426,
+        "CashFlowsProvidedFromFinancingActivities": -84665592
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2025-06-30",
+    "balance_thousands_twd": {
+      "CurrentTaxLiabilities": 182884380,
+      "NoncontrollingInterests": 35557875,
+      "TotalLiabilitiesEquity": 7006349549,
+      "CapitalSurplus": 73326265,
+      "PropertyPlantAndEquipment": 3386206352,
+      "RightOfUseAssets": 43857918,
+      "RetainedEarnings": 4430887293
+    },
+    "published_at": "2025-08-12T18:20:44+08:00",
+    "mops_serial": "2",
+    "board_statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000093/tsm-boardx20250812x6k.htm",
+    "filing_date": "2025-08-14",
+    "accepted_et": "2025-08-14T06:12:55-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/0001046179-25-000097-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000097/tsmc2025q2consolidatedfina.htm",
+    "thousands_twd": {
+      "Revenue": 933791869,
+      "GrossProfit": 547369238,
+      "OperatingIncome": 463423638,
+      "PreTaxIncome": 493035204,
+      "TotalNonoperatingIncomeAndExpense": 29611566
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 386422631,
+      "OperatingExpenses": 84508339,
+      "Revenue": 933791869,
+      "GrossProfit": 547369238,
+      "OperatingIncome": 463423638,
+      "PreTaxIncome": 493035204,
+      "ShareOfProfitsOfAssociates": 1220948
+    },
+    "cash_flow": {
+      "period_months": 6,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1122637757,
+        "CashProvidedByInvestingActivities": -518680733,
+        "CashFlowsProvidedFromFinancingActivities": -204366193
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2025-09-30",
+    "balance_thousands_twd": {
+      "CurrentTaxLiabilities": 116731894,
+      "NoncontrollingInterests": 37270830,
+      "TotalLiabilitiesEquity": 7354107076,
+      "CapitalSurplus": 73361113,
+      "PropertyPlantAndEquipment": 3499340761,
+      "RightOfUseAssets": 43268856,
+      "RetainedEarnings": 4753530544
+    },
+    "published_at": "2025-11-11T18:17:55+08:00",
+    "mops_serial": "5",
+    "board_statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000126/tsm-boardx20251111x6k.htm",
+    "filing_date": "2025-11-14",
+    "accepted_et": "2025-11-14T06:05:01-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/0001046179-25-000128-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/a2025q3consolidatedreport-.htm",
+    "thousands_twd": {
+      "Revenue": 989918318,
+      "GrossProfit": 588542829,
+      "OperatingIncome": 500684818,
+      "PreTaxIncome": 525369023,
+      "TotalNonoperatingIncomeAndExpense": 24684205
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 401375489,
+      "OperatingExpenses": 87764445,
+      "Revenue": 989918318,
+      "GrossProfit": 588542829,
+      "OperatingIncome": 500684818,
+      "PreTaxIncome": 525369023,
+      "ShareOfProfitsOfAssociates": 1424738
+    },
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1549466838,
+        "CashProvidedByInvestingActivities": -778433350,
+        "CashFlowsProvidedFromFinancingActivities": -332659319
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2025-12-31",
+    "filing_date": "2026-02-26",
+    "accepted_et": "2026-02-26T06:02:01-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/0001046179-26-000024-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm",
+    "balance_thousands_twd": {
+      "CapitalSurplus": 73445601,
+      "PropertyPlantAndEquipment": 3691840916,
+      "RightOfUseAssets": 43918910,
+      "RetainedEarnings": 5103501560
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 394103585,
+      "OperatingExpenses": 88190790,
+      "Revenue": 1046090421,
+      "GrossProfit": 651986836,
+      "OperatingIncome": 564902413,
+      "PreTaxIncome": 592363201,
+      "ShareOfProfitsOfAssociates": 1482601
+    },
+    "cash_flow": {
+      "period_months": 12,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 2274975625,
+        "CashProvidedByInvestingActivities": -1144393407,
+        "CashFlowsProvidedFromFinancingActivities": -440344692
+      }
+    },
+    "income_derivation": {
+      "basis": "full year less first nine months",
+      "prior_statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/a2025q3consolidatedreport-.htm",
+      "year_to_date": {
+        "CostOfGoodsSold": 1527760293,
+        "OperatingExpenses": 345649630,
+        "Revenue": 3809054272,
+        "GrossProfit": 2281293979,
+        "OperatingIncome": 1936091677,
+        "PreTaxIncome": 2041662840,
+        "ShareOfProfitsOfAssociates": 5496594
+      },
+      "prior_year_to_date": {
+        "CostOfGoodsSold": 1133656708,
+        "OperatingExpenses": 257458840,
+        "Revenue": 2762963851,
+        "GrossProfit": 1629307143,
+        "OperatingIncome": 1371189264,
+        "PreTaxIncome": 1449299639,
+        "ShareOfProfitsOfAssociates": 4013993
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2026-03-31",
+    "filing_date": "2026-05-15",
+    "accepted_et": "2026-05-15T07:54:38-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/0001046179-26-000278-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm",
+    "balance_thousands_twd": {
+      "CapitalSurplus": 73665831,
+      "PropertyPlantAndEquipment": 3954679396,
+      "RightOfUseAssets": 45965593,
+      "RetainedEarnings": 5520488484
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 382808019,
+      "OperatingExpenses": 94005657,
+      "Revenue": 1134103440,
+      "GrossProfit": 751295421,
+      "OperatingIncome": 658966142,
+      "PreTaxIncome": 687799687,
+      "ShareOfProfitsOfAssociates": 1684904
+    },
+    "cash_flow": {
+      "period_months": 3,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 698976265,
+        "CashProvidedByInvestingActivities": -356853756,
+        "CashFlowsProvidedFromFinancingActivities": -119910612
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2026-06-30",
+    "filing_date": "2026-08-14",
+    "accepted_et": "2026-08-14T06:02:33-04:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/0001046179-26-000541-index.html",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm",
+    "balance_thousands_twd": {
+      "CapitalSurplus": 72290839,
+      "PropertyPlantAndEquipment": 4302880478,
+      "RightOfUseAssets": 54895205,
+      "RetainedEarnings": 6051113099
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 410069555,
+      "OperatingExpenses": 98982083,
+      "Revenue": 1270380250,
+      "GrossProfit": 860310695,
+      "OperatingIncome": 766602651,
+      "PreTaxIncome": 862430086,
+      "ShareOfProfitsOfAssociates": 1438471
+    },
+    "cash_flow": {
+      "period_months": 6,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 1482341242,
+        "CashProvidedByInvestingActivities": -849664174,
+        "CashFlowsProvidedFromFinancingActivities": -304563833
+      }
+    }
+  },
+  {
+    "symbol": "2330",
+    "period": "2026-09-30",
+    "filing_date": "2026-11-13",
+    "accepted_et": "2026-11-13T06:02:30-05:00",
+    "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/0001046179-26-000801-index.htm",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+    "balance_thousands_twd": {
+      "CapitalSurplus": 72318974,
+      "PropertyPlantAndEquipment": 4526488375,
+      "RightOfUseAssets": 56119934,
+      "RetainedEarnings": 6633144580
+    },
+    "income_thousands_twd": {
+      "CostOfGoodsSold": 501864634,
+      "OperatingExpenses": 116436437,
+      "Revenue": 1494243284,
+      "GrossProfit": 992378650,
+      "OperatingIncome": 876445164,
+      "PreTaxIncome": 911038770,
+      "ShareOfProfitsOfAssociates": 1509635
+    },
+    "cash_flow": {
+      "period_months": 9,
+      "fiscal_year_end_month": 12,
+      "thousands_twd": {
+        "CashFlowsFromOperatingActivities": 2402116725,
+        "CashProvidedByInvestingActivities": -1116449910,
+        "CashFlowsProvidedFromFinancingActivities": -464874066
+      }
+    }
+  }
+]

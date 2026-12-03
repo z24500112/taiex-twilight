@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan For StepNa 6", calc_bars_count=3)
+int n = bar_index == 0 ? int(na) : 1
+log.info("TWFORDIAG~StepNa~" + str.tostring(bar_index))
+int result = for i = 0 to 3 by n
+    i
+log.info("TWFORDIAGVAL~" + str.tostring(bar_index) + "~" + str.tostring(result))
+plot(result, "loop")

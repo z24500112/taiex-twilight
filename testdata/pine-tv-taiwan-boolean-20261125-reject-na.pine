@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject NA")
+bool flag = close > open
+plot(na(flag) ? 1 : 0)

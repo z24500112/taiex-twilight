@@ -1,0 +1,224 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "fixture_sha256": "99db86ea560dde27c21b54b9475e4a881c42327b8c4dca415901f7da69e56ede",
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-study.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "expected": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-study.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "expected": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-study.pine",
+      "from": 2,
+      "actual": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "expected": [
+        "14.8 M",
+        "2.17 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-edges.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13",
+        "0",
+        "0.1",
+        "0",
+        "999",
+        "999.9",
+        "1 K",
+        "1 K",
+        "1 K",
+        "10 K",
+        "1 M",
+        "1 M",
+        "1 B",
+        "1 B",
+        "1 T"
+      ],
+      "expected": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13",
+        "0",
+        "0.1",
+        "0",
+        "999",
+        "999.9",
+        "1 K",
+        "1 K",
+        "1 K",
+        "10 K",
+        "1 M",
+        "1 M",
+        "1 B",
+        "1 B",
+        "1 T"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-precision.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "0.1257",
+        "−0.001"
+      ],
+      "expected": [
+        "44.45 M",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "0.1257",
+        "−0.001"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-scale.pine",
+      "from": 1,
+      "actual": [
+        "44.45 M",
+        "1.23 K",
+        "1.23 K",
+        "1.23 K",
+        "123.46 K",
+        "1.23 M",
+        "1",
+        "1.23",
+        "1.234568",
+        "999.995",
+        "1 K",
+        "987.654321",
+        "0"
+      ],
+      "expected": [
+        "14.93 M",
+        "1.23 K",
+        "1.23 K",
+        "1.23 K",
+        "123.46 K",
+        "1.23 M",
+        "1",
+        "1.23",
+        "1.234568",
+        "999.995",
+        "1 K",
+        "987.654321",
+        "0"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "expected": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-default.pine",
+      "from": 0,
+      "actual": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "expected": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-default.pine",
+      "from": 1,
+      "actual": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "expected": [
+        "15.63 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ]
+    }
+  ]
+}

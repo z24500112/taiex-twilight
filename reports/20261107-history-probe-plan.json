@@ -1,0 +1,80 @@
+[
+  {
+    "dataset": "TaiwanStockPrice",
+    "symbol": "6912",
+    "start_date": "2022-10-19",
+    "end_date": "2024-01-02"
+  },
+  {
+    "dataset": "TaiwanStockPrice",
+    "symbol": "7607",
+    "start_date": "2023-05-25",
+    "end_date": "2024-01-02"
+  },
+  {
+    "dataset": "TaiwanStockPrice",
+    "symbol": "1435",
+    "start_date": "2022-08-01",
+    "end_date": "2026-11-06"
+  },
+  {
+    "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+    "symbol": "6236",
+    "start_date": "2021-11-08",
+    "end_date": "2026-11-06"
+  },
+  {
+    "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+    "symbol": "2321",
+    "start_date": "2021-11-08",
+    "end_date": "2026-11-06"
+  },
+  {
+    "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+    "symbol": "3168",
+    "start_date": "2021-11-08",
+    "end_date": "2024-03-26"
+  },
+  {
+    "dataset": "TaiwanStockShareholding",
+    "symbol": "3168",
+    "start_date": "2021-11-08",
+    "end_date": "2024-03-26"
+  },
+  {
+    "dataset": "TaiwanStockShareholding",
+    "symbol": "2941",
+    "start_date": "2021-11-08",
+    "end_date": "2024-03-20"
+  },
+  {
+    "dataset": "TaiwanStockBrokerDailyConcentration",
+    "symbol": "00679B",
+    "start_date": "2021-11-08",
+    "end_date": "2023-06-26"
+  },
+  {
+    "dataset": "TaiwanStockBrokerDailyConcentration",
+    "symbol": "00721B",
+    "start_date": "2021-11-08",
+    "end_date": "2024-10-09"
+  },
+  {
+    "dataset": "TaiwanStockGovernmentBankBuySell",
+    "symbol": "",
+    "start_date": "2023-01-11",
+    "end_date": "2023-01-11"
+  },
+  {
+    "dataset": "TaiwanStockMarketValueWeight",
+    "symbol": "",
+    "start_date": "2026-09-09",
+    "end_date": "2026-09-09"
+  },
+  {
+    "dataset": "TaiwanStockMarketValueWeight",
+    "symbol": "",
+    "start_date": "2024-11-01",
+    "end_date": "2024-11-01"
+  }
+]

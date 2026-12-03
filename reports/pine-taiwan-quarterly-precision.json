@@ -1,0 +1,4560 @@
+{
+  "native": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.json",
+    "sha256": "1774fc920d55ad9791a31922fd0715d6667b219f587bdf6eed77a8029d6f508a"
+  },
+  "site": {
+    "file": "pine-site-taiwan-quarterly-source-20261203.json",
+    "sha256": "d8708bbeeb181fad000a759eccd06e0b4bf0f4d06c1c8df550972b9645dcf73b"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.pine",
+    "sha256": "f24c336ceeab34d757228845ca2ddd56099f3e5cf8a91b354bf433e5534fcc25",
+    "editorFNV": "41a3aca6"
+  },
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "cases": [
+    {
+      "timeframe": "1D",
+      "csv_sha256": "884a2c6a05dd2c621f0cc82524b5cc2993248eed40a5fb8116c4024c54eda190",
+      "status": "model",
+      "firstSiteHost": 1627866000000,
+      "siteRows": 163,
+      "siteLogs_sha256": "1935d514ce7f829d66583fa01b936476ae4fc4598c00891a618dbe18d1532b5a",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [
+          1632963600000,
+          1640826000000,
+          1648688400000,
+          1656550800000,
+          1664499600000,
+          1672362000000,
+          1680224400000,
+          1688086800000,
+          1695862800000,
+          1703811600000,
+          1711674000000,
+          1719536400000,
+          1727658000000,
+          1735606800000,
+          1743382800000,
+          1751245200000,
+          1759194000000,
+          1767142800000,
+          1774918800000,
+          1782781200000,
+          1790730000000
+        ],
+        "excludedHosts": [
+          {
+            "time": 1617152400000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1625014800000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 154,
+        "beforeSiteStart": [
+          "1632963600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1632963600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1632963600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1632963600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1632963600000|TWSE:2317|GROSS_PROFIT",
+          "1632963600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1632963600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED",
+          "1640826000000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1640826000000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1640826000000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1640826000000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1640826000000|TWSE:2317|GROSS_PROFIT",
+          "1640826000000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1640826000000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "missing": [],
+        "extra": [],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "TPEX:6488 DILUTED_SHARES_OUTSTANDING",
+            "date": "2022-03-31",
+            "time": 1648688400000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-31",
+            "time": 1648688400000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-31",
+            "time": 1648688400000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-31",
+            "time": 1648688400000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-31",
+            "time": 1648688400000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-31",
+            "time": 1680224400000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-31",
+            "time": 1680224400000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-30",
+            "time": 1688086800000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-30",
+            "time": 1688086800000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-29",
+            "time": 1711674000000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-29",
+            "time": 1711674000000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-28",
+            "time": 1719536400000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-28",
+            "time": 1719536400000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 BASIC_SHARES_OUTSTANDING",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "TWSE:2317 DILUTED_SHARES_OUTSTANDING",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          }
+        ]
+      }
+    },
+    {
+      "timeframe": "1W",
+      "csv_sha256": "cc7e3906d7ff029a7b923b3e2a911e72c300e9038da62afbda7f595a8a30de7b",
+      "status": "model",
+      "firstSiteHost": 1627866000000,
+      "siteRows": 163,
+      "siteLogs_sha256": "0dd7d191462952f139b7138f97dbc7803a85a0d623dafc63a0aebe872a5877e7",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [
+          1632704400000,
+          1640566800000,
+          1648429200000,
+          1656291600000,
+          1664154000000,
+          1672016400000,
+          1679878800000,
+          1687741200000,
+          1695603600000,
+          1703466000000,
+          1711328400000,
+          1719190800000,
+          1727658000000,
+          1735520400000,
+          1743382800000,
+          1751245200000,
+          1759194000000,
+          1766970000000,
+          1774832400000,
+          1782694800000,
+          1790643600000
+        ],
+        "excludedHosts": [
+          {
+            "time": 1616979600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1624842000000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 154,
+        "beforeSiteStart": [
+          "1632704400000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1632704400000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1632704400000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1632704400000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1632704400000|TWSE:2317|GROSS_PROFIT",
+          "1632704400000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1632704400000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED",
+          "1640566800000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1640566800000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1640566800000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1640566800000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1640566800000|TWSE:2317|GROSS_PROFIT",
+          "1640566800000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1640566800000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "missing": [],
+        "extra": [],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "TPEX:6488 DILUTED_SHARES_OUTSTANDING",
+            "date": "2022-03-28",
+            "time": 1648429200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-28",
+            "time": 1648429200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-28",
+            "time": 1648429200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-28",
+            "time": 1648429200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-28",
+            "time": 1648429200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-27",
+            "time": 1679878800000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-27",
+            "time": 1679878800000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-26",
+            "time": 1687741200000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-26",
+            "time": 1687741200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-25",
+            "time": 1711328400000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-25",
+            "time": 1711328400000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-24",
+            "time": 1719190800000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-24",
+            "time": 1719190800000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 BASIC_SHARES_OUTSTANDING",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "TWSE:2317 DILUTED_SHARES_OUTSTANDING",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-31",
+            "time": 1743382800000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          }
+        ]
+      }
+    },
+    {
+      "timeframe": "1M",
+      "csv_sha256": "ab97c49414eab78c2676c43f15a04b37f9a7c5aa4d181bebf3fc20a9fe879098",
+      "status": "model",
+      "firstSiteHost": 1627866000000,
+      "siteRows": 163,
+      "siteLogs_sha256": "40001d4761df6c0c8061e43a920a16c134d82d426f9310a315e3dfa8dc5ea9ce",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [
+          1630458000000,
+          1638320400000,
+          1646096400000,
+          1654045200000,
+          1661994000000,
+          1669856400000,
+          1677632400000,
+          1685581200000,
+          1693530000000,
+          1701392400000,
+          1709254800000,
+          1717376400000,
+          1725238800000,
+          1733101200000,
+          1740963600000,
+          1748826000000,
+          1756688400000,
+          1764550800000,
+          1772413200000,
+          1780275600000,
+          1788224400000
+        ],
+        "excludedHosts": [
+          {
+            "time": 1614646800000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1622509200000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 154,
+        "beforeSiteStart": [
+          "1630458000000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1630458000000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1630458000000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1630458000000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1630458000000|TWSE:2317|GROSS_PROFIT",
+          "1630458000000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1630458000000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED",
+          "1638320400000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1638320400000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1638320400000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1638320400000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1638320400000|TWSE:2317|GROSS_PROFIT",
+          "1638320400000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1638320400000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "missing": [],
+        "extra": [],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "TPEX:6488 DILUTED_SHARES_OUTSTANDING",
+            "date": "2022-03-01",
+            "time": 1646096400000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-01",
+            "time": 1646096400000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2022-03-01",
+            "time": 1646096400000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-01",
+            "time": 1646096400000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2022-03-01",
+            "time": 1646096400000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-01",
+            "time": 1677632400000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-03-01",
+            "time": 1677632400000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-01",
+            "time": 1685581200000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2023-06-01",
+            "time": 1685581200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-01",
+            "time": 1709254800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-03-01",
+            "time": 1709254800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-03",
+            "time": 1717376400000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "TWSE:2317 GROSS_PROFIT",
+            "date": "2024-06-03",
+            "time": 1717376400000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "TWSE:2317 BASIC_SHARES_OUTSTANDING",
+            "date": "2025-03-03",
+            "time": 1740963600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "TWSE:2317 DILUTED_SHARES_OUTSTANDING",
+            "date": "2025-03-03",
+            "time": 1740963600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-03",
+            "time": 1740963600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+            "date": "2025-03-03",
+            "time": 1740963600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          }
+        ]
+      }
+    },
+    {
+      "timeframe": "1",
+      "csv_sha256": "31fb7a2f5a6c62868164ac7d80e04f24245ba31413bbaedc69fe7f4776c50d4d",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "7d3d893c8af354d9e8371600dba681338386d843a1ff6a65ff1010efa9ac6876",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [
+          1795490820000
+        ],
+        "excludedHosts": [],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [
+          "1795490820000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795490820000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795490820000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795490820000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795490820000|TWSE:2317|GROSS_PROFIT",
+          "1795490820000|TPEX:6488|GROSS_PROFIT",
+          "1795490820000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795490820000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "extra": [
+          "1795491300000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795491300000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795491300000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795491300000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795491300000|TWSE:2317|GROSS_PROFIT",
+          "1795491300000|TPEX:6488|GROSS_PROFIT",
+          "1795491300000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795491300000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    },
+    {
+      "timeframe": "5",
+      "csv_sha256": "b8fab02ba9e763b1205710eb8d28e71363cc98871b047e433c99592675721be5",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "6b2cc6cc918f9cf22bf2b636965e7ee4195fa865338dcb68d57e708c2cd8def6",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [],
+        "excludedHosts": [
+          {
+            "time": 1792040700000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [],
+        "extra": [
+          "1795395600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|GROSS_PROFIT",
+          "1795395600000|TPEX:6488|GROSS_PROFIT",
+          "1795395600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795395600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    },
+    {
+      "timeframe": "10",
+      "csv_sha256": "cb5aeb505461b0dcde596a14186f0821a00e477631f7466e11e92fb48a50892c",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "be2031bbcdf123f4de49f0c043f2b77462ccb124e27e5a826a95853a7129c2e2",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [],
+        "excludedHosts": [
+          {
+            "time": 1788138600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1790740800000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [],
+        "extra": [
+          "1795395600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|GROSS_PROFIT",
+          "1795395600000|TPEX:6488|GROSS_PROFIT",
+          "1795395600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795395600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    },
+    {
+      "timeframe": "15",
+      "csv_sha256": "4e4354732af4119fce41c7a26d5cc91b46d0e4a0a182dac6c97c994fb9c422bc",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "ec9e10d5986110778d34bcab782e46a622415ae10b24f4bcbd70191f237c77cf",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [],
+        "excludedHosts": [
+          {
+            "time": 1784172600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1790740800000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [],
+        "extra": [
+          "1795395600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|GROSS_PROFIT",
+          "1795395600000|TPEX:6488|GROSS_PROFIT",
+          "1795395600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795395600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    },
+    {
+      "timeframe": "30",
+      "csv_sha256": "7fc10269f19bcc65d8695da207190075c35d5a84be3cd4f2d4d414f414a7fe62",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "56bd5eed58fee6c8252d594199ca44b9fdeb2c4d3ae8869c43718e601a6e4f8c",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [],
+        "excludedHosts": [
+          {
+            "time": 1772069400000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1774929600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1782792000000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1790740800000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [],
+        "extra": [
+          "1795395600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|GROSS_PROFIT",
+          "1795395600000|TPEX:6488|GROSS_PROFIT",
+          "1795395600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795395600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    },
+    {
+      "timeframe": "60",
+      "csv_sha256": "abd4682536066ac1d92855c3ec00ec976f9477da434399d1e901917da13d2e9c",
+      "status": "model",
+      "firstSiteHost": 1795395600000,
+      "siteRows": 17,
+      "siteLogs_sha256": "6d3a751a7aed03ef36a1e1aea7997bd99d31bfe3f57443c0a314b8ec8fd9e416",
+      "literals": {
+        "checks": 8,
+        "differences": []
+      },
+      "sources": {
+        "series": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;BASIC_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;GROSS_PROFIT_FQ",
+            "firstSiteDate": "2021-09-30",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31",
+              "2021-12-30",
+              "2021-09-30"
+            ],
+            "beforeSiteStart": [
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "firstSiteDate": "2022-03-31",
+            "matchedDates": [
+              "2026-09-30",
+              "2026-06-30",
+              "2026-03-31",
+              "2025-12-31",
+              "2025-09-30",
+              "2025-06-30",
+              "2025-03-31",
+              "2024-12-31",
+              "2024-09-30",
+              "2024-06-28",
+              "2024-03-29",
+              "2023-12-29",
+              "2023-09-28",
+              "2023-06-30",
+              "2023-03-31",
+              "2022-12-30",
+              "2022-09-30",
+              "2022-06-30",
+              "2022-03-31"
+            ],
+            "beforeSiteStart": [
+              "2021-12-30",
+              "2021-09-30",
+              "2021-06-30",
+              "2021-03-31"
+            ],
+            "missing": [],
+            "extra": []
+          }
+        ],
+        "checks": 308,
+        "differences": [
+          {
+            "symbol": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "13861508000",
+            "site": "13890219000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "14057720000",
+            "site": "14132159000"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "435237000",
+            "site": "435847000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "value",
+            "native": "99506623000.00009",
+            "site": "99506623000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-06-28",
+            "time": 1719547200000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "value",
+            "native": "83662240000.0002",
+            "site": "83662240000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2024-03-29",
+            "time": 1711684800000,
+            "field": "fractionalResidual",
+            "native": "0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "value",
+            "native": "83577184000.00009",
+            "site": "83577184000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-06-30",
+            "time": 1688097600000,
+            "field": "fractionalResidual",
+            "native": "0.000091552734375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "value",
+            "native": "88334454999.9999",
+            "site": "88334455000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2023-03-31",
+            "time": 1680235200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001068115234375",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "84765677999.9998",
+            "site": "84765678000"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "-0.0001983642578125",
+            "site": "0"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "value",
+            "native": "2.9954",
+            "site": "2.9796"
+          },
+          {
+            "symbol": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2025-03-31",
+            "time": 1743393600000,
+            "field": "fractionalResidual",
+            "native": "-0.0045999999999999",
+            "site": "-0.0204"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "value",
+            "native": "4.0112",
+            "site": "4.0056"
+          },
+          {
+            "symbol": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+            "date": "2022-03-31",
+            "time": 1648699200000,
+            "field": "fractionalResidual",
+            "native": "0.0111999999999997",
+            "site": "0.0056000000000003"
+          }
+        ]
+      },
+      "financial": {
+        "matchingHosts": [],
+        "excludedHosts": [
+          {
+            "time": 1752195600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1759204800000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1767157200000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1774929600000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1782792000000,
+            "reason": "missing site chart bar"
+          },
+          {
+            "time": 1790740800000,
+            "reason": "missing site chart bar"
+          }
+        ],
+        "matchedEvents": 0,
+        "beforeSiteStart": [],
+        "missing": [],
+        "extra": [
+          "1795395600000|TWSE:2317|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|BASIC_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TPEX:6488|DILUTED_SHARES_OUTSTANDING",
+          "1795395600000|TWSE:2317|GROSS_PROFIT",
+          "1795395600000|TPEX:6488|GROSS_PROFIT",
+          "1795395600000|TWSE:2317|EARNINGS_PER_SHARE_DILUTED",
+          "1795395600000|TPEX:6488|EARNINGS_PER_SHARE_DILUTED"
+        ],
+        "checks": 0,
+        "differences": []
+      }
+    }
+  ],
+  "runtime_sha256": "9bc455738ca167ea7d522e67ae8c5c62863d9665c47bd4c5b75961195d7789d4"
+}

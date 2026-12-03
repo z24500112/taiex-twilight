@@ -1,0 +1,394 @@
+package httpapi
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"github.com/redis/go-redis/v9"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+	"twstock/internal/analysis"
+	"twstock/internal/mailer"
+	"twstock/internal/security"
+	"twstock/internal/store"
+)
+
+type Server struct {
+	OTPNow            func() time.Time
+	MailSender        func(context.Context, mailer.Config, mailer.Message) error
+	S                 *store.Store
+	Redis             *redis.Client
+	Vault             *security.Vault
+	WebDir            string
+	PublicOrigin      string
+	AdditionalOrigins []string
+	mu                sync.Mutex
+	limits            map[string][]time.Time
+}
+type identity struct {
+	ID                        int64
+	Username, CSRF            string
+	DisplayName, Role, Status string
+	Email                     *string
+	EmailVerifiedAt           *time.Time
+	EmailVerificationRequired bool
+	OTPStatus                 string
+	OTPEnabledAt              *time.Time
+	AuthVersion               int64
+	CreatedAt                 time.Time
+}
+type ctxKey int
+
+const identityKey ctxKey = 1
+
+func (s *Server) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/health", s.health)
+	mux.HandleFunc("GET /api/v1/rule-fields", s.protect(s.ruleFields))
+	mux.HandleFunc("GET /api/v1/screeners", s.protect(s.screeners))
+	mux.HandleFunc("POST /api/v1/screeners", s.protect(s.screeners))
+	mux.HandleFunc("GET /api/v1/screeners/{id}", s.protect(s.screeners))
+	mux.HandleFunc("PUT /api/v1/screeners/{id}", s.protect(s.screeners))
+	mux.HandleFunc("POST /api/v1/screening-runs", s.protect(s.screeningRun))
+	mux.HandleFunc("POST /api/v1/screening-universe", s.protect(s.screeningRun))
+	mux.HandleFunc("GET /api/v1/screening-runs/{id}", s.protect(s.screeningResult))
+	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results", s.protect(s.screeningResult))
+	mux.HandleFunc("GET /api/v1/screening-runs/{id}/export", s.protect(s.screeningResult))
+	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results/{symbol}", s.protect(s.screeningResult))
+	mux.HandleFunc("GET /api/v1/strategies", s.protect(s.strategies))
+	mux.HandleFunc("POST /api/v1/strategies", s.protect(s.strategies))
+	mux.HandleFunc("PUT /api/v1/strategies/{id}", s.protect(s.strategies))
+	mux.HandleFunc("GET /api/v1/strategies/{id}/versions", s.protect(s.strategyVersions))
+	mux.HandleFunc("POST /api/v1/strategies/{id}/versions", s.protect(s.strategyVersions))
+	mux.HandleFunc("POST /api/v1/strategies/preview", s.protect(s.strategyPreview))
+	mux.HandleFunc("POST /api/v1/backtests/preflight", s.protect(s.backtestPreflight))
+	mux.HandleFunc("POST /api/v1/backtests", s.protect(s.backtests))
+	mux.HandleFunc("GET /api/v1/backtests", s.protect(s.backtests))
+	mux.HandleFunc("GET /api/v1/backtests/{id}", s.protect(s.backtestResult))
+	mux.HandleFunc("GET /api/v1/backtests/{id}/{section}", s.protect(s.backtestResult))
+	mux.HandleFunc("GET /api/v1/preferences/workbench", s.protect(s.workbenchPreferences))
+	mux.HandleFunc("GET /api/v1/pine-scripts", s.protect(s.listPineScripts))
+	mux.HandleFunc("POST /api/v1/pine-scripts", s.protect(s.savePineScript))
+	mux.HandleFunc("GET /api/v1/pine-scripts/{id}", s.protect(s.getPineScript))
+	mux.HandleFunc("PUT /api/v1/pine-scripts/{id}", s.protect(s.savePineScript))
+	mux.HandleFunc("DELETE /api/v1/pine-scripts/{id}", s.protect(s.deletePineScript))
+	mux.HandleFunc("GET /api/v1/pine-libraries/{author}/{name}/{version}", s.protect(s.getPineScript))
+	mux.HandleFunc("GET /api/v1/pine-data/{symbol}", s.protect(s.pineEventSeries))
+	mux.HandleFunc("POST /api/v1/admin/pine-data", s.admin(s.importPineData))
+	mux.HandleFunc("POST /api/v1/admin/pine-forecasts", s.admin(s.importPineForecast))
+	mux.HandleFunc("PUT /api/v1/preferences/workbench", s.protect(s.workbenchPreferences))
+	mux.HandleFunc("GET /api/v1/jobs/schedules", s.protect(s.jobSchedules))
+	mux.HandleFunc("GET /api/v1/auth/status", s.authStatus)
+	mux.HandleFunc("POST /api/v1/auth/setup", s.setup)
+	mux.HandleFunc("POST /api/v1/auth/login", s.login)
+	mux.HandleFunc("GET /api/v1/auth/otp/status", s.otpStatus)
+	mux.HandleFunc("POST /api/v1/auth/otp/verify", s.otpConfirm)
+	mux.HandleFunc("POST /api/v1/auth/otp/enroll/confirm", s.otpConfirm)
+	mux.HandleFunc("POST /api/v1/auth/otp/recover", s.otpRecover)
+	mux.HandleFunc("POST /api/v1/auth/otp/cancel", s.otpCancel)
+	mux.HandleFunc("POST /api/v1/auth/otp/reset", s.otpReset)
+	mux.HandleFunc("POST /api/v1/auth/otp/replace", s.protect(s.otpSecurity))
+	mux.HandleFunc("POST /api/v1/auth/otp/recovery-codes", s.protect(s.otpSecurity))
+	mux.HandleFunc("POST /api/v1/admin/users/{id}/otp-reset-link", s.admin(s.adminOTPReset))
+	mux.HandleFunc("POST /api/v1/auth/register", s.register)
+	mux.HandleFunc("GET /api/v1/auth/email/status", s.emailStatus)
+	mux.HandleFunc("POST /api/v1/auth/email/verify", s.emailVerify)
+	mux.HandleFunc("POST /api/v1/auth/email/resend", s.emailResend)
+	mux.HandleFunc("POST /api/v1/auth/email/cancel", s.emailCancel)
+	mux.HandleFunc("GET /api/v1/admin/mail-settings", s.admin(s.mailSettings))
+	mux.HandleFunc("PUT /api/v1/admin/mail-settings", s.admin(s.mailSettingsSave))
+	mux.HandleFunc("POST /api/v1/admin/mail-settings/test", s.admin(s.mailSettingsTest))
+	mux.HandleFunc("POST /api/v1/auth/reset-password", s.resetPassword)
+	mux.HandleFunc("POST /api/v1/auth/forgot-password", s.forgotPassword)
+	mux.HandleFunc("GET /api/v1/admin/users", s.admin(s.adminUsers))
+	mux.HandleFunc("PUT /api/v1/admin/users/{id}", s.admin(s.adminUserUpdate))
+	mux.HandleFunc("GET /api/v1/admin/users/{id}/audit", s.admin(s.adminUserAudit))
+	mux.HandleFunc("POST /api/v1/admin/users/{id}/reset-link", s.admin(s.adminResetLink))
+	mux.HandleFunc("GET /api/v1/auth/me", s.protect(s.me))
+	mux.HandleFunc("PUT /api/v1/auth/profile", s.protect(s.profile))
+	mux.HandleFunc("GET /api/v1/auth/email-change", s.protect(s.emailChange))
+	mux.HandleFunc("POST /api/v1/auth/email-change", s.protect(s.emailChange))
+	mux.HandleFunc("DELETE /api/v1/auth/email-change", s.protect(s.emailChange))
+	mux.HandleFunc("POST /api/v1/auth/email-change/verify", s.protect(s.emailChangeVerify))
+	mux.HandleFunc("POST /api/v1/auth/email-change/resend", s.protect(s.emailChange))
+	mux.HandleFunc("GET /api/v1/admin/mail-settings/preview", s.admin(s.mailPreview))
+
+	mux.HandleFunc("POST /api/v1/auth/logout", s.protect(s.logout))
+	mux.HandleFunc("POST /api/v1/auth/password", s.protect(s.password))
+	mux.HandleFunc("GET /api/v1/overview", s.protect(s.overview))
+	mux.HandleFunc("GET /api/v1/market-data", s.protect(s.marketCatalog))
+	mux.HandleFunc("GET /api/v1/market-data/{symbol}/history", s.protect(s.marketHistory))
+	mux.HandleFunc("GET /api/v1/market-data/{symbol}/quotes", s.protect(s.marketQuotes))
+	mux.HandleFunc("GET /api/v1/market-data/{symbol}/contracts", s.protect(s.marketContracts))
+	mux.HandleFunc("POST /api/v1/market-data/import", s.admin(s.marketImport))
+	mux.HandleFunc("GET /api/v1/instruments", s.protect(s.instruments))
+	mux.HandleFunc("GET /api/v1/instruments/{symbol}", s.protect(s.instrument))
+	mux.HandleFunc("GET /api/v1/datasets", s.protect(s.datasets))
+	mux.HandleFunc("GET /api/v1/instruments/{symbol}/datasets", s.protect(s.instrumentDatasets))
+	mux.HandleFunc("GET /api/v1/stock-data/{symbol}/{dataset}", s.protect(s.stockData))
+	mux.HandleFunc("GET /api/v1/realtime/status", s.protect(s.realtimeStatus))
+	mux.HandleFunc("GET /api/v1/realtime/quotes", s.protect(s.realtimeQuotes))
+	mux.HandleFunc("GET /api/v1/realtime/heatmap", s.protect(s.realtimeHeatmap))
+	mux.HandleFunc("GET /api/v1/pine-calendar", s.protect(s.pineCalendar))
+	mux.HandleFunc("GET /api/v1/pine-tape/{symbol}", s.protect(s.pineTape))
+	mux.HandleFunc("GET /api/v1/pine-adjustments/{symbol}", s.protect(s.pineAdjustments))
+	mux.HandleFunc("GET /api/v1/realtime/candles/{symbol}/date", s.protect(s.candleDate))
+	mux.HandleFunc("GET /api/v1/realtime/candles/{symbol}", s.protect(s.realtimeCandles))
+	mux.HandleFunc("GET /api/v1/realtime/intraday/{symbol}", s.protect(s.realtimeCandles))
+	mux.HandleFunc("POST /api/v1/realtime/interest/{symbol}", s.admin(s.realtimeInterest))
+	mux.HandleFunc("GET /api/v1/prices/{symbol}", s.protect(s.prices))
+	mux.HandleFunc("GET /api/v1/signals/{symbol}", s.protect(s.signals))
+	mux.HandleFunc("POST /api/v1/watchlists/import/preview", s.protect(s.watchImportPreview))
+	mux.HandleFunc("POST /api/v1/watchlists/import", s.protect(s.watchImport))
+	mux.HandleFunc("GET /api/v1/watchlists", s.protect(s.watchlist))
+	mux.HandleFunc("GET /api/v1/watchlist-groups", s.protect(s.watchGroups))
+	mux.HandleFunc("POST /api/v1/watchlist-groups", s.protect(s.watchGroups))
+	mux.HandleFunc("PUT /api/v1/watchlist-groups/{id}", s.protect(s.watchGroups))
+	mux.HandleFunc("DELETE /api/v1/watchlist-groups/{id}", s.protect(s.watchGroups))
+	mux.HandleFunc("PUT /api/v1/watchlist-groups/members/{symbol}", s.protect(s.watchGroupMembership))
+	mux.HandleFunc("DELETE /api/v1/watchlist-groups/members/{symbol}", s.protect(s.watchGroupMembership))
+	mux.HandleFunc("PUT /api/v1/watchlists/{symbol}", s.protect(s.watchAdd))
+	mux.HandleFunc("DELETE /api/v1/watchlists/{symbol}", s.protect(s.watchDelete))
+	mux.HandleFunc("GET /api/v1/rules", s.protect(s.rules))
+	mux.HandleFunc("POST /api/v1/rules", s.admin(s.ruleCreate))
+	mux.HandleFunc("GET /api/v1/providers", s.admin(s.providers))
+	mux.HandleFunc("PUT /api/v1/providers/finmind", s.admin(s.providerSave))
+	mux.HandleFunc("POST /api/v1/providers/finmind/test", s.admin(s.providerTest))
+	mux.HandleFunc("GET /api/v1/jobs", s.protect(s.jobs))
+	mux.HandleFunc("POST /api/v1/jobs", s.admin(s.jobCreate))
+	mux.HandleFunc("GET /api/v1/jobs/{id}", s.protect(s.jobDetail))
+	mux.HandleFunc("POST /api/v1/jobs/{id}/control", s.admin(s.jobControl))
+	mux.HandleFunc("GET /api/v1/quality/issues", s.protect(s.qualityIssues))
+	mux.HandleFunc("GET /api/v1/quality/issues/{symbol}", s.protect(s.qualityIssue))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}", s.protect(s.indicators))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/history", s.protect(s.chipHistory))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/broker/{detail}", s.protect(s.chipHistory))
+	mux.HandleFunc("POST /api/v1/instruments/{symbol}/research-interest", s.protect(s.researchInterest))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/ownership", s.protect(s.ownership))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/holders", s.protect(s.holders))
+	mux.HandleFunc("GET /api/v1/preferences/chart-indicators", s.protect(s.chartPreferences))
+	mux.HandleFunc("PUT /api/v1/preferences/chart-indicators", s.protect(s.chartPreferences))
+	mux.HandleFunc("GET /api/v1/coverage", s.protect(s.coverage))
+	mux.HandleFunc("GET /api/v1/coverage/{symbol}", s.protect(s.coverageSymbol))
+	mux.HandleFunc("/", s.static)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if v := recover(); v != nil {
+				log.Printf("request panic: %v", v)
+				fail(w, 500, "服務暫時無法處理請求")
+			}
+		}()
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+		// The Pine frame's build-generated meta policy permits only its hashed bootstrap.
+		// It has an opaque origin. Only its offline worker needs dynamic compilation.
+		if r.URL.Path == "/pine-sandbox.html" {
+			w.Header().Set("X-Frame-Options", "SAMEORIGIN")
+			w.Header().Set("Content-Security-Policy", "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+		}
+		if !s.validHost(r) {
+			// Log only the rejected authority, never cookies, credentials or request URLs.
+			log.Printf("request origin rejected: host=%q", r.Host)
+			fail(w, 403, "網站位址不符")
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			w.Header().Set("Cache-Control", "no-store")
+			if r.Method != "GET" && r.Method != "HEAD" {
+				origin := r.Header.Get("Origin")
+				if origin != "" && origin != s.origin(r) {
+					fail(w, 403, "請求來源不符")
+					return
+				}
+				if strings.HasPrefix(r.Header.Get("Sec-Fetch-Site"), "cross-site") {
+					fail(w, 403, "不允許跨站請求")
+					return
+				}
+			}
+		}
+		mux.ServeHTTP(w, r)
+	})
+}
+func (s *Server) protect(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		c, e := r.Cookie("twstock_session")
+		if e != nil {
+			fail(w, 401, "請先登入")
+			return
+		}
+		var u identity
+		e = s.S.DB.QueryRow(r.Context(), `SELECT u.id,u.username,se.csrf,u.display_name,u.email,u.email_verified_at,u.email_verification_required,u.role,u.status,u.otp_status,u.otp_enabled_at,u.auth_version,u.created_at FROM sessions se JOIN users u ON u.id=se.user_id WHERE se.token_hash=$1 AND se.expires_at>now() AND u.status='active' AND u.otp_status='enabled' AND se.otp_verified_at IS NOT NULL AND se.auth_version=u.auth_version AND (NOT u.email_verification_required OR u.email_verified_at IS NOT NULL)`, security.Hash(c.Value)).Scan(&u.ID, &u.Username, &u.CSRF, &u.DisplayName, &u.Email, &u.EmailVerifiedAt, &u.EmailVerificationRequired, &u.Role, &u.Status, &u.OTPStatus, &u.OTPEnabledAt, &u.AuthVersion, &u.CreatedAt)
+		if e != nil {
+			fail(w, 401, "登入已失效，請重新登入")
+			return
+		}
+		if r.Method != "GET" && r.Method != "HEAD" && r.Header.Get("X-CSRF-Token") != u.CSRF {
+			fail(w, 403, "CSRF 驗證失敗，請重新登入")
+			return
+		}
+		next(w, r.WithContext(context.WithValue(r.Context(), identityKey, u)))
+	}
+}
+func user(r *http.Request) identity { return r.Context().Value(identityKey).(identity) }
+func write(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(v)
+}
+func fail(w http.ResponseWriter, status int, message string) {
+	write(w, status, map[string]any{"error": message})
+}
+func decode(w http.ResponseWriter, r *http.Request, v any) bool {
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		fail(w, 415, "請使用 application/json")
+		return false
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	d := json.NewDecoder(r.Body)
+	d.DisallowUnknownFields()
+	if e := d.Decode(v); e != nil {
+		fail(w, 400, "請求格式不正確")
+		return false
+	}
+	return true
+}
+func (s *Server) dbError(w http.ResponseWriter, e error) {
+	log.Printf("database: %v", e)
+	fail(w, 500, "資料處理失敗，請稍後再試")
+}
+func (s *Server) static(w http.ResponseWriter, r *http.Request) {
+	if strings.HasPrefix(r.URL.Path, "/api/") {
+		fail(w, 404, "找不到 API")
+		return
+	}
+	if r.Method != "GET" && r.Method != "HEAD" {
+		fail(w, 405, "不支援此操作")
+		return
+	}
+	path := filepath.Join(s.WebDir, filepath.FromSlash(strings.TrimPrefix(filepath.Clean("/"+r.URL.Path), "/")))
+	info, e := os.Stat(path)
+	if e == nil && !info.IsDir() {
+		http.ServeFile(w, r, path)
+		return
+	}
+	if filepath.Ext(r.URL.Path) != "" {
+		http.NotFound(w, r)
+		return
+	}
+	http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
+}
+func (s *Server) health(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	defer cancel()
+	if e := s.S.DB.Ping(ctx); e != nil {
+		write(w, 503, map[string]any{"status": "unavailable"})
+		return
+	}
+	cache := s.Redis != nil && s.Redis.Ping(ctx).Err() == nil
+	write(w, 200, map[string]any{"status": "ok", "cache": cache})
+}
+func boundedInt(value string, def, min, max int) int {
+	n, e := strconv.Atoi(value)
+	if e != nil {
+		return def
+	}
+	if n < min {
+		return min
+	}
+	if n > max {
+		return max
+	}
+	return n
+}
+func (s *Server) limited(ctx context.Context, key string, max int, window time.Duration) bool {
+	if s.Redis != nil {
+		n, e := s.Redis.Incr(ctx, key).Result()
+		if e == nil {
+			if n == 1 {
+				s.Redis.Expire(ctx, key, window)
+			}
+			return n > int64(max)
+		}
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.limits == nil {
+		s.limits = map[string][]time.Time{}
+	}
+	now := time.Now()
+	times := s.limits[key]
+	keep := times[:0]
+	for _, t := range times {
+		if now.Sub(t) < window {
+			keep = append(keep, t)
+		}
+	}
+	s.limits[key] = append(keep, now)
+	return len(keep) >= max
+}
+func (s *Server) cached(w http.ResponseWriter, r *http.Request, key string, fn func() (any, error)) {
+	gen := "0"
+	if s.Redis != nil {
+		if v, e := s.Redis.Get(r.Context(), "query_generation").Result(); e == nil {
+			gen = v
+		}
+	}
+	key = "query:" + gen + ":" + key
+	if s.Redis != nil {
+		if b, e := s.Redis.Get(r.Context(), key).Bytes(); e == nil {
+			w.Header().Set("Content-Type", "application/json")
+			w.Write(b)
+			return
+		}
+	}
+	value, e := fn()
+	if e != nil {
+		s.dbError(w, e)
+		return
+	}
+	b, e := json.Marshal(value)
+	if e != nil {
+		s.dbError(w, e)
+		return
+	}
+	if s.Redis != nil {
+		s.Redis.Set(r.Context(), key, b, 30*time.Second)
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(b)
+}
+func id(r *http.Request) (int64, error) {
+	v, e := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if v < 1 {
+		return 0, errors.New("invalid id")
+	}
+	return v, e
+}
+func (s *Server) selection(ctx context.Context, r *http.Request) (string, string, int64) {
+	date := r.URL.Query().Get("date")
+	if !analysis.ValidDate(date) {
+		date = ""
+		s.S.DB.QueryRow(ctx, `SELECT COALESCE(GREATEST((SELECT max(date) FROM prices),(SELECT max(date) FROM imported_metrics))::text,'')`).Scan(&date)
+	}
+	profile := r.URL.Query().Get("profile")
+	if profile != "excel" {
+		profile = "finmind"
+	}
+	ruleID, _ := strconv.ParseInt(r.URL.Query().Get("rule_id"), 10, 64)
+	if ruleID < 1 {
+		s.S.DB.QueryRow(ctx, "SELECT max(id) FROM rules").Scan(&ruleID)
+	}
+	return date, profile, ruleID
+}
+func jobResult(id int64) map[string]any {
+	return map[string]any{"job_id": id, "message": fmt.Sprintf("工作 #%d 已排入佇列", id)}
+}

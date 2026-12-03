@@ -1,0 +1,2303 @@
+{
+  "fixture": "pine-tv-taiwan-assignments-20261127.json",
+  "fixture_sha256": "f228ed31b69b628c8e60bee95209995b4b7305865d7605c1a9720b1e54150dc9",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v4.pine",
+      "timeframe": "1D",
+      "version": 4,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v5.pine",
+      "timeframe": "1D",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v6.pine",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 138,
+          "down": 130,
+          "flat": 32
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 32,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 64,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v6.pine",
+      "timeframe": "60",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 144,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 14,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Add": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Subtract": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Multiply": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Divide": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Loop": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Branch": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Previous": {
+            "compared": 54,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 666,
+          "missing": 16,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v5.pine",
+      "timeframe": "60",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 144,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 14,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Add": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Subtract": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Multiply": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Divide": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Loop": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Branch": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Previous": {
+            "compared": 54,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 666,
+          "missing": 16,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-v4.pine",
+      "timeframe": "60",
+      "version": 4,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 1,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Add": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Subtract": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Multiply": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Divide": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder": {
+            "compared": 300,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Loop": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Branch": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Previous": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787882400000
+          }
+        },
+        "totals": {
+          "compared": 2999,
+          "missing": 144,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 14,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Add": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Subtract": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Multiply": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Divide": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder": {
+            "compared": 68,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Loop": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Branch": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Previous": {
+            "compared": 54,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 666,
+          "missing": 16,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v1.pine",
+      "timeframe": "60",
+      "version": 1,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "Start": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 204,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v2.pine",
+      "timeframe": "60",
+      "version": 2,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "Start": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 204,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v3.pine",
+      "timeframe": "60",
+      "version": 3,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "Start": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Quoted += -= *= /= %=": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        },
+        "totals": {
+          "compared": 204,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v4.pine",
+      "timeframe": "60",
+      "version": 4,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Positive by negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Negative by positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Zero over zero NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Nullable add": {
+            "compared": 300,
+            "missing": 106,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 106,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Positive by negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Negative by positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Zero over zero NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Nullable add": {
+            "compared": 68,
+            "missing": 19,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 19,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v5.pine",
+      "timeframe": "60",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Positive by negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Negative by positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Zero over zero NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Nullable add": {
+            "compared": 300,
+            "missing": 106,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 106,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Positive by negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Negative by positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Zero over zero NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Nullable add": {
+            "compared": 68,
+            "missing": 19,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 19,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v6.pine",
+      "timeframe": "60",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "directions": {
+          "up": 106,
+          "down": 122,
+          "flat": 72
+        },
+        "excluded": {
+          "current": 0,
+          "previous": 0,
+          "fields": {},
+          "examples": []
+        },
+        "checks": {
+          "End time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Positive by negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Negative by positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary positive": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Binary negative": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Division greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Remainder NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Zero over zero NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product NA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Product greater": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787878800000
+          },
+          "Nullable add": {
+            "compared": 300,
+            "missing": 106,
+            "differences": 0,
+            "firstValid": 1787878800000
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 106,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "directions": {
+          "up": 19,
+          "down": 41,
+          "flat": 8
+        },
+        "excluded": {
+          "current": 232,
+          "previous": 0,
+          "fields": {
+            "absent": 210,
+            "volume": 22,
+            "open": 3,
+            "close": 6
+          },
+          "examples": [
+            {
+              "time": 1787878800000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787882400000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787886000000,
+              "fields": [
+                "absent"
+              ]
+            },
+            {
+              "time": 1787889600000,
+              "fields": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "End time": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Shares": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Positive by negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Negative by positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary positive": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Binary negative": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Division greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Remainder NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Zero over zero NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product NA": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Product greater": {
+            "compared": 68,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "Nullable add": {
+            "compared": 68,
+            "missing": 19,
+            "differences": 0,
+            "firstValid": 1793671200000
+          }
+        },
+        "totals": {
+          "compared": 884,
+          "missing": 19,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-add-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x += 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x -= 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x *= 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-div-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x /= 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x %= 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|value+=high |E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-add-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '+'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '-'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '*'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-div-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '/'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '%'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：no viable alternative at input '+'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-add-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '+'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '-'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '*'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-div-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '/'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '%'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：syntax error at input '+'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-omitted.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Script could not be translated from: |B|x += 2|E|",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-nested-add-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 5 行，第 1 欄：syntax error at input '='",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-assignments-20261127-nested-sub-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 5 行，第 1 欄：syntax error at input '='",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "totals": {
+    "native": {
+      "compared": 32394,
+      "missing": 942,
+      "differences": 0
+    },
+    "independent": {
+      "compared": 14259,
+      "missing": 297,
+      "differences": 0
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,122 @@
+{
+  "from": "2026-08-29",
+  "through": "2026-11-27",
+  "session": "regular",
+  "volume_unit": "shares",
+  "endpoint": "GET /realtime/candles/{symbol}?date=2026-11-27&interval={minutes}&include_closing_auction=false",
+  "inputs": {
+    "file": "pine-site-taiwan-momentum-20261129-minutes.json.gz",
+    "sha256": "a7c12d4f5cd52558cbda421975103df3125de4eabdcfb80fb2e7a115e4b46958"
+  },
+  "response": {
+    "file": "pine-site-taiwan-momentum-20261129-api.json.gz",
+    "sha256": "de8cfe03b20988004285e690e5f7c4c11be00cc21262ad32624ef95b4c5939df",
+    "response_sha256": "1e5f3ff3da89a72aadaf5477ce2440e1d3855bc4b013e6696e4de959f763d496"
+  },
+  "symbols": {
+    "6488": {
+      "official": {
+        "rows": 4681,
+        "days": 19,
+        "from": "2026-11-03",
+        "to": "2026-11-27"
+      },
+      "sampled": {
+        "rows": 0,
+        "days": 0,
+        "from": null,
+        "to": null
+      },
+      "intervals": {
+        "1": {
+          "rows": 4662,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:24:00+08:00",
+          "confirmed": 4662
+        },
+        "5": {
+          "rows": 985,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 859
+        },
+        "10": {
+          "rows": 508,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 420
+        },
+        "15": {
+          "rows": 342,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:15:00+08:00",
+          "confirmed": 271
+        },
+        "30": {
+          "rows": 171,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 124
+        },
+        "60": {
+          "rows": 95,
+          "first": "2026-11-03T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 63
+        }
+      }
+    },
+    "0050": {
+      "official": {
+        "rows": 266,
+        "days": 1,
+        "from": "2026-11-04",
+        "to": "2026-11-04"
+      },
+      "sampled": {
+        "rows": 4480,
+        "days": 17,
+        "from": "2026-11-05",
+        "to": "2026-11-27"
+      },
+      "intervals": {
+        "1": {
+          "rows": 4649,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:24:00+08:00",
+          "confirmed": 4620
+        },
+        "5": {
+          "rows": 935,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 903
+        },
+        "10": {
+          "rows": 478,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:20:00+08:00",
+          "confirmed": 443
+        },
+        "15": {
+          "rows": 320,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:15:00+08:00",
+          "confirmed": 285
+        },
+        "30": {
+          "rows": 160,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 127
+        },
+        "60": {
+          "rows": 89,
+          "first": "2026-11-04T09:00:00+08:00",
+          "last": "2026-11-27T13:00:00+08:00",
+          "confirmed": 61
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,324 @@
+package httpapi
+
+import (
+	"bufio"
+	"encoding/csv"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"iter"
+	"net/http"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/xuri/excelize/v2"
+	"twstock/internal/research"
+)
+
+type screeningColumn struct {
+	Key     string            `json:"key"`
+	Label   string            `json:"label"`
+	Unit    string            `json:"unit,omitempty"`
+	Operand *research.Operand `json:"operand,omitempty"`
+}
+
+type screeningTable struct {
+	Columns []screeningColumn `json:"columns"`
+	Items   []map[string]any  `json:"items"`
+}
+
+func screeningColumns(d research.ScreenDefinition) []screeningColumn {
+	cols := []screeningColumn{
+		{Key: "symbol", Label: "股票代號"}, {Key: "name", Label: "股票名稱"}, {Key: "market", Label: "市場"},
+		{Key: "date", Label: "分析日期"}, {Key: "status", Label: "符合狀態"},
+		{Key: "close", Label: "收盤價（元）"}, {Key: "change_rate", Label: "漲跌幅（%）", Unit: "小數比例"},
+		{Key: "volume_lots", Label: "成交張數（張）"}, {Key: "amount", Label: "成交金額（元）"}, {Key: "paid_capital", Label: "股本（元）"},
+	}
+	for i, o := range d.ResultOperands() {
+		field, _ := research.FieldByID(o.Field)
+		label := field.Name
+		if label == "" {
+			label = o.Field
+		}
+		if o.Period > 0 {
+			label += fmt.Sprintf("（%d 期）", o.Period)
+		}
+		if o.Lag > 0 {
+			label = fmt.Sprintf("前 %d 期 %s", o.Lag, label)
+		}
+		if o.Aggregate != "" {
+			op := map[string]string{"sum": "合計", "mean": "平均", "min": "最低", "max": "最高"}[o.Aggregate]
+			label = fmt.Sprintf("最近 %d 根%s %s", o.Window, op, label)
+		}
+		if field.DisplayUnit != "" {
+			label += "（" + field.DisplayUnit + "）"
+		}
+		cols = append(cols, screeningColumn{fmt.Sprintf("condition_%d", i+1), "條件數值 · " + label, field.Unit, &o})
+	}
+	return append(cols, screeningColumn{Key: "missing", Label: "缺漏原因"})
+}
+
+func (s *Server) exportScreening(w http.ResponseWriter, r *http.Request, run map[string]any, status, filterAndOrder string, date any, filenameDate string) {
+	format := r.URL.Query().Get("format")
+	mime := map[string]string{"csv": "text/csv; charset=utf-8", "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "json": "application/json; charset=utf-8"}[format]
+	if mime == "" {
+		fail(w, 400, "請選擇 Excel、CSV 或 JSON 格式")
+		return
+	}
+	raw, err := json.Marshal(run["definition"])
+	var d research.ScreenDefinition
+	if err == nil {
+		err = json.Unmarshal(raw, &d)
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	columns := screeningColumns(d)
+	operandKeys := map[string]string{}
+	for _, col := range columns {
+		if col.Operand != nil {
+			key, _ := json.Marshal(col.Operand)
+			operandKeys[string(key)] = col.Key
+		}
+	}
+	// Keep the original evidence in the database. Legacy rows only stored field values.
+	rows, err := s.S.DB.Query(r.Context(), `SELECT payload - ARRAY['sources','revisions','explanation','values','operands'],
+		payload->'operands', CASE WHEN jsonb_typeof(payload->'operands') IS DISTINCT FROM 'array' THEN payload->'values' END`+filterAndOrder, r.PathValue("id"), status, date)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	defer rows.Close()
+	items := screeningExportRows(rows, columns, operandKeys)
+	file, err := os.CreateTemp("", "screening-*")
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	defer os.Remove(file.Name())
+	defer file.Close()
+	output := bufio.NewWriter(file)
+	switch format {
+	case "csv":
+		err = writeScreeningCSV(output, columns, items)
+	case "xlsx":
+		err = writeScreeningXLSX(output, columns, items)
+	case "json":
+		err = writeScreeningJSON(output, columns, items)
+	}
+	if errors.Is(err, excelize.ErrMaxRows) {
+		fail(w, 422, "資料超過單張 Excel 工作表容量，請選擇 CSV 或 JSON")
+		return
+	}
+	if err == nil {
+		err = output.Flush()
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	category := status
+	if category == "" {
+		category = "all"
+	}
+	w.Header().Set("Content-Type", mime)
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="screening-%s-%s-%s.%s"`, filenameDate, r.PathValue("id"), category, format))
+	http.ServeContent(w, r, "screening."+format, time.Time{}, file)
+}
+
+type screeningRows = iter.Seq2[map[string]any, error]
+
+func screeningExportRows(rows pgx.Rows, columns []screeningColumn, operandKeys map[string]string) screeningRows {
+	return func(yield func(map[string]any, error) bool) {
+		for rows.Next() {
+			var base, legacy map[string]any
+			var operands []struct {
+				Operand research.Operand
+				Value   any
+			}
+			if err := rows.Scan(&base, &operands, &legacy); err != nil {
+				yield(nil, err)
+				return
+			}
+			item := make(map[string]any, len(columns))
+			for _, col := range columns {
+				item[col.Key] = base[col.Key]
+				if col.Operand != nil && legacy != nil {
+					// A single saved bar can reproduce a period-specific value, but cannot reconstruct a lag or window.
+					item[col.Key] = research.Value([]research.Bar{{Values: legacy}}, 0, *col.Operand)
+				}
+			}
+			for _, entry := range operands {
+				key, _ := json.Marshal(entry.Operand)
+				if column, ok := operandKeys[string(key)]; ok {
+					item[column] = entry.Value
+				}
+			}
+			if !yield(item, nil) {
+				return
+			}
+		}
+		if err := rows.Err(); err != nil {
+			yield(nil, err)
+		}
+	}
+}
+
+func writeScreeningJSON(out io.Writer, columns []screeningColumn, items screeningRows) error {
+	if _, err := io.WriteString(out, `{"columns":`); err != nil {
+		return err
+	}
+	enc := json.NewEncoder(out)
+	if err := enc.Encode(columns); err != nil {
+		return err
+	}
+	if _, err := io.WriteString(out, `,"items":[`); err != nil {
+		return err
+	}
+	first := true
+	for item, err := range items {
+		if err != nil {
+			return err
+		}
+		if !first {
+			if _, err = io.WriteString(out, ","); err != nil {
+				return err
+			}
+		}
+		if err = enc.Encode(item); err != nil {
+			return err
+		}
+		first = false
+	}
+	_, err := io.WriteString(out, "]}")
+	return err
+}
+
+func sheetValue(col screeningColumn, value any) any {
+	switch v := value.(type) {
+	case string:
+		var label string
+		switch col.Key {
+		case "market":
+			label = map[string]string{"twse": "上市", "tpex": "上櫃", "emerging": "興櫃", "etf": "ETF", "unknown": "市場待確認"}[v]
+		case "status":
+			label = map[string]string{"matched": "符合", "unmatched": "未符合", "unknown": "未知"}[v]
+		}
+		if label != "" {
+			return label
+		}
+	case []any:
+		parts := make([]string, 0, len(v))
+		for _, reason := range v {
+			parts = append(parts, fmt.Sprint(reason))
+		}
+		return strings.Join(parts, "；")
+	}
+	return value
+}
+
+func writeScreeningCSV(out io.Writer, columns []screeningColumn, items screeningRows) error {
+	if _, err := io.WriteString(out, "\uFEFF"); err != nil {
+		return err
+	}
+	writer := csv.NewWriter(out)
+	writer.UseCRLF = true
+	line := make([]string, len(columns))
+	for i, col := range columns {
+		line[i] = col.Label
+	}
+	if err := writer.Write(line); err != nil {
+		return err
+	}
+	for item, err := range items {
+		if err != nil {
+			return err
+		}
+		for i, col := range columns {
+			switch v := sheetValue(col, item[col.Key]).(type) {
+			case nil:
+				line[i] = ""
+			case string:
+				line[i] = v
+				if strings.IndexAny(strings.TrimLeft(v, " "), "=+-@\t\r\n") == 0 {
+					line[i] = "'" + v
+				}
+			case float64:
+				if col.Unit == "小數比例" {
+					line[i] = strconv.FormatFloat(v*100, 'g', 15, 64) + "%"
+				} else {
+					line[i] = strconv.FormatFloat(v, 'f', -1, 64)
+				}
+			default:
+				line[i] = fmt.Sprint(v)
+			}
+		}
+		if err := writer.Write(line); err != nil {
+			return err
+		}
+	}
+	writer.Flush()
+	return writer.Error()
+}
+
+func writeScreeningXLSX(out io.Writer, columns []screeningColumn, items screeningRows) error {
+	const sheet = "選股結果"
+	book := excelize.NewFile()
+	defer book.Close()
+	if err := book.SetSheetName("Sheet1", sheet); err != nil {
+		return err
+	}
+	headerStyle, err := book.NewStyle(&excelize.Style{Font: &excelize.Font{Bold: true}})
+	if err != nil {
+		return err
+	}
+	pctStyle, err := book.NewStyle(&excelize.Style{NumFmt: 10})
+	if err != nil {
+		return err
+	}
+	stream, err := book.NewStreamWriter(sheet)
+	if err != nil {
+		return err
+	}
+	cells := make([]any, len(columns))
+	for i, col := range columns {
+		width := min(70, max(14, utf8.RuneCountInString(col.Label)*2+2))
+		if err = stream.SetColWidth(i+1, i+1, float64(width)); err != nil {
+			return err
+		}
+		cells[i] = excelize.Cell{StyleID: headerStyle, Value: col.Label}
+	}
+	if err = stream.SetRow("A1", cells); err != nil {
+		return err
+	}
+	n := 1
+	for item, err := range items {
+		if err != nil {
+			return err
+		}
+		n++
+		if n > excelize.TotalRows {
+			return excelize.ErrMaxRows
+		}
+		for i, col := range columns {
+			v := sheetValue(col, item[col.Key])
+			cells[i] = v
+			if col.Unit == "小數比例" && v != nil {
+				cells[i] = excelize.Cell{StyleID: pctStyle, Value: v}
+			}
+		}
+		if err = stream.SetRow("A"+strconv.Itoa(n), cells); err != nil {
+			return err
+		}
+	}
+	if err = stream.Flush(); err != nil {
+		return err
+	}
+	return book.Write(out)
+}

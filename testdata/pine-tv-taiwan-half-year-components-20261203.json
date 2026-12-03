@@ -1,0 +1,87 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "through": "2026-12-02",
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustment": "none",
+  "timezone": "Asia/Taipei",
+  "period": "FH",
+  "calcBarsCount": 10000,
+  "editorFNV": "edf2665c",
+  "fields": [
+    "TOTAL_ASSETS",
+    "TOTAL_CURRENT_ASSETS",
+    "TOTAL_NON_CURRENT_ASSETS",
+    "TOTAL_LIABILITIES",
+    "TOTAL_CURRENT_LIABILITIES",
+    "TOTAL_NON_CURRENT_LIABILITIES",
+    "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+    "TOTAL_EQUITY",
+    "COMMON_EQUITY_TOTAL",
+    "PREFERRED_STOCK_CARRYING_VALUE",
+    "MINORITY_INTEREST",
+    "PPE_TOTAL_NET",
+    "LONG_TERM_INVESTMENTS",
+    "INTANGIBLES_NET",
+    "LONG_TERM_OTHER_ASSETS_TOTAL",
+    "DEFERRED_TAX_ASSESTS",
+    "DEFERRED_TAX_LIABILITIES",
+    "GOODWILL",
+    "TOTAL_DEBT"
+  ],
+  "triggers": "TOTAL_ASSETS gaps_on",
+  "values": "gaps_off",
+  "source": {
+    "file": "pine-tv-taiwan-half-year-components-20261203.pine",
+    "sha256": "03fb5e4eeccef03d449f554fe90829c807175e4f0a8d03fe5c75d0fd5cd9cd15"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-half-year-components-20261203-logs.json.gz",
+    "sha256": "71870470e2d74cd9958110509da233567457ef4b14ef53fd3df2274ffeadc720"
+  },
+  "captures": [
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH balance components.csv",
+      "downloaded": "2026-12-02T16:28:09.764Z",
+      "csv_sha256": "a1802801fdefca1c05fc1eecc1449ea92192e3a4280d637d940601e1c9b6a38e",
+      "events": 8,
+      "first": 1120093200000,
+      "last": 1419987600000
+    },
+    {
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH balance components (1).csv",
+      "downloaded": "2026-12-02T16:28:19.593Z",
+      "csv_sha256": "298fa13d514999d6bf89bcc419b83d0c92ed2bac8aa36236fea49da5456c077d",
+      "events": 8,
+      "first": 1119834000000,
+      "last": 1419814800000
+    },
+    {
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH balance components (2).csv",
+      "downloaded": "2026-12-02T16:28:25.593Z",
+      "csv_sha256": "57e4574b2a89721dde90adf4cfff0f90f9f6be65b7003c4b1a91c25638ae023c",
+      "events": 8,
+      "first": 1117587600000,
+      "last": 1417395600000
+    },
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH balance components (3).csv",
+      "downloaded": "2026-12-02T16:28:32.857Z",
+      "csv_sha256": "a1802801fdefca1c05fc1eecc1449ea92192e3a4280d637d940601e1c9b6a38e",
+      "events": 8,
+      "first": 1120093200000,
+      "last": 1419987600000,
+      "identicalTo": 0
+    }
+  ],
+  "comparatives": {
+    "file": "pine-twse-honhai-comparatives-20261203.json",
+    "sha256": "bbac8eb4ec46359baf275ee77300cb9cc75a0d1e912daa13758adee0a1023bf5"
+  }
+}

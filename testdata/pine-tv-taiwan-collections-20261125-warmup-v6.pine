@@ -1,0 +1,6 @@
+//@version=6
+indicator("Pine Taiwan Collections Input 6")
+n(float x) => str.tostring(x, "#.##########")
+if time == 1793581200000
+    log.info("TWMI|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume))
+plot(high)

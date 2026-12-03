@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW stock compact arrows 6", precision=4)
+plot(3, title="Ceiling")
+plot(0, title="Floor")
+plotshape(2.0, title="Tiny up", style=shape.arrowup, location=location.absolute, color=color.fuchsia, size=size.tiny)
+plotshape(1.0, title="Tiny down", style=shape.arrowdown, location=location.absolute, color=color.aqua, size=size.tiny)

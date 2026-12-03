@@ -1,0 +1,251 @@
+{
+  "chart": "https://tw.tradingview.com/chart/G09bibgs/",
+  "layout": "Pine 相容性驗證",
+  "capture": "TradingView Pine Editor, Add to chart, Pine Logs, Download logs",
+  "feed": "TWSE delayed regular session, standard candles, dividend adjustment toggle off",
+  "requested": "TWSE:3321",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "exchange": "TWSE",
+  "windows": [
+    [
+      "2023-08-01",
+      "2023-12-16"
+    ],
+    [
+      "2025-09-01",
+      "2025-12-16"
+    ]
+  ],
+  "sources": {
+    "5": {
+      "file": "pine-tv-taiwan-3321-capital-20261124-v5.pine",
+      "sha256": "076a227bb0d85a0027b9a942e9fe8d6939854dde88924be2150cfb629f9f15ad",
+      "verifiedFNV1a": "0f4bd77d"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-3321-capital-20261124-v6.pine",
+      "sha256": "71f92cb022a7cdae9e268de8c6cd96abca858154177be42993e2f43602aac7ba",
+      "verifiedFNV1a": "25d2357d"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "8f4f1c57f671d7ba534bf932982e5ed8ac80bf127fb6220edb9715d8a6f036e4",
+      "rows": 167,
+      "first": 1690851600000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795482000000,
+      "capturedAt": "2026-11-24T14:23:35.141Z"
+    },
+    {
+      "id": "2330-60-v6",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-60-v6.csv.gz",
+      "csv_sha256": "32ef6748ceb7000c1d1e24f791c0fbd6050ad68bc4debfbfbb1305a1aaeb3abb",
+      "rows": 835,
+      "first": 1690851600000,
+      "last": 1765774800000,
+      "lastChartOpen": 1795496400000,
+      "capturedAt": "2026-11-24T14:23:47.731Z"
+    },
+    {
+      "id": "2330-30-v6",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-30-v6.csv.gz",
+      "csv_sha256": "2241a8220bfcad43eb03fa14aa0d65c464ee2e06c98663a3d27de34559e30286",
+      "rows": 1503,
+      "first": 1690851600000,
+      "last": 1765774800000,
+      "lastChartOpen": 1795496400000,
+      "capturedAt": "2026-11-24T14:23:49.249Z"
+    },
+    {
+      "id": "2330-1W-v6",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-1W-v6.csv.gz",
+      "csv_sha256": "b474a1d6e5a8f1147582ecef6cf3e8647b5b9d31641802a3c825badf5ed04e52",
+      "rows": 35,
+      "first": 1691370000000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795395600000,
+      "capturedAt": "2026-11-24T14:23:55.765Z"
+    },
+    {
+      "id": "2330-1M-v6",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-1M-v6.csv.gz",
+      "csv_sha256": "54d7e5c88f8c903cd1828beffad4af0e401b8b9d714e59a6b0abd105035c5867",
+      "rows": 9,
+      "first": 1690851600000,
+      "last": 1764550800000,
+      "lastChartOpen": 1793581200000,
+      "capturedAt": "2026-11-24T14:23:57.176Z"
+    },
+    {
+      "id": "3321-1D-v6",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-1D-v6.csv.gz",
+      "csv_sha256": "3dcb2eb914bb2df63da2a2cf7d2fea40a9414b6bc7f2e7016f57409fdef54964",
+      "rows": 157,
+      "first": 1690851600000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795482000000,
+      "capturedAt": "2026-11-24T14:24:16.620Z"
+    },
+    {
+      "id": "3321-60-v6",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "60",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-60-v6.csv.gz",
+      "csv_sha256": "4a603f3bc0f774bcd6c05b3f1b10be8307ced6c318feb8882d63fa843397acd0",
+      "rows": 730,
+      "first": 1690851600000,
+      "last": 1765774800000,
+      "lastChartOpen": 1795496400000,
+      "capturedAt": "2026-11-24T14:24:18.737Z"
+    },
+    {
+      "id": "3321-30-v6",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-30-v6.csv.gz",
+      "csv_sha256": "80f3916316d631383e6106a9b2e9c780506845c7c473693b918317db2bf868f0",
+      "rows": 1194,
+      "first": 1690851600000,
+      "last": 1765774800000,
+      "lastChartOpen": 1795496400000,
+      "capturedAt": "2026-11-24T14:24:20.192Z"
+    },
+    {
+      "id": "3321-1W-v6",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1W",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-1W-v6.csv.gz",
+      "csv_sha256": "08408afb5d01feaf2f497bf9ef732b0eff829190889b76321e3f74b90cea5317",
+      "rows": 34,
+      "first": 1691370000000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795395600000,
+      "capturedAt": "2026-11-24T14:24:31.926Z"
+    },
+    {
+      "id": "3321-1M-v6",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1M",
+      "version": 6,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-1M-v6.csv.gz",
+      "csv_sha256": "454a7d2301e81fd4d456afb8929d959ce3039a98cc2239c7ace235f43396047b",
+      "rows": 9,
+      "first": 1690851600000,
+      "last": 1764550800000,
+      "lastChartOpen": 1793581200000,
+      "capturedAt": "2026-11-24T14:24:33.935Z"
+    },
+    {
+      "id": "3321-1D-v5",
+      "code": "3321",
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "version": 5,
+      "file": "pine-tv-taiwan-3321-capital-20261124-3321-1D-v5.csv.gz",
+      "csv_sha256": "7d58aef5629c69ec425e7c2b17411ade83deb6f61e58021e21c44c68a1888add",
+      "rows": 157,
+      "first": 1690851600000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795482000000,
+      "capturedAt": "2026-11-24T14:24:55.732Z"
+    },
+    {
+      "id": "2330-1D-v5",
+      "code": "2330",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "version": 5,
+      "file": "pine-tv-taiwan-3321-capital-20261124-2330-1D-v5.csv.gz",
+      "csv_sha256": "a897fd009a7dbab102230ba78ac18431b5ecf3560a7f056b69b7430d884cf568",
+      "rows": 167,
+      "first": 1690851600000,
+      "last": 1765760400000,
+      "lastChartOpen": 1795482000000,
+      "capturedAt": "2026-11-24T14:24:58.237Z"
+    }
+  ],
+  "history": {
+    "source": {
+      "file": "pine-tv-taiwan-3321-split-history-20261124-v6.pine",
+      "sha256": "1d0cec522382611e101ce9839c2f7949efb8573a524205a0aca6bb10fc54f683",
+      "verifiedFNV1a": "200660ce"
+    },
+    "captures": [
+      {
+        "code": "2330",
+        "symbol": "TWSE_DLY:2330",
+        "timeframe": "1D",
+        "version": 6,
+        "file": "pine-tv-taiwan-3321-split-history-20261124-2330-1D-v6.csv.gz",
+        "csv_sha256": "8fcc5530fe8380acbcb5d1efe93540abe628e61b788d33590c94d13f9af8617f",
+        "rows": 23,
+        "first": 778726800000,
+        "last": 1795482000000,
+        "capturedAt": "2026-11-24T14:29:09.396Z"
+      },
+      {
+        "code": "3321",
+        "symbol": "TWSE_DLY:3321",
+        "timeframe": "1D",
+        "version": 6,
+        "file": "pine-tv-taiwan-3321-split-history-20261124-3321-1D-v6.csv.gz",
+        "csv_sha256": "92eb5ccf242f5d04a558e4841075f2f8cd79e7736c8c7bf8b66991120f404307",
+        "rows": 15,
+        "first": 1450141200000,
+        "last": 1795482000000,
+        "capturedAt": "2026-11-24T14:29:11.157Z"
+      }
+    ]
+  },
+  "anchors": {
+    "days": [
+      "2023-07-31",
+      "2025-08-29"
+    ],
+    "id": "3321-30-v6",
+    "file": "pine-tv-taiwan-3321-capital-20261124-anchors-3321-30-v6.csv.gz",
+    "csv_sha256": "939441d9ef05ef8f75f8f9dfd1a4d7614f005fe8be714dbc8e7d7b170dc22840",
+    "source": {
+      "file": "pine-tv-taiwan-3321-capital-20261124-anchors-v6.pine",
+      "sha256": "c9d5dfd651b41782fb0def85600affa25ccd4cb77cd6443946182ad3deec75ae",
+      "verifiedFNV1a": "bde0c40f"
+    },
+    "capturedAt": "2026-11-24T14:38:03.887Z",
+    "rows": 1204
+  }
+}

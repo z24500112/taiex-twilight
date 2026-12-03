@@ -1,0 +1,23 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag construct 5", precision=10, max_lines_count=500, max_labels_count=500)
+active = time >= 1793667600000 and time <= 1795482000000
+var zz.Settings settings = zz.Settings.new(depth=4, lineColor=color.blue, devThreshold=1.0, projectionPivots=false)
+var zz.Settings duplicate = settings.copy()
+var zz.ZigZag tracker = zz.newInstance(duplicate)
+var zz.ZigZag defaults = zz.newInstance()
+var array<zz.Pivot> collection = array.new<zz.Pivot>()
+var zz.Pivot blank = zz.Pivot.new()
+if barstate.isfirst
+    collection.push(blank)
+    duplicate.depth := 6
+plot(active ? (time_close) : na, "TWZZ Clock")
+plot(active ? (tracker.settings.depth) : na, "TWZZ Depth")
+plot(active ? (settings.depth) : na, "TWZZ Initial")
+plot(active ? (defaults.settings.depth) : na, "TWZZ Default")
+plot(active ? (tracker.settings.devThreshold) : na, "TWZZ Deviation")
+plot(active ? (color.b(tracker.settings.lineColor)) : na, "TWZZ Color")
+plot(active ? (collection.size()) : na, "TWZZ Slots")
+plot(active ? (collection.get(0).isHigh ? 1 : 0) : na, "TWZZ Empty")
+plot(active ? (na(tracker.lastPivot()) ? 1 : 0) : na, "TWZZ PivotMissing")
+plot(active ? (tracker.settings.draw ? 1 : 0) : na, "TWZZ Draw")

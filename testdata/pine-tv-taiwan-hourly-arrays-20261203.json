@@ -1,0 +1,332 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "intradayStart": "2026-11-02",
+  "capturedOn": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "Candles",
+  "chartAdjustment": "dividend adjustment off",
+  "currency": "TWD",
+  "barReplay": false,
+  "marketAtCapture": "open, delayed",
+  "source": {
+    "file": "pine-tv-taiwan-hourly-arrays-20261203.pine",
+    "sha256": "78f8f612c60c3152a68b05897b44df672ad8d125844ce132b390860eceb0e50e",
+    "editorSha256": "807fc4c24419e7830a6e1c1697988a70b4d93a752ccae81c71c72f902ace839e",
+    "editorFnv1a": "5d096254"
+  },
+  "siteInputs": {
+    "file": "pine-site-taiwan-cross-market-fills-20261203-inputs.json.gz",
+    "sha256": "c114d9577ec29357baf30bd54765226c8a3d343abaf41e684c6f7d7a5994ea78"
+  },
+  "captures": [
+    {
+      "name": "pine-logs-TW v6 hourly array inputs.csv",
+      "sha256": "bd9571fb39344034a321e87b6dfd89ac5ab3dd399f664f066b4e126be4d6b874",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 1457,
+      "metadata": 22
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (1).csv",
+      "sha256": "ef88bc64f892ffb3dc93dba3b3868a4364bf329e9025c9a4cf4ebad8de6da303",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1W",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 313,
+      "metadata": 10
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (2).csv",
+      "sha256": "de4870db51ebdb51831901990f866432b0100cdd908bac56351bf85b0de23190",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1M",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 72,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (3).csv",
+      "sha256": "9ce789e7aec33ff9850354a469ffd9222a9a37e58f75de3123b51a3abc106758",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 6088,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (4).csv",
+      "sha256": "60e902d510cbee7713a5f63a3c8f3894a266ae32484f4ad374f66e5ea35e7c90",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "5",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 1220,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (5).csv",
+      "sha256": "8989722e17ad4ed908c63c3936c4416a7e92576ee778f83644bad4ceacbd51fe",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "10",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 622,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (6).csv",
+      "sha256": "51a734fee576829a92ade2e054f0c1b1bb2d0301e6513249848679d4c5b1b8f0",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "15",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 415,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (7).csv",
+      "sha256": "4fa55b8df573ae7d3f7ae1e2e8c8133bdfe469cca305eabf94058e44701f5d7a",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "30",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 208,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (8).csv",
+      "sha256": "2497412332767973bfceb65a2d8cf94bf8d186934905514718119d26ded77197",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "60",
+      "peer": "TWSE_DLY:00662",
+      "repeat": false,
+      "records": 118,
+      "metadata": 3
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (9).csv",
+      "sha256": "5223363914addb5ded1485fed490f404ddcc878cfb2dbe796197e7062ef363d5",
+      "symbol": "TWSE_DLY:2330",
+      "frame": "1D",
+      "peer": "TWSE_DLY:00662",
+      "repeat": true,
+      "records": 1486,
+      "metadata": 51
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (10).csv",
+      "sha256": "bf1469898067cd05a4b12c12338ed5de62d996fccf7212acb57b366a794cd03e",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1433,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (11).csv",
+      "sha256": "fb31fbe3e7003746b6b239913a87071c85a08b894cf6b03e7dbe89bee0367b3e",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 305,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (12).csv",
+      "sha256": "59cd3474976a8d7367628dbd1a3a01682597e5f163f0b55ff73d9247b5b7789e",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 72,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (13).csv",
+      "sha256": "d64fcd74ad2782ec4f900d4a8604028e40ab063283c811ed1cc23b80d4551cdb",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 4935,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (14).csv",
+      "sha256": "c607930960dcbd11de219b347bc3fbb1c63d58f926e20a6456062d7930c05bde",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "5",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1008,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (15).csv",
+      "sha256": "137316000e8f7f030a2957fab94d8796a79ea00f1e41c613017bf58a6b4a423d",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "10",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 514,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (16).csv",
+      "sha256": "9427fe87e320ad664da002cba5ffe89f68c585f5f1511c47c84d8f302ad3c55f",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "15",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 343,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (17).csv",
+      "sha256": "20ad3d75b60016b2e7397adb2c7755fd6726c972aa00bc0b09e39e0b029dc093",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "30",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 172,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (18).csv",
+      "sha256": "cb123e1a54aec2a5fbbc968da56c59338b1d9ea87b2c88c7bbbe2f54a53dd4d2",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "60",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 97,
+      "metadata": 2
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (19).csv",
+      "sha256": "e60a7dfeae82588ed00dcf4ecf0db079e224f57843dc17a78725578816706182",
+      "symbol": "TWSE_DLY:00662",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 1448,
+      "metadata": 17
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (20).csv",
+      "sha256": "a2a14ad481c0b2cf8cd318b449344c276f44e6506de8f1d1a8519a85fa4f329b",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 1426,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (21).csv",
+      "sha256": "b925aaba276d4367ee10ff4f5a7d04efabd7aedac7208e563c9d788d1b2530ed",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1W",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 303,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (22).csv",
+      "sha256": "351d9b9834e6adda94a92f583fc0b01404930ab55cd66686dbf412b1ad46ed32",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1M",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 74,
+      "metadata": 3
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (23).csv",
+      "sha256": "d56f890fe39ddcf141576009510a871454ca28ae1dabae1a4138b70abb6cbd33",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 2111,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (24).csv",
+      "sha256": "d2fe79e2c461c55bf8671b0043401c8832294bd922652083e480052b1d46c7b7",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "5",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 961,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (25).csv",
+      "sha256": "1a9b1ce98a7bcd2383751231955b52f654e2d370fa69936e54ec15c0c04a1019",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "10",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 571,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (26).csv",
+      "sha256": "3caffd21b37ba479c67da4aa9fdb7799b93a0474ef2019d90b34ab641bf9c676",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "15",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 401,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (27).csv",
+      "sha256": "2693e53091f90c4a9a40b9a184393b294de51bca0e201773b7f6916a8a8851db",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "30",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 207,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (28).csv",
+      "sha256": "8132431d7a2959b63f5c0dd2fee839bd87ac1c46869e06f2637d626bb4a6f7be",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "60",
+      "peer": "TWSE_DLY:2330",
+      "repeat": false,
+      "records": 116,
+      "metadata": 1
+    },
+    {
+      "name": "pine-logs-TW v6 hourly array inputs (29).csv",
+      "sha256": "21b18b4ea7822d0e566bf21414e74de716fd1203055302a2b7454e727d542509",
+      "symbol": "TWSE_DLY:3321",
+      "frame": "1D",
+      "peer": "TWSE_DLY:2330",
+      "repeat": true,
+      "records": 1432,
+      "metadata": 7
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-hourly-arrays-20261203-logs.json.gz",
+    "sha256": "f4449c4e014b1f8fa14b051e4be74a4baeae82b261096580f8f07e1c2f4d2497"
+  }
+}

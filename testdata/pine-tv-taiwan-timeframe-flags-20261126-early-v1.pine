@@ -1,0 +1,5 @@
+//@version=1
+study("Taiwan Early Frame Names v1", overlay=true, precision=10)
+plot(isdwm ? close : open, "EF1_isdwm")
+plot(isminutes ? close : open, "EF1_isminutes")
+plot(isseconds ? close : open, "EF1_isseconds")

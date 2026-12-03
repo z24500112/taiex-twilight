@@ -1,0 +1,4 @@
+//@version=6
+indicator("TW v6 mode qualifier")
+const string selected = runtime.calculation.mode
+plot(str.length(selected))

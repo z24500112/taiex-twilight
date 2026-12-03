@@ -1,0 +1,3 @@
+//@version=6
+indicator("TW v6 unresolved name", overlay=true)
+plot(str.length(str.tostring(safe_lt(high, low))))

@@ -1,0 +1,52 @@
+{
+  "completed_at": "2026-11-12T01:36:33.7601032+08:00",
+  "engine": "research-v6-whole-lot-chips",
+  "added_fields": 24,
+  "group": "籌碼整張累計",
+  "participants": [
+    "外資（含外資自營）",
+    "投信",
+    "區間前15名主力"
+  ],
+  "periods": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "metrics": [
+    "淨買賣超張數",
+    "占股本比例"
+  ],
+  "existing_exact_preserved": true,
+  "checks": {
+    "go_and_postgresql": "all packages passed",
+    "frontend_tests": 80,
+    "frontend_build": "passed",
+    "browser": "AND/OR, mixed exact/whole, percent persistence, sorting, strategy entry/exit and preview parity passed",
+    "viewport_widths": [
+      1440,
+      390
+    ],
+    "real_data_symbols": [
+      "3324",
+      "2330",
+      "6182"
+    ],
+    "real_data_date": "2026-11-11",
+    "real_data_matches": 72
+  },
+  "deployment": {
+    "services": [
+      "api",
+      "screening",
+      "backtest"
+    ],
+    "asset": "index-BLverkWd.js",
+    "local_health": "ok",
+    "public_health": "ok",
+    "background_services": "worker, analysis, minute, realtime remained running without restart",
+    "backup": "backups/20261112-whole-chip-runtime",
+    "migration": false
+  }
+}

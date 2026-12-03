@@ -1,0 +1,60 @@
+//@version=5
+indicator("Pine Taiwan Bands 5", overlay=false, precision=12)
+ready = time >= 1756656000000
+sourcePrice = ready ? close : na
+sparsePrice = ready and (dayofmonth + hour + minute) % 7 != 2 ? close : na
+zeroSource = ready ? 0.0 : na
+dynamicLen = 4 + dayofmonth % 3
+[macdLine, signalLine, histogram] = ta.macd(sparsePrice, 3, 7, 4)
+plot(macdLine, title="TCB_MACD")
+plot(signalLine, title="TCB_SIGNAL")
+plot(histogram, title="TCB_HIST")
+plot(ta.cci(sparsePrice, 5), title="TCB_CCI")
+plot(ta.cci(zeroSource, 4), title="TCB_CCI_ZERO")
+wideSource = ready ? 1000000.0 + close / 100000.0 : na
+useRange = input(false, title="Use true range")
+[basis, upperBand, lowerBand] = ta.bb(sparsePrice, 5, 2.0)
+[dynamicBasis, dynamicUpper, dynamicLower] = ta.bb(sparsePrice, dynamicLen, 1.7)
+[tightBasis, tightUpper, tightLower] = ta.bb(wideSource, 5, 2.0)
+plot(basis, title="TCB_BB_BASIS")
+plot(upperBand, title="TCB_BB_UP")
+plot(lowerBand, title="TCB_BB_DOWN")
+plot(dynamicBasis, title="TCB_BB_DYNAMIC_BASIS")
+plot(dynamicUpper, title="TCB_BB_DYNAMIC_UP")
+plot(dynamicLower, title="TCB_BB_DYNAMIC_DOWN")
+plot((tightUpper - tightBasis) * 1000.0, title="TCB_BB_TIGHT")
+plot(ta.bbw(sparsePrice, 5, 2.0), title="TCB_BBW")
+plot(ta.bbw(zeroSource, 4, 2.0), title="TCB_BBW_ZERO")
+[fullBasis, fullUp, fullDown] = ta.kc(close, 7, 1.5)
+plot(fullBasis, title="TCB_KC_FULL_BASIS")
+plot(fullUp, title="TCB_KC_FULL_UP")
+plot(fullDown, title="TCB_KC_FULL_DOWN")
+[rangeBasis, rangeUp, rangeDown] = if ready
+    ta.kc(sparsePrice, 7, 1.5)
+else
+    [float(na), float(na), float(na)]
+[hlBasis, hlUp, hlDown] = if ready
+    ta.kc(sparsePrice, 7, 1.5, useRange)
+else
+    [float(na), float(na), float(na)]
+rangeWidth = if ready
+    ta.kcw(sparsePrice, 7, 1.5)
+else
+    float(na)
+hlWidth = if ready
+    ta.kcw(sparsePrice, 7, 1.5, false)
+else
+    float(na)
+zeroWidth = if ready
+    ta.kcw(zeroSource, 4, 1.5, false)
+else
+    float(na)
+plot(rangeBasis, title="TCB_KC_TR_BASIS")
+plot(rangeUp, title="TCB_KC_TR_UP")
+plot(rangeDown, title="TCB_KC_TR_DOWN")
+plot(hlBasis, title="TCB_KC_HL_BASIS")
+plot(hlUp, title="TCB_KC_HL_UP")
+plot(hlDown, title="TCB_KC_HL_DOWN")
+plot(rangeWidth, title="TCB_KCW_TR")
+plot(hlWidth, title="TCB_KCW_HL")
+plot(zeroWidth, title="TCB_KCW_ZERO")

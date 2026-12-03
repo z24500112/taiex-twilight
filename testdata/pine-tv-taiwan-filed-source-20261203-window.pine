@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW v6 filed source window", precision=16, calc_bars_count=24)
+n(float x) => str.tostring(x, "0.################")
+host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume)
+read(string id) =>
+    [t, e, o, h, l, c, v, prev, mean] = request.security(id, "1D", [time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 2)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+    gap = request.security(id, "1D", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+    early = request.security(id, "1D", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+    earlyGap = request.security(id, "1D", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+    log.info("FDP|" + id + "|" + host + "|" + n(t) + "|" + n(e) + "|" + n(o) + "|" + n(h) + "|" + n(l) + "|" + n(c) + "|" + n(v) + "|" + n(prev) + "|" + n(mean) + "|" + n(gap) + "|" + n(early) + "|" + n(earlyGap))
+    c
+plot(read("FUND:TWSE;2317;TOTAL_EQUITY_FH"), "Hon Hai equity")
+plot(read("FUND:TPEX;6488;CURRENT_RATIO_FH"), "GlobalWafers current ratio")

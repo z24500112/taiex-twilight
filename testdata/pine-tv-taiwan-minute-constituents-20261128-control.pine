@@ -1,0 +1,12 @@
+//@version=6
+indicator("TW v6 independent minute candles", overlay=false, calc_bars_count=1600, precision=8)
+plot(bar_index, "MC Ordinal")
+plot(time, "MC Main time")
+plot(time_close, "MC Main close time")
+plot(volume, "MC Main shares")
+plot(hl2, "MC HL2")
+plot(hlc3, "MC HLC3")
+plot(ohlc4, "MC OHLC4")
+plot(hlcc4, "MC HLCC4")
+plot(close[1], "MC Previous close")
+plot(ta.sma(close,5), "MC SMA5")

@@ -1,0 +1,35 @@
+//@version=6
+strategy("Pine TW Minute 15 Close V6 NZ", initial_capital=1000000, pyramiding=3, precision=10, backtest_fill_limits_assumption=1, calc_on_order_fills=true, process_orders_on_close=true, margin_long=0, margin_short=0)
+active = time >= 1794447000000 and time <= 1794535200000
+if time == 1794447000000 and strategy.position_size == 0 and strategy.closedtrades == nz(strategy.closedtrades[1])
+    strategy.entry("S", strategy.short, qty=2)
+    strategy.exit("S.P", "S", qty=1, profit=2, loss=3)
+    strategy.exit("S.O", "S", qty=1, trail_points=0, trail_offset=2)
+if time == 1794448800000
+    strategy.cancel_all()
+    strategy.close_all()
+if time == 1794449700000 and strategy.position_size == 0 and strategy.closedtrades == nz(strategy.closedtrades[1])
+    strategy.entry("L", strategy.long, qty=1)
+    strategy.exit("L.O", "L", trail_points=1, trail_offset=2)
+if time == 1794452400000
+    strategy.cancel_all()
+    strategy.close_all()
+if time == 1794453300000 and strategy.position_size == 0 and strategy.closedtrades == nz(strategy.closedtrades[1])
+    strategy.entry("ST", strategy.short, qty=1, stop=close - 5, limit=close - 5)
+    strategy.exit("ST.O", "ST", profit=2, loss=2)
+if time == 1794456000000
+    strategy.cancel_all()
+    strategy.close_all()
+if time == 1794460500000 and strategy.position_size == 0 and strategy.closedtrades == nz(strategy.closedtrades[1])
+    strategy.entry("G", strategy.long, qty=1)
+    strategy.exit("G.O", "G", profit=3, loss=3)
+if time == 1794534300000
+    strategy.cancel_all()
+    strategy.close_all()
+plot(active ? strategy.position_size : na, "TWMI Position")
+plot(active ? strategy.position_avg_price : na, "TWMI Average")
+plot(active ? strategy.opentrades : na, "TWMI Open")
+plot(active ? strategy.closedtrades : na, "TWMI Closed")
+plot(active ? strategy.netprofit : na, "TWMI Net")
+plot(active ? strategy.equity : na, "TWMI Equity")
+plot(active ? time_close : na, "TWMI Close Time")

@@ -1,0 +1,38 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "fixture": "pine-tv-taiwan-candle-paths-20261127.json",
+  "fixture_sha256": "4d93f3cf911e52960ff3dc265b83f4f9960aaecfc2b3f1350cff06714f5bf48f",
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "id": "v6",
+      "version": 6,
+      "source_sha256": "c959e09de2992dab913774cde5758f98cdfea01cd8c879235af96926e02bf0c2",
+      "csv_sha256": "1a5bd74c13b5555cbb7fb48e9edda717a4c2c1455d5bfa76fb50e527ba70f946",
+      "time": 1795654800000,
+      "values": [
+        11,
+        1,
+        21,
+        31,
+        41,
+        51,
+        61
+      ]
+    },
+    {
+      "id": "weekdays-v6",
+      "version": 6,
+      "source_sha256": "25e3ee4a7b94bae2fce4cc32c15084e098fa441f4f4461336aa81f47c1285fea",
+      "csv_sha256": "be324ecaae48a692e588957a1b0c5e1099fcbd22369099ffa093359803e54706",
+      "time": 1795654800000,
+      "values": [
+        32,
+        22,
+        12,
+        2
+      ]
+    }
+  ]
+}

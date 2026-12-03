@@ -1,0 +1,18 @@
+//@version=5
+indicator("Pine Taiwan Nest Expr 5 dynamic", precision=10, dynamic_requests=true)
+inner = request.security("", "M", close)
+derived = inner + open
+readBound() => inner + open
+readCall() => request.security("", "M", close)
+plot(close, "HX")
+plot(inner, "BA")
+plot(request.security("TPEX:6488", "M", close), "MC")
+plot(request.security("TPEX:6488", "M", open), "MO")
+plot(request.security("TPEX:6488", "M", request.security("", "M", close)), "NI")
+plot(request.security("TPEX:6488", "M", inner), "NB")
+plot(request.security("TPEX:6488", "M", derived), "ND")
+plot(request.security("TPEX:6488", "M", inner[1]), "NP")
+plot(request.security("TPEX:6488", "M", readBound()), "NF")
+plot(request.security("TPEX:6488", "M", readCall() + open), "NU")
+plot(request.security("TPEX:6488", "M", request.security("TWSE_DLY:2330", "W", close)), "NW")
+plot(request.security("TPEX:6488", "M", request.security("", "", close)), "NE")

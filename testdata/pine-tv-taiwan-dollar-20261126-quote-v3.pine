@@ -1,0 +1,5 @@
+//@version=3
+study("Taiwan Quote Currency v3", overlay=true)
+plot(syminfo.currency == "TWD" ? close : -close, "TQ3_domestic")
+plot(syminfo.currency == "USD" ? close : -close, "TQ3_foreign")
+plot(volume, "TQ3_volume")

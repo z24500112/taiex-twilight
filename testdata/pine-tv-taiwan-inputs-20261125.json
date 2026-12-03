@@ -1,0 +1,228 @@
+{
+  "source": "TradingView Pine Editor and study settings in ChatGPT internal browser, native Pine Logs",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "adjustment": "none",
+  "chart": "Candles",
+  "closedThrough": "2026-11-24",
+  "site": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "dailyHistory": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "capture": "2330-1D-v6"
+  },
+  "higherHistory": {
+    "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+    "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "fields": {
+    "chart": [
+      "time",
+      "closeTime",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "ref": [
+      "time",
+      "closeTime",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "source",
+      "average"
+    ],
+    "values": [
+      "length",
+      "multiplier",
+      "enable",
+      "price",
+      "start",
+      "source",
+      "sessionStart",
+      "ema",
+      "sma",
+      "selected",
+      "signal",
+      "r",
+      "g",
+      "b",
+      "transparency",
+      "bias"
+    ],
+    "text": [
+      "timeframe",
+      "symbol",
+      "session",
+      "rule",
+      "memo",
+      "mode"
+    ]
+  },
+  "captures": [
+    {
+      "id": "v6-default",
+      "program": "v6",
+      "version": 6,
+      "format": "pine-logs-viewport",
+      "nativeAction": "Initial script settings",
+      "settingsSnapshot": [],
+      "values": {},
+      "requested": "TPEX:6488",
+      "requestedTimeframe": "1M",
+      "rows": 12,
+      "first": 1793062800000,
+      "last": 1794358800000,
+      "file": "pine-tv-taiwan-inputs-20261125-v6-default.txt.gz",
+      "sha256": "db75a6d7fbde9581899726ce56b8fed8cbc05caeecde9f7ea82177d3b709026e",
+      "raw_sha256": "3e3de83d4f17ef5cdd83f2b14c12093c5bb362e0b580cc1e1dcdfc4994c81af5"
+    },
+    {
+      "id": "v6-edited",
+      "program": "v6",
+      "version": 6,
+      "format": "pine-logs-viewport",
+      "nativeAction": "Changed chart study settings",
+      "settingsSnapshot": [
+        "\t\t\t\t\t\t\t611 text Pine Taiwan Parameter Tape 6 (5, 1.75, 2,280.0000000000, high, 1W, 2330 · TWSE, 1000-1300, sma, Reference, 7)",
+        "\t\t\t\t\t\t631 text field (settable) 2026-11-05",
+        "\t\t\t\t\t\t632 combo box (settable) 09:00",
+        "\t\t\t\t\t\t634 combo box (collapsed) Value: High, ID: in_5, Secondary Actions: Expand",
+        "\t\t\t\t\t\t637 combo box (collapsed) Value: 1 week, ID: in_6, Secondary Actions: Expand",
+        "\t\t\t\t\t\t640 text TWSE:2330",
+        "\t\t\t\t\t\t643 combo box (settable) 10:00",
+        "\t\t\t\t\t\t645 combo box (settable) 13:00",
+        "Week 2",
+        "\t\t\t\t\t\t654 combo box (collapsed) Value: Reference, ID: in_12, Secondary Actions: Expand"
+      ],
+      "values": {
+        "Length": 5,
+        "Multiplier": 1.75,
+        "Enable": true,
+        "Trigger price": 2280,
+        "Start time": 1793840400000,
+        "Main source": "high",
+        "Reference symbol": "TWSE_DLY:2330",
+        "Session": "1000-1300",
+        "Rule": "sma",
+        "Memo": "TW review\nWeek 2",
+        "Accent": "rgba(23, 150, 240, 0.55)",
+        "Mode": "Reference",
+        "Bias": 7,
+        "Reference timeframe": "1W"
+      },
+      "requested": "TWSE_DLY:2330",
+      "requestedTimeframe": "1W",
+      "rows": 12,
+      "first": 1793062800000,
+      "last": 1794358800000,
+      "file": "pine-tv-taiwan-inputs-20261125-v6-edited.txt.gz",
+      "sha256": "ff11e4972ac6ae6f2dd4c111f1984d741a7fb4cc6464b7af1c989cd58aad2283",
+      "raw_sha256": "8399252e5d5b7cb114ff2b5081b7efb38d4571c33875452aa954420779801679"
+    },
+    {
+      "id": "v5-carried",
+      "program": "v5",
+      "version": 5,
+      "format": "pine-logs-viewport",
+      "nativeAction": "Study update carried settings and reset the timeframe from 1W to M",
+      "settingsSnapshot": [],
+      "values": {
+        "Length": 5,
+        "Multiplier": 1.75,
+        "Enable": true,
+        "Trigger price": 2280,
+        "Start time": 1793840400000,
+        "Main source": "high",
+        "Reference symbol": "TWSE_DLY:2330",
+        "Session": "1000-1300",
+        "Rule": "sma",
+        "Memo": "TW review\nWeek 2",
+        "Accent": "rgba(23, 150, 240, 0.55)",
+        "Mode": "Reference",
+        "Bias": 7,
+        "Reference timeframe": "M"
+      },
+      "requested": "TWSE_DLY:2330",
+      "requestedTimeframe": "1M",
+      "rows": 12,
+      "first": 1793062800000,
+      "last": 1794358800000,
+      "file": "pine-tv-taiwan-inputs-20261125-v5-carried.txt.gz",
+      "sha256": "b03e231c628ef7f2f260c888a762f850a923a5e221131ff4cd979d73117d06fe",
+      "raw_sha256": "88847ef50fc04b0ecf23643d82f5bada631523783e4a56014700a6bf1243be61"
+    },
+    {
+      "id": "v5-default",
+      "program": "v5",
+      "version": 5,
+      "format": "pine-logs-viewport",
+      "nativeAction": "Restored defaults from the study settings dialog",
+      "settingsSnapshot": [
+        "742 text field (settable) 3",
+        "744 text field (settable) 1.25",
+        "747 text field (settable) 2325",
+        "749 text field (settable) 2026-11-02",
+        "752 combo box (collapsed) Value: Close, ID: in_5, Secondary Actions: Expand",
+        "755 combo box (collapsed) Value: 1 month, ID: in_6, Secondary Actions: Expand",
+        "768 text entry area (settable) TW review",
+        "772 combo box (collapsed) Value: Spread, ID: in_12, Secondary Actions: Expand",
+        "775 text field (settable) 2"
+      ],
+      "values": {},
+      "requested": "TPEX:6488",
+      "requestedTimeframe": "1M",
+      "rows": 12,
+      "first": 1793062800000,
+      "last": 1794358800000,
+      "file": "pine-tv-taiwan-inputs-20261125-v6-default.txt.gz",
+      "sha256": "db75a6d7fbde9581899726ce56b8fed8cbc05caeecde9f7ea82177d3b709026e",
+      "raw_sha256": "3e3de83d4f17ef5cdd83f2b14c12093c5bb362e0b580cc1e1dcdfc4994c81af5"
+    },
+    {
+      "id": "v5-disabled",
+      "program": "v5",
+      "version": 5,
+      "format": "pine-logs-viewport",
+      "nativeAction": "Unchecked Enable in the study settings dialog",
+      "settingsSnapshot": [
+        "Enable, Value: 0"
+      ],
+      "values": {
+        "Enable": false
+      },
+      "requested": "TPEX:6488",
+      "requestedTimeframe": "1M",
+      "rows": 12,
+      "first": 1793062800000,
+      "last": 1794358800000,
+      "file": "pine-tv-taiwan-inputs-20261125-v5-disabled.txt.gz",
+      "sha256": "f9e4837efc06ad004fc29b549178cfe6b98dfc6597a3748f1f4018fd527a9481",
+      "raw_sha256": "9d58523c18b29fef61f12e78b7a8bec52c5f3219de590cf5c66143fd1dcb21d9"
+    }
+  ],
+  "sources": {
+    "v5": {
+      "file": "pine-tv-taiwan-inputs-20261125-v5.pine",
+      "sha256": "5b4b45431b24dfa1c11ca58462f73550f791b92664d75eabc29fd0df9a7646aa",
+      "version": 5
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-inputs-20261125-v6.pine",
+      "sha256": "e2f05a4f133fb5f0fc6eb3ffac47f6f7b77d75c13c14042b1093160ef71965b0",
+      "version": 6
+    }
+  }
+}

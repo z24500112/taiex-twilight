@@ -1,0 +1,5 @@
+//@version=4
+study("TW invalid width 4", precision=8)
+n = 0
+plot(volume, "Shares")
+plot(range(close, n), "Width")

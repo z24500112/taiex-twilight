@@ -1,0 +1,223 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"github.com/redis/go-redis/v9"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"syscall"
+	"time"
+	_ "time/tzdata"
+	"twstock/internal/httpapi"
+	"twstock/internal/jobs"
+	"twstock/internal/marketdata"
+	"twstock/internal/realtime"
+	"twstock/internal/research"
+	"twstock/internal/security"
+	"twstock/internal/store"
+)
+
+func env(k, fallback string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
+	}
+	return fallback
+}
+func main() {
+	mode := "api"
+	if len(os.Args) > 1 {
+		mode = os.Args[1]
+	}
+	if mode == "healthcheck" {
+		c := http.Client{Timeout: 3 * time.Second}
+		req, _ := http.NewRequest("GET", "http://localhost:8080/api/v1/health", nil)
+		if origin := os.Getenv("PUBLIC_ORIGIN"); origin != "" {
+			if u, e := url.Parse(origin); e == nil {
+				req.Host = u.Host
+			}
+		}
+		r, e := c.Do(req)
+		if e != nil {
+			os.Exit(1)
+		}
+		r.Body.Close()
+		if r.StatusCode != 200 {
+			os.Exit(1)
+		}
+		return
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	database := env("DATABASE_URL", "")
+	if database == "" {
+		log.Fatal("DATABASE_URL is required")
+	}
+	s, e := store.Open(ctx, database)
+	if e != nil {
+		log.Fatalf("database startup: %v", e)
+	}
+	defer s.DB.Close()
+	dataDir := env("DATA_DIR", ".local")
+	vault, e := security.OpenVault(filepath.Join(dataDir, "master.key"))
+	if e != nil {
+		log.Fatalf("master key: %v", e)
+	}
+	opt, e := redis.ParseURL(env("REDIS_URL", "redis://localhost:6379/0"))
+	if e != nil {
+		log.Fatal(e)
+	}
+	cache := redis.NewClient(opt)
+	defer cache.Close()
+	if mode == "otp-rescue" {
+		if len(os.Args) != 4 {
+			log.Fatal("usage: twstock otp-rescue USERNAME REASON")
+		}
+		app := &httpapi.Server{S: s, Vault: vault, PublicOrigin: env("PUBLIC_ORIGIN", "")}
+		token, expires, err := app.OperatorOTPReset(ctx, os.Args[2], os.Args[3])
+		if err != nil {
+			log.Fatal(err)
+		}
+		origin := env("PUBLIC_ORIGIN", "http://localhost:8080")
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"url": origin + "/#reset-otp=" + token, "expires_at": expires, "message": "僅限交給該管理者本人；仍需原密碼及重新綁定驗證器"})
+		return
+	}
+	if mode == "repair-evidence" {
+		if len(os.Args) != 3 {
+			log.Fatal("usage: twstock repair-evidence YYYY-MM-DD")
+		}
+		w := jobs.Worker{S: s, Redis: cache, Vault: vault}
+		count, err := w.RepairStoredEvidence(ctx, os.Args[2])
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"queued_symbols": count, "message": "已核對既存下市與零成交證據，排入自動重算"})
+		return
+	}
+	if mode == "repair-main" {
+		end := store.TaipeiNow().Format("2006-01-02")
+		if len(os.Args) > 2 {
+			end = os.Args[2]
+		}
+		id, err := jobs.QueueMainRepair(ctx, s, end)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"job_id": id, "message": "主10／主20補抓與自動重算已建立"})
+		return
+	}
+	if mode == "provider-check" || mode == "activate-sponsor" {
+		if mode == "activate-sponsor" {
+			if _, e = s.DB.Exec(ctx, "UPDATE providers SET paid_enabled=true,realtime_enabled=true,enabled=true WHERE id='finmind' AND encrypted_token<>''"); e != nil {
+				log.Fatal(e)
+			}
+		}
+		app := &httpapi.Server{S: s, Vault: vault, Redis: cache}
+		result, err := app.VerifyProvider(ctx)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(result)
+		if result["sponsor_verified"] != true {
+			os.Exit(1)
+		}
+		return
+	}
+	if mode == "realtime-once" {
+		c := realtime.Collector{S: s, Redis: cache, Vault: vault}
+		if e = c.Capture(ctx); e != nil {
+			log.Fatal(e)
+		}
+		fmt.Println("Snapshot saved; inspect /api/v1/realtime/status for source date.")
+		return
+	}
+	if mode == "screening-worker" {
+		w := research.ScreenWorker{S: s}
+		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "backtest-worker" {
+		w := research.Worker{S: s}
+		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "market-worker" || mode == "worker" || mode == "analysis-worker" || mode == "minute-worker" {
+		coordinator := jobs.Worker{S: s}
+		if err := coordinator.PlanPostclose(ctx, store.TaipeiNow()); err != nil {
+			log.Fatal(err)
+		}
+	}
+	if mode == "market-worker" {
+		w := marketdata.Worker{S: s, Vault: vault}
+		if e = w.Run(ctx); e != nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "market-bootstrap" {
+		w := marketdata.Worker{S: s, Vault: vault}
+		id, e := w.Bootstrap(ctx, time.Now().In(marketdata.Taipei))
+		if e != nil {
+			log.Fatal(e)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"job_id": id})
+		return
+	}
+	if mode == "market-report" {
+		rows, e := (marketdata.Repository{S: s}).Coverage(ctx)
+		if e != nil {
+			log.Fatal(e)
+		}
+		json.NewEncoder(os.Stdout).Encode(rows)
+		return
+	}
+	if mode == "worker" || mode == "analysis-worker" || mode == "minute-worker" {
+		log.Print("background worker started; timezone=Asia/Taipei")
+		concurrency, _ := strconv.Atoi(env("DOWNLOAD_CONCURRENCY", "4"))
+		w := jobs.Worker{S: s, Redis: cache, Vault: vault, Bootstrap: env("AUTO_IMPORT", "true") == "true", Concurrency: concurrency, Calculation: mode == "analysis-worker", Minutes: mode == "minute-worker"}
+		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "realtime" {
+		c := realtime.Collector{S: s, Redis: cache, Vault: vault}
+		if e = c.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode != "api" {
+		log.Fatal("usage: twstock [api|worker|healthcheck]")
+	}
+	app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: env("WEB_DIR", "web/dist"), PublicOrigin: env("PUBLIC_ORIGIN", "")}
+	if extras := env("ADDITIONAL_ORIGINS", ""); extras != "" {
+		app.AdditionalOrigins = strings.Split(extras, ",")
+	}
+	if err := app.ValidateOrigins(); err != nil {
+		log.Fatal(err)
+	}
+	go app.RunAccountMail(ctx)
+	server := http.Server{Addr: env("LISTEN_ADDR", ":8080"), Handler: app.Handler(), ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 3 * time.Minute, IdleTimeout: 60 * time.Second}
+	go func() {
+		<-ctx.Done()
+		shutdown, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		defer cancel()
+		server.Shutdown(shutdown)
+	}()
+	fmt.Println("暮盤 ready at http://localhost:8080")
+	if e = server.ListenAndServe(); e != nil && e != http.ErrServerClosed {
+		log.Fatal(e)
+	}
+}

@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW 2330 weekly averages v6", precision=10)
+weekly = request.security("TWSE:2330", "1W", ta.sma(close, 20))
+started = request.security("TWSE:2330", "1W", ta.sma(time / 1000 >= 1756688400 ? close : na, 20))
+weighted = request.security("TWSE:2330", "1W", ta.wma(close, 20))
+by_shares = request.security("TWSE:2330", "1W", ta.vwma(close, 20))
+plot(volume, title="Shares")
+plot(request.security("TWSE:2330", "1W", time), title="Week open time")
+plot(request.security("TWSE:2330", "1W", close), title="Weekly close")
+plot(weekly, title="Twenty week SMA")
+plot(started, title="SMA from September")
+plot(math.round(weighted * 100) / 100.0, title="Weighted price")
+plot(math.round(by_shares * 100) / 100.0, title="Volume weighted price")

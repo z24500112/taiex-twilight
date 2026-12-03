@@ -1,0 +1,14 @@
+//@version=4
+study("Pine Taiwan Synthetic Ticker 4", overlay=true)
+r = renko(syminfo.tickerid, "Traditional", 0.7)
+p = pointfigure(syminfo.tickerid, "hl", "Traditional", 0.7, 3)
+l = linebreak(syminfo.tickerid, 3)
+k = kagi(syminfo.tickerid, 0.7)
+q = security(r, "D", syminfo.tickerid)
+if barstate.islastconfirmedhistory
+    log.info("RID|renkoFixed|" + r)
+    log.info("RID|lineBreak|" + l)
+    log.info("RID|pointFigure|" + p)
+    log.info("RID|kagiTraditional|" + k)
+    log.info("RID|renkoAliases|" + q)
+plot(close)

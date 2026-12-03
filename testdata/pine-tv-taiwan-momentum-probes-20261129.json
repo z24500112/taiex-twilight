@@ -1,0 +1,472 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "through": "2026-11-27",
+  "symbol": "TWSE_DLY:2330",
+  "probeTimeframe": "10",
+  "observedAt": "2026-11-29T04:22:23.228Z",
+  "version": 6,
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartNumber": 2,
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "parent": {
+    "file": "pine-tv-taiwan-momentum-20261129.json",
+    "sha256": "752bbdc623274081a56924e6a0f70cb0818ff8b496b872c48b510b4c819bbd5a"
+  },
+  "sources": {
+    "alias": "//@version=6\nindicator(\"TW v6 momentum history probe alias\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(alias, depth)\nplot(value)",
+    "high-log": "//@version=6\nindicator(\"TW v6 momentum history probe high-log\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(high, depth)\nlog.info(\"MPB|\" + syminfo.tickerid + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(time) + \"|\" + str.tostring(high) + \"|\" + str.tostring(depth) + \"|\" + str.tostring(value))\nplot(value)",
+    "high": "//@version=6\nindicator(\"TW v6 momentum history probe high\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(high, depth)\nplot(value)",
+    "volume": "//@version=6\nindicator(\"TW v6 momentum history probe volume\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(volume, depth)\nplot(value)",
+    "hl2": "//@version=6\nindicator(\"TW v6 momentum history probe hl2\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(hl2, depth)\nplot(value)",
+    "function": "//@version=6\nindicator(\"TW v6 momentum history probe function\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = measure(close, depth)\nplot(value)",
+    "arithmetic": "//@version=6\nindicator(\"TW v6 momentum history probe arithmetic\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(close + 0, depth)\nplot(value)",
+    "time": "//@version=6\nindicator(\"TW v6 momentum history probe time\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(time, depth)\nplot(value)",
+    "index": "//@version=6\nindicator(\"TW v6 momentum history probe index\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(bar_index, depth)\nplot(value)",
+    "literal": "//@version=6\nindicator(\"TW v6 momentum history probe literal\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(2.0, depth)\nplot(value)",
+    "previous": "//@version=6\nindicator(\"TW v6 momentum history probe previous\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(close[1], depth)\nplot(value)",
+    "tr": "//@version=6\nindicator(\"TW v6 momentum history probe tr\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(ta.tr, depth)\nplot(value)",
+    "open": "//@version=6\nindicator(\"TW v6 momentum history probe open\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(open, depth)\nplot(value)",
+    "low": "//@version=6\nindicator(\"TW v6 momentum history probe low\", calc_bars_count=12)\nfloat alias = close\nint depth = bar_index == 8 ? 5001 : 2\nmeasure(float p, int n) => ta.roc(p, n)\nfloat value = ta.roc(low, depth)\nplot(value)",
+    "ordered": "//@version=6\nindicator(\"TW v6 first weekly merge\", calc_bars_count=12, dynamic_requests=true)\nnum(float v) => na(v) ? \"~\" : str.tostring(v, \"#.##########\")\npacket() => syminfo.tickerid + \"|\" + timeframe.period + \"|\" + str.tostring(bar_index) + \"|\" + num(time) + \"|\" + num(time_close) + \"|\" + num(open) + \"|\" + num(high) + \"|\" + num(low) + \"|\" + num(close) + \"|\" + num(volume)\ntextOf(string s) => na(s) ? \"~\" : s\nstring selfOff = request.security(syminfo.tickerid, \"1W\", packet(), gaps=barmerge.gaps_off, calc_bars_count=48)\nstring selfOn = request.security(syminfo.tickerid, \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nstring peerOff = request.security(\"TWSE_DLY:2317\", \"1W\", packet(), gaps=barmerge.gaps_off, calc_bars_count=48)\nstring peerOn = request.security(\"TWSE_DLY:2317\", \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nlog.info(\"MWB;\" + packet() + \";\" + textOf(selfOff) + \";\" + textOf(selfOn) + \";\" + textOf(peerOff) + \";\" + textOf(peerOn))\nplot(close)",
+    "reverse": "//@version=6\nindicator(\"TW v6 first weekly merge reversed\", calc_bars_count=12, dynamic_requests=true)\nnum(float v) => na(v) ? \"~\" : str.tostring(v, \"#.##########\")\npacket() => syminfo.tickerid + \"|\" + timeframe.period + \"|\" + str.tostring(bar_index) + \"|\" + num(time) + \"|\" + num(time_close) + \"|\" + num(open) + \"|\" + num(high) + \"|\" + num(low) + \"|\" + num(close) + \"|\" + num(volume)\ntextOf(string s) => na(s) ? \"~\" : s\nstring selfOn = request.security(syminfo.tickerid, \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nstring selfOff = request.security(syminfo.tickerid, \"1W\", packet(), gaps=barmerge.gaps_off, calc_bars_count=48)\nstring peerOn = request.security(\"TWSE_DLY:2317\", \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nstring peerOff = request.security(\"TWSE_DLY:2317\", \"1W\", packet(), gaps=barmerge.gaps_off, calc_bars_count=48)\nlog.info(\"MWB;\" + packet() + \";\" + textOf(selfOff) + \";\" + textOf(selfOn) + \";\" + textOf(peerOff) + \";\" + textOf(peerOn))\nplot(close)",
+    "only": "//@version=6\nindicator(\"TW v6 first weekly merge gaps only\", calc_bars_count=12, dynamic_requests=true)\nnum(float v) => na(v) ? \"~\" : str.tostring(v, \"#.##########\")\npacket() => syminfo.tickerid + \"|\" + timeframe.period + \"|\" + str.tostring(bar_index) + \"|\" + num(time) + \"|\" + num(time_close) + \"|\" + num(open) + \"|\" + num(high) + \"|\" + num(low) + \"|\" + num(close) + \"|\" + num(volume)\ntextOf(string s) => na(s) ? \"~\" : s\nstring selfOff = na\nstring selfOn = request.security(syminfo.tickerid, \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nstring peerOff = na\nstring peerOn = request.security(\"TWSE_DLY:2317\", \"1W\", packet(), gaps=barmerge.gaps_on, calc_bars_count=48)\nlog.info(\"MWB;\" + packet() + \";\" + textOf(selfOff) + \";\" + textOf(selfOn) + \";\" + textOf(peerOff) + \";\" + textOf(peerOn))\nplot(close)"
+  },
+  "diagnostics": [
+    {
+      "id": "alias",
+      "observedAt": "2026-11-29T04:13:37.272Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "high-log",
+      "observedAt": "2026-11-29T04:15:51.558Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "high",
+      "observedAt": "2026-11-29T04:17:45.676Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "volume",
+      "observedAt": "2026-11-29T04:18:17.373Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "hl2",
+      "observedAt": "2026-11-29T04:18:28.869Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "function",
+      "observedAt": "2026-11-29T04:18:31.056Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: measure()",
+        "- text: :5",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "observedAt": "2026-11-29T04:18:33.439Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "time",
+      "observedAt": "2026-11-29T04:18:43.055Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "index",
+      "observedAt": "2026-11-29T04:18:45.384Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "literal",
+      "observedAt": "2026-11-29T04:18:47.858Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "previous",
+      "observedAt": "2026-11-29T04:18:50.422Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "tr",
+      "observedAt": "2026-11-29T04:19:05.347Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "open",
+      "observedAt": "2026-11-29T04:19:07.488Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    },
+    {
+      "id": "low",
+      "observedAt": "2026-11-29T04:19:09.760Z",
+      "native": [
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Runtime error: RE10004\"",
+        "- generic: \"Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.\"",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :6"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "id": "ordered-00",
+      "source": "ordered",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:20:25.681Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge.csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-00-ordered-10.csv.gz",
+      "sha256": "7b2ff2da9bdd15ae79db9cdbe2e94ac239237f56c68a9c207ad4aaf313fcb596",
+      "csv_sha256": "d1c52adf74ddbbb3f5db764562f58eebcce8c6ccf84f6f3e45d2e44f79ee2510"
+    },
+    {
+      "id": "ordered-01",
+      "source": "ordered",
+      "timeframe": "1D",
+      "rows": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "observedAt": "2026-11-29T04:20:59.622Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (1).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-01-ordered-1D.csv.gz",
+      "sha256": "a077b9738c9131c7ab769f358f911d99a7023ed0e2954318146a0028a7f10b2f",
+      "csv_sha256": "bc95a41c6c9cbad9d7653742e24eaf668e0403175d0bb1c94eced1c5fd55f13c"
+    },
+    {
+      "id": "ordered-02",
+      "source": "ordered",
+      "timeframe": "1W",
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "observedAt": "2026-11-29T04:21:34.911Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (2).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-02-ordered-1W.csv.gz",
+      "sha256": "7e5e3001888e6c2ad8d71544bd2644cc8fe6ff0ea740abac4c427bc489e614ec",
+      "csv_sha256": "7b95dd524ac2b155aa8f7bd23a35b40c5226e1340e5f6f5b814e728ca566331d"
+    },
+    {
+      "id": "ordered-03",
+      "source": "ordered",
+      "timeframe": "1M",
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "observedAt": "2026-11-29T04:21:36.118Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (3).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-03-ordered-1M.csv.gz",
+      "sha256": "b25bcb8befb38bbc5e4acf2d109040cf44f3b024d84e3cefcb7715d67e9f0707",
+      "csv_sha256": "2460cb1079086ee9316cf8eaab55a3f6761c96cffec970adf71831b2e58e4c87"
+    },
+    {
+      "id": "ordered-04",
+      "source": "ordered",
+      "timeframe": "1",
+      "rows": 12,
+      "first": 1795756380000,
+      "last": 1795757040000,
+      "observedAt": "2026-11-29T04:21:37.320Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (4).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-04-ordered-1.csv.gz",
+      "sha256": "564ec23b2a9186cf8b4f39b13b529932d2214c187a69fb127eb6819ccb54a810",
+      "csv_sha256": "3fe0c91419e795287108a4ca9a2f90620124916a1fe106a40a4d9fccf07e5a82"
+    },
+    {
+      "id": "ordered-05",
+      "source": "ordered",
+      "timeframe": "5",
+      "rows": 12,
+      "first": 1795753500000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:21:38.541Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (5).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-05-ordered-5.csv.gz",
+      "sha256": "1c72fc32bd3222975cb209f40d7562035eb576cc84f99bba427c46d2d70971bf",
+      "csv_sha256": "d7569dc8c05ce71be77c555e3fe7234d972da66542976fcdd3dbfd1d6584ec55"
+    },
+    {
+      "id": "ordered-06",
+      "source": "ordered",
+      "timeframe": "15",
+      "rows": 12,
+      "first": 1795746600000,
+      "last": 1795756500000,
+      "observedAt": "2026-11-29T04:21:39.785Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (6).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-06-ordered-15.csv.gz",
+      "sha256": "e2c774e810ca93f2284831d680545cb80171cd9c8eb087d02096394ef9a7ff3d",
+      "csv_sha256": "87d73442576f5c82ac15998cde07f44a55ba2e51bcf1fdf8cd455ace5647122a"
+    },
+    {
+      "id": "ordered-07",
+      "source": "ordered",
+      "timeframe": "30",
+      "rows": 12,
+      "first": 1795665600000,
+      "last": 1795755600000,
+      "observedAt": "2026-11-29T04:21:41.108Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (7).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-07-ordered-30.csv.gz",
+      "sha256": "eb6957b54565e542ea61a02eb8d2adb1eee462e75557f1c53147310d4aedfd7b",
+      "csv_sha256": "c5f11c1a989a02f8729c9529a4197a35101c5e4d9782322fa86c85698cb0e1f8"
+    },
+    {
+      "id": "ordered-08",
+      "source": "ordered",
+      "timeframe": "60",
+      "rows": 12,
+      "first": 1795579200000,
+      "last": 1795755600000,
+      "observedAt": "2026-11-29T04:21:42.346Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (8).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-08-ordered-60.csv.gz",
+      "sha256": "3ba1eb3643c6c2aee8c60a4dd7702b055596d8ae61ccfa9b7263a1c61d5013b3",
+      "csv_sha256": "a5da663ca6e249cb15c02e65cef2b60bd89b57302c5017e735e90913c05d2efb"
+    },
+    {
+      "id": "ordered-09",
+      "source": "ordered",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:21:43.600Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge (9).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-09-ordered-10.csv.gz",
+      "sha256": "7b2ff2da9bdd15ae79db9cdbe2e94ac239237f56c68a9c207ad4aaf313fcb596",
+      "csv_sha256": "d1c52adf74ddbbb3f5db764562f58eebcce8c6ccf84f6f3e45d2e44f79ee2510",
+      "repeatOf": "ordered-00"
+    },
+    {
+      "id": "reverse-10",
+      "source": "reverse",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:22:00.880Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge reversed.csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-10-reverse-10.csv.gz",
+      "sha256": "7b2ff2da9bdd15ae79db9cdbe2e94ac239237f56c68a9c207ad4aaf313fcb596",
+      "csv_sha256": "d1c52adf74ddbbb3f5db764562f58eebcce8c6ccf84f6f3e45d2e44f79ee2510"
+    },
+    {
+      "id": "reverse-11",
+      "source": "reverse",
+      "timeframe": "1D",
+      "rows": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "observedAt": "2026-11-29T04:22:02.103Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge reversed (1).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-11-reverse-1D.csv.gz",
+      "sha256": "a077b9738c9131c7ab769f358f911d99a7023ed0e2954318146a0028a7f10b2f",
+      "csv_sha256": "bc95a41c6c9cbad9d7653742e24eaf668e0403175d0bb1c94eced1c5fd55f13c"
+    },
+    {
+      "id": "reverse-12",
+      "source": "reverse",
+      "timeframe": "1W",
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "observedAt": "2026-11-29T04:22:03.324Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge reversed (2).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-12-reverse-1W.csv.gz",
+      "sha256": "7e5e3001888e6c2ad8d71544bd2644cc8fe6ff0ea740abac4c427bc489e614ec",
+      "csv_sha256": "7b95dd524ac2b155aa8f7bd23a35b40c5226e1340e5f6f5b814e728ca566331d"
+    },
+    {
+      "id": "reverse-13",
+      "source": "reverse",
+      "timeframe": "1M",
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "observedAt": "2026-11-29T04:22:04.535Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge reversed (3).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-13-reverse-1M.csv.gz",
+      "sha256": "b25bcb8befb38bbc5e4acf2d109040cf44f3b024d84e3cefcb7715d67e9f0707",
+      "csv_sha256": "2460cb1079086ee9316cf8eaab55a3f6761c96cffec970adf71831b2e58e4c87"
+    },
+    {
+      "id": "reverse-14",
+      "source": "reverse",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:22:05.753Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge reversed (4).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-14-reverse-10.csv.gz",
+      "sha256": "7b2ff2da9bdd15ae79db9cdbe2e94ac239237f56c68a9c207ad4aaf313fcb596",
+      "csv_sha256": "d1c52adf74ddbbb3f5db764562f58eebcce8c6ccf84f6f3e45d2e44f79ee2510",
+      "repeatOf": "reverse-10"
+    },
+    {
+      "id": "only-15",
+      "source": "only",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:22:08.816Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge gaps only.csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-15-only-10.csv.gz",
+      "sha256": "de2510c9a29d11bf1250740b875e1a44aad630f2e200f054adee44beffeceb81",
+      "csv_sha256": "97b6c9ddc611e19398888a321d4f3449ed495b0be2549bf448d8b264f29628bd"
+    },
+    {
+      "id": "only-16",
+      "source": "only",
+      "timeframe": "1D",
+      "rows": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "observedAt": "2026-11-29T04:22:10.085Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge gaps only (1).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-16-only-1D.csv.gz",
+      "sha256": "06cbcda362e5005882f55d3c0a6c7ad8d9ef53c6b9ec58e54c2ff3187ddcb8c3",
+      "csv_sha256": "c7e79daec03209f784d85204136dd1ff346027d39424241b8f3f1e8c0ffcf06f"
+    },
+    {
+      "id": "only-17",
+      "source": "only",
+      "timeframe": "1W",
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "observedAt": "2026-11-29T04:22:11.321Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge gaps only (2).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-17-only-1W.csv.gz",
+      "sha256": "2fd9a0ae9d3ee6320173a4998747fcd70166fdf7cf7918b76e4fa9c148ef344b",
+      "csv_sha256": "b64d66ba5b87f1503c08462fad35cf95f7ab14a01070de1656ffcfd0b4e82e60"
+    },
+    {
+      "id": "only-18",
+      "source": "only",
+      "timeframe": "1M",
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "observedAt": "2026-11-29T04:22:12.562Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge gaps only (3).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-18-only-1M.csv.gz",
+      "sha256": "763a1410da47b04424085ee7d1d681eb83a545b7516552993ae205255ce0d9ac",
+      "csv_sha256": "1de3ebce372e8d3c99b86455aaff57a0ffb58052f1955f80b8ced74b41981b1b"
+    },
+    {
+      "id": "only-19",
+      "source": "only",
+      "timeframe": "10",
+      "rows": 12,
+      "first": 1795750200000,
+      "last": 1795756800000,
+      "observedAt": "2026-11-29T04:22:13.769Z",
+      "downloadName": "pine-logs-TW v6 first weekly merge gaps only (4).csv",
+      "file": "pine-tv-taiwan-momentum-probes-20261129-19-only-10.csv.gz",
+      "sha256": "de2510c9a29d11bf1250740b875e1a44aad630f2e200f054adee44beffeceb81",
+      "csv_sha256": "97b6c9ddc611e19398888a321d4f3449ed495b0be2549bf448d8b264f29628bd",
+      "repeatOf": "only-15"
+    }
+  ]
+}

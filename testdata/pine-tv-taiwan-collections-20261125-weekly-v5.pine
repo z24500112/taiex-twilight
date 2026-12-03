@@ -1,0 +1,33 @@
+//@version=5
+indicator("Pine Taiwan Weekly Collections 5", precision=10)
+packWeekly() =>
+    a = matrix.new<float>(2, 2)
+    a.set(0, 0, open)
+    a.set(0, 1, high)
+    a.set(1, 0, low)
+    a.set(1, 1, close)
+    m = map.new<string, float>()
+    m.put("Low", low)
+    m.put("Close", close)
+    [time, time_close, open, high, low, close, volume, a, m]
+[wt, we, wo, wh, wl, wc, wv, matrixValue, mapValue] = request.security("TWSE_DLY:3321", "1W", packWeekly(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+readM = na(matrixValue) ? na : matrixValue.get(1, 1)
+readMap = na(mapValue) ? na : mapValue.get("Low")
+hasMatrix = na(matrixValue) ? 0 : 1
+hasMap = na(mapValue) ? 0 : 1
+float vals = 0.0
+if not na(mapValue)
+    for [k, value] in mapValue
+        vals += value
+matrix<float> cloned = na
+map<string, float> shadow = na
+if not na(matrixValue)
+    cloned := matrixValue.copy()
+    cloned.set(1, 1, close)
+if not na(mapValue)
+    shadow := mapValue.copy()
+    shadow.put("Close", open)
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1793667600000 and time <= 1795482000000
+    log.info("TWMC|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(readM) + "|" + n(wt) + "|" + n(we) + "|" + n(wo) + "|" + n(wh) + "|" + n(wl) + "|" + n(wc) + "|" + n(wv) + "|" + n(readMap) + "|" + n(hasMatrix) + "|" + n(hasMap) + "|" + n(hasMatrix == 1 ? matrixValue.min() : na) + "|" + n(hasMatrix == 1 ? matrixValue.get(1, 1) : na) + "|" + n(hasMatrix == 1 ? cloned.get(1, 1) : na) + "|" + n(hasMap == 1 ? mapValue.get("Close") : na) + "|" + n(hasMap == 1 ? shadow.get("Close") : na) + "|" + n(hasMap == 1 ? vals : na) + "|" + (hasMap == 1 ? array.join(mapValue.keys(), "~") : "-"))
+plot(time >= 1793667600000 and time <= 1795482000000 ? (readM) : na, "CM_close")

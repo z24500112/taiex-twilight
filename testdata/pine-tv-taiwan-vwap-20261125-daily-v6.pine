@@ -1,0 +1,22 @@
+//@version=6
+indicator("Pine Taiwan VWAP Daily 6", precision=10)
+src = close / 11.0
+start = time == 1793926800000 or time == 1794877200000
+missing = time == 1794186000000 or time == 1794877200000 or time == 1795136400000
+masked = missing ? float(na) : src
+[a, hi, lo] = ta.vwap(src, start, 1.5)
+[gap, gap_hi, gap_lo] = ta.vwap(masked, start, 2.0)
+[nv, neg_hi, neg_lo] = ta.vwap(stdev_mult=-1.0, anchor=start, source=src)
+[nm, na_hi, na_lo] = ta.vwap(src, start, float(na))
+implicit = ta.vwap
+simple = ta.vwap(close)
+masked_default = ta.vwap(masked)
+anchored = ta.vwap(masked, start)
+never = ta.vwap(src, false)
+float conditional = na
+if close >= open
+    conditional := ta.vwap(src, start)
+plot(a, "vwap")
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1793667600000 and time <= 1795482000000
+    log.info("TWVD|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + n(a) + "," + n(hi) + "," + n(lo) + "," + n(gap) + "," + n(gap_hi) + "," + n(gap_lo) + "," + n(neg_hi) + "," + n(neg_lo) + "," + n(nm) + "," + n(na_hi) + "," + n(na_lo) + "," + n(implicit) + "," + n(simple) + "," + n(masked_default) + "," + n(anchored) + "," + n(never) + "," + n(conditional))

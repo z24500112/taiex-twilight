@@ -1,0 +1,7 @@
+{
+  "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261023&type=ALLBUT0999&response=json",
+  "body": {
+    "stat": "很抱歉，沒有符合條件的資料!",
+    "type": "ALLBUT0999"
+  }
+}

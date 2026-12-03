@@ -1,0 +1,4 @@
+//@version=5
+indicator("Taiwan Currency Namespace", overlay=true)
+plot(close, title=currency.USD)
+plot(currency.CNY == "TWD" ? close : -close, "MISSING_CCY")

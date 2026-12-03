@@ -1,0 +1,456 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "captured_on": "2026-11-25",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "dividend_adjustment": false,
+  "inputs": {
+    "shiftBars": 3
+  },
+  "sources": {
+    "v1": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v1.pine",
+      "sha256": "3215fdfff5a60cb237435e8bd786aa80a42409db04c5f410ff42d36f1efb14b8",
+      "editorHash": "b4ca6775"
+    },
+    "v2": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v2.pine",
+      "sha256": "d51c1fee68c5ed07dfd947844ffe16b8d210124cf80233e7b695534ecfe60d22",
+      "editorHash": "131a8bdf"
+    },
+    "v3": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v3.pine",
+      "sha256": "e30920b2435c3f00cc5e2a1cd27a07834126c4dcc6b433c51b20a8610aded97d",
+      "editorHash": "92c1e759"
+    },
+    "v4": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v4.pine",
+      "sha256": "1a396844191922d0b00ab5d3f26b2f8bdb90d568ff5209cc595bffe8eb60d1d2",
+      "editorHash": "502e3b64"
+    },
+    "v5": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v5.pine",
+      "sha256": "4f1656bd51008c233f4c1a64da001df303581e0a50e5d0b270925d3c6bf30a6d",
+      "editorHash": "f3ef9519"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v6.pine",
+      "sha256": "f863f509058bafedd708843bfa9819ff9392f3a5ae4e10c55d27c6b88fa82e99",
+      "editorHash": "07d6a80b"
+    },
+    "v4-series": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v4-series.pine",
+      "sha256": "4a1c7d54e8007b0c9fe5b78ff50dea530394084e4bb0bb20501f360bd0ad3a4f",
+      "editorHash": "4512baff"
+    },
+    "v5-series": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v5-series.pine",
+      "sha256": "a08b03fed5c564dd275a290ccf608f25912afddc629eb02807f7838830ce7dea",
+      "editorHash": "9188422a"
+    },
+    "v6-series": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v6-series.pine",
+      "sha256": "a3fec27019650554eaac2307de85e79d1810c32ee047d02e14506ea29fb20d03",
+      "editorHash": "f46a87bc"
+    },
+    "v3-series": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v3-series.pine",
+      "sha256": "5e2e4b6d8bfc87b539778b012e68ee32dbf0086de8924fe5516c7eccb5cd42d3",
+      "editorHash": "5f93f282"
+    },
+    "v2-series": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v2-series.pine",
+      "sha256": "9990bb637b1abde31d2d0d587738f7b6acf75923906584c4551b210efbb80a35",
+      "editorHash": "4bc57518"
+    },
+    "v1-series-blank": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v1-series-blank.pine",
+      "sha256": "bfdc275bb2a38a302d7751a41c53fb56a89e54b799a52c8d60c6046964558c1a",
+      "editorHash": "85f03a0c"
+    },
+    "v4-weekly": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v4-weekly.pine",
+      "sha256": "d26edf8ce16e24de11a81792df4a04bd9981a9dcafcfd92ba4dc6ff29d12a01e",
+      "editorHash": "5c6377bb"
+    },
+    "v6-future": {
+      "file": "pine-tv-taiwan-plot-offset-20261125-v6-future.pine",
+      "sha256": "cb9f53a46c7c18b079410a6cb0df72b03e5be65ca88c773cfaa00f47450044fc",
+      "editorHash": "c639b3b9"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "d3c4f508661d560cc7e0227c502823f0003876ad6b0337a044d7f66c14fded1c",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1W-v6",
+      "version": 6,
+      "timeframe": "1W",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1W-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "cb8c454660a5de8231824c988b197b38884e589e3a236e1672dcc690ce5230d9",
+      "rows": 316,
+      "first": 1601859600000,
+      "last": 1795395600000
+    },
+    {
+      "id": "2330-1M-v6",
+      "version": 6,
+      "timeframe": "1M",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1M-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "95125111ee0f478f8b4aae192e25af0fb5938e616d337d7e374ea30c8778fcf9",
+      "rows": 316,
+      "first": 965091600000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "timeframe": "60",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-60-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "8f03838aea946de837b5adc47d00b779cad4e34a13b1e7b77e854e2add7ac387",
+      "rows": 316,
+      "first": 1787202000000,
+      "last": 1795496400000
+    },
+    {
+      "id": "2330-30-v6",
+      "version": 6,
+      "timeframe": "30",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-30-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "f8d2d303cf44fc45aa198b96fef38f217ee7f0d5adb05bd972344aabe3e3bfe6",
+      "rows": 316,
+      "first": 1790830800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "2330-15-v6",
+      "version": 6,
+      "timeframe": "15",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-15-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "1d37a55c3424a4c7b46b5945e56fe52fc4a92a52bc3d28a0091fc7bffd11f480",
+      "rows": 316,
+      "first": 1793329200000,
+      "last": 1795497300000
+    },
+    {
+      "id": "2330-10-v6",
+      "version": 6,
+      "timeframe": "10",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-10-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "5d7b003867c196da4a45dd5918852d29884eb14938194f202e6f385e72a0fc30",
+      "rows": 316,
+      "first": 1794190800000,
+      "last": 1795497600000
+    },
+    {
+      "id": "2330-5-v6",
+      "version": 6,
+      "timeframe": "5",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-5-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "f3c52457aa06da71edb11892f1e2db5e7b2bb599875372cd2110dd89783d30c0",
+      "rows": 316,
+      "first": 1794877800000,
+      "last": 1795497600000
+    },
+    {
+      "id": "2330-1-v6",
+      "version": 6,
+      "timeframe": "1",
+      "kind": "fixed",
+      "program": "v6",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1-v6.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "c74ee1d5ec475953a0636216e551cee48effd65af4da69d9adae46f681131409",
+      "rows": 316,
+      "first": 1795408080000,
+      "last": 1795497840000
+    },
+    {
+      "id": "2330-1D-v1",
+      "version": 1,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v1",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v1.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE"
+      ],
+      "csv_sha256": "83526e1ea629f0966b4262017fc65f72d86ef47510ad0294c998328bf72c3908",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v2",
+      "version": 2,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v2",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v2.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE"
+      ],
+      "csv_sha256": "83526e1ea629f0966b4262017fc65f72d86ef47510ad0294c998328bf72c3908",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v3",
+      "version": 3,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v3",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v3.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE"
+      ],
+      "csv_sha256": "1b55e890cd7180a2b37ef9af14c031119965036f4ab8dd5b5a19bbab060e50f1",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v4",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v4.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "e67e5d3b216d57f21e2814a52d420324eb45cd1e4b9be12b1068c07111a26783",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "program": "v5",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v5.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "e67e5d3b216d57f21e2814a52d420324eb45cd1e4b9be12b1068c07111a26783",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v5-series",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "series",
+      "program": "v5-series",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v5-series.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR",
+        "PTO_SERIES"
+      ],
+      "csv_sha256": "32bc8760d3ba5b5aa7acc53ec1cee93bf956871b2576d438ae404b6347f3f558",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4-series",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "series",
+      "program": "v4-series",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v4-series.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR",
+        "PTO_SERIES"
+      ],
+      "csv_sha256": "32bc8760d3ba5b5aa7acc53ec1cee93bf956871b2576d438ae404b6347f3f558",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4-weekly",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "weekly",
+      "program": "v4-weekly",
+      "file": "pine-tv-taiwan-plot-offset-20261125-2330-1D-v4-weekly.csv.gz",
+      "names": [
+        "PTO_RAW",
+        "PTO_FWD",
+        "PTO_BACK",
+        "PTO_EDGE",
+        "PTO_CHAR"
+      ],
+      "csv_sha256": "ebb0a771b5ea9cbc35409ce8032c19c42f8d0ce55c9090301bdc2c7bf7ff2ce8",
+      "rows": 316,
+      "first": 1754442000000,
+      "last": 1795482000000
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "v1-series-blank",
+      "version": 1,
+      "line": 1,
+      "column": 1,
+      "message": "Error: Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+    },
+    {
+      "program": "v2-series",
+      "version": 2,
+      "line": 11,
+      "column": 0,
+      "message": "Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+    },
+    {
+      "program": "v3-series",
+      "version": 3,
+      "line": 11,
+      "column": 0,
+      "message": "Cannot call `plot` with arguments (series, literal string, color=literal color, offset=series); available overloads: plot(series, const string, series[color], integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot; plot(fun_arg__<arg_series_type>, const string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot"
+    },
+    {
+      "program": "v6-series",
+      "version": 6,
+      "line": 13,
+      "column": 54,
+      "code": "CE10123",
+      "message": "Cannot call \"plot\" with argument \"offset\"=\"sh\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
+    }
+  ],
+  "future": {
+    "program": "v6-future",
+    "file": "pine-tv-taiwan-plot-offset-20261125-future.png",
+    "sha256": "b05b4151da30c5df405939ba32f222774d1ca71183a6485985ca330f7fa2af20",
+    "timeframe": "1D",
+    "visible": [
+      "2026-11-18",
+      "2026-11-27"
+    ],
+    "lastPriceBar": "2026-11-24",
+    "lastShiftedBar": "2026-11-27",
+    "lastForward": 2255.24,
+    "lastCharacter": 2295.24
+  },
+  "site": "pine-site-taiwan-plot-offset-20261124.json"
+}

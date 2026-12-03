@@ -1,0 +1,12 @@
+{
+  "source": "Site daily price API TestPineTaiwanPeriodDailyInputs",
+  "source_sha256": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+  "symbol": "2330",
+  "date": "2026-11-24",
+  "open": 2230,
+  "high": 2230,
+  "low": 2230,
+  "close": 2230,
+  "non_block_volume": 11501344,
+  "market": "twse"
+}

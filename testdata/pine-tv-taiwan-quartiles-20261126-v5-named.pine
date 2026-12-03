@@ -1,0 +1,15 @@
+//@version=5
+indicator("TW Window Named Values 5", precision=8)
+measure(float x, int k) =>
+    [ta.percentrank(length=k, source=x), ta.percentile_nearest_rank(percentage=75, source=x, length=k), ta.percentile_linear_interpolation(length=k, percentage=25, source=x)]
+nested(float x, int k) =>
+    measure(x, k)
+n = dayofweek == dayofweek.monday ? 5 : 3
+src = time >= 1793494800000 ? close - open : na
+[r, q, l] = nested(src, n)
+plot(bar_index, "Index")
+plot(time_close, "End")
+plot(volume, "Volume shares")
+plot(r, "Named Rank")
+plot(q, "Named Nearest")
+plot(l, "Named Linear")

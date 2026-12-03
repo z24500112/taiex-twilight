@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan Table Clear Bounds 6", precision=10)
+active = time == 1795136400000
+var table panel = table.new(position.top_right, 3, 3)
+if active
+    table.cell(panel, 0, 0, "Control")
+    panel.clear(start_column=0, start_row=0, end_column=1, end_row=3)
+plot(close, "TTErrorGate")

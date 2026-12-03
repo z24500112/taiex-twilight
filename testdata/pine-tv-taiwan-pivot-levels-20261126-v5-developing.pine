@@ -1,0 +1,4 @@
+//@version=5
+indicator("TW Pivot check 5 developing")
+levels = ta.pivot_point_levels("Woodie", dayofmonth == 12, true)
+plot(array.get(levels, 0))

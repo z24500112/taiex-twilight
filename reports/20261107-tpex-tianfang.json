@@ -1,0 +1,57 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/announcement?startDate=2021%2F01%2F01&endDate=2026%2F11%2F07&cate=all&txtKeyword=%E5%A4%A9%E6%96%B9&response=json",
+  "body": {
+    "date": "20210101~20261107",
+    "tables": [
+      {
+        "subtitle": "查詢範圍: 110/01/01~115/11/07",
+        "fields": [
+          "項次",
+          "資料日期",
+          "發文字號",
+          "主旨",
+          "詳細資料"
+        ],
+        "data": [
+          [
+            1,
+            "112/06/19",
+            "證櫃監字第11200051351號",
+            "天方能源科技股份有限公司（股票代號：3073，下稱天方能源公司）普通股股票8,705,019股（不含私募普通股股票23,394,537股），...",
+            "./announce/detail.html?content_file=MTEyMDAwNTEzNTEuaHRtbA%3D%3D&docId=MTEyMDAwNTEzNTE%3D"
+          ],
+          [
+            2,
+            "112/02/16",
+            "證櫃監字第11202002711號",
+            "公告天方能源科技股份有限公司上櫃之普通股股票（股票代號：3073）自112年2月20日起停止在證券商營業處所買賣。",
+            "./announce/detail.html?content_file=MTEyMDIwMDI3MTEuaHRtbA%3D%3D&docId=MTEyMDIwMDI3MTE%3D"
+          ],
+          [
+            3,
+            "110/03/02",
+            "證櫃視字第11012005211號",
+            "公告天方能源科技股份有限公司股票、兆遠科技股份有限公司股票處置措施及期間。",
+            "./announce/detail.html?content_file=MTEwMTIwMDUyMTEuaHRtbA%3D%3D&docId=MTEwMTIwMDUyMTE%3D"
+          ],
+          [
+            4,
+            "110/02/24",
+            "證櫃視字第11012004781號",
+            "公告天方能源科技股份有限公司股票、僑威科技股份有限公司股票、金麗科技股份有限公司股票、意德士科技股份有限公司股票處置措施及期間。",
+            "./announce/detail.html?content_file=MTEwMTIwMDQ3ODEuaHRtbA%3D%3D&docId=MTEwMTIwMDQ3ODE%3D"
+          ],
+          [
+            5,
+            "110/02/17",
+            "證櫃監字第11000009471號",
+            "天方能源科技股份有限公司（股票代號：3073，原名：凱柏實業股份有限公司）普通股股票自110年2月19日起恢復為櫃檯買賣，惟證券經紀商於接受...",
+            "./announce/detail.html?content_file=MTEwMDAwMDk0NzEuaHRtbA%3D%3D&docId=MTEwMDAwMDk0NzE%3D"
+          ]
+        ],
+        "totalCount": 5
+      }
+    ],
+    "stat": "ok"
+  }
+}

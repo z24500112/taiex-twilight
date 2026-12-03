@@ -1,0 +1,4 @@
+//@version=4
+study("Pine Taiwan Display 4", precision=10)
+plot(close, "TWCD_none", display=display.none)
+plot(open, "TWCD_all", display=display.all)

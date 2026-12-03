@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine Taiwan session verification", overlay=true)
+d = time_close("1D")
+w = time_close("1W")
+m = time_close("1M")
+[dOpen, dClose] = request.security(syminfo.tickerid, "1D", [time, time_close], lookahead=barmerge.lookahead_on)
+[wOpen, wClose] = request.security(syminfo.tickerid, "1W", [time, time_close], lookahead=barmerge.lookahead_on)
+[mOpen, mClose] = request.security(syminfo.tickerid, "1M", [time, time_close], lookahead=barmerge.lookahead_on)
+plot(time_close - time, "Session length ms", display=display.data_window)
+if (barstate.islast or barstate.isconfirmed) and bar_index >= last_bar_index - 319
+    log.info("TWCLK|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + str.tostring(d) + "|" + str.tostring(w) + "|" + str.tostring(m) + "|" + str.tostring(dOpen) + "|" + str.tostring(dClose) + "|" + str.tostring(wOpen) + "|" + str.tostring(wClose) + "|" + str.tostring(mOpen) + "|" + str.tostring(mClose) + "|" + str.tostring(barstate.isrealtime) + "|" + str.tostring(barstate.isconfirmed))
+if barstate.islast
+    log.info("TWCLKMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

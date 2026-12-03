@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine TW strings boundaries v6", precision=10)
+emit(string name, string value) =>
+    log.info("PSTR~" + str.tostring(time) + "~" + name + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PSTQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    emit("substring_equal", str.substring(syminfo.ticker, 2, 2))
+    emit("substring_at_end", str.substring(syminfo.ticker, 4))
+    emit("substring_na_end", str.substring(syminfo.ticker, 1, int(na)))
+    emit("substring_overshoot_end", str.substring(syminfo.ticker, 1, 600))
+    emit("replace_empty_last", str.replace(syminfo.ticker, "", ":", 4))
+    emit("replace_empty_past", str.replace(syminfo.ticker, "", ":", 5))
+plot(close, "PSTR Close")

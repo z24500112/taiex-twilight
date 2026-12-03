@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW v6 FH year-end calendar", precision=16, calc_bars_count=10000)
+n(float x) => str.tostring(x, "0.################")
+host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume)
+carried = request.financial("TWSE:2317", "TOTAL_EQUITY", "FH", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+updated = request.financial("TWSE:2317", "TOTAL_EQUITY", "FH", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+[sourceTime, sourceClose, sourceValue] = request.security("FUND:TWSE;2317;TOTAL_EQUITY_FH", "1D", [time, time_close, close], gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+[peerTime, peerClose, peerPrice, peerVolume, peerCarried, peerUpdated] = request.security("TWSE:2317", timeframe.period, [time, time_close, close, volume, carried, updated], gaps=barmerge.gaps_off)
+[dayTimes, dayCloses, dayOn] = request.security_lower_tf("TWSE:2317", "1D", [time, time_close, updated], ignore_invalid_timeframe=true)
+if time >= timestamp("Asia/Taipei", 2005, 12, 1, 0, 0) and time < timestamp("Asia/Taipei", 2006, 1, 14, 0, 0)
+    log.info("HFY|TWSE:2317|" + host + "|" + n(carried) + "|" + n(updated) + "|" + n(sourceTime) + "|" + n(sourceClose) + "|" + n(sourceValue) + "|" + n(peerTime) + "|" + n(peerClose) + "|" + n(peerPrice) + "|" + n(peerVolume) + "|" + n(peerCarried) + "|" + n(peerUpdated) + "|" + array.join(dayTimes, ",") + "|" + array.join(dayCloses, ",") + "|" + array.join(dayOn, ","))
+plot(carried, "Hon Hai equity")
+plot(updated, "Hon Hai updates")

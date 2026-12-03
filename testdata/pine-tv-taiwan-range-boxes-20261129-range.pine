@@ -1,0 +1,59 @@
+//@version=6
+indicator("TW v6 four-bar range boxes", overlay=false, precision=8, calc_bars_count=48, max_boxes_count=20)
+var box current = na
+var box prior = na
+var box timed = na
+var int leftIndex = na
+var int leftTime = na
+var float peak = na
+var float trough = na
+if na(current) or bar_index % 4 == 0
+    if not na(prior)
+        box.delete(prior)
+    if not na(current)
+        prior := box.copy(current)
+        box.delete(current)
+    if not na(timed)
+        box.delete(timed)
+    leftIndex := bar_index
+    leftTime := time
+    peak := high
+    trough := low
+    current := box.new(chart.point.from_index(leftIndex, high), chart.point.from_index(bar_index, low), border_color=color.blue)
+    timed := box.new(leftTime, high, time_close, low, xloc=xloc.bar_time, border_color=color.orange)
+else
+    peak := math.max(peak, high)
+    trough := math.min(trough, low)
+if bar_index % 2 == 0
+    firstPoint = chart.point.from_index(leftIndex, peak)
+    lastPoint = chart.point.from_index(bar_index, trough)
+    current.set_top_left_point(firstPoint)
+    current.set_bottom_right_point(lastPoint)
+    firstPoint.price := close
+    lastPoint.price := open
+    timed.set_left(leftTime)
+    timed.set_top(peak)
+    timed.set_right(time_close)
+    timed.set_bottom(trough)
+else
+    box.set_lefttop(current, leftIndex, peak)
+    box.set_rightbottom(current, bar_index, trough)
+    timed.set_top_left_point(chart.point.from_time(leftTime, peak))
+    timed.set_bottom_right_point(chart.point.from_time(time_close, trough))
+plot(bar_index, "BX index")
+plot(time, "BX time")
+plot(time_close, "BX end")
+plot(volume, "BX shares")
+plot(box.all.size(), "BX live")
+plot(current.get_left(), "BX left")
+plot(current.get_right(), "BX right")
+plot(current.get_top(), "BX top")
+plot(current.get_bottom(), "BX bottom")
+plot(timed.get_left(), "BX clock left")
+plot(timed.get_right(), "BX clock right")
+plot(timed.get_top(), "BX clock top")
+plot(timed.get_bottom(), "BX clock bottom")
+plot(na(prior) ? na : prior.get_left(), "BX prior left")
+plot(na(prior) ? na : prior.get_right(), "BX prior right")
+plot(na(prior) ? na : prior.get_top(), "BX prior top")
+plot(na(prior) ? na : prior.get_bottom(), "BX prior bottom")

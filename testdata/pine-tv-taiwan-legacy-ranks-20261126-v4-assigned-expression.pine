@@ -1,0 +1,5 @@
+//@version=4
+study("Pine TW Rank In Assignment")
+rank = dayofmonth % 2
+result = 1 + valuewhen(close >= open, close, rank)
+plot(result, "LR_invalid")

@@ -1,0 +1,22 @@
+//@version=6
+import TradingView/RelativeValue/4 as RV
+indicator("Pine Taiwan RelativeValue 6", precision=12, calc_bars_count=54)
+length = input.int(3, "History periods")
+n(x) => str.tostring(x, "#.################")
+quoteLine(t,e,o,h,l,c,v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+dayAnchor = timeframe.change("D")
+weekAnchor = timeframe.change("W")
+cur = RV.calcCumulativeSeries(volume, dayAnchor)
+curW = RV.calcCumulativeSeries(volume, weekAnchor)
+pTime = RV.averageAtTime(volume, length, "D")
+pAnchor = RV.averageAtTime(volume, length, dayAnchor)
+pRegular = RV.averageAtTime(volume, length, "D", false)
+pClose = RV.averageAtTime(close, length, dayAnchor, false)
+pWeek = RV.averageAtTime(volume, 2, "W", true)
+plot(pTime, "Cumulative history", display=display.none)
+plot(pRegular, "Regular history", display=display.none)
+plot(pClose, "Close history", display=display.none)
+if barstate.isconfirmed
+    log.info("TWRV~" + n(bar_index) + "~" + quoteLine(time,time_close,open,high,low,close,volume) + "~" + n(cur) + "," + n(curW) + "," + n(pTime) + "," + n(pAnchor) + "," + n(pRegular) + "," + n(pClose) + "," + n(pWeek) + "," + n(cur / pTime))
+if barstate.islast
+    log.info("TWRVMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + n(length) + "~" + (chart.is_standard ? "true" : "false") + "~" + n(time))

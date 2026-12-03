@@ -1,0 +1,8 @@
+{
+    "policy": "Only insert explicitly listed official institutional rows where canonical institutional row is absent; omitted stocks remain unknown.",
+    "date_to": "2026-11-06",
+    "date_from": "2021-11-07",
+    "captured_at": "2026-11-07T16:48:34.344609+08:00",
+    "official_rows": 27179,
+    "institutional_rows": 2589779
+}

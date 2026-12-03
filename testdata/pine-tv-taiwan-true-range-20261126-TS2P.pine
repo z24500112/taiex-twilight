@@ -1,0 +1,14 @@
+//@version=2
+study("TW Conditional TR 2 Pos", overlay=false)
+up = close > open
+down = close < open
+s = up ? tr(false) : na
+a = down ? tr(true) : na
+p = up ? tr : na
+plot(s, "TS2P_s")
+plot(a, "TS2P_a")
+plot(p, "TS2P_p")
+plot(s[1], "TS2P_s1")
+plot(a[1], "TS2P_a1")
+plot(p[1], "TS2P_p1")
+plot(volume, "TS2P_volume")

@@ -1,0 +1,4181 @@
+{
+  "fixture": "pine-tv-taiwan-named-palette-20261126.json",
+  "fixture_sha256": "32c2f20bd1cc95852c0c216b6fa3746b1a996775d1f472bb702e0a0d42bc7648",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "inputs": {
+    "60": {
+      "matched": 58,
+      "absent": 370,
+      "forming": 0,
+      "different": 17,
+      "fields": {
+        "volume": 17,
+        "open": 3,
+        "close": 4
+      },
+      "examples": [
+        {
+          "time": 1793757600000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            5435000
+          ],
+          "site": [
+            5441000
+          ]
+        },
+        {
+          "time": 1793840400000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            13544000
+          ],
+          "site": [
+            13566000
+          ]
+        },
+        {
+          "time": 1793844000000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            4025000
+          ],
+          "site": [
+            4043000
+          ]
+        },
+        {
+          "time": 1793930400000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            18585000
+          ],
+          "site": [
+            18610000
+          ]
+        },
+        {
+          "time": 1793934000000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            10735000
+          ],
+          "site": [
+            10749000
+          ]
+        },
+        {
+          "time": 1794272400000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            13161000
+          ],
+          "site": [
+            13165000
+          ]
+        }
+      ]
+    },
+    "1D": {
+      "matched": 442,
+      "absent": 2,
+      "forming": 0,
+      "different": 1,
+      "fields": {
+        "volume": 1
+      },
+      "examples": [
+        {
+          "time": 1795482000000,
+          "fields": [
+            "volume"
+          ],
+          "native": [
+            11501344
+          ],
+          "site": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "P6",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P6_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P6_end": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P5",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P5_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P5_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P4",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P4_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P4_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P3_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P3_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P2_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P2_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P1",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "P1_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "P1_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      }
+    },
+    {
+      "id": "P6",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P6_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P6_end": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "P5",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P5_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P5_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "P4",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P4_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P4_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P3_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P3_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P2_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P2_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "P1",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "P1_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "P1_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {
+        "aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      }
+    },
+    {
+      "id": "B6",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B6_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B6_end": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B5",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B5_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B5_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B4",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B4_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B4_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B3",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B3_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B3_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B2",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B2_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B2_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B1",
+      "timeframe": "1D",
+      "status": "model",
+      "checks": {
+        "B1_aqua": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_black": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_blue": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_fuchsia": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_gray": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_green": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_lime": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_maroon": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_navy": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_olive": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_orange": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_purple": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_red": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_silver": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_teal": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_white": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_yellow": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        },
+        "B1_volume": {
+          "compared": 442,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1738544400000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B6",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B6_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B6_end": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B5",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B5_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B5_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B4",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B4_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B4_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B3",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B3_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B3_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B2",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B2_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B2_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    },
+    {
+      "id": "B1",
+      "timeframe": "60",
+      "status": "model",
+      "checks": {
+        "B1_aqua": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_black": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_blue": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_fuchsia": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_gray": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_green": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_lime": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_maroon": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_navy": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_olive": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_orange": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_purple": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_red": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_silver": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_teal": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_white": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_yellow": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "B1_volume": {
+          "compared": 58,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "colors": {}
+    }
+  ],
+  "runtime_sha256": "3e7df9e12ebc2592c6de92bab4ea413375623a242989e5f17d24ac7347daf0db",
+  "summary": {
+    "models": 24,
+    "values": {
+      "compared": 109000,
+      "missing": 0,
+      "differences": 0
+    },
+    "colors": {
+      "compared": 51000,
+      "missing": 0,
+      "differences": 0
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "version": 6,
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "layout": "Pine 相容性驗證",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartAdjustment": "dividend adjustment off",
+  "barReplay": false,
+  "marketState": "closed",
+  "siteInputs": {
+    "file": "pine-site-taiwan-closed-windows-20261203-inputs.json.gz",
+    "sha256": "ef948b5e9c1dd109e87c6c2af0c4518dc20396eb11512637f5116dde3b11405b"
+  },
+  "calcBarsCount": 13,
+  "chartSymbol": "TWSE_DLY:2330",
+  "sources": {
+    "L_chart_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(syminfo.tickerid, timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_chart_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "155c961c7da6d6f386f4d828b26d397a37459b2c0dc9b891b790546ee386bf35",
+      "editorFNV": "5296e545"
+    },
+    "L_listed_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"TWSE:2330\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_listed_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "fe8d83032f2b897341920f050e7a5ebb326b7731f280ec771b288bd48aa76f8b",
+      "editorFNV": "e8370aeb"
+    },
+    "L_delayed_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"TWSE_DLY:2330\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_delayed_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "b1950d77d6cb9e128fbf9c277320260def2b96342035c0f02ac02b13376eeece",
+      "editorFNV": "e74646f8"
+    },
+    "L_empty_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_empty_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "8e9ca7fbf19ec335c92a98ec76ec8a4724e27c559a4a107b84ef6d79bac001b4",
+      "editorFNV": "3d0c792a"
+    },
+    "L_chart_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(syminfo.tickerid, timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_chart_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "d3cd5b5df909830aef2df24ab1654ed0736fc40f14c9c5dc71ab528007c116b3",
+      "editorFNV": "78d9d6a9"
+    },
+    "L_listed_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"TWSE:2330\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_listed_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "322c003cd029d76caac489b567726352262a1a39b86cb8bfc77544e34890be27",
+      "editorFNV": "d18944af"
+    },
+    "L_delayed_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"TWSE_DLY:2330\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_delayed_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "6a6d0dea0c7c3950e9f9e5ab7fabf8138c221a58baf6be54070119132fae45de",
+      "editorFNV": "47f85200"
+    },
+    "L_empty_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security_lower_tf(\"\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|L_empty_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x.join(\";\"))\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "a2509ff548f94e40ee8e022841b22e8bba4fdccdbd9ff9112012a37912ed50b9",
+      "editorFNV": "7740e780"
+    },
+    "S_chart_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(syminfo.tickerid, timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_chart_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "7f0af057da8011ea1dbff91320125c5e179a2548adcba725a23e12c4d0b1ab8f",
+      "editorFNV": "34f3cd7b"
+    },
+    "S_listed_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"TWSE:2330\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_listed_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "6fb5db2e33ae447a3d75cb2db4aeb818b4a8248080c1b52121af6718a8123ada",
+      "editorFNV": "4423ba9f"
+    },
+    "S_delayed_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"TWSE_DLY:2330\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_delayed_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "5ab866fbba9a5641c09315be4f70a17e812475eef95bcbfdeb64bb950de4a639",
+      "editorFNV": "3301bcb4"
+    },
+    "S_empty_17": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"\", timeframe.period, barText(), calc_bars_count=17)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_empty_17|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "0171b9df030dcc2bf681eb516f7cf15ca671614686648ae17feebb88f7ffb3e4",
+      "editorFNV": "fc171c00"
+    },
+    "S_chart_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(syminfo.tickerid, timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_chart_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "51199a4a7df6e97274f3345ebe7791ddfe6625daa5b9319e27fad3d8de2ad402",
+      "editorFNV": "c1af63d"
+    },
+    "S_listed_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"TWSE:2330\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_listed_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "192d915cb5262a92f141da2f2d5cb0e030e6919bd084a60688c6c48675d4720e",
+      "editorFNV": "775b4701"
+    },
+    "S_delayed_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"TWSE_DLY:2330\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_delayed_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "4045dd5ee14cf559fe35987f7fed2882960575b7e7a912b92051bc31124ce193",
+      "editorFNV": "a9d3e15a"
+    },
+    "S_empty_5": {
+      "text": "//@version=6\nindicator(\"TW v6 minute request depth\", precision=12, calc_bars_count=13)\nn(float value) => str.tostring(value, \"#.################\")\nbarText() => n(time) + \",\" + n(time_close) + \",\" + n(open) + \",\" + n(high) + \",\" + n(low) + \",\" + n(close) + \",\" + n(volume) + \",\" + n(bar_index)\nx = request.security(\"\", timeframe.period, barText(), calc_bars_count=5)\nif time >= timestamp(\"Asia/Taipei\", 2021, 1, 1, 0, 0)\n    log.info(\"TD6|S_empty_5|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + barText() + \"|\" + n(last_bar_time) + \",\" + n(last_bar_index) + \"|\" + x)\nplot(bar_index, \"Chart bar index\")\n",
+      "sha256": "535451562f33e9f4d4e24bcd4f7d1cafce076caaae0efcc37087d52b41f98f68",
+      "editorFNV": "c7089978"
+    }
+  },
+  "captures": [
+    {
+      "case": "L_chart_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "d3a0da82e868ba0d7c32715a3ac79f3d01e29d828fb0d6ed5f49804cbb9e3876",
+      "download": "pine-logs-TW v6 minute request depth.csv"
+    },
+    {
+      "case": "L_chart_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "b00b4d9ca7d9181a2260b7075e62ce72f70a250222a89814d3815c0dbb912739",
+      "download": "pine-logs-TW v6 minute request depth (1).csv"
+    },
+    {
+      "case": "L_listed_17",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "877b781c8bf9836963d3632ecf6c0a2bb15b3a6b644a54e4baa428c9d2f35d62",
+      "download": "pine-logs-TW v6 minute request depth (2).csv"
+    },
+    {
+      "case": "L_listed_17",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "cecf6c59e110bb5854492ecd945ee78edf7fdef2ae0a78362257a5b56ce113fc",
+      "download": "pine-logs-TW v6 minute request depth (3).csv"
+    },
+    {
+      "case": "L_delayed_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "27494a109d9d21bdecc79d82ae55973cd28243c9489733b868499413c6bbbdfb",
+      "download": "pine-logs-TW v6 minute request depth (4).csv"
+    },
+    {
+      "case": "L_delayed_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "d746f86a459465f74910a802891200f40a13fabde710531679baed4fbb590171",
+      "download": "pine-logs-TW v6 minute request depth (5).csv"
+    },
+    {
+      "case": "L_empty_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "aef24e51fb32bd8bb43e3ad2fdd5cb4db69337031a8ac8b5e546fb0a6660f288",
+      "download": "pine-logs-TW v6 minute request depth (6).csv"
+    },
+    {
+      "case": "L_empty_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "c1b94b0a6b6f70644bfae12ed94049245e354b7a1db7ed21c335abea29bbbfb9",
+      "download": "pine-logs-TW v6 minute request depth (7).csv"
+    },
+    {
+      "case": "L_chart_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "7e6e78b9e4e77503c31311fbd774fd34c5e230744d586e2af1ceda0acb9a6e3b",
+      "download": "pine-logs-TW v6 minute request depth (8).csv"
+    },
+    {
+      "case": "L_chart_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "950ec15f49f29a32889d8d8764172b84454030662b3e910d78e239481276f4e2",
+      "download": "pine-logs-TW v6 minute request depth (9).csv"
+    },
+    {
+      "case": "L_listed_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "a4646d0591760ee78796e037714de1e53ce71e13a7a8974a5b4c592a9e05b0db",
+      "download": "pine-logs-TW v6 minute request depth (10).csv"
+    },
+    {
+      "case": "L_listed_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "1c8d8b8d1754e1f6182a88696ab2f424af79e1dd0fc6196e2c78d2f9dc22ab27",
+      "download": "pine-logs-TW v6 minute request depth (11).csv"
+    },
+    {
+      "case": "L_delayed_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "0d04f08dc712eddb27d6b8c3ca6bd9e377efc3832dff22c41f082fec0b0adb4c",
+      "download": "pine-logs-TW v6 minute request depth (12).csv"
+    },
+    {
+      "case": "L_delayed_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "d873fd1f1dd22b99b8ce8e6ee5312266dbd281bd4b9c80d2002cc90d57fbfc01",
+      "download": "pine-logs-TW v6 minute request depth (13).csv"
+    },
+    {
+      "case": "L_empty_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "a1766e4da061d771543f8fed4f835bf60d7e5a8703092bd30a57d7cdee512de6",
+      "download": "pine-logs-TW v6 minute request depth (14).csv"
+    },
+    {
+      "case": "L_empty_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "a631e7d69a71d2c3cab1aa49a27ecb062a16be7db05c29c9d8e48b7dfd81a708",
+      "download": "pine-logs-TW v6 minute request depth (15).csv"
+    },
+    {
+      "case": "S_chart_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "0171d660fe7144b31a4e734481a97663a80d91ad65753c5eb5940646f7318fc3",
+      "download": "pine-logs-TW v6 minute request depth (16).csv"
+    },
+    {
+      "case": "S_chart_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "d39ee974cf4743472c2723dc231a19af2feb6a4c780ee255353f49b18d6c324a",
+      "download": "pine-logs-TW v6 minute request depth (17).csv"
+    },
+    {
+      "case": "S_listed_17",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "915e941805d7dd00e121efb742181261cf849092ffd857035701f88d5a3c6f2a",
+      "download": "pine-logs-TW v6 minute request depth (18).csv"
+    },
+    {
+      "case": "S_listed_17",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "333c2ee72846cf8d771c02ce26ff4eabeb5716ff17845be7755b399a76f6843c",
+      "download": "pine-logs-TW v6 minute request depth (19).csv"
+    },
+    {
+      "case": "S_delayed_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "b0660f30d939b24974cff3c04a67de71d260554ba48da00e70d6f49bbf40a5d5",
+      "download": "pine-logs-TW v6 minute request depth (20).csv"
+    },
+    {
+      "case": "S_delayed_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "ac0efe1bb30a3f50ef5ebf1352c5c1fa687e488bd0b2fa9c5e605762e47fd3d0",
+      "download": "pine-logs-TW v6 minute request depth (21).csv"
+    },
+    {
+      "case": "S_empty_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "622e8c5e8edb180d13d68ee6b59ef7304cc742b2d5b89c4a7c6642870513d80a",
+      "download": "pine-logs-TW v6 minute request depth (22).csv"
+    },
+    {
+      "case": "S_empty_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "186d16596a30a0bc073e20fdc0c18021950080d053301c3bf9304308f653f0b2",
+      "download": "pine-logs-TW v6 minute request depth (23).csv"
+    },
+    {
+      "case": "S_chart_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "4492d95fcbc4d92a42e5e6e1605ec8c829ed4fd25e85d2d58166559c4c015a82",
+      "download": "pine-logs-TW v6 minute request depth (24).csv"
+    },
+    {
+      "case": "S_chart_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "8ae5f913fe2bb104e73529e7462e0d251d74fe40f78c75d72438968ac4701f6e",
+      "download": "pine-logs-TW v6 minute request depth (25).csv"
+    },
+    {
+      "case": "S_listed_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "e2e9d22da94347ab387b47d52002451abed1f5a11012336d885a75fc87d65176",
+      "download": "pine-logs-TW v6 minute request depth (26).csv"
+    },
+    {
+      "case": "S_listed_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "c36abde74c611b25f4a45a35d389a6d15c15d5ed6519eabeabd9ee97e3e1f98b",
+      "download": "pine-logs-TW v6 minute request depth (27).csv"
+    },
+    {
+      "case": "S_delayed_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "13171a8d4094bfd005b77d3e274fb922159d837a6ebdb6f28d44a2cc02c242b0",
+      "download": "pine-logs-TW v6 minute request depth (28).csv"
+    },
+    {
+      "case": "S_delayed_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "87e515acbad5a528f74c93e746f9a3475b24788c9904e689295f6761b43be447",
+      "download": "pine-logs-TW v6 minute request depth (29).csv"
+    },
+    {
+      "case": "S_empty_5",
+      "timeframe": "1D",
+      "rows": 13,
+      "csv_sha256": "ff130e6d540aa2f966909888f35a491edee0e6fbc065d6a5cddc6143dc625814",
+      "download": "pine-logs-TW v6 minute request depth (30).csv"
+    },
+    {
+      "case": "S_empty_5",
+      "timeframe": "1",
+      "rows": 13,
+      "csv_sha256": "a620c1ce9771ae884504358beac44f0eb99b16b2f17bdd374b904688ef517553",
+      "download": "pine-logs-TW v6 minute request depth (31).csv"
+    },
+    {
+      "case": "L_chart_17",
+      "timeframe": "1D",
+      "rows": 17,
+      "csv_sha256": "d3a0da82e868ba0d7c32715a3ac79f3d01e29d828fb0d6ed5f49804cbb9e3876",
+      "download": "pine-logs-TW v6 minute request depth (32).csv"
+    },
+    {
+      "case": "L_chart_17",
+      "timeframe": "1",
+      "rows": 17,
+      "csv_sha256": "b00b4d9ca7d9181a2260b7075e62ce72f70a250222a89814d3815c0dbb912739",
+      "download": "pine-logs-TW v6 minute request depth (33).csv"
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-minute-request-depth-20261203-logs.json.gz",
+    "sha256": "b2b33e5d4222c8560a05bb3f5057d1ed2788cfd0930bdaee37b53e0479c4227d"
+  }
+}

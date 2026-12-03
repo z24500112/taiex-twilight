@@ -1,0 +1,6 @@
+//@version=5
+indicator("Pine Taiwan brackets 5")
+prev = close[
+    1
+]
+plot(close - prev, "Delta")

@@ -1,0 +1,2144 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "caa2900d01a4a5f7e933dfecf0b22e12ca12c328263c34b8693c2433fe1d01d1",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847"
+  },
+  "summary": {
+    "native": {
+      "compared": 656,
+      "missing": 0,
+      "differences": 0
+    },
+    "site": {
+      "compared": 656,
+      "missing": 0,
+      "differences": 0
+    },
+    "messages": 7,
+    "locations": 3
+  },
+  "inputDifferences": [],
+  "matchedSiteBars": 16,
+  "cases": [
+    {
+      "id": "statement-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 96,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.effects": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Conditional length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 96,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.effects": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Conditional length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "statement-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 96,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.effects": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Conditional length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 96,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.effects": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Conditional length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "numeric-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.ifValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.switchValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.If return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Switch return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.ifValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.switchValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.If return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Switch return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "numeric-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.ifValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.switchValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.If return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Switch return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.open": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.close": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.ifValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.switchValue": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.If return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.Switch return": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "ascii-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "ascii-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    },
+    {
+      "id": "unicode-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 80,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "log.present": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.index": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.unitLength": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "log.length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "plot.String length": {
+            "compared": 16,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "expected": {
+        "program": "branch-v5",
+        "phase": "compile",
+        "line": 14,
+        "column": 5,
+        "message": "Return type of one of the 'if' or 'switch' blocks is not compatible with return type of other block(s) (void; series string)"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 14 行，第 5 欄：Return type of one of the 'if' or 'switch' blocks is not compatible with return type of other block(s) (void; series string)",
+        "location": [
+          14,
+          5
+        ]
+      },
+      "messageMatched": true,
+      "locationMatched": true
+    },
+    {
+      "expected": {
+        "program": "branch-v6",
+        "phase": "compile",
+        "line": 14,
+        "column": 5,
+        "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 14 行，第 5 欄：Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)",
+        "location": [
+          14,
+          5
+        ]
+      },
+      "messageMatched": true,
+      "locationMatched": true
+    },
+    {
+      "expected": {
+        "program": "switch-v6",
+        "phase": "compile",
+        "line": 4,
+        "column": 5,
+        "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 5 欄：Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)",
+        "location": [
+          4,
+          5
+        ]
+      },
+      "messageMatched": true,
+      "locationMatched": true
+    },
+    {
+      "expected": {
+        "program": "long-v5",
+        "phase": "runtime",
+        "bar": 7841,
+        "length": 4113,
+        "limit": 4096,
+        "message": "Error on bar 7841: String is too long 4113, max allowed length is 4096.",
+        "code": "RE10000",
+        "stack": [
+          "emitChild():15",
+          "#main():26"
+        ]
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Error on bar 7841: String is too long 4113, max allowed length is 4096."
+      },
+      "messageMatched": true,
+      "locationMatched": false
+    },
+    {
+      "expected": {
+        "program": "overflow-v5",
+        "phase": "runtime",
+        "bar": 3,
+        "length": 4097,
+        "limit": 4096,
+        "message": "Error on bar 3: String is too long 4097, max allowed length is 4096.",
+        "line": 12,
+        "column": 1
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Error on bar 3: String is too long 4097, max allowed length is 4096."
+      },
+      "messageMatched": true,
+      "locationMatched": false
+    },
+    {
+      "expected": {
+        "program": "overflow-v6",
+        "phase": "runtime",
+        "bar": 3,
+        "length": 40961,
+        "limit": 40960,
+        "message": "Error on bar 3: String is too long 40961, max allowed length is 40960.",
+        "line": 12,
+        "column": 1
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Error on bar 3: String is too long 40961, max allowed length is 40960."
+      },
+      "messageMatched": true,
+      "locationMatched": false
+    },
+    {
+      "expected": {
+        "program": "unicode-overflow-v5",
+        "phase": "runtime",
+        "bar": 0,
+        "length": 6144,
+        "limit": 4096,
+        "message": "Error on bar 0: String is too long 6144, max allowed length is 4096.",
+        "line": 7,
+        "column": 1
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Error on bar 0: String is too long 6144, max allowed length is 4096."
+      },
+      "messageMatched": true,
+      "locationMatched": false
+    }
+  ],
+  "lower": {
+    "time": 1794272400000,
+    "childBars": 265,
+    "warmup": [
+      {
+        "time": 1794201780000,
+        "closeTime": 1794201840000,
+        "open": 2235,
+        "high": 2240,
+        "low": 2235,
+        "close": 2240,
+        "volume": 66000,
+        "previous": 2235,
+        "sma3": 2235
+      },
+      {
+        "time": 1794201840000,
+        "closeTime": 1794201900000,
+        "open": 2240,
+        "high": 2240,
+        "low": 2235,
+        "close": 2235,
+        "volume": 95000,
+        "previous": 2240,
+        "sma3": 2236.6666666666665
+      }
+    ],
+    "childText": {
+      "status": "model",
+      "rows": 265,
+      "totals": {
+        "compared": 2385,
+        "missing": 0,
+        "differences": 0
+      },
+      "checks": {
+        "time": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "closeTime": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "open": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "high": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "low": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "close": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "volume": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "previous": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "sma3": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        }
+      }
+    },
+    "site": {
+      "status": "model",
+      "rows": 265,
+      "totals": {
+        "compared": 2070,
+        "missing": 0,
+        "differences": 0
+      },
+      "checks": {
+        "time": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "closeTime": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "open": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "high": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "low": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "close": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "volume": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "previous": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        },
+        "sma3": {
+          "compared": 230,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 5
+        }
+      },
+      "sameInputs": 230,
+      "nativeBars": 265,
+      "siteBars": 265,
+      "inputDifferences": [
+        {
+          "time": 1794272400000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794201780000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 66000,
+                  "site": 67000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794201840000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 95000,
+                  "site": 94000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794272400000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 4611000,
+                  "site": 4612000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272460000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794201840000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 95000,
+                  "site": 94000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794272400000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 4611000,
+                  "site": 4612000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794272460000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2280,
+                  "site": 2275
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272520000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794272400000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 4611000,
+                  "site": 4612000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794272460000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2280,
+                  "site": 2275
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794272520000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 266000,
+                  "site": 265000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272580000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794272460000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2280,
+                  "site": 2275
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794272520000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 266000,
+                  "site": 265000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272640000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794272520000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 266000,
+                  "site": 265000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272760000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794272760000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 445000,
+                  "site": 449000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272820000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794272760000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 445000,
+                  "site": 449000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794272880000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794272760000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 445000,
+                  "site": 449000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794276840000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794276840000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2270,
+                  "site": 2265
+                },
+                {
+                  "field": "volume",
+                  "native": 14000,
+                  "site": 15000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794276900000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794276840000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2270,
+                  "site": 2265
+                },
+                {
+                  "field": "volume",
+                  "native": 14000,
+                  "site": 15000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794276900000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2265,
+                  "site": 2270
+                },
+                {
+                  "field": "volume",
+                  "native": 28000,
+                  "site": 27000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794276960000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794276840000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2270,
+                  "site": 2265
+                },
+                {
+                  "field": "volume",
+                  "native": 14000,
+                  "site": 15000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794276900000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2265,
+                  "site": 2270
+                },
+                {
+                  "field": "volume",
+                  "native": 28000,
+                  "site": 27000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794277020000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794276900000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2265,
+                  "site": 2270
+                },
+                {
+                  "field": "volume",
+                  "native": 28000,
+                  "site": 27000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794277140000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794277140000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 16000,
+                  "site": 21000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794277200000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794277140000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 16000,
+                  "site": 21000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794277200000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 29000,
+                  "site": 24000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794277260000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794277140000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 16000,
+                  "site": 21000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794277200000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 29000,
+                  "site": 24000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794277320000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794277200000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 29000,
+                  "site": 24000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282060000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794282060000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2235,
+                  "site": 2230
+                },
+                {
+                  "field": "volume",
+                  "native": 44000,
+                  "site": 45000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282120000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794282060000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2235,
+                  "site": 2230
+                },
+                {
+                  "field": "volume",
+                  "native": 44000,
+                  "site": 45000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794282120000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2230,
+                  "site": 2235
+                },
+                {
+                  "field": "volume",
+                  "native": 89000,
+                  "site": 88000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282180000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794282060000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2235,
+                  "site": 2230
+                },
+                {
+                  "field": "volume",
+                  "native": 44000,
+                  "site": 45000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794282120000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2230,
+                  "site": 2235
+                },
+                {
+                  "field": "volume",
+                  "native": 89000,
+                  "site": 88000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282240000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794282120000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2230,
+                  "site": 2235
+                },
+                {
+                  "field": "volume",
+                  "native": 89000,
+                  "site": 88000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282480000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794282480000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 190000,
+                  "site": 232000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282540000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794282480000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 190000,
+                  "site": 232000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794282600000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794282480000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 190000,
+                  "site": 232000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794285120000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794285120000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 88000,
+                  "site": 90000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794285180000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794285120000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 88000,
+                  "site": 90000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794285180000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 58000,
+                  "site": 56000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794285240000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794285120000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 88000,
+                  "site": 90000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794285180000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 58000,
+                  "site": 56000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794285300000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794285180000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 58000,
+                  "site": 56000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287640000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794287640000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 64000,
+                  "site": 65000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287700000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794287640000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 64000,
+                  "site": 65000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794287700000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 99000,
+                  "site": 98000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287760000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794287640000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 64000,
+                  "site": 65000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794287700000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 99000,
+                  "site": 98000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794287760000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2280,
+                  "site": 2275
+                },
+                {
+                  "field": "volume",
+                  "native": 181000,
+                  "site": 182000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287820000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794287700000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 99000,
+                  "site": 98000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794287760000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2280,
+                  "site": 2275
+                },
+                {
+                  "field": "volume",
+                  "native": 181000,
+                  "site": 182000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794287820000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 101000,
+                  "site": 100000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287880000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794287760000,
+              "fields": [
+                {
+                  "field": "close",
+                  "native": 2280,
+                  "site": 2275
+                },
+                {
+                  "field": "volume",
+                  "native": 181000,
+                  "site": 182000
+                }
+              ]
+            },
+            {
+              "barsBack": 1,
+              "time": 1794287820000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 101000,
+                  "site": 100000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794287940000,
+          "window": [
+            {
+              "barsBack": 2,
+              "time": 1794287820000,
+              "fields": [
+                {
+                  "field": "open",
+                  "native": 2275,
+                  "site": 2280
+                },
+                {
+                  "field": "volume",
+                  "native": 101000,
+                  "site": 100000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794288180000,
+          "window": [
+            {
+              "barsBack": 0,
+              "time": 1794288180000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 95000,
+                  "site": 97000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1794288240000,
+          "window": [
+            {
+              "barsBack": 1,
+              "time": 1794288180000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 95000,
+                  "site": 97000
+                }
+              ]
+            },
+            {
+              "barsBack": 0,
+              "time": 1794288240000,
+              "fields": [
+                {
+                  "field": "volume",
+                  "native": 127000,
+                  "site": 125000
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "runtime_sha256": "177df0f99b5d8ec1699ee1c55019d63b8c6f27ad04f983b71d0db96f52a26e91",
+    "summary": {
+      "native": {
+        "compared": 656,
+        "missing": 0,
+        "differences": 0
+      },
+      "site": {
+        "compared": 656,
+        "missing": 0,
+        "differences": 0
+      },
+      "messages": 0,
+      "locations": 0
+    },
+    "diagnostics": [
+      {
+        "expected": {
+          "program": "branch-v5",
+          "phase": "compile",
+          "line": 14,
+          "column": 5,
+          "message": "Return type of one of the 'if' or 'switch' blocks is not compatible with return type of other block(s) (void; series string)"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "branch-v6",
+          "phase": "compile",
+          "line": 14,
+          "column": 5,
+          "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "switch-v6",
+          "phase": "compile",
+          "line": 4,
+          "column": 5,
+          "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "long-v5",
+          "phase": "runtime",
+          "bar": 7841,
+          "length": 4113,
+          "limit": 4096,
+          "message": "Error on bar 7841: String is too long 4113, max allowed length is 4096.",
+          "code": "RE10000",
+          "stack": [
+            "emitChild():15",
+            "#main():26"
+          ]
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "overflow-v5",
+          "phase": "runtime",
+          "bar": 3,
+          "length": 4097,
+          "limit": 4096,
+          "message": "Error on bar 3: String is too long 4097, max allowed length is 4096.",
+          "line": 12,
+          "column": 1
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "overflow-v6",
+          "phase": "runtime",
+          "bar": 3,
+          "length": 40961,
+          "limit": 40960,
+          "message": "Error on bar 3: String is too long 40961, max allowed length is 40960.",
+          "line": 12,
+          "column": 1
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      },
+      {
+        "expected": {
+          "program": "unicode-overflow-v5",
+          "phase": "runtime",
+          "bar": 0,
+          "length": 6144,
+          "limit": 4096,
+          "message": "Error on bar 0: String is too long 6144, max allowed length is 4096.",
+          "line": 7,
+          "column": 1
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "messageMatched": false,
+        "locationMatched": false
+      }
+    ],
+    "childText": {
+      "status": "model",
+      "rows": 265,
+      "totals": {
+        "compared": 2385,
+        "missing": 0,
+        "differences": 165
+      },
+      "checks": {
+        "time": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "closeTime": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "open": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "high": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "low": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "close": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "volume": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "previous": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 0
+        },
+        "sma3": {
+          "compared": 265,
+          "missing": 0,
+          "differences": 165,
+          "firstValid": 0,
+          "examples": [
+            {
+              "time": 1,
+              "expected": "2261.6666666666665",
+              "actual": "2261.6666666667",
+              "present": true
+            },
+            {
+              "time": 2,
+              "expected": "2276.6666666666665",
+              "actual": "2276.6666666667",
+              "present": true
+            },
+            {
+              "time": 3,
+              "expected": "2276.6666666666665",
+              "actual": "2276.6666666667",
+              "present": true
+            },
+            {
+              "time": 4,
+              "expected": "2276.6666666666665",
+              "actual": "2276.6666666667",
+              "present": true
+            },
+            {
+              "time": 6,
+              "expected": "2273.3333333333335",
+              "actual": "2273.3333333333",
+              "present": true
+            },
+            {
+              "time": 7,
+              "expected": "2271.6666666666665",
+              "actual": "2271.6666666667",
+              "present": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

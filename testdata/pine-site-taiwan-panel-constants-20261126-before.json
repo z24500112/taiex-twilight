@@ -1,0 +1,67 @@
+{
+  "fixture": "pine-tv-taiwan-panel-constants-20261126.json",
+  "fixture_sha256": "5d59e23a1852d6653cb60c71e083a3206cfc728bacca7eb2808ab6df683ef75b",
+  "runtime_sha256": "dd6c90b3c1bbee579efedd8c614cd61a8f976540a8f05652b0714b1558a6ae47",
+  "controls": [
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-numeric-v5.pine",
+      "version": 5,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-setLiteral-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-followedLiteral-v4.pine",
+      "version": 4,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-setInput-v5.pine",
+      "version": 5,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-setSeries-v5.pine",
+      "version": 5,
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "program": "pine-tv-taiwan-panel-constants-20261126-posSeries-v5.pine",
+      "version": 5,
+      "status": "model",
+      "prepared": true
+    }
+  ]
+}

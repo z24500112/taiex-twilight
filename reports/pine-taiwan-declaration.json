@@ -1,0 +1,2278 @@
+{
+  "fixture": "pine-tv-taiwan-declaration-20261126.json",
+  "method": "declared-timeframe-stock-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "89fc7624165061e596eab5039cc13f52a732db7802a793d39a549dd70c917945",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "markets": {
+    "1D": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f",
+      "rows": 454
+    },
+    "1W": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1W-v6.csv.gz",
+      "csv_sha256": "d622572389370a57f4817c4dd4d6cd0b894f54d13fd1c5391d437df507974584",
+      "rows": 96
+    }
+  },
+  "cases": [
+    {
+      "id": "v6-week-on",
+      "version": 6,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": true,
+      "source_sha256": "cccddc7a0889a5811cfcf8ccafbd60b781503bcbc038379700443624259d8b01",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-week-off",
+      "version": 6,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": false,
+      "source_sha256": "31a6284f9673580fcf760185be3fd858fcc2daa560e55aef15b3484b8cb8f4b6",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-week-on",
+      "version": 5,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": true,
+      "source_sha256": "c67d7a6f73e0b4e2ab34abd091a12cdf948e19025231ac2dc03b940594a53d22",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-week-off",
+      "version": 5,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": false,
+      "source_sha256": "2b6a6919d3dda5422cca14cdcdd9d1c7fd9291a199bfb759a4a6c5aefad788b7",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-week-on",
+      "version": 4,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": true,
+      "source_sha256": "6f8f5562c52783bce4d6a5b677f31bfe2c462cf8d6e2d6cc273eba3fff3fbf90",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-week-off",
+      "version": 4,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": false,
+      "source_sha256": "9bde9ed6b773125b8f093b35826ba069a5d233c4f97788e789fd3869a7a67f39",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-week-default",
+      "version": 4,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": "default",
+      "source_sha256": "a828cb69489cac9b5a88277a39a9343cd8eb1209a543ecfd22cdebc9d11d59f0",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-week-default",
+      "version": 5,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": "default",
+      "source_sha256": "8b458bc6ba07c334181973ed3db2ebdb89762f4dcf3f407e98656f85021d2d36",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-week-default",
+      "version": 6,
+      "chart": "1D",
+      "declared": "W",
+      "gaps": "default",
+      "source_sha256": "5d90eb782484b4ed42e16a4a5cf0bbe19c4dbd93c3e0619563389a675ae21ea0",
+      "rows": 297,
+      "first": 1756429200000,
+      "last": 1795136400000,
+      "unpairedRows": 3,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1756429200000,
+            "inputTime": null
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1795136400000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "W"
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756688400000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 296,
+          "differences": 0,
+          "missing": 233,
+          "firstValid": 1756947600000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3562,
+        "missing": 2796,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-day-on",
+      "version": 6,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": true,
+      "source_sha256": "bfa24e919e780bf88e9ec56d178ea1d54cd480e1e0f43429b4e35517a9628034",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-day-off",
+      "version": 6,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": false,
+      "source_sha256": "4b6907741521aca78d3056d5e30286b6bdcc67eecba89e1dbc05049759f87cd6",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-day-on",
+      "version": 5,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": true,
+      "source_sha256": "959a8c531e8178253678b9778e87a4e7a96e8f29f5e8e40a724544d7098d54a7",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-day-off",
+      "version": 5,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": false,
+      "source_sha256": "78c2189767bff08c738eca6355b5adc303ba8c9ab591353136c7e0d550d57b23",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-day-on",
+      "version": 4,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": true,
+      "source_sha256": "9982331842d405a51672af79c0285b3342e0501d3e321f123642c11baaec0d06",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": true
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-day-off",
+      "version": 4,
+      "chart": "1W",
+      "declared": "D",
+      "gaps": false,
+      "source_sha256": "b4e7bef7260e3a98e008d7272cf765f78801131e4248ca3ddf50f7b39bcdccfc",
+      "rows": 96,
+      "first": 1736125200000,
+      "last": 1794790800000,
+      "unpairedRows": 204,
+      "excludedOffsets": {
+        "DTForward": [
+          {
+            "time": 1736125200000,
+            "inputTime": 1735520400000
+          }
+        ],
+        "DTBackward": [
+          {
+            "time": 1794790800000,
+            "inputTime": 1795395600000
+          }
+        ]
+      },
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "inputs": [
+        {
+          "key": "@pine/timeframe",
+          "defval": "D"
+        },
+        {
+          "key": "@pine/timeframe_gaps",
+          "defval": false
+        }
+      ],
+      "checks": {
+        "DTTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTCloseTime": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTOpen": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTHigh": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTLow": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTClose": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTVolume": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTPrevious": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTSma": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTFrame": {
+          "compared": 96,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTForward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736730000000,
+          "lastValid": 1794790800000,
+          "maxError": 0
+        },
+        "DTBackward": {
+          "compared": 95,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1736125200000,
+          "lastValid": 1794186000000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1150,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-gaps-only",
+      "version": 6,
+      "source_sha256": "592dcedbef0f5498285fb697336213c97d04d4c54e42630730b548585192198c",
+      "native": {
+        "message": "\"timeframe_gaps\" has no effect because the \"indicator()\" call has no \"timeframe\" argument (CE10063)",
+        "line": 2,
+        "column": 79
+      },
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 2 行，第 79 欄：\"timeframe_gaps\" has no effect because the \"indicator()\" call has no \"timeframe\" argument (CE10063)",
+      "line": 2,
+      "column": 79,
+      "matched": true
+    },
+    {
+      "id": "v4-gaps-only",
+      "version": 4,
+      "source_sha256": "82b5555831dc493d0cfe2dd5e58967a7cae10549b3a9144d31538b55d886db2e",
+      "native": {
+        "message": "'resolution_gaps' has no effect because the 'study()' call has no 'resolution' argument.",
+        "line": 3,
+        "column": 1
+      },
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: 'resolution_gaps' has no effect because the 'study()' call has no 'resolution' argument.",
+      "line": 3,
+      "column": 1,
+      "matched": true
+    },
+    {
+      "id": "v5-gaps-only",
+      "version": 5,
+      "source_sha256": "ba5b034456b21e42fc18660fafbe45f7b857935d9523a315c74abf7439ac7db2",
+      "native": {
+        "message": "'timeframe_gaps' has no effect because the 'indicator()' call has no 'timeframe' argument",
+        "line": 2,
+        "column": 79
+      },
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 2 行，第 79 欄：'timeframe_gaps' has no effect because the 'indicator()' call has no 'timeframe' argument",
+      "line": 2,
+      "column": 79,
+      "matched": true
+    }
+  ],
+  "summary": {
+    "compared": 38958,
+    "missing": 16776,
+    "differences": 0,
+    "cases": 15,
+    "rows": 3249,
+    "inputBars": 550,
+    "diagnostics": 3
+  },
+  "passed": true
+}

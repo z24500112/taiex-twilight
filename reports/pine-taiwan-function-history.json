@@ -1,0 +1,2984 @@
+{
+  "fixture": "pine-tv-taiwan-function-history-20261126.json",
+  "method": "stock-function-history-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "c089959c7dbccd5fdf8f4ca28c12f8c181eb36585324d703a9900077092566d5",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "market": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "range": [
+      "2025-01-06",
+      "2026-11-20"
+    ],
+    "history": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f",
+      "rows": 454
+    }
+  },
+  "cases": [
+    {
+      "id": "history-v4",
+      "group": "history",
+      "version": 4,
+      "source_sha256": "8f35eaf1d61df25cb22d343d87a715fd9112a54422040ddc75f02e6514df485c",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 148,
+          "firstValid": 1756688400000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1238,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": -10,
+          "HXExpr": -10,
+          "HXNested": -10,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -10,
+          "HXLocal": null,
+          "HXExternal": -10,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -10
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": 65,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "history-v2",
+      "group": "history",
+      "version": 2,
+      "source_sha256": "dc6bd5fd9e8bb39111a153022c7a2f898c6adbeae8ad7878080359e1083a1d61",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 147,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1225,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": 1160,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -25,
+          "HXLocal": -50,
+          "HXExternal": -25,
+          "HXChart": 1160,
+          "HXDynamic": 10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -22.5
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": 5,
+          "HXExpr": 5,
+          "HXNested": 5,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": 5,
+          "HXLocal": null,
+          "HXExternal": 5,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -2.5
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": -45,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "history-v1",
+      "group": "history",
+      "version": 1,
+      "source_sha256": "81939d1f21fed6e2ab81be74e922e89d97bcc9d1cf9fe44f3b7c8910a6fb6f1c",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 147,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1225,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": 1160,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -25,
+          "HXLocal": -50,
+          "HXExternal": -25,
+          "HXChart": 1160,
+          "HXDynamic": 10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -22.5
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": 5,
+          "HXExpr": 5,
+          "HXNested": 5,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": 5,
+          "HXLocal": null,
+          "HXExternal": 5,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -2.5
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": -45,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "history-v6",
+      "group": "history",
+      "version": 6,
+      "source_sha256": "0e5aeca0a31c45a43f63288fb55e8fc491e1e8c849dc2521b0c323e50b28eeb9",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 148,
+          "firstValid": 1756688400000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1238,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": -10,
+          "HXExpr": -10,
+          "HXNested": -10,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -10,
+          "HXLocal": null,
+          "HXExternal": -10,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -10
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": 65,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "history-v3",
+      "group": "history",
+      "version": 3,
+      "source_sha256": "d3687bc2aa7402e343cfe87b14b878d3b49defddce357db476bbf3220f216958",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 147,
+          "firstValid": 1756429200000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1225,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": 1160,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -25,
+          "HXLocal": -50,
+          "HXExternal": -25,
+          "HXChart": 1160,
+          "HXDynamic": 10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -22.5
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": -25,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": 5,
+          "HXExpr": 5,
+          "HXNested": 5,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": 5,
+          "HXLocal": null,
+          "HXExternal": 5,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -2.5
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": -45,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "history-v5",
+      "group": "history",
+      "version": 5,
+      "source_sha256": "b93a519c09276e6eedfd0d6d4996bcf91be761f302040afcd20c887bfb59c20e",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HXClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXBound": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNested": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXNestedExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXInnerGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 148,
+          "firstValid": 1756688400000,
+          "lastValid": 1795050000000,
+          "maxError": 0
+        },
+        "HXExternal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXChart": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanClose": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HXMeanExpr": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 99,
+          "firstValid": 1756688400000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 3564,
+        "missing": 1238,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756688400000": {
+          "HXClose": 1160,
+          "HXBound": -20,
+          "HXExpr": -20,
+          "HXNested": -20,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -20,
+          "HXLocal": -40,
+          "HXExternal": -20,
+          "HXChart": 1160,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": -2.5
+        },
+        "1756774800000": {
+          "HXClose": 1165,
+          "HXBound": 15,
+          "HXExpr": 15,
+          "HXNested": 15,
+          "HXNestedExpr": 1165.5,
+          "HXInnerGuard": 15,
+          "HXLocal": 30,
+          "HXExternal": 15,
+          "HXChart": 1165,
+          "HXDynamic": null,
+          "HXMeanClose": 1162.5,
+          "HXMeanExpr": 2.5
+        },
+        "1756861200000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        },
+        "1756947600000": {
+          "HXClose": 1160,
+          "HXBound": -10,
+          "HXExpr": -10,
+          "HXNested": -10,
+          "HXNestedExpr": 1160.5,
+          "HXInnerGuard": -10,
+          "HXLocal": null,
+          "HXExternal": -10,
+          "HXChart": 1160,
+          "HXDynamic": -10,
+          "HXMeanClose": 1160,
+          "HXMeanExpr": -10
+        },
+        "1794790800000": {
+          "HXClose": 2350,
+          "HXBound": -25,
+          "HXExpr": -25,
+          "HXNested": -25,
+          "HXNestedExpr": 2350.5,
+          "HXInnerGuard": -25,
+          "HXLocal": null,
+          "HXExternal": -25,
+          "HXChart": 2350,
+          "HXDynamic": 65,
+          "HXMeanClose": 2282.5,
+          "HXMeanExpr": -75
+        },
+        "1794963600000": {
+          "HXClose": null,
+          "HXBound": null,
+          "HXExpr": null,
+          "HXNested": null,
+          "HXNestedExpr": null,
+          "HXInnerGuard": null,
+          "HXLocal": null,
+          "HXExternal": null,
+          "HXChart": null,
+          "HXDynamic": null,
+          "HXMeanClose": null,
+          "HXMeanExpr": null
+        }
+      }
+    },
+    {
+      "id": "loop-v6",
+      "group": "loop",
+      "version": 6,
+      "source_sha256": "e6375be281c4a979a776921bd1c59bef7a0265d87ae096ddc7807b8969b962ed",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HLFixed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLVariable": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLBranch": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLGuarded": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 98,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HLFixed": -30,
+          "HLVariable": -90,
+          "HLBranch": -59994,
+          "HLGuarded": -20098,
+          "HLLocal": -90,
+          "HLDynamic": 30
+        },
+        "1756688400000": {
+          "HLFixed": 0,
+          "HLVariable": 0,
+          "HLBranch": 0,
+          "HLGuarded": -19998,
+          "HLLocal": 0,
+          "HLDynamic": 0
+        },
+        "1756774800000": {
+          "HLFixed": 210,
+          "HLVariable": 150,
+          "HLBranch": 210,
+          "HLGuarded": -19938,
+          "HLLocal": 150,
+          "HLDynamic": 60
+        },
+        "1756861200000": {
+          "HLFixed": 60,
+          "HLVariable": 10,
+          "HLBranch": null,
+          "HLGuarded": 10,
+          "HLLocal": 10,
+          "HLDynamic": 130
+        },
+        "1756947600000": {
+          "HLFixed": 150,
+          "HLVariable": 15,
+          "HLBranch": 60,
+          "HLGuarded": -19993,
+          "HLLocal": 15,
+          "HLDynamic": 70
+        },
+        "1794790800000": {
+          "HLFixed": -30,
+          "HLVariable": -45,
+          "HLBranch": -30,
+          "HLGuarded": -20023,
+          "HLLocal": -45,
+          "HLDynamic": -210
+        },
+        "1794963600000": {
+          "HLFixed": -30,
+          "HLVariable": -5,
+          "HLBranch": null,
+          "HLGuarded": -5,
+          "HLLocal": -5,
+          "HLDynamic": -350
+        }
+      }
+    },
+    {
+      "id": "loop-v4",
+      "group": "loop",
+      "version": 4,
+      "source_sha256": "725c890bbb598c44127f37f99a89ca7ed322415bcd63c3d6a7e6ddf8b9a8fbbc",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HLFixed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLVariable": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLBranch": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLGuarded": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 98,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HLFixed": -30,
+          "HLVariable": -90,
+          "HLBranch": -59994,
+          "HLGuarded": -20098,
+          "HLLocal": -90,
+          "HLDynamic": 30
+        },
+        "1756688400000": {
+          "HLFixed": 0,
+          "HLVariable": 0,
+          "HLBranch": 0,
+          "HLGuarded": -19998,
+          "HLLocal": 0,
+          "HLDynamic": 0
+        },
+        "1756774800000": {
+          "HLFixed": 210,
+          "HLVariable": 150,
+          "HLBranch": 210,
+          "HLGuarded": -19938,
+          "HLLocal": 150,
+          "HLDynamic": 60
+        },
+        "1756861200000": {
+          "HLFixed": 60,
+          "HLVariable": 10,
+          "HLBranch": null,
+          "HLGuarded": 10,
+          "HLLocal": 10,
+          "HLDynamic": 130
+        },
+        "1756947600000": {
+          "HLFixed": 150,
+          "HLVariable": 15,
+          "HLBranch": 60,
+          "HLGuarded": -19993,
+          "HLLocal": 15,
+          "HLDynamic": 70
+        },
+        "1794790800000": {
+          "HLFixed": -30,
+          "HLVariable": -45,
+          "HLBranch": -30,
+          "HLGuarded": -20023,
+          "HLLocal": -45,
+          "HLDynamic": -210
+        },
+        "1794963600000": {
+          "HLFixed": -30,
+          "HLVariable": -5,
+          "HLBranch": null,
+          "HLGuarded": -5,
+          "HLLocal": -5,
+          "HLDynamic": -350
+        }
+      }
+    },
+    {
+      "id": "loop-v5",
+      "group": "loop",
+      "version": 5,
+      "source_sha256": "e8e149bc92b7bb41d01442f6afec01f1830bccda4d2bc353d4883db71aa06186",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HLFixed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLVariable": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLBranch": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLGuarded": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 98,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HLFixed": -30,
+          "HLVariable": -90,
+          "HLBranch": -59994,
+          "HLGuarded": -20098,
+          "HLLocal": -90,
+          "HLDynamic": 30
+        },
+        "1756688400000": {
+          "HLFixed": 0,
+          "HLVariable": 0,
+          "HLBranch": 0,
+          "HLGuarded": -19998,
+          "HLLocal": 0,
+          "HLDynamic": 0
+        },
+        "1756774800000": {
+          "HLFixed": 210,
+          "HLVariable": 150,
+          "HLBranch": 210,
+          "HLGuarded": -19938,
+          "HLLocal": 150,
+          "HLDynamic": 60
+        },
+        "1756861200000": {
+          "HLFixed": 60,
+          "HLVariable": 10,
+          "HLBranch": null,
+          "HLGuarded": 10,
+          "HLLocal": 10,
+          "HLDynamic": 130
+        },
+        "1756947600000": {
+          "HLFixed": 150,
+          "HLVariable": 15,
+          "HLBranch": 60,
+          "HLGuarded": -19993,
+          "HLLocal": 15,
+          "HLDynamic": 70
+        },
+        "1794790800000": {
+          "HLFixed": -30,
+          "HLVariable": -45,
+          "HLBranch": -30,
+          "HLGuarded": -20023,
+          "HLLocal": -45,
+          "HLDynamic": -210
+        },
+        "1794963600000": {
+          "HLFixed": -30,
+          "HLVariable": -5,
+          "HLBranch": null,
+          "HLGuarded": -5,
+          "HLLocal": -5,
+          "HLDynamic": -350
+        }
+      }
+    },
+    {
+      "id": "loop-v3",
+      "group": "loop",
+      "version": 3,
+      "source_sha256": "d1ae2e5873ab8eada77ea75f47740e30e4c434016307647c7266a0e300b4ac61",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HLFixed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLVariable": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLBranch": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLGuarded": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 98,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HLFixed": -30,
+          "HLVariable": -90,
+          "HLBranch": -30,
+          "HLGuarded": -20058,
+          "HLLocal": -90,
+          "HLDynamic": 30
+        },
+        "1756688400000": {
+          "HLFixed": 0,
+          "HLVariable": 0,
+          "HLBranch": 0,
+          "HLGuarded": -19998,
+          "HLLocal": 0,
+          "HLDynamic": 0
+        },
+        "1756774800000": {
+          "HLFixed": 210,
+          "HLVariable": 150,
+          "HLBranch": 210,
+          "HLGuarded": -19898,
+          "HLLocal": 150,
+          "HLDynamic": 60
+        },
+        "1756861200000": {
+          "HLFixed": 60,
+          "HLVariable": 10,
+          "HLBranch": null,
+          "HLGuarded": 10,
+          "HLLocal": 10,
+          "HLDynamic": 130
+        },
+        "1756947600000": {
+          "HLFixed": 150,
+          "HLVariable": 15,
+          "HLBranch": 150,
+          "HLGuarded": -19993,
+          "HLLocal": 15,
+          "HLDynamic": 70
+        },
+        "1794790800000": {
+          "HLFixed": -30,
+          "HLVariable": -45,
+          "HLBranch": -30,
+          "HLGuarded": -20013,
+          "HLLocal": -45,
+          "HLDynamic": -210
+        },
+        "1794963600000": {
+          "HLFixed": -30,
+          "HLVariable": -5,
+          "HLBranch": null,
+          "HLGuarded": -5,
+          "HLLocal": -5,
+          "HLDynamic": -350
+        }
+      }
+    },
+    {
+      "id": "loop-v2",
+      "group": "loop",
+      "version": 2,
+      "source_sha256": "11778d5edad2834e03775a41882288a20912bb6cf4d44c36f0517a642cc1fd52",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HLFixed": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLVariable": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLBranch": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLGuarded": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HLDynamic": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 98,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HLFixed": -30,
+          "HLVariable": -90,
+          "HLBranch": -30,
+          "HLGuarded": -20058,
+          "HLLocal": -90,
+          "HLDynamic": 30
+        },
+        "1756688400000": {
+          "HLFixed": 0,
+          "HLVariable": 0,
+          "HLBranch": 0,
+          "HLGuarded": -19998,
+          "HLLocal": 0,
+          "HLDynamic": 0
+        },
+        "1756774800000": {
+          "HLFixed": 210,
+          "HLVariable": 150,
+          "HLBranch": 210,
+          "HLGuarded": -19898,
+          "HLLocal": 150,
+          "HLDynamic": 60
+        },
+        "1756861200000": {
+          "HLFixed": 60,
+          "HLVariable": 10,
+          "HLBranch": null,
+          "HLGuarded": 10,
+          "HLLocal": 10,
+          "HLDynamic": 130
+        },
+        "1756947600000": {
+          "HLFixed": 150,
+          "HLVariable": 15,
+          "HLBranch": 150,
+          "HLGuarded": -19993,
+          "HLLocal": 15,
+          "HLDynamic": 70
+        },
+        "1794790800000": {
+          "HLFixed": -30,
+          "HLVariable": -45,
+          "HLBranch": -30,
+          "HLGuarded": -20013,
+          "HLLocal": -45,
+          "HLDynamic": -210
+        },
+        "1794963600000": {
+          "HLFixed": -30,
+          "HLVariable": -5,
+          "HLBranch": null,
+          "HLGuarded": -5,
+          "HLLocal": -5,
+          "HLDynamic": -350
+        }
+      }
+    },
+    {
+      "id": "offsets-v2",
+      "group": "offsets",
+      "version": 2,
+      "source_sha256": "422444296a6b3f73ff75ba19bd6791156b869abbc51f699bf0782feab518ee10",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfArg": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2673,
+        "missing": 594,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": 0,
+          "HELocal2": 0,
+          "HEOuter2": 0,
+          "HEOuterN": 10,
+          "HEOuterGuard": 0,
+          "HENestedOuter": 0,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756688400000": {
+          "HEArg2": -25,
+          "HELocal2": -50,
+          "HEOuter2": -25,
+          "HEOuterN": -25,
+          "HEOuterGuard": -25,
+          "HENestedOuter": -25,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": -25,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20,
+          "HEIfArg": -20,
+          "HEIfLocal": -40,
+          "HEIfOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10,
+          "HEIfArg": -10,
+          "HEIfLocal": -20,
+          "HEIfOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": -45,
+          "HELocal2": -90,
+          "HEOuter2": -45,
+          "HEOuterN": -45,
+          "HEOuterGuard": -45,
+          "HENestedOuter": -45,
+          "HEIfArg": 65,
+          "HEIfLocal": 130,
+          "HEIfOuter": 65
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        }
+      }
+    },
+    {
+      "id": "offsets-v4",
+      "group": "offsets",
+      "version": 4,
+      "source_sha256": "b1557f23835d84980c6e8cc265442147076d81bd7aaccaa13e5c26d6d0ae3bf3",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfArg": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2673,
+        "missing": 605,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": 0,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756688400000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": -25,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": null,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20,
+          "HEIfArg": -20,
+          "HEIfLocal": -40,
+          "HEIfOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10,
+          "HEIfArg": -10,
+          "HEIfLocal": -20,
+          "HEIfOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": 65,
+          "HELocal2": 130,
+          "HEOuter2": 65,
+          "HEOuterN": 65,
+          "HEOuterGuard": -45,
+          "HENestedOuter": 65,
+          "HEIfArg": 65,
+          "HEIfLocal": 130,
+          "HEIfOuter": 65
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        }
+      }
+    },
+    {
+      "id": "offsets-v6",
+      "group": "offsets",
+      "version": 6,
+      "source_sha256": "4e185649235f9a0be027806ca63250b3a935f2bd0dab5cfd2446ec9d5e89b42c",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfArg": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2673,
+        "missing": 605,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": 0,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756688400000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": -25,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": null,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20,
+          "HEIfArg": -20,
+          "HEIfLocal": -40,
+          "HEIfOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10,
+          "HEIfArg": -10,
+          "HEIfLocal": -20,
+          "HEIfOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": 65,
+          "HELocal2": 130,
+          "HEOuter2": 65,
+          "HEOuterN": 65,
+          "HEOuterGuard": -45,
+          "HENestedOuter": 65,
+          "HEIfArg": 65,
+          "HEIfLocal": 130,
+          "HEIfOuter": 65
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        }
+      }
+    },
+    {
+      "id": "offsets-v1",
+      "group": "offsets",
+      "version": 1,
+      "source_sha256": "5c601d7fc07b1fe771e4a44371356d112c1c83a15147909622b4a71359ecc3bb",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1782,
+        "missing": 588,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": 0,
+          "HELocal2": 0,
+          "HEOuter2": 0,
+          "HEOuterN": 10,
+          "HEOuterGuard": 0,
+          "HENestedOuter": 0
+        },
+        "1756688400000": {
+          "HEArg2": -25,
+          "HELocal2": -50,
+          "HEOuter2": -25,
+          "HEOuterN": -25,
+          "HEOuterGuard": -25,
+          "HENestedOuter": -25
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": -25,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": -45,
+          "HELocal2": -90,
+          "HEOuter2": -45,
+          "HEOuterN": -45,
+          "HEOuterGuard": -45,
+          "HENestedOuter": -45
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null
+        }
+      }
+    },
+    {
+      "id": "offsets-v3",
+      "group": "offsets",
+      "version": 3,
+      "source_sha256": "7d5e83542b3a91c8f0937d37df7b788a138bf17ea483d0dc4f0201b044970e4b",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfArg": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2673,
+        "missing": 594,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": 0,
+          "HELocal2": 0,
+          "HEOuter2": 0,
+          "HEOuterN": 10,
+          "HEOuterGuard": 0,
+          "HENestedOuter": 0,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756688400000": {
+          "HEArg2": -25,
+          "HELocal2": -50,
+          "HEOuter2": -25,
+          "HEOuterN": -25,
+          "HEOuterGuard": -25,
+          "HENestedOuter": -25,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": -25,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20,
+          "HEIfArg": -20,
+          "HEIfLocal": -40,
+          "HEIfOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10,
+          "HEIfArg": -10,
+          "HEIfLocal": -20,
+          "HEIfOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": -45,
+          "HELocal2": -90,
+          "HEOuter2": -45,
+          "HEOuterN": -45,
+          "HEOuterGuard": -45,
+          "HENestedOuter": -45,
+          "HEIfArg": 65,
+          "HEIfLocal": 130,
+          "HEIfOuter": 65
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        }
+      }
+    },
+    {
+      "id": "offsets-v5",
+      "group": "offsets",
+      "version": 5,
+      "source_sha256": "689de3738e7ca368e2000991e484b21c7411b7f8b6d705842602dd65736ee2fb",
+      "status": "model",
+      "rows": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "HEArg2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HELocal2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuter2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterN": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 101,
+          "firstValid": 1756947600000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEOuterGuard": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 98,
+          "firstValid": 1756429200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HENestedOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 100,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfArg": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfLocal": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "HEIfOuter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1756774800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2673,
+        "missing": 605,
+        "differences": 0
+      },
+      "nativeExamples": {
+        "1756429200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": 0,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756688400000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": -25,
+          "HENestedOuter": null,
+          "HEIfArg": null,
+          "HEIfLocal": null,
+          "HEIfOuter": null
+        },
+        "1756774800000": {
+          "HEArg2": -20,
+          "HELocal2": -40,
+          "HEOuter2": -20,
+          "HEOuterN": null,
+          "HEOuterGuard": -20,
+          "HENestedOuter": -20,
+          "HEIfArg": -20,
+          "HEIfLocal": -40,
+          "HEIfOuter": -20
+        },
+        "1756861200000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        },
+        "1756947600000": {
+          "HEArg2": -10,
+          "HELocal2": -20,
+          "HEOuter2": -10,
+          "HEOuterN": -10,
+          "HEOuterGuard": -10,
+          "HENestedOuter": -10,
+          "HEIfArg": -10,
+          "HEIfLocal": -20,
+          "HEIfOuter": -10
+        },
+        "1794790800000": {
+          "HEArg2": 65,
+          "HELocal2": 130,
+          "HEOuter2": 65,
+          "HEOuterN": 65,
+          "HEOuterGuard": -45,
+          "HENestedOuter": 65,
+          "HEIfArg": 65,
+          "HEIfLocal": 130,
+          "HEIfOuter": 65
+        },
+        "1794963600000": {
+          "HEArg2": null,
+          "HELocal2": null,
+          "HEOuter2": null,
+          "HEOuterN": null,
+          "HEOuterGuard": null,
+          "HENestedOuter": null,
+          "HEIfArg": -99999,
+          "HEIfLocal": -99999,
+          "HEIfOuter": -99999
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "loop-v1",
+      "version": 1,
+      "source_sha256": "1ee60a239fe12b6b70108d16b30b6da6d1275c75284236d3433bdc510623c75b",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "for requires Pine Script v2 or later",
+      "matched": true,
+      "native": {
+        "message": "Script could not be translated from: for step = 0 to last",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "id": "syntax-v1",
+      "version": 1,
+      "source_sha256": "54d0c7e9217dcc82143d29b4232516bab768873e5793605ef3d79f5f4b9e45d8",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "for requires Pine Script v2 or later",
+      "matched": true,
+      "native": {
+        "message": "Script could not be translated from: for step = 0 to 2",
+        "line": 1,
+        "column": 1
+      }
+    }
+  ],
+  "summary": {
+    "cases": 17,
+    "inputBars": 454,
+    "history": {
+      "compared": 21384,
+      "missing": 7389,
+      "differences": 0
+    },
+    "loop": {
+      "compared": 8910,
+      "missing": 490,
+      "differences": 0
+    },
+    "offsets": {
+      "compared": 15147,
+      "missing": 3591,
+      "differences": 0
+    },
+    "diagnostics": 2
+  },
+  "passed": true
+}

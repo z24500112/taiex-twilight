@@ -1,0 +1,6 @@
+//@version=2
+study("Pine Taiwan Request Mutable 2")
+countGreen = 0.0
+countGreen := close > open ? nz(countGreen[1]) + 1 : 0
+probePeriod = "M"
+plot(security("TPEX:6488", probePeriod, countGreen))

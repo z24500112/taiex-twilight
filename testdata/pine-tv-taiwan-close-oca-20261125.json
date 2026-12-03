@@ -1,0 +1,230 @@
+{
+  "source": "TradingView in-app browser, Pine Editor and native Download logs",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "initialCapital": 1000000,
+  "sources": {
+    "v5-0": {
+      "file": "pine-tv-taiwan-close-oca-20261125-v5-0.pine",
+      "version": 5,
+      "sha256": "f259f7ff28fe3ee1ed3c0f82f4a93ba60566abfebc1a19ab22306eefa0fefcb2",
+      "editorFingerprint": "2ef82f5e",
+      "name": "Pine Taiwan Close OCA 5 V0"
+    },
+    "v5-1": {
+      "file": "pine-tv-taiwan-close-oca-20261125-v5-1.pine",
+      "version": 5,
+      "sha256": "70a95f4db53544dd6b45877781eda062f6200dc55d64dfe25b0b8deeb6a74e50",
+      "editorFingerprint": "6f1bde10",
+      "name": "Pine Taiwan Close OCA 5 V1"
+    },
+    "v6-0": {
+      "file": "pine-tv-taiwan-close-oca-20261125-v6-0.pine",
+      "version": 6,
+      "sha256": "dee1c763bb77c2fe2552161866e480dcd18ea5aef0e7882de225d7f293b46cf8",
+      "editorFingerprint": "10dac1f6",
+      "name": "Pine Taiwan Close OCA 6 V0"
+    },
+    "v6-1": {
+      "file": "pine-tv-taiwan-close-oca-20261125-v6-1.pine",
+      "version": 6,
+      "sha256": "3866c456686db1f1816bc8f886990315ded6dd0c1cfb1d8f227a8f49705abf55",
+      "editorFingerprint": "5097d608",
+      "name": "Pine Taiwan Close OCA 6 V1"
+    },
+    "queue-v6-0": {
+      "file": "pine-tv-taiwan-close-oca-20261125-queue-v6-0.pine",
+      "version": 6,
+      "sha256": "17897f6a2197681cd6f13e99b0f7b5db106d3cc4f1e6ef26b4fdf089d4754331",
+      "editorFingerprint": "c2a0c895",
+      "name": "Pine Taiwan OCA Queue 6 V0"
+    },
+    "queue-v6-1": {
+      "file": "pine-tv-taiwan-close-oca-20261125-queue-v6-1.pine",
+      "version": 6,
+      "sha256": "acc8b20c3d0fa4c17f969fe5d686ea7b0d362add5fb5a4b83410ba3b24de3a1c",
+      "editorFingerprint": "3cb773ff",
+      "name": "Pine Taiwan OCA Queue 6 V1"
+    },
+    "market-v6-close": {
+      "file": "pine-tv-taiwan-close-oca-20261125-market-v6-close.pine",
+      "version": 6,
+      "sha256": "2039d590721c7c111c7cdf572cc43d9108c89e8bd7d1ca376749d6657fa23000",
+      "editorFingerprint": "6873de1a",
+      "name": "Pine Taiwan OCA Market 6 Close"
+    },
+    "market-v6-open": {
+      "file": "pine-tv-taiwan-close-oca-20261125-market-v6-open.pine",
+      "version": 6,
+      "sha256": "6741faf3ee49a45cb68e7822fd88221be260b3da59c56f3f889818031c0da032",
+      "editorFingerprint": "2ecf7d39",
+      "name": "Pine Taiwan OCA Market 6 Open"
+    },
+    "history-v6": {
+      "file": "pine-tv-taiwan-close-oca-20261125-history-v6.pine",
+      "version": 6,
+      "sha256": "199e5bc4f984345c4c946be2b62263622832e0e007c8cc5323d7158ba2e33486",
+      "editorFingerprint": "56e473e2",
+      "name": "Pine Taiwan History Tick 6"
+    },
+    "short-v6-0": {
+      "file": "pine-tv-taiwan-close-oca-20261125-short-v6-0.pine",
+      "version": 6,
+      "sha256": "c7ca216ae3161eed6929cc7497418e4d0c4924125b28d020c884de69b23c43c8",
+      "editorFingerprint": "162e2976",
+      "name": "Pine Taiwan Short OCA 6 V0"
+    },
+    "short-v6-1": {
+      "file": "pine-tv-taiwan-close-oca-20261125-short-v6-1.pine",
+      "version": 6,
+      "sha256": "a0c05bea909644fdd46ca0e653135ed3b706cf0445bd5093ce8e44e7ece0f09d",
+      "editorFingerprint": "e692cb24",
+      "name": "Pine Taiwan Short OCA 6 V1"
+    }
+  },
+  "captures": [
+    {
+      "id": "v5-0",
+      "version": 5,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-v5-0.csv.gz",
+      "csv_sha256": "538742b0b3b18304d4c3b7d606561a62afc59158c0185596d80cc13d3991f20e",
+      "rows": 51,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-1",
+      "version": 5,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-v5-1.csv.gz",
+      "csv_sha256": "031eaa711b30423a200b5363e66bb8bea028b7ff8cf96637fb6058ed6b567600",
+      "rows": 56,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-v6-0.csv.gz",
+      "csv_sha256": "538742b0b3b18304d4c3b7d606561a62afc59158c0185596d80cc13d3991f20e",
+      "rows": 51,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-v6-1.csv.gz",
+      "csv_sha256": "031eaa711b30423a200b5363e66bb8bea028b7ff8cf96637fb6058ed6b567600",
+      "rows": 56,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "queue-v6-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-queue-v6-0.csv.gz",
+      "csv_sha256": "bd1f5ffd8f608149963cfb2203038af69fc23a069d0d704e62206b08420cdd51",
+      "rows": 96,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "queue-v6-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-queue-v6-1.csv.gz",
+      "csv_sha256": "c12e1cd937c1a8d75158cf8457ce5d532462e43642d4efb2ea8d5f40082ef683",
+      "rows": 96,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "market-v6-close",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-market-v6-close.csv.gz",
+      "csv_sha256": "1feab86801615734095754acd432ec598b735feffc975597fcfd1d32c37a7272",
+      "rows": 56,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "market-v6-open",
+      "version": 6,
+      "verify": 1,
+      "onClose": false,
+      "file": "pine-tv-taiwan-close-oca-20261125-market-v6-open.csv.gz",
+      "csv_sha256": "a2f5a5ccfcd35c08aef58833443a8d4ec2ffa56b90155e7c0d1b3f9e056a9c7f",
+      "rows": 56,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "short-v6-0",
+      "version": 6,
+      "verify": 0,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-short-v6-0.csv.gz",
+      "csv_sha256": "d563544c43669d1bf5df5fa100dfe9cf3eb6a57a0817c96c4254cccb9ac7ab8d",
+      "rows": 72,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "short-v6-1",
+      "version": 6,
+      "verify": 1,
+      "onClose": true,
+      "file": "pine-tv-taiwan-close-oca-20261125-short-v6-1.csv.gz",
+      "csv_sha256": "4392576171806e8fcaf14783e04bad7fe0bcf2deebfb93abf506b3bbb6e361c8",
+      "rows": 80,
+      "bars": 16,
+      "first": 1793667600000,
+      "last": 1795482000000
+    }
+  ],
+  "restriction": {
+    "id": "history-v6",
+    "stage": "runtime",
+    "message": "Strategy calculation on each historical tick is available to Premium and Ultimate plans only. Upgrade your plan to access this feature.",
+    "output": "unavailable",
+    "window": [
+      "2026-11-19",
+      "2026-11-24"
+    ]
+  }
+}

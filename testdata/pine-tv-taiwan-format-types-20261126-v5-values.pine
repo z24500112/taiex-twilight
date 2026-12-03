@@ -1,0 +1,33 @@
+//@version=5
+indicator("Pine Taiwan format values 5", precision=10)
+enum Direction
+    rise = "上漲"
+    fall = "下跌"
+emit(string key, string value) =>
+    log.info("PFMT~" + str.tostring(time) + "~" + key + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PFMQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    string prefix = "PFMT~" + str.tostring(time) + "~"
+    array<float> prices = array.from(open, hl2 + 0.125, float(na))
+    array<bool> flags = array.from(close >= open, false, true)
+    array<string> names = array.from("TWSE:2330", "台積電", "", "{0}", "A,B")
+    matrix<float> grid = matrix.new<float>(2, 2, float(na))
+    matrix.set(grid, 0, 0, open)
+    matrix.set(grid, 0, 1, close)
+    matrix.set(grid, 1, 1, hl2 + 0.125)
+    direction = close >= open ? Direction.rise : Direction.fall
+    string absent = na
+    emit("prices", str.tostring(prices, "0.00"))
+    emit("booleans", str.tostring(flags))
+    emit("strings", str.tostring(names))
+    emit("matrix", str.tostring(grid, "0.00"))
+    emit("enum", str.tostring(direction))
+    emit("utc", str.format("{0,date,yyyy-MM-dd}T{0,time,HH:mm:ssZ}", time))
+    emit("bare", str.format("'{0}' '' {3}", close))
+    emit("missing", str.tostring(absent))
+    emit("hex-string", str.tostring("#e6cf1920"))
+    log.info(prefix + "bare-log~|'{0}' '' {3}|")
+    log.warning(prefix + "pattern~|{1,number,0.00}/{0}/{2}/{4}|", str.tostring(close), hl2 + 0.125, flags)
+    log.error(prefix + "raw-array~|{0}|", prices)
+    emit("after-error", "still running")
+plot(close, "PFMT Close")

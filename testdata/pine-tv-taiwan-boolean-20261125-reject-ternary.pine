@@ -1,0 +1,3 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject Ternary")
+plot(close ? 1 : 0)

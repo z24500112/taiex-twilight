@@ -1,0 +1,225 @@
+{
+  "chart": "TradingView Supercharts",
+  "method": "Pine Editor with Data Window",
+  "captured": "2026-11-25",
+  "captureUtc": "2026-11-25T15:01:20.374Z",
+  "window": [
+    "2026-10-13",
+    "2026-10-30"
+  ],
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "closedThrough": "2026-11-24",
+  "fields": {
+    "chart": [
+      "time",
+      "closeTime",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ]
+  },
+  "site": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "dailyHistory": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "capture": "2330-1D-v6"
+  },
+  "higherHistory": {
+    "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+    "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "reference": [
+    {
+      "symbol": "TPEX:6488",
+      "timeframe": "1M"
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W"
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M"
+    }
+  ],
+  "raw": {
+    "file": "pine-tv-taiwan-nested-expressions-20261125-data-window.json.gz",
+    "sha256": "babf1c28b4f9c7032bfa699ee0182709d6adb076c999ff379ef638d02739a035",
+    "raw_sha256": "3b702928c59ce499c12c834d227bfbf8c38cd7d1257132b612e39832a608d9b8"
+  },
+  "sources": {
+    "v1-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v1-auto.pine",
+      "sha256": "9ed7f617942d4adbbf07823eca7c9a2f85aa626ff615399d258ef7efac34102e"
+    },
+    "v2-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v2-auto.pine",
+      "sha256": "60dcbc01ce0e48ab5591a14c3a15b038efec1ba7c2a8f71cac73ae60948f0287"
+    },
+    "v3-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v3-auto.pine",
+      "sha256": "45ec4d64893cea23fdf8cd3730cbf18a569215ceec8546fd0c3f634815ba4d02"
+    },
+    "v4-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v4-auto.pine",
+      "sha256": "7f7b7958ac788447b44402e51ac2d5ed65052ddaa1f7ce9815f08e301a53c932"
+    },
+    "v5-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v5-auto.pine",
+      "sha256": "59fa59b73875b2a38896dc26f8aa94a8d4b4f692ba48afe771c50f6271048f69"
+    },
+    "v5-dynamic": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v5-dynamic.pine",
+      "sha256": "27d5ecea978c38d882a5ec27e736955d902ffbfbbc0d9398fdf6ab9d23a1f10e"
+    },
+    "v6-auto": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v6-auto.pine",
+      "sha256": "aa5b3f94fd25b95656b02ca0a3b6625bdd934d7b8001b2ce1e444420164f996c"
+    },
+    "v6-static": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-v6-static.pine",
+      "sha256": "0ff116545762f23431fad2059676d4f441d0b6927160f01b107dafde3808b2d2"
+    },
+    "bound-v1": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-bound-v1.pine",
+      "sha256": "12f5d864cc31cd401978bc7d21dededcd3f305fced7b7dd0c45d787cdd122bf1"
+    },
+    "bound-v2": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-bound-v2.pine",
+      "sha256": "4e30ae947749f8f0040371c6440ccb3aff81b2c8ad223ea1078a6b381a518285"
+    },
+    "bound-v3": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-bound-v3.pine",
+      "sha256": "3ed33db31ae02ea841c6b452fa8da26fae6f400bcb7dc12ee58f66a20750ebd8"
+    },
+    "bound-v4": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-bound-v4.pine",
+      "sha256": "3a4f07beaef9c0eb06ce02eacd02760bc02d92e813ec263046a2ffea6bf86b15"
+    },
+    "bound-v6-static": {
+      "file": "pine-tv-taiwan-nested-expressions-20261125-bound-v6-static.pine",
+      "sha256": "6d6c1a91ebc8226ac72a6b9563d4b66a5884ba86779f693d1d962218150875ee"
+    }
+  },
+  "captures": [
+    {
+      "id": "v1-auto",
+      "version": 1,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 1 auto",
+      "sourceFNV": "a341b183"
+    },
+    {
+      "id": "v2-auto",
+      "version": 2,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 2 auto",
+      "sourceFNV": "b2aedf6d"
+    },
+    {
+      "id": "v3-auto",
+      "version": 3,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 3 auto",
+      "sourceFNV": "8f4c4a6f"
+    },
+    {
+      "id": "v4-auto",
+      "version": 4,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 4 auto",
+      "sourceFNV": "1b00aa45"
+    },
+    {
+      "id": "v5-auto",
+      "version": 5,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 5 auto",
+      "sourceFNV": "41ab6976"
+    },
+    {
+      "id": "v5-dynamic",
+      "version": 5,
+      "mode": "dynamic",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 5 dynamic",
+      "sourceFNV": "25f71a8b"
+    },
+    {
+      "id": "v6-auto",
+      "version": 6,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 6 auto",
+      "sourceFNV": "60a75ecc"
+    },
+    {
+      "id": "v6-static",
+      "version": 6,
+      "mode": "static",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Expr 6 static",
+      "sourceFNV": "8dd1ca07"
+    },
+    {
+      "id": "bound-v1",
+      "version": 1,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Bound 1 auto",
+      "sourceFNV": "d9530ced"
+    },
+    {
+      "id": "bound-v2",
+      "version": 2,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Bound 2 auto",
+      "sourceFNV": "78fbcdf5"
+    },
+    {
+      "id": "bound-v3",
+      "version": 3,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Bound 3 auto",
+      "sourceFNV": "c1e68ad5"
+    },
+    {
+      "id": "bound-v4",
+      "version": 4,
+      "mode": "auto",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Bound 4 auto",
+      "sourceFNV": "9923afe2"
+    },
+    {
+      "id": "bound-v6-static",
+      "version": 6,
+      "mode": "static",
+      "rows": 12,
+      "title": "Pine Taiwan Nest Bound 6 static",
+      "sourceFNV": "ea16898c"
+    }
+  ],
+  "bound": {
+    "file": "pine-tv-taiwan-nested-expressions-20261125-bound-data-window.json.gz",
+    "sha256": "7b4d47c3ea4d98afe3ce72eed0c57b7dd8c9351f597c26f52b13fe84f8f17b3c",
+    "raw_sha256": "c2dc0dd757aedffa8e7f38a2f0b8c04f073fdfc876e92a14bb5623e3b9908135",
+    "captureUtc": "2026-11-25T15:09:32.396Z"
+  }
+}

@@ -1,0 +1,39 @@
+//@version=6
+indicator("TW polyline deleted handles v6", overlay=true, max_polylines_count=100, calc_bars_count=36, precision=8)
+var polyline first = na
+var polyline prior = na
+var array<polyline> ids = array.new<polyline>()
+array<chart.point> pts = array.from(chart.point.now(low), chart.point.from_index(bar_index + 1, high))
+int start = array.size(polyline.all)
+bool firstMissing = na(first)
+bool priorMissing = na(prior)
+polyline id = polyline.new(pts)
+if bar_index == 0
+    first := id
+array.push(ids, id)
+int firstUse = array.indexof(ids, id)
+int lastUse = array.lastindexof(ids, id)
+int created = array.size(polyline.all)
+if bar_index % 4 == 0
+    polyline.delete(id)
+    polyline.delete(id)
+if bar_index % 4 == 1
+    polyline.delete(first)
+if bar_index % 4 == 2
+    polyline.delete(prior)
+prior := id
+plot(bar_index, "PD ordinal")
+plot(time, "PD time")
+plot(time_close, "PD close time")
+plot(volume, "PD volume")
+plot(start, "PD before")
+plot(created, "PD created")
+plot(array.size(polyline.all), "PD after")
+plot(firstMissing ? 1 : 0, "PD first na before")
+plot(priorMissing ? 1 : 0, "PD previous na before")
+plot(na(first) ? 1 : 0, "PD first na after")
+plot(na(id) ? 1 : 0, "PD new na after")
+plot(firstUse, "PD new first occurrence")
+plot(lastUse, "PD new last occurrence")
+plot(array.indexof(polyline.all, first), "PD first position")
+plot(array.indexof(polyline.all, id), "PD new position")

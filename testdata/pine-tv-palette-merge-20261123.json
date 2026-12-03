@@ -1,0 +1,152 @@
+{
+  "source": "TradingView Pine Logs and editor diagnostics, recorded from the browser Pine Editor",
+  "recordedDate": "2026-11-23",
+  "chart": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "timezone": "Asia/Taipei",
+    "dividendsAdjusted": false
+  },
+  "firstSession": "2026-11-16",
+  "lastSession": "2026-11-20",
+  "colors": [
+    "aqua",
+    "black",
+    "blue",
+    "fuchsia",
+    "gray",
+    "green",
+    "lime",
+    "maroon",
+    "navy",
+    "olive",
+    "orange",
+    "purple",
+    "red",
+    "silver",
+    "teal",
+    "white",
+    "yellow"
+  ],
+  "captures": [
+    {
+      "version": 5,
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine native palette and merge v5\", overlay=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "pack(int t, int tc, float o, float h, float l, float c, float v) =>",
+        "    str.tostring(t) + \"/\" + str.tostring(tc) + \"/\" + str.tostring(o) + \"/\" + str.tostring(h) + \"/\" + str.tostring(l) + \"/\" + str.tostring(c) + \"/\" + str.tostring(v)",
+        "rgba(color c) =>",
+        "    str.tostring(color.r(c)) + \"/\" + str.tostring(color.g(c)) + \"/\" + str.tostring(color.b(c)) + \"/\" + str.tostring(color.t(c))",
+        "[wk0_time, wk0_time_close, wk0_open, wk0_high, wk0_low, wk0_close, wk0_volume] = request.security(syminfo.tickerid, \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[wk1_time, wk1_time_close, wk1_open, wk1_high, wk1_low, wk1_close, wk1_volume] = request.security(syminfo.tickerid, \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "float weekGap0 = request.security(syminfo.tickerid, \"1W\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "float weekGap1 = request.security(syminfo.tickerid, \"1W\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[intra_time, intra_time_close, intra_open, intra_high, intra_low, intra_close, intra_volume] = request.security_lower_tf(syminfo.tickerid, \"60\", [time, time_close, open, high, low, close, volume])",
+        "float hour0 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "float hour1 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "float hour2 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "float hour3 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "plot(close, display=display.none)",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    string notes = \"\"",
+        "    if array.size(intra_time) > 0",
+        "        for i = 0 to array.size(intra_time) - 1",
+        "            notes += (i == 0 ? \"\" : \";\") + pack(array.get(intra_time, i), array.get(intra_time_close, i), array.get(intra_open, i), array.get(intra_high, i), array.get(intra_low, i), array.get(intra_close, i), array.get(intra_volume, i))",
+        "    string merged = str.tostring(weekGap0) + \"/\" + str.tostring(weekGap1) + \"/\" + str.tostring(hour0) + \"/\" + str.tostring(hour1) + \"/\" + str.tostring(hour2) + \"/\" + str.tostring(hour3)",
+        "    log.info(\"TVMERGE5|{0}|{1}|{2}|{3}|{4}|{5}|{6}\", syminfo.tickerid, timeframe.period, pack(time, time_close, open, high, low, close, volume), pack(wk0_time, wk0_time_close, wk0_open, wk0_high, wk0_low, wk0_close, wk0_volume), pack(wk1_time, wk1_time_close, wk1_open, wk1_high, wk1_low, wk1_close, wk1_volume), merged, notes)",
+        "    string palette = rgba(color.aqua) + \";\" + rgba(color.black) + \";\" + rgba(color.blue) + \";\" + rgba(color.fuchsia) + \";\" + rgba(color.gray) + \";\" + rgba(color.green) + \";\" + rgba(color.lime) + \";\" + rgba(color.maroon) + \";\" + rgba(color.navy) + \";\" + rgba(color.olive) + \";\" + rgba(color.orange) + \";\" + rgba(color.purple) + \";\" + rgba(color.red) + \";\" + rgba(color.silver) + \";\" + rgba(color.teal) + \";\" + rgba(color.white) + \";\" + rgba(color.yellow)",
+        "    log.info(\"TVPALETTE5|{0}|{1}\", str.tostring(time), palette)"
+      ],
+      "source_sha256": "3bfef2ce0564ad8b6d4a424b61020c053531aef4d2498ba48f84be27c5844e9c",
+      "reference_sha256": "95ae156ce8b471d6ba61fff012e63102ebc29cb136e84ae264566534b5df0c94",
+      "logs": [
+        "TVMERGE5|TWSE_DLY:2330|D|1794790800000/1794806700000/2340/2350/2215/2215/50206545|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/2000/2225/2295/2225/2295|1794790800000/1794794400000/2340/2350/2290/2295/12601000;1794794400000/1794798000000/2300/2310/2270/2280/5245000;1794798000000/1794801600000/2280/2285/2255/2260/5557000;1794801600000/1794805200000/2255/2275/2245/2250/7333000;1794805200000/1794806700000/2255/2255/2225/2225/4655000",
+        "TVPALETTE5|1794790800000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;255/82/82/0;178/181/190/0;0/137/123/0;255/255/255/0;255/235/59/0",
+        "TVMERGE5|TWSE_DLY:2330|D|1794877200000/1794893100000/2195/2270/2155/2170/59957273|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2175/2210/2175/2210|1794877200000/1794880800000/2195/2270/2180/2210/23567000;1794880800000/1794884400000/2215/2220/2195/2200/6581000;1794884400000/1794888000000/2200/2220/2195/2205/4622000;1794888000000/1794891600000/2205/2205/2170/2185/6064000;1794891600000/1794893100000/2185/2185/2155/2175/7002000",
+        "TVPALETTE5|1794877200000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;255/82/82/0;178/181/190/0;0/137/123/0;255/255/255/0;255/235/59/0",
+        "TVMERGE5|TWSE_DLY:2330|D|1794963600000/1794979500000/2200/2210/2150/2175/45304225|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2170/2165/2170/2165|1794963600000/1794967200000/2200/2210/2160/2165/14147000;1794967200000/1794970800000/2160/2195/2150/2180/7351000;1794970800000/1794974400000/2180/2195/2175/2180/4501000;1794974400000/1794978000000/2185/2195/2160/2160/5613000;1794978000000/1794979500000/2160/2175/2155/2170/5788000",
+        "TVPALETTE5|1794963600000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;255/82/82/0;178/181/190/0;0/137/123/0;255/255/255/0;255/235/59/0",
+        "TVMERGE5|TWSE_DLY:2330|D|1795050000000/1795065900000/2165/2190/2085/2100/52868314|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2100/2155/2100/2155|1795050000000/1795053600000/2165/2190/2135/2155/14175000;1795053600000/1795057200000/2155/2155/2120/2120/7361000;1795057200000/1795060800000/2125/2160/2085/2150/9670000;1795060800000/1795064400000/2150/2155/2115/2120/5575000;1795064400000/1795065900000/2115/2120/2095/2100/5743000",
+        "TVPALETTE5|1795050000000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;255/82/82/0;178/181/190/0;0/137/123/0;255/255/255/0;255/235/59/0",
+        "TVMERGE5|TWSE_DLY:2330|D|1795136400000/1795152300000/2035/2060/1970/2000/87546393|1794790800000/1795152300000/2340/2350/1970/2000/295882750|1794790800000/1795152300000/2340/2350/1970/2000/295882750|2000/NaN/1985/2005/1985/2005|1795136400000/1795140000000/2035/2060/2000/2005/25371000;1795140000000/1795143600000/2005/2030/1990/1995/12978000;1795143600000/1795147200000/2000/2025/1990/2020/7944000;1795147200000/1795150800000/2020/2020/1980/1985/9472000;1795150800000/1795152300000/1985/1995/1970/1985/8697000",
+        "TVPALETTE5|1795136400000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;255/82/82/0;178/181/190/0;0/137/123/0;255/255/255/0;255/235/59/0"
+      ]
+    },
+    {
+      "version": 6,
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine native palette and merge v6\", overlay=false)",
+        "int begin = timestamp(\"Asia/Taipei\", 2026, 11, 16, 0, 0)",
+        "int finish = timestamp(\"Asia/Taipei\", 2026, 11, 21, 0, 0)",
+        "pack(int t, int tc, float o, float h, float l, float c, float v) =>",
+        "    str.tostring(t) + \"/\" + str.tostring(tc) + \"/\" + str.tostring(o) + \"/\" + str.tostring(h) + \"/\" + str.tostring(l) + \"/\" + str.tostring(c) + \"/\" + str.tostring(v)",
+        "rgba(color c) =>",
+        "    str.tostring(color.r(c)) + \"/\" + str.tostring(color.g(c)) + \"/\" + str.tostring(color.b(c)) + \"/\" + str.tostring(color.t(c))",
+        "[wk0_time, wk0_time_close, wk0_open, wk0_high, wk0_low, wk0_close, wk0_volume] = request.security(syminfo.tickerid, \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[wk1_time, wk1_time_close, wk1_open, wk1_high, wk1_low, wk1_close, wk1_volume] = request.security(syminfo.tickerid, \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "float weekGap0 = request.security(syminfo.tickerid, \"1W\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "float weekGap1 = request.security(syminfo.tickerid, \"1W\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[intra_time, intra_time_close, intra_open, intra_high, intra_low, intra_close, intra_volume] = request.security_lower_tf(syminfo.tickerid, \"60\", [time, time_close, open, high, low, close, volume])",
+        "float hour0 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "float hour1 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "float hour2 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "float hour3 = request.security(syminfo.tickerid, \"60\", close, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "plot(close, display=display.none)",
+        "if barstate.isconfirmed and time >= begin and time < finish",
+        "    string notes = \"\"",
+        "    if array.size(intra_time) > 0",
+        "        for i = 0 to array.size(intra_time) - 1",
+        "            notes += (i == 0 ? \"\" : \";\") + pack(array.get(intra_time, i), array.get(intra_time_close, i), array.get(intra_open, i), array.get(intra_high, i), array.get(intra_low, i), array.get(intra_close, i), array.get(intra_volume, i))",
+        "    string merged = str.tostring(weekGap0) + \"/\" + str.tostring(weekGap1) + \"/\" + str.tostring(hour0) + \"/\" + str.tostring(hour1) + \"/\" + str.tostring(hour2) + \"/\" + str.tostring(hour3)",
+        "    log.info(\"TVMERGE6|{0}|{1}|{2}|{3}|{4}|{5}|{6}\", syminfo.tickerid, timeframe.period, pack(time, time_close, open, high, low, close, volume), pack(wk0_time, wk0_time_close, wk0_open, wk0_high, wk0_low, wk0_close, wk0_volume), pack(wk1_time, wk1_time_close, wk1_open, wk1_high, wk1_low, wk1_close, wk1_volume), merged, notes)",
+        "    string palette = rgba(color.aqua) + \";\" + rgba(color.black) + \";\" + rgba(color.blue) + \";\" + rgba(color.fuchsia) + \";\" + rgba(color.gray) + \";\" + rgba(color.green) + \";\" + rgba(color.lime) + \";\" + rgba(color.maroon) + \";\" + rgba(color.navy) + \";\" + rgba(color.olive) + \";\" + rgba(color.orange) + \";\" + rgba(color.purple) + \";\" + rgba(color.red) + \";\" + rgba(color.silver) + \";\" + rgba(color.teal) + \";\" + rgba(color.white) + \";\" + rgba(color.yellow)",
+        "    log.info(\"TVPALETTE6|{0}|{1}\", str.tostring(time), palette)"
+      ],
+      "source_sha256": "7f23f717157461bedbb008c2596c43deb25dd6545a89e84b4887672efac77153",
+      "reference_sha256": "80c38bbf654320a65abe78a2a812e3f65dcf12273780f42ac80ece9c1f1a181e",
+      "logs": [
+        "TVMERGE6|TWSE_DLY:2330|1D|1794790800000/1794806700000/2340/2350/2215/2215/50206545|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/2000/2225/2295/2225/2295|1794790800000/1794794400000/2340/2350/2290/2295/12601000;1794794400000/1794798000000/2300/2310/2270/2280/5245000;1794798000000/1794801600000/2280/2285/2255/2260/5557000;1794801600000/1794805200000/2255/2275/2245/2250/7333000;1794805200000/1794806700000/2255/2255/2225/2225/4655000",
+        "TVPALETTE6|1794790800000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;242/54/69/0;178/181/190/0;8/153/129/0;255/255/255/0;253/216/53/0",
+        "TVMERGE6|TWSE_DLY:2330|1D|1794877200000/1794893100000/2195/2270/2155/2170/59957273|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2175/2210/2175/2210|1794877200000/1794880800000/2195/2270/2180/2210/23567000;1794880800000/1794884400000/2215/2220/2195/2200/6581000;1794884400000/1794888000000/2200/2220/2195/2205/4622000;1794888000000/1794891600000/2205/2205/2170/2185/6064000;1794891600000/1794893100000/2185/2185/2155/2175/7002000",
+        "TVPALETTE6|1794877200000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;242/54/69/0;178/181/190/0;8/153/129/0;255/255/255/0;253/216/53/0",
+        "TVMERGE6|TWSE_DLY:2330|1D|1794963600000/1794979500000/2200/2210/2150/2175/45304225|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2170/2165/2170/2165|1794963600000/1794967200000/2200/2210/2160/2165/14147000;1794967200000/1794970800000/2160/2195/2150/2180/7351000;1794970800000/1794974400000/2180/2195/2175/2180/4501000;1794974400000/1794978000000/2185/2195/2160/2160/5613000;1794978000000/1794979500000/2160/2175/2155/2170/5788000",
+        "TVPALETTE6|1794963600000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;242/54/69/0;178/181/190/0;8/153/129/0;255/255/255/0;253/216/53/0",
+        "TVMERGE6|TWSE_DLY:2330|1D|1795050000000/1795065900000/2165/2190/2085/2100/52868314|1794186000000/1794547500000/2210/2395/2190/2350/175521903|1794790800000/1795152300000/2340/2350/1970/2000/295882750|NaN/NaN/2100/2155/2100/2155|1795050000000/1795053600000/2165/2190/2135/2155/14175000;1795053600000/1795057200000/2155/2155/2120/2120/7361000;1795057200000/1795060800000/2125/2160/2085/2150/9670000;1795060800000/1795064400000/2150/2155/2115/2120/5575000;1795064400000/1795065900000/2115/2120/2095/2100/5743000",
+        "TVPALETTE6|1795050000000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;242/54/69/0;178/181/190/0;8/153/129/0;255/255/255/0;253/216/53/0",
+        "TVMERGE6|TWSE_DLY:2330|1D|1795136400000/1795152300000/2035/2060/1970/2000/87546393|1794790800000/1795152300000/2340/2350/1970/2000/295882750|1794790800000/1795152300000/2340/2350/1970/2000/295882750|2000/NaN/1985/2005/1985/2005|1795136400000/1795140000000/2035/2060/2000/2005/25371000;1795140000000/1795143600000/2005/2030/1990/1995/12978000;1795143600000/1795147200000/2000/2025/1990/2020/7944000;1795147200000/1795150800000/2020/2020/1980/1985/9472000;1795150800000/1795152300000/1985/1995/1970/1985/8697000",
+        "TVPALETTE6|1795136400000|0/188/212/0;54/58/69/0;41/98/255/0;224/64/251/0;120/123/134/0;76/175/80/0;0/230/118/0;136/14/79/0;49/27/146/0;128/128/0/0;255/152/0/0;156/39/176/0;242/54/69/0;178/181/190/0;8/153/129/0;255/255/255/0;253/216/53/0"
+      ]
+    }
+  ],
+  "rejectedV1": [
+    {
+      "explicitVersion": false,
+      "sourceLines": [
+        "study(\"First version\")",
+        "s = for i = 1 to 2",
+        "    i",
+        "plot(s)"
+      ],
+      "line": 1,
+      "column": 1,
+      "diagnostic": "Script could not be translated from: for i = 1 to 2"
+    },
+    {
+      "explicitVersion": true,
+      "sourceLines": [
+        "//@version=1",
+        "study(\"First version\")",
+        "s = for i = 1 to 2",
+        "    i",
+        "plot(s)"
+      ],
+      "line": 1,
+      "column": 1,
+      "diagnostic": "Script could not be translated from: for i = 1 to 2"
+    }
+  ]
+}

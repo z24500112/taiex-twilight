@@ -1,0 +1,9 @@
+//@version=4
+study("Pine v4 color after_hline_width", precision=8)
+tone = color.red
+width = input(2, "Line width")
+hline(1800, linewidth=width)
+hline(2000, color=tone)
+plot(close, "PCR_after_hline_width")
+if close > open
+    tone := color.lime

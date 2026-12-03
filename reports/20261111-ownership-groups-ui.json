@@ -1,0 +1,16 @@
+{
+  "390": {
+    "body": 390,
+    "width": 390,
+    "center": 390,
+    "scroll": 390
+  },
+  "1440": {
+    "body": 1440,
+    "width": 1440,
+    "center": 928,
+    "scroll": 928
+  },
+  "groups": "create/multigroup/remove/target-preview/batch/delete-preserves passed",
+  "errors": []
+}

@@ -1,0 +1,393 @@
+{
+  "layout": "Pine 相容性驗證",
+  "captured": "2026-11-25",
+  "symbol": "TWSE_DLY:2330",
+  "chart": "Candles",
+  "adjustDividends": false,
+  "lastConfirmedDate": "2026-11-24",
+  "sources": {
+    "v5": {
+      "file": "pine-tv-taiwan-for-20261125-v5.pine",
+      "sha256": "1116da5563c3948928a577b3128f6a7a993376d364e7b9d0a78f8f14700bb36a",
+      "version": 5,
+      "editorFingerprint": "ab613f47"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-for-20261125-v6.pine",
+      "sha256": "b11c2cacfea6e18ed8291ae8dbde0ea39d08bbc745d0a9e79beb4e632206ee91",
+      "version": 6,
+      "editorFingerprint": "badd8975"
+    },
+    "v4": {
+      "file": "pine-tv-taiwan-for-20261125-v4.pine",
+      "sha256": "763765aa80b3b95956bdba14c2647da51dd246af24dc5babd5845d698a1f9c62",
+      "version": 4,
+      "editorFingerprint": "3caf8430"
+    },
+    "v3": {
+      "file": "pine-tv-taiwan-for-20261125-v3.pine",
+      "sha256": "8eb298f600fc629bc4794d87a6d18bee63d75c2099bb8d3d843a4a5158a166a1",
+      "version": 3,
+      "editorFingerprint": "2aa4d620"
+    },
+    "v2": {
+      "file": "pine-tv-taiwan-for-20261125-v2.pine",
+      "sha256": "c376c0e31764e20d27466b2ead4fc95953f08228e0c9ea29857797db574ba3b2",
+      "version": 2,
+      "editorFingerprint": "af8ea218"
+    },
+    "v3-int": {
+      "file": "pine-tv-taiwan-for-20261125-v3-int.pine",
+      "sha256": "642d608a5258ff13e38c08229444d9e96b60555b061cfb2720e016d1250e0c23",
+      "version": 3,
+      "editorFingerprint": "3225ef94"
+    },
+    "v6-negative": {
+      "file": "pine-tv-taiwan-for-20261125-v6-negative.pine",
+      "sha256": "067633af51defef1791097ac75675a4c94d5a84612e3e4b4421d17d75687aa1d",
+      "version": 6,
+      "editorFingerprint": "a930eed4"
+    },
+    "v6-state": {
+      "file": "pine-tv-taiwan-for-20261125-v6-state.pine",
+      "sha256": "166fd75115161f6c49c99378997ebcfcf3a9fc5f858a7f699a00e31e67750a18",
+      "version": 6,
+      "editorFingerprint": "f2cfaeb8"
+    },
+    "v5-zero": {
+      "file": "pine-tv-taiwan-for-20261125-v5-zero.pine",
+      "sha256": "f23676b1736331dd083f20fba607504250aa29acbf397c7c8adbc1c2021790f2",
+      "version": 5,
+      "editorFingerprint": "42192ebe"
+    },
+    "v6-fromna": {
+      "file": "pine-tv-taiwan-for-20261125-v6-fromna.pine",
+      "sha256": "b8e31390088c9e3d94702ea490a63959e22f23ae9dd9c7c13895033c6da4cab2",
+      "version": 6,
+      "editorFingerprint": "e0285fa2"
+    },
+    "v6-stepna": {
+      "file": "pine-tv-taiwan-for-20261125-v6-stepna.pine",
+      "sha256": "10f92aeedfa1dae6a4719cb8ecb88beab3bc3602a24c86cb332b657786880a09",
+      "version": 6,
+      "editorFingerprint": "70625205"
+    },
+    "v2-negative": {
+      "file": "pine-tv-taiwan-for-20261125-v2-negative.pine",
+      "sha256": "139c700e45ad3fb4c1411fe03d73a2b96fa469eddf1480115c4f5f08e8c3377f",
+      "version": 2,
+      "editorFingerprint": "8aa53807"
+    },
+    "v3-negative": {
+      "file": "pine-tv-taiwan-for-20261125-v3-negative.pine",
+      "sha256": "945c075c0b05a2b04a469aec0473c84def0186f7103b0870ff0a4eb21a433285",
+      "version": 3,
+      "editorFingerprint": "ace9a01d"
+    },
+    "v4-negative": {
+      "file": "pine-tv-taiwan-for-20261125-v4-negative.pine",
+      "sha256": "605e47532ebb37454b6c9939dc4d491aef487fdc54e6621b5542936a6ec09d53",
+      "version": 4,
+      "editorFingerprint": "4a53e413"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1D-v2",
+      "program": "v2",
+      "file": "pine-tv-taiwan-for-20261125-2330-1D-v2.csv.gz",
+      "fileKind": "Chart data",
+      "csv_sha256": "eaa6fe45b1e4360f11c30acf6ff7b90443e16f4665d1f4faf4f1a7d805acd492",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v3",
+      "program": "v3",
+      "file": "pine-tv-taiwan-for-20261125-2330-1D-v3.csv.gz",
+      "fileKind": "Chart data",
+      "csv_sha256": "eaa6fe45b1e4360f11c30acf6ff7b90443e16f4665d1f4faf4f1a7d805acd492",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v4",
+      "program": "v4",
+      "file": "pine-tv-taiwan-for-20261125-2330-1D-v4.csv.gz",
+      "fileKind": "Chart data",
+      "csv_sha256": "eaa6fe45b1e4360f11c30acf6ff7b90443e16f4665d1f4faf4f1a7d805acd492",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-1D-v5",
+      "program": "v5",
+      "file": "pine-tv-taiwan-for-20261125-2330-1D-v5.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "69791efc429f32b1c92e7349e6c841fb30d4948bb8ccaaa968e3cfd3c316d097",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1786323600000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "D",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    },
+    {
+      "id": "2330-1D-v6",
+      "program": "v6",
+      "file": "pine-tv-taiwan-for-20261125-2330-1D-v6.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "682b3ff3b694f72532eb79a3cb4fd81f1817eba45e9e7a21944fc2eb79ce7f13",
+      "timeframe": "1D",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1786323600000,
+      "last": 1795482000000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "1D",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    },
+    {
+      "id": "2330-60-v5",
+      "program": "v5",
+      "file": "pine-tv-taiwan-for-20261125-2330-60-v5.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "7f50db581f557c0b090d2dc8c327948c3a434002ef13f2d373eaf1ff6ede542d",
+      "timeframe": "60",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1793764800000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "60",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    },
+    {
+      "id": "2330-60-v6",
+      "program": "v6",
+      "file": "pine-tv-taiwan-for-20261125-2330-60-v6.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "a89d055a597a48f37ad97b00e39dbb6d4859fea3a07b228320a3aba559b5ef13",
+      "timeframe": "60",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1793764800000,
+      "last": 1795496400000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "60",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    },
+    {
+      "id": "2330-15-v5",
+      "program": "v5",
+      "file": "pine-tv-taiwan-for-20261125-2330-15-v5.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "3bd7a75b243df4c8831de58ef23339bc6e2aa0fa8094d2eaab33915ff12f1ffd",
+      "timeframe": "15",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1795050000000,
+      "last": 1795497300000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "15",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    },
+    {
+      "id": "2330-15-v6",
+      "program": "v6",
+      "file": "pine-tv-taiwan-for-20261125-2330-15-v6.csv.gz",
+      "fileKind": "Pine Logs",
+      "csv_sha256": "3790db147290727499215b32266ebb8174b978d0faecccd0dc57916fb422939d",
+      "timeframe": "15",
+      "symbol": "TWSE_DLY:2330",
+      "timezone": "Asia/Taipei",
+      "currency": "TWD",
+      "session": "regular",
+      "mintick": 5,
+      "rows": 72,
+      "first": 1795050000000,
+      "last": 1795497300000,
+      "metadata": [
+        "TWSE_DLY:2330",
+        "15",
+        "Asia/Taipei",
+        "regular",
+        "5"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "2330-1D-v6-negative",
+      "program": "v6-negative",
+      "type": "runtime",
+      "code": "RE10021",
+      "barIndex": 0,
+      "line": 5,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "location": "#main():5",
+      "inputs": {
+        "n": -1
+      }
+    },
+    {
+      "id": "2330-1D-v3-int",
+      "program": "v3-int",
+      "type": "compile",
+      "line": 24,
+      "column": 1,
+      "message": "Could not find function or function reference 'int'."
+    },
+    {
+      "id": "2330-15-v2-negative",
+      "program": "v2-negative",
+      "type": "runtime",
+      "code": "RE10021",
+      "barIndex": 0,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "reference": "2330-15-v6",
+      "inputs": {
+        "step": -1
+      }
+    },
+    {
+      "id": "2330-15-v3-negative",
+      "program": "v3-negative",
+      "type": "runtime",
+      "code": "RE10021",
+      "barIndex": 0,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "reference": "2330-15-v6",
+      "inputs": {
+        "step": -1
+      }
+    },
+    {
+      "id": "2330-15-v4-negative",
+      "program": "v4-negative",
+      "type": "runtime",
+      "code": "RE10021",
+      "barIndex": 0,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "reference": "2330-15-v6",
+      "inputs": {
+        "step": -1
+      }
+    },
+    {
+      "id": "2330-15-v5-zero",
+      "program": "v5-zero",
+      "type": "runtime",
+      "code": "RE10021",
+      "barIndex": 0,
+      "line": 5,
+      "location": "#main():5",
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "reference": "2330-15-v6",
+      "inputs": {
+        "step": 0
+      }
+    }
+  ],
+  "shortCaptures": [
+    {
+      "id": "2330-15-v6-state",
+      "program": "v6-state",
+      "file": "pine-tv-taiwan-for-20261125-2330-15-v6-state.csv.gz",
+      "csv_sha256": "05b1d5e29f15f99ffb1cca9581c50cec066a21b58204e94952af4003f7264ccf",
+      "reference": "2330-15-v6",
+      "times": [
+        1795495500000,
+        1795496400000,
+        1795497300000
+      ]
+    },
+    {
+      "id": "2330-15-v6-stepna",
+      "program": "v6-stepna",
+      "file": "pine-tv-taiwan-for-20261125-2330-15-v6-stepna.csv.gz",
+      "csv_sha256": "1927ac35512a87699aa16d39d7347cbb69cae876e427e5cdab074d0f809ce44b",
+      "reference": "2330-15-v6",
+      "times": [
+        1795495500000,
+        1795496400000,
+        1795497300000
+      ]
+    },
+    {
+      "id": "2330-15-v6-fromna",
+      "program": "v6-fromna",
+      "file": "pine-tv-taiwan-for-20261125-2330-15-v6-fromna.csv.gz",
+      "csv_sha256": "f2c33c5ad96f8c24fc4366a6a18e4a43af835d8ef8e44c6d87286e3ec687d321",
+      "reference": "2330-15-v6",
+      "times": [
+        1795495500000,
+        1795496400000,
+        1795497300000
+      ]
+    }
+  ]
+}

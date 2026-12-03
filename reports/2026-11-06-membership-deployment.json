@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-06",
+  "migration": "009_membership.sql",
+  "backup": "backups/20261106-220742",
+  "backup_database_bytes": 4659724569,
+  "existing_members": {"active_administrators": 1, "passwords_preserved": true},
+  "access": {"binding": "127.0.0.1:8080", "public_exposure_changed": false},
+  "validation": {
+    "go_full_suite_with_isolated_postgresql": "passed",
+    "httpapi_regression_after_mixed_source_fix": "passed",
+    "frontend_tests": {"passed": 46, "failed": 0},
+    "frontend_build": "passed",
+    "live_dataset_views_checked": 57,
+    "live_dataset_errors_after_fix": 0,
+    "sample_audit": "2026-11-06-chinese-data-audit.json",
+    "ui_evidence": "2026-11-06-membership-ui-check.json",
+    "responsive_widths": [390, 1440],
+    "production_test_accounts_created": 0
+  },
+  "background_jobs_observed": {
+    "five_year_import": {"id": 74, "state": "queued", "done": 80656, "total": 101773, "failed": 32},
+    "daily_update": {"id": 2649, "state": "queued", "done": 3636, "total": 3818, "failed": 0},
+    "daily_progress_advanced_during_verification": true,
+    "realtime": {"state": "closed", "heartbeat": "2026-11-06T22:35:41+08:00"}
+  },
+  "remaining_definition": "融資融券複合註記 11 C 缺少官方明確定義，顯示資料定義待確認；原始內容保留於管理者設定診斷。",
+  "notes": [
+    "會員與權限流程在隔離資料庫測試，正式管理者帳號未被停權或重設密碼。",
+    "五年匯入尚未完成，既有檢查點及失敗項目保留。",
+    "股利、財報、行情及分類的中文化不改寫原始資料或 Excel 歷史分析結果。"
+  ]
+}

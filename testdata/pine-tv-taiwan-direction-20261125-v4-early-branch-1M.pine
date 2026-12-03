@@ -1,0 +1,18 @@
+//@version=4
+study("Pine Taiwan Direction 4 Early Branch", precision=12)
+run = bar_index <= 1 or bar_index % 3 != 2
+float gated = na
+float early = na
+float side = na
+if run
+    gated := sar(0.02, 0.02, 0.2)
+if bar_index >= 1
+    [t, d] = supertrend(2.0, 5)
+    early := t
+    side := d
+plot(gated, "TTD_SAR_GATED")
+plot(early, "TTD_ST_EARLY")
+plot(side, "TTD_ST_EARLY_DIR")
+plot(run ? 1 : 0, "TTD_GATE")
+plot(bar_index, "TTD_INDEX")
+plot(time_close, "TTD_END")

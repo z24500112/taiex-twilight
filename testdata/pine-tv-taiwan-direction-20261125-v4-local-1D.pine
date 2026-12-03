@@ -1,0 +1,36 @@
+//@version=4
+study("Pine Taiwan Direction 4 Local", precision=12)
+run = time >= timestamp(2026, 8, 1, 0, 0) and (dayofmonth + hour + minute) % 7 < 4
+float plus = na
+float minus = na
+float adx = na
+float st = na
+float dir = na
+float sarValue = na
+float momentum = na
+float flow = na
+float rangeEma = na
+if run
+    [p, m, a] = dmi(5, 4)
+    [s, d] = supertrend(1.0 + 0.5 * (dayofmonth % 5), 5)
+    plus := p
+    minus := m
+    adx := a
+    st := s
+    dir := d
+    sarValue := sar(0.02, 0.02, 0.2)
+    momentum := cmo(hlc3, 5)
+    flow := mfi(hlc3, 5)
+    rangeEma := atr(5)
+plot(run ? 1 : 0, "TTD_GATE")
+plot(plus, "TTD_LOCAL_DMI_UP")
+plot(minus, "TTD_LOCAL_DMI_DOWN")
+plot(adx, "TTD_LOCAL_DMI_ADX")
+plot(st, "TTD_LOCAL_ST")
+plot(dir, "TTD_LOCAL_ST_DIR")
+plot(sarValue, "TTD_LOCAL_SAR")
+plot(momentum, "TTD_LOCAL_CMO")
+plot(flow, "TTD_LOCAL_MFI")
+plot(rangeEma, "TTD_LOCAL_ATR")
+plot(time_close, "TTD_END")
+plot(close, "TTD_CLOSE")

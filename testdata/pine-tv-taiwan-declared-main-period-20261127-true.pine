@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW main context true", timeframe="1W", timeframe_gaps=true, precision=0)
+periodCode() => timeframe.period == "1D" ? 1 : timeframe.period == "1W" ? 7 : 0
+mainCode() => timeframe.main_period == "1D" ? 1 : timeframe.main_period == "1W" ? 7 : 0
+[p, m, c, t] = request.security("TWSE:2330", "1D", [periodCode(), mainCode(), close, time / 1000])
+plot(periodCode(), "Weekly context")
+plot(mainCode(), "Main context")
+plot(p, "Requested context")
+plot(m, "Main in request")
+plot(c, "Requested close")
+plot(t, "Requested time")
+plot(time / 1000, "Weekly time")
+plot(volume, "Weekly shares")

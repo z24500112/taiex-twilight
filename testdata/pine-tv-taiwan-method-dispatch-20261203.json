@@ -1,0 +1,340 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "marketState": "closed",
+  "calcBarsCount": 24,
+  "sources": {
+    "MOD": {
+      "file": "pine-tv-taiwan-method-dispatch-20261203.pine",
+      "sha256": "a5fd2132a6d99610f74c5287c5db8163a352d338a879c3d153c93ae72bfff2e3",
+      "editorFNV": "87b212b8"
+    },
+    "MOB": {
+      "file": "pine-tv-taiwan-method-dispatch-20261203-builtins.pine",
+      "sha256": "dbefa2ee8f927b80e1e292b6d1e383f9d461d70abfde0409b5879d1d52d2d4b4",
+      "editorFNV": "b347ad5d"
+    },
+    "MOC": {
+      "file": "pine-tv-taiwan-method-dispatch-20261203-collections.pine",
+      "sha256": "280371ae2fe778c7a95fa1a2896dc14f1f0cfc0524396e2bc6bd503a728e731a",
+      "editorFNV": "7131106f"
+    }
+  },
+  "captures": [
+    {
+      "tag": "MOD",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 method overload dispatch.csv",
+      "downloaded": "2026-12-02T21:09:33.616Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "31b2a2a26661cbdba3a3ef66851103f980b349724d1576ce3a02a3e19633cb2d"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 method overload dispatch (1).csv",
+      "downloaded": "2026-12-02T21:09:45.571Z",
+      "rows": 23,
+      "first": 1782090000000,
+      "last": 1795395600000,
+      "csv_sha256": "e2b02a584f81813aad0227a5d70b0377863e2b8da8619001f16df64903a6e7ec"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 method overload dispatch (2).csv",
+      "downloaded": "2026-12-02T21:09:46.816Z",
+      "rows": 23,
+      "first": 1735779600000,
+      "last": 1793581200000,
+      "csv_sha256": "4ec3edaa3c2d11142eaa327652be076d621ff2198c7111a7666fb63023414ce8"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 method overload dispatch (3).csv",
+      "downloaded": "2026-12-02T21:09:48.093Z",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "csv_sha256": "0b7344e22cd35284c4a24266befbec9d84929f79597844c72fdceaa3864a79d6"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 method overload dispatch (4).csv",
+      "downloaded": "2026-12-02T21:09:49.355Z",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "csv_sha256": "d8ff42570436c2749f3ae49675bef13e6c022f6ae88b4c3ae1c79032d6fdf2c6"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 method overload dispatch (5).csv",
+      "downloaded": "2026-12-02T21:09:50.622Z",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "csv_sha256": "138d73e2e58fd929a2a8397684758e1561b40f538f10ed44445d71bb62ce1cb4"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 method overload dispatch (6).csv",
+      "downloaded": "2026-12-02T21:09:51.886Z",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "csv_sha256": "3a94818f68352836072c0f24490cedba563d5204af2a9f585827627199e709dc"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 method overload dispatch (7).csv",
+      "downloaded": "2026-12-02T21:09:53.147Z",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "csv_sha256": "6cc1588162120c547dc942ff72f050b4a17bed07cda3fe7ca44417d193d4482b"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 method overload dispatch (8).csv",
+      "downloaded": "2026-12-02T21:09:54.418Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "6211d7cd23c804c470c4f2d40312241b4e6dd6c24872ae704dcdccbbb0922dce"
+    },
+    {
+      "tag": "MOD",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 method overload dispatch (9).csv",
+      "downloaded": "2026-12-02T21:09:55.724Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "31b2a2a26661cbdba3a3ef66851103f980b349724d1576ce3a02a3e19633cb2d"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 method and builtin overloads.csv",
+      "downloaded": "2026-12-02T21:10:03.590Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "811cff467924c7d8ba8f1467ebe17cb617147a5e8e91c792eb85099fbabcacde"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 method and builtin overloads (1).csv",
+      "downloaded": "2026-12-02T21:10:04.855Z",
+      "rows": 23,
+      "first": 1782090000000,
+      "last": 1795395600000,
+      "csv_sha256": "f025bb40f80965e5aca816996a37a44c952b7d3c6add9cb015981f644a5e9d1d"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 method and builtin overloads (2).csv",
+      "downloaded": "2026-12-02T21:10:06.090Z",
+      "rows": 23,
+      "first": 1735779600000,
+      "last": 1793581200000,
+      "csv_sha256": "eb840fc543fe01cbc106722a3404952554c582b58ccd7866b66899f1fd315acd"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 method and builtin overloads (3).csv",
+      "downloaded": "2026-12-02T21:10:07.371Z",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "csv_sha256": "033a06d93a490049010d48715b23c132b5d684225a113582d3dfef65f50aa81f"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 method and builtin overloads (4).csv",
+      "downloaded": "2026-12-02T21:10:08.641Z",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "csv_sha256": "5140af48099de7f3993dfc472d78807beeb4732310115097d1b0b90a6d31da50"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 method and builtin overloads (5).csv",
+      "downloaded": "2026-12-02T21:10:09.889Z",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "csv_sha256": "c96d20cf0d482aa58261e5415877acd1eda8d2fec26a74c13d4912140c9e03ae"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 method and builtin overloads (6).csv",
+      "downloaded": "2026-12-02T21:10:11.148Z",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "csv_sha256": "4b4faa76015950eab4362a5c6485b41c8c9f8ebadedcc4a3fe03b23414e9f1ed"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 method and builtin overloads (7).csv",
+      "downloaded": "2026-12-02T21:10:12.424Z",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "csv_sha256": "3c5b873cee7440237f1be158b1445cba46cad02fed90ab2136ac45a4cf4e8938"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 method and builtin overloads (8).csv",
+      "downloaded": "2026-12-02T21:10:13.635Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "a801f153f4d128f359c5fc0ebe688fc4660360c62b6bf052d7543bdbd31091e1"
+    },
+    {
+      "tag": "MOB",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 method and builtin overloads (9).csv",
+      "downloaded": "2026-12-02T21:10:14.909Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "811cff467924c7d8ba8f1467ebe17cb617147a5e8e91c792eb85099fbabcacde"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 typed collection methods.csv",
+      "downloaded": "2026-12-02T21:17:05.521Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "cda3c5cdb18b2fa290aa349aa2cc054e6b967d85ac8f9e5371544a577e6384e3"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 typed collection methods (1).csv",
+      "downloaded": "2026-12-02T21:17:07.475Z",
+      "rows": 23,
+      "first": 1782090000000,
+      "last": 1795395600000,
+      "csv_sha256": "39c7e9afa94c73df0d491cad4498ab38ed271c38280c4506eb10e643760ca80c"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 typed collection methods (2).csv",
+      "downloaded": "2026-12-02T21:17:09.046Z",
+      "rows": 23,
+      "first": 1735779600000,
+      "last": 1793581200000,
+      "csv_sha256": "4b7fdbffbfdba692b7a0858eff5da9ba34f155014e97f47fac143a6246c35ad4"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 typed collection methods (3).csv",
+      "downloaded": "2026-12-02T21:17:10.671Z",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000,
+      "csv_sha256": "eb0ac0bc13368aee08c5c5bbbfc4bd314a636a5eb006b4fd43102e383e859f54"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 typed collection methods (4).csv",
+      "downloaded": "2026-12-02T21:17:12.353Z",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000,
+      "csv_sha256": "7d60e772adaf4df42f6d5d28f3cdb9acaac4c387c3106a0598d5bb0a5ca5f129"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 typed collection methods (5).csv",
+      "downloaded": "2026-12-02T21:17:13.975Z",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000,
+      "csv_sha256": "f081ffda184dee13977487cc36ef021eabbc89017bab0a9b988c2120aab2b044"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 typed collection methods (6).csv",
+      "downloaded": "2026-12-02T21:17:15.649Z",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000,
+      "csv_sha256": "8394633a95bfddbe1d18d98d90c4ad03380ed6342c80351b1c739bc63d0388fc"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 typed collection methods (7).csv",
+      "downloaded": "2026-12-02T21:17:17.605Z",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000,
+      "csv_sha256": "0193c33e894d0facdaba484f747e4cdd41eccb952b00430710b6b6d860227fcd"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 typed collection methods (8).csv",
+      "downloaded": "2026-12-02T21:17:19.175Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "0082de74f6cbcd1e8034c2d3a7dfe5b92ee48fdb3a3feb6b03c1a5326ed181c9"
+    },
+    {
+      "tag": "MOC",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 typed collection methods (9).csv",
+      "downloaded": "2026-12-02T21:17:20.695Z",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "csv_sha256": "cda3c5cdb18b2fa290aa349aa2cc054e6b967d85ac8f9e5371544a577e6384e3"
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-method-dispatch-20261203-logs.json.gz",
+    "sha256": "bd70892d4cda56deb53bf31aebf32ef077c19ec25c995a4f20f354cc466f841f"
+  },
+  "site": {
+    "file": "pine-site-taiwan-quarterly-source-20261203.json",
+    "sha256": "d8708bbeeb181fad000a759eccd06e0b4bf0f4d06c1c8df550972b9645dcf73b"
+  }
+}

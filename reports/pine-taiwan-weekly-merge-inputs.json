@@ -1,0 +1,3076 @@
+{
+  "fixture": "pine-tv-taiwan-weekly-merge-inputs-20261127.json",
+  "fixture_sha256": "b773282e31b1acbab456b8e44dc51bd56d5cd49ca4497f290bf2119a9906c653",
+  "siteCutoff": "2026-11-26",
+  "closedChartBars": 300,
+  "defaultsFixture": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults.json",
+  "defaultsFixture_sha256": "c25e5ac622fa8ad8dfb89632063944ed49f07e5ddd4fa3fb7cc75ef7dbc21d15",
+  "excluded": {
+    "native": [
+      [
+        1795395600000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795482000000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795568400000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795654800000,
+        "ETF week still open at site cutoff"
+      ]
+    ],
+    "site": [
+      [
+        1777251600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1777338000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1777424400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1777510800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1777856400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1777942800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778029200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778115600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778202000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778461200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778547600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778634000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778720400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1778806800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779066000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779152400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779238800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779325200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779411600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779670800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779757200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779843600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1779930000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780016400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780275600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780362000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780448400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780534800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780621200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780880400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1780966800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781053200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781139600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781226000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781485200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781571600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781658000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1781744400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782090000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782176400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782262800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782349200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782435600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782694800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782781200000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782867600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1782954000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1783040400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1783299600000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1783386000000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1783472400000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1783558800000,
+        "different ETF OHLCV or session bounds within lookback"
+      ],
+      [
+        1795395600000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795482000000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795568400000,
+        "ETF week still open at site cutoff"
+      ],
+      [
+        1795654800000,
+        "ETF week still open at site cutoff"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3.pine",
+      "liveRows": {
+        "default": [
+          {
+            "bar": {
+              "time": 1795741200000,
+              "open": 2145,
+              "high": 2160,
+              "low": 2140,
+              "close": 2150
+            },
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              1,
+              4019737,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              null,
+              null,
+              1795395600000,
+              18.58
+            ]
+          }
+        ],
+        "reverse": [
+          {
+            "bar": {
+              "time": 1795741200000,
+              "open": 2145,
+              "high": 2160,
+              "low": 2140,
+              "close": 2150
+            },
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              1,
+              4041563,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "default": {
+          "checks": {
+            "gaps_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 4440,
+            "missing": 932,
+            "differences": 0
+          }
+        },
+        "reverse": {
+          "checks": {
+            "gaps_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 4440,
+            "missing": 1398,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "default": {
+          "checks": {
+            "gaps_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 3660,
+            "missing": 768,
+            "differences": 0
+          }
+        },
+        "reverse": {
+          "checks": {
+            "gaps_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 3660,
+            "missing": 1152,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4.pine",
+      "liveRows": {
+        "default": [
+          {
+            "bar": {
+              "time": 1795741200000,
+              "open": 2145,
+              "high": 2160,
+              "low": 2140,
+              "close": 2145
+            },
+            "values": [
+              null,
+              null,
+              null,
+              0,
+              1,
+              0,
+              1,
+              4014758,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              null,
+              null,
+              1795395600000,
+              18.58
+            ]
+          }
+        ],
+        "reverse": [
+          {
+            "bar": {
+              "time": 1795741200000,
+              "open": 2145,
+              "high": 2160,
+              "low": 2140,
+              "close": 2150
+            },
+            "values": [
+              null,
+              null,
+              null,
+              0,
+              1,
+              0,
+              1,
+              4016179,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              1795395600000,
+              18.58,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "default": {
+          "checks": {
+            "gaps_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 4440,
+            "missing": 932,
+            "differences": 0
+          }
+        },
+        "reverse": {
+          "checks": {
+            "gaps_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 296,
+              "differences": 0,
+              "missing": 233,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 4440,
+            "missing": 1398,
+            "differences": 0
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "default": {
+          "checks": {
+            "gaps_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 3660,
+            "missing": 768,
+            "differences": 0
+          }
+        },
+        "reverse": {
+          "checks": {
+            "gaps_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "gaps_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "lookahead_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "Shares": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_off_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "price_on_off": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1757034000000,
+              "lastValid": 1795136400000,
+              "maxError": 0
+            },
+            "stamp_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "price_on_on": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected source time": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            },
+            "Selected prior close": {
+              "compared": 244,
+              "differences": 0,
+              "missing": 192,
+              "firstValid": 1756688400000,
+              "lastValid": 1794790800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 3660,
+            "missing": 1152,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-compare.pine",
+      "liveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2140
+          },
+          "values": [
+            null,
+            null,
+            5059335,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-compare.pine",
+      "liveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2140
+          },
+          "values": [
+            null,
+            null,
+            5074764,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on not": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on false": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on same": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "defaults": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v3.pine",
+      "liveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2150
+          },
+          "values": [
+            null,
+            null,
+            5698650,
+            2145,
+            0,
+            2150,
+            1,
+            2145,
+            0,
+            2150,
+            1
+          ]
+        }
+      ],
+      "changedLiveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2150
+          },
+          "values": [
+            null,
+            null,
+            7175172,
+            2150,
+            1,
+            2145,
+            0,
+            2150,
+            1,
+            2145,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2700,
+          "missing": 0,
+          "differences": 0
+        },
+        "changed": {
+          "checks": {
+            "Shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2700,
+            "missing": 0,
+            "differences": 0
+          }
+        },
+        "changedValues": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "inputs": [
+          {
+            "title": "gaps_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "gaps_on",
+            "type": "bool",
+            "defval": true
+          },
+          {
+            "title": "lookahead_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "lookahead_on",
+            "type": "bool",
+            "defval": true
+          }
+        ]
+      },
+      "site": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2700,
+          "missing": 0,
+          "differences": 0
+        },
+        "changed": {
+          "checks": {
+            "Shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2700,
+            "missing": 0,
+            "differences": 0
+          }
+        },
+        "changedValues": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "inputs": [
+          {
+            "title": "gaps_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "gaps_on",
+            "type": "bool",
+            "defval": true
+          },
+          {
+            "title": "lookahead_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "lookahead_on",
+            "type": "bool",
+            "defval": true
+          }
+        ]
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-defaults-v4.pine",
+      "liveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2150
+          },
+          "values": [
+            null,
+            null,
+            5715629,
+            2145,
+            0,
+            2150,
+            1,
+            2145,
+            0,
+            2150,
+            1
+          ]
+        }
+      ],
+      "changedLiveRows": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2160,
+            "low": 2135,
+            "close": 2155
+          },
+          "values": [
+            null,
+            null,
+            7299554,
+            2155,
+            1,
+            2145,
+            0,
+            2155,
+            1,
+            2145,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2700,
+          "missing": 0,
+          "differences": 0
+        },
+        "changed": {
+          "checks": {
+            "Shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2700,
+            "missing": 0,
+            "differences": 0
+          }
+        },
+        "changedValues": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "inputs": [
+          {
+            "title": "gaps_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "gaps_on",
+            "type": "bool",
+            "defval": true
+          },
+          {
+            "title": "lookahead_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "lookahead_on",
+            "type": "bool",
+            "defval": true
+          }
+        ]
+      },
+      "site": {
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "gaps_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_off true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on price": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "lookahead_on true": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2700,
+          "missing": 0,
+          "differences": 0
+        },
+        "changed": {
+          "checks": {
+            "Shares": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "gaps_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_off true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on price": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            },
+            "lookahead_on true": {
+              "compared": 300,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1756688400000,
+              "lastValid": 1795654800000,
+              "maxError": 0
+            }
+          },
+          "totals": {
+            "compared": 2700,
+            "missing": 0,
+            "differences": 0
+          }
+        },
+        "changedValues": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "inputs": [
+          {
+            "title": "gaps_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "gaps_on",
+            "type": "bool",
+            "defval": true
+          },
+          {
+            "title": "lookahead_off",
+            "type": "bool",
+            "defval": false
+          },
+          {
+            "title": "lookahead_on",
+            "type": "bool",
+            "defval": true
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-invalid.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 13 行，第 1 欄：Pine Script v3 Error at @L13:C0: Cannot call `security` with arguments (literal string, literal string, series, gaps=bool, lookahead=bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color];",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-invalid.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 13 行，第 1 欄：Pine Script v4 Error at @L13:C0: Cannot call 'security' with 'gaps'=input bool. The argument should be of type: const bool",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-values.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 4 行，第 1 欄：Pine Script v3 Error at @L4:C0: root_data expression of plot_1 has invalid type: series__bool expected series;",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-lookahead.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 4 行，第 1 欄：Pine Script v3 Error at @L4:C0: Cannot call `security` with arguments (literal string, literal string, series, lookahead=bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color]",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v3-series.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v3 Error at @L3:C0: Cannot call `security` with arguments (literal string, literal string, series, series[bool], const bool); available overloads: security(string, string, series[integer], const bool, const bool, string) => series[integer]; security(string, string, series, const bool, const bool, string) => series; security(string, string, series[bool], const bool, const bool, string) => series[bool]; security(string, string, series[color], const bool, const bool, string) => series[color]",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-values.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 4 行，第 1 欄：Pine Script v4 Error at @L4:C0: Cannot call 'plot' with 'series'=const bool. The argument should be of type: series[float];",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-lookahead.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 4 行，第 1 欄：Pine Script v4 Error at @L4:C0: Cannot call 'security' with 'lookahead'=input bool. The argument should be of type: const bool",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-merge-inputs-20261127-v4-series.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "reads": [],
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Cannot call 'security' with 'gaps'=series[bool]. The argument should be of type: const bool",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "passed": true
+}

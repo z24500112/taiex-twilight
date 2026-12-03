@@ -1,0 +1,5 @@
+//@version=4
+study("Pine v4 color after_global", precision=8)
+tone = color.red
+plot(close, "PCR_after_global", color=tone)
+tone := color.lime

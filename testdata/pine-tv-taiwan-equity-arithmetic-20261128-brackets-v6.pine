@@ -1,0 +1,60 @@
+//@version=6
+strategy("TW equity arithmetic brackets v6", precision=12, calc_bars_count=300, initial_capital=100000, currency=currency.TWD, pyramiding=4, margin_long=100, margin_short=100, process_orders_on_close=false)
+phase = bar_index % 37
+if phase == 2
+    strategy.entry("Long", strategy.long, qty=3)
+if phase == 3
+    strategy.exit("Long bracket", "Long", profit=12, loss=8, qty=1)
+if phase == 8
+    strategy.order("Long add", strategy.long, qty=2)
+if phase == 12
+    strategy.close("Long", qty=1)
+if phase == 20
+    strategy.entry("Short", strategy.short, qty=4)
+if phase == 21
+    strategy.exit("Short bracket", "Short", profit=8, loss=12, qty=2)
+if phase == 24
+    strategy.order("Short add", strategy.short, qty=1)
+if phase == 29
+    strategy.close_all()
+plot(time_close, "Chart end")
+plot(volume, "Chart volume")
+plot(bar_index, "Chart index")
+plot(strategy.position_size, "Position")
+plot(strategy.position_avg_price, "Entry basis")
+plot(strategy.opentrades, "Open trades")
+plot(strategy.closedtrades, "Closed trades")
+plot(strategy.netprofit, "Realized")
+plot(strategy.openprofit, "Unrealized")
+plot(strategy.equity, "Equity")
+plot(strategy.max_drawdown, "Max drawdown")
+plot(strategy.max_drawdown_percent, "Max drawdown percent")
+plot(strategy.max_runup, "Max runup")
+plot(strategy.max_runup_percent, "Max runup percent")
+float basisPnl = strategy.position_size == 0 ? 0.0 : (close - strategy.position_avg_price) * strategy.position_size * syminfo.pointvalue
+float closedNet = 0.0
+float openFees = 0.0
+if strategy.closedtrades > 0
+    for i = 0 to strategy.closedtrades - 1
+        closedNet += strategy.closedtrades.profit(i)
+if strategy.opentrades > 0
+    for i = 0 to strategy.opentrades - 1
+        openFees += strategy.opentrades.commission(i)
+float grossNet = strategy.grossprofit - strategy.grossloss
+float ru = strategy.max_runup
+float dd = strategy.max_drawdown
+float ruBasis = strategy.initial_capital - openFees + ru
+float ddBasis = strategy.initial_capital
+bool early = bar_index >= 3 and bar_index <= 8
+plot(basisPnl, "PnL from basis")
+plot((strategy.openprofit - basisPnl) * 1e12, "Open basis delta")
+plot(strategy.grossprofit, "Gross profit")
+plot(strategy.grossloss, "Gross loss")
+plot(closedNet, "Closed net")
+plot(openFees, "Open fees")
+plot((strategy.netprofit - grossNet) * 1e12, "Gross net delta")
+plot((strategy.netprofit - (closedNet - openFees)) * 1e12, "Ledger net delta")
+plot(early ? (strategy.max_runup_percent - ru / ruBasis * 100) * 1e16 : na, "Runup divide first")
+plot(early ? (strategy.max_runup_percent - 100 * ru / ruBasis) * 1e16 : na, "Runup multiply first")
+plot(early ? (strategy.max_drawdown_percent - dd / ddBasis * 100) * 1e16 : na, "Drawdown divide first")
+plot(early ? (strategy.max_drawdown_percent - 100 * dd / ddBasis) * 1e16 : na, "Drawdown multiply first")

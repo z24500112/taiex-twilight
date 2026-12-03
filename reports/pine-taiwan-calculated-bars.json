@@ -1,0 +1,4580 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-calculated-bars-20261124.json",
+  "fixture_sha256": "27c34d4e9efb20114495092283005b06eb68f155a36f713f6715f1ba54660529",
+  "startupFixture": "pine-tv-taiwan-weekly-monthly-20261124.json",
+  "startup_fixture_sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa",
+  "siteHashes": {
+    "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c",
+    "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a"
+  },
+  "cases": [
+    {
+      "id": "v6-isolated-320",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-320.pine",
+        "sha256": "1632b746e7bfe5236aa5fd05e300937e10ceaa83fe91b18abb5ba60cb854af13"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-320.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.last": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.confirmed": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.realtime": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "openAt": {
+            "compared": 320,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "closeAt": {
+            "compared": 320,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "idx": {
+            "compared": 320,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "price": {
+            "compared": 320,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "prior": {
+            "compared": 320,
+            "missing": 17,
+            "differences": 0,
+            "firstValid": 1609722000000
+          },
+          "mean": {
+            "compared": 320,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "memory": {
+            "compared": 320,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1607302800000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 320
+      }
+    },
+    {
+      "id": "v6-isolated-321",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-321.pine",
+        "sha256": "4acaa0c502519ed10e84106a8a1978abed4a45cdd928c07432d5055626bc19c1"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-321.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 321,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1598835600000
+          },
+          "main.last": {
+            "compared": 321,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1598835600000
+          },
+          "main.confirmed": {
+            "compared": 321,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1598835600000
+          },
+          "main.realtime": {
+            "compared": 321,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1598835600000
+          },
+          "openAt": {
+            "compared": 321,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "closeAt": {
+            "compared": 321,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "idx": {
+            "compared": 321,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "price": {
+            "compared": 321,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1607302800000
+          },
+          "prior": {
+            "compared": 321,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": 1609722000000
+          },
+          "mean": {
+            "compared": 321,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1612141200000
+          },
+          "memory": {
+            "compared": 321,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1607302800000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 321
+      }
+    },
+    {
+      "id": "v6-isolated-75",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75.pine",
+        "sha256": "ea4d2f6915b7186d05a514a43f8efcb9d4e9b33e3ef41d2d9377df0d34e27414"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 71,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 71,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-isolated-76",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-76.pine",
+        "sha256": "04ddfc87442a99d12374abaa1cf5332d044b57d9d6d654548af09e4e3928d094"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-76.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 76,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.last": {
+            "compared": 76,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.confirmed": {
+            "compared": 76,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.realtime": {
+            "compared": 76,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "openAt": {
+            "compared": 76,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "closeAt": {
+            "compared": 76,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "idx": {
+            "compared": 76,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "price": {
+            "compared": 76,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "prior": {
+            "compared": 76,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "mean": {
+            "compared": 76,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "memory": {
+            "compared": 76,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 76
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.last": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.confirmed": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "main.realtime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1749430800000
+          },
+          "openAt": {
+            "compared": 72,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "closeAt": {
+            "compared": 72,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "idx": {
+            "compared": 72,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "price": {
+            "compared": 72,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "prior": {
+            "compared": 72,
+            "missing": 8,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "mean": {
+            "compared": 72,
+            "missing": 12,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "memory": {
+            "compared": 72,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": 1751850000000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 76
+      }
+    },
+    {
+      "id": "v6-isolated-77",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-77.pine",
+        "sha256": "980c419fd2d283d3906623fe29a8c823626acb5d90e7a3b78933a8c83c61b02c"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-77.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 77,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.last": {
+            "compared": 77,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.confirmed": {
+            "compared": 77,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.realtime": {
+            "compared": 77,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "openAt": {
+            "compared": 77,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "closeAt": {
+            "compared": 77,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "idx": {
+            "compared": 77,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "price": {
+            "compared": 77,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "prior": {
+            "compared": 77,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "mean": {
+            "compared": 77,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "memory": {
+            "compared": 77,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 77
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.last": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.confirmed": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "main.realtime": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1748826000000
+          },
+          "openAt": {
+            "compared": 73,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "closeAt": {
+            "compared": 73,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "idx": {
+            "compared": 73,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "price": {
+            "compared": 73,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          },
+          "prior": {
+            "compared": 73,
+            "missing": 9,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "mean": {
+            "compared": 73,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "memory": {
+            "compared": 73,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1751850000000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 77
+      }
+    },
+    {
+      "id": "v6-isolated-31",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-31.pine",
+        "sha256": "2d8fb049f5d817f5a33990f1fc089f573279bfbc919f39533be66dd3180e6101"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-31.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.last": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.confirmed": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.realtime": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "closeAt": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "idx": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "price": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "prior": {
+            "compared": 31,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1780275600000
+          },
+          "mean": {
+            "compared": 31,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1783299600000
+          },
+          "memory": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 31
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 27,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.last": {
+            "compared": 27,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.confirmed": {
+            "compared": 27,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.realtime": {
+            "compared": 27,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt": {
+            "compared": 27,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "closeAt": {
+            "compared": 27,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "idx": {
+            "compared": 27,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "price": {
+            "compared": 27,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "prior": {
+            "compared": 27,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": 1780275600000
+          },
+          "mean": {
+            "compared": 27,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": 1783299600000
+          },
+          "memory": {
+            "compared": 27,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 31
+      }
+    },
+    {
+      "id": "v6-isolated-320-explicit",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-320-explicit.pine",
+        "sha256": "63d6877d782f894716d546e31c16f0ed4d38c22285787582bc8d3b9a50d08eeb"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-320-explicit.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.last": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.confirmed": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.realtime": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "openAt": {
+            "compared": 320,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "closeAt": {
+            "compared": 320,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "idx": {
+            "compared": 320,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "price": {
+            "compared": 320,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "prior": {
+            "compared": 320,
+            "missing": 312,
+            "differences": 0,
+            "firstValid": 1791162000000
+          },
+          "mean": {
+            "compared": 320,
+            "missing": 316,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "memory": {
+            "compared": 320,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": 1788742800000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 320
+      }
+    },
+    {
+      "id": "v6-isolated-75-explicit",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75-explicit.pine",
+        "sha256": "2fec1e77559bac5420587440ba9bfdddfc83492910b99e9608eaea4c95781e43"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75-explicit.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": 1791162000000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "closeAt": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "idx": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "price": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "prior": {
+            "compared": 71,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": 1791162000000
+          },
+          "mean": {
+            "compared": 71,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v5-isolated-75",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v5-isolated-75.pine",
+        "sha256": "43e5d88a4b9c2b5dc510a04a6ae13ba35be04da03d1c0178a8501c43fc88e5c8"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v5-isolated-75.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 71,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 71,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v5-isolated-75-explicit",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v5-isolated-75-explicit.pine",
+        "sha256": "7b702dc4d126bfef4df2cb7a8c5904bde13c64a00316cd8b517f065e9a921ce7"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v5-isolated-75-explicit.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": 1791162000000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "closeAt": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "idx": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "price": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          },
+          "prior": {
+            "compared": 71,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": 1791162000000
+          },
+          "mean": {
+            "compared": 71,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 71,
+            "missing": 63,
+            "differences": 0,
+            "firstValid": 1788742800000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-31-day",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-31-day.pine",
+        "sha256": "bf0dd725432dad2e889936f82ef35951c34c704293bea96dc664cd21fdd90cc1"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-31-day.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.last": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.confirmed": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.realtime": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "closeAt": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "price": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "prior": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "mean": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "memory": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 31
+      }
+    },
+    {
+      "id": "v6-31-day-array",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-31-day-array.pine",
+        "sha256": "86c22cb9989d628413cca4afbe3c59d6f4634a6e25c5fc24ca9384961a4709b5"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-31-day-array.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.last": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.confirmed": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.realtime": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "idx.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "idx[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "price.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "price[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "prior.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "prior[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "mean.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "mean[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "memory.length": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "memory[]": {
+            "compared": 144,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 31
+      }
+    },
+    {
+      "id": "v6-31-same-week",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-31-same-week.pine",
+        "sha256": "74e268ac2c8c56932cf994c191ffbc2e5e98cf8b4df498bc6f1be2a83b5b79df"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-31-same-week.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.last": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.confirmed": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "main.realtime": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "openAt": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "closeAt": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "idx": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "price": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          },
+          "prior": {
+            "compared": 31,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1777856400000
+          },
+          "mean": {
+            "compared": 31,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1778461200000
+          },
+          "memory": {
+            "compared": 31,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1777251600000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 31
+      }
+    },
+    {
+      "id": "v6-isolated-1",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-1.pine",
+        "sha256": "f910afc05c721d0bf8b1c8af9c58f8e392285c1b249414d836d1d63212288173"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-1.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "main.last": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "main.confirmed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "main.realtime": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "openAt": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "closeAt": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "idx": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "price": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "prior": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 1
+      },
+      "site": {
+        "status": "model",
+        "checks": {},
+        "ignored": {
+          "candle": 1,
+          "window": 0
+        },
+        "logged": 1
+      }
+    },
+    {
+      "id": "v6-isolated-4",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-4.pine",
+        "sha256": "b547933703c7247800d2cf90d0cf986fdc10c66a94f4d4b299372ac96c828661"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-4.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.last": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.confirmed": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.realtime": {
+            "compared": 4,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "openAt": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "closeAt": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "idx": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "price": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "prior": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 4,
+            "missing": 4,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 4
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.last": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.confirmed": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "main.realtime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "openAt": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "closeAt": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "idx": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "price": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "prior": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 3,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 0
+        },
+        "logged": 4
+      }
+    },
+    {
+      "id": "v6-isolated-5",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-5.pine",
+        "sha256": "464d242205e46ab0fae0df32c457278f4f4d930d8b3602038385b29bc4a5665a"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-5.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.last": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.confirmed": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.realtime": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "openAt": {
+            "compared": 5,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "closeAt": {
+            "compared": 5,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "idx": {
+            "compared": 5,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "price": {
+            "compared": 5,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "prior": {
+            "compared": 5,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 5,
+            "missing": 5,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 5,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1793581200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 5
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.last": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.confirmed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "main.realtime": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793062800000
+          },
+          "openAt": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "closeAt": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "idx": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "price": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "prior": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 1,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 5
+      }
+    },
+    {
+      "id": "v6-isolated-75-na",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75-na.pine",
+        "sha256": "2f5ce308af183aa3f382ec291fb8752070df155d12ff54a8516696fefeb6d788"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-isolated-75-na.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "closeAt": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "idx": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "price": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "prior": {
+            "compared": 71,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "mean": {
+            "compared": 71,
+            "missing": 16,
+            "differences": 0,
+            "firstValid": 1759798800000
+          },
+          "memory": {
+            "compared": 71,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 1,
+          "window": 3
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-pair-75",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-pair-75.pine",
+        "sha256": "e8d263dc127c0cf611b430d538dc4ac777401cc4b2223eaaf2e8c6274d944202"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-pair-75.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same3": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same9": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same23": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "cross3": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "cross23": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "daily3": {
+            "compared": 75,
+            "missing": 73,
+            "differences": 0,
+            "firstValid": 1794790800000
+          },
+          "daily8.length": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "daily8[]": {
+            "compared": 8,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794186000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v5-pair-75",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v5-pair-75.pine",
+        "sha256": "de5a0a7e265ee1316cc14466d1a78a3dec1dc5699109d95726cb5ff305859a89"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v5-pair-75.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same3": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same9": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "same23": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "cross3": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "cross23": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "daily3": {
+            "compared": 75,
+            "missing": 73,
+            "differences": 0,
+            "firstValid": 1794790800000
+          },
+          "daily8.length": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "daily8[]": {
+            "compared": 8,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794186000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-pair-unlimited",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-pair-unlimited.pine",
+        "sha256": "66916f34682e717dfd642fdd4791483786aae928443bcce9d2ee836a8e704376"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-pair-unlimited.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1414371600000
+          },
+          "main.last": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1414371600000
+          },
+          "main.confirmed": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1414371600000
+          },
+          "main.realtime": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1414371600000
+          },
+          "same3": {
+            "compared": 623,
+            "missing": 526,
+            "differences": 0,
+            "firstValid": 1736125200000
+          },
+          "same9": {
+            "compared": 623,
+            "missing": 526,
+            "differences": 0,
+            "firstValid": 1736125200000
+          },
+          "same23": {
+            "compared": 623,
+            "missing": 526,
+            "differences": 0,
+            "firstValid": 1736125200000
+          },
+          "cross3": {
+            "compared": 623,
+            "missing": 526,
+            "differences": 0,
+            "firstValid": 1736125200000
+          },
+          "cross23": {
+            "compared": 623,
+            "missing": 526,
+            "differences": 0,
+            "firstValid": 1736125200000
+          },
+          "daily3": {
+            "compared": 623,
+            "missing": 621,
+            "differences": 0,
+            "firstValid": 1794790800000
+          },
+          "daily8.length": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1414371600000
+          },
+          "daily8[]": {
+            "compared": 8,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794186000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 623
+      }
+    },
+    {
+      "id": "v6-matrix-320",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-matrix-320.pine",
+        "sha256": "1702ee47dead2d3cf1eafd99a3ee66cc518e04f4e2ded6d403bfbd4f008923b4"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-matrix-320.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.last": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.confirmed": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "main.realtime": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameME_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameMC_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossME_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossMC_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM2000_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM2000_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM3_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossM3_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameM400_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameW_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameW_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameW_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameW_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameW_prior": {
+            "compared": 320,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1600045200000
+          },
+          "sameW_mean": {
+            "compared": 320,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1600650000000
+          },
+          "sameW_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "crossW2000_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_openAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_closeAt": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_idx": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_price": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_prior": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_mean": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "sameD2000_memory": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "lowD.length": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "lowD[]": {
+            "compared": 1510,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "lowD2000.length": {
+            "compared": 320,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          },
+          "lowD2000[]": {
+            "compared": 1510,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1599440400000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 320
+      }
+    },
+    {
+      "id": "v6-61-day-month",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-61-day-month.pine",
+        "sha256": "b87c1abf95b024ea897bf7f91681f9b9777e340b4ecbdd2f343702973233f624"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-61-day-month.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787619600000
+          },
+          "main.last": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787619600000
+          },
+          "main.confirmed": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787619600000
+          },
+          "main.realtime": {
+            "compared": 61,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787619600000
+          },
+          "openAt": {
+            "compared": 61,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "closeAt": {
+            "compared": 61,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "idx": {
+            "compared": 61,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "price": {
+            "compared": 61,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "prior": {
+            "compared": 61,
+            "missing": 61,
+            "differences": 0,
+            "firstValid": null
+          },
+          "mean": {
+            "compared": 61,
+            "missing": 61,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 61,
+            "missing": 44,
+            "differences": 0,
+            "firstValid": 1793581200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 61
+      }
+    },
+    {
+      "id": "v5-62-day-month",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v5-62-day-month.pine",
+        "sha256": "f2b08bdc6207bb0b84bf6d77480f06680a79443984ca0e94e505e1295b883897"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v5-62-day-month.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 62,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787533200000
+          },
+          "main.last": {
+            "compared": 62,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787533200000
+          },
+          "main.confirmed": {
+            "compared": 62,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787533200000
+          },
+          "main.realtime": {
+            "compared": 62,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787533200000
+          },
+          "openAt": {
+            "compared": 62,
+            "missing": 26,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "closeAt": {
+            "compared": 62,
+            "missing": 26,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "idx": {
+            "compared": 62,
+            "missing": 26,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "price": {
+            "compared": 62,
+            "missing": 26,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "prior": {
+            "compared": 62,
+            "missing": 45,
+            "differences": 0,
+            "firstValid": 1793581200000
+          },
+          "mean": {
+            "compared": 62,
+            "missing": 62,
+            "differences": 0,
+            "firstValid": null
+          },
+          "memory": {
+            "compared": 62,
+            "missing": 26,
+            "differences": 0,
+            "firstValid": 1790816400000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 62
+      }
+    },
+    {
+      "id": "v6-3-month-week",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-3-month-week.pine",
+        "sha256": "03aaf4eb4080428ee46cd3fbcf2f776b3c30b9add873b58e07e9655635e1bd1f"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-3-month-week.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "main.last": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "main.confirmed": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "main.realtime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "openAt": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "closeAt": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "idx": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "price": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          },
+          "prior": {
+            "compared": 3,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "mean": {
+            "compared": 3,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "memory": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1788224400000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 3
+      }
+    },
+    {
+      "id": "v6-75-equal-same",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-75-equal-same.pine",
+        "sha256": "2334e0d3661d2c76d67227a7ecff3303c284540ed7e8cfd77fc4f489863eef9d"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-75-equal-same.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1750640400000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1751245200000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-75-equal-cross",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-75-equal-cross.pine",
+        "sha256": "444b6f3b12f598f2d30dd5130dd4dbd2e3d54fcbb926e231dcf86c380057c3b4"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-75-equal-cross.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "openAt": {
+            "compared": 75,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1794186000000
+          },
+          "closeAt": {
+            "compared": 75,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1794186000000
+          },
+          "idx": {
+            "compared": 75,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1794186000000
+          },
+          "price": {
+            "compared": 75,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1794186000000
+          },
+          "prior": {
+            "compared": 75,
+            "missing": 73,
+            "differences": 0,
+            "firstValid": 1794790800000
+          },
+          "mean": {
+            "compared": 75,
+            "missing": 74,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "memory": {
+            "compared": 75,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": 1794186000000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "v6-nested-75",
+      "source": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-nested-75.pine",
+        "sha256": "4023063b245557631441240a52c05010888b8b0f5236f687d64cd67ce98f920a"
+      },
+      "reference": "pine-tv-taiwan-calculated-bars-20261124-v6-nested-75.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "main.idx": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.last": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.confirmed": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "main.realtime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1750035600000
+          },
+          "monthTime": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "monthIndex": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "weekTime": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          },
+          "weekIndex": {
+            "compared": 75,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1754269200000
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 75
+      }
+    },
+    {
+      "id": "prior-startup-321",
+      "source": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-start-321-v6.pine",
+        "sha256": "3fb3f4eb929356e577058823bb28198ecbd20644b347eb7e275cbc00289bd58c"
+      },
+      "reference": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-start-321-v6.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "tsmc_denseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 6
+      }
+    },
+    {
+      "id": "prior-startup-320",
+      "source": {
+        "file": "pine-tv-taiwan-weekly-monthly-20261124-start-320-v6.pine",
+        "sha256": "055e5da335bb1cd3df138b31a39346beebb93c4405c01c7294c8fb2cd50747aa"
+      },
+      "reference": "pine-tv-taiwan-weekly-monthly-20261124-6488-1w-start-320-v6.csv.gz",
+      "native": {
+        "status": "model",
+        "checks": {
+          "tsmc_denseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_denseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tsmc_sparseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseEarly_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_denseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Start": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_End": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Price": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Prior": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_Mean": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          },
+          "guc_sparseConfirmed_OnlyUp": {
+            "compared": 6,
+            "missing": 6,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "candle": 0,
+          "window": 0
+        },
+        "logged": 6
+      }
+    }
+  ],
+  "errors": [
+    {
+      "id": "5-security-zero",
+      "version": 5,
+      "kind": "security",
+      "arg": 0,
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-5-security-zero.pine",
+        "sha256": "278eefcfe7a78bc58eba81399406b5d225da4a6fcadd3059708b0df003d28bcc"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "6-security-zero",
+      "version": 6,
+      "kind": "security",
+      "arg": 0,
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security-zero.pine",
+        "sha256": "60692a392b94f6f033ff58aec57e76e6378cc9d9bb4946e6b16a0dd1abbcb357"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "5-security_lower_tf-zero",
+      "version": 5,
+      "kind": "security_lower_tf",
+      "arg": 0,
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-5-security_lower_tf-zero.pine",
+        "sha256": "3e1ebdc4944118c55f63c129e5d9d4eef051b1be12c4f5aff379497c5e8609a5"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "6-security_lower_tf-zero",
+      "version": 6,
+      "kind": "security_lower_tf",
+      "arg": 0,
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security_lower_tf-zero.pine",
+        "sha256": "cbdfabae60b7f142853dd9944319ded04689a0cd30b145b919d0422a8045d9a0"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0. (RE10001)"
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "5-security-negative",
+      "version": 5,
+      "kind": "security",
+      "arg": -2,
+      "stage": "compile",
+      "message": "The `request.security()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-5-security-negative.pine",
+        "sha256": "94ddd507858eff7eb804487390e452f7ce1419fab62314aea6d129b5a3db2ab6"
+      },
+      "run": {
+        "prepared": false,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "第 3 行，第 65 欄：The `request.security()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call."
+      },
+      "phase": "compile",
+      "matched": true
+    },
+    {
+      "id": "6-security-negative",
+      "version": 6,
+      "kind": "security",
+      "arg": -2,
+      "stage": "compile",
+      "code": "CE10039",
+      "message": "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security-negative.pine",
+        "sha256": "0a6ce78640a2303bbc8ae525b0e6d0dabc73d559d66f56580e9f0009cf9d58c1"
+      },
+      "run": {
+        "prepared": false,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "第 3 行，第 65 欄：The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)"
+      },
+      "phase": "compile",
+      "matched": true
+    },
+    {
+      "id": "5-security_lower_tf-negative",
+      "version": 5,
+      "kind": "security_lower_tf",
+      "arg": -2,
+      "stage": "compile",
+      "message": "The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-5-security_lower_tf-negative.pine",
+        "sha256": "36e85220c1285f2deb97424e6f6d2768fc9d88fe6796e55557f79dc78aa3dbae"
+      },
+      "run": {
+        "prepared": false,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "第 3 行，第 84 欄：The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call."
+      },
+      "phase": "compile",
+      "matched": true
+    },
+    {
+      "id": "6-security_lower_tf-negative",
+      "version": 6,
+      "kind": "security_lower_tf",
+      "arg": -2,
+      "stage": "compile",
+      "code": "CE10039",
+      "message": "The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security_lower_tf-negative.pine",
+        "sha256": "8b3f693e687798b75899fb0086c85c59bffafe3a53b234f65ec06da43162f092"
+      },
+      "run": {
+        "prepared": false,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "第 3 行，第 84 欄：The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)"
+      },
+      "phase": "compile",
+      "matched": true
+    },
+    {
+      "id": "6-security-negative-input",
+      "version": 6,
+      "kind": "security",
+      "arg": "input.int(-2)",
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (-2) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security-negative-input.pine",
+        "sha256": "33847f54340ea7ab52964ef96df16d8e06a51624f6249b817ade967149f313b6"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (-2) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "5-security_lower_tf-negative-input",
+      "version": 5,
+      "kind": "security_lower_tf",
+      "arg": "input.int(-2)",
+      "stage": "runtime",
+      "code": "RE10001",
+      "message": "Invalid value of the 'calc_bars_count' argument (-2) in the 'request.security' function. It must be > 0.",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-5-security_lower_tf-negative-input.pine",
+        "sha256": "f90da92131556a42c39f2879b884ddfc655531f56286d8c8efeef7029ce6d8dd"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (-2) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    },
+    {
+      "id": "6-security-na",
+      "version": 6,
+      "kind": "security",
+      "arg": "int(na)",
+      "stage": "accepted",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security-na.pine",
+        "sha256": "9dd77962861dfca5b62ce5dbca432021074b61f945956833863edd75e77bfca1"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": true,
+        "warnings": 0,
+        "status": "model"
+      },
+      "phase": "accepted",
+      "matched": true
+    },
+    {
+      "id": "6-security_lower_tf-na",
+      "version": 6,
+      "kind": "security_lower_tf",
+      "arg": "int(na)",
+      "stage": "accepted",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-diag-6-security_lower_tf-na.pine",
+        "sha256": "71a031e32b539e4ae351e4540a5ef9cdff535310e86075bd8487db72cec27133"
+      },
+      "run": {
+        "prepared": true,
+        "rendered": true,
+        "warnings": 0,
+        "status": "model"
+      },
+      "phase": "accepted",
+      "matched": true
+    },
+    {
+      "program": {
+        "file": "pine-tv-taiwan-calculated-bars-20261124-v6-matrix-zero.pine",
+        "sha256": "ef4e9c38324eb42641d1a77a8c04600e66822491586d2883dfbbfb2719be2a67"
+      },
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "code": "RE10001",
+      "line": 12,
+      "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+      "id": "v6-matrix-zero",
+      "stage": "runtime",
+      "version": 6,
+      "run": {
+        "prepared": true,
+        "rendered": false,
+        "warnings": 0,
+        "status": "diagnostic",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0."
+      },
+      "phase": "runtime",
+      "matched": true
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 67725,
+      "missing": 8728,
+      "differences": 0
+    },
+    "site": {
+      "compared": 5841,
+      "missing": 1227,
+      "differences": 0
+    }
+  }
+}

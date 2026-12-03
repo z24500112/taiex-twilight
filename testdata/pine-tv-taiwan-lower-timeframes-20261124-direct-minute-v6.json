@@ -1,0 +1,51 @@
+{
+  "capture": "TradingView in-app browser, Pine Editor and native Download logs",
+  "chart": "https://tw.tradingview.com/chart/G09bibgs/",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "standard",
+  "dividendAdjustment": false,
+  "version": 6,
+  "quoteWindow": {
+    "open": 1795395600000,
+    "close": 1795411500000
+  },
+  "file": "pine-tv-taiwan-lower-timeframes-20261124-direct-minute-v6.csv.gz",
+  "csv_sha256": "94925c3efe954ceda9b5e5353b45e41d14e177269c563ab5ceacd13775f318c6",
+  "source": {
+    "file": "pine-tv-taiwan-lower-timeframes-20261124-direct-minute-v6.pine",
+    "sha256": "6321dd3719ff8dcd62a44373c7e701f4749111c1c516e4b8f1d70e974188a62b",
+    "verifiedFNV1a": "ed1d0e3b"
+  },
+  "metadata": [
+    "TWSE_DLY:2330",
+    "1",
+    "Asia/Taipei",
+    "regular",
+    "true",
+    "1795497840000"
+  ],
+  "rows": 258,
+  "matchesFirstDirectCapture": {
+    "id": "2330-1-v6",
+    "rows": 258
+  },
+  "crossTimeframeCapture": {
+    "id": "2330-1D-v6",
+    "requestedSymbol": "TWSE:2330",
+    "timeframe": "1",
+    "rows": 265,
+    "absentInDirectCapture": [
+      1795399080000,
+      1795399140000,
+      1795402680000,
+      1795402740000,
+      1795406340000,
+      1795409880000,
+      1795409940000
+    ]
+  }
+}

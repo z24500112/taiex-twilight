@@ -1,0 +1,80 @@
+[
+  {
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 645,
+    "navHeight": 557,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 900
+  },
+  {
+    "size": {
+      "width": 1280,
+      "height": 600
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 569,
+    "navHeight": 374,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 600
+  },
+  {
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 569,
+    "navHeight": 542,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 768
+  },
+  {
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 642,
+    "navHeight": 387,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 600
+  },
+  {
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 654,
+    "navHeight": 639,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 844
+  },
+  {
+    "size": {
+      "width": 390,
+      "height": 600
+    },
+    "accountVisible": true,
+    "navAboveAccount": true,
+    "navContentHeight": 654,
+    "navHeight": 395,
+    "scrollMode": "auto",
+    "sidebarOverflow": false,
+    "viewport": 600
+  }
+]

@@ -1,0 +1,21 @@
+//@version=6
+indicator("Pine Taiwan EPS 6 GWC D", overlay=true, precision=10)
+gactualOE = request.earnings("TPEX:6488", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+gactualSE = request.earnings("TPEX:6488", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+gactualOC = request.earnings("TPEX:6488", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+gactualSC = request.earnings("TPEX:6488", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+hactualOE = request.earnings("TWSE_DLY:2317", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+hactualSE = request.earnings("TWSE_DLY:2317", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+hactualOC = request.earnings("TWSE_DLY:2317", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+hactualSC = request.earnings("TWSE_DLY:2317", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+tactualOE = request.earnings("TWSE_DLY:2330", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+tactualSE = request.earnings("TWSE_DLY:2330", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+tactualOC = request.earnings("TWSE_DLY:2330", earnings.actual, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+tactualSC = request.earnings("TWSE_DLY:2330", earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+plot(close, "EPS main close", display=display.data_window)
+n(float value) => str.tostring(value, "0.##########")
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2024, 3, 1, 0, 0) and bar_index >= last_bar_index - 5999
+    bar = str.tostring(time) + "," + str.tostring(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+    log.info("TWEPS|" + bar + "|" + n(gactualOE) + "," + n(gactualSE) + "," + n(gactualOC) + "," + n(gactualSC) + "," + n(hactualOE) + "," + n(hactualSE) + "," + n(hactualOC) + "," + n(hactualSC) + "," + n(tactualOE) + "," + n(tactualSE) + "," + n(tactualOC) + "," + n(tactualSC))
+if barstate.islast
+    log.info("TWEMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

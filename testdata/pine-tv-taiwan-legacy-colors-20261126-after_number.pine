@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_number", precision=8)
+delta = 1
+plot(close + delta, "PCR_after_number")
+if close > open
+    delta := 2

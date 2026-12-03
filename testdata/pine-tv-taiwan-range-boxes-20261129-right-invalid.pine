@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW v6 old right point box", overlay=false, calc_bars_count=48)
+var box mark = box.new(na, na, na, na)
+if barstate.islast
+    mark.set_bottom_right_point(chart.point.from_index(bar_index - 10001, low))
+plot(close, "BC close")

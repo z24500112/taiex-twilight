@@ -1,0 +1,18 @@
+//@version=2
+study("Pine Taiwan Bar State 2 Basic NoClock", precision=0)
+encode(flag) => na(flag) ? -1 : flag ? 1 : 0
+prior(flag) => encode(flag[1])
+localHistory() => encode(barstate.ishistory[1])
+plot(time, "SBTime")
+plot(encode(barstate.isfirst), "SBFirst")
+plot(encode(barstate.islast), "SBLast")
+plot(encode(barstate.ishistory), "SBHistory")
+plot(encode(barstate.isrealtime), "SBRealtime")
+plot(encode(barstate.isnew), "SBNew")
+plot(encode(barstate.isfirst[1]), "SBPrevFirst")
+plot(encode(barstate.islast[1]), "SBPrevLast")
+plot(encode(barstate.ishistory[1]), "SBPrevHistory")
+plot(encode(barstate.isrealtime[1]), "SBPrevRealtime")
+plot(encode(barstate.isnew[1]), "SBPrevNew")
+plot(close >= open ? prior(barstate.isfirst) : na, "SBConditionalFirst")
+plot(close >= open ? localHistory() : na, "SBConditionalHistory")

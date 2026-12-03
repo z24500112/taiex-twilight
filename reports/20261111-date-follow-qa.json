@@ -1,0 +1,18 @@
+{
+  "initial": "2026-11-11",
+  "latest": "2026-11-12",
+  "fixed": "2026-08-03",
+  "range": [
+    "2026-05-20",
+    "2026-11-11"
+  ],
+  "errors": [],
+  "checks": [
+    "automatic advancement",
+    "pinned chart preserved",
+    "reload latest",
+    "manual date persists",
+    "follow restored",
+    "legacy historical URL"
+  ]
+}

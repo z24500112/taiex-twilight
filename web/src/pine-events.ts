@@ -1,0 +1,58 @@
+import type { PineRead } from './pine-data.ts'
+
+export interface PineEventPoint {
+  time: number
+  value: number | null
+  openTime?: number
+  closeTime?: number
+  availableAt?: number
+  historicalOpenTime?: number
+  historicalIntradayTime?: number
+}
+export interface PineEventDataset { items: PineEventPoint[]; unit: string; forecast?: Record<string,number> }
+
+// Precision of the reconstructed quarterly weighted-share series in shares.
+// Native subtraction of whole shares confirms these are input decimals.
+const quarterlyWeightedShareDecimals: Readonly<Record<string, number>> = { 'TWSE:2317': 4, 'TPEX:6488': 5 }
+
+/** Source timestamps use Unix milliseconds and retain the data provider's session. */
+export async function loadPineEventDataset(
+  kind: string, symbol: string, field: string, period: string | undefined,
+  cutoff: string, read: PineRead, signal?: AbortSignal, asOf?:number,
+): Promise<PineEventDataset> {
+  let key = symbol
+  if (kind !== 'currency_rate' && kind !== 'economic' && kind !== 'quandl') {
+    key = symbol.toUpperCase()
+    if (!/^[A-Z0-9_]{1,32}:[A-Z0-9_.!^-]{1,96}$/.test(key)) {
+      throw Object.assign(new Error('Pine 資料請求需要交易所代碼，例如 TWSE:2330'), { status: 404 })
+    }
+  }
+  const query = new URLSearchParams({ function: kind, field, end: cutoff })
+  if (period !== undefined) query.set('period', period)
+  if (kind === 'financial' && period === 'FH') query.set('source_bars', '1')
+  if (kind==='forecast' && asOf!==undefined) query.set('as_of',String(asOf))
+  const data = await read<PineEventDataset>(
+    '/pine-data/' + encodeURIComponent(key) + '?' + query, { signal },
+  )
+  if (kind !== 'financial' || period !== 'FQ' || data.unit !== 'shares' ||
+      (field !== 'BASIC_SHARES_OUTSTANDING' && field !== 'DILUTED_SHARES_OUTSTANDING')) return data
+  const decimals = quarterlyWeightedShareDecimals[key.replace(/^TWSE_DLY:/, 'TWSE:')]
+  if (decimals === undefined) return data
+  return { ...data, items: data.items.map(point => point.value === null || Number.isInteger(point.value)
+    ? point : { ...point, value: Number(point.value.toFixed(decimals)) }) }
+}
+
+export async function loadPineEventSeries(...args: Parameters<typeof loadPineEventDataset>): Promise<PineEventPoint[]> {
+  return (await loadPineEventDataset(...args)).items
+}
+
+export interface PineSeedBar {
+  openTime: number; closeTime: number; availableAt: number
+  open: number; high: number; low: number; close: number; volume: number
+}
+
+export async function loadPineSeedBars(source: string, symbol: string, cutoff: string, read: PineRead, signal?: AbortSignal): Promise<PineSeedBar[]> {
+  const query = new URLSearchParams({ function: 'seed', field: symbol, end: cutoff })
+  const result = await read<{ items: PineSeedBar[] }>('/pine-data/' + encodeURIComponent(source) + '?' + query, { signal })
+  return result.items
+}

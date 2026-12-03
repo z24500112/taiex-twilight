@@ -1,0 +1,1232 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "version": 6,
+  "sites": {
+    "2330": {
+      "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+      "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+    },
+    "2317": {
+      "file": "pine-site-taiwan-calculation-modes-20261128-prices.json.gz",
+      "sha256": "6d404641c397b2acf66c08d221b620d54599fcf8d7b3990bd2acdf3f980c4f12"
+    }
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "minuteAPI": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-api.json.gz",
+    "sha256": "b55947c783b3152e5307bd7c77f7ebe57b42b0f3152e013e5eff1102bac53b5a",
+    "response_sha256": "1bdd15511e67b4fb97e6dbf7e3d9a134a00af6c64e932ecc2d82d5ae74abe6bd"
+  },
+  "minuteInputs": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-minutes.json.gz",
+    "sha256": "df52953de2ca56c949221ab735935df0f87196038635efd92967b2a83f915694"
+  },
+  "peerControls": [
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1D.csv.gz",
+      "sha256": "98742217b4385a552bb3a329ef86a9c6d4e89e6e8d45762d92c2c4ac9254edbc",
+      "csv_sha256": "4b34c8f6b8543a7a6e258c55e6cab76994105fa8ccbe0fc566cf97ff4a60f6b6",
+      "download": "TWSE_DLY_2330, 1D (658).csv",
+      "downloaded_at": "2026-11-28T04:26:14.794983+00:00",
+      "logs": {
+        "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-logs-2317-1D.csv.gz",
+        "sha256": "0927207895e1f4a52ff9825fd73ab70f28b921d302c5ec7ed43d64c9ec5be944",
+        "csv_sha256": "11da946457e16ddb46c69531538276464bf97fa54708fbbde754adafc742363c",
+        "download": "pine-logs-TW v6 requested candle control.csv",
+        "downloaded_at": "2026-11-28T04:26:23.625091+00:00",
+        "rows": 899
+      }
+    },
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1W.csv.gz",
+      "sha256": "db992d371c62911078587216b233accb56c9a1607a0801905f8823d6ab379a1d",
+      "csv_sha256": "fe824a0bdf8d2ac6763d9b2ee5bd70189e35340073b28b49a2be70193f8e1c0f",
+      "download": "TWSE_DLY_2330, 1W (38).csv",
+      "downloaded_at": "2026-11-28T04:29:11.275684+00:00"
+    }
+  ],
+  "controlProgram": {
+    "file": "pine-tv-taiwan-equity-ticker-options-20261128-control.pine",
+    "sha256": "27db190c77f4fbcc897298b5680dd6428d139a158a65381d48f09d9fec653a82"
+  },
+  "sources": {
+    "calendar": {
+      "file": "pine-tv-taiwan-timestamps-20261128-calendar.pine",
+      "sha256": "474bfda537b9f9a827a27fde0da554c9ca285d5be37b2277c997282906d854f7"
+    },
+    "calendar-invalid": {
+      "file": "pine-tv-taiwan-timestamps-20261128-calendar-invalid.pine",
+      "sha256": "b7549496b4961fc26ccac708ee10aba02ac8d8a7f94b039a87a8502a2a3a5dcd"
+    },
+    "peer": {
+      "file": "pine-tv-taiwan-timestamps-20261128-peer.pine",
+      "sha256": "784d3e1ff588cbb20201b61386daa3dcfddffccc06f690fa5edb5710c8f5a6b5"
+    },
+    "peer5": {
+      "file": "pine-tv-taiwan-timestamps-20261128-peer5.pine",
+      "sha256": "4e202b5e9d6aa1fc7ce0ab4672ff16804c04d625ac87d620e1740b0e72dee694"
+    },
+    "peer24": {
+      "file": "pine-tv-taiwan-timestamps-20261128-peer24.pine",
+      "sha256": "bc1113ca728f54d55a7c0a3dc79fb6507434ff8478355da4a294b09daa4ec576"
+    },
+    "strategy": {
+      "file": "pine-tv-taiwan-timestamps-20261128-strategy.pine",
+      "sha256": "0292c53b98ea176860d82435baf8f7c7f4ee2ffdb4be573ef9cd469905a82abb"
+    },
+    "boundaries": {
+      "file": "pine-tv-taiwan-timestamps-20261128-boundaries.pine",
+      "sha256": "133881f19fabcf46144f68ad22fa182b9e7cca9b8987cc7627f18b4e491f52ea"
+    },
+    "text-isoZ": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-isoZ.pine",
+      "sha256": "ea43450972bfd47f976b7b6c5a49549e68f304aeae56def958d0527095b8256f"
+    },
+    "text-isoLocal": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-isoLocal.pine",
+      "sha256": "36b0f54e2bb27ff2ed51eb42caf92d01d44f477d6720e8a0ff3bf7692ee6674a"
+    },
+    "text-fraction": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-fraction.pine",
+      "sha256": "46e186b34ffab0be0950919bf9001e7999d5a755de2aa5e6b5b9849aa54408fb"
+    },
+    "text-isoOffset": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-isoOffset.pine",
+      "sha256": "699f68e1f551188b78535d04518607a02143df96c55138b31909e100816d90d4"
+    },
+    "text-gmt": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-gmt.pine",
+      "sha256": "4147c89b7669625ef7ad0ae137f90918fa1c40df85f60ab7dfec8c3dabe5833b"
+    },
+    "text-utcText": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-utcText.pine",
+      "sha256": "a61f1bb42819b94700eb4559c3682fa8edc04555e1708681f73eff322e70276f"
+    },
+    "text-preEpoch": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-preEpoch.pine",
+      "sha256": "3700ffdde5c22a56eace4cf59faa85bb4491a96a1d26f45a01c439edc23d8e1b"
+    },
+    "text-usDate": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-usDate.pine",
+      "sha256": "c4c6abf5086a1886486ed628aa633d4a6ce4e115d485fdc6b7408e80e0239f65"
+    },
+    "text-badDate": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-badDate.pine",
+      "sha256": "cf15276a81d04d9c497727984b9d401493f79ae2ee4587ab82486c495ef84dc6"
+    },
+    "text-leapText": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-leapText.pine",
+      "sha256": "c984aea546768f1f69e80683666031d9f84e14fe101acdddc6006003c41f9597"
+    },
+    "text-dynamicText": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-dynamicText.pine",
+      "sha256": "a70da854b2681da32c4ef4d452b69533e331b40180e0061ffb9ff52706818d2b"
+    },
+    "text-missingDay": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingDay.pine",
+      "sha256": "36088257106aec9d206bc21ce908be94cd92d294d8bcff3598e71e14659078dc"
+    },
+    "text-missingHour": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingHour.pine",
+      "sha256": "0d08dddc669dd73fe49ac65fef9b5498c48c7437c59104e09bc46b6302eb0cd2"
+    },
+    "text-missingZone": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingZone.pine",
+      "sha256": "fa2c8861bcf8567cbda53ec65d9aaa90aba0bbc6e3317b12d78ef6d993b18f10"
+    },
+    "text-fractionZ": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-fractionZ.pine",
+      "sha256": "592d34b903944d7b011e30fbcb41b31351f1e1748a45f84ddc474c454640d40f"
+    },
+    "text-minuteZ": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-minuteZ.pine",
+      "sha256": "fe691b397dbdc4aaa486343d2797f7ef8c5198a66ea0f14c1559cbe4bcf283fe"
+    },
+    "text-wordUTC": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-wordUTC.pine",
+      "sha256": "93759b818416f742e47c0dbd34d17f770976353c128bfdc372ddb50dec9168e4"
+    },
+    "text-seriesText": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-seriesText.pine",
+      "sha256": "572b4431c7db8081cbba05440533f83ecb6dacb2dce15fd1ab1d69c615213330"
+    },
+    "text-missingMonth": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingMonth.pine",
+      "sha256": "bb35a97e0f5d0d9f72601b22c91f4096c0b5f32002578b0bae74dc706d6f35a2"
+    },
+    "text-missingYear": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingYear.pine",
+      "sha256": "2d77106554adfe48ee79eed955b78bc340f908698d92c38d9c51bb0ac95b4dbd"
+    },
+    "text-earlyYear": {
+      "file": "pine-tv-taiwan-timestamps-20261128-text-earlyYear.pine",
+      "sha256": "0d6c6c621bb51b83134844cdae73611d9df8b634d15be89ba76d0107f4a1181e"
+    }
+  },
+  "columns": {
+    "calendar": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Exchange midnight",
+      "Exchange bar open",
+      "Named bar open",
+      "Foreign opening",
+      "Quarter offset",
+      "Negative half offset",
+      "Month end",
+      "Overflow clock",
+      "Leap session",
+      "ISO date",
+      "Named date string",
+      "Before epoch",
+      "New York spring gap",
+      "New York autumn fold",
+      "Berlin spring gap",
+      "Berlin autumn fold",
+      "Half-hour spring gap",
+      "Half-hour autumn fold",
+      "Input start",
+      "Since start close"
+    ],
+    "calendar-invalid": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Exchange midnight",
+      "Exchange bar open",
+      "Named bar open",
+      "Foreign opening",
+      "Quarter offset",
+      "Negative half offset",
+      "Month end",
+      "Overflow clock",
+      "Leap session",
+      "ISO date",
+      "Named date string",
+      "Before epoch",
+      "New York spring gap",
+      "New York autumn fold",
+      "Berlin spring gap",
+      "Berlin autumn fold",
+      "Half-hour spring gap",
+      "Half-hour autumn fold",
+      "Input start",
+      "Since start close"
+    ],
+    "peer": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Issuer time",
+      "Issuer close time",
+      "Issuer open",
+      "Issuer high",
+      "Issuer low",
+      "Issuer close",
+      "Issuer volume",
+      "Issuer timestamp",
+      "Issuer New York open",
+      "Issuer previous month end"
+    ],
+    "peer5": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Issuer time",
+      "Issuer close time",
+      "Issuer open",
+      "Issuer high",
+      "Issuer low",
+      "Issuer close",
+      "Issuer volume",
+      "Issuer timestamp",
+      "Issuer New York open",
+      "Issuer previous month end"
+    ],
+    "peer24": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Issuer time",
+      "Issuer close time",
+      "Issuer open",
+      "Issuer high",
+      "Issuer low",
+      "Issuer close",
+      "Issuer volume",
+      "Issuer timestamp",
+      "Issuer New York open",
+      "Issuer previous month end"
+    ],
+    "strategy": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Monthly entry time",
+      "Monthly exit time",
+      "Inside window",
+      "Entry signal",
+      "Exit signal",
+      "Dated position",
+      "Closed dated trades",
+      "Dated profit"
+    ],
+    "boundaries": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Old leap",
+      "Old March",
+      "Last Julian day",
+      "Next Julian day",
+      "First reform day",
+      "Next reform day",
+      "Ancient Taipei",
+      "Ancient New York",
+      "Ancient Berlin",
+      "Ancient Lord Howe",
+      "Taipei 1880",
+      "Taipei 1899",
+      "Taipei 1900",
+      "Local mean before",
+      "Local mean after",
+      "Short fixed offset",
+      "Empty numeric fields"
+    ],
+    "text-isoZ": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe isoZ"
+    ],
+    "text-isoLocal": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe isoLocal"
+    ],
+    "text-fraction": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe fraction"
+    ],
+    "text-isoOffset": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe isoOffset"
+    ],
+    "text-gmt": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe gmt"
+    ],
+    "text-utcText": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe utcText"
+    ],
+    "text-preEpoch": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe preEpoch"
+    ],
+    "text-usDate": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe usDate"
+    ],
+    "text-badDate": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe badDate"
+    ],
+    "text-leapText": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe leapText"
+    ],
+    "text-dynamicText": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe dynamicText"
+    ],
+    "text-missingDay": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe missingDay"
+    ],
+    "text-missingHour": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe missingHour"
+    ],
+    "text-missingZone": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe missingZone"
+    ],
+    "text-fractionZ": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe fractionZ"
+    ],
+    "text-minuteZ": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe minuteZ"
+    ],
+    "text-wordUTC": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe wordUTC"
+    ],
+    "text-seriesText": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe seriesText"
+    ],
+    "text-missingMonth": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe missingMonth"
+    ],
+    "text-missingYear": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe missingYear"
+    ],
+    "text-earlyYear": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "First chart open",
+      "Probe earlyYear"
+    ]
+  },
+  "captures": [
+    {
+      "id": "1D-36",
+      "source": "calendar",
+      "timeframe": "1D",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (703).csv",
+      "downloaded_at": "2026-11-28T07:21:07.024440+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1D-36.csv.gz",
+      "packed_sha256": "88b7153d56eeedc64daa175d4c09c78e2ab869b9ccb9fa9240d9115162792ff7",
+      "csv_sha256": "7c0572bc0f6c1271af2bf9682b14d777e47cf003b6221574efdf33aa02d128a5",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1791248400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "1W-36",
+      "source": "calendar",
+      "timeframe": "1W",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1W (63).csv",
+      "downloaded_at": "2026-11-28T07:22:37.200603+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1W-36.csv.gz",
+      "packed_sha256": "966ff4304af0f3015bcf2f0d2671b4b428e4cbf4d1ac749dbfc7577231f1052b",
+      "csv_sha256": "01c920a5c613fd8b3eed1b1a7672d5048cb5b19c5928cb8efea90fa20b180a77",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1774227600000,
+      "last": 1795395600000
+    },
+    {
+      "id": "1M-36",
+      "source": "calendar",
+      "timeframe": "1M",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1M (61).csv",
+      "downloaded_at": "2026-11-28T07:22:48.016924+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1M-36.csv.gz",
+      "packed_sha256": "a69bb1c14b31cd93b691b154d1013c57db90a35b53edc304d5c4c6bcbd5ab627",
+      "csv_sha256": "8e77f60300b6d4b9e963c3e5471562cf95dc8c3bbfa2bc5eaa4b9062cc952b7d",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1701392400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "60-36",
+      "source": "calendar",
+      "timeframe": "60",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 60 (120).csv",
+      "downloaded_at": "2026-11-28T07:22:53.309102+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-60-36.csv.gz",
+      "packed_sha256": "2d271bc6cf5611aa0a1e0631fd5799ce97fb953ba73b8aa662aee9e8371e0c66",
+      "csv_sha256": "26b1305d0530ca836f3949bd589d284dd072f0a7594ab42cfa7be39611dbd131",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1794978000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "30-36",
+      "source": "calendar",
+      "timeframe": "30",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 30 (43).csv",
+      "downloaded_at": "2026-11-28T07:22:57.917245+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-30-36.csv.gz",
+      "packed_sha256": "9fad2a8967eba99e98b3712b393cc28c12c2d296e7bd684cb115c358740606a5",
+      "csv_sha256": "fb5dc2d89fb4730408b9f2677dcfc35e2b366b148b39764f4911fe61a928f38d",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795482000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "15-36",
+      "source": "calendar",
+      "timeframe": "15",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 15 (38).csv",
+      "downloaded_at": "2026-11-28T07:23:02.700406+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-15-36.csv.gz",
+      "packed_sha256": "3b14b09e18d626cc566d7b6cea49e902f63d60978e601a6540902616572fbb94",
+      "csv_sha256": "3263e060cf2dd759aa2c7e33b3831307e4a97ee70765a634b920856bb293a01d",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795654800000,
+      "last": 1795756500000
+    },
+    {
+      "id": "10-36",
+      "source": "calendar",
+      "timeframe": "10",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 10 (38).csv",
+      "downloaded_at": "2026-11-28T07:23:37.449981+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-10-36.csv.gz",
+      "packed_sha256": "52f76cc2c1fb84a8cc0cb27101df612bd7ce06b48e977cee400006f03f26a633",
+      "csv_sha256": "e485123b750371d3fe1d6f0e0df83162629d75e160fc65d55b2042b746719289",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795665600000,
+      "last": 1795756800000
+    },
+    {
+      "id": "5-36",
+      "source": "calendar",
+      "timeframe": "5",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 5 (40).csv",
+      "downloaded_at": "2026-11-28T07:24:14.926362+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-5-36.csv.gz",
+      "packed_sha256": "0e539a2f83cc2271d2db7dd63d5085222c784b6041e8e9502646c3ef774b2f71",
+      "csv_sha256": "cdd3a865c8f32ab66b897a95142258447572024ab6902eee549d5b0ad19dc63b",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795746300000,
+      "last": 1795756800000
+    },
+    {
+      "id": "1-36",
+      "source": "calendar",
+      "timeframe": "1",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1 (85).csv",
+      "downloaded_at": "2026-11-28T07:24:37.125588+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1-36.csv.gz",
+      "packed_sha256": "9595d5c0c3d6157980222896a32d429532eebf885709254680f46bb0d610e789",
+      "csv_sha256": "cb023dea0119658bb273a696c7859ec01e75f86a3b06e8034679a827fea7fe93",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795754820000,
+      "last": 1795757040000
+    },
+    {
+      "id": "1D-36-repeat",
+      "source": "calendar",
+      "timeframe": "1D",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (704).csv",
+      "downloaded_at": "2026-11-28T07:24:45.386978+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1D-36-repeat.csv.gz",
+      "packed_sha256": "88b7153d56eeedc64daa175d4c09c78e2ab869b9ccb9fa9240d9115162792ff7",
+      "csv_sha256": "7c0572bc0f6c1271af2bf9682b14d777e47cf003b6221574efdf33aa02d128a5",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1791248400000,
+      "last": 1795741200000,
+      "repeatOf": "1D-36",
+      "byteIdentical": true
+    },
+    {
+      "id": "1D-300-berlin",
+      "source": "calendar",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "inputs": {
+        "zone": "Europe/Berlin"
+      },
+      "original": "TWSE_DLY_2330, 1D (705).csv",
+      "downloaded_at": "2026-11-28T07:25:22.586079+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-1D-300-berlin.csv.gz",
+      "packed_sha256": "2813cc328091a3592a8c1369b4117be883b79c834b7f0bc0c7b04ade3b9d61be",
+      "csv_sha256": "c9442dfd080d0482e91e0f3088228cd76fa81b4a80eae7696cca4d04784359df",
+      "exported": 300,
+      "activeRows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-isoLocal",
+      "source": "text-isoLocal",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (706).csv",
+      "downloaded_at": "2026-11-28T07:26:55.884190+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-isoLocal.csv.gz",
+      "packed_sha256": "be883c03400764b465bb9644b24789370136f6b6172248bcea30991ac373e326",
+      "csv_sha256": "cbd577d29aa7e1a274a9f5e4e2d0ff30b48fcca1712e6eb84520ef88ba3944c1",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-fraction",
+      "source": "text-fraction",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (707).csv",
+      "downloaded_at": "2026-11-28T07:27:33.315876+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-fraction.csv.gz",
+      "packed_sha256": "6b4a53e00ed22d8e73637fe6b4f1a9ae93755a72c898e9028b9d3ca200020921",
+      "csv_sha256": "72cc33acaf7a30660f536e4072802edbb8d1654121094662f90ec4d34a549334",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-isoOffset",
+      "source": "text-isoOffset",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (708).csv",
+      "downloaded_at": "2026-11-28T07:27:37.447954+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-isoOffset.csv.gz",
+      "packed_sha256": "036796c7568084d6f59cc85c5246b6cae3c38dcf25309e6b8cdbb8fce478d986",
+      "csv_sha256": "96f02c431990b23e7e4bf7e30b3d96b497af0c44b05befc65cf0a9c4221e0914",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-gmt",
+      "source": "text-gmt",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (709).csv",
+      "downloaded_at": "2026-11-28T07:27:41.422420+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-gmt.csv.gz",
+      "packed_sha256": "0905eee98a9b52141488ecc8a854de94919598937d6675e2c9b1084267347a1f",
+      "csv_sha256": "c596f2e9ec02f5cbdeec165f4640a1948a6239f5983670458edfccd4a958883a",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-utcText",
+      "source": "text-utcText",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (710).csv",
+      "downloaded_at": "2026-11-28T07:27:45.617070+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-utcText.csv.gz",
+      "packed_sha256": "588a0a4a77d8eac7a7af9bd9aed916daab9bf7d5119994666a9aac156b7d6972",
+      "csv_sha256": "5c71e6acf5167913558817b530d69b318db325234563509a8dbf7b56cd28b862",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-preEpoch",
+      "source": "text-preEpoch",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (711).csv",
+      "downloaded_at": "2026-11-28T07:27:49.297439+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-preEpoch.csv.gz",
+      "packed_sha256": "056691d08a0e7217368a6d2130df432dae29addea5b7f963c11e342b2644d471",
+      "csv_sha256": "567ee0d6f2cff9b6f860a9095a776996e26285d8a32bf548a1b9479d4c4807b4",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-usDate",
+      "source": "text-usDate",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (712).csv",
+      "downloaded_at": "2026-11-28T07:27:53.220475+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-usDate.csv.gz",
+      "packed_sha256": "e2c645098ad8d1b88dff17ab9c9bdfe729973310e5290bf2141528abdc98671e",
+      "csv_sha256": "0898914ee54aed110187e4676d3ef536bbb7bf095ee7e3113fcb1d656759bb06",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-leapText",
+      "source": "text-leapText",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (713).csv",
+      "downloaded_at": "2026-11-28T07:27:58.829928+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-leapText.csv.gz",
+      "packed_sha256": "0d541ba6056463c143d1b30b61eaef71040afa6698673b0cd0ccb54428d547a4",
+      "csv_sha256": "f1ab68e81300d395858e8bd70f36bdfa671aec52de84807964c12d3e7f5230d7",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-dynamicText",
+      "source": "text-dynamicText",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (714).csv",
+      "downloaded_at": "2026-11-28T07:28:02.786046+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-dynamicText.csv.gz",
+      "packed_sha256": "99f9337cf36da76cad5ed21183008f75cb8119cad56cd99a1c54cc50e3fe73f1",
+      "csv_sha256": "5617694d18751d875302e6a47f07c8978ec65c8cc18d65bf0988961981cc2d98",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-missingDay",
+      "source": "text-missingDay",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (715).csv",
+      "downloaded_at": "2026-11-28T07:28:07.215083+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingDay.csv.gz",
+      "packed_sha256": "628d7e95dcf00d7872f30c4d770a2d78324010a44372563709d19fcee2b61275",
+      "csv_sha256": "c4f3330e183f3ea068188d80b8bc23e5a45b17cd07b0384b126a999f1943c356",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-missingHour",
+      "source": "text-missingHour",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (716).csv",
+      "downloaded_at": "2026-11-28T07:28:32.647228+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingHour.csv.gz",
+      "packed_sha256": "b9939ffee0114fc8d7bd0bfffd66d7e58f22b031e7ff1df68b5534ca218ed0c5",
+      "csv_sha256": "bc831dbb1594bf735c8e80f883e98fbefc1adfda84521295f3d61b533e7294ca",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-wordUTC",
+      "source": "text-wordUTC",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (717).csv",
+      "downloaded_at": "2026-11-28T07:30:35.260293+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-wordUTC.csv.gz",
+      "packed_sha256": "e7355ff0fb348e3ddb75227af800c4b13fa651135ec729e13373aceb06073487",
+      "csv_sha256": "b692b7b73fe55d9f39ebd3d7b44d1497940225ea68e9fd037745d1333a78c48b",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-seriesText",
+      "source": "text-seriesText",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (718).csv",
+      "downloaded_at": "2026-11-28T07:30:40.144279+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-seriesText.csv.gz",
+      "packed_sha256": "dbea3843adc092f03bda9f52eeb52f7ca6e6b1c096ae3dd3c320810e3b8fff94",
+      "csv_sha256": "3114aa514350a46936d9da6666e5330c73cffe52026750263abf6ff58bc5f337",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-missingMonth",
+      "source": "text-missingMonth",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (719).csv",
+      "downloaded_at": "2026-11-28T07:30:44.214308+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingMonth.csv.gz",
+      "packed_sha256": "831f227c54a64de1b0626fb0bbb3506c9e9a403c7c3258a6b383f59cd24f1718",
+      "csv_sha256": "056e805e6ac1bcbb8e4e0433b2e0ea5e7fd40308357672b0af79cbead4883489",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-missingYear",
+      "source": "text-missingYear",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (720).csv",
+      "downloaded_at": "2026-11-28T07:32:09.624253+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-missingYear.csv.gz",
+      "packed_sha256": "ed61f852cd5588db1bcd633ea4f9109f069b44775786a3751de76c05515870bc",
+      "csv_sha256": "4c02686b97093899059f3b18bd96909c2d4372f35329e24bb4031bbe476eef28",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "text-earlyYear",
+      "source": "text-earlyYear",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (721).csv",
+      "downloaded_at": "2026-11-28T07:32:21.485608+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-text-earlyYear.csv.gz",
+      "packed_sha256": "636f855c2ca8cdf0f004ae2abd0399cc54ad62eff9c2e9129049c05b3c7f482f",
+      "csv_sha256": "208dc2b730959ac108f02c4f7225e48dbda2d917c6b78b66383164fc835380d0",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "peer-1D",
+      "source": "peer",
+      "timeframe": "1D",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (722).csv",
+      "downloaded_at": "2026-11-28T07:32:45.555963+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1D.csv.gz",
+      "packed_sha256": "2ebf2f4970d1d14e6f1612498bdb68feb956e98e377e18c2c996dc1e411f217f",
+      "csv_sha256": "49e814d4ca722ed7495ab481b61edbf0aa4bc38c8247f873e4a95ac96b8e2b9d",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1791248400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "peer-1W",
+      "source": "peer",
+      "timeframe": "1W",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1W (64).csv",
+      "downloaded_at": "2026-11-28T07:32:58.220986+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1W.csv.gz",
+      "packed_sha256": "5b16bf2245851d537902dcd9f91dd3a2eb779eff3bf9b95e40c6be5b78d55c4c",
+      "csv_sha256": "e569cdffb14972966ddece8aa0d5f7118f6911234c669459e6dca8990ff6f6b0",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1774227600000,
+      "last": 1795395600000
+    },
+    {
+      "id": "peer-1M",
+      "source": "peer",
+      "timeframe": "1M",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1M (62).csv",
+      "downloaded_at": "2026-11-28T07:33:00.183065+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1M.csv.gz",
+      "packed_sha256": "0aa5899dbf8a6389ad6e207c48a3c745f4c6806fa06d63be74a55b30800be713",
+      "csv_sha256": "5ff844d59744eff0ef7cca2eb33c890bfc447978381fed6d5ba3102b6bf3f814",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1701392400000,
+      "last": 1793581200000
+    },
+    {
+      "id": "peer-60",
+      "source": "peer",
+      "timeframe": "60",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 60 (121).csv",
+      "downloaded_at": "2026-11-28T07:33:02.116412+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-60.csv.gz",
+      "packed_sha256": "4c86f3e39f13f86c1552406b067f4e946e61454cc0e7bf714283b6eb68b164d5",
+      "csv_sha256": "08d12752450f08b0e4d2ba910308ff5c97b6074789cd5af8ff2afe4f98ff3f40",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1794978000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "peer-1",
+      "source": "peer",
+      "timeframe": "1",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1 (86).csv",
+      "downloaded_at": "2026-11-28T07:33:04.042084+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1.csv.gz",
+      "packed_sha256": "47ab4a2242a5c55d0fc78ffe78d4996bd7c61d22e453781eea4a6308edbc6038",
+      "csv_sha256": "f8ee42088fa5f77f5813ed1bad2537ad3c08ad599c5b7a10863efc0bf6ed1df4",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1795754820000,
+      "last": 1795757040000
+    },
+    {
+      "id": "peer-1D-repeat",
+      "source": "peer",
+      "timeframe": "1D",
+      "calculatedBars": 36,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (723).csv",
+      "downloaded_at": "2026-11-28T07:33:05.993442+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1D-repeat.csv.gz",
+      "packed_sha256": "2ebf2f4970d1d14e6f1612498bdb68feb956e98e377e18c2c996dc1e411f217f",
+      "csv_sha256": "49e814d4ca722ed7495ab481b61edbf0aa4bc38c8247f873e4a95ac96b8e2b9d",
+      "exported": 300,
+      "activeRows": 36,
+      "first": 1791248400000,
+      "last": 1795741200000,
+      "repeatOf": "peer-1D",
+      "byteIdentical": true
+    },
+    {
+      "id": "strategy-1D",
+      "source": "strategy",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (724).csv",
+      "downloaded_at": "2026-11-28T07:33:49.503982+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D.csv.gz",
+      "packed_sha256": "951df542e49d47ab3b7a5b0b8d6c83b8b419d6e08a66c397ad527af47a37100b",
+      "csv_sha256": "9cb7abc26d67d1b6751308b7dc94cac5ecaca9e40088205ef723b6ddb6201a88",
+      "trades": {
+        "original": "TW_v6_dated_stock_entries_TWSE_2330_2026-11-28.csv",
+        "downloaded_at": "2026-11-28T07:33:58.101157+00:00",
+        "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-trades.csv.gz",
+        "packed_sha256": "c8adea71fce9a775ac02acb83e835fdaf58284604dda91d758ee54b29a7bd3d5",
+        "csv_sha256": "70449bd09bfa1f5de1285338ee0cde6c863a576d1f93aa2fb9ee33d5c83f141b"
+      },
+      "exported": 300,
+      "activeRows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "strategy-1D-changed",
+      "source": "strategy",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (725).csv",
+      "downloaded_at": "2026-11-28T07:34:49.607964+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-changed.csv.gz",
+      "packed_sha256": "0991e985f22f7752807356176a3833ad6f5ae3cc2f9d10fe54c35cd6827bf3d0",
+      "csv_sha256": "26d4a014fdaa88130aad4281ab51d713ff04dde0171ca0f4d52ffa042d6b8c2a",
+      "trades": {
+        "original": "TW_v6_dated_stock_entries_TWSE_2330_2026-11-28 (1).csv",
+        "downloaded_at": "2026-11-28T07:35:19.092616+00:00",
+        "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-changed-trades.csv.gz",
+        "packed_sha256": "603625d52070dcc833b1b06e1d5e82d762e674627a44d58cd42dfc3c31d2cf1f",
+        "csv_sha256": "f183643720983d75fd917cf506499c15b7eceef316975fa8e1f7b450416ff281"
+      },
+      "unconfirmedInput": "Backtest start date was changed to 2026-09-08. The time field was not observed on this export.",
+      "exported": 300,
+      "activeRows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "strategy-1D-undo-once",
+      "source": "strategy",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "inputs": {
+        "start": 1788829200000
+      },
+      "original": "TWSE_DLY_2330, 1D (726).csv",
+      "downloaded_at": "2026-11-28T07:36:13.324266+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-undo-once.csv.gz",
+      "packed_sha256": "d2b6c30b28d000524fcd829089c0ed0e3d9dbc3ba9ab75becb3ceb358621b859",
+      "csv_sha256": "601daa155e000a8d3abf810cc3e7380d0a40168043340294859be6d3c20a5bc5",
+      "trades": {
+        "original": "TW_v6_dated_stock_entries_TWSE_2330_2026-11-28 (2).csv",
+        "downloaded_at": "2026-11-28T07:36:23.186471+00:00",
+        "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-undo-once-trades.csv.gz",
+        "packed_sha256": "b8f7b19f9f71459069872cd3bcc581756b73291ada6a5c2f31cfb3ba78b4ade0",
+        "csv_sha256": "979a97f4c25421dd334b30bf8a9451381c0b0194a5404c3018bffad5c000c4e1"
+      },
+      "exported": 300,
+      "activeRows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "strategy-1D-0901",
+      "source": "strategy",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "inputs": {
+        "start": 1788829260000
+      },
+      "original": "TWSE_DLY_2330, 1D (727).csv",
+      "downloaded_at": "2026-11-28T07:37:00.462343+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-0901.csv.gz",
+      "packed_sha256": "0991e985f22f7752807356176a3833ad6f5ae3cc2f9d10fe54c35cd6827bf3d0",
+      "csv_sha256": "26d4a014fdaa88130aad4281ab51d713ff04dde0171ca0f4d52ffa042d6b8c2a",
+      "trades": {
+        "original": "TW_v6_dated_stock_entries_TWSE_2330_2026-11-28 (3).csv",
+        "downloaded_at": "2026-11-28T07:37:00.705102+00:00",
+        "file": "pine-tv-taiwan-timestamps-20261128-strategy-1D-0901-trades.csv.gz",
+        "packed_sha256": "603625d52070dcc833b1b06e1d5e82d762e674627a44d58cd42dfc3c31d2cf1f",
+        "csv_sha256": "f183643720983d75fd917cf506499c15b7eceef316975fa8e1f7b450416ff281"
+      },
+      "exported": 300,
+      "activeRows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "historical-1D",
+      "source": "boundaries",
+      "timeframe": "1D",
+      "calculatedBars": 2,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1D (728).csv",
+      "downloaded_at": "2026-11-28T07:47:27.730699+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-historical-1D.csv.gz",
+      "packed_sha256": "006ab4ecc7bc3886db315c80b90100a085f31fb29f50834e908d6bdca2d10997",
+      "csv_sha256": "8bbccb917b74637169b2307cd899ac8560ca3f3f951a5086e50e1be3a83b4972",
+      "exported": 300,
+      "activeRows": 2,
+      "first": 1795654800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "peer-1-five",
+      "source": "peer5",
+      "timeframe": "1",
+      "calculatedBars": 5,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1 (87).csv",
+      "downloaded_at": "2026-11-28T08:01:16.852640+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1-five.csv.gz",
+      "packed_sha256": "e7da1541c1f1173f9514e4e0ccd6af66ce648b008a030660e6094027088b3eea",
+      "csv_sha256": "9ab86854c744f858e0c2f8db420474e1357374fce58d545bd9a2eb75fe65a2d5",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795756800000,
+      "last": 1795757040000
+    },
+    {
+      "id": "peer-1-twentyfour",
+      "source": "peer24",
+      "timeframe": "1",
+      "calculatedBars": 24,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1 (88).csv",
+      "downloaded_at": "2026-11-28T08:01:40.026237+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1-twentyfour.csv.gz",
+      "packed_sha256": "9a7436024705979597cb800b4292c6d2437fd3854c13b95dc7bdf957ee1af064",
+      "csv_sha256": "95e0de04c6c8def80dd09182a83345b0edb3ff471de326abbac2dbfcdf0e1db6",
+      "exported": 300,
+      "activeRows": 24,
+      "first": 1795755660000,
+      "last": 1795757040000
+    },
+    {
+      "id": "peer-1-five-repeat",
+      "source": "peer5",
+      "timeframe": "1",
+      "calculatedBars": 5,
+      "inputs": {},
+      "original": "TWSE_DLY_2330, 1 (89).csv",
+      "downloaded_at": "2026-11-28T08:01:52.139928+00:00",
+      "file": "pine-tv-taiwan-timestamps-20261128-peer-1-five-repeat.csv.gz",
+      "packed_sha256": "e7da1541c1f1173f9514e4e0ccd6af66ce648b008a030660e6094027088b3eea",
+      "csv_sha256": "9ab86854c744f858e0c2f8db420474e1357374fce58d545bd9a2eb75fe65a2d5",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795756800000,
+      "last": 1795757040000,
+      "repeatOf": "peer-1-five",
+      "byteIdentical": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "calendar-invalid",
+      "phase": "compile",
+      "line": 21,
+      "column": 16,
+      "message": "timestamp(s): unrecognized datetime format",
+      "timeframe": "1D"
+    },
+    {
+      "source": "text-isoZ",
+      "phase": "compile",
+      "line": 8,
+      "column": 16,
+      "message": "timestamp(s): unrecognized datetime format",
+      "code": "CE10275",
+      "timeframe": "1D",
+      "observedAt": "2026-11-28T07:26:09.840Z"
+    },
+    {
+      "source": "text-badDate",
+      "phase": "compile",
+      "line": 8,
+      "column": 16,
+      "message": "timestamp(s): unrecognized datetime format",
+      "code": "CE10275",
+      "timeframe": "1D",
+      "observedAt": "2026-11-28T07:27:55.748Z"
+    },
+    {
+      "source": "text-fractionZ",
+      "phase": "compile",
+      "line": 8,
+      "column": 16,
+      "message": "timestamp(s): unrecognized datetime format",
+      "code": "CE10275",
+      "timeframe": "1D",
+      "observedAt": "2026-11-28T07:30:29.579Z"
+    },
+    {
+      "source": "text-minuteZ",
+      "phase": "compile",
+      "line": 8,
+      "column": 16,
+      "message": "timestamp(s): unrecognized datetime format",
+      "code": "CE10275",
+      "timeframe": "1D",
+      "observedAt": "2026-11-28T07:30:31.642Z"
+    },
+    {
+      "source": "text-missingZone",
+      "phase": "runtime",
+      "bar": 0,
+      "timeframe": "1D",
+      "code": "RE10133",
+      "observedAt": "2026-11-28T07:30:04.249Z",
+      "message": "Error on bar 0: Incorrect `timezone` value for the timestamp() function: \"Not/A_Zone\". The value must be a string in either UTC/GMT notation (e.g. \"UTC-5\", \"GMT+0530\") or an IANA time zone database name (e.g. \"America/New_York\")."
+    }
+  ]
+}

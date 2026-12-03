@@ -1,0 +1,10 @@
+//@version=6
+indicator("TW 2330 weekly inputs", precision=10)
+[t, ending, o, h, l, c, v] = request.security("TWSE:2330", "1W", [time, time_close, open, high, low, close, volume])
+plot(t, title="Weekly time")
+plot(ending, title="Weekly close time")
+plot(o, title="Weekly open")
+plot(h, title="Weekly high")
+plot(l, title="Weekly low")
+plot(c, title="Weekly close")
+plot(v, title="Weekly shares")

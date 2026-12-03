@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine TW Bar State History 6", calc_bars_count=8, precision=10)
+encode(bool flag) => flag ? "1" : "0"
+stateAt(series int n) => encode(barstate.isfirst[n]) + encode(barstate.islast[n]) + encode(barstate.ishistory[n]) + encode(barstate.isrealtime[n]) + encode(barstate.isnew[n]) + encode(barstate.isconfirmed[n]) + encode(barstate.islastconfirmedhistory[n])
+local = bar_index % 3 == 1 or barstate.islast
+[prior, earlier] = if local
+    [stateAt(1), stateAt(3)]
+else
+    ["-", "-"]
+s(float x) => str.tostring(x, "#.##########")
+if time >= 1794186000000 and time <= 1795482000000
+    log.info("TWBS~" + s(time) + "~" + s(time_close) + "~" + s(open) + "~" + s(high) + "~" + s(low) + "~" + s(close) + "~" + s(volume) + "~" + s(bar_index) + "~" + stateAt(0) + "~" + prior + "~" + earlier)
+plot(barstate.islast ? 1 : 0, "Last", display=display.none)

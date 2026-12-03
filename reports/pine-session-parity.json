@@ -1,0 +1,3175 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "symbol": "BATS:AAPL",
+  "hourBars": 90,
+  "dayBars": 13,
+  "localIndexOffset": 4382,
+  "firstHourClose": 1792596600000,
+  "firstDayClose": 1792612800000,
+  "declarationTimeframes": [
+    {
+      "version": 4,
+      "gaps": true,
+      "source_sha256": "2db0bf926bcbda6dc8ef8300ba023e44159c6944d0e00c6dd878093683148929",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "tc60,c60",
+      "compared": 1000,
+      "differences": 0
+    },
+    {
+      "version": 4,
+      "gaps": false,
+      "source_sha256": "11d9a110a4dbf30f4508f85a9703d501d59e71cc3f9872b3c4c79f01119d0156",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "h60",
+      "compared": 991,
+      "differences": 0
+    },
+    {
+      "version": 4,
+      "gaps": null,
+      "source_sha256": "e02747014e8a86ac3d4d1b3522fd6e6136aad823f8e278cf6337a7bb17689d85",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "tc60,c60",
+      "compared": 1000,
+      "differences": 0
+    },
+    {
+      "version": 4,
+      "source_sha256": "edef265e51c0fbc1ad71133045bf6833ff5b58c2501bc8840b28c4bc269fa1fb",
+      "timeframe": "5",
+      "chartTimeframe": "60",
+      "status": "model",
+      "referenceColumn": "close",
+      "compared": 90,
+      "differences": 0
+    },
+    {
+      "version": 5,
+      "gaps": true,
+      "source_sha256": "e9b4de39a41f8201ecb3d2b610581eadbe2bc0a9ed50e142905aed57976d194f",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "tc60,c60",
+      "compared": 1000,
+      "differences": 0
+    },
+    {
+      "version": 5,
+      "gaps": false,
+      "source_sha256": "eee621017de8f765d9643ddbb39f56b1a63330e1e521ea8cf36065bee11c43bc",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "h60",
+      "compared": 991,
+      "differences": 0
+    },
+    {
+      "version": 5,
+      "source_sha256": "68ab6c574c8150b7ed8f8547921bfdc9fd631a1f3d3267de9b4f711de21c290b",
+      "timeframe": "5",
+      "chartTimeframe": "60",
+      "status": "model",
+      "referenceColumn": "close",
+      "compared": 90,
+      "differences": 0
+    },
+    {
+      "version": 6,
+      "gaps": true,
+      "source_sha256": "9c2bac19bba3c147052c05da4f206eca8a05c87c84d4b3e48805b247854f0738",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "tc60,c60",
+      "compared": 1000,
+      "differences": 0
+    },
+    {
+      "version": 6,
+      "gaps": false,
+      "source_sha256": "f6016d2490ac883215d9f0b28177ab43e3c855b76ed528b7ca5953d7a2e0bc7a",
+      "timeframe": "60",
+      "chartTimeframe": "5",
+      "status": "model",
+      "referenceColumn": "h60",
+      "compared": 991,
+      "differences": 0
+    },
+    {
+      "version": 6,
+      "source_sha256": "e19232ff3fc0383a161e5aeeebd6e6d2d806a043949c699de844bb3b76d117ec",
+      "timeframe": "5",
+      "chartTimeframe": "60",
+      "status": "model",
+      "referenceColumn": "close",
+      "compared": 90,
+      "differences": 0
+    }
+  ],
+  "intrabarInputDifferences": [
+    {
+      "time": 1793644200000,
+      "fiveMinute": 336.89,
+      "hourly": 336.79
+    }
+  ],
+  "lookaheadConstants": {
+    "version": 5,
+    "source_sha256": "69d161f81703cd26006829f535e6b0c9da8119f26467b754eb76dba53e3bfcaa",
+    "status": "model",
+    "distinct": {
+      "hour": 901,
+      "day": 924
+    },
+    "checks": {
+      "c60": {
+        "timeframe": "60",
+        "mode": "on",
+        "compared": 1000,
+        "differences": 0
+      },
+      "h60": {
+        "timeframe": "60",
+        "mode": "off",
+        "compared": 991,
+        "differences": 0
+      },
+      "cd": {
+        "timeframe": "D",
+        "mode": "on",
+        "compared": 1000,
+        "differences": 0
+      },
+      "d1": {
+        "timeframe": "D",
+        "mode": "off",
+        "compared": 937,
+        "differences": 0
+      }
+    }
+  },
+  "gapConstants": {
+    "version": 5,
+    "source_sha256": "11ef1499fa260c6268abba0dfd8cfd556e577ba863ddae20a16277197f65ac63",
+    "status": "model",
+    "checks": {
+      "hour_ff": {
+        "timeframe": "60",
+        "gaps": "off",
+        "lookahead": "off",
+        "referenceColumn": "h60",
+        "compared": 991,
+        "values": 991,
+        "differences": 0
+      },
+      "daily_ff": {
+        "timeframe": "D",
+        "gaps": "off",
+        "lookahead": "off",
+        "referenceColumn": "d1",
+        "compared": 937,
+        "values": 937,
+        "differences": 0
+      },
+      "hour_open": {
+        "timeframe": "60",
+        "gaps": "on",
+        "lookahead": "on",
+        "referenceColumn": "c60",
+        "edge": "t60",
+        "compared": 1000,
+        "values": 89,
+        "differences": 0
+      },
+      "hour_close": {
+        "timeframe": "60",
+        "gaps": "on",
+        "lookahead": "off",
+        "referenceColumn": "c60",
+        "edge": "tc60",
+        "compared": 1000,
+        "values": 90,
+        "differences": 0
+      }
+    }
+  },
+  "nativePaletteMerge": {
+    "fixture": "testdata/pine-tv-palette-merge-20261123.json",
+    "fixture_sha256": "61a18ed32def15217a23bad43a1b605c2557d8b9efbb36cee2094974593f7d1e",
+    "source": "TradingView Pine Logs and editor diagnostics, recorded from the browser Pine Editor",
+    "capturedDate": "2026-11-23",
+    "chart": {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "dividendsAdjusted": false
+    },
+    "firstSession": "2026-11-16",
+    "lastSession": "2026-11-20",
+    "inputBars": {
+      "daily": 5,
+      "weekly": 2,
+      "hourly": 25
+    },
+    "intrabarCloseDifferences": 4,
+    "captures": [
+      {
+        "version": 5,
+        "source_sha256": "3bfef2ce0564ad8b6d4a424b61020c053531aef4d2498ba48f84be27c5844e9c",
+        "reference_sha256": "95ae156ce8b471d6ba61fff012e63102ebc29cb136e84ae264566534b5df0c94",
+        "status": "model",
+        "loggedRows": 10,
+        "shapeExact": true,
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ]
+        ],
+        "checks": {
+          "symbol": {
+            "compared": 5,
+            "differences": 0
+          },
+          "timeframe": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_on_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_on_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_off_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_off_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_on_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_on_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "intrabarCount": {
+            "compared": 5,
+            "differences": 0
+          },
+          "intrabar_time": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_closeTime": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_open": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_high": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_low": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_close": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_volume": {
+            "compared": 25,
+            "differences": 0
+          },
+          "paletteSize": {
+            "compared": 5,
+            "differences": 0
+          }
+        },
+        "palette": {
+          "aqua": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "black": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "blue": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "fuchsia": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "gray": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "green": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "lime": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "maroon": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "navy": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "olive": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "orange": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "purple": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "red": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "silver": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "teal": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "white": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "yellow": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          }
+        }
+      },
+      {
+        "version": 6,
+        "source_sha256": "7f23f717157461bedbb008c2596c43deb25dd6545a89e84b4887672efac77153",
+        "reference_sha256": "80c38bbf654320a65abe78a2a812e3f65dcf12273780f42ac80ece9c1f1a181e",
+        "status": "model",
+        "loggedRows": 10,
+        "shapeExact": true,
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "60"
+          ]
+        ],
+        "checks": {
+          "symbol": {
+            "compared": 5,
+            "differences": 0
+          },
+          "timeframe": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "chart_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_off_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_time": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_closeTime": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_open": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_high": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_low": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_close": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_off_lookahead_on_volume": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_on_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "week_gaps_on_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_off_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_off_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_on_lookahead_off": {
+            "compared": 5,
+            "differences": 0
+          },
+          "hour_gaps_on_lookahead_on": {
+            "compared": 5,
+            "differences": 0
+          },
+          "intrabarCount": {
+            "compared": 5,
+            "differences": 0
+          },
+          "intrabar_time": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_closeTime": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_open": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_high": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_low": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_close": {
+            "compared": 25,
+            "differences": 0
+          },
+          "intrabar_volume": {
+            "compared": 25,
+            "differences": 0
+          },
+          "paletteSize": {
+            "compared": 5,
+            "differences": 0
+          }
+        },
+        "palette": {
+          "aqua": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "black": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "blue": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "fuchsia": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "gray": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "green": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "lime": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "maroon": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "navy": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "olive": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "orange": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "purple": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "red": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "silver": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "teal": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "white": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          },
+          "yellow": {
+            "r": {
+              "compared": 5,
+              "differences": 0
+            },
+            "g": {
+              "compared": 5,
+              "differences": 0
+            },
+            "b": {
+              "compared": 5,
+              "differences": 0
+            },
+            "t": {
+              "compared": 5,
+              "differences": 0
+            }
+          }
+        }
+      }
+    ],
+    "guard": {
+      "source_sha256": "5cf5636592944c322b8018bf7a5ec2bf486a8dd207808264f3c2d72f239ba938",
+      "reference_sha256": "2de15b3f25ed3f377e5b1a1a683e173f18eb477644b45bff46e958e39f2861d9",
+      "status": "model",
+      "fixture": "testdata/pine-tv-request-arguments-20261123.json",
+      "fixture_sha256": "3b41d3f4298d98bca429ca3229b5fa2423e1f5154990e90aac68c73226c6f2ed",
+      "weeklyBars": 2,
+      "loggedRows": 5,
+      "shapeExact": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "time": {
+          "compared": 5,
+          "differences": 0
+        },
+        "guardedClose": {
+          "compared": 5,
+          "differences": 0
+        },
+        "weeklyClose": {
+          "compared": 5,
+          "differences": 0
+        }
+      }
+    },
+    "rejectedV1": [
+      {
+        "explicitVersion": false,
+        "source_sha256": "a657479f506d56154098eb95df836bb0160255a7c3e291055f5e4cea1404fe35",
+        "referenceDiagnostic": "Script could not be translated from: for i = 1 to 2",
+        "line": 1,
+        "column": 1,
+        "local": {
+          "prepared": false,
+          "rendered": false,
+          "warnings": 0,
+          "status": "diagnostic",
+          "message": "for requires Pine Script v2 or later This script has no `//@version` line, so it was read as version 1. Add `//@version=5` (or 6) as the first line."
+        }
+      },
+      {
+        "explicitVersion": true,
+        "source_sha256": "48d97b89af5a440651e443233f4ebf22b3e3b2a361cc1458c0f7dc249a656865",
+        "referenceDiagnostic": "Script could not be translated from: for i = 1 to 2",
+        "line": 1,
+        "column": 1,
+        "local": {
+          "prepared": false,
+          "rendered": false,
+          "warnings": 0,
+          "status": "diagnostic",
+          "message": "for requires Pine Script v2 or later"
+        }
+      }
+    ],
+    "comparisons": 1355,
+    "differences": 0
+  },
+  "nativeRealtime": {
+    "source": "TradingView Supercharts Pine Logs download",
+    "fixture": "testdata/pine-tv-btcusdt-realtime-20261123.json",
+    "fixture_sha256": "33bfe6829095244657da10807b1c0e730d37e2d8935bf2d6977df5a9741b3068",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei",
+      "session": "24x7"
+    },
+    "captures": [
+      {
+        "version": 5,
+        "begin": 1795433760000,
+        "end": 1795433940000,
+        "source_sha256": "7bab96e1719e6d6ab4942b67f6ecc80800121e43847c7b7fa74a201cbcc983f1",
+        "live": {
+          "file": "pine-tv-btcusdt-realtime-20261123-v5-live.csv",
+          "sha256": "b99a8e5999e590d385ef72a06fe32896dfdb303b0128145385e7858c5d056c86"
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-realtime-20261123-v5-reload.csv",
+          "sha256": "bde0b95bf81d19ca745acef496e923c24cb64076aef35563799b7884204d4c15"
+        },
+        "tickCounts": [
+          94,
+          104,
+          101
+        ],
+        "combined": 5,
+        "queuedUpdates": true,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "matchedClosedBars": 3,
+        "models": 300,
+        "expectedModels": 300,
+        "liveChecks": {
+          "state": {
+            "compared": 299,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 299,
+            "differences": 0
+          },
+          "intrabar": {
+            "compared": 299,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 299,
+            "differences": 0
+          },
+          "accumulated": {
+            "compared": 299,
+            "differences": 0
+          },
+          "previousIntrabar": {
+            "compared": 299,
+            "differences": 0
+          },
+          "previousClose": {
+            "compared": 299,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 299,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 299,
+            "differences": 0
+          },
+          "cumulative": {
+            "compared": 299,
+            "differences": 0
+          },
+          "highest": {
+            "compared": 299,
+            "differences": 0
+          }
+        },
+        "histChecks": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 3,
+            "differences": 0
+          },
+          "intrabar": {
+            "compared": 3,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 3,
+            "differences": 0
+          },
+          "accumulated": {
+            "compared": 3,
+            "differences": 0
+          },
+          "previousIntrabar": {
+            "compared": 3,
+            "differences": 0
+          },
+          "previousClose": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 3,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 3,
+            "differences": 0
+          },
+          "cumulative": {
+            "compared": 3,
+            "differences": 0
+          },
+          "highest": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "tailObservedAtOpen": true,
+        "liveLogs": {
+          "batches": 57,
+          "emittedBatches": 57,
+          "compared": 5429,
+          "differences": 0,
+          "orderExact": true
+        },
+        "historyLogs": {
+          "batches": 8,
+          "emittedBatches": 8,
+          "compared": 93,
+          "differences": 0,
+          "orderExact": true
+        }
+      },
+      {
+        "version": 6,
+        "begin": 1795433460000,
+        "end": 1795433580000,
+        "source_sha256": "3747b1a91984d49bb9fb52b5a1f84a43906f7e31cbea6953da6d2ca2a5c83ff6",
+        "live": {
+          "file": "pine-tv-btcusdt-realtime-20261123-v6-live.csv",
+          "sha256": "abe22023458f78a51ae9916d7d40e239e8ba6d7f814ffbe380438335471d67a9"
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-realtime-20261123-v6-reload.csv",
+          "sha256": "18f7c4c99dedcc4d5039eb6b926e3e58d1aed85149561d7df912ba5febcc087b"
+        },
+        "tickCounts": [
+          124,
+          121
+        ],
+        "combined": 0,
+        "queuedUpdates": false,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "matchedClosedBars": 2,
+        "models": 246,
+        "expectedModels": 246,
+        "liveChecks": {
+          "state": {
+            "compared": 245,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 245,
+            "differences": 0
+          },
+          "intrabar": {
+            "compared": 245,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 245,
+            "differences": 0
+          },
+          "accumulated": {
+            "compared": 245,
+            "differences": 0
+          },
+          "previousIntrabar": {
+            "compared": 245,
+            "differences": 0
+          },
+          "previousClose": {
+            "compared": 245,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 245,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 245,
+            "differences": 0
+          },
+          "cumulative": {
+            "compared": 245,
+            "differences": 0
+          },
+          "highest": {
+            "compared": 245,
+            "differences": 0
+          }
+        },
+        "histChecks": {
+          "state": {
+            "compared": 2,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 2,
+            "differences": 0
+          },
+          "intrabar": {
+            "compared": 2,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 2,
+            "differences": 0
+          },
+          "accumulated": {
+            "compared": 2,
+            "differences": 0
+          },
+          "previousIntrabar": {
+            "compared": 2,
+            "differences": 0
+          },
+          "previousClose": {
+            "compared": 2,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 2,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 2,
+            "differences": 0
+          },
+          "cumulative": {
+            "compared": 2,
+            "differences": 0
+          },
+          "highest": {
+            "compared": 2,
+            "differences": 0
+          }
+        },
+        "tailObservedAtOpen": false,
+        "liveLogs": {
+          "batches": 42,
+          "emittedBatches": 42,
+          "compared": 4410,
+          "differences": 0,
+          "orderExact": true
+        },
+        "historyLogs": {
+          "batches": 3,
+          "emittedBatches": 3,
+          "compared": 43,
+          "differences": 0,
+          "orderExact": true
+        }
+      }
+    ],
+    "comparisons": 16014,
+    "differences": 0
+  },
+  "nativeSessionClocks": {
+    "fixture": "testdata/pine-tv-session-clocks-20261123.json",
+    "fixture_sha256": "37008e544e2fea1905615e12aa18c6d511be3fa4c78a0026e86b86a77c5e56d2",
+    "source": "TradingView Supercharts Pine Editor, Download Pine Logs and Download chart data (UTC UNIX)",
+    "calendar": {
+      "source": "https://www.twse.com.tw/zh/trading/holiday.html",
+      "first": "2026-09-01",
+      "last": "2026-12-31",
+      "holidays": [
+        "2026-09-25",
+        "2026-09-28",
+        "2026-10-09",
+        "2026-10-23",
+        "2026-10-26",
+        "2026-12-25"
+      ],
+      "closures": {
+        "2026-10-23": "https://www.sinotrade.com.tw/newweb/AnnouncementPage/?GUID=40b671e2-b134-47b2-b33a-d005b4904a9d"
+      }
+    },
+    "captures": [
+      {
+        "version": 6,
+        "chart": "twse",
+        "timeframe": "60",
+        "format": "pine-logs",
+        "file": "pine-tv-session-clocks-20261123-v6-twse-60.csv",
+        "sha256": "2136098c482d2895324b013cde1e29a8dbc5d54c923470e596de46db2d085a6c",
+        "downloaded_at": "2026-11-23T13:45:20.903Z",
+        "bars": 175,
+        "first": 1790816400000,
+        "last": 1795410000000,
+        "source_sha256": "552b34919bb75f770b17b32c57e3383f9deff3b322e2a91d7f721b6addbc310e",
+        "addedWarmup": [
+          1790744400000
+        ],
+        "status": "model",
+        "reads": [
+          [
+            "calendar",
+            2026
+          ]
+        ],
+        "checks": {
+          "native60Open": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "native60Close": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "offsetOpen": {
+            "compared": 175,
+            "missing": 105,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "offsetClose": {
+            "compared": 175,
+            "missing": 105,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "split15Open": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "split15Close": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitdayOpen": {
+            "compared": 175,
+            "missing": 35,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitdayClose": {
+            "compared": 175,
+            "missing": 35,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "utcOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "utcClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nextOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nextClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "prevOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "prevClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitnextOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitnextClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitprevOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitprevClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitshiftOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitshiftClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "combinedOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "combinedClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          }
+        }
+      },
+      {
+        "version": 6,
+        "chart": "twse",
+        "timeframe": "5",
+        "format": "pine-logs",
+        "file": "pine-tv-session-clocks-20261123-v6-twse-5.csv",
+        "sha256": "6589a1055ef908dca8a5e6dce59f0f07528b4f507f258a0e9e87d1dcfed4fd86",
+        "downloaded_at": "2026-11-23T13:45:49.880Z",
+        "bars": 1855,
+        "first": 1790816400000,
+        "last": 1795411200000,
+        "source_sha256": "552b34919bb75f770b17b32c57e3383f9deff3b322e2a91d7f721b6addbc310e",
+        "addedWarmup": [
+          1790745600000
+        ],
+        "status": "model",
+        "reads": [
+          [
+            "calendar",
+            2026
+          ]
+        ],
+        "checks": {
+          "native60Open": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "native60Close": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningOpen": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningClose": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "offsetOpen": {
+            "compared": 1855,
+            "missing": 1120,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "offsetClose": {
+            "compared": 1855,
+            "missing": 1120,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitOpen": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitClose": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "split15Open": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "split15Close": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitdayOpen": {
+            "compared": 1855,
+            "missing": 420,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitdayClose": {
+            "compared": 1855,
+            "missing": 420,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "utcOpen": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "utcClose": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nextOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nextClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "prevOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "prevClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitnextOpen": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790818800000
+          },
+          "splitnextClose": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790818800000
+          },
+          "splitprevOpen": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819400000
+          },
+          "splitprevClose": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819400000
+          },
+          "splitshiftOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "splitshiftClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "combinedOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "combinedClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          }
+        }
+      },
+      {
+        "version": 5,
+        "chart": "twse",
+        "timeframe": "5",
+        "format": "pine-logs",
+        "file": "pine-tv-session-clocks-20261123-v5-twse-5.csv",
+        "sha256": "bb0103e0440d75e2d2faa5646613d7f41c9d06f58c5cdfe0925c5e1377e07834",
+        "downloaded_at": "2026-11-23T13:46:23.290Z",
+        "bars": 1855,
+        "first": 1790816400000,
+        "last": 1795411200000,
+        "source_sha256": "9e8fdd3e167986a7e9fe51ef1d1b0d9405ef1ff0d21e8f36b811ee7bc2500936",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [
+          [
+            "calendar",
+            2026
+          ]
+        ],
+        "checks": {
+          "native60Open": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "native60Close": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningOpen": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningClose": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "offsetOpen": {
+            "compared": 1855,
+            "missing": 1120,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "offsetClose": {
+            "compared": 1855,
+            "missing": 1120,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitOpen": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitClose": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "split15Open": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "split15Close": {
+            "compared": 1855,
+            "missing": 840,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitdayOpen": {
+            "compared": 1855,
+            "missing": 420,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "splitdayClose": {
+            "compared": 1855,
+            "missing": 420,
+            "differences": 0,
+            "firstValid": 1790819100000
+          },
+          "utcOpen": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "utcClose": {
+            "compared": 1855,
+            "missing": 805,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allOpen": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allClose": {
+            "compared": 1855,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          }
+        }
+      },
+      {
+        "version": 5,
+        "chart": "twse",
+        "timeframe": "60",
+        "format": "pine-logs",
+        "file": "pine-tv-session-clocks-20261123-v5-twse-60.csv",
+        "sha256": "93e11e6b5b9d2b8d6f6f6c045edfb7f416e2e83530e4e6157737eae69d333911",
+        "downloaded_at": "2026-11-23T13:46:33.820Z",
+        "bars": 175,
+        "first": 1790816400000,
+        "last": 1795410000000,
+        "source_sha256": "9e8fdd3e167986a7e9fe51ef1d1b0d9405ef1ff0d21e8f36b811ee7bc2500936",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [
+          [
+            "calendar",
+            2026
+          ]
+        ],
+        "checks": {
+          "native60Open": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "native60Close": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "dailyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "weeklyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "monthlyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "morningClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "offsetOpen": {
+            "compared": 175,
+            "missing": 105,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "offsetClose": {
+            "compared": 175,
+            "missing": 105,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "split15Open": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "split15Close": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitdayOpen": {
+            "compared": 175,
+            "missing": 35,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "splitdayClose": {
+            "compared": 175,
+            "missing": 35,
+            "differences": 0,
+            "firstValid": 1790820000000
+          },
+          "utcOpen": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "utcClose": {
+            "compared": 175,
+            "missing": 70,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "nyClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allOpen": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          },
+          "allClose": {
+            "compared": 175,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790816400000
+          }
+        }
+      },
+      {
+        "version": 5,
+        "chart": "binance",
+        "timeframe": "60",
+        "format": "pine-logs",
+        "file": "pine-tv-session-clocks-20261123-v5-binance-60.csv",
+        "sha256": "950600b10e9e5cd0399249088547beacbbaba7eac378719d8d7862b28375d674",
+        "downloaded_at": "2026-11-23T13:47:17.004Z",
+        "bars": 1286,
+        "first": 1790812800000,
+        "last": 1795438800000,
+        "source_sha256": "9e8fdd3e167986a7e9fe51ef1d1b0d9405ef1ff0d21e8f36b811ee7bc2500936",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [],
+        "checks": {
+          "native60Open": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "native60Close": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "dailyOpen": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "dailyClose": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "weeklyOpen": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "weeklyClose": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "monthlyOpen": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "monthlyClose": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "morningOpen": {
+            "compared": 1286,
+            "missing": 1124,
+            "differences": 0,
+            "firstValid": 1790845200000
+          },
+          "morningClose": {
+            "compared": 1286,
+            "missing": 1124,
+            "differences": 0,
+            "firstValid": 1790845200000
+          },
+          "offsetOpen": {
+            "compared": 1286,
+            "missing": 1178,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "offsetClose": {
+            "compared": 1286,
+            "missing": 1178,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "splitOpen": {
+            "compared": 1286,
+            "missing": 1172,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "splitClose": {
+            "compared": 1286,
+            "missing": 1172,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "split15Open": {
+            "compared": 1286,
+            "missing": 1172,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "split15Close": {
+            "compared": 1286,
+            "missing": 1172,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "splitdayOpen": {
+            "compared": 1286,
+            "missing": 1134,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "splitdayClose": {
+            "compared": 1286,
+            "missing": 1134,
+            "differences": 0,
+            "firstValid": 1790848800000
+          },
+          "utcOpen": {
+            "compared": 1286,
+            "missing": 1097,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "utcClose": {
+            "compared": 1286,
+            "missing": 1097,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "nyOpen": {
+            "compared": 1286,
+            "missing": 944,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "nyClose": {
+            "compared": 1286,
+            "missing": 944,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "allOpen": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          },
+          "allClose": {
+            "compared": 1286,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790812800000
+          }
+        }
+      },
+      {
+        "version": 4,
+        "chart": "binance",
+        "timeframe": "60",
+        "format": "chart-csv",
+        "file": "pine-tv-session-clocks-20261123-v4-binance-60.csv",
+        "sha256": "7bd5452f4ff3892689958fefbc17ef08853b1f96e28951c67922f3ce56dd5315",
+        "downloaded_at": "2026-11-23T13:48:13.146Z",
+        "bars": 299,
+        "first": 1794362400000,
+        "last": 1795435200000,
+        "source_sha256": "585f017f6b9d464b40e59c9880a294798c7a22c0b5be09c26a06bc7fe0a418f6",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [],
+        "checks": {
+          "clockDefault": {
+            "compared": 299,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockSeven": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockWeek": {
+            "compared": 299,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockNight": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockHalf": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockBreak": {
+            "compared": 299,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockStart": {
+            "compared": 299,
+            "missing": 274,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockDaily": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockChartClose": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockDefaultClose": {
+            "compared": 299,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockSevenClose": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockWeekClose": {
+            "compared": 299,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockNightClose": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockHalfClose": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockBreakClose": {
+            "compared": 299,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockStartClose": {
+            "compared": 299,
+            "missing": 274,
+            "differences": 0,
+            "firstValid": 1794362400000
+          },
+          "clockDailyClose": {
+            "compared": 299,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1794362400000
+          }
+        }
+      },
+      {
+        "version": 3,
+        "chart": "binance",
+        "timeframe": "60",
+        "format": "chart-csv",
+        "file": "pine-tv-session-clocks-20261123-v3-binance-60.csv",
+        "sha256": "9e600748dcdca1df1021528c1e4566be0362fed8162b177a1e4f4f9758325685",
+        "downloaded_at": "2026-11-23T13:48:44.084Z",
+        "bars": 340,
+        "first": 1794214800000,
+        "last": 1795435200000,
+        "source_sha256": "55c916d01bc2a758956f1d1ac4fd5d2d689650b6f8785f3079e6ca4cc3739653",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [],
+        "checks": {
+          "clockDefault": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockSeven": {
+            "compared": 340,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockWeek": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockNight": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockHalf": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockBreak": {
+            "compared": 340,
+            "missing": 270,
+            "differences": 0,
+            "firstValid": 1794268800000
+          },
+          "clockStart": {
+            "compared": 340,
+            "missing": 312,
+            "differences": 0,
+            "firstValid": 1794272400000
+          },
+          "clockDaily": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          }
+        }
+      },
+      {
+        "version": 2,
+        "chart": "binance",
+        "timeframe": "60",
+        "format": "chart-csv",
+        "file": "pine-tv-session-clocks-20261123-v2-binance-60.csv",
+        "sha256": "20519e569c291079d39084b0a506966f4b5871617f18548c4a6cba4170c2e2d2",
+        "downloaded_at": "2026-11-23T13:49:09.069Z",
+        "bars": 340,
+        "first": 1794214800000,
+        "last": 1795435200000,
+        "source_sha256": "0cedccbd1483dc8593aabdd1ff4e1766b654785a5f4eaf11e2d61fa356dd4243",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [],
+        "checks": {
+          "clockDefault": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockSeven": {
+            "compared": 340,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockWeek": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockNight": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockHalf": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockBreak": {
+            "compared": 340,
+            "missing": 270,
+            "differences": 0,
+            "firstValid": 1794268800000
+          },
+          "clockStart": {
+            "compared": 340,
+            "missing": 312,
+            "differences": 0,
+            "firstValid": 1794272400000
+          },
+          "clockDaily": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          }
+        }
+      },
+      {
+        "version": 1,
+        "chart": "binance",
+        "timeframe": "60",
+        "format": "chart-csv",
+        "file": "pine-tv-session-clocks-20261123-v1-binance-60.csv",
+        "sha256": "1f2174475f52c6d7759a273b6fbdc3fc619cfba045abd94f97199f517847ebe7",
+        "downloaded_at": "2026-11-23T13:49:25.684Z",
+        "bars": 340,
+        "first": 1794214800000,
+        "last": 1795435200000,
+        "source_sha256": "ce8c2c146dc9869c3e3486e26ba1710222507c0c3d9a4b7beda67f959837b4bc",
+        "addedWarmup": [],
+        "status": "model",
+        "reads": [],
+        "checks": {
+          "clockDefault": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockSeven": {
+            "compared": 340,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockWeek": {
+            "compared": 340,
+            "missing": 96,
+            "differences": 0,
+            "firstValid": 1794214800000
+          },
+          "clockNight": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockHalf": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          },
+          "clockBreak": {
+            "compared": 340,
+            "missing": 270,
+            "differences": 0,
+            "firstValid": 1794268800000
+          },
+          "clockStart": {
+            "compared": 340,
+            "missing": 312,
+            "differences": 0,
+            "firstValid": 1794272400000
+          },
+          "clockDaily": {
+            "compared": 340,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": 1794265200000
+          }
+        }
+      }
+    ],
+    "comparisons": 165907,
+    "missing": 48304,
+    "differences": 0
+  },
+  "comparisons": 38640,
+  "differences": 0,
+  "captures": [
+    {
+      "version": 5,
+      "referenceVersion": 5,
+      "script": "v5/parity/harness_security_session.pine",
+      "reference": "v5/parity/harness_security_session.AAPL.5.csv",
+      "source_sha256": "680c28e2b6009934202b41241cd8b7904a07e771d35ba3ee1a1452bdeff764b5",
+      "reference_sha256": "9d5b7c92d033ef446c45e72bcb14dbc829e93bbac5fa7db1c9be86eae989bdcd",
+      "status": "model",
+      "bars": 1000,
+      "headerExact": true,
+      "loggedBars": 1000,
+      "checks": {
+        "time": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "open": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "high": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "low": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "close": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "bar_index": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "last_bar": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "h60": {
+          "compared": 991,
+          "differences": 0
+        },
+        "d1": {
+          "compared": 937,
+          "differences": 0
+        },
+        "t60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "tc60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "o60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "hi60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "l60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "c60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "v60": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "td": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "od": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "hid": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "ld": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "cd": {
+          "compared": 1000,
+          "differences": 0
+        },
+        "vd": {
+          "compared": 1000,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "referenceVersion": 5,
+      "script": "v1 regular-session security",
+      "code": "study(\"Session comparison\")\nplot(security(tickerid, \"60\", close), title=\"close_60_default\")\nplot(security(tickerid, \"D\", close), title=\"close_D_default\")",
+      "source_sha256": "b6743682d55765c2741a7626cb4d4f2e9dfe0226eccc64a154caf5243fee3124",
+      "reference": "v5/parity/harness_security_session.AAPL.5.csv",
+      "reference_sha256": "9d5b7c92d033ef446c45e72bcb14dbc829e93bbac5fa7db1c9be86eae989bdcd",
+      "bars": 1000,
+      "status": "model",
+      "checks": {
+        "close_60_default": {
+          "referenceColumn": "c60",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_D_default": {
+          "referenceColumn": "cd",
+          "compared": 1000,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "referenceVersion": 5,
+      "script": "v2 regular-session security",
+      "code": "//@version=2\nstudy(\"Session comparison\")\nplot(security(tickerid, \"60\", close), title=\"close_60_default\")\nplot(security(tickerid, \"D\", close), title=\"close_D_default\")",
+      "source_sha256": "15e8d91cf543ac9b742c341f18ba4c2760b1f28efe465f985d681baebb361a8f",
+      "reference": "v5/parity/harness_security_session.AAPL.5.csv",
+      "reference_sha256": "9d5b7c92d033ef446c45e72bcb14dbc829e93bbac5fa7db1c9be86eae989bdcd",
+      "bars": 1000,
+      "status": "model",
+      "checks": {
+        "close_60_default": {
+          "referenceColumn": "c60",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_D_default": {
+          "referenceColumn": "cd",
+          "compared": 1000,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "referenceVersion": 5,
+      "script": "v3 regular-session security",
+      "code": "//@version=3\nstudy(\"Session comparison\")\nplot(security(tickerid, \"60\", close), title=\"close_60_default\")\nplot(security(tickerid, \"60\", close, lookahead=barmerge.lookahead_on), title=\"close_60_on\")\nplot(security(tickerid, \"60\", close, lookahead=barmerge.lookahead_off), title=\"close_60_off\")\nplot(security(tickerid, \"D\", close), title=\"close_D_default\")\nplot(security(tickerid, \"D\", close, lookahead=barmerge.lookahead_on), title=\"close_D_on\")\nplot(security(tickerid, \"D\", close, lookahead=barmerge.lookahead_off), title=\"close_D_off\")",
+      "source_sha256": "4b60892a7e4b8ad1b88f35fa9d4c16aad13ce11cea10fc8e5f8787cab5a527c0",
+      "reference": "v5/parity/harness_security_session.AAPL.5.csv",
+      "reference_sha256": "9d5b7c92d033ef446c45e72bcb14dbc829e93bbac5fa7db1c9be86eae989bdcd",
+      "bars": 1000,
+      "status": "model",
+      "checks": {
+        "close_60_default": {
+          "referenceColumn": "h60",
+          "compared": 991,
+          "differences": 0
+        },
+        "close_60_on": {
+          "referenceColumn": "c60",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_60_off": {
+          "referenceColumn": "h60",
+          "compared": 991,
+          "differences": 0
+        },
+        "close_D_default": {
+          "referenceColumn": "d1",
+          "compared": 937,
+          "differences": 0
+        },
+        "close_D_on": {
+          "referenceColumn": "cd",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_D_off": {
+          "referenceColumn": "d1",
+          "compared": 937,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "referenceVersion": 5,
+      "script": "v4 regular-session security",
+      "code": "//@version=4\nstudy(\"Session comparison\")\nplot(security(syminfo.tickerid, \"60\", close), title=\"close_60_default\")\nplot(security(syminfo.tickerid, \"60\", close, lookahead=barmerge.lookahead_on), title=\"close_60_on\")\nplot(security(syminfo.tickerid, \"60\", close, lookahead=barmerge.lookahead_off), title=\"close_60_off\")\nplot(security(syminfo.tickerid, \"D\", close), title=\"close_D_default\")\nplot(security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on), title=\"close_D_on\")\nplot(security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_off), title=\"close_D_off\")",
+      "source_sha256": "ec7b3066716c0619d482ad62cdc4af6805a55bca6c6134865084916dcdbf8ba2",
+      "reference": "v5/parity/harness_security_session.AAPL.5.csv",
+      "reference_sha256": "9d5b7c92d033ef446c45e72bcb14dbc829e93bbac5fa7db1c9be86eae989bdcd",
+      "bars": 1000,
+      "status": "model",
+      "checks": {
+        "close_60_default": {
+          "referenceColumn": "h60",
+          "compared": 991,
+          "differences": 0
+        },
+        "close_60_on": {
+          "referenceColumn": "c60",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_60_off": {
+          "referenceColumn": "h60",
+          "compared": 991,
+          "differences": 0
+        },
+        "close_D_default": {
+          "referenceColumn": "d1",
+          "compared": 937,
+          "differences": 0
+        },
+        "close_D_on": {
+          "referenceColumn": "cd",
+          "compared": 1000,
+          "differences": 0
+        },
+        "close_D_off": {
+          "referenceColumn": "d1",
+          "compared": 937,
+          "differences": 0
+        }
+      }
+    }
+  ]
+}

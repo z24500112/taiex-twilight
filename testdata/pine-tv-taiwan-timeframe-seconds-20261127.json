@@ -1,0 +1,66 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "weeklyReference": {
+    "file": "pine-tv-taiwan-twenty-week-20261127.json",
+    "sha256": "c8ebbd890c7d7f9ed26842fbbc9dd0dbeaf4759a6070c2c59f8d5ea02cb9f04a"
+  },
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-timeframe-seconds-20261127-v5.pine",
+      "source_sha256": "d916104d6d6b2b14ee15e5095075d50b6d04a393b895782fa562a369f406c32a",
+      "editor_fnv1a": "bcbe50ea",
+      "original": "TWSE_DLY_2330, 1D (492).csv",
+      "file": "pine-tv-taiwan-timeframe-seconds-20261127-v5.csv.gz",
+      "packed_sha256": "2398e79bc010c8e9cac6849ee607f95429e2500924b1b0e647a771e54ef25b10",
+      "csv_sha256": "2739bbe509e81de22c01921d5379739208d268eb0f3e864e7ba01e385e709c68",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Input seconds",
+        "Unit code",
+        "Multiplier text",
+        "Round trip",
+        "Chart seconds",
+        "Requested seconds",
+        "Input volume"
+      ]
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-timeframe-seconds-20261127-v6.pine",
+      "source_sha256": "017b9ae0bdbaed348b3cc667517fd0138e2123a9805828aaaae9982a959ff396",
+      "editor_fnv1a": "5e5b643c",
+      "original": "TWSE_DLY_2330, 1D (491).csv",
+      "file": "pine-tv-taiwan-timeframe-seconds-20261127-v6.csv.gz",
+      "packed_sha256": "2398e79bc010c8e9cac6849ee607f95429e2500924b1b0e647a771e54ef25b10",
+      "csv_sha256": "2739bbe509e81de22c01921d5379739208d268eb0f3e864e7ba01e385e709c68",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "columns": [
+        "Input seconds",
+        "Unit code",
+        "Multiplier text",
+        "Round trip",
+        "Chart seconds",
+        "Requested seconds",
+        "Input volume"
+      ]
+    }
+  ]
+}

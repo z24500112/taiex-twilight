@@ -1,0 +1,12 @@
+//@version=4
+study("TW ETF volume 4", precision=10)
+plot(volume, title="Chart shares")
+plot(security("TWSE_DLY:00981A", "D", time), title="Day time")
+plot(security("TWSE_DLY:00981A", "D", volume), title="Day shares")
+plot(security("TWSE_DLY:00981A", "W", time), title="Week time")
+plot(security("TWSE_DLY:00981A", "W", volume), title="Week shares")
+plot(security("TWSE_DLY:00981A", "W", time[1]), title="Prior week time")
+plot(security("TWSE_DLY:00981A", "W", volume[1]), title="Prior week shares")
+plot(security("TWSE_DLY:00981A", "W", close), title="Week close")
+plot(security("TWSE_DLY:00981A", "W", time, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off), title="Closed week time")
+plot(security("TWSE_DLY:00981A", "W", volume, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off), title="Closed week shares")

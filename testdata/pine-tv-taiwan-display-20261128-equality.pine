@@ -1,0 +1,15 @@
+//@version=6
+indicator("TW v6 display equality", overlay=false, calc_bars_count=55, precision=2)
+plot(bar_index, "DS ordinal", display=display.data_window)
+plot(time, "DS time", display=display.data_window)
+plot(time_close, "DS close time", display=display.data_window)
+plot(volume, "DS volume", display=display.data_window)
+float move = close - open
+plot(move, "DS control", display=display.status_line)
+plot((display.all == display.all) ? 1 : 0, "DS eq identical")
+plot((display.pane != display.price_scale) ? 1 : 0, "DS eq distinct")
+plot((display.pane + display.status_line == display.status_line + display.pane) ? 1 : 0, "DS eq set")
+plot((display.all == display.pane + display.price_scale + display.status_line + display.data_window + display.pine_screener) ? 1 : 0, "DS eq allFive")
+plot((display.all - display.pine_screener == display.pane + display.price_scale + display.status_line + display.data_window) ? 1 : 0, "DS eq noScreen")
+plot((display.pine_screener == display.all - (display.pane + display.price_scale + display.status_line + display.data_window)) ? 1 : 0, "DS eq onlyScreen")
+plot((display.pane - display.pane == display.none) ? 1 : 0, "DS eq zero")

@@ -1,0 +1,18 @@
+//@version=6
+indicator("TW v6 fiscal operand availability", precision=12, calc_bars_count=300)
+caseNo = input.int(0, "Series", minval=0, maxval=17)
+issuer = caseNo < 12 ? "TWSE_DLY:0050" : "TWSE_DLY:2330"
+field = switch caseNo % 3
+    0 => "EARNINGS_PER_SHARE_DILUTED"
+    1 => "EARNINGS_PER_SHARE_BASIC"
+    => "REVENUE_ONE_YEAR_GROWTH"
+term = switch int(caseNo / 3)
+    0 => "FQ"
+    1 => "FH"
+    2 => "FY"
+    3 => "TTM"
+    => "FH"
+value = request.financial(issuer, field, term)
+log.info("AVAIL|" + str.tostring(caseNo) + "|" + issuer + "|" + field + "|" + term + "|" + str.tostring(time) + "|" + (na(value) ? "~" : str.tostring(value, "#.############")))
+plot(close, "Chart close")
+plot(value, "Financial series")

@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW v6 buffer local-block", precision=8, calc_bars_count=12)
+if barstate.isfirst
+    max_bars_back(close, 12)
+float out = close[2]
+log.info("HBC|local-block|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + (na(out) ? "~" : str.tostring(out,"#.########")))
+plot(out)

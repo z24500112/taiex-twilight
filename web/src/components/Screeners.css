@@ -1,0 +1,67 @@
+.horn-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 14px; }
+.horn-shortcuts small { color: var(--muted); }
+.horn-shortcuts button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.screening-result { container-type: inline-size; }
+.screening-result .task-toolbar { align-items: flex-end; }
+.screening-result .panel-header, .screening-result .pagination { flex-wrap: wrap; gap: 8px; }
+.screening-result .task-toolbar label, .screening-result .screening-export label {
+  display: grid; gap: 4px; min-width: 0; max-width: 100%;
+}
+.screening-result select { max-width: 100%; }
+.screening-table .screening-values { white-space: normal; overflow-wrap: anywhere; }
+.screening-field-label { display: none; }
+
+@container (max-width: 720px) {
+  .screening-result .screening-table, .screening-table tbody { display: block; }
+  .screening-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .screening-table tbody tr {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "stock stock action" "date price volume" "values values values";
+    gap: 10px 12px; padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .screening-result .screening-table td {
+    display: block; min-width: 0; padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere;
+  }
+  .screening-stock { grid-area: stock; }
+  .screening-stock .link-button { max-width: 100%; text-align: left; }
+  .screening-open { grid-area: action; justify-self: end; align-self: start; }
+  .screening-date { grid-area: date; }
+  .screening-price { grid-area: price; }
+  .screening-volume { grid-area: volume; }
+  .screening-values { grid-area: values; }
+  .screening-field-label { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 3px; }
+}
+@container (max-width: 410px) {
+  .screening-table tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "stock action" "date date" "price volume" "values values";
+  }
+  .screening-result .pagination { padding-inline: 0; }
+}
+
+.screening-detail {
+  width: min(720px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px);
+  padding: 0; overflow: hidden; background: var(--panel); color: inherit;
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 72px #0008;
+}
+.screening-detail[open] { display: flex; flex-direction: column; }
+.screening-detail::backdrop { background: rgb(3 8 15 / 72%); }
+.screening-detail > header, .screening-detail > footer {
+  flex: none; display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; padding: 14px clamp(12px, 3vw, 22px);
+}
+.screening-detail > header { border-bottom: 1px solid var(--line); }
+.screening-detail h2 { margin: 0 0 4px; font-size: 1.1rem; overflow-wrap: anywhere; }
+.screening-detail time, .screening-detail small { color: var(--muted); }
+.screening-detail > header button { flex: none; }
+.screening-detail-body {
+  min-height: 0; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+  padding: 12px clamp(12px, 3vw, 22px);
+}
+.screening-detail .condition-preview { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.screening-detail > footer { justify-content: flex-end; border-top: 1px solid var(--line); }
+@media (max-width: 480px) {
+  .screening-detail .condition-group { padding: 7px; }
+}

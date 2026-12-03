@@ -1,0 +1,4 @@
+//@version=6
+strategy("TW v6 strategy method", overlay=true)
+strategy.processPendingOrders()
+plot(close)

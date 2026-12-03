@@ -1,0 +1,1369 @@
+{
+  "fixture": "pine-tv-taiwan-candle-paths-20261127.json",
+  "fixture_sha256": "4d93f3cf911e52960ff3dc265b83f4f9960aaecfc2b3f1350cff06714f5bf48f",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "renderer": {
+    "src/pine-plot-geometry.ts": "35e3407196f9fc663a3f6ac30be531b841613dd3bded36ad9bbe640d83403612",
+    "pine-vela-build.ts": "6bd184e186bc4d8b42b5c2c565cabe09950e97082bf2920bfdb66d39758d57de"
+  },
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "id": "v1",
+      "version": 1,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v1.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 598,
+        "missing": 128,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v1.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                13,
+                65
+              ],
+              [
+                0,
+                967
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304ffe",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 0.6504854368932039,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#ff6d00",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 0.6509803921568628,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v2.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 598,
+        "missing": 128,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v2.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                13,
+                65
+              ],
+              [
+                0,
+                967
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304ffe",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 0.6504854368932039,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#ff6d00",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 0.6509803921568628,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v3.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2,
+            22
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 897,
+        "missing": 192,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v3.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                24,
+                62
+              ],
+              [
+                0,
+                934
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304ffe",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 0.6504854368932039,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#ff6d00",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 0.6509803921568628,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            },
+            {
+              "name": "step",
+              "color": "#673ab7",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 60,
+                "native": 0.648,
+                "site": 0.6509803921568628,
+                "matched": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v4.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2,
+            22
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 897,
+        "missing": 192,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v4.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                24,
+                62
+              ],
+              [
+                0,
+                934
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304ffe",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#ff6d00",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "step",
+              "color": "#673ab7",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 60,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v5.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2,
+            22,
+            32,
+            42,
+            52,
+            62
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 1": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 2": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 4": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2093,
+        "missing": 448,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v5.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                68,
+                59
+              ],
+              [
+                -4,
+                960
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304ffe",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#ff6d00",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "step",
+              "color": "#673ab7",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 60,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken step",
+              "color": "#00695c",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 48,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "diamonds 1",
+              "color": "#d50000",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 65,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "diamonds 2",
+              "color": "#008000",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 69,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "diamonds 4",
+              "color": "#0091ea",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 61,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v6.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            12,
+            2,
+            22,
+            32,
+            42,
+            52,
+            62
+          ]
+        }
+      ],
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 1": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 2": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "diamonds 4": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 2093,
+        "missing": 448,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-v6.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                68,
+                59
+              ],
+              [
+                -4,
+                960
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "line",
+              "color": "#304FFEFF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 40,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#FF6D00FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "step",
+              "color": "#673AB7FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 60,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken step",
+              "color": "#00695CFF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 48,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "diamonds 1",
+              "color": "#D50000FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 65,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "diamonds 2",
+              "color": "#008000FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 69,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "diamonds 4",
+              "color": "#0091EAFF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 61,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weekdays-v6",
+      "version": 6,
+      "program": "pine-tv-taiwan-plot-styles-20261127-paths-v6.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            null,
+            31,
+            21,
+            11,
+            1
+          ]
+        }
+      ],
+      "checks": {
+        "diamonds": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken step": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "broken line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 1196,
+        "missing": 256,
+        "differences": 0
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-v6.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                34,
+                85
+              ],
+              [
+                -2,
+                972
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "diamonds",
+              "color": "#D50000FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 60,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 108,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "broken step",
+              "color": "#00695CFF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 48,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "line",
+              "color": "#304FFEFF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 36,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#FF6D00FF",
+              "path": {
+                "compared": 60,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 12,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-wide-v6.png",
+          "axes": {
+            "date": [
+              [
+                "2026-11-16",
+                77
+              ],
+              [
+                "2026-11-26",
+                532
+              ]
+            ],
+            "price": [
+              [
+                34,
+                85
+              ],
+              [
+                -2,
+                972
+              ]
+            ]
+          },
+          "plots": [
+            {
+              "name": "diamonds",
+              "color": "#D50000FF",
+              "path": {
+                "compared": 32,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 32,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 60,
+                "differences": 0
+              },
+              "strokeOpacity": null
+            },
+            {
+              "name": "broken step",
+              "color": "#00695CFF",
+              "path": {
+                "compared": 32,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 24,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "line",
+              "color": "#304FFEFF",
+              "path": {
+                "compared": 32,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 20,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            },
+            {
+              "name": "broken line",
+              "color": "#FF6D00FF",
+              "path": {
+                "compared": 32,
+                "differences": 0
+              },
+              "markers": {
+                "compared": 0,
+                "differences": 0
+              },
+              "diamondInk": {
+                "compared": 0,
+                "differences": 0
+              },
+              "strokeOpacity": {
+                "samples": 4,
+                "native": 1,
+                "site": 1,
+                "matched": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "geometrySamplesMatched": true,
+  "strokeOpacityDifferences": [],
+  "passed": true
+}

@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 daily USD and TWD history", overlay = false, precision = 16, calc_bars_count = 650)
+fromTwd = request.currency_rate("TWD", "USD")
+fromUsd = request.currency_rate("USD", "TWD")
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(fromTwd, "TWD to USD")
+plot(fromUsd, "USD to TWD")
+plot(fromTwd * 1000000000000000, "Scaled TWD to USD")
+plot(fromUsd * 1000000000000, "Scaled USD to TWD")

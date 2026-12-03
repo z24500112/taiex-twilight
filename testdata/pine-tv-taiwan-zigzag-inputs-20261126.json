@@ -1,0 +1,87 @@
+{
+  "source": "TradingView Supercharts Pine Editor, Download chart data (UTC UNIX) and Download logs",
+  "captured_at": "2026-11-26",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "30",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "inputs": {
+    "Depth": 4,
+    "Minimum reversal": 0.65
+  },
+  "first": 1795141800000,
+  "last": 1795496400000,
+  "activeFirst": 1795395600000,
+  "warmup": 6,
+  "compared": 18,
+  "prior": {
+    "file": "pine-tv-taiwan-zigzag-20261125.json",
+    "sha256": "c63d65f68ca4ea663d026ab1f42254d491117feaf54f428cfc5ddbe0cd5fa94b",
+    "id": "v6-trend-30"
+  },
+  "program": {
+    "file": "pine-tv-taiwan-zigzag-20261125-v6-trend-30.pine",
+    "title": "Pine TW ZigZag trend 6 30m",
+    "sha256": "579da3f6f93a400054f9d08e7673a4739738f04d41a7149283493fc4b55444d8",
+    "editor_fingerprint": "6f6ae88e",
+    "editor_fnv32_lf": "6f6ae88e"
+  },
+  "rerun": {
+    "file": "pine-tv-taiwan-zigzag-inputs-20261126-trend-rerun-30.csv.gz",
+    "original": "TWSE_DLY_2330, 30 (6).csv",
+    "original_csv_sha256": "169266ea3f1d88ffd3de9b3135a304960f3997f1516ec01f7c3968123c36c017",
+    "csv_sha256": "5947bfae13b01b3ace1c8f296fe33ec92402dd269ad20cf1c32208b49927f134",
+    "rows": 300,
+    "first": 1791259200000,
+    "last": 1795582800000
+  },
+  "minuteAudit": {
+    "program": {
+      "file": "pine-tv-taiwan-zigzag-inputs-20261126-minute-audit.pine",
+      "sha256": "7d8bc692ae81e04e6e01dddebfed5eb9ef7581439b0bec3a578cb698cf2f6e5f",
+      "editor_fnv32_lf": "d1c96459"
+    },
+    "file": "pine-tv-taiwan-zigzag-inputs-20261126-minute-audit.csv.gz",
+    "original": "pine-logs-Pine TW ZigZag 30m source audit.csv",
+    "csv_sha256": "e44f3f262fe39c17ef81046b3c57cee492a828a97120a952ca0d407487a32ad0",
+    "messages": 719,
+    "parents": 24,
+    "minutes": 694
+  },
+  "objectLogs": {
+    "observed": {
+      "file": "pine-tv-taiwan-zigzag-inputs-20261126-objects.csv.gz",
+      "original": "pine-logs-Pine TW ZigZag 30m final objects.csv",
+      "csv_sha256": "60b902d2399abf2c24e2e64dba9f449972293e695cc191a9daab707004ce7a63",
+      "messages": 13,
+      "program": {
+        "file": "pine-tv-taiwan-zigzag-inputs-20261126-objects.pine",
+        "sha256": "3a0f096779b9199276d8f2f0992ad8812718744bad800133b826fe0ab1787c36",
+        "editor_fnv32_lf": "36ad0ee5"
+      }
+    },
+    "paired": {
+      "file": "pine-tv-taiwan-zigzag-inputs-20261126-paired-objects.csv.gz",
+      "original": "pine-logs-Pine TW ZigZag 30m inputs and objects.csv",
+      "csv_sha256": "d1e27926c512fd3a5081bc74e683b662ed2f4f6f94779e153c55aac4a3da875f",
+      "messages": 55,
+      "program": {
+        "file": "pine-tv-taiwan-zigzag-inputs-20261126-paired-objects.pine",
+        "sha256": "ac590456064ee8fabdabf2c69ee37f129bf159b765687ad014d4304497dde3db",
+        "editor_fnv32_lf": "0fbc140f"
+      },
+      "period": "30",
+      "first": 1795141800000,
+      "activeFirst": 1795395600000,
+      "last": 1795496400000,
+      "warmup": 6,
+      "bars": 24,
+      "values": 18,
+      "lines": 6,
+      "labels": 6
+    }
+  }
+}

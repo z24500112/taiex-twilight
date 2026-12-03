@@ -1,0 +1,313 @@
+[
+  {
+    "period": "2023-03-31",
+    "available_at": "2023-05-15T17:26:41+08:00",
+    "document": "202301_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "d48b1e4b1ae5597bb523f65ceee85411258d9ef0ae3991cacbefcf19355f7d8f",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 66
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 20403285,
+      "TotalNonoperatingIncomeAndExpense": -20119740,
+      "Liabilities": 2056560894
+    },
+    "equity_method_profit_thousands_twd": -18952194,
+    "equity_method_ytd_thousands_twd": -18952194,
+    "deferred_government_grants_thousands_twd": 5731591
+  },
+  {
+    "period": "2023-06-30",
+    "available_at": "2023-08-14T18:20:35+08:00",
+    "document": "202302_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "28ec7f4a6c0b0582582a73ba5d6928ed9d97a5a0c1499361099d42c537653f44",
+    "pages": {
+      "income": 8,
+      "balance": 7,
+      "deferred_government_grants": 71
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 47705244,
+      "TotalNonoperatingIncomeAndExpense": 16779849,
+      "Liabilities": 2178280798
+    },
+    "equity_method_profit_thousands_twd": 1268805,
+    "equity_method_ytd_thousands_twd": -17683389,
+    "deferred_government_grants_thousands_twd": 5280041
+  },
+  {
+    "period": "2023-09-30",
+    "available_at": "2023-11-14T18:36:17+08:00",
+    "document": "202303_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "eeaf8f323637a6e583e00fb28ba13da661c1fe5be2653d9d34065635a8f626d7",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 71
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 57217401,
+      "TotalNonoperatingIncomeAndExpense": 11067499,
+      "Liabilities": 2376251282
+    },
+    "equity_method_profit_thousands_twd": 2834836,
+    "equity_method_ytd_thousands_twd": -14848553,
+    "deferred_government_grants_thousands_twd": 5331563
+  },
+  {
+    "period": "2023-12-31",
+    "available_at": "2024-03-15T19:14:37+08:00",
+    "document": "202304_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "cf7eed2bda33a1e9c276e3d8ca2f37c7ffc2a750622ada7528ca6e4ea81980d4",
+    "pages": {
+      "income": 14,
+      "balance": 13,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 66898283,
+      "TotalNonoperatingIncomeAndExpense": 17968110,
+      "Liabilities": 2253545331
+    },
+    "equity_method_profit_thousands_twd": 1476324,
+    "equity_method_ytd_thousands_twd": -13372229,
+    "deferred_government_grants_thousands_twd": 4938896,
+    "previous_income_document": "202303_2317_AI1.pdf"
+  },
+  {
+    "period": "2024-03-31",
+    "available_at": "2024-05-15T16:53:00+08:00",
+    "document": "202401_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "ce42afe1202a1bcfb204811cb6107048765f22136c6e3c991e4daf471f9e1ee7",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 65
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 32508698,
+      "TotalNonoperatingIncomeAndExpense": -4241834,
+      "Liabilities": 2082809079
+    },
+    "equity_method_profit_thousands_twd": -10649192,
+    "equity_method_ytd_thousands_twd": -10649192,
+    "deferred_government_grants_thousands_twd": 5663964
+  },
+  {
+    "period": "2024-06-30",
+    "available_at": "2024-08-14T19:04:15+08:00",
+    "document": "202402_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "365c2d9cdf7c9708d4167fe9615c39cb72d030ed50e70bfed858e705e0992034",
+    "pages": {
+      "income": 8,
+      "balance": 7,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 48399837,
+      "TotalNonoperatingIncomeAndExpense": 3795374,
+      "Liabilities": 2245179005
+    },
+    "equity_method_profit_thousands_twd": 1371053,
+    "equity_method_ytd_thousands_twd": -9278139,
+    "deferred_government_grants_thousands_twd": 5531245,
+    "correction": {
+      "scope": "附表二為他人背書保證",
+      "source": "https://mopsov.twse.com.tw/mops/web/t56sb31_q1?step=2&colorchg=1&TYPEK=sii&kind=&CID=2317&YEAR_SEASON=202402&RID=4&DTYPE=I1&SKEY=1&firstin=1"
+    }
+  },
+  {
+    "period": "2024-09-30",
+    "available_at": "2024-11-14T17:37:44+08:00",
+    "document": "202403_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "5e65fc52ba248ff2deabbab90d06933d000d7eabaa625c46ab0aa2091983cca3",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 67653211,
+      "TotalNonoperatingIncomeAndExpense": 12881837,
+      "Liabilities": 2474515948
+    },
+    "equity_method_profit_thousands_twd": 4171463,
+    "equity_method_ytd_thousands_twd": -5106676,
+    "deferred_government_grants_thousands_twd": 5420900,
+    "correction": {
+      "scope": "附表二為他人背書保證",
+      "source": "https://mopsov.twse.com.tw/mops/web/t56sb31_q1?step=2&colorchg=1&TYPEK=sii&kind=&CID=2317&YEAR_SEASON=202403&RID=4&DTYPE=I1&SKEY=1&firstin=1"
+    }
+  },
+  {
+    "period": "2024-12-31",
+    "available_at": "2025-03-17T18:54:55+08:00",
+    "document": "202404_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+    "pages": {
+      "income": 14,
+      "balance": 13,
+      "deferred_government_grants": 71
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 63313411,
+      "TotalNonoperatingIncomeAndExpense": -1167447,
+      "Liabilities": 2542911463
+    },
+    "equity_method_profit_thousands_twd": -1533311,
+    "equity_method_ytd_thousands_twd": -6639987,
+    "deferred_government_grants_thousands_twd": 4767979,
+    "previous_income_document": "202403_2317_AI1.pdf"
+  },
+  {
+    "period": "2025-03-31",
+    "available_at": "2025-05-15T18:17:13+08:00",
+    "document": "202501_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 67
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 59120357,
+      "TotalNonoperatingIncomeAndExpense": 12620395,
+      "Liabilities": 2747385466
+    },
+    "equity_method_profit_thousands_twd": 6030200,
+    "equity_method_ytd_thousands_twd": 6030200,
+    "deferred_government_grants_thousands_twd": 4557778
+  },
+  {
+    "period": "2025-06-30",
+    "available_at": "2025-08-14T16:32:48+08:00",
+    "document": "202502_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+    "pages": {
+      "income": 8,
+      "balance": 7,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 65149410,
+      "TotalNonoperatingIncomeAndExpense": 8553193,
+      "Liabilities": 2507334694
+    },
+    "equity_method_profit_thousands_twd": 1983107,
+    "equity_method_ytd_thousands_twd": 8013307,
+    "deferred_government_grants_thousands_twd": 4035818
+  },
+  {
+    "period": "2025-09-30",
+    "available_at": "2025-11-14T15:35:05+08:00",
+    "document": "202503_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "381507eac36fdf688e8421011fb85e3bf391bca372405d61dd22e29115731ae2",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 86893252,
+      "TotalNonoperatingIncomeAndExpense": 16357056,
+      "Liabilities": 3072530184
+    },
+    "equity_method_profit_thousands_twd": 3464157,
+    "equity_method_ytd_thousands_twd": 11477464,
+    "deferred_government_grants_thousands_twd": 4012884
+  },
+  {
+    "period": "2025-12-31",
+    "available_at": "2026-03-16T18:37:49+08:00",
+    "document": "202504_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+    "pages": {
+      "income": 14,
+      "balance": 13,
+      "deferred_government_grants": 71
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 82281847,
+      "TotalNonoperatingIncomeAndExpense": -3308738,
+      "Liabilities": 3133908868
+    },
+    "equity_method_profit_thousands_twd": 3529730,
+    "equity_method_ytd_thousands_twd": 15007194,
+    "deferred_government_grants_thousands_twd": 3622354,
+    "previous_income_document": "202503_2317_AI1.pdf"
+  },
+  {
+    "period": "2026-03-31",
+    "available_at": "2026-05-15T17:36:43+08:00",
+    "document": "202601_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 65
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 74031230,
+      "TotalNonoperatingIncomeAndExpense": -1617459,
+      "Liabilities": 3241680598
+    },
+    "equity_method_profit_thousands_twd": -2543933,
+    "equity_method_ytd_thousands_twd": -2543933,
+    "deferred_government_grants_thousands_twd": 3860805
+  },
+  {
+    "period": "2026-06-30",
+    "available_at": "2026-08-14T17:47:54+08:00",
+    "document": "202602_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+    "pages": {
+      "income": 8,
+      "balance": 7,
+      "deferred_government_grants": 70
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 94866390,
+      "TotalNonoperatingIncomeAndExpense": 63358,
+      "Liabilities": 3502988890
+    },
+    "equity_method_profit_thousands_twd": 1594364,
+    "equity_method_ytd_thousands_twd": -949569,
+    "deferred_government_grants_thousands_twd": 3897020
+  },
+  {
+    "period": "2026-09-30",
+    "available_at": "2026-11-16T16:52:24+08:00",
+    "document": "202603_2317_AI1.pdf",
+    "source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document_sha256": "7024ecf1b637771fa0218cd33cdf055d1079a6f8599635ceb6d3dd44fe37be67",
+    "pages": {
+      "income": 7,
+      "balance": 6,
+      "deferred_government_grants": 68
+    },
+    "as_filed_thousands_twd": {
+      "PreTaxIncome": 118712022,
+      "TotalNonoperatingIncomeAndExpense": 3361573,
+      "Liabilities": 3991301136
+    },
+    "equity_method_profit_thousands_twd": 1043196,
+    "equity_method_ytd_thousands_twd": 93627,
+    "deferred_government_grants_thousands_twd": 3972688
+  }
+]

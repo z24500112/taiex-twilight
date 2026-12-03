@@ -1,0 +1,21 @@
+//@version=2
+study("Pine Taiwan Oscillators 2", overlay=false, precision=12)
+ready = time >= 1756656000000
+x = ready ? close : na
+flat = ready ? 50.0 : na
+sparse = ready and (dayofmonth + hour + minute) % 7 != 2 ? close : na
+hh = ready ? high : na
+ll = ready ? low : na
+plot(rsi(x, 7), title="TRS_RSI7")
+plot(rsi(sparse, 5), title="TRS_RSI_SPARSE")
+plot(rsi(flat, 4), title="TRS_RSI_FLAT")
+plot(rsi(x, 1), title="TRS_RSI1")
+plot(ema(x, 7), title="TRS_EMA7")
+plot(ema(sparse, 5), title="TRS_EMA_SPARSE")
+plot(rma(x, 7), title="TRS_RMA7")
+plot(rma(sparse, 5), title="TRS_RMA_SPARSE")
+plot(atr(1), title="TRS_ATR1")
+plot(atr(7), title="TRS_ATR7")
+plot(stoch(x, hh, ll, 7), title="TRS_STOCH7")
+plot(stoch(sparse, sparse + 3.0, sparse - 2.0, 5), title="TRS_STOCH_SPARSE")
+plot(stoch(flat, flat, flat, 4), title="TRS_STOCH_FLAT")

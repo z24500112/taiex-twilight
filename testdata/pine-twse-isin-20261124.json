@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-24",
+  "sources": {
+    "twse": {
+      "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+      "sha256": "42ebde95b4588d0ab74ef20db48bab6b9cc0dcd85c5181db33b1f9bf016a57bc",
+      "bytes": 10424585,
+      "complete": true
+    },
+    "tpex": {
+      "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4",
+      "sha256": "6dd7430877b0d4e06150e3441cd0141165f99fa81088f51a49c8bb5245736b0e",
+      "bytes": 3336165,
+      "complete": false
+    }
+  },
+  "instruments": {
+    "2330": {
+      "symbol": "2330",
+      "name": "台積電",
+      "market": "twse",
+      "isin": "TW0002330008",
+      "date": "1994-09-05",
+      "industry": "半導體業",
+      "cfi": "ESVUFR"
+    },
+    "5904": {
+      "symbol": "5904",
+      "name": "寶雅*",
+      "market": "tpex",
+      "isin": "TW0005904007",
+      "date": "2002-09-06",
+      "industry": "居家生活",
+      "cfi": "ESVUFR"
+    },
+    "6488": {
+      "symbol": "6488",
+      "name": "環球晶",
+      "market": "tpex",
+      "isin": "TW0006488000",
+      "date": "2015-09-25",
+      "industry": "半導體業",
+      "cfi": "ESVUFR"
+    },
+    "0050": {
+      "symbol": "0050",
+      "name": "元大台灣50",
+      "market": "twse",
+      "isin": "TW0000050004",
+      "date": "2003-06-30",
+      "industry": "",
+      "cfi": "CEOGEU"
+    },
+    "00662": {
+      "symbol": "00662",
+      "name": "富邦NASDAQ",
+      "market": "twse",
+      "isin": "TW0000066208",
+      "date": "2016-06-24",
+      "industry": "",
+      "cfi": "CEOGEU"
+    },
+    "00981A": {
+      "symbol": "00981A",
+      "name": "主動統一台股增長",
+      "market": "twse",
+      "isin": "TW00000981A2",
+      "date": "2025-05-27",
+      "industry": "",
+      "cfi": "CEOIEU"
+    },
+    "00791B": {
+      "symbol": "00791B",
+      "name": "復華信用債1-5",
+      "market": "tpex",
+      "isin": "TW00000791B3",
+      "date": "2019-03-20",
+      "industry": "",
+      "cfi": "CEOIBU"
+    }
+  }
+}

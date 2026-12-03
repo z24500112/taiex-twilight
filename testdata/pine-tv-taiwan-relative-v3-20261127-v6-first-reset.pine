@@ -1,0 +1,15 @@
+//@version=6
+import TradingView/RelativeValue/3 as rv
+indicator("TW RelativeValue 3 v6", precision=12, calc_bars_count=64)
+weekly = timeframe.change("1W")
+anchor = bar_index % 5 == 0
+src = bar_index % 11 == 2 ? float(na) : close
+plot(time_close, "RV3 CloseTime")
+plot(bar_index, "RV3 Index")
+plot(volume, "RV3 InputVolume")
+plot(rv.calcCumulativeSeries(volume, anchor), "RV3 Sum")
+plot(rv.calcCumulativeSeries(src, weekly, true), "RV3 MissingSum")
+plot(rv.averageAtTime(volume, 3, anchor), "RV3 AnchorSum")
+plot(rv.averageAtTime(src, 2, anchor, false), "RV3 AnchorPoint")
+plot(rv.averageAtTime(volume, 3, "1W"), "RV3 WeeklySum")
+plot(rv.averageAtTime(src, 4, "1D", false), "RV3 DailyPoint")

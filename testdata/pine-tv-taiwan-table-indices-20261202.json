@@ -1,0 +1,80 @@
+{
+  "version": 6,
+  "observations": {
+    "file": "pine-tv-taiwan-table-indices-20261202-observations.json.gz",
+    "sha256": "23a754d34701ffb30a2825d7305c692889106746846500480220f43e28ca86d8"
+  },
+  "logs": {
+    "file": "pine-tv-taiwan-table-indices-20261202-logs.json.gz",
+    "sha256": "83d1f6d7e0f578ffb7eefc763b988f335508d5d88306e19dfd8b5775303d8d51"
+  },
+  "csvByCase": {
+    "control-base": "5371e900f236999d92f37cb7c080a40f19a610952a5b5de1e25cf4fe5f20906e",
+    "missing-col-text": "7034279a8d6455fec151132c4ee0a82ec142f16a496db38c3eb30a20cdf6562d",
+    "missing-col-bg": "c930b80f4b5a8465bfd4016d5f8f2ad52111f7954c8cefe7de44b0f383e7c1bb",
+    "missing-row-text": "998aefb5a3b8a2f91ed5e9211cf218407956248392f4ee73786774c134bb5a20",
+    "missing-row-bg": "5b781569ab7d2c2ec4065def9f0c6616418cdf4a9203c2025159d7f07c587dfd",
+    "missing-row-height": "aa037c14ef5b902d6438fb9b681c4ba473bb16db3e3043172f8c6c7a327c7f39",
+    "missing-col-height": "7bda40cf1886a43f3de919c60faf41441f49e9a23b0d9e76bd39cc792a2dba96",
+    "missing-col-width": "8a64fc9b3e6b8d89ec26e6736fc9cb2e75713d57ccbaafb03816c16df80de8ad",
+    "missing-col-color": "6f081b09966ff3d3a50aa03a767451dcd7e26531e850d9196e5dbb0514659a4f",
+    "missing-col-font": "9d43dc651ae45a6d0ce65eab36c0f576b367d62e7526b9b273aaa1484e9b7526",
+    "missing-col-format": "aedcc7ea71f2332767211326288af4ec4b67231c495812db7ad1ea0a68725125",
+    "missing-col-horizontal": "e6244826bf37f7ed5031936efc6c1b3f412a03f70322927feae2fce8d51f936a",
+    "missing-col-vertical": "b8e0eb91938b58c1c28c502059b60ff3c9d7ec33eb05cf4ece4ff805f3746bb5",
+    "missing-col-size": "30b4f3db244821a8409a68b18cff3ba5f00b10fb76dad2d9378d347cc0430770",
+    "missing-col-tooltip": "54bd8c8ba0f0d5cf2cc7f7b37d8d6de9550dd88f10cbd0483e20deb6245ecc7e",
+    "missing-row-width": "94a2267cb55dfe7fd849da8b51678f2ac4dbb8b41183b41610f96207567989f2",
+    "missing-row-color": "64a7e9acb147014d4fcfc842c463e394d44eebba9243512cf47ee1d4879feb4f",
+    "missing-row-font": "29ea0428c61179aaf0f7f64269f4468171784d46776fe12fb5d0426737372f0e",
+    "missing-row-format": "106b6cf2a516383603b715e5d6fe9fdad5ce5babeb69db08217f4545903f2696",
+    "missing-row-horizontal": "90333ee2b09cd9afe7b43c0580d59221b86ff26b90ec9febef89d3fa7493d864",
+    "missing-row-vertical": "8f02d74d326085a0ef531fb92f2d7a856b0580fe5866e6a70620eb6ae4ca6fa0",
+    "missing-row-size": "ce4a4ae6e70324fbd809df6cf426d83feb78b42ca24efd65f8708a39ef31031b",
+    "missing-row-tooltip": "30fc1bbc0cd91e9779a2bf4b453af434059741804e0580dbc7cd800860ac63e3",
+    "origin-bg": "265173dac2ec27a09ba74865bebff689b9ab15957a4819e3fb5d82762cf651a1",
+    "skip-bg": "7af42a3155ca2aaab80f9d29a529a8593ba2f2fcfea11aa1bf65e0b4a091fe7b",
+    "inside-text": "e5bd4fd5d748e97d220ba067f340bf68adf13b6f8104c085e8c9741f7e346a57",
+    "inside-bg": "297da8eb1666139e05bc061653abc4a92261859c37ee5cc7d706cd3d414b430d",
+    "inside-height": "c79071b49a2e1f572b52ef567a60dcaf37fe8cc6099cd1fe1e804d673053f072",
+    "inside-width": "3aecaa8a3b9b1884ca60b1b6231bca4592c14a84fea4cb443f5c33b1dcc3373b",
+    "inside-color": "0a29b891eeb57ab29d7cb86f8a3826d43731662d62241074fe4487fa5217d6e2",
+    "inside-font": "825c80b4a9cfb806d06e6704c9a0263ee680998919d224035cbae4280338d034",
+    "inside-format": "d5b835009df6df48a79822b09645765dd56474da7b11ce5fca2f223bc97411f7",
+    "inside-horizontal": "bca45af2a9eba63981703162b8db459e71b62173c78ef11d1b2ba1efc348d599",
+    "inside-vertical": "40fcc50071d5e6fbb87897c0bbdf9104021a2d8495d5a12a3b810e501103cf97",
+    "inside-size": "5ce0688b91e9b3dca942447afb8cfd359c80255ba43ccb4ecae49c0fe6c83500",
+    "inside-tooltip": "cdf9a0c585816656d69fa278aca36337e4761c600181b45e5774cc15d63a93b1"
+  },
+  "images": [
+    {
+      "id": "missing-col-bg",
+      "file": "pine-tv-taiwan-table-indices-20261202-missing-col-bg.png",
+      "sha256": "8a4bd6e0e7047082a5723f22e14c301d61ef214ed80ff905c597a48abd95d7f3"
+    },
+    {
+      "id": "missing-row-bg",
+      "file": "pine-tv-taiwan-table-indices-20261202-missing-row-bg.png",
+      "sha256": "e364947c90163473471cff685c087a30df3420126aae8d7500a8c27b94d69917"
+    },
+    {
+      "id": "origin-bg",
+      "file": "pine-tv-taiwan-table-indices-20261202-origin-bg.png",
+      "sha256": "d471d9e10cc67da47156ed18766ed21442fb3e2eb675f612947a20edf0841281"
+    },
+    {
+      "id": "skip-bg",
+      "file": "pine-tv-taiwan-table-indices-20261202-skip-bg.png",
+      "sha256": "e4657ac178d0fb2ffacb160a3dbffbbf08bb662010a37dab39f84a185bbd88e4"
+    },
+    {
+      "id": "inside-bg",
+      "file": "pine-tv-taiwan-table-indices-20261202-inside-bg.png",
+      "sha256": "becc4e0c7d2c7d1bab6314f1b273018e5c42aa9d92ed3913a93bc2396aa25150"
+    }
+  ],
+  "marketReference": {
+    "file": "pine-tv-taiwan-table-cells-20261202.json",
+    "sha256": "a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1"
+  }
+}

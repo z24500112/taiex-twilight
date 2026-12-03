@@ -1,0 +1,22 @@
+//@version=3
+study("Taiwan String Bindings v3", overlay=true)
+a = "USD"
+b = 'USD'
+c = input("USD", title="Currency text")
+d = close > 0 ? a : b
+f(x) => x
+plot((a == b) ? close : -close, "CB3_0")
+plot((a == currency.USD) ? close : -close, "CB3_1")
+plot((b == currency.USD) ? close : -close, "CB3_2")
+plot((c == a) ? close : -close, "CB3_3")
+plot((c == b) ? close : -close, "CB3_4")
+plot((d == a) ? close : -close, "CB3_5")
+plot((d == b) ? close : -close, "CB3_6")
+plot((f(a) == b) ? close : -close, "CB3_7")
+plot((f(a) == a) ? close : -close, "CB3_8")
+plot((f(currency.USD) == a) ? close : -close, "CB3_9")
+plot(((a + "") == b) ? close : -close, "CB3_10")
+plot(((a + "") == a) ? close : -close, "CB3_11")
+plot(((a + b) == 'USDUSD') ? close : -close, "CB3_12")
+plot(((a + b) == "USDUSD") ? close : -close, "CB3_13")
+plot(volume, "CB3_volume")

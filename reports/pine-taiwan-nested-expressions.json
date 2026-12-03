@@ -1,0 +1,1918 @@
+{
+  "fixture": "pine-tv-taiwan-nested-expressions-20261125.json",
+  "method": "nested-request-expression-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "d65075b7902cd5d879e5218d3d3faa47fb10b8d43108ea8fa8987a70799431a1",
+    "tape": "babf1c28b4f9c7032bfa699ee0182709d6adb076c999ff379ef638d02739a035",
+    "bound": "7b4d47c3ea4d98afe3ce72eed0c57b7dd8c9351f597c26f52b13fe84f8f17b3c",
+    "site": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6",
+    "daily": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "higher": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "cases": [
+    {
+      "id": "v1-auto",
+      "version": 1,
+      "mode": "auto",
+      "source_sha256": "9ed7f617942d4adbbf07823eca7c9a2f85aa626ff615399d258ef7efac34102e",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v2-auto",
+      "version": 2,
+      "mode": "auto",
+      "source_sha256": "60dcbc01ce0e48ab5591a14c3a15b038efec1ba7c2a8f71cac73ae60948f0287",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v3-auto",
+      "version": 3,
+      "mode": "auto",
+      "source_sha256": "45ec4d64893cea23fdf8cd3730cbf18a569215ceec8546fd0c3f634815ba4d02",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-auto",
+      "version": 4,
+      "mode": "auto",
+      "source_sha256": "7f7b7958ac788447b44402e51ac2d5ed65052ddaa1f7ce9815f08e301a53c932",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1W"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-auto",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "59fa59b73875b2a38896dc26f8aa94a8d4b4f692ba48afe771c50f6271048f69",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v5-dynamic",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "27d5ecea978c38d882a5ec27e736955d902ffbfbbc0d9398fdf6ab9d23a1f10e",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-auto",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "aa5b3f94fd25b95656b02ca0a3b6625bdd934d7b8001b2ce1e444420164f996c",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v6-static",
+      "version": 6,
+      "mode": "static",
+      "source_sha256": "0ff116545762f23431fad2059676d4f441d0b6927160f01b107dafde3808b2d2",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "W"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bound-v1",
+      "version": 1,
+      "mode": "auto",
+      "source_sha256": "12f5d864cc31cd401978bc7d21dededcd3f305fced7b7dd0c45d787cdd122bf1",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bound-v2",
+      "version": 2,
+      "mode": "auto",
+      "source_sha256": "4e30ae947749f8f0040371c6440ccb3aff81b2c8ad223ea1078a6b381a518285",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bound-v3",
+      "version": 3,
+      "mode": "auto",
+      "source_sha256": "3ed33db31ae02ea841c6b452fa8da26fae6f400bcb7dc12ee58f66a20750ebd8",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bound-v4",
+      "version": 4,
+      "mode": "auto",
+      "source_sha256": "3a4f07beaef9c0eb06ce02eacd02760bc02d92e813ec263046a2ffea6bf86b15",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "1M"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bound-v6-static",
+      "version": 6,
+      "mode": "static",
+      "source_sha256": "6d6c1a91ebc8226ac72a6b9563d4b66a5884ba86779f693d1d962218150875ee",
+      "rows": 12,
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "symbol",
+          "TPEX:6488"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ],
+        [
+          "bars",
+          "TPEX:6488",
+          "M"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "checks": {
+        "HX": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "BA": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MC": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "MO": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NI": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NB": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "ND": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NP": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NF": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NU": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NW": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        },
+        "NE": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791853200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 144,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "summary": {
+    "compared": 1872,
+    "missing": 0,
+    "differences": 0,
+    "cases": 13,
+    "rows": 156,
+    "inputs": {
+      "TWSE_DLY:2330/1D": 180,
+      "TPEX:6488/1M": 59,
+      "TWSE_DLY:2330/1W": 259,
+      "TWSE_DLY:2330/1M": 59
+    }
+  },
+  "passed": true
+}

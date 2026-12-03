@@ -1,0 +1,367 @@
+{
+  "fixture": "pine-tv-taiwan-timeframe-seconds-20261127.json",
+  "fixture_sha256": "058f8e647bc265a510d22eb7a32a17af7b298df636f93612b4ee5818117712f3",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "version": 5,
+      "source_sha256": "d916104d6d6b2b14ee15e5095075d50b6d04a393b895782fa562a369f406c32a",
+      "csv_sha256": "2739bbe509e81de22c01921d5379739208d268eb0f3e864e7ba01e385e709c68",
+      "first": 1784682000000,
+      "last": 1795654800000,
+      "bars": 87,
+      "weeklyBars": 19,
+      "independentlyExportedClosedWeeks": 18,
+      "distinctSeconds": 69,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            60,
+            0,
+            1,
+            60,
+            86400,
+            604800,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Input seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Unit code": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Multiplier text": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Round trip": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 37,
+            "firstValid": 1789088400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 609,
+          "missing": 37,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Input seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Unit code": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Multiplier text": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Round trip": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 37,
+            "firstValid": 1789088400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 609,
+          "missing": 37,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "017b9ae0bdbaed348b3cc667517fd0138e2123a9805828aaaae9982a959ff396",
+      "csv_sha256": "2739bbe509e81de22c01921d5379739208d268eb0f3e864e7ba01e385e709c68",
+      "first": 1784682000000,
+      "last": 1795654800000,
+      "bars": 87,
+      "weeklyBars": 19,
+      "independentlyExportedClosedWeeks": 18,
+      "distinctSeconds": 69,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            60,
+            0,
+            1,
+            60,
+            86400,
+            604800,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Input seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Unit code": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Multiplier text": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Round trip": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 37,
+            "firstValid": 1789088400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 609,
+          "missing": 37,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Input seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Unit code": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Multiplier text": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Round trip": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested seconds": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 37,
+            "firstValid": 1789088400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 609,
+          "missing": 37,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

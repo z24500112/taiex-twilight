@@ -1,0 +1,640 @@
+{
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "fixture": "pine-tv-taiwan-legacy-type-checks-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "native": "52a75eaf98f5a18d26799ec6e3e3cdfb45f1b17bab73c3309f009f205076758f",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847"
+  },
+  "cases": [
+    {
+      "id": "v4-fixed",
+      "version": 4,
+      "source_sha256": "3e2698cebeff3d327234c6e92049d1e021c674f01ca41582c817a07985c06186",
+      "csv_sha256": "d1e885768db698622ba4322ee1fa8d273239ec5e8ec2fe86badf724f8b09c334",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quotes": {
+        "time": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "open": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "high": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "low": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "close": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "plots": {
+        "LT_value": {
+          "compared": 14,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "LT_prev": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_fixed": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_cast": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 56,
+        "missing": 19,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v3-fixed",
+      "version": 3,
+      "source_sha256": "856d46930ef3dc5deb3f0d505f51d65152170479dbe13630e9ddcf7cd60b5fd7",
+      "csv_sha256": "6469823ae4c550996ea2faa48be1b04873d2baa52dc2ba8995d76b1e623df85c",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quotes": {
+        "time": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "open": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "high": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "low": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "close": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "plots": {
+        "LT_value": {
+          "compared": 14,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "LT_prev": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_fixed": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        }
+      },
+      "totals": {
+        "compared": 42,
+        "missing": 19,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v4-numeric-shadow",
+      "version": 4,
+      "source_sha256": "5ab0f6db85b2e45dc16fedea02514af8989ab72700874e062922afabe27c57c5",
+      "csv_sha256": "ae049e768f06b348f8cb277ed950ae26ffcd8108c476b85a4c05e2789aded18f",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quotes": {
+        "time": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "open": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "high": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "low": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "close": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "plots": {
+        "LT_shadow": {
+          "compared": 14,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        }
+      },
+      "totals": {
+        "compared": 14,
+        "missing": 1,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v1-direct",
+      "version": 1,
+      "source_sha256": "3d999b7515c005ddc10044facfe674bff785b7eec9083610d50ccd42aca19ab5",
+      "csv_sha256": "d7134eac5dcc5d6d69684f2fc61871320ba4510a0d8237a769bd016187546a1e",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quotes": {
+        "time": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "open": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "high": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "low": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "close": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "plots": {
+        "LT_value": {
+          "compared": 14,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "LT_prev": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_fixed": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_bool": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 56,
+        "missing": 19,
+        "differences": 0
+      }
+    },
+    {
+      "id": "v2-direct",
+      "version": 2,
+      "source_sha256": "37c897c2152ff8a29a529d748b6c8ed1a3e2bfcc8e326dee912cf0c94bb15eae",
+      "csv_sha256": "d7134eac5dcc5d6d69684f2fc61871320ba4510a0d8237a769bd016187546a1e",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quotes": {
+        "time": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "open": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "high": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "low": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "close": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "plots": {
+        "LT_value": {
+          "compared": 14,
+          "missing": 1,
+          "differences": 0,
+          "firstValid": 1793754000000
+        },
+        "LT_prev": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_fixed": {
+          "compared": 14,
+          "missing": 9,
+          "differences": 0,
+          "firstValid": 1794272400000
+        },
+        "LT_bool": {
+          "compared": 14,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 56,
+        "missing": 19,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-values",
+      "version": 1,
+      "source_sha256": "501b4732fd6c547e48a2712b6f36704350c1824d659eac783ad8e1aa6ed17b48",
+      "status": "diagnostic",
+      "phase": "compile",
+      "expected": {
+        "id": "v1-values",
+        "phase": "compile",
+        "line": 1,
+        "column": 1,
+        "message": "Error: Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+      },
+      "actual": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v1-negative-literal",
+      "version": 1,
+      "source_sha256": "0731e24afa68176909ea565be8383bb9401527a0077b4afae8ce1a4cbef6c5dd",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "expected": {
+        "id": "v1-negative-literal",
+        "phase": "runtime",
+        "code": "RE10001",
+        "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+      },
+      "actual": [
+        {
+          "line": 3,
+          "column": 6,
+          "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v2-values",
+      "version": 2,
+      "source_sha256": "75731a33a3230c1b70c0c2c142aaa5c90e80e35823b3cfdf81f9a013503fbd98",
+      "status": "diagnostic",
+      "phase": "compile",
+      "expected": {
+        "id": "v2-values",
+        "phase": "compile",
+        "line": 13,
+        "column": 1,
+        "message": "Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+      },
+      "actual": [
+        {
+          "line": 13,
+          "column": 1,
+          "message": "Cannot call `valuewhen` with arguments (series__bool, series, series); available overloads: valuewhen(series, series, integer) => series;"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v2-negative-literal",
+      "version": 2,
+      "source_sha256": "26ed7f61a0351ea8ae2b22fda48b3551317c5f4d869dc4d90d501a61c2c928ce",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "expected": {
+        "id": "v2-negative-literal",
+        "phase": "runtime",
+        "code": "RE10001",
+        "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+      },
+      "actual": [
+        {
+          "line": 3,
+          "column": 6,
+          "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v3-values",
+      "version": 3,
+      "source_sha256": "5cd9cf0ab5d1f94bf5655cf571d986f54275da9edfc0e3dfc01eb09cdd40cc0a",
+      "status": "diagnostic",
+      "phase": "compile",
+      "expected": {
+        "id": "v3-values",
+        "phase": "compile",
+        "line": 13,
+        "column": 1,
+        "message": "Cannot call `valuewhen` with arguments (series[bool], series, series); available overloads: valuewhen(series[bool], series, integer) => series;"
+      },
+      "actual": [
+        {
+          "line": 13,
+          "column": 1,
+          "message": "Cannot call `valuewhen` with arguments (series[bool], series, series); available overloads: valuewhen(series[bool], series, integer) => series;"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v3-negative-literal",
+      "version": 3,
+      "source_sha256": "deaef61822be08dfa73fffe624666b6bdb1b154e7d62e7da49e2b9423742e385",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "expected": {
+        "id": "v3-negative-literal",
+        "phase": "runtime",
+        "code": "RE10001",
+        "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+      },
+      "actual": [
+        {
+          "line": 3,
+          "column": 6,
+          "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v4-values",
+      "version": 4,
+      "source_sha256": "8380e2c47029d03dc96ebcc57f0e9c1da83d875640f3b68e6f5591e3356426ba",
+      "status": "diagnostic",
+      "phase": "compile",
+      "expected": {
+        "id": "v4-values",
+        "phase": "compile",
+        "line": 13,
+        "column": 1,
+        "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer;"
+      },
+      "actual": [
+        {
+          "line": 13,
+          "column": 1,
+          "message": "Cannot call 'valuewhen' with 'occurrence'=series[integer]. The argument should be of type: integer;"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v4-negative-literal",
+      "version": 4,
+      "source_sha256": "07c080846a7c695d2f96702e711eb1093c8e9059c0eefdaba546f6d9d61f01ea",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "expected": {
+        "id": "v4-negative-literal",
+        "phase": "runtime",
+        "code": "RE10001",
+        "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+      },
+      "actual": [
+        {
+          "line": 3,
+          "column": 6,
+          "message": "Error on bar 0: Invalid value of the 'occurrence' argument (-1) in the 'valuewhen' function. It must be >= 0."
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "v4-shadow",
+      "version": 4,
+      "source_sha256": "1a3925e4eefb802600c67064562795f82a0d3dd0e18f506b38170c75887b376b",
+      "status": "diagnostic",
+      "phase": "compile",
+      "expected": {
+        "id": "v4-shadow",
+        "phase": "compile",
+        "line": 8,
+        "column": 1,
+        "message": "Cannot call 'valuewhen' with 'source'=series[bool]. The argument should be of type: series[float]"
+      },
+      "actual": [
+        {
+          "line": 8,
+          "column": 1,
+          "message": "Cannot call 'valuewhen' with 'source'=series[bool]. The argument should be of type: series[float]"
+        }
+      ],
+      "matched": true
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "v1-named",
+      "native_status": "compiling",
+      "message": "Pine Editor did not return a chart output or diagnostic during the browser observation.",
+      "source_sha256": "3cfb7e7b3fa296f1a29e683c19a7bcbe061417d7c11d9feaf9de46ad01c89ee4",
+      "status": "pending"
+    },
+    {
+      "id": "v2-named",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error",
+      "source_sha256": "579004ac01593600c37290b178e3ff054b3918964d983ec3d23af0dbfea8b0c9",
+      "status": "pending"
+    },
+    {
+      "id": "v2-fixed",
+      "file": "pine-tv-taiwan-legacy-type-checks-20261126-v2-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LT_value",
+        "LT_prev",
+        "LT_fixed",
+        "LT_bool"
+      ],
+      "version": 2,
+      "csv_sha256": "9debd2d87f8fb6629373fc7c03a5b5a6d1f4583a5c1e6380f5a2b959447f496a",
+      "packed_sha256": "137135040b529dc89ae800f407c6e39db7e76c3e88cc9f832d12e2df0c18a2e8",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error",
+      "source_sha256": "cbe400b670df6c686ba7c01d2aec6f015b99554f728ee3d6495a68e101f29926",
+      "status": "pending"
+    },
+    {
+      "id": "v1-fixed",
+      "file": "pine-tv-taiwan-legacy-type-checks-20261126-v1-fixed.csv.gz",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "names": [
+        "LT_value",
+        "LT_prev",
+        "LT_fixed",
+        "LT_bool"
+      ],
+      "version": 1,
+      "csv_sha256": "c402e9d7b87f37f53e8a8b81a8691eb2f20ccb149070641bdfa81f6750e65043",
+      "packed_sha256": "860faed782d3898dcda29f3678b16e548a6e90531987eeee91f0d707f31a7a97",
+      "native_status": "runtime-dialog",
+      "message": "Internal server pine compilation error",
+      "source_sha256": "27281da2803bdf56a0a102f1cfbf631a3753357968e97cdf9bd2576c9a2887a1",
+      "status": "pending"
+    }
+  ],
+  "summary": {
+    "bars": 14,
+    "samples": 5,
+    "plots": {
+      "compared": 224,
+      "missing": 77,
+      "differences": 0
+    },
+    "matched": 9,
+    "diagnostics": 9,
+    "pending": 4
+  },
+  "observedPassed": true,
+  "baseline": {
+    "sha256": "4b79ecee65a7f7f6db3ab878d39f62356b0a39aefb4b0443220b767fe511d9b7",
+    "runtime_sha256": "0efe2a25bba988c2a620151c14acf699745b5faeaf58a7103dc70a302d9a4722",
+    "summary": {
+      "bars": 14,
+      "samples": 5,
+      "plots": {
+        "compared": 224,
+        "missing": 77,
+        "differences": 0
+      },
+      "matched": 0,
+      "diagnostics": 9,
+      "pending": 4
+    }
+  }
+}

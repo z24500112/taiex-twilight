@@ -1,0 +1,36 @@
+//@version=5
+indicator("Pine Taiwan Series Cross 5")
+snapshot() =>
+    i = ta.cum(time >= 1748307600000 ? 1 : 0) - 1
+    x = i < 0 or i % 7 == 1 or i % 7 == 2 ? na : close
+    y = i < 0 or i % 5 == 1 or i % 5 == 3 ? na : open
+    ties = i < 0 ? na : (i % 9 < 3 ? 3.0 : (i % 9 < 6 ? 1.0 : 2.0))
+    [time, time_close, open, high, low, close, volume, i, ta.linreg(x, 5, 0), ta.correlation(x, y, 5), ta.highestbars(x, 5), ta.percentrank(x, 5), ta.median(x, 5)]
+[s_time, s_end, s_open, s_high, s_low, s_close, s_qvol, s_i, s_lin, s_corr, s_bar, s_rank, s_median] = request.security("TWSE_DLY:00981A", "1W", snapshot(), gaps=barmerge.gaps_off)
+[g_time, g_end, g_open, g_high, g_low, g_close, g_qvol, g_i, g_lin, g_corr, g_bar, g_rank, g_median] = request.security("TWSE_DLY:00981A", "1W", snapshot(), gaps=barmerge.gaps_on)
+plot(s_time, "TWC_s_time")
+plot(s_end, "TWC_s_end")
+plot(s_open, "TWC_s_open")
+plot(s_high, "TWC_s_high")
+plot(s_low, "TWC_s_low")
+plot(s_close, "TWC_s_close")
+plot(s_qvol, "TWC_s_qvol")
+plot(s_i, "TWC_s_i")
+plot(s_lin, "TWC_s_lin")
+plot(s_corr, "TWC_s_corr")
+plot(s_bar, "TWC_s_bar")
+plot(s_rank, "TWC_s_rank")
+plot(s_median, "TWC_s_median")
+plot(g_time, "TWC_g_time")
+plot(g_end, "TWC_g_end")
+plot(g_open, "TWC_g_open")
+plot(g_high, "TWC_g_high")
+plot(g_low, "TWC_g_low")
+plot(g_close, "TWC_g_close")
+plot(g_qvol, "TWC_g_qvol")
+plot(g_i, "TWC_g_i")
+plot(g_lin, "TWC_g_lin")
+plot(g_corr, "TWC_g_corr")
+plot(g_bar, "TWC_g_bar")
+plot(g_rank, "TWC_g_rank")
+plot(g_median, "TWC_g_median")

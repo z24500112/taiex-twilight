@@ -1,0 +1,36 @@
+//@version=5
+indicator("Taiwan Week Month Intrabars 5", dynamic_requests=true, calc_bars_count=24)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+first = timestamp("Asia/Taipei", 2026, 11, 9, 0, 0)
+last = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+active = time < last and time_close >= first
+emit(symbol, frame) =>
+    raw = ticker.new("TWSE", symbol, session.regular, adjustment.none)
+    [t, e, o, h, l, c, v] = request.security_lower_tf(raw, frame, [time, time_close, open, high, low, close, volume], calc_bars_count=8200)
+    if active
+        string key = n(time) + "~" + symbol + "~" + frame
+        string rows = ""
+        int selected = 0
+        int batch = 0
+        int size = array.size(t)
+        if size > 0
+            for k = 0 to size - 1
+                if t.get(k) >= first and t.get(k) < last
+                    rows += (batch == 0 ? "" : ";") + quote(t.get(k), e.get(k), o.get(k), h.get(k), l.get(k), c.get(k), v.get(k))
+                    selected += 1
+                    batch += 1
+                    if batch == 30
+                        log.info("TWPC~" + key + "~" + n(selected - batch) + "~" + rows)
+                        rows := ""
+                        batch := 0
+        if batch > 0
+            log.info("TWPC~" + key + "~" + n(selected - batch) + "~" + rows)
+        log.info("TWPG~" + key + "~" + n(selected))
+if active
+    log.info("TWPD~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + quote(time, time_close, open, high, low, close, volume) + "~" + (barstate.isconfirmed ? "closed" : "forming"))
+var frames = array.from("1", "5", "10", "15", "30", "60")
+for frame in frames
+    emit("2330", frame)
+emit("3321", "60")
+plot(close, "Reference close", display=display.none)

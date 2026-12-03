@@ -1,0 +1,4 @@
+//@version=5
+indicator("Pine TW conditional intrabar array v5")
+result = request.security_lower_tf("", "5", close >= open ? array.from(close) : array.from(open))
+plot(array.size(result))

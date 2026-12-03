@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW ETF Month Limit 63", overlay=true, precision=12, calc_bars_count=63)
+gross = request.dividends("TWSE_DLY:0050", dividends.gross, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+net = request.dividends("TWSE_DLY:0050", dividends.net, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+plot(gross, "ML63_gross")
+plot(net, "ML63_net")
+plot(bar_index, "ML63_index")
+plot(barstate.isfirst ? 1 : 0, "ML63_first")
+plot(time[1], "ML63_previous")
+plot(time_close, "ML63_close")
+plot(volume, "ML63_volume")

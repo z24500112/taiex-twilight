@@ -1,0 +1,1003 @@
+{
+  "date": "2026-11-18",
+  "scope": "14 個主選單實際頁面＋個股工作台；子分頁、折疊說明、條件狀態與登入／帳號流程由程式碼補查。",
+  "method": "共用元件與相同用途文字合併為一組。未執行任何網站文案刪除或部署。未逐筆列出資料表值、短暫載入狀態、欄位名稱、行情數字、表單驗證錯誤及每筆工作訊息。",
+  "items": [
+    {
+      "id": "A01",
+      "page": "指數／期貨、個股研究 > 分時",
+      "title": "紅框：分時補齊狀態整塊",
+      "category": "A",
+      "display": "有補齊紀錄時；非日線",
+      "texts": [
+        "待核對 【變動資料】 分鐘。即時行情恢復後會持續收集；缺段另以正式資料補抓，完成後自動更新圖表。",
+        "缺段等待盤後正式資料補齊",
+        "查看【段數】段資料狀態",
+        "同一區塊的其他標題：空白時段已核對：無成交／分時缺段已補齊／分時補抓已暫停／分時缺段補抓中／來源仍缺資料，等待後續核對／分時缺段等待重試／分時缺段已排入補抓。"
+      ],
+      "sources": [
+        "web/src/components/RecoveryNotice.tsx:6",
+        "web/src/recovery.ts:8",
+        "web/src/components/MarketData.tsx:38"
+      ]
+    },
+    {
+      "id": "A02",
+      "page": "即時看盤、熱力圖",
+      "title": "收集服務與請求額度資訊列",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "盤中快照每 10 秒收集；分鐘 K 為採樣資料",
+        "台北日期【日期】 · 當日報價【檔數】檔；來源最後回應【時間】；請求額度【使用量】／【額度】次／時。"
+      ],
+      "sources": [
+        "web/src/components/Realtime.tsx:13"
+      ]
+    },
+    {
+      "id": "A03",
+      "page": "全站共用",
+      "title": "頁尾資料記錄說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "資料狀態與來源隨每次更新記錄"
+      ],
+      "sources": [
+        "web/src/main.tsx:164"
+      ]
+    },
+    {
+      "id": "A04",
+      "page": "盤後總覽",
+      "title": "掛牌統計與自動核對長說明",
+      "category": "A",
+      "display": "預設顯示，依核對狀態變化",
+      "texts": [
+        "掛牌狀態截至 【變動資料】，不隨行情日期切換。資料庫共 【變動資料】 檔（含歷史）〔，另含待掛牌 【變動資料】 檔／〕。〔最近官方核對：【變動資料】，當時共 【變動資料】 檔。官方名單・櫃買 ETF／尚未完成官方名單核對。〕 每日台北時間 06:00 自動核對；未開機時於啟動後補核對。 本次來源核對失敗，保留前次結果，30 分鐘後重試。 官方核對進行中。 【變動資料】 檔狀態待官方證據確認，暫保留原狀態。"
+      ],
+      "sources": [
+        "web/src/main.tsx:181"
+      ]
+    },
+    {
+      "id": "A05",
+      "page": "個股研究 > 右側分析、歷史訊號",
+      "title": "算法／版本／重建依據",
+      "category": "A",
+      "display": "預設顯示或展開歷史日期",
+      "texts": [
+        "算法：【變動資料】 / 資料版本：【變動資料】 · 計算時間：【變動資料】 / 【變動資料】",
+        "規則 #【變動資料】 · 資料版本 【變動資料】 · 【變動資料】",
+        "依現有修訂資料與所選規則重建，非當時發布快照",
+        "依所選日期以前的資料計算；缺漏數值不會補成零。"
+      ],
+      "sources": [
+        "web/src/main.tsx:231",
+        "web/src/components/StockHistory.tsx:9"
+      ]
+    },
+    {
+      "id": "A06",
+      "page": "個股研究 > 大戶持股副圖、股東持股分級；快速選股",
+      "title": "大戶「歷史發布時間未驗證」",
+      "category": "A",
+      "display": "副圖預設顯示；分級明細與條件證據亦出現",
+      "texts": [
+        "歷史發布時間未驗證",
+        "僅供研究，未驗證歷史發布時間。",
+        "依統計日期對齊，歷史發布時間未驗證；僅供研究選股"
+      ],
+      "sources": [
+        "web/src/components/TechnicalPanels.tsx:34",
+        "internal/httpapi/ownership.go:101",
+        "web/src/conditions.ts:41",
+        "internal/research/holder_fields.go:42"
+      ]
+    },
+    {
+      "id": "A07",
+      "page": "個股研究 > 外資／投信／主力副圖",
+      "title": "整張算法與「未與其他軟體逐項驗證」",
+      "category": "A",
+      "display": "依目前計算模式顯示",
+      "texts": [
+        "【變動資料】 單日柱狀圖、既有選股與策略維持原始精度。",
+        "每天的買進、賣出各自捨去不足一張後相減，再累計期間；此為本站計算口徑，未與其他軟體逐項驗證。",
+        "每分點每日先彙總全部價位，買進、賣出各自捨去不足一張，再累計區間並選前15名。",
+        "其他模式：保留每日原始股數精度，期間加總後才換算張數。／每日前15名累計保留原始股數精度。／每分點保留原始股數，累計區間後重新選取買超、賣超前15名。"
+      ],
+      "sources": [
+        "web/src/components/ChipReadout.tsx:24",
+        "web/src/components/ChipReadout.tsx:14"
+      ]
+    },
+    {
+      "id": "A08",
+      "page": "個股研究 > 技術指標設定",
+      "title": "設定保存提示",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "〔儲存中…／依使用者及週期保存〕"
+      ],
+      "sources": [
+        "web/src/components/TechnicalControls.tsx:23"
+      ]
+    },
+    {
+      "id": "A09",
+      "page": "快速選股",
+      "title": "資料限制、單位與舊算法長說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。",
+        "大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。"
+      ],
+      "sources": [
+        "web/src/components/Screeners.tsx:27",
+        "web/src/components/Screeners.tsx:28"
+      ]
+    },
+    {
+      "id": "A10",
+      "page": "策略研究",
+      "title": "策略與 Excel 規則各自保存說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。"
+      ],
+      "sources": [
+        "web/src/components/Strategies.tsx:30"
+      ]
+    },
+    {
+      "id": "A11",
+      "page": "Excel 分析規則",
+      "title": "Excel 相容性與版本機制大提示",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "沿用原本 Excel SOP 的判斷順序與門檻，統一使用系統籌碼算法計算的指標。規則版本與歷史結果獨立保留。自訂策略不會改寫這些規則。預設依 Excel 實際公式：投信成交量門檻為 10%，方向條件為「≥2% 或等於 0」。修改門檻會建立新版本，舊結果仍保留。"
+      ],
+      "sources": [
+        "web/src/main.tsx:267"
+      ]
+    },
+    {
+      "id": "A12",
+      "page": "資料中心 > 工作",
+      "title": "等待重試與工作去重說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "資料待核對包含等待發布或來源修訂的工作，已計入等待重試；相同缺口持續沿用原工作。查看已處理異常（【變動資料】）"
+      ],
+      "sources": [
+        "web/src/components/WorkbenchTools.tsx:24"
+      ]
+    },
+    {
+      "id": "A13",
+      "page": "資料中心 > 流程與工作明細",
+      "title": "匯入流程、進度口徑與耗時說明",
+      "category": "A",
+      "display": "流程卡預設；工作明細需開啟",
+      "texts": [
+        "核心資料匯入 → 分析重算 → 缺漏查核。已處理比例不等於資料完整率。",
+        "並行上限 【變動資料】 · 正在處理 【變動資料】 · 已取得項目 【變動資料】 · 無資料／失敗 【變動資料】 / 請求與額度等待累計 【變動資料】 秒 · 保存累計 【變動資料】 秒（並行時間不可視為實際總耗時）",
+        "「已取得」表示來源回傳資料；完整性仍須由缺漏查核確認。"
+      ],
+      "sources": [
+        "web/src/components/PipelineProgress.tsx:6",
+        "web/src/components/PipelineProgress.tsx:9"
+      ]
+    },
+    {
+      "id": "A14",
+      "page": "資料中心 > 工作／資料涵蓋",
+      "title": "工作排序、區間記錄說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "執行中 → 等待重試 → 已暫停 → 佇列中 → 已完成；同狀態由新到舊",
+        "按標的及下載區間記錄，不以固定筆數假設完整"
+      ],
+      "sources": [
+        "web/src/main.tsx:255",
+        "web/src/main.tsx:258"
+      ]
+    },
+    {
+      "id": "A15",
+      "page": "資料中心 > 缺漏查核、個股 > 資料缺口",
+      "title": "修復紀錄與「未被捏造」字樣",
+      "category": "A",
+      "display": "符合零成交或有舊查核紀錄時",
+      "texts": [
+        "已確認零成交日：【變動資料】。原始成交股數、金額及筆數皆為零，該日主力淨買超據此計為零。 / 算法版本：【變動資料】",
+        "已確認零成交：【變動資料】。主力淨買超依原始三項零值推導；來源紀錄未被捏造。",
+        "原始行情 【變動資料】/20 日 · 原始主力 【變動資料】/20 日",
+        "原缺少日期：【變動資料】",
+        "原325檔查核紀錄 · 2026/11/04"
+      ],
+      "sources": [
+        "web/src/main.tsx:231",
+        "web/src/components/Quality.tsx:29",
+        "web/src/components/Quality.tsx:32"
+      ]
+    },
+    {
+      "id": "A16",
+      "page": "設定 > FinMind",
+      "title": "首次補抓與實測驗證狀態",
+      "category": "A",
+      "display": "設定頁，依狀態顯示",
+      "texts": [
+        "〔Sponsor 已驗證，首次五年擴充資料補抓已排入工作。／付費與盤中實際連線仍待驗證。〕",
+        "付費主力資料已實測"
+      ],
+      "sources": [
+        "web/src/main.tsx:277"
+      ]
+    },
+    {
+      "id": "A17",
+      "page": "設定 > FinMind",
+      "title": "額度預設、實測與期限說明",
+      "category": "A",
+      "display": "預設顯示",
+      "texts": [
+        "依你的方案設定；實際額度不足時仍會自動等待。",
+        "Sponsor 驗證後預設採官方額度的 90%；各資料集的實際測試結果可在資料中心查看。 / 即時資料需於 2027-01-31 前在 FinMind 會員中心填寫姓名、電話及地址。"
+      ],
+      "sources": [
+        "web/src/main.tsx:277"
+      ]
+    },
+    {
+      "id": "A18",
+      "page": "設定 > 來源文件與診斷",
+      "title": "原始欄名與資料定義核對說明",
+      "category": "A",
+      "display": "展開診斷時",
+      "texts": [
+        "此處保留原始欄名與類別，用於核對尚未確認的資料定義。只查詢已保存資料，不會啟動下載。"
+      ],
+      "sources": [
+        "web/src/components/Membership.tsx:48"
+      ]
+    },
+    {
+      "id": "A19",
+      "page": "設定 > 品牌郵件預覽／寄送紀錄",
+      "title": "模板測試、寄信驗證與寄送紀錄提示",
+      "category": "A",
+      "display": "預覽區；紀錄需展開",
+      "texts": [
+        "與正式驗證信共用模板。測試內容僅供預覽，不會建立有效驗證碼、重設連結或變更帳號。",
+        "〔【變動資料】 · 【變動資料】／尚未完成實際寄信驗證。〕",
+        "顯示最近 20 筆，每 15 秒更新；服務接受不等於已送達收件匣。"
+      ],
+      "sources": [
+        "web/src/components/EmailVerification.tsx:45",
+        "web/src/components/EmailVerification.tsx:47"
+      ]
+    },
+    {
+      "id": "B01",
+      "page": "個股研究 > 分時／分鐘 K",
+      "title": "採樣精度、90 天與收盤集合競價說明",
+      "category": "B",
+      "display": "圖表下方預設顯示",
+      "texts": [
+        "〔選取區間沒有行情／〔官方分鐘資料／盤中採樣，非完整逐筆；高低價可能漏掉採樣間成交，量為估算。〕〕 · 此區間有缺段 · 未完成 / 資料來源 · 台北時間 · 採樣保留 90 天 · 官方資料盤後發布 · 均線按目前週期的 K 棒根數計算；官方收盤集合競價空檔不視為斷線，未補造K棒。"
+      ],
+      "sources": [
+        "web/src/components/IntradayChart.tsx:127"
+      ]
+    },
+    {
+      "id": "B02",
+      "page": "指數／期貨",
+      "title": "價格、成交量、採樣及市場口徑說明",
+      "category": "B",
+      "display": "圖表下方與選取資料欄",
+      "texts": [
+        "〔價格為未還原點數，成交量為單邊口數；近月依到期日換月，每根保留實際合約。／價格為指數點數；量圖為市場成交張數。分鐘量額採一般交易口徑，日線為全日市場統計，兩者可能不同；櫃買歷史分鐘量僅提供已保存的採樣。〕 正式行情來源：交易所市場資料；盤中為採樣估算。結算價與未平倉量僅使用日盤。",
+        "〔採樣估算／正式行情〕〔 · 未完成／〕 【變動資料】",
+        "盤中採樣，非完整逐筆成交；成交量由累積量差估算"
+      ],
+      "sources": [
+        "web/src/components/MarketData.tsx:40",
+        "web/src/components/MarketData.tsx:80",
+        "internal/marketdata/collector.go:163",
+        "internal/marketdata/collector.go:171"
+      ]
+    },
+    {
+      "id": "B03",
+      "page": "個股研究 > 日 K",
+      "title": "當日日 K 尚未校正",
+      "category": "B",
+      "display": "當日採用即時暫存資料時",
+      "texts": [
+        "〔當日日 K 為即時快照暫存，尚未校正；不納入盤後 SOP。／正式盤後日行情〕"
+      ],
+      "sources": [
+        "web/src/main.tsx:228"
+      ]
+    },
+    {
+      "id": "B04",
+      "page": "即時看盤、熱力圖、個股研究 > 分時",
+      "title": "當日行情等待、過往行情不代替",
+      "category": "B",
+      "display": "無當日行情或有排除標的時",
+      "texts": [
+        "等待 【變動資料】 的即時報價；尚無當日成交資料。",
+        "【變動資料】 檔尚無今日成交資料，已從即時名單排除。",
+        "僅顯示 【變動資料】 的成交資料；開盤前、休市或來源尚未更新時，不以過往行情代替。",
+        "使用 【變動資料】 當日行情；來源未發布或篩選後無資料時，不以昨天的板塊代替。"
+      ],
+      "sources": [
+        "web/src/components/IntradayChart.tsx:26",
+        "web/src/components/Realtime.tsx:23",
+        "web/src/components/Realtime.tsx:35"
+      ]
+    },
+    {
+      "id": "B05",
+      "page": "指數／期貨、個股研究 > 分時／分類資料",
+      "title": "缺資料與補抓的空白畫面說明",
+      "category": "B",
+      "display": "資料為空或不適用時",
+      "texts": [
+        "〔公司財務與指數股票型基金項目分開處理。／已取得資料會自動顯示；缺漏不以零值替代。〕",
+        "〔可排入官方分鐘補抓，或於交易時段持續收集。／此日期尚未取得分鐘行情，請聯絡管理者。〕",
+        "資料尚未發布、休市或等待匯入時，保留缺口。",
+        "可在資料中心查看這檔股票的下載狀態。"
+      ],
+      "sources": [
+        "web/src/components/DataExplorer.tsx:37",
+        "web/src/components/IntradayChart.tsx:124",
+        "web/src/components/MarketData.tsx:37",
+        "web/src/components/PriceChart.tsx:63"
+      ]
+    },
+    {
+      "id": "B06",
+      "page": "盤後總覽、個股研究 > SOP",
+      "title": "缺主力權限、缺分析資料提示",
+      "category": "B",
+      "display": "無可判定標的或無該日分析時",
+      "texts": [
+        "目前可先查看行情。完整 SOP 需要主力資料；請在設定確認具主力權限的資料來源金鑰。資料來源設定",
+        "尚缺：【變動資料】",
+        "所選日期尚無這套算法的分析。可先確認來源資料與重算進度。"
+      ],
+      "sources": [
+        "web/src/main.tsx:184",
+        "web/src/main.tsx:231"
+      ]
+    },
+    {
+      "id": "B07",
+      "page": "資料中心 > 缺漏查核、個股研究 > 資料缺口",
+      "title": "查核範圍不等於完整歷史",
+      "category": "B",
+      "display": "查核頁與缺口頁",
+      "texts": [
+        "可切換分類或按「重新查核」。未查核不代表資料完整。",
+        "此日期尚無缺漏查核紀錄，可在資料中心建立查核工作。",
+        "已取得的成交日暫無可列出的缺口；這不代表尚未下載的日期已驗證。",
+        "主10／主20的20個市場交易日窗口；已補齊僅計曾有缺口的標的，不代表全部歷史及SOP欄位完整。",
+        "部分交易事件來源更新失敗，保留前次證據"
+      ],
+      "sources": [
+        "web/src/components/Quality.tsx:23",
+        "web/src/components/Quality.tsx:30",
+        "web/src/components/StockHistory.tsx:14",
+        "web/src/components/Quality.tsx:20",
+        "internal/httpapi/quality.go:74"
+      ]
+    },
+    {
+      "id": "B08",
+      "page": "策略研究、回測結果",
+      "title": "回測預檢、缺漏與未完整績效",
+      "category": "B",
+      "display": "檢查資料或開啟回測結果時",
+      "texts": [
+        "【變動資料】檔 · 【變動資料】筆日行情 · 待補抓約 【變動資料】 次請求",
+        "〔回測已完成／回測未完整：不可將部分結果視為完整績效〕 · 【變動資料】",
+        "資料檢查通過／資料尚未完整",
+        "缺漏與阻塞原因（【項數】項）"
+      ],
+      "sources": [
+        "web/src/components/Strategies.tsx:38",
+        "web/src/components/Strategies.tsx:47"
+      ]
+    },
+    {
+      "id": "B09",
+      "page": "快速選股 > 執行結果",
+      "title": "資料修訂後仍保留舊結果",
+      "category": "B",
+      "display": "結果所用資料已有新修訂時",
+      "texts": [
+        "已保存資料已有新修訂；此清單仍保留原執行結果，可重新開始選股。"
+      ],
+      "sources": [
+        "web/src/components/Screeners.tsx:31"
+      ]
+    },
+    {
+      "id": "B10",
+      "page": "個股研究 > 財務營收",
+      "title": "報表期別、公告時間與留空口徑",
+      "category": "B",
+      "display": "營收／財報畫面；部分在資料定義內",
+      "texts": [
+        "報表期別不是公告日期；此區為資料研究，是否可用於策略以公告證據判定。",
+        "以營收年月排列；缺少上月或去年同月時，成長率留空。來源資料日期不等同公司公告時間。",
+        "〔年初至該期累計；不加總為單季流量。／〔各期末餘額；不跨期加總。／來源單季金額；半年報公司依實際報表期間。〕〕 報表期末不代表公告時間。"
+      ],
+      "sources": [
+        "web/src/components/DataExplorer.tsx:45",
+        "web/src/components/StockDataViews.tsx:38",
+        "web/src/components/StockDataViews.tsx:41"
+      ]
+    },
+    {
+      "id": "B11",
+      "page": "個股研究 > 股東持股分級",
+      "title": "大戶分級門檻與分母",
+      "category": "B",
+      "display": "統計圖下方",
+      "texts": [
+        "統計日 【變動資料】 · 同週集保總股數 【變動資料】 股。【變動資料】",
+        "400張以上採400,001股起；1,000張以上採1,000,001股起。以同週集保總股數為分母，不包含總計或差異調整列；僅供研究，未驗證歷史發布時間。"
+      ],
+      "sources": [
+        "web/src/components/OwnershipViews.tsx:26",
+        "internal/httpapi/ownership.go:101"
+      ]
+    },
+    {
+      "id": "B12",
+      "page": "個股研究 > 法人籌碼",
+      "title": "法人合併與缺值處理說明",
+      "category": "B",
+      "display": "預設顯示；原始子分類需展開",
+      "texts": [
+        "來源子分類僅供核對，不再次加到合計中。",
+        "此日沒有相同格式的原始子分類；整理後資料來源可見上列。",
+        "外資包含外資自營；自營商合併自行買賣與避險。缺任一法人時合計留空。",
+        "所選區間 【變動資料】 個交易日，其中 【變動資料】 日有法人缺值，圖表保留空缺。"
+      ],
+      "sources": [
+        "web/src/components/StockDataViews.tsx:21",
+        "web/src/components/StockDataViews.tsx:30"
+      ]
+    },
+    {
+      "id": "B13",
+      "page": "個股研究 > 籌碼分布、法人近5日",
+      "title": "持股、買賣超、股本與事件口徑",
+      "category": "B",
+      "display": "相關圖表下方",
+      "texts": [
+        "期間淨買賣超，非持股庫存變動",
+        "股本分母 【變動資料】 股 · 生效資料日 【變動資料】 · 【變動資料】。外資來源公布持股比 【變動資料】，其來源分母 【變動資料】 股，與本站有效股本口徑分開呈現。",
+        "【變動資料】 · 資料版本 【變動資料】。〔期間有股數相關事件，餘額變動可能包含非交易因素；請至股利事件查看。／〕",
+        "依分析日期的正式日資料，與圖表游標分開。買進－賣出後加總，負值為淨賣超；外資含外資自營。 / 有效發行股數：〔不適用／〔【變動資料】 股（【變動資料】）／缺少，比例無法計算〕〕 · 來源：【變動資料】 · 版本 【變動資料】",
+        "持股餘額與買賣超並非相同指標；股數事件可能造成非交易餘額變動。外資含外資自營，自營商合併自行買賣與避險。"
+      ],
+      "sources": [
+        "web/src/components/OwnershipViews.tsx:15",
+        "web/src/components/OwnershipViews.tsx:16",
+        "web/src/components/OwnershipViews.tsx:19",
+        "web/src/components/Quality.tsx:38",
+        "internal/httpapi/ownership.go:75"
+      ]
+    },
+    {
+      "id": "B14",
+      "page": "個股研究 > ETF／股利事件／更多資料",
+      "title": "ETF 與事件日期說明",
+      "category": "B",
+      "display": "相關資料卡下方",
+      "texts": [
+        "各資料日的持股／異動分開顯示，不將不同日期或幣別的持股加總。",
+        "卡片日期為來源資料日期；停復牌期間、除權息日及其他生效日依上列欄位。"
+      ],
+      "sources": [
+        "web/src/components/StockDataViews.tsx:64"
+      ]
+    },
+    {
+      "id": "B15",
+      "page": "盤後總覽、市場篩選、自選股、個股研究",
+      "title": "目前日期與最新資料差異",
+      "category": "B",
+      "display": "選取日期和最新行情日期不同時",
+      "texts": [
+        "〔跟隨最新／固定歷史日期〕 · 目前查看〔歷史日期／指定日期〕 【變動資料】；市場最新行情已匯入至 【變動資料】 跟隨最新"
+      ],
+      "sources": [
+        "web/src/components/AnalysisDateStatus.tsx:9"
+      ]
+    },
+    {
+      "id": "B16",
+      "page": "資料中心 > 資料集、個股 > 資料定義",
+      "title": "資料集保存時間、來源與各別附註",
+      "category": "B",
+      "display": "目錄預設；個股定義需展開",
+      "texts": [
+        "【變動資料】 種台股與 ETF 資料集 · 明細按需 · 分時採樣保存 90 天",
+        "來源起始：【變動資料】 · 更新：【變動資料】",
+        "各資料集的附註另列在下方「資料集附註」，共用資料定義區會按選項顯示。"
+      ],
+      "sources": [
+        "web/src/components/DatasetCenter.tsx:12",
+        "web/src/components/DataExplorer.tsx:45",
+        "internal/provider/catalog.go:35"
+      ]
+    },
+    {
+      "id": "C01",
+      "page": "指數／期貨、個股研究 > K 線",
+      "title": "拖曳、滾輪、固定日期與範圍操作",
+      "category": "C",
+      "display": "圖表下方預設顯示",
+      "texts": [
+        "已載入 【變動資料】 ～ 【變動資料】 · 拖曳框選，滾輪縮放，點擊固定；合約換月重新暖機。",
+        "按住 K 線水平拖曳框選時間；Escape 取消框選，滾輪向上放大、向下縮小；點擊固定日期。籌碼累計以選取日期為截止日，均線使用完整歷史。圖表瀏覽不會變更 SOP 分析日期。"
+      ],
+      "sources": [
+        "web/src/components/MarketData.tsx:81",
+        "web/src/components/PriceChart.tsx:430"
+      ]
+    },
+    {
+      "id": "C02",
+      "page": "個股研究 > 參數與計算方式",
+      "title": "技術指標公式長說明",
+      "category": "C",
+      "display": "展開參數與計算方式時",
+      "texts": [
+        "圖表五期均量百分比＝當根成交量÷含當根的5根平均成交量×100%。均5、均20皆包含當根；量增紅、量減綠、量平或無比較資料灰，與前一根成交量比較。固定五期，100%代表均量；策略與選股的前期量比維持原算法。期數代表目前週期的K棒根數。布林使用母體標準差；壓縮＝帶寬不高於回看窗口的指定百分位（含當根）。KD以50初始化、遞迴平滑；MACD以SMA初始化EMA，OSC＝DIF－訊號線，不乘2。未還原價格；參數不會變更原SOP。"
+      ],
+      "sources": [
+        "web/src/components/TechnicalControls.tsx:24"
+      ]
+    },
+    {
+      "id": "C03",
+      "page": "全站指標名詞、選股／策略欄位",
+      "title": "名詞解釋與條件欄位定義",
+      "category": "C",
+      "display": "滑鼠停留、鍵盤聚焦、點擊或展開時",
+      "texts": [
+        "MA、KD、MACD、SOP、CSV 等名詞有共用解釋提示框。",
+        "條件欄位有「資料說明」，策略另有「全部條件欄位與資料定義」。"
+      ],
+      "sources": [
+        "web/src/components/Glossary.tsx:4",
+        "web/src/components/ConditionEditor.tsx:8",
+        "web/src/components/Strategies.tsx:36"
+      ]
+    },
+    {
+      "id": "C04",
+      "page": "個股研究 > K 線",
+      "title": "興櫃無開盤價、價格與量柱簡短圖例",
+      "category": "C",
+      "display": "興櫃或對應圖表顯示時",
+      "texts": [
+        "興櫃 HLC · 無開盤價",
+        "興櫃無開盤價；前日均價獨立列示。",
+        "均線不足計算天數時顯示「—」",
+        "價格未還原 · 紅漲綠跌",
+        "量柱與前一根成交量比較"
+      ],
+      "sources": [
+        "web/src/main.tsx:228",
+        "web/src/components/PriceChart.tsx:371",
+        "web/src/components/PriceChart.tsx:403",
+        "web/src/components/VolumeChart.tsx:21"
+      ]
+    },
+    {
+      "id": "C05",
+      "page": "熱力圖",
+      "title": "色階、面積、排除筆數與點擊操作說明",
+      "category": "C",
+      "display": "預設顯示",
+      "texts": [
+        "【變動資料】 · 面積：〔當日累積成交金額／最新已公布市值〕 · 顏色：當日漲跌幅",
+        "超出 ±10% 使用最深色；無漲跌資料另呈灰藍",
+        "資料來源 · 顯示 【變動資料】 檔 · 缺少面積依據 【變動資料】 檔 · 已排除非今日行情 【變動資料】 檔 · 產業分類：標的市場資訊 · 點擊產業放大，點擊股票開啟個股"
+      ],
+      "sources": [
+        "web/src/components/Realtime.tsx:35"
+      ]
+    },
+    {
+      "id": "C06",
+      "page": "個股研究 > 行情估值、分鐘明細",
+      "title": "使用上方 K 線的引導",
+      "category": "C",
+      "display": "對應資料項目顯示時",
+      "texts": [
+        "價格走勢請使用上方 K 線；此處保留【變動資料】的中文數值明細。",
+        "逐筆／分鐘明細於下方展開查閱；價格圖請使用上方分時與分鐘 K 線。"
+      ],
+      "sources": [
+        "web/src/components/DataExplorer.tsx:40"
+      ]
+    },
+    {
+      "id": "C07",
+      "page": "個股研究 > 主力／分點、排名證據",
+      "title": "排名與集中度計算說明",
+      "category": "C",
+      "display": "主力頁或開啟排名證據時",
+      "texts": [
+        "【變動資料】 分點同額按代號排序。",
+        "集中度分母：〔每日成交量各自捨去不足一張後累計／期間原始成交股數合計〕；股本分母保持原始精度。股數基準 【變動資料】 · 【變動資料】 股 · 【變動資料】",
+        "排名使用所選完整期間、各價位加總後的淨買賣超；點選分點後可調整期間查看每日趨勢。"
+      ],
+      "sources": [
+        "web/src/components/ChipReadout.tsx:39",
+        "web/src/components/StockDataViews.tsx:46"
+      ]
+    },
+    {
+      "id": "C08",
+      "page": "個股研究 > 歷史訊號",
+      "title": "最近 200 筆與展開證據說明",
+      "category": "C",
+      "display": "歷史訊號頁預設",
+      "texts": [
+        "截止 【變動資料】，依目前選擇的規則版本顯示最近200筆紀錄；展開日期查看指標及判斷證據。"
+      ],
+      "sources": [
+        "web/src/components/StockHistory.tsx:9"
+      ]
+    },
+    {
+      "id": "C09",
+      "page": "策略研究",
+      "title": "入場執行時點、交易與稅費說明",
+      "category": "C",
+      "display": "預設顯示",
+      "texts": [
+        "〔已完成分鐘K確認訊號，下一分鐘開盤執行；當日平倉。／正式日線收盤確認，次一交易日開盤執行；持有期限到期後同樣次日出場。〕 整張交易、不加碼、不借款。稅費依生效日期及標的資格核對。"
+      ],
+      "sources": [
+        "web/src/components/Strategies.tsx:32"
+      ]
+    },
+    {
+      "id": "C10",
+      "page": "回測結果",
+      "title": "期末持倉估值說明",
+      "category": "C",
+      "display": "有回測結果時",
+      "texts": [
+        "期末持倉 【變動資料】 檔 · 平均持有 【變動資料】 日；期末持倉按最後有效價格估值，未強制平倉。"
+      ],
+      "sources": [
+        "web/src/components/Strategies.tsx:47"
+      ]
+    },
+    {
+      "id": "C11",
+      "page": "Excel 分析規則",
+      "title": "單位、優先順序及方向判斷說明",
+      "category": "C",
+      "display": "預設顯示",
+      "texts": [
+        "單位為百分比，條件優先順序固定",
+        "第一個符合的條件即為名單訊號。 / 偏多／偏空另行判斷，不與名單訊號合併。"
+      ],
+      "sources": [
+        "web/src/main.tsx:267"
+      ]
+    },
+    {
+      "id": "C12",
+      "page": "自選股、加入群組、匯入自選",
+      "title": "群組與匯入操作說明",
+      "category": "C",
+      "display": "展開管理、開啟群組或匯入視窗",
+      "texts": [
+        "同一股票可以加入多組；即時追蹤仍只會追蹤一次。",
+        "刪除群組時，沒有其他群組的股票會移至預設群組。",
+        "貼上 Excel 的股票代碼或名稱，確認預覽後再加入。",
+        "每次最多 1,000 列、100KB。代碼保留前導零；僅更新你的自選股。",
+        "有多個候選或欄位衝突時，請手動選擇；未確認的項目可先略過。",
+        "確認後只加入已勾選的股票。關閉確認加入 【變動資料】 檔"
+      ],
+      "sources": [
+        "web/src/components/WatchGroups.tsx:13",
+        "web/src/components/WatchGroups.tsx:18",
+        "web/src/components/WatchlistImport.tsx:34",
+        "web/src/components/WatchlistImport.tsx:37",
+        "web/src/components/WatchlistImport.tsx:41",
+        "web/src/components/WatchlistImport.tsx:48"
+      ]
+    },
+    {
+      "id": "C13",
+      "page": "資料中心 > 建立工作；我的任務",
+      "title": "補抓去重、額度、任務更新說明",
+      "category": "C",
+      "display": "建立工作需展開；我的任務為一般會員頁",
+      "texts": [
+        "指定日期與標的；留空代號即為全部市場",
+        "先前已下載的資料會去重。免費模式預設每小時 250 次請求，額度不足會保存進度後等待。",
+        "自己的快速選股與策略回測，每 8 秒自動更新。",
+        "〔可調整類型、狀態或搜尋條件。／在「快速選股」或「策略研究」開始執行後，可在這裡查看進度。〕"
+      ],
+      "sources": [
+        "web/src/main.tsx:255",
+        "web/src/components/MyTasks.tsx:39",
+        "web/src/components/MyTasks.tsx:54"
+      ]
+    },
+    {
+      "id": "C14",
+      "page": "設定 > 金鑰、寄信服務",
+      "title": "加密保存、SMTP 設定與啟用流程",
+      "category": "C",
+      "display": "設定頁",
+      "texts": [
+        "金鑰由後端加密保存，不會回傳到瀏覽器。",
+        "新會員須先驗證 Email，再由管理者核准；尚未設定時，申請會保留並顯示等待寄信服務啟用。",
+        "SMTP：smtp.mx.cloudflare.net · 465 · 直接 TLS · 帳號 api_token。密碼為具 Email Sending: Edit 權限的 API Token，後端加密保存。寄件網域須先在 Cloudflare 啟用 Email Sending。"
+      ],
+      "sources": [
+        "web/src/main.tsx:277",
+        "web/src/components/EmailVerification.tsx:37",
+        "web/src/components/EmailVerification.tsx:41"
+      ]
+    },
+    {
+      "id": "C15",
+      "page": "設定 > 來源文件",
+      "title": "來源、商業使用及授權說明",
+      "category": "C",
+      "display": "預設顯示",
+      "texts": [
+        "資料來源：FinMind。對外分享資料前，須確認資料授權與署名方式。",
+        "商業使用說明 ↗ · 資料授權與免責聲明 ↗"
+      ],
+      "sources": [
+        "web/src/components/Membership.tsx:48"
+      ]
+    },
+    {
+      "id": "D01",
+      "page": "登入、註冊、Email 驗證",
+      "title": "註冊／登入流程說明",
+      "category": "D",
+      "display": "相關登入狀態；本次從程式檢查",
+      "texts": [
+        "〔請輸入會員目前密碼，接著綁定新的驗證器。／〔連結有效 30 分鐘，且只能使用一次。／〔先驗證 Email，再由管理者審核；核准後須綁定驗證器。／〔建立帳號後，須綁定驗證器才能進入工作台。／登入須完成密碼與驗證器驗證；尚未綁定者將引導設定。〕〕〕〕",
+        "將寄送六位數驗證碼。完成驗證並核准後，可用帳號或 Email 搭配密碼與驗證器登入。",
+        "密碼至少 12 個字元。",
+        "有效至 【變動資料】。請使用最新一封信的驗證碼。",
+        "信箱驗證完成後，須經管理者核准，再設定驗證器。Email 驗證碼不會取代登入用的 OTP。"
+      ],
+      "sources": [
+        "web/src/components/Membership.tsx:32",
+        "web/src/components/EmailVerification.tsx:20",
+        "web/src/components/EmailVerification.tsx:22"
+      ]
+    },
+    {
+      "id": "D02",
+      "page": "忘記密碼、一次性重設連結",
+      "title": "重設連結效期與登入方式",
+      "category": "D",
+      "display": "相應流程；本次從程式檢查",
+      "texts": [
+        "輸入帳號或 Email，我們會將一次性密碼重設連結寄到帳號已驗證的信箱。",
+        "連結有效 30 分鐘，只能使用一次。重設密碼後，仍須使用原本的驗證器登入。",
+        "未驗證信箱、無法收信或帳號已停權，請聯絡管理者協助。"
+      ],
+      "sources": [
+        "web/src/components/ForgotPassword.tsx:15",
+        "web/src/components/ForgotPassword.tsx:20",
+        "web/src/components/ForgotPassword.tsx:21"
+      ]
+    },
+    {
+      "id": "D03",
+      "page": "我的帳號 > Email／密碼",
+      "title": "Email 驗證、離開與密碼修改影響",
+      "category": "D",
+      "display": "開啟相關流程；本次從程式檢查",
+      "texts": [
+        "尚未送出的內容將清除；驗證器更換流程會取消。已寄出的 Email 驗證申請仍可稍後回來完成。",
+        "〔請查看收件匣或垃圾郵件。／〔寄送失敗，請稍後重新寄送。／寄送狀態尚待確認，可稍後重寄。〕〕 / 有效至 【變動資料】；尚可嘗試 【變動資料】 次。成功前原信箱保持有效。",
+        "請使用尚未使用過的 OTP。Email 驗證碼有效 15 分鐘，每分鐘可寄一次，每小時最多五次。驗證成功會撤銷其他裝置登入，保留目前登入到期時間。",
+        "密碼更新後，包含目前裝置的所有登入都會失效。請使用新密碼與驗證器重新登入。"
+      ],
+      "sources": [
+        "web/src/components/AccountDrawer.tsx:52",
+        "web/src/components/AccountDrawer.tsx:69",
+        "web/src/components/AccountDrawer.tsx:73",
+        "web/src/components/AccountDrawer.tsx:81"
+      ]
+    },
+    {
+      "id": "D04",
+      "page": "我的帳號、OTP 登入／綁定",
+      "title": "驗證器、備援碼與失效提醒",
+      "category": "D",
+      "display": "相關流程；本次從程式檢查",
+      "texts": [
+        "這 10 組備援碼只顯示這一次。遺失驗證器時，可搭配密碼重新綁定；每組只能使用一次，舊備援碼已失效。",
+        "〔使用 Google Authenticator 或 Microsoft Authenticator 掃描 QR Code，再輸入 App 顯示的六位數驗證碼。／〔輸入一組尚未使用的備援碼，接著重新綁定驗證器。／請輸入驗證器 App 顯示的六位數動態驗證碼。〕〕",
+        "帳戶名稱：暮盤；類型：依時間；六位數；每 30 秒更新。",
+        "〔此流程剩餘 【變動資料】 分 【變動資料】 秒。／此流程已到期，請返回登入重新開始。〕 / 驗證碼只能使用一次；剛使用過時，請等待 App 產生下一組。手機與電腦請開啟自動校時。",
+        "請確認目前密碼，並使用尚未用過的一組驗證碼。〔新驗證器確認成功後，舊驗證器、備援碼與其他登入將失效。／完成後舊備援碼立即失效。〕",
+        "每次重新登入都需要密碼與動態驗證碼。無法使用驗證器時，請在登入畫面使用備援碼，或聯絡管理者。"
+      ],
+      "sources": [
+        "web/src/components/OTP.tsx:16",
+        "web/src/components/OTP.tsx:27",
+        "web/src/components/OTP.tsx:36"
+      ]
+    },
+    {
+      "id": "D05",
+      "page": "會員管理 > 啟用／重設",
+      "title": "未驗證會員與管理重設影響",
+      "category": "D",
+      "display": "操作前或產生連結後；本次從程式檢查",
+      "texts": [
+        "會員尚未驗證 Email，完成後才能啟用帳號。",
+        "請將連結交給該會員。重新產生會使舊連結失效。",
+        "請先確認會員身分。此操作將立即撤銷該會員的登入、驗證器與備援碼；連結有效 30 分鐘，仍須會員原密碼才能重新綁定。"
+      ],
+      "sources": [
+        "web/src/components/Membership.tsx:41",
+        "web/src/components/OTP.tsx:41"
+      ]
+    }
+  ],
+  "datasetNotes": [
+    {
+      "line": 39,
+      "name": "加權／櫃買報酬指數",
+      "text": "大盤整體數據，非此個股；TAIEX 與 TPEx 分別保存"
+    },
+    {
+      "line": 59,
+      "name": "主力集中度",
+      "text": "前十五大淨買超與淨賣超，賣超以正值列示"
+    },
+    {
+      "line": 69,
+      "name": "分點買賣價位明細",
+      "text": "依代號彙總；興櫃造市商 price=0 為來源定義；買賣合計不強制平衡"
+    },
+    {
+      "line": 70,
+      "name": "指定分點歷史",
+      "text": "需同時指定股票及分點代號"
+    },
+    {
+      "line": 73,
+      "name": "月營收",
+      "text": "營收年月與來源入庫日期分開顯示；來源未提供公司公告時間"
+    },
+    {
+      "line": 74,
+      "name": "綜合損益表",
+      "text": "來源金額為單季，半年報公司依實際報表期間；期末日不代表公告日"
+    },
+    {
+      "line": 75,
+      "name": "資產負債表",
+      "text": "期末餘額；期末日不代表公告日"
+    },
+    {
+      "line": 76,
+      "name": "現金流量表",
+      "text": "來源為年初至當季累計，不當作單季；期末日不代表公告日"
+    },
+    {
+      "line": 87,
+      "name": "主動式 ETF 持股",
+      "text": "未揭露市值可能為 0；負債及空方可為負值"
+    },
+    {
+      "line": 89,
+      "name": "產業鏈分類",
+      "text": "歷史資金流向使用目前產業鏈分類"
+    },
+    {
+      "line": 90,
+      "name": "產業鏈資金流向",
+      "text": "股票可屬多個產業鏈，比例不能跨產業加總"
+    },
+    {
+      "line": 92,
+      "name": "官方分鐘行情",
+      "text": "盤後 15:50 起發布，保留原始分鐘與市場別"
+    },
+    {
+      "line": 93,
+      "name": "歷史逐筆成交",
+      "text": "同時同價同量可能是不同成交，逐筆不去重"
+    }
+  ],
+  "coverage": [
+    [
+      "即時看盤",
+      "A02、B04"
+    ],
+    [
+      "熱力圖",
+      "A02、B04、C05"
+    ],
+    [
+      "指數／期貨",
+      "A01、B02、B05、C01"
+    ],
+    [
+      "盤後總覽",
+      "A04、B06、B15"
+    ],
+    [
+      "市場篩選",
+      "共用日期與頁尾；未發現獨立的開發提示框"
+    ],
+    [
+      "個股研究",
+      "A01、A05–A08；B01、B03–B07、B10–B16；C01–C04、C06–C08"
+    ],
+    [
+      "自選股",
+      "共用日期與頁尾；群組／匯入見 C12"
+    ],
+    [
+      "快速選股",
+      "A09、B09、C03"
+    ],
+    [
+      "策略研究",
+      "A10、B08、C03、C09"
+    ],
+    [
+      "Excel 分析規則",
+      "A11、C11"
+    ],
+    [
+      "回測結果",
+      "B08、C10"
+    ],
+    [
+      "資料中心",
+      "A12–A15、B07、B16、C13"
+    ],
+    [
+      "會員管理",
+      "D05；未發現獨立的開發提示框"
+    ],
+    [
+      "設定",
+      "A16–A19、C14、C15"
+    ]
+  ]
+}

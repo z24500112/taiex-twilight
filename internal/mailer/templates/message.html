@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant" style="color-scheme:only light;"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{{.Title}}</title>
+<style>
+/* Preserve the approved light-body/navy-header design in Apple Mail. */
+:root { color-scheme:only light; supported-color-schemes:light; }
+@media (prefers-color-scheme:dark) {
+ .brand-header { background-color:#111e30 !important; background-image:linear-gradient(#111e30,#111e30) !important; }
+ .brand-name { color:#eee5d5 !important; -webkit-text-fill-color:#eee5d5 !important; }
+ .brand-subtitle { color:#dec18c !important; -webkit-text-fill-color:#dec18c !important; }
+}
+</style></head>
+<body style="margin:0;padding:0;background:#eef1f5;color:#243346;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft JhengHei',Arial,sans-serif;">
+<div class="mail-preheader" aria-hidden="true" style="display:none !important;visibility:hidden;opacity:0;color:transparent;height:0;max-height:0;max-width:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;">{{.Preheader}}<span>{{.PreheaderPadding}}</span></div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef1f5;"><tr><td align="center" style="padding:24px 12px;">
+<!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #dce2ea;border-radius:16px;overflow:hidden;">
+<tr><td class="brand-header" bgcolor="#111e30" style="padding:28px 24px;background-color:#111e30 !important;background-image:linear-gradient(#111e30,#111e30);border-bottom:3px solid #dec18c;">
+<table role="presentation" cellspacing="0" cellpadding="0"><tr><td width="54" style="vertical-align:middle;"><img src="cid:after-hours-logo" width="40" height="48" alt="" role="presentation" style="display:block;border:0;"></td><td class="brand-name" style="color:#eee5d5 !important;-webkit-text-fill-color:#eee5d5;font-size:28px;font-weight:700;letter-spacing:4px;">暮盤<br><span class="brand-subtitle" style="font-size:10px;font-weight:500;letter-spacing:3px;color:#dec18c !important;-webkit-text-fill-color:#dec18c;">AFTER HOURS</span></td></tr></table>
+</td></tr>
+<tr><td style="padding:32px 24px;overflow-wrap:anywhere;word-break:break-word;">
+{{if .Preview}}<p style="margin:0 0 16px;color:#82612a;font-size:12px;font-weight:700;letter-spacing:2px;">模板預覽 · 示範內容</p>{{end}}
+<h1 style="margin:0 0 24px;color:#17283e;font-size:26px;line-height:1.4;">{{.Title}}</h1>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.8;">{{.Name}}，你好：</p>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.9;white-space:pre-line;">{{.Body}}</p>
+{{if .Code}}<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f5ef;border:1px solid #e5d8bd;border-radius:10px;"><tr><td align="center" style="padding:22px 8px;"><p style="margin:0 0 10px;font-size:12px;color:#766542;letter-spacing:2px;">你的驗證碼</p><p style="margin:0;font-size:34px;line-height:1.5;font-weight:700;letter-spacing:6px;color:#17283e;font-family:Consolas,'Courier New',monospace;">{{.Code}}</p></td></tr></table>
+<p style="margin:16px 0 24px;font-size:13px;line-height:1.8;color:#67758a;">{{.Expiry}}</p>{{end}}
+{{if .ActionURL}}<table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 auto 22px;"><tr><td align="center" bgcolor="#17283e" style="border-radius:8px;padding:16px 30px;"><a href="{{.ActionURL}}" style="display:inline-block;color:#e5c789;font-size:17px;font-weight:700;text-decoration:none;">重設密碼</a></td></tr></table>
+<p style="margin:0 0 12px;font-size:13px;line-height:1.8;color:#67758a;">{{.Expiry}}</p><p style="margin:0 0 8px;font-size:13px;line-height:1.8;color:#67758a;">若按鈕無法開啟，請複製以下完整連結到瀏覽器：</p><p style="margin:0 0 24px;font-size:12px;line-height:1.8;overflow-wrap:anywhere;word-break:break-all;"><a href="{{.ActionURL}}" style="color:#3d5069;">{{.ActionURL}}</a></p>{{end}}
+<p style="margin:0;padding-top:20px;border-top:1px solid #e7ebf0;font-size:13px;line-height:1.9;color:#67758a;">{{.Notice}}</p>
+</td></tr>
+<tr><td align="center" style="padding:24px;background:#f8fafc;border-top:1px solid #e7ebf0;"><p style="margin:0 0 8px;font-weight:600;font-size:13px;color:#3d5069;">暮盤｜台股研究平台</p><p style="margin:0;font-size:12px;line-height:1.8;color:#8290a2;">此信由系統自動寄送，請勿直接回覆。</p></td></tr>
+</table><!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>

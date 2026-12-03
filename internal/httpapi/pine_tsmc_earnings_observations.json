@@ -1,0 +1,61 @@
+{
+  "fixture": "testdata/pine-tv-tsmc-earnings-clock-20261124.json",
+  "issuer": "TWSE_DLY:2330",
+  "samples": [
+    {
+      "open_time": 1713420000000,
+      "close_time": 1713420900000,
+      "actual": 8.7
+    },
+    {
+      "open_time": 1721285100000,
+      "close_time": 1721286000000,
+      "actual": 9.56
+    },
+    {
+      "open_time": 1729147500000,
+      "close_time": 1729148400000,
+      "actual": 12.54
+    },
+    {
+      "open_time": 1737006300000,
+      "close_time": 1737007200000,
+      "actual": 14.45
+    },
+    {
+      "open_time": 1744872300000,
+      "close_time": 1744873200000,
+      "actual": 13.94
+    },
+    {
+      "open_time": 1752731100000,
+      "close_time": 1752732000000,
+      "actual": 15.36
+    },
+    {
+      "open_time": 1760592600000,
+      "close_time": 1760593500000,
+      "actual": 17.44
+    },
+    {
+      "open_time": 1768455000000,
+      "close_time": 1768455300000,
+      "actual": 19.5
+    },
+    {
+      "open_time": 1776301200000,
+      "close_time": 1776301260000,
+      "actual": 22.08
+    },
+    {
+      "open_time": 1784179800000,
+      "close_time": 1784180100000,
+      "actual": 27.25
+    },
+    {
+      "open_time": 1792042500000,
+      "close_time": 1792042800000,
+      "actual": 29.43
+    }
+  ]
+}

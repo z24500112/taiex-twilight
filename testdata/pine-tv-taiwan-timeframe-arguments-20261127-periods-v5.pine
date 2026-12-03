@@ -1,0 +1,9 @@
+//@version=5
+indicator("TW resolution inputs v5", precision=0, calc_bars_count=12)
+plot(timeframe.in_seconds(), "Omitted")
+plot(timeframe.in_seconds(""), "Empty")
+plot(timeframe.in_seconds(string(na)), "Missing")
+plot(timeframe.in_seconds("45S"), "45 seconds")
+plot(timeframe.in_seconds("1T"), "1 tick")
+plot(timeframe.in_seconds("2M"), "2 months")
+plot(volume, "Shares")

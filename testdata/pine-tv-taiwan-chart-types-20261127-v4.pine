@@ -1,0 +1,3 @@
+//@version=4
+study("TW chart type v4")
+plot(chart.is_standard ? close : na, title="Standard close")

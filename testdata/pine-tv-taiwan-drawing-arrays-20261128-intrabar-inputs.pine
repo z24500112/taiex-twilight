@@ -1,0 +1,31 @@
+//@version=6
+indicator("TW v6 channel intrabar inputs", overlay = true, precision = 12, calc_bars_count = 13)
+[starts, ends, opens, highs, lows, closes, shares] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, open, high, low, close, volume])
+int clockCode = 0
+int priceCode = 0
+int skipped = 0
+for [i, stamp] in starts
+    clockCode := (clockCode * 257 + int(stamp / 60000)) % 1000003
+    clockCode := (clockCode * 257 + int(ends.get(i) / 60000)) % 1000003
+    clockCode := (clockCode * 257 + int(shares.get(i))) % 1000003
+    priceCode := (priceCode * 257 + int(math.round(opens.get(i) * 100))) % 1000003
+    priceCode := (priceCode * 257 + int(math.round(highs.get(i) * 100))) % 1000003
+    priceCode := (priceCode * 257 + int(math.round(lows.get(i) * 100))) % 1000003
+    priceCode := (priceCode * 257 + int(math.round(closes.get(i) * 100))) % 1000003
+    if i > 0
+        skipped += int((stamp - ends.get(i - 1)) / 60000)
+n = starts.size()
+plot(time_close, "Chart end", display = display.data_window)
+plot(volume, "Share volume", display = display.data_window)
+plot(bar_index, "Bar ordinal", display = display.data_window)
+plot(n, "Children", display = display.data_window)
+plot(n > 0 ? starts.first() : na, "First start", display = display.data_window)
+plot(n > 0 ? ends.last() : na, "Last end", display = display.data_window)
+plot(n > 0 ? opens.first() : na, "First open", display = display.data_window)
+plot(highs.max(), "Peak", display = display.data_window)
+plot(lows.min(), "Trough", display = display.data_window)
+plot(n > 0 ? closes.last() : na, "Last close", display = display.data_window)
+plot(shares.sum(), "Child shares", display = display.data_window)
+plot(skipped, "Internal missing minutes", display = display.data_window)
+plot(clockCode, "Ordered clocks and shares", display = display.data_window)
+plot(priceCode, "Ordered OHLC", display = display.data_window)

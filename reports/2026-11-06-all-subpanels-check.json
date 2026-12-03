@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-06",
+  "symbol": "6182",
+  "analysis_date": "2026-11-05",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "daily_panels": [
+    "volume",
+    "foreign",
+    "investment_trust",
+    "broker",
+    "bollinger_bandwidth",
+    "KD",
+    "MACD"
+  ],
+  "minute_intervals": [
+    1,
+    5,
+    10,
+    15,
+    30,
+    60
+  ],
+  "minute_panels": [
+    "volume",
+    "bollinger_bandwidth",
+    "KD",
+    "MACD"
+  ],
+  "checks": {
+    "daily_panel_round_trips": 14,
+    "minute_panel_round_trips": 48,
+    "post_deploy_daily_checks": 5,
+    "fixed_selection_preserved": true,
+    "no_horizontal_layout_overflow": true,
+    "tooltip_bounds_passed": true,
+    "click_minute_KD_pins_time": "2026-11-05 11:00",
+    "escape_unpins": true
+  },
+  "fix": "Signed institutional/broker net selling shares now display negative lots instead of missing; turnover volume still rejects negative inputs",
+  "verified_net_lots": {
+    "foreign": "+486.556",
+    "trust": "0",
+    "broker": "−1,987.797"
+  },
+  "frontend_tests": {
+    "passed": 41,
+    "failed": 0
+  },
+  "typescript_vite_build": "passed",
+  "notes": [
+    "Large-minute indicators with insufficient warmup remain unavailable, rather than zero",
+    "No minute-level institutional data invented; tested institutional panels on daily chart"
+  ],
+  "screenshots": [
+    "2026-11-06-all-subpanels.png",
+    "2026-11-06-minute-panels-narrow.png"
+  ]
+}

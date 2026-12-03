@@ -1,0 +1,788 @@
+{
+  "TWSE:2317": [
+    {
+      "date": "2022-03-31",
+      "available_at": "2022-05-16T15:25:13+08:00",
+      "document": "202201_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q1_consolidared_report(c).pdf",
+      "document_sha256": "198ea343012df7efb8d79802c550355265e5e2c74fefdbf9d742f8f1a94f94c4",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        73
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2022-06-30",
+      "available_at": "2022-08-15T14:27:14+08:00",
+      "document": "202202_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q2_consolidared_report(c).pdf",
+      "document_sha256": "b3d9348fa3085a2d2cd47b52fba8207c39f1d87b7b57ba6165684f00a411efdc",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        8,
+        76
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        76
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        76
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2022-09-30",
+      "available_at": "2022-11-30T14:29:52+08:00",
+      "document": "202203_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q3_consolidared_report(c)_1669703015.pdf",
+      "document_sha256": "415e0c65946cdf70cd181e386f5b52cb805c78cd173c5fcef28f2123da8ea46a",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        7,
+        76
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        76
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        76
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2022-12-31",
+      "available_at": "2023-03-16T17:42:10+08:00",
+      "document": "202204_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q4_consolidared_report(c).pdf",
+      "document_sha256": "a01ba3a09dd4bce80078df984bcf4046d23d149661940cf6fc85b2db5027402d",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        12,
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        73
+      ],
+      "par_twd": 10,
+      "par_pages": [],
+      "issued_count_unit": 1000,
+      "q4_basic_uses_outstanding": true,
+      "q4_dilution_from_ytd": true
+    },
+    {
+      "date": "2023-03-31",
+      "available_at": "2023-05-15T17:26:41+08:00",
+      "document": "202301_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "d48b1e4b1ae5597bb523f65ceee85411258d9ef0ae3991cacbefcf19355f7d8f",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        6,
+        67
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        68
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        67
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2023-06-30",
+      "available_at": "2023-08-14T18:20:35+08:00",
+      "document": "202302_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "28ec7f4a6c0b0582582a73ba5d6928ed9d97a5a0c1499361099d42c537653f44",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        7,
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2023-09-30",
+      "available_at": "2023-11-14T18:36:17+08:00",
+      "document": "202303_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "eeaf8f323637a6e583e00fb28ba13da661c1fe5be2653d9d34065635a8f626d7",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        6,
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2023-12-31",
+      "available_at": "2024-03-15T19:14:37+08:00",
+      "document": "202304_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "cf7eed2bda33a1e9c276e3d8ca2f37c7ffc2a750622ada7528ca6e4ea81980d4",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        13,
+        71
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [],
+      "issued_count_unit": 1000,
+      "q4_basic_uses_outstanding": true
+    },
+    {
+      "date": "2024-03-31",
+      "available_at": "2024-05-15T16:53:00+08:00",
+      "document": "202401_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "ce42afe1202a1bcfb204811cb6107048765f22136c6e3c991e4daf471f9e1ee7",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        6,
+        66
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        67
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        66
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2024-06-30",
+      "available_at": "2024-08-14T19:04:15+08:00",
+      "document": "202402_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "365c2d9cdf7c9708d4167fe9615c39cb72d030ed50e70bfed858e705e0992034",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138629906000,
+      "capital_pages": [
+        7,
+        71
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        71
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2024-09-30",
+      "available_at": "2024-11-14T17:37:44+08:00",
+      "document": "202403_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "5e65fc52ba248ff2deabbab90d06933d000d7eabaa625c46ab0aa2091983cca3",
+      "capital_field": "CapitalStock",
+      "capital_twd": 138907293000,
+      "capital_pages": [
+        6
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        71
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        70,
+        71
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2024-12-31",
+      "available_at": "2025-03-17T18:54:55+08:00",
+      "document": "202404_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138907293000,
+      "capital_pages": [
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        73
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000,
+      "q4_basic_uses_outstanding": true
+    },
+    {
+      "date": "2025-03-31",
+      "available_at": "2025-05-15T18:17:13+08:00",
+      "document": "202501_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138917019000,
+      "capital_pages": [
+        6,
+        68
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        68
+      ],
+      "par_twd": 10,
+      "par_pages": [],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2025-06-30",
+      "available_at": "2025-08-14T16:32:48+08:00",
+      "document": "202502_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 138917019000,
+      "capital_pages": [
+        7,
+        71
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        71
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2025-09-30",
+      "available_at": "2025-11-14T15:35:05+08:00",
+      "document": "202503_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "381507eac36fdf688e8421011fb85e3bf391bca372405d61dd22e29115731ae2",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 139642223000,
+      "capital_pages": [
+        6,
+        71
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2025-12-31",
+      "available_at": "2026-03-16T18:37:49+08:00",
+      "document": "202504_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 139642223000,
+      "capital_pages": [
+        72
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        73
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        72
+      ],
+      "issued_count_unit": 1000,
+      "q4_basic_uses_outstanding": true
+    },
+    {
+      "date": "2026-03-31",
+      "available_at": "2026-05-15T17:36:43+08:00",
+      "document": "202601_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 140034032000,
+      "capital_pages": [
+        6,
+        65
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        67
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        66
+      ],
+      "issued_count_unit": 1000
+    },
+    {
+      "date": "2026-06-30",
+      "available_at": "2026-08-14T17:47:54+08:00",
+      "document": "202602_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 140286486000,
+      "capital_pages": [
+        71
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        72
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        71
+      ],
+      "issued_count_unit": 1000,
+      "filed_issued_thousands": 14027166,
+      "filed_issued_page": 71
+    },
+    {
+      "date": "2026-09-30",
+      "available_at": "2026-11-16T16:52:24+08:00",
+      "document": "202603_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7024ecf1b637771fa0218cd33cdf055d1079a6f8599635ceb6d3dd44fe37be67",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 140757465000,
+      "capital_pages": [
+        6,
+        69
+      ],
+      "treasury_shares": 1483078,
+      "treasury_pages": [
+        70
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        69
+      ],
+      "issued_count_unit": 1000,
+      "filed_issued_thousands": 14075746,
+      "filed_issued_page": 69
+    }
+  ],
+  "TPEX:6488": [
+    {
+      "date": "2022-03-31",
+      "available_at": "2022-05-04T19:01:50+08:00",
+      "document": "202201_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6884b5a8a001a2032ba30662d8761a84394de46ece86eedcc11d5f0ee9545c9e",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4372500000,
+      "capital_pages": [
+        4,
+        24
+      ],
+      "treasury_shares": 2013000,
+      "treasury_pages": [
+        26
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        24
+      ]
+    },
+    {
+      "date": "2022-06-30",
+      "available_at": "2022-08-03T17:40:38+08:00",
+      "document": "202202_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7de12b1d20dac9cf38183a754abb41fce5cf24c22ce9a1083cecb7824f66f34d",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4372500000,
+      "capital_pages": [
+        4,
+        24
+      ],
+      "treasury_shares": 2013000,
+      "treasury_pages": [
+        26
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        24
+      ]
+    },
+    {
+      "date": "2022-09-30",
+      "available_at": "2022-11-02T17:46:20+08:00",
+      "document": "202203_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "9deb7c2ef373413faabd6590498b867ca8600af3d9cdc17a5fcc0219b0e76a42",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4372500000,
+      "capital_pages": [
+        4,
+        24
+      ],
+      "treasury_shares": 2013000,
+      "treasury_pages": [
+        26,
+        46
+      ],
+      "par_twd": 10,
+      "par_pages": [
+        24
+      ]
+    },
+    {
+      "date": "2022-12-31",
+      "available_at": "2023-03-15T18:47:05+08:00",
+      "document": "202204_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e84b365c18517df74e3c4d873669ada6db8db6cb58c86139bb97fac055eea8d0",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4352370000,
+      "capital_pages": [
+        8,
+        48
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        48
+      ],
+      "q4_dilution_from_ytd": true,
+      "q4_diluted_eps_uses_basic_profit": true
+    },
+    {
+      "date": "2023-03-31",
+      "available_at": "2023-05-03T19:04:48+08:00",
+      "document": "202301_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "32e07445494d95f584c6c23d3d1d43349d6b16b6d983749cda0adc185a8bf7a5",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4352370000,
+      "capital_pages": [
+        4,
+        24
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        24
+      ]
+    },
+    {
+      "date": "2023-06-30",
+      "available_at": "2023-08-02T18:08:09+08:00",
+      "document": "202302_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "20a1a002a3465aaca8450f572d0b748800802e6a2422bd0e21ee876ca03d22a8",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4352370000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [
+        4
+      ],
+      "par_twd": 10,
+      "par_pages": []
+    },
+    {
+      "date": "2023-09-30",
+      "available_at": "2023-11-08T19:30:12+08:00",
+      "document": "202303_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e50c97d83f1cc5d9b051118f9da6875626e8979a5cf8d02c76185a866e6904e4",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4352370000,
+      "capital_pages": [
+        4,
+        26
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        26
+      ]
+    },
+    {
+      "date": "2023-12-31",
+      "available_at": "2024-02-29T14:44:30+08:00",
+      "document": "202304_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_FY2023-Consolidated-Financial-Statements_CN.pdf",
+      "document_sha256": "c1ad293207f74c69838727dd56624545e8e009c9575fff2c2756edf768bd4050",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4361137000,
+      "capital_pages": [
+        8,
+        52
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        52
+      ]
+    },
+    {
+      "date": "2024-03-31",
+      "available_at": "2024-05-08T19:13:16+08:00",
+      "document": "202401_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_2024Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abf1ef39a7d4e44e363b1180c07fdb9de2b5afa1e5dd52590f046402ac8ffabb",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4361137000,
+      "capital_pages": [
+        4,
+        28
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        28
+      ]
+    },
+    {
+      "date": "2024-06-30",
+      "available_at": "2024-08-07T19:18:28+08:00",
+      "document": "202402_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/GlobalWafers_2024Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "193cc47b856fe2da495e49d6218c87ade2e1bc4661de6bc13f59835397e1e07d",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        29
+      ]
+    },
+    {
+      "date": "2024-09-30",
+      "available_at": "2024-11-06T18:04:56+08:00",
+      "document": "202403_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/2024Q3_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "a2531f318a8ffcfbf9e103eb6a9b2e2e48a74d7af9b8b5237683d8f8e2e27b88",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [],
+      "filed_issued_thousands": 478114,
+      "filed_issued_page": 29
+    },
+    {
+      "date": "2024-12-31",
+      "available_at": "2025-02-26T19:48:29+08:00",
+      "document": "202404_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/FY2024_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "3986818dedef48fe51ae279d963f40d7cc305b05f0208f5334d8b76c6ae702b3",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        8,
+        52
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        52
+      ],
+      "filed_issued_thousands": 478114,
+      "filed_issued_page": 53
+    },
+    {
+      "date": "2025-03-31",
+      "available_at": "2025-05-07T18:47:29+08:00",
+      "document": "202501_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "cd489e25e92cd214f4bd12653e84444cdd121ca8fd4cbfeb37aacfbaaf914a8f",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": []
+    },
+    {
+      "date": "2025-06-30",
+      "available_at": "2025-08-06T19:42:27+08:00",
+      "document": "202502_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "f86eef8a50f2ea2466d3f27c7dbc2c932670e6bf506613e66858deb216825839",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        27
+      ]
+    },
+    {
+      "date": "2025-09-30",
+      "available_at": "2025-11-05T19:08:24+08:00",
+      "document": "202503_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/GlobalWafers_2025Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "85fe9a239051d415d169e3ea1bc7ed5bcdd8d4fddef34ea85bf4ce8f709331a0",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        28
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "available_at": "2026-03-10T15:58:39+08:00",
+      "document": "202504_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/FY2025_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "4d2c363274b285512b661677e28a9afbca8a63f7cbf827af8d1ab0d3df278170",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        8,
+        50
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        50
+      ],
+      "filed_issued_thousands": 478114,
+      "filed_issued_page": 50
+    },
+    {
+      "date": "2026-03-31",
+      "available_at": "2026-05-11T16:07:12+08:00",
+      "document": "202601_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "30375d8441d746efdb292d41a9354b102bdbbd96a6495dcecf36f477218793ac",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        27
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "available_at": "2026-08-07T15:22:28+08:00",
+      "document": "202602_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "8b23bb27baa389809c0fb27c63fec020cf6af4cb30d302e30a7afae25c3b2819",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 4781137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        27
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "available_at": "2026-11-06T16:17:41+08:00",
+      "document": "202603_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abe8aa34ea65d7e2aa4ebc79e3d5d0f8c56ff55261ec212bd5160148b960acca",
+      "capital_field": "OrdinaryShare",
+      "capital_twd": 5281137000,
+      "capital_pages": [
+        4
+      ],
+      "treasury_shares": 0,
+      "treasury_pages": [],
+      "par_twd": 10,
+      "par_pages": [
+        27
+      ],
+      "filed_issued_thousands": 528113,
+      "filed_issued_page": 27
+    }
+  ]
+}

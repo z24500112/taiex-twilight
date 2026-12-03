@@ -1,0 +1,1668 @@
+{
+  "fixture": "pine-tv-taiwan-marker-glyphs-20261127.json",
+  "fixture_sha256": "9808474cb07b43e72963b9cf435b55a31a9d4654e2dda1394519a53888259afb",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "bars": 300,
+  "cases": [
+    {
+      "version": 4,
+      "group": "outlines",
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 1160,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 40,
+        "expectedLabelCount": 40
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 1160,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 40,
+        "expectedLabelCount": 40
+      },
+      "images": []
+    },
+    {
+      "version": 6,
+      "group": "outlines",
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-outlines-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 1160,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 40,
+        "expectedLabelCount": 40
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "arrowup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 1160,
+          "differences": 0
+        },
+        "markers": {
+          "arrowup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "arrowdown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangleup": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "triangledown": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 40,
+        "expectedLabelCount": 40
+      },
+      "images": []
+    },
+    {
+      "version": 6,
+      "group": "sizes",
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-sizes-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "up auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 3480,
+          "differences": 0
+        },
+        "markers": {
+          "up auto": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up large": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down large": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 120,
+        "expectedLabelCount": 120
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "up auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1760922000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 3480,
+          "differences": 0
+        },
+        "markers": {
+          "up auto": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up large": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down large": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 120,
+        "expectedLabelCount": 120
+      },
+      "images": []
+    },
+    {
+      "version": 6,
+      "group": "spacing",
+      "program": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "up auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 288,
+            "firstValid": 1756774800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 289,
+            "firstValid": 1756861200000,
+            "lastValid": 1793667600000,
+            "maxError": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1762390800000,
+            "lastValid": 1793926800000,
+            "maxError": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1759798800000,
+            "lastValid": 1791334800000,
+            "maxError": 0
+          },
+          "up small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757552400000,
+            "lastValid": 1794358800000,
+            "maxError": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1760403600000,
+            "lastValid": 1791939600000,
+            "maxError": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "up large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1758157200000,
+            "lastValid": 1794963600000,
+            "maxError": 0
+          },
+          "down large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1758243600000,
+            "lastValid": 1795050000000,
+            "maxError": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1758502800000,
+            "lastValid": 1792630800000,
+            "maxError": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 289,
+            "firstValid": 1758589200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 3481,
+          "differences": 0
+        },
+        "markers": {
+          "up auto": {
+            "compared": 300,
+            "signals": 12,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "signals": 11,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up large": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down large": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "signals": 11,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 119,
+        "expectedLabelCount": 119
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Upper": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Lower": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "up auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 288,
+            "firstValid": 1756774800000,
+            "lastValid": 1793581200000,
+            "maxError": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 289,
+            "firstValid": 1756861200000,
+            "lastValid": 1793667600000,
+            "maxError": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1762390800000,
+            "lastValid": 1793926800000,
+            "maxError": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1759798800000,
+            "lastValid": 1791334800000,
+            "maxError": 0
+          },
+          "up small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757466000000,
+            "lastValid": 1794272400000,
+            "maxError": 0
+          },
+          "down small": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757552400000,
+            "lastValid": 1794358800000,
+            "maxError": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1760403600000,
+            "lastValid": 1791939600000,
+            "maxError": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1757898000000,
+            "lastValid": 1792026000000,
+            "maxError": 0
+          },
+          "up large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1758157200000,
+            "lastValid": 1794963600000,
+            "maxError": 0
+          },
+          "down large": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 291,
+            "firstValid": 1758243600000,
+            "lastValid": 1795050000000,
+            "maxError": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 290,
+            "firstValid": 1758502800000,
+            "lastValid": 1792630800000,
+            "maxError": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 289,
+            "firstValid": 1758589200000,
+            "lastValid": 1795395600000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 3481,
+          "differences": 0
+        },
+        "markers": {
+          "up auto": {
+            "compared": 300,
+            "signals": 12,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down auto": {
+            "compared": 300,
+            "signals": 11,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up tiny": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down tiny": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down small": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up normal": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down normal": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up large": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down large": {
+            "compared": 300,
+            "signals": 9,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "up huge": {
+            "compared": 300,
+            "signals": 10,
+            "differences": 0,
+            "unexpected": 0
+          },
+          "down huge": {
+            "compared": 300,
+            "signals": 11,
+            "differences": 0,
+            "unexpected": 0
+          }
+        },
+        "labelCount": 119,
+        "expectedLabelCount": 119
+      },
+      "images": [
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-wide.png",
+          "slotPixels": 4,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up auto",
+              "height": 3,
+              "width": 3,
+              "actualHeight": 3,
+              "actualWidth": 3,
+              "matchingScanlines": 3,
+              "outlineMatched": true
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 3,
+              "actualHeight": 12,
+              "actualWidth": 3,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 3,
+              "actualHeight": 24,
+              "actualWidth": 3,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up normal",
+              "height": 39,
+              "width": 3,
+              "actualHeight": 39,
+              "actualWidth": 3,
+              "matchingScanlines": 39,
+              "outlineMatched": true
+            },
+            {
+              "title": "up large",
+              "height": 57,
+              "width": 3,
+              "actualHeight": 57,
+              "actualWidth": 3,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "up huge",
+              "height": 76,
+              "width": 3,
+              "actualHeight": 76,
+              "actualWidth": 3,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            },
+            {
+              "title": "down auto",
+              "height": 3,
+              "width": 3,
+              "actualHeight": 3,
+              "actualWidth": 3,
+              "matchingScanlines": 3,
+              "outlineMatched": true
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 3,
+              "actualHeight": 12,
+              "actualWidth": 3,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "down small",
+              "height": 24,
+              "width": 3,
+              "actualHeight": 24,
+              "actualWidth": 3,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "down normal",
+              "height": 39,
+              "width": 3,
+              "actualHeight": 39,
+              "actualWidth": 3,
+              "matchingScanlines": 39,
+              "outlineMatched": true
+            },
+            {
+              "title": "down large",
+              "height": 57,
+              "width": 3,
+              "actualHeight": 57,
+              "actualWidth": 3,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down huge",
+              "height": 76,
+              "width": 3,
+              "actualHeight": 76,
+              "actualWidth": 3,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-medium.png",
+          "slotPixels": 15,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up auto",
+              "height": 9,
+              "width": 5,
+              "actualHeight": 9,
+              "actualWidth": 5,
+              "matchingScanlines": 9,
+              "outlineMatched": true
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 5,
+              "actualHeight": 12,
+              "actualWidth": 5,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 5,
+              "actualHeight": 24,
+              "actualWidth": 5,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up normal",
+              "height": 39,
+              "width": 5,
+              "actualHeight": 39,
+              "actualWidth": 5,
+              "matchingScanlines": 39,
+              "outlineMatched": true
+            },
+            {
+              "title": "up large",
+              "height": 57,
+              "width": 5,
+              "actualHeight": 57,
+              "actualWidth": 5,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "up huge",
+              "height": 76,
+              "width": 5,
+              "actualHeight": 76,
+              "actualWidth": 5,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            },
+            {
+              "title": "down auto",
+              "height": 9,
+              "width": 5,
+              "actualHeight": 9,
+              "actualWidth": 5,
+              "matchingScanlines": 9,
+              "outlineMatched": true
+            },
+            {
+              "title": "down tiny",
+              "height": 12,
+              "width": 5,
+              "actualHeight": 12,
+              "actualWidth": 5,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "down small",
+              "height": 24,
+              "width": 5,
+              "actualHeight": 24,
+              "actualWidth": 5,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "down normal",
+              "height": 39,
+              "width": 5,
+              "actualHeight": 39,
+              "actualWidth": 5,
+              "matchingScanlines": 39,
+              "outlineMatched": true
+            },
+            {
+              "title": "down large",
+              "height": 57,
+              "width": 5,
+              "actualHeight": 57,
+              "actualWidth": 5,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down huge",
+              "height": 76,
+              "width": 5,
+              "actualHeight": 76,
+              "actualWidth": 5,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-large.png",
+          "slotPixels": 27,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 17,
+              "actualHeight": 24,
+              "actualWidth": 17,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up large",
+              "height": 57,
+              "width": 17,
+              "actualHeight": 57,
+              "actualWidth": 17,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down small",
+              "height": 24,
+              "width": 17,
+              "actualHeight": 24,
+              "actualWidth": 17,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "down large",
+              "height": 57,
+              "width": 17,
+              "actualHeight": 57,
+              "actualWidth": 17,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down huge",
+              "height": 76,
+              "width": 17,
+              "actualHeight": 76,
+              "actualWidth": 17,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-large-early.png",
+          "slotPixels": 27,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up auto",
+              "height": 15,
+              "width": 17,
+              "actualHeight": 15,
+              "actualWidth": 17,
+              "matchingScanlines": 15,
+              "outlineMatched": true
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 17,
+              "actualHeight": 12,
+              "actualWidth": 17,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 17,
+              "actualHeight": 24,
+              "actualWidth": 17,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up large",
+              "height": 57,
+              "width": 17,
+              "actualHeight": 57,
+              "actualWidth": 17,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "up huge",
+              "height": 76,
+              "width": 17,
+              "actualHeight": 76,
+              "actualWidth": 17,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            },
+            {
+              "title": "down auto",
+              "height": 15,
+              "width": 17,
+              "actualHeight": 15,
+              "actualWidth": 17,
+              "matchingScanlines": 15,
+              "outlineMatched": true
+            },
+            {
+              "title": "down small",
+              "height": 24,
+              "width": 17,
+              "actualHeight": 24,
+              "actualWidth": 17,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "down large",
+              "height": 57,
+              "width": 17,
+              "actualHeight": 57,
+              "actualWidth": 17,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down huge",
+              "height": 76,
+              "width": 17,
+              "actualHeight": 76,
+              "actualWidth": 17,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-xl.png",
+          "slotPixels": 48,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 25,
+              "actualHeight": 24,
+              "actualWidth": 25,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up large",
+              "height": 57,
+              "width": 25,
+              "actualHeight": 57,
+              "actualWidth": 25,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down small",
+              "height": 24,
+              "width": 25,
+              "actualHeight": 24,
+              "actualWidth": 25,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "down large",
+              "height": 57,
+              "width": 25,
+              "actualHeight": 57,
+              "actualWidth": 25,
+              "matchingScanlines": 57,
+              "outlineMatched": true
+            },
+            {
+              "title": "down huge",
+              "height": 76,
+              "width": 25,
+              "actualHeight": 76,
+              "actualWidth": 25,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            }
+          ]
+        },
+        {
+          "file": "pine-tv-taiwan-marker-glyphs-20261127-spacing-v6-xl-early.png",
+          "slotPixels": 48,
+          "renderScale": 1.5,
+          "checks": [
+            {
+              "title": "up auto",
+              "height": 25,
+              "width": 25,
+              "actualHeight": 25,
+              "actualWidth": 25,
+              "matchingScanlines": 25,
+              "outlineMatched": true
+            },
+            {
+              "title": "up tiny",
+              "height": 12,
+              "width": 26,
+              "actualHeight": 12,
+              "actualWidth": 26,
+              "matchingScanlines": 12,
+              "outlineMatched": true
+            },
+            {
+              "title": "up small",
+              "height": 24,
+              "width": 25,
+              "actualHeight": 24,
+              "actualWidth": 25,
+              "matchingScanlines": 24,
+              "outlineMatched": true
+            },
+            {
+              "title": "up huge",
+              "height": 76,
+              "width": 25,
+              "actualHeight": 76,
+              "actualWidth": 25,
+              "matchingScanlines": 76,
+              "outlineMatched": true
+            },
+            {
+              "title": "down auto",
+              "height": 25,
+              "width": 25,
+              "actualHeight": 25,
+              "actualWidth": 25,
+              "matchingScanlines": 25,
+              "outlineMatched": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true,
+  "renderer": {
+    "src/pine-marker-geometry.ts": "3c522130c2f46d15701c95a3e1ae9b763e30674c52dc82e9c807f6d2bd470a4a",
+    "pine-vela-build.ts": "6bd184e186bc4d8b42b5c2c565cabe09950e97082bf2920bfdb66d39758d57de"
+  },
+  "seriesAndMarkersMatched": true,
+  "outlines": {
+    "samples": 49,
+    "matched": 49
+  }
+}

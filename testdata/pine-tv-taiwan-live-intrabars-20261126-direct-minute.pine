@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine Taiwan Direct Minute v6", overlay=true, precision=10)
+const int start = timestamp("25 Nov 2026 13:05 +0800")
+const int stop = timestamp("26 Nov 2026 09:21 +0800")
+if time >= start and time < stop
+    string meta = timeframe.period + "," + syminfo.tickerid + "," + syminfo.timezone + "," + syminfo.session + "," + str.tostring(syminfo.mintick)
+    string price = str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(open) + "," + str.tostring(high) + "," + str.tostring(low) + "," + str.tostring(close) + "," + str.tostring(volume)
+    log.info("TWMINLIVE|" + str.tostring(timenow) + "|" + str.tostring(barstate.ishistory) + "," + str.tostring(barstate.isrealtime) + "," + str.tostring(barstate.isnew) + "," + str.tostring(barstate.isconfirmed) + "|" + meta + "|" + price)
+plot(close, display=display.none)

@@ -1,0 +1,26 @@
+//@version=6
+indicator("TW v6 ticker option aliases", precision=12, calc_bars_count=24)
+alternate = input.bool(true, "Alternate")
+b = alternate ? backadjustment.on : backadjustment.off
+s = alternate ? settlement_as_close.off : settlement_as_close.on
+build(bArg, sArg) => ticker.new("TWSE", "2330", session.regular, adjustment.none, bArg, sArg)
+modify(bArg, sArg) => ticker.modify(ticker.new("TWSE", "2330", session.regular, adjustment.none), settlement_as_close=sArg, backadjustment=bArg)
+id = build(b, s)
+changed = modify(b, s)
+position = bar_index % 3
+prior = position == 0 ? backadjustment.inherit : position == 1 ? backadjustment.on : backadjustment.off
+[nTime, nClose, nID] = request.security(id, timeframe.period, [time, close, syminfo.tickerid])
+[mTime, mClose, mID] = request.security(changed, timeframe.period, [time, close, syminfo.tickerid])
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(nTime, "New time")
+plot(nClose, "New close")
+plot(mTime, "Modify time")
+plot(mClose, "Modify close")
+plot(nID == mID ? 1 : 0, "Requested IDs equal")
+plot(id == changed ? 1 : 0, "Constructor IDs equal")
+plot(b == backadjustment.on ? 1 : 0, "Back on")
+plot(s == settlement_as_close.on ? 1 : 0, "Settlement on")
+plot(prior == b ? close : na, "Chosen back")
+plot(prior != backadjustment.inherit ? close : na, "Explicit back")

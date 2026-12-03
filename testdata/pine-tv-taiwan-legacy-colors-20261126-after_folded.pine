@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_folded", precision=8)
+tone = color.red
+plot(close, "PCR_after_folded", color=true ? tone : color.blue)
+if close > open
+    tone := color.lime

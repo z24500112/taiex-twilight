@@ -1,0 +1,472 @@
+{
+  "source": "TradingView in-app browser, Pine Editor, Download chart data and Strategy Report List of Trades",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "strategyTradeTimeResolution": "day",
+  "initialCapital": 1000000,
+  "plots": [
+    "TWLS Position",
+    "TWLS Average",
+    "TWLS Open",
+    "TWLS Closed",
+    "TWLS Net",
+    "TWLS Equity"
+  ],
+  "sources": {
+    "v1-open-0": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-0.pine",
+      "version": 1,
+      "sha256": "c1c8c7b3761ccec64e3bfd4ecb00adade716fb65241845633b3248bc8a79d166",
+      "editorFingerprint": "7b73a123",
+      "name": "Pine TW Legacy SL 1 O0"
+    },
+    "v1-open-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-1.pine",
+      "version": 1,
+      "sha256": "7a92397904b1c958b1e62ca71c4286c605c7896186cb4a9fabd5aee84f6212ca",
+      "editorFingerprint": "3567681f",
+      "name": "Pine TW Legacy SL 1 O1"
+    },
+    "default-open-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-default-open-1.pine",
+      "version": 1,
+      "sha256": "55c9072d8860b20f0a1ac5a442a7b788ac22fc3ad6aeea2d913f62ab4ecd9a0b",
+      "editorFingerprint": "84011a21",
+      "name": "Pine TW Legacy SL Default O1"
+    },
+    "v2-open-0": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-0.pine",
+      "version": 2,
+      "sha256": "c2c09a0e69a288120773dd536aabbf8709942c96968e9309a29d6c24fed0e8e7",
+      "editorFingerprint": "cfacb037",
+      "name": "Pine TW Legacy SL 2 O0"
+    },
+    "v2-open-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-1.pine",
+      "version": 2,
+      "sha256": "a6afa1d03bd5da0ba5e3202393bc5d6745559d3041d8ada48ded658e82a22ff7",
+      "editorFingerprint": "9014af63",
+      "name": "Pine TW Legacy SL 2 O1"
+    },
+    "v3-open-0": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-0.pine",
+      "version": 3,
+      "sha256": "2ecec2f573010ab1fc7c7690891414a9b50bda96e52f6bed1b2c4af50deb1171",
+      "editorFingerprint": "b15ac4f7",
+      "name": "Pine TW Legacy SL 3 O0"
+    },
+    "v3-open-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-1.pine",
+      "version": 3,
+      "sha256": "1de13afd2b5410304f77b53893fd3bc952b44baec7e95aa2c2b79f12d890f1ba",
+      "editorFingerprint": "e60ef223",
+      "name": "Pine TW Legacy SL 3 O1"
+    },
+    "v4-open-0": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-0.pine",
+      "version": 4,
+      "sha256": "75fbb78dff65a165d4a6dac6997b25d8b1b2c3f47b807729b3773e4a951bb14b",
+      "editorFingerprint": "baa3486b",
+      "name": "Pine TW Legacy SL 4 O0"
+    },
+    "v4-open-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-1.pine",
+      "version": 4,
+      "sha256": "ccb2eb9299caf1c6e2efac9b538ea9adb5b64295da738f6aa85f1d544b5b8bfc",
+      "editorFingerprint": "2f270a39",
+      "name": "Pine TW Legacy SL 4 O1"
+    },
+    "v4-close-0": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-0.pine",
+      "version": 4,
+      "sha256": "cab12ac05fc11ac987320ae7b42ec213f27d1d03914fd525ad69be96f97593e5",
+      "editorFingerprint": "5da1e7bc",
+      "name": "Pine TW Legacy SL 4 C0"
+    },
+    "v4-close-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-1.pine",
+      "version": 4,
+      "sha256": "0733fb6a740b1d3824c7daa6eef6c9c0e7d6adda7c3c3641f7ae7ee2efba2f22",
+      "editorFingerprint": "646a7028",
+      "name": "Pine TW Legacy SL 4 C1"
+    },
+    "v1-close-unsupported": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-close-unsupported.pine",
+      "version": 1,
+      "sha256": "cc08cdfb3ade883e72706f3557ab79d05082b716e2fade92c174f8411c91e17a",
+      "editorFingerprint": "467c5378",
+      "name": "Pine TW Legacy SL 1 C1"
+    },
+    "v2-close-unsupported": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-close-unsupported.pine",
+      "version": 2,
+      "sha256": "10106f9949e8ba1c9deb5a70c9b99fd31237e31a6d7826cdff0f75ed04fe02e6",
+      "editorFingerprint": "d90a9ab4",
+      "name": "Pine TW Legacy SL 2 C1"
+    },
+    "v3-close-unsupported": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-close-unsupported.pine",
+      "version": 3,
+      "sha256": "9c900f2d4d000fca823ef03f4f19b5434177208479f6cfa64afc9976aa836086",
+      "editorFingerprint": "5b8bc9f4",
+      "name": "Pine TW Legacy SL 3 C1"
+    },
+    "v1-fill-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-fill-1.pine",
+      "version": 1,
+      "sha256": "ecbf3ae6b77d58863a9be218846306db3a7b8fa797622d579365b74f4242c84e",
+      "editorFingerprint": "57a79e3e",
+      "name": "Pine TW Legacy SL 1 F1"
+    },
+    "v4-fill-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-fill-1.pine",
+      "version": 4,
+      "sha256": "23a3d47830667b9c5c1c6655cade0a50fc31e1bddabcbbc911916b3f18c64306",
+      "editorFingerprint": "0925f226",
+      "name": "Pine TW Legacy SL 4 F1"
+    },
+    "v2-fill-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-fill-1.pine",
+      "version": 2,
+      "sha256": "cdb44b4acbd28c1898615339c70d71154598ae89bf1aeb2be9e953a9a2f083bc",
+      "editorFingerprint": "a5b7bdba",
+      "name": "Pine TW Legacy SL 2 F1"
+    },
+    "v3-fill-1": {
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-fill-1.pine",
+      "version": 3,
+      "sha256": "7cf84d0a1f4db4243e591640d69719dd5ed1adb78f5a1880eeab42db7f9ab27a",
+      "editorFingerprint": "821a9efa",
+      "name": "Pine TW Legacy SL 3 F1"
+    }
+  },
+  "captures": [
+    {
+      "id": "v1-open-0",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-0-chart.csv.gz",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-0-trades.csv.gz",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "tradeRows": 12,
+      "closed": 4,
+      "open": 2
+    },
+    {
+      "id": "v1-open-1",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-1-chart.csv.gz",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-open-1-trades.csv.gz",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "default-open-1",
+      "version": 1,
+      "omitted": true,
+      "close": false,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-default-open-1-chart.csv.gz",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-default-open-1-trades.csv.gz",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v2-open-0",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-0-chart.csv.gz",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-0-trades.csv.gz",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "tradeRows": 12,
+      "closed": 4,
+      "open": 2
+    },
+    {
+      "id": "v2-open-1",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-1-chart.csv.gz",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-open-1-trades.csv.gz",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v3-open-0",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-0-chart.csv.gz",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-0-trades.csv.gz",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "tradeRows": 12,
+      "closed": 4,
+      "open": 2
+    },
+    {
+      "id": "v3-open-1",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-1-chart.csv.gz",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-open-1-trades.csv.gz",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v4-open-0",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-0-chart.csv.gz",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-0-trades.csv.gz",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "tradeRows": 12,
+      "closed": 4,
+      "open": 2
+    },
+    {
+      "id": "v4-open-1",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-1-chart.csv.gz",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-open-1-trades.csv.gz",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v4-close-0",
+      "version": 4,
+      "omitted": false,
+      "close": true,
+      "verify": 0,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-0-chart.csv.gz",
+      "csv_sha256": "b2543481762dc13c8b7cce7642c3853eb8580403b65ee05a0f0f37a5a252c068",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-0-trades.csv.gz",
+      "trades_sha256": "1e505d6a0df8b2d9dabdfaeaf3d35dae629624c1e1f8d0023d5647fff2ee77db",
+      "tradeRows": 34,
+      "closed": 15,
+      "open": 2
+    },
+    {
+      "id": "v4-close-1",
+      "version": 4,
+      "omitted": false,
+      "close": true,
+      "verify": 1,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-1-chart.csv.gz",
+      "csv_sha256": "7777963d305f4698b62c4247fe67f04dd4c0db7b6f948000f76c77cffd4bad10",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-close-1-trades.csv.gz",
+      "trades_sha256": "2311884589cdfd25461bd6fd94e02864a62c132543ca3508e85a244169656c50",
+      "tradeRows": 32,
+      "closed": 15,
+      "open": 1
+    },
+    {
+      "id": "v1-fill-1",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-fill-1-chart.csv.gz",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v1-fill-1-trades.csv.gz",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v4-fill-1",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-fill-1-chart.csv.gz",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v4-fill-1-trades.csv.gz",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v2-fill-1",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-fill-1-chart.csv.gz",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v2-fill-1-trades.csv.gz",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    },
+    {
+      "id": "v3-fill-1",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-fill-1-chart.csv.gz",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "exportRows": 316,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "bars": 16,
+      "trades_file": "pine-tv-taiwan-legacy-stop-limit-20261125-v3-fill-1-trades.csv.gz",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "tradeRows": 10,
+      "closed": 4,
+      "open": 1
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-close-unsupported",
+      "version": 1,
+      "location": [
+        1,
+        1
+      ],
+      "messages": [
+        "Error: Cannot call `strategy` with arguments (literal__string, literal__integer, literal__integer, literal__bool, literal__integer); available overloads: strategy(literal__string, literal__string, literal__bool, literal__integer, integer, literal__integer, literal__bool, literal__bool, integer, literal__integer, literal__string, float, float, literal__string, literal__bool, literal__bool, literal__string, literal__integer, literal__string, literal__float, literal__string, literal__string, string) => void",
+        "Error: Unknown argument `process_orders_on_close`;"
+      ],
+      "stage": "compile"
+    },
+    {
+      "id": "v2-close-unsupported",
+      "version": 2,
+      "location": [
+        2,
+        1
+      ],
+      "messages": [
+        "Cannot call `strategy` with arguments (literal__string, literal__integer, literal__integer, literal__bool, literal__integer); available overloads: strategy(literal__string, literal__string, literal__bool, literal__integer, integer, literal__integer, literal__bool, literal__bool, integer, literal__integer, literal__string, float, float, literal__string, literal__bool, literal__bool, literal__string, literal__integer, literal__string, literal__float, literal__string, literal__string, string) => void",
+        "Unknown argument `process_orders_on_close`;"
+      ],
+      "stage": "compile"
+    },
+    {
+      "id": "v3-close-unsupported",
+      "version": 3,
+      "location": [
+        2,
+        1
+      ],
+      "messages": [
+        "Cannot call `strategy` with arguments (literal string, initial_capital=literal integer, pyramiding=literal integer, process_orders_on_close=literal bool, backtest_fill_limits_assumption=literal integer); available overloads: strategy(const string, const string, const bool, const integer, const integer, const integer, const bool, const bool, const integer, const integer, const string, const float, const float, const string, const bool, const bool, const string, const integer, const string, const float, const string, const string, const string) => void"
+      ],
+      "stage": "compile"
+    }
+  ]
+}

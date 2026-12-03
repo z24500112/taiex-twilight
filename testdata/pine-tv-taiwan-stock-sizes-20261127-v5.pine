@@ -1,0 +1,9 @@
+//@version=5
+indicator("TW stock size constants 5", precision=4)
+plot(volume, title="Size clock shares")
+plot(open, title=size.auto)
+plot(high, title=size.tiny)
+plot(low, title=size.small)
+plot(close, title=size.normal)
+plot(hl2, title=size.large)
+plot(ohlc4, title=size.huge)

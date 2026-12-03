@@ -1,0 +1,126 @@
+ Image twstock-local:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 575B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/golang:1.27.3-bookworm
+#5 DONE 0.7s
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 133B done
+#6 DONE 0.0s
+
+#7 [backend 1/7] FROM docker.io/library/golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0
+#7 resolve docker.io/library/golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0 0.0s done
+#7 DONE 0.0s
+
+#8 [frontend 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d
+#8 resolve docker.io/library/node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d 0.0s done
+#8 DONE 0.0s
+
+#9 [runtime 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+#9 resolve docker.io/library/debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc 0.0s done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 629.20kB 0.1s done
+#10 DONE 0.1s
+
+#11 [frontend 3/6] COPY web/package*.json ./
+#11 CACHED
+
+#12 [frontend 2/6] WORKDIR /src
+#12 CACHED
+
+#13 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#13 CACHED
+
+#14 [frontend 5/6] COPY web/ ./
+#14 DONE 0.2s
+
+#15 [frontend 6/6] RUN npm run build
+#15 0.220 
+#15 0.220 > twstock-afterhours@1.0.0 build
+#15 0.220 > tsc -b && vite build
+#15 0.220 
+#15 3.454 vite v7.3.7 building client environment for production...
+#15 3.503 transforming...
+#15 6.006 ✓ 722 modules transformed.
+#15 6.163 rendering chunks...
+#15 6.353 computing gzip size...
+#15 6.377 dist/index.html                            0.79 kB │ gzip:   0.45 kB
+#15 6.377 dist/assets/DataExplorer-DGJDlk24.css      7.31 kB │ gzip:   1.89 kB
+#15 6.377 dist/assets/index-Cw0rL2qi.css            79.31 kB │ gzip:  17.36 kB
+#15 6.377 dist/assets/intraday-E41DGt9I.js           1.69 kB │ gzip:   0.86 kB
+#15 6.377 dist/assets/Realtime-DF2hu-mX.js           9.53 kB │ gzip:   3.67 kB
+#15 6.377 dist/assets/IntradayChart-DqoZHQx5.js     14.82 kB │ gzip:   6.38 kB
+#15 6.377 dist/assets/DataExplorer-ITZGtoRv.js      24.08 kB │ gzip:   9.05 kB
+#15 6.377 dist/assets/browser-BkO7YKQo.js           25.78 kB │ gzip:  10.13 kB
+#15 6.377 dist/assets/index-BD3FZExT.js          1,087.78 kB │ gzip: 365.10 kB
+#15 6.377 
+#15 6.377 (!) Some chunks are larger than 500 kB after minification. Consider:
+#15 6.377 - Using dynamic import() to code-split the application
+#15 6.377 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#15 6.377 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#15 6.377 ✓ built in 2.90s
+#15 DONE 6.4s
+
+#16 [backend 5/7] COPY cmd ./cmd
+#16 CACHED
+
+#17 [backend 6/7] COPY internal ./internal
+#17 CACHED
+
+#18 [backend 2/7] WORKDIR /src
+#18 CACHED
+
+#19 [backend 4/7] RUN go mod download
+#19 CACHED
+
+#20 [runtime 4/6] RUN mkdir -p /var/lib/twstock && chown 10001:10001 /var/lib/twstock
+#20 CACHED
+
+#21 [backend 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/twstock ./cmd/twstock
+#21 CACHED
+
+#22 [runtime 2/6] COPY --from=backend /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#22 CACHED
+
+#23 [runtime 3/6] WORKDIR /app
+#23 CACHED
+
+#24 [backend 3/7] COPY go.mod go.sum ./
+#24 CACHED
+
+#25 [runtime 5/6] COPY --from=backend /out/twstock /app/twstock
+#25 CACHED
+
+#26 [runtime 6/6] COPY --from=frontend /src/dist /app/web/dist
+#26 DONE 0.0s
+
+#27 exporting to image
+#27 exporting layers 0.1s done
+#27 exporting manifest sha256:3f9246090c973d2891b53eb110a05c0bc6a5b08376624c2d4f1cdd83106592ba done
+#27 exporting config sha256:77fc20eb8813cc5ce13ae586cb292e1a04bf25eb041dc6474d99145c2ae0f9db done
+#27 exporting attestation manifest sha256:8e53b8ef0aa0e1a8482682b74eda8a2bc68346da19a87897c0bf07bfb40e774c done
+#27 exporting manifest list sha256:b06da0b699763056e9ae7646d6fbea3584f43b0b642a58705fac96320508b01c done
+#27 naming to docker.io/library/twstock-local:latest done
+#27 unpacking to docker.io/library/twstock-local:latest 0.0s done
+#27 DONE 0.1s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ Image twstock-local:latest Built 

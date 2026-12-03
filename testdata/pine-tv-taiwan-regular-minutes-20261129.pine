@@ -1,0 +1,18 @@
+//@version=6
+indicator("TW v6 official stock minutes", overlay=true, precision=10, calc_bars_count=30, dynamic_requests=true)
+v(float x) => na(x) ? "~" : str.tostring(x, "#.##########")
+quote() =>
+    syminfo.tickerid + "|" + timeframe.period + "|" + v(time) + "|" + v(time_close) + "|" + v(open) + "|" + v(high) + "|" + v(low) + "|" + v(close) + "|" + v(volume)
+packet() =>
+    quote() + "|" + v(time[1]) + "|" + v(volume[1]) + "|" + v(time[3]) + "|" + v(ta.change(volume)) + "|" + v(ta.mom(close, 3)) + "|" + v(ta.roc(close, 3)) + "|" + v(ta.sma(volume, 3))
+bool chosen = year == 2026 and month == 11 and (dayofmonth == 3 or dayofmonth == 4 or dayofmonth == 5 or dayofmonth == 26 or dayofmonth == 27)
+if chosen
+    log.info("MHD|" + quote())
+for symbol in array.from("TPEX:6488", "TWSE_DLY:0050")
+    for frame in array.from("1", "5", "10", "15", "30", "60")
+        rows = request.security_lower_tf(symbol, frame, packet(), calc_bars_count=8000)
+        if chosen
+            log.info("MGR|" + v(time) + "|" + symbol + "|" + frame + "|" + str.tostring(array.size(rows)))
+            for row in rows
+                log.info("MBR|" + v(time) + "|" + row)
+plot(close, "Host close")

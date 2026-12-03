@@ -1,0 +1,83 @@
+{
+  "source": "臺灣證券交易所 發行量加權股價指數歷史資料",
+  "program": "MI_5MINS_HIST",
+  "purpose": "Exchange sessions at fiscal period end",
+  "archive": {
+    "file": "pine-twse-taiwan-fh-sessions-20261203-raw.json.gz",
+    "sha256": "9add0fee2286d02002c30c663300aeeb6221b7a524e7d1aa93098264862360d4"
+  },
+  "months": [
+    {
+      "month": "200506",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20050601&response=json",
+      "sha256": "1b1515ba641ca2fa14097566a9e64d455041ecaa56f9530691bbe7232d993c2c",
+      "first": "2005-06-01",
+      "last": "2005-06-30",
+      "rows": 22
+    },
+    {
+      "month": "200512",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20051201&response=json",
+      "sha256": "38c7c378acb163dea97cb21df940008e920a118013bc56769ef4a8511cc55cee",
+      "first": "2005-12-01",
+      "last": "2005-12-30",
+      "rows": 22
+    },
+    {
+      "month": "200601",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20060101&response=json",
+      "sha256": "342d086d7fc9a118a24aa10f30a5cc4735db4bc9d714e63f1d2513bd85cbac49",
+      "first": "2006-01-02",
+      "last": "2006-01-25",
+      "rows": 18
+    },
+    {
+      "month": "200606",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20060601&response=json",
+      "sha256": "3a0fb87ee510f371e807350fd8f7209d9976649c40e347c0d45f1d2ec4be3f36",
+      "first": "2006-06-01",
+      "last": "2006-06-30",
+      "rows": 22
+    },
+    {
+      "month": "200612",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20061201&response=json",
+      "sha256": "d1fdcfc3c14ff0f12cb5c396555a14abce150bdf558dbc0a6da3da7db268982f",
+      "first": "2006-12-01",
+      "last": "2006-12-29",
+      "rows": 21
+    },
+    {
+      "month": "200706",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20070601&response=json",
+      "sha256": "1514ceaa1774f8dd6c42a5b52019b04ba52df3dc2be00ccac32d3da0e43c0953",
+      "first": "2007-06-01",
+      "last": "2007-06-29",
+      "rows": 20
+    },
+    {
+      "month": "200712",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20071201&response=json",
+      "sha256": "782cd786f6a10d87faeae07fbd9e0b3025e86a07d2104ffe4b15f695c66443b9",
+      "first": "2007-12-03",
+      "last": "2007-12-31",
+      "rows": 21
+    },
+    {
+      "month": "201406",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20140601&response=json",
+      "sha256": "f1c2de5ad98ca640e5d0ee9f2ad9478f263a8026a3d8633ebf5a984fa3c060fc",
+      "first": "2014-06-03",
+      "last": "2014-06-30",
+      "rows": 20
+    },
+    {
+      "month": "201412",
+      "url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?date=20141201&response=json",
+      "sha256": "2870edb7dac2df9682b4d315fa63b1067623779bce2702bb23e0242c121b401a",
+      "first": "2014-12-01",
+      "last": "2014-12-31",
+      "rows": 24
+    }
+  ]
+}

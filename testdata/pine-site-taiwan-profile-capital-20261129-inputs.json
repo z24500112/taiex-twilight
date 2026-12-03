@@ -1,0 +1,313 @@
+[
+  {
+    "date": "2026-11-27",
+    "symbol": "0050",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "0050",
+      "stock_name": "元大台灣50",
+      "InternationalCode": "TW0000050004",
+      "RecentlyDeclareDate": "2026-07-02",
+      "NumberOfSharesIssued": 26576500000,
+      "ForeignInvestmentShares": 707791737,
+      "ForeignInvestmentRemainRatio": 97.33,
+      "ForeignInvestmentSharesRatio": 2.66,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 25868708263,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785219695774,
+    "fetched_at": "2026-11-27T21:13:39.695726+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2317",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "OrdinaryShare",
+      "value": 140757465000,
+      "stock_id": "2317",
+      "origin_name": "普通股股本"
+    },
+    "revision": 1795871580039455,
+    "fetched_at": "2026-11-28T21:13:00.039397+08:00",
+    "record_key": "72"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2317",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+      "value": 1483078,
+      "stock_id": "2317",
+      "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+    },
+    "revision": 1795871580039455,
+    "fetched_at": "2026-11-28T21:13:00.039397+08:00",
+    "record_key": "98"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "2317",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "2317",
+      "stock_name": "鴻海",
+      "InternationalCode": "TW0002317005",
+      "RecentlyDeclareDate": "2026-05-26",
+      "NumberOfSharesIssued": 14028648626,
+      "ForeignInvestmentShares": 5536618607,
+      "ForeignInvestmentRemainRatio": 60.53,
+      "ForeignInvestmentSharesRatio": 39.46,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 8492030019,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785218093746,
+    "fetched_at": "2026-11-27T21:13:38.093711+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2330",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+      "value": 0,
+      "stock_id": "2330",
+      "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+    },
+    "revision": 1795871579577977,
+    "fetched_at": "2026-11-28T21:12:59.57787+08:00",
+    "record_key": "100"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2330",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "OrdinaryShare",
+      "value": 259323650000,
+      "stock_id": "2330",
+      "origin_name": "普通股股本"
+    },
+    "revision": 1795871579577977,
+    "fetched_at": "2026-11-28T21:12:59.57787+08:00",
+    "record_key": "70"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "2330",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "2",
+      "stock_id": "2330",
+      "stock_name": "台積電",
+      "InternationalCode": "TW0002330008",
+      "RecentlyDeclareDate": "2026-11-27",
+      "NumberOfSharesIssued": 25932364970,
+      "ForeignInvestmentShares": 17517636906,
+      "ForeignInvestmentRemainRatio": 32.44,
+      "ForeignInvestmentSharesRatio": 67.55,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 8414728064,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785214904487,
+    "fetched_at": "2026-11-27T21:13:34.904458+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2412",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "OrdinaryShare",
+      "value": 77574465000,
+      "stock_id": "2412",
+      "origin_name": "普通股股本"
+    },
+    "revision": 1795871574304739,
+    "fetched_at": "2026-11-28T21:12:54.30463+08:00",
+    "record_key": "72"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "2412",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+      "value": 0,
+      "stock_id": "2412",
+      "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+    },
+    "revision": 1795871574304739,
+    "fetched_at": "2026-11-28T21:12:54.30463+08:00",
+    "record_key": "94"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "2412",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "2412",
+      "stock_name": "中華電",
+      "InternationalCode": "TW0002412004",
+      "RecentlyDeclareDate": "2026-05-11",
+      "NumberOfSharesIssued": 7757446545,
+      "ForeignInvestmentShares": 1443415584,
+      "ForeignInvestmentRemainRatio": 30.39,
+      "ForeignInvestmentSharesRatio": 18.6,
+      "ChineseInvestmentUpperLimitRatio": 0,
+      "ForeignInvestmentRemainingShares": 2357733223,
+      "ForeignInvestmentUpperLimitRatio": 49
+    },
+    "revision": 1795785218250022,
+    "fetched_at": "2026-11-27T21:13:38.250007+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "2881",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "2881",
+      "stock_name": "富邦金",
+      "InternationalCode": "TW0002881000",
+      "RecentlyDeclareDate": "2026-06-15",
+      "NumberOfSharesIssued": 14007364952,
+      "ForeignInvestmentShares": 2613805136,
+      "ForeignInvestmentRemainRatio": 81.33,
+      "ForeignInvestmentSharesRatio": 18.66,
+      "ChineseInvestmentUpperLimitRatio": 9.99,
+      "ForeignInvestmentRemainingShares": 11393559816,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785215668564,
+    "fetched_at": "2026-11-27T21:13:35.668508+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "5425",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "OrdinaryShare",
+      "value": 2634854000,
+      "stock_id": "5425",
+      "origin_name": "普通股股本"
+    },
+    "revision": 1795871572954583,
+    "fetched_at": "2026-11-28T21:12:52.954412+08:00",
+    "record_key": "56"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "5425",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+      "value": 18768750,
+      "stock_id": "5425",
+      "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+    },
+    "revision": 1795871572954583,
+    "fetched_at": "2026-11-28T21:12:52.954412+08:00",
+    "record_key": "74"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "5425",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "5425",
+      "stock_name": "台半",
+      "InternationalCode": "",
+      "RecentlyDeclareDate": "2026-05-12",
+      "NumberOfSharesIssued": 263485486,
+      "ForeignInvestmentShares": 63442056,
+      "ForeignInvestmentRemainRatio": 75.9,
+      "ForeignInvestmentSharesRatio": 24.07,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 200001775,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785221758793,
+    "fetched_at": "2026-11-27T21:13:41.758764+08:00",
+    "record_key": "0"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "6488",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "OrdinaryShare",
+      "value": 5281137000,
+      "stock_id": "6488",
+      "origin_name": "普通股股本"
+    },
+    "revision": 1795871573700124,
+    "fetched_at": "2026-11-28T21:12:53.699913+08:00",
+    "record_key": "62"
+  },
+  {
+    "date": "2026-09-30",
+    "symbol": "6488",
+    "dataset": "TaiwanStockBalanceSheet",
+    "payload": {
+      "date": "2026-09-30",
+      "type": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+      "value": 0,
+      "stock_id": "6488",
+      "origin_name": "母公司暨子公司所持有之母公司庫藏股股數"
+    },
+    "revision": 1795871573700124,
+    "fetched_at": "2026-11-28T21:12:53.699913+08:00",
+    "record_key": "80"
+  },
+  {
+    "date": "2026-11-27",
+    "symbol": "6488",
+    "dataset": "TaiwanStockShareholding",
+    "payload": {
+      "date": "2026-11-27",
+      "note": "",
+      "stock_id": "6488",
+      "stock_name": "環球晶",
+      "InternationalCode": "",
+      "RecentlyDeclareDate": "2026-10-14",
+      "NumberOfSharesIssued": 528113725,
+      "ForeignInvestmentShares": 162761256,
+      "ForeignInvestmentRemainRatio": 69.18,
+      "ForeignInvestmentSharesRatio": 30.81,
+      "ChineseInvestmentUpperLimitRatio": 100,
+      "ForeignInvestmentRemainingShares": 365352469,
+      "ForeignInvestmentUpperLimitRatio": 100
+    },
+    "revision": 1795785216616211,
+    "fetched_at": "2026-11-27T21:13:36.616135+08:00",
+    "record_key": "0"
+  }
+]

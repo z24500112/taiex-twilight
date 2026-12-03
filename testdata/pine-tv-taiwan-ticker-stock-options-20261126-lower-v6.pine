@@ -1,0 +1,11 @@
+//@version=6
+indicator("Pine TW Guarded Synthetic Intrabars 6", overlay=true, dynamic_requests=true)
+sourceID = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.none)
+targetID = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.splits)
+invalidID = ticker.inherit(ticker.heikinashi(sourceID), targetID)
+var array<float> prices = na
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2026, 11, 9, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+    log.info("TID~before~" + str.tostring(time) + "~" + invalidID)
+    prices := request.security_lower_tf(invalidID, "1D", close, ignore_invalid_symbol=true)
+    log.info("TID~after~" + str.tostring(time) + "~" + (na(prices) ? "na" : str.tostring(array.size(prices))))
+plot(close, "Requested close", display=display.none)

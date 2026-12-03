@@ -1,0 +1,58 @@
+{
+  "watchdog_ms": 30000,
+  "cases": [
+    {
+      "fixture": "pine-tv-taiwan-nested-history-20261128.json",
+      "fixture_sha256": "e8f27620828d26e6dee6e66e76f768efd6f639b4b2fabb89428198232a7b2327",
+      "id": "signed-repeat",
+      "source_sha256": "2d3577fb00bcc06c6e56b127651185dbfa81b603ec1acc33d32347d7dcc61c74",
+      "csv_sha256": "cfde99186a94ad7681b65021e6b4ab0dcef93a3b5c2bfd8dfaacabedc0c36e2d",
+      "runtime_sha256": "ce83422a8da947ac0bd4dc82b88d4491b8c79fa9e079d7716501688c9d24c8f4",
+      "lane": "native",
+      "attempts": [
+        {
+          "execution": "concurrent-browser-suites",
+          "result": {
+            "status": "timeout",
+            "reads": [
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ],
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "execution": "sequential-browser",
+          "started_at": "2026-12-02T11:46:08.192Z",
+          "duration_ms": 25204,
+          "result": {
+            "status": "model",
+            "compared": 8400,
+            "differences": 0
+          }
+        }
+      ]
+    }
+  ]
+}

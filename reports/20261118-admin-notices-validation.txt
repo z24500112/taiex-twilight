@@ -1,0 +1,23 @@
+管理員限定提示驗收 — 2026-11-18
+
+範圍
+前次全站盤點 A01–A19 的開發、背景收集、驗證與管理說明，改由共用 AdminOnly / isAdministrator 控制。
+唯一顯示條件：登入身分 role=admin 且 status=active。
+一般會員、其他角色、未知身分、讀取中與未啟用管理員均不渲染這些提示。
+正常行情數字、持股週增減、必要缺資料提醒與操作限制保留。
+本次為前端顯示控制；沒有變更會員身分、資料庫、既有後端授權或所有 API 回應欄位。
+
+驗證
+1. npm test：100 / 100 通過，包含新增 5 項管理員提示測試。
+2. 測試使用實際 React 元件的伺服器渲染，覆蓋管理員、一般會員、其他角色、空身分與未啟用管理員。
+3. 測試確認提示子元件不會掛載，且持股數字與週增減等內容仍在。
+4. Docker 前端 TypeScript 與 Vite production build 通過。原有大檔案分塊建議仍存在，不影響建置。
+5. 部署：docker compose up -d --no-deps api；api healthy。
+6. 實際管理員瀏覽器確認指數／期貨頁可正常顯示行情與回補提示。
+7. 一般會員與其他角色由元件渲染測試驗證，未變更實際帳號進行切換測試。
+
+產物
+測試紀錄：reports/20261118-admin-notices-tests.txt
+管理員畫面：reports/20261118-admin-notices-admin.jpg
+修改前來源備份：backups/admin-notices-20261118/source-before.tgz
+映像 manifest：sha256:e099eaafeb5c91d8fdbfa3f58aafd1fcc126689acd580363caad757931222699

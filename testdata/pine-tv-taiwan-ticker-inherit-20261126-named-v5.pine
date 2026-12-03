@@ -1,0 +1,43 @@
+//@version=5
+indicator("Pine TW Ticker Named Arguments 5", overlay=true, dynamic_requests=true)
+n(x) => str.tostring(x, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+emitID(key, value) => log.info("TI~" + key + "~" + value)
+emit(key, id, tf) =>
+    [t, e, o, h, l, c, v, ctx] = request.security(id, tf, [time, time_close, open, high, low, close, volume, syminfo.tickerid], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+    log.info("TIR~" + n(time) + "~" + key + "~" + quote(t, e, o, h, l, c, v) + "~" + ctx)
+from = timestamp("Asia/Taipei", 2026, 11, 9, 0, 0)
+through = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+active = barstate.isconfirmed and time >= from and time < through
+anchor = timestamp("Asia/Taipei", 2026, 11, 24, 9, 0)
+baseID = "TWSE_DLY:2330"
+targetID = "TWSE_DLY:00662"
+rawBase = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.none)
+splitBase = ticker.new("TWSE_DLY", "2330", session.regular, adjustment.splits)
+rawTarget = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.none)
+splitTarget = ticker.new("TWSE_DLY", "00662", session.regular, adjustment.splits)
+inheritPos = ticker.inherit(rawBase, targetID)
+inheritMixed = ticker.inherit(rawBase, symbol=targetID)
+inheritNamed = ticker.inherit(symbol=targetID, from_tickerid=rawBase)
+haPos = ticker.heikinashi(inheritPos)
+haNamed = ticker.heikinashi(symbol=inheritNamed)
+standardPos = ticker.standard(haPos)
+standardNamed = ticker.standard(symbol=haNamed)
+standardDefault = ticker.standard()
+if active
+    log.info("TIQ~" + quote(time, time_close, open, high, low, close, volume))
+    emit("mixedDay", inheritMixed, "1D")
+    emit("namedWeek", inheritNamed, "1W")
+    emit("haNamedDay", haNamed, "1D")
+    emit("standardNamedWeek", standardNamed, "1W")
+    emit("standardDefaultDay", standardDefault, "1D")
+if time == anchor and barstate.isconfirmed
+    emitID("inheritPos", inheritPos)
+    emitID("inheritMixed", inheritMixed)
+    emitID("inheritNamed", inheritNamed)
+    emitID("haPos", haPos)
+    emitID("haNamed", haNamed)
+    emitID("standardPos", standardPos)
+    emitID("standardNamed", standardNamed)
+    emitID("standardDefault", standardDefault)
+plot(close, "Reference", display=display.none)

@@ -1,0 +1,41 @@
+//@version=6
+indicator("TW v6 intermittent momentum calls", precision=10, calc_bars_count=48, dynamic_requests=true)
+int period = input.int(3, "Period", minval=1, maxval=40)
+num(float value) => na(value) ? "~" : str.tostring(value, "#.##########")
+signedValue() => bar_index % 5 == 0 ? 0.0 : -close
+movement(float src, int k) =>
+    num(src) + ":" + num(src[k]) + ":" + num(ta.mom(src, k)) + ":" + num(ta.roc(src, k)) + ":" + num(ta.change(src, k))
+intermittent(bool enabled, float src, int k) =>
+    string selected = "!"
+    if enabled
+        selected := movement(src, k)
+    selected
+packet(int length) =>
+    int k = 1 + bar_index % length
+    float body = close - open
+    float sparse = bar_index % 7 == 2 ? na : body
+    string bar = syminfo.tickerid + ":" + timeframe.period + ":" + str.tostring(bar_index) + ":" + num(time) + ":" + num(time_close) + ":" + num(open) + ":" + num(high) + ":" + num(low) + ":" + num(close) + ":" + num(volume)
+    string inputs = str.tostring(length) + ":" + str.tostring(k) + ":" + num(body) + ":" + num(sparse)
+    string continuous = movement(body, k)
+    string even = intermittent(bar_index % 2 == 0, close, k)
+    string third = intermittent(bar_index % 3 == 0, sparse, k)
+    string branch = bar_index % 4 == 0 ? movement(body, 2) : movement(signedValue(), 1)
+    string repeated = ""
+    for j = 0 to 1
+        repeated += (j == 0 ? "" : "/") + movement(j == 0 ? close : body, j + 1)
+    bar + "|" + inputs + "|" + continuous + "/" + even + "/" + third + "/" + branch + "/" + repeated
+string own = packet(period)
+string peer = request.security("TWSE_DLY:2317", timeframe.period, packet(period), gaps=barmerge.gaps_off, calc_bars_count=48)
+string week = request.security("TWSE_DLY:2317", "1W", packet(period), lookahead=barmerge.lookahead_off, calc_bars_count=48)
+string gaps = request.security("TWSE_DLY:2317", "1W", packet(period), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, calc_bars_count=48)
+array<string> children = request.security_lower_tf("TWSE_DLY:2317", "1", packet(period), calc_bars_count=48)
+word(string value) => na(value) ? "~" : value
+string stamp = num(time)
+log.info("MVH;" + own)
+log.info("MVR;" + stamp + ";" + word(peer) + ";" + word(week) + ";" + word(gaps))
+log.info("MVL;" + stamp + ";" + str.tostring(array.size(children)))
+for [i, child] in children
+    log.info("MVI;" + stamp + ";" + str.tostring(i) + ";" + child)
+plot(ta.mom(close, period), "Price momentum")
+plot(ta.roc(close, period), "Rate of change")
+plot(ta.change(close, period), "Price change")

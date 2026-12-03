@@ -1,0 +1,16 @@
+{
+    "accepted": 221,
+    "rejected": [
+        {
+            "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?CEA25699B1A411ECB2DA005056BE380E",
+            "reason": "證交所停止買賣及恢復買賣公告",
+            "source": "twse-history-audit",
+            "symbol": "1435",
+            "source_key": "CEA25699B1A411ECB2DA005056BE380E:1435",
+            "start_date": "2022-04-07",
+            "resume_date": "2023-03-20",
+            "verified_resume": "2023-03-20"
+        }
+    ],
+    "candidates": 222
+}

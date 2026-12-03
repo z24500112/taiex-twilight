@@ -1,0 +1,4 @@
+//@version=6
+indicator("Taiwan Currency Session", overlay=true, precision=10)
+plot(time_close, "CLOSE_TIME")
+plot(volume, "CC_CLOCK_VOLUME")

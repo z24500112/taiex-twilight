@@ -1,0 +1,31 @@
+//@version=6
+indicator("TW v6 signed volume archive", overlay=false, precision=0, calc_bars_count=1000)
+import TradingView/ta/14 as tv
+num(float x) => str.tostring(x, "#.################")
+[t, z, o, h, l, c, v, prev] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, open, high, low, close, volume, close[1]], calc_bars_count=200000)
+[buy, sell, delta] = tv.requestUpAndDownVolume("1")
+[od, hd, ld, cd] = tv.requestVolumeDelta("1", "1D")
+[ow, hw, lw, cw] = tv.requestVolumeDelta("1", "1W")
+n = t.size()
+var int running = 0
+running += n
+if barstate.ishistory
+    log.info("VDP|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume) + "|" + str.tostring(n) + "|" + str.tostring(running) + "|" + num(buy) + "|" + num(sell) + "|" + num(delta) + "|" + num(od) + "|" + num(hd) + "|" + num(ld) + "|" + num(cd) + "|" + num(ow) + "|" + num(hw) + "|" + num(lw) + "|" + num(cw))
+    if n > 0
+        string chunk = ""
+        int start = 0
+        for i = 0 to n - 1
+            string row = str.tostring(t.get(i)) + "," + str.tostring(z.get(i)) + "," + num(o.get(i)) + "," + num(h.get(i)) + "," + num(l.get(i)) + "," + num(c.get(i)) + "," + num(v.get(i)) + "," + num(prev.get(i))
+            chunk += (i == start ? "" : ";") + row
+            if i - start == 31 or i == n - 1
+                log.info("VDM|" + syminfo.tickerid + "|" + str.tostring(time) + "|" + str.tostring(start) + "|" + chunk)
+                chunk := ""
+                start := i + 1
+plot(bar_index, "VA Index")
+plot(time, "VA Time")
+plot(volume, "VA Shares")
+plot(n, "VA Count")
+plot(running, "VA Total minutes")
+plot(buy, "VA Positive")
+plot(sell, "VA Negative")
+plot(delta, "VA Delta")

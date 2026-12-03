@@ -1,0 +1,29 @@
+//@version=6
+indicator("TW v6 method and builtin overloads", overlay=false, calc_bars_count=24)
+type Range
+    float top
+    float bottom
+method get(array<float> prices, string which) =>
+    which == "last" ? array.last(prices) : array.first(prices)
+method get(Range span, int side) =>
+    side == 1 ? span.top : span.bottom
+method scale(Range span, float factor = 1.0) =>
+    factor * (span.top - span.bottom)
+method scale(Range span, bool upper) =>
+    upper ? span.top : span.bottom
+n(float value) =>
+    str.tostring(value, "#.############")
+prices = array.from(open, close)
+span = Range.new(high, low)
+a = prices.get(0)
+b = prices.get(1)
+c = prices.get("last")
+d = prices.get(which="first")
+e = span.get(1)
+f = span.get(0)
+g = span.scale()
+h = span.scale(factor=2)
+i = span.scale(close >= open)
+if barstate.isconfirmed
+    log.info("MOB|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(a) + "|" + n(b) + "|" + n(c) + "|" + n(d) + "|" + n(e) + "|" + n(f) + "|" + n(g) + "|" + n(h) + "|" + n(i))
+plot(close, "Host close")

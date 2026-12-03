@@ -1,0 +1,13 @@
+//@version=1
+study("Pine Taiwan Bands 1", overlay=false, precision=12)
+ready = time >= 1756656000000
+sourcePrice = ready ? close : na
+sparsePrice = ready and (dayofmonth + hour + minute) % 7 != 2 ? close : na
+zeroSource = ready ? 0.0 : na
+dynamicLen = 4 + dayofmonth % 3
+[macdLine, signalLine, histogram] = macd(sparsePrice, 3, 7, 4)
+plot(macdLine, title="TCB_MACD")
+plot(signalLine, title="TCB_SIGNAL")
+plot(histogram, title="TCB_HIST")
+plot(cci(sparsePrice, 5), title="TCB_CCI")
+plot(cci(zeroSource, 4), title="TCB_CCI_ZERO")

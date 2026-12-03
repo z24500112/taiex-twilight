@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW invalid width 6", precision=8)
+n = int(na)
+plot(volume, "Shares")
+plot(ta.range(close, n), "Width")

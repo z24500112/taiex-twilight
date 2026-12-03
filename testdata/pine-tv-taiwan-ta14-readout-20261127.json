@@ -1,0 +1,32 @@
+{
+  "captureDate": "2026-11-27",
+  "layout": "Pine 相容性驗證",
+  "source": "TradingView Pine Editor and Download chart data, UNIX timestamp",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "program": "pine-tv-taiwan-ta14-readout-20261127.pine",
+  "title": "TW ta 14 daily readout",
+  "source_sha256": "d50eacc8573b86199ddd7831c6715033923ed98fb0272ba79914624351f7f3c8",
+  "editor_fingerprint": "6c64af6d",
+  "file": "pine-tv-taiwan-ta14-readout-20261127.csv.gz",
+  "original": "TWSE_DLY_2330, 1D (487).csv",
+  "packed_sha256": "ef600b2f44d4b03d247e0aa6021d76035abd962ce3e8aae2748cce92b0dc78f4",
+  "csv_sha256": "277fe633fb2deecdb8968ba0c728151875101b1d93010c04be9d4be108f53b13",
+  "first": 1787619600000,
+  "last": 1795741200000,
+  "rows": 64,
+  "titles": [
+    "T14 End",
+    "T14 Index",
+    "T14 InputVolume",
+    "T14 DynamicEMA",
+    "T14 Mid",
+    "T14 WeeklyVolume",
+    "T14 Average",
+    "T14 Ratio"
+  ]
+}

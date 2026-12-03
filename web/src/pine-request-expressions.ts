@@ -1,0 +1,225 @@
+import {pineCollectionMutators} from './pine-request-rules'
+
+type Node = {type:string; [key:string]:any}
+type CompilerScope = {getFunctionReturnTupleType:(name:string)=>unknown[]|undefined}
+type Operand = {parent?:Operand; statements:Node[]; parameter?:Node; width?:number}
+
+const currentOperand=new WeakMap<CompilerScope,Operand>()
+const statementOperands=new WeakMap<Node,Operand[]>()
+const parameterOperands=new WeakMap<Node,Operand>()
+const datasetCalls=new Set(['security','security_lower_tf'])
+const seriesStores=new Set(['let','var','const'])
+const collections=new Set(['array','matrix','map'])
+
+const id=(name:string):Node=>({type:'Identifier',name})
+const literal=(value:unknown):Node=>({type:'Literal',value})
+
+function syntaxChildren(node:Node,visit:(child:Node)=>Node) {
+  for(const [key,value] of Object.entries(node)){
+    if(key.startsWith('_')||['parent','loc','leadingComments','trailingComments'].includes(key))continue
+    if(Array.isArray(value)){
+      for(let i=0;i<value.length;i++)if(typeof value[i]?.type==='string')value[i]=visit(value[i])
+    }else if(typeof value?.type==='string')node[key]=visit(value)
+  }
+}
+
+function someNode(node:Node|undefined,test:(node:Node)=>boolean,seen=new WeakSet<Node>()):boolean {
+  if(!node||seen.has(node))return false
+  seen.add(node)
+  if(test(node))return true
+  let found=false
+  syntaxChildren(node,child=>{found ||= someNode(child,test,seen);return child})
+  return found
+}
+
+function unguard(node:Node|undefined) {
+  while(node?._stockRequestGuard)node=node.consequent
+  return node
+}
+
+export function pineRequestParameter(node:Node|undefined):Node|undefined {
+  node=unguard(node)
+  if(node?.type==='CallExpression'&&node.callee.object?.name==='request'&&node.callee.property?.name==='param')return node
+}
+
+export function pineRequestSite(node:Node|undefined):string|undefined {
+  const name=pineRequestParameter(node)?.arguments[2]
+  const token=name?.type==='BinaryExpression'?name.right:name
+  const value=token?.type==='Literal'?token.value:/^['"](p\d+)['"]$/.exec(token?.name??'')?.[1]
+  if(typeof value==='string'&&/^p\d+$/.test(value))return value
+}
+
+function writesCollection(call:Node) {
+  const receiver=call.callee.object
+  if(!receiver||!pineCollectionMutators.has(call.callee.property?.name))return false
+  const namespace=receiver.type==='CallExpression'&&receiver.callee.object?.name==='$'&&
+    receiver.callee.property?.name==='stockCollectionReceiver'?receiver.arguments[1]?.value:receiver.name
+  return collections.has(namespace)
+}
+
+// Record the statements the upstream transformer moves out of the expression
+// argument. Their order and lexical bindings are the same in both contexts.
+export function recordPineRequestHoist(scope:CompilerScope,statement:Node) {
+  const owners:Operand[]=[]
+  for(let operand=currentOperand.get(scope);operand;operand=operand.parent){
+    operand.statements.push(statement)
+    owners.push(operand)
+  }
+  if(owners.length)statementOperands.set(statement,owners)
+}
+
+export function transformPineRequestExpression(arg:Node,scope:CompilerScope,transform:()=>Node) {
+  const parent=currentOperand.get(scope)
+  const intColumns=arg._stockIntIntrabars
+  const width=arg.type==='ArrayExpression'?arg.elements.length:
+    arg.type==='CallExpression'&&arg.callee?.type==='Identifier'?
+      scope.getFunctionReturnTupleType(arg.callee.name)?.length:undefined
+  const operand:Operand={parent,statements:[],width}
+  currentOperand.set(scope,operand)
+  let value:Node
+  try{value=transform()}
+  finally{
+    if(parent)currentOperand.set(scope,parent)
+    else currentOperand.delete(scope)
+  }
+  const binding=value.type==='Identifier'?operand.statements.find(statement=>
+    statement.type==='VariableDeclaration'&&statement.declarations[0]?.id?.name===value.name):undefined
+  const parameter=pineRequestParameter(binding?.declarations[0].init??value)
+  if(parameter&&pineRequestSite(parameter)){
+    if(intColumns)parameter._stockIntIntrabars=intColumns
+    operand.parameter=parameter
+    parameterOperands.set(parameter,operand)
+  }
+  return value
+}
+
+// Fixed-scope requests inside another expression still need their symbol and
+// timeframe bound on the chart. Find the written calls, including ones inside
+// user functions, so the existing static request binder can see those paths.
+export function deferPineRequestExpressions(ast:Node,plans:Record<string,{statelessOnChart:boolean}>):boolean {
+  const functions=new Map<string,Node[]>()
+  const definitions=new Map<string,Node[]>()
+  function name(node:Node|undefined):string|undefined {
+    if(node?.type==='Identifier')return node.name
+    const store=node?.object
+    if(node?.type==='MemberExpression'&&store?.type==='MemberExpression'&&
+      (store.object?.name==='$'||store.object?.name==='$$')&&seriesStores.has(store.property?.name))
+      return store.property.name+'.'+(node.property?.name??node.property?.value)
+  }
+  function define(target:Node,value:Node|undefined) {
+    const key=name(target)
+    if(!key||!value)return
+    const entries=definitions.get(key)??[]
+    entries.push(value)
+    definitions.set(key,entries)
+  }
+  someNode(ast,node=>{
+    if(node.type==='FunctionDeclaration'){
+      const bodies=functions.get(node.id.name)??[]
+      bodies.push(node.body)
+      functions.set(node.id.name,bodies)
+    }
+    if(node.type==='VariableDeclarator')define(node.id,node.init)
+    if(node.type==='AssignmentExpression')define(node.left,node.right)
+    if(node.type==='CallExpression'&&node.callee.object?.name==='$'&&node.callee.property?.name==='set')
+      define(node.arguments[0],node.arguments[1])
+    return false
+  })
+  function reachesCall(node:Node,match:(call:Node)=>boolean,seen:WeakSet<Node>):boolean {
+    return someNode(node,child=>{
+      const key=name(child)
+      if(key&&(definitions.get(key)??[]).some(value=>value!==child&&reachesCall(value,match,seen)))return true
+      if(child.type!=='CallExpression')return false
+      if(match(child))return true
+      const {callee}=child
+      const dispatcher=callee.object?.name==='$'?callee.property?.name:undefined
+      const targets:Node[]=dispatcher==='callMethod'?child.arguments[2]?.elements?.map((entry:Node)=>entry.elements?.[0])??[]:
+        [dispatcher==='call'?child.arguments[0]:callee]
+      return targets.some(arg=>{
+        const target=arg?.type==='CallExpression'&&arg.callee.object?.name==='$'&&arg.callee.property?.name==='get'
+          ?arg.arguments[0]:arg
+        return target?.type==='Identifier'&&(functions.get(target.name)??[]).some(body=>reachesCall(body,match,seen))
+      })
+    },seen)
+  }
+  const guards=new Map<Operand,Node|undefined>()
+  const accessesDataset=(call:Node)=>
+    call.callee.object?.name==='request'&&datasetCalls.has(call.callee.property?.name)||
+    call.callee.object?.name==='$'&&call.callee.property?.name==='callMethod'
+  function condition(operand:Operand):Node|undefined {
+    if(!operand.parameter)return
+    const site=pineRequestSite(operand.parameter)
+    if(!site||plans[site]?.statelessOnChart)return
+    if(guards.has(operand))return guards.get(operand)
+    const parts=[...operand.statements,operand.parameter]
+    const reaches=(match:(call:Node)=>boolean)=>{
+      const seen=new WeakSet<Node>()
+      return parts.some(part=>reachesCall(part,match,seen))
+    }
+    // An operand can also write to collections used by the caller. Preserve
+    // those writes even if the request result itself is discarded.
+    if(reaches(writesCollection)){guards.set(operand,undefined);return}
+    const nested=reaches(accessesDataset)
+    const guard:Node={type:'CallExpression',callee:{type:'MemberExpression',object:id('$'),property:id('stockRequestEvaluation'),computed:false},
+      arguments:[operand.parameter.arguments[2],literal(nested)]}
+    guards.set(operand,guard)
+    return guard
+  }
+  function guarded(value:Node,owners:Operand[],alternate:Node):Node {
+    let test:Node|undefined
+    for(const owner of owners){
+      const next=condition(owner)
+      if(next)test=test?{type:'LogicalExpression',operator:'&&',left:test,right:next}:next
+    }
+    if(!test)return value
+    changed=true
+    return {type:'ConditionalExpression',test,consequent:value,alternate,_stockRequestGuard:true}
+  }
+  const rewritten=new WeakMap<Node,Node>()
+  let changed=false
+  function rewrite(node:Node):Node {
+    const existing=rewritten.get(node)
+    if(existing)return existing
+    rewritten.set(node,node)
+    // Discover dependencies from the current expression before adding guards.
+    const operand=parameterOperands.get(node),owners=statementOperands.get(node)
+    if(operand)condition(operand)
+    if(owners)for(const owner of owners)condition(owner)
+    syntaxChildren(node,rewrite)
+    let result=node
+    if(operand){
+      const hint=operand.width?{type:'ArrayExpression',elements:Array.from({length:operand.width},()=>id('NaN'))}:id('NaN')
+      result=guarded(node,[operand],{type:'ArrayExpression',elements:[hint,node.arguments[2]]})
+    }else if(owners&&node.type==='VariableDeclaration'){
+      for(const declaration of node.declarations){
+        const ownParameter=parameterOperands.get(pineRequestParameter(declaration.init)!)
+        if(declaration.init)declaration.init=guarded(declaration.init,owners.filter(owner=>owner!==ownParameter),id('undefined'))
+      }
+    }else if(owners&&node.type==='ExpressionStatement'){
+      node.expression=guarded(node.expression,owners,id('undefined'))
+    }
+    rewritten.set(node,result)
+    return result
+  }
+  rewrite(ast)
+  return changed
+}
+
+// Replay deferred operands in the requested dataset. The chart can discard
+// operand dependencies unless it must bind fixed nested requests.
+export function projectChartRequestExpressions(ast:Node,dynamic:boolean):Node|undefined {
+  const alwaysDeferred=(test:Node):boolean=>test.type==='LogicalExpression'
+    ?alwaysDeferred(test.left)||alwaysDeferred(test.right):dynamic||test.arguments[1]?.value===false
+  if(!someNode(ast,node=>node._stockRequestGuard&&alwaysDeferred(node.test)))return
+  const chart=structuredClone(ast)
+  const visited=new WeakSet<Node>()
+  function project(node:Node):Node {
+    if(node._stockRequestGuard&&alwaysDeferred(node.test))return project(node.alternate)
+    if(!visited.has(node)){
+      visited.add(node)
+      syntaxChildren(node,project)
+    }
+    return node
+  }
+  return project(chart)
+}

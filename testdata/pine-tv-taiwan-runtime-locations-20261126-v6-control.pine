@@ -1,0 +1,20 @@
+//@version=6
+indicator("Pine Taiwan Runtime Location Control 6", precision=10)
+type Sample
+    float value
+method get_price(Sample self, float extra) =>
+    self.value + extra
+probe = Sample.new(close)
+sample = line.new(bar_index - 1, open, bar_index + 1, close)
+positional = line.get_price(sample, bar_index)
+named = line.get_price(x=bar_index, id=sample)
+instance = sample.get_price(bar_index)
+instanceNamed = sample.get_price(x=bar_index)
+line.delete(sample)
+plot(bar_index, "RLIndex")
+plot(time, "RLClock")
+plot(probe.get_price(5.0), "RLCustom")
+plot(positional, "RLPositional")
+plot(named, "RLNamed")
+plot(instance, "RLInstance")
+plot(instanceNamed, "RLInstanceNamed")

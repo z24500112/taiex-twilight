@@ -1,0 +1,33 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chart": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "version": 6,
+  "calcBarsCount": 300,
+  "source": {
+    "file": "pine-tv-taiwan-currency-codes-20261128-v6.pine",
+    "sha256": "e52c0d8bb1faed90df995f07d37cd94f72e3de0e1c1e58b588c32cfef2bf23f7"
+  },
+  "export": {
+    "file": "pine-tv-taiwan-currency-codes-20261128-v6.csv.gz",
+    "download": "TWSE_DLY_2330, 1D (551).csv",
+    "sha256": "22484ac1c4b44ec48c13d8fd03edec44410d8dd7fa2315235355b789b243a2a7",
+    "csv_sha256": "ef4fe94df7537b25f353a49533d348c2be813a15a90db869701416ecd341f01d",
+    "rows": 300,
+    "first": 1756774800000,
+    "last": 1795741200000
+  },
+  "site": {
+    "file": "pine-site-taiwan-issuer-equity-20261128.json.gz",
+    "sha256": "30f547e2970f06b113525151c1d35f258d615a1a19ce14a3daf6b81466a2fd99"
+  }
+}

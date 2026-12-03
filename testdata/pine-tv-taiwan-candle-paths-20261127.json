@@ -1,0 +1,429 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "captured": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "chartType": "standard candles",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "id": "v1",
+      "version": 1,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v1.pine",
+      "source_sha256": "8368fb4ecdb3c069f7f7fc8e7cef79a6ae9d97d8c36f70134c870ba0143d181c",
+      "original": "TWSE_DLY_2330, 1D (484).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v1.csv.gz",
+      "packed_sha256": "792f6d82c41ab15fd332d34fb043eecf5d39d5f906aac1e98bdb1c47a3ea7648",
+      "csv_sha256": "1a4af8c6a80b9f14eec2835eb9a700c4805aa519703694ddd8b69187cc8d1d99",
+      "columns": [
+        "line",
+        "broken line"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-25-52.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v1.png",
+          "sha256": "a1a03ec6d1e8fbea4a5788a213d5b10e958824d0d8b3092ea9978b0806b28da6",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                13,
+                65
+              ],
+              [
+                0,
+                967
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v2.pine",
+      "source_sha256": "c282cf71794083f03d3f5f82f64b988ed16f0395f506e7d257edff46dfa35dd9",
+      "original": "TWSE_DLY_2330, 1D (483).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v2.csv.gz",
+      "packed_sha256": "792f6d82c41ab15fd332d34fb043eecf5d39d5f906aac1e98bdb1c47a3ea7648",
+      "csv_sha256": "1a4af8c6a80b9f14eec2835eb9a700c4805aa519703694ddd8b69187cc8d1d99",
+      "columns": [
+        "line",
+        "broken line"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-24-52.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v2.png",
+          "sha256": "3de184e2206e8acd6b565cf1111f5ddb5a87000d86cca297717e1b2e04a0c2e5",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                13,
+                65
+              ],
+              [
+                0,
+                967
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v3.pine",
+      "source_sha256": "5381feebcf1bfda1b3876a6b8e11e049a5bf392bc65ef8ae751322630dda837b",
+      "original": "TWSE_DLY_2330, 1D (482).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v3.csv.gz",
+      "packed_sha256": "cc6f71c97606a52e8291aaf6e743846e56fc8042a98fee1d7ec3e7139ba0aa4c",
+      "csv_sha256": "6c7e423a8e340c56f680023ca8fceb28f2b8c142b1407d1d750ab68496ac847f",
+      "columns": [
+        "line",
+        "broken line",
+        "step"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-23-52.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v3.png",
+          "sha256": "6c8cdf20b4d92284fc4d24fa4883f8a5e3bf06d8aad0df43bb4f010f438bfce2",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                24,
+                62
+              ],
+              [
+                0,
+                934
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v4.pine",
+      "source_sha256": "682152f3b0d3f596cc37f687219fd88144737869c60e86b401c256e3c0a1b6dc",
+      "original": "TWSE_DLY_2330, 1D (481).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v4.csv.gz",
+      "packed_sha256": "cc6f71c97606a52e8291aaf6e743846e56fc8042a98fee1d7ec3e7139ba0aa4c",
+      "csv_sha256": "6c7e423a8e340c56f680023ca8fceb28f2b8c142b1407d1d750ab68496ac847f",
+      "columns": [
+        "line",
+        "broken line",
+        "step"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-22-51.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v4.png",
+          "sha256": "8dca516d847a2d3ee0fb5d314842edcd2d01eb79deccfef2066279c1af8949d9",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                24,
+                62
+              ],
+              [
+                0,
+                934
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        }
+      ]
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v5.pine",
+      "source_sha256": "4f9586a69efd3964e934de1bf828b8207bc4a0bceadc99fa26cb81327a73a130",
+      "original": "TWSE_DLY_2330, 1D (480).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v5.csv.gz",
+      "packed_sha256": "467aadb17af852d7fc2fba0b5ecaf81f298504e0cdef7c51e327b3e71ff73be4",
+      "csv_sha256": "1a5bd74c13b5555cbb7fb48e9edda717a4c2c1455d5bfa76fb50e527ba70f946",
+      "columns": [
+        "line",
+        "broken line",
+        "step",
+        "broken step",
+        "diamonds 1",
+        "diamonds 2",
+        "diamonds 4"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-21-35.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v5.png",
+          "sha256": "bbece2fc88585c3bf07f35d386dba700bbb61bdb642b7c6715d9049a8951cd19",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                68,
+                59
+              ],
+              [
+                -4,
+                960
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        }
+      ]
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "program": "pine-tv-taiwan-candle-paths-20261127-v6.pine",
+      "source_sha256": "c959e09de2992dab913774cde5758f98cdfea01cd8c879235af96926e02bf0c2",
+      "original": "TWSE_DLY_2330, 1D (479).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-v6.csv.gz",
+      "packed_sha256": "467aadb17af852d7fc2fba0b5ecaf81f298504e0cdef7c51e327b3e71ff73be4",
+      "csv_sha256": "1a5bd74c13b5555cbb7fb48e9edda717a4c2c1455d5bfa76fb50e527ba70f946",
+      "columns": [
+        "line",
+        "broken line",
+        "step",
+        "broken step",
+        "diamonds 1",
+        "diamonds 2",
+        "diamonds 4"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-20-38.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-v6.png",
+          "sha256": "5ab067789bbb6c208cb9edbbebc7378ee36419f8ec6adf672f833100dc0142f6",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                68,
+                59
+              ],
+              [
+                -4,
+                960
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        },
+        {
+          "view": "price and indicator",
+          "original": "2330_2026-11-27_14-20-19.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-candles-v6.png",
+          "sha256": "1a399a15578aff18664e8aca4487d24aaad4a96fddb4c996021bd6f52d24e2ae",
+          "width": 807,
+          "height": 1105
+        }
+      ]
+    },
+    {
+      "id": "weekdays-v6",
+      "version": 6,
+      "program": "pine-tv-taiwan-plot-styles-20261127-paths-v6.pine",
+      "source_sha256": "25e3ee4a7b94bae2fce4cc32c15084e098fa441f4f4461336aa81f47c1285fea",
+      "original": "TWSE_DLY_2330, 1D (478).csv",
+      "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-v6.csv.gz",
+      "packed_sha256": "5de0ce04c81e7e95317459eff3b818a019463b7f1a4bd094dcb26a093cccba60",
+      "csv_sha256": "be324ecaae48a692e588957a1b0c5e1099fcbd22369099ffa093359803e54706",
+      "columns": [
+        "diamonds",
+        "broken step",
+        "line",
+        "broken line"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "images": [
+        {
+          "view": "indicator",
+          "original": "2330_2026-11-27_14-19-08.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-v6.png",
+          "sha256": "278811fc5d4ae03c71a4e3b546fa0cda1544e15dd43aa2c2a94d782274290611",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-05",
+                21
+              ],
+              [
+                "2026-11-26",
+                593
+              ]
+            ],
+            "price": [
+              [
+                34,
+                85
+              ],
+              [
+                -2,
+                972
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        },
+        {
+          "view": "indicator wide slots",
+          "original": "2330_2026-11-27_14-19-00.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-wide-v6.png",
+          "sha256": "68fa52282a80b360b1c48ebe27564c39dd544d5de34f93d80e9da4f262d07e65",
+          "width": 807,
+          "height": 1106,
+          "axes": {
+            "date": [
+              [
+                "2026-11-16",
+                77
+              ],
+              [
+                "2026-11-26",
+                532
+              ]
+            ],
+            "price": [
+              [
+                34,
+                85
+              ],
+              [
+                -2,
+                972
+              ]
+            ]
+          },
+          "devicePixelRatio": 1.5
+        },
+        {
+          "view": "price and indicator wide slots",
+          "original": "2330_2026-11-27_14-18-21.png",
+          "file": "pine-tv-taiwan-candle-paths-20261127-weekdays-candles-v6.png",
+          "sha256": "5498c18a23aeedf601c5a16cbe3d44246727a99264a49a6bd88ac58924b77ccc",
+          "width": 807,
+          "height": 1105
+        }
+      ]
+    }
+  ]
+}

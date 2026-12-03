@@ -1,0 +1,5595 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-calendar-multiples-20261124.json",
+  "fixture_sha256": "2e33870588d6a98578fa6ad09286230092948c0f69e4aad0edd103f7d8088cad",
+  "calendar": "pine-site-calendar-multiples-20261124.json",
+  "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+  "siteHashes": {
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c",
+    "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a"
+  },
+  "closures": [
+    {
+      "date": "2023-08-03",
+      "open": false,
+      "multi_day_open": true
+    },
+    {
+      "date": "2024-10-02",
+      "open": false,
+      "multi_day_open": true
+    },
+    {
+      "date": "2024-10-03",
+      "open": false,
+      "multi_day_open": true
+    },
+    {
+      "date": "2025-12-25",
+      "open": false,
+      "multi_day_open": true
+    }
+  ],
+  "sourcePeriods": {
+    "TWSE_DLY:2330": {
+      "native": {
+        "2D": {
+          "time": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 336,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "2W": {
+          "time": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "3W": {
+          "time": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "5W": {
+          "time": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        }
+      },
+      "site": {
+        "2D": {
+          "time": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "closeTime": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "open": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "high": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "low": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "close": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "volume": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "closeTime": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "open": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "high": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "low": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "close": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "volume": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "closeTime": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "open": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "high": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "low": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "close": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "volume": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "closeTime": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "open": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "high": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "low": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "close": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "volume": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          }
+        },
+        "2W": {
+          "time": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "closeTime": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "open": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "high": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "low": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "close": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "volume": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          }
+        },
+        "3W": {
+          "time": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "closeTime": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "open": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "high": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "low": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "close": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "volume": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "5W": {
+          "time": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "closeTime": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "open": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "high": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "low": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "close": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "volume": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "closeTime": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "open": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "high": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "low": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "close": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "volume": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "closeTime": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "open": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "high": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "low": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "close": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "volume": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        }
+      },
+      "siteInputDifferences": {
+        "2D": {
+          "count": 33,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1627968300000
+            },
+            {
+              "time": 1628038800000,
+              "closeTime": 1628141100000
+            },
+            {
+              "time": 1628211600000,
+              "closeTime": 1628486700000
+            },
+            {
+              "time": 1628557200000,
+              "closeTime": 1628659500000
+            }
+          ]
+        },
+        "3D": {
+          "count": 22,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1628054700000
+            },
+            {
+              "time": 1628125200000,
+              "closeTime": 1628486700000
+            },
+            {
+              "time": 1628557200000,
+              "closeTime": 1628745900000
+            },
+            {
+              "time": 1628816400000,
+              "closeTime": 1629177900000
+            }
+          ]
+        },
+        "5D": {
+          "count": 13,
+          "examples": [
+            {
+              "time": 1628038800000,
+              "closeTime": 1628573100000
+            },
+            {
+              "time": 1628643600000,
+              "closeTime": 1629177900000
+            },
+            {
+              "time": 1629248400000,
+              "closeTime": 1629782700000
+            },
+            {
+              "time": 1629853200000,
+              "closeTime": 1630387500000
+            }
+          ]
+        },
+        "7D": {
+          "count": 9,
+          "examples": [
+            {
+              "time": 1628038800000,
+              "closeTime": 1628745900000
+            },
+            {
+              "time": 1628816400000,
+              "closeTime": 1629696300000
+            },
+            {
+              "time": 1629766800000,
+              "closeTime": 1630473900000
+            },
+            {
+              "time": 1630544400000,
+              "closeTime": 1631251500000
+            }
+          ]
+        },
+        "2W": {
+          "count": 7,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1628832300000
+            },
+            {
+              "time": 1629075600000,
+              "closeTime": 1630041900000
+            },
+            {
+              "time": 1630285200000,
+              "closeTime": 1631251500000
+            },
+            {
+              "time": 1631494800000,
+              "closeTime": 1632461100000
+            }
+          ]
+        },
+        "3W": {
+          "count": 5,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1629437100000
+            },
+            {
+              "time": 1629680400000,
+              "closeTime": 1631251500000
+            },
+            {
+              "time": 1631494800000,
+              "closeTime": 1633065900000
+            },
+            {
+              "time": 1633309200000,
+              "closeTime": 1634880300000
+            }
+          ]
+        },
+        "5W": {
+          "count": 3,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1630646700000
+            },
+            {
+              "time": 1630890000000,
+              "closeTime": 1633670700000
+            },
+            {
+              "time": 1634000400000,
+              "closeTime": 1636694700000
+            }
+          ]
+        },
+        "2M": {
+          "count": 2,
+          "examples": [
+            {
+              "time": 1630458000000,
+              "closeTime": 1635485100000
+            },
+            {
+              "time": 1635728400000,
+              "closeTime": 1640841900000
+            }
+          ]
+        },
+        "5M": {
+          "count": 1,
+          "examples": [
+            {
+              "time": 1635728400000,
+              "closeTime": 1640841900000
+            }
+          ]
+        }
+      }
+    },
+    "TPEX:6488": {
+      "native": {
+        "2D": {
+          "time": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 839,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 561,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 337,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 241,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "2W": {
+          "time": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 180,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "3W": {
+          "time": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 123,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "5W": {
+          "time": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 41,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "closeTime": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "open": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "high": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "low": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "close": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          },
+          "volume": {
+            "compared": 20,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1577926800000
+          }
+        }
+      },
+      "site": {
+        "2D": {
+          "time": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "closeTime": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "open": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "high": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "low": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "close": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "volume": {
+            "compared": 614,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "closeTime": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "open": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "high": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "low": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "close": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          },
+          "volume": {
+            "compared": 411,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636074000000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "closeTime": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "open": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "high": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "low": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "close": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "volume": {
+            "compared": 246,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "closeTime": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "open": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "high": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "low": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "close": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          },
+          "volume": {
+            "compared": 177,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1635987600000
+          }
+        },
+        "2W": {
+          "time": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "closeTime": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "open": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "high": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "low": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "close": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "volume": {
+            "compared": 132,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          }
+        },
+        "3W": {
+          "time": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "closeTime": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "open": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "high": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "low": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "close": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "volume": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "5W": {
+          "time": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "closeTime": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "open": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "high": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "low": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "close": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          },
+          "volume": {
+            "compared": 55,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636938000000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "closeTime": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "open": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "high": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "low": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "close": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "volume": {
+            "compared": 29,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "closeTime": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "open": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "high": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "low": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "close": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          },
+          "volume": {
+            "compared": 14,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1641171600000
+          }
+        }
+      },
+      "siteInputDifferences": {
+        "2D": {
+          "count": 33,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1627968300000
+            },
+            {
+              "time": 1628038800000,
+              "closeTime": 1628141100000
+            },
+            {
+              "time": 1628211600000,
+              "closeTime": 1628486700000
+            },
+            {
+              "time": 1628557200000,
+              "closeTime": 1628659500000
+            }
+          ]
+        },
+        "3D": {
+          "count": 22,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1628054700000
+            },
+            {
+              "time": 1628125200000,
+              "closeTime": 1628486700000
+            },
+            {
+              "time": 1628557200000,
+              "closeTime": 1628745900000
+            },
+            {
+              "time": 1628816400000,
+              "closeTime": 1629177900000
+            }
+          ]
+        },
+        "5D": {
+          "count": 13,
+          "examples": [
+            {
+              "time": 1628038800000,
+              "closeTime": 1628573100000
+            },
+            {
+              "time": 1628643600000,
+              "closeTime": 1629177900000
+            },
+            {
+              "time": 1629248400000,
+              "closeTime": 1629782700000
+            },
+            {
+              "time": 1629853200000,
+              "closeTime": 1630387500000
+            }
+          ]
+        },
+        "7D": {
+          "count": 9,
+          "examples": [
+            {
+              "time": 1628038800000,
+              "closeTime": 1628745900000
+            },
+            {
+              "time": 1628816400000,
+              "closeTime": 1629696300000
+            },
+            {
+              "time": 1629766800000,
+              "closeTime": 1630473900000
+            },
+            {
+              "time": 1630544400000,
+              "closeTime": 1631251500000
+            }
+          ]
+        },
+        "2W": {
+          "count": 7,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1628832300000
+            },
+            {
+              "time": 1629075600000,
+              "closeTime": 1630041900000
+            },
+            {
+              "time": 1630285200000,
+              "closeTime": 1631251500000
+            },
+            {
+              "time": 1631494800000,
+              "closeTime": 1632461100000
+            }
+          ]
+        },
+        "3W": {
+          "count": 5,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1629437100000
+            },
+            {
+              "time": 1629680400000,
+              "closeTime": 1631251500000
+            },
+            {
+              "time": 1631494800000,
+              "closeTime": 1633065900000
+            },
+            {
+              "time": 1633309200000,
+              "closeTime": 1634880300000
+            }
+          ]
+        },
+        "5W": {
+          "count": 3,
+          "examples": [
+            {
+              "time": 1627866000000,
+              "closeTime": 1630646700000
+            },
+            {
+              "time": 1630890000000,
+              "closeTime": 1633670700000
+            },
+            {
+              "time": 1634000400000,
+              "closeTime": 1636694700000
+            }
+          ]
+        },
+        "2M": {
+          "count": 2,
+          "examples": [
+            {
+              "time": 1630458000000,
+              "closeTime": 1635485100000
+            },
+            {
+              "time": 1635728400000,
+              "closeTime": 1640841900000
+            }
+          ]
+        },
+        "5M": {
+          "count": 1,
+          "examples": [
+            {
+              "time": 1635728400000,
+              "closeTime": 1640841900000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "2330-day-v1",
+      "version": 1,
+      "timeframe": "1D",
+      "rows": 299,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "T": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 299,
+            "missing": 149,
+            "differences": 0,
+            "firstValid": 1756342800000
+          }
+        },
+        "3D": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 198,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "5D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "7D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 253,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "2W": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "3W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1757898000000
+          }
+        },
+        "5W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1757293200000
+          }
+        },
+        "2M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 276,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "5M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1762131600000
+          }
+        }
+      },
+      "projectedCloses": {},
+      "excluded": {
+        "bounds": 162,
+        "first": 0
+      },
+      "prepared": true,
+      "reads": 9
+    },
+    {
+      "id": "2330-day-v2",
+      "version": 2,
+      "timeframe": "1D",
+      "rows": 299,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "T": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 299,
+            "missing": 149,
+            "differences": 0,
+            "firstValid": 1756342800000
+          }
+        },
+        "3D": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 198,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "5D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "7D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 253,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "2W": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "3W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1757898000000
+          }
+        },
+        "5W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1757293200000
+          }
+        },
+        "2M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 276,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "5M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1762131600000
+          }
+        }
+      },
+      "projectedCloses": {},
+      "excluded": {
+        "bounds": 162,
+        "first": 0
+      },
+      "prepared": true,
+      "reads": 9
+    },
+    {
+      "id": "2330-day-v3",
+      "version": 3,
+      "timeframe": "1D",
+      "rows": 299,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "T": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 299,
+            "missing": 149,
+            "differences": 0,
+            "firstValid": 1756342800000
+          }
+        },
+        "3D": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 198,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "5D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "7D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 253,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "2W": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "3W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1757898000000
+          }
+        },
+        "5W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1757293200000
+          }
+        },
+        "2M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 276,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "5M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1762131600000
+          }
+        }
+      },
+      "projectedCloses": {},
+      "excluded": {
+        "bounds": 216,
+        "first": 0
+      },
+      "prepared": true,
+      "reads": 9
+    },
+    {
+      "id": "2330-day-v4",
+      "version": 4,
+      "timeframe": "1D",
+      "rows": 299,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "T": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 299,
+            "missing": 149,
+            "differences": 0,
+            "firstValid": 1756342800000
+          }
+        },
+        "3D": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 198,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "5D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 236,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "7D": {
+          "T": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 295,
+            "missing": 253,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "2W": {
+          "T": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 298,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 298,
+            "missing": 266,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "3W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 272,
+            "differences": 0,
+            "firstValid": 1757898000000
+          }
+        },
+        "5W": {
+          "T": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 293,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 293,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1757293200000
+          }
+        },
+        "2M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 276,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "5M": {
+          "T": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "A": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "C": {
+            "compared": 283,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "G": {
+            "compared": 283,
+            "missing": 280,
+            "differences": 0,
+            "firstValid": 1762131600000
+          }
+        }
+      },
+      "projectedCloses": {},
+      "excluded": {
+        "bounds": 216,
+        "first": 0
+      },
+      "prepared": true,
+      "reads": 9
+    },
+    {
+      "id": "2330-day-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "rows": 1673,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "time": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1672,
+            "missing": 834,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1671,
+            "missing": 1111,
+            "differences": 0,
+            "firstValid": 1578358800000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1668,
+            "missing": 1333,
+            "differences": 0,
+            "firstValid": 1578531600000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578445200000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1668,
+            "missing": 1428,
+            "differences": 0,
+            "firstValid": 1578877200000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578618000000
+          }
+        },
+        "2W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1670,
+            "missing": 1490,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579222800000
+          }
+        },
+        "3W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1542,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1655,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579482000000
+          }
+        },
+        "5W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1590,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1648,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1581037200000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1616,
+            "differences": 0,
+            "firstValid": 1583110800000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1624,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1582765200000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1637,
+            "differences": 0,
+            "firstValid": 1590973200000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1562,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1590714000000
+          }
+        }
+      },
+      "projectedCloses": {
+        "2M": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "5M": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "3W": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5W": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5D": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "7D": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "3D": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        },
+        "2W": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        }
+      },
+      "excluded": {
+        "bounds": 684,
+        "first": 1
+      },
+      "prepared": true,
+      "reads": 89
+    },
+    {
+      "id": "2330-day-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "rows": 1673,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "time": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1672,
+            "missing": 834,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1671,
+            "missing": 1111,
+            "differences": 0,
+            "firstValid": 1578358800000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1668,
+            "missing": 1333,
+            "differences": 0,
+            "firstValid": 1578531600000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578445200000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1668,
+            "missing": 1428,
+            "differences": 0,
+            "firstValid": 1578877200000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578618000000
+          }
+        },
+        "2W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1670,
+            "missing": 1490,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579222800000
+          }
+        },
+        "3W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1542,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1655,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579482000000
+          }
+        },
+        "5W": {
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1590,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1648,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1581037200000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1616,
+            "differences": 0,
+            "firstValid": 1583110800000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1624,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1582765200000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1637,
+            "differences": 0,
+            "firstValid": 1590973200000
+          },
+          "projectedOpen": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1562,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1590714000000
+          }
+        }
+      },
+      "projectedCloses": {
+        "2M": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "5M": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "3W": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5W": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5D": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "7D": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "3D": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        },
+        "2W": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        }
+      },
+      "excluded": {
+        "bounds": 684,
+        "first": 1
+      },
+      "prepared": true,
+      "reads": 89
+    },
+    {
+      "id": "6488-day-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "rows": 1674,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "time": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1672,
+            "missing": 834,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1672,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1671,
+            "missing": 1111,
+            "differences": 0,
+            "firstValid": 1578358800000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1673,
+            "missing": 1337,
+            "differences": 0,
+            "firstValid": 1578531600000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578445200000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1668,
+            "missing": 1428,
+            "differences": 0,
+            "firstValid": 1578877200000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1668,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1663,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578618000000
+          }
+        },
+        "2W": {
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1671,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1670,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1670,
+            "missing": 1490,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579222800000
+          }
+        },
+        "3W": {
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1542,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1655,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1579482000000
+          }
+        },
+        "5W": {
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1666,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "time": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "closeTime": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "open": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "high": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "low": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "close": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "volume": {
+            "compared": 1665,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "arrival": {
+            "compared": 1665,
+            "missing": 1590,
+            "differences": 0,
+            "firstValid": 1578272400000
+          },
+          "known": {
+            "compared": 1648,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1581037200000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1616,
+            "differences": 0,
+            "firstValid": 1583110800000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1624,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1582765200000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "closeTime": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "open": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "high": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "low": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "close": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "volume": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "arrival": {
+            "compared": 1656,
+            "missing": 1637,
+            "differences": 0,
+            "firstValid": 1590973200000
+          },
+          "projectedOpen": {
+            "compared": 1673,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "projectedClose": {
+            "compared": 1656,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1578013200000
+          },
+          "known": {
+            "compared": 1562,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1590714000000
+          }
+        }
+      },
+      "projectedCloses": {
+        "2M": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "5M": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "3W": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5W": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "7D": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "3D": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        },
+        "2W": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        },
+        "2D": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        }
+      },
+      "excluded": {
+        "bounds": 720,
+        "first": 1
+      },
+      "prepared": true,
+      "reads": 89
+    },
+    {
+      "id": "2330-hour-v6",
+      "version": 6,
+      "timeframe": "60",
+      "rows": 4800,
+      "status": "model",
+      "checks": {
+        "2D": {
+          "time": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4794,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4794,
+            "missing": 4313,
+            "differences": 0,
+            "firstValid": 1670202000000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4784,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "3D": {
+          "time": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4789,
+            "missing": 4468,
+            "differences": 0,
+            "firstValid": 1670374800000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "5D": {
+          "time": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4774,
+            "missing": 4582,
+            "differences": 0,
+            "firstValid": 1670547600000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "7D": {
+          "time": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4774,
+            "missing": 4636,
+            "differences": 0,
+            "firstValid": 1670806800000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4774,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "2W": {
+          "time": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4789,
+            "missing": 4685,
+            "differences": 0,
+            "firstValid": 1670202000000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4789,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "3W": {
+          "time": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4764,
+            "missing": 4693,
+            "differences": 0,
+            "firstValid": 1670202000000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "5W": {
+          "time": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4764,
+            "missing": 4721,
+            "differences": 0,
+            "firstValid": 1671411600000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4764,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "2M": {
+          "time": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4714,
+            "missing": 4691,
+            "differences": 0,
+            "firstValid": 1672707600000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        },
+        "5M": {
+          "time": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "closeTime": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "open": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "high": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "low": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "close": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "volume": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "known": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "arrival": {
+            "compared": 4714,
+            "missing": 4703,
+            "differences": 0,
+            "firstValid": 1672707600000
+          },
+          "projectedOpen": {
+            "compared": 4799,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          },
+          "projectedClose": {
+            "compared": 4714,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1669946400000
+          }
+        }
+      },
+      "projectedCloses": {
+        "2M": {
+          "compared": 85,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "5M": {
+          "compared": 85,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "3W": {
+          "compared": 35,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5W": {
+          "compared": 35,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "5D": {
+          "compared": 25,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "7D": {
+          "compared": 25,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794963600000
+        },
+        "2D": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795136400000
+        },
+        "3D": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        },
+        "2W": {
+          "compared": 10,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795395600000
+        }
+      },
+      "excluded": {
+        "bounds": 2835,
+        "first": 1
+      },
+      "prepared": true,
+      "reads": 59
+    }
+  ],
+  "summary": {
+    "replay": {
+      "compared": 1003288,
+      "missing": 88079,
+      "differences": 0
+    },
+    "projectedCloses": {
+      "compared": 491,
+      "missing": 0,
+      "differences": 0
+    },
+    "computed": {
+      "compared": 33831,
+      "missing": 0,
+      "differences": 0
+    },
+    "site": {
+      "compared": 24752,
+      "missing": 0,
+      "differences": 0
+    }
+  }
+}

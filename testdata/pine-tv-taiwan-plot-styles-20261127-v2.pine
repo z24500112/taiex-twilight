@@ -1,0 +1,11 @@
+//@version=2
+study("TW price plot styles 2", precision=2)
+move = dayofweek == wednesday ? na : close - open
+plot(move + 0, "line", style=line, linewidth=2)
+plot(move + 50, "linebr", style=linebr, linewidth=2)
+plot(move + 100, "area", style=area, linewidth=2)
+plot(move + 150, "areabr", style=areabr, linewidth=2)
+plot(move + 200, "columns", style=columns, linewidth=2)
+plot(move + 250, "histogram", style=histogram, linewidth=2)
+plot(move + 300, "circles", style=circles, linewidth=2)
+plot(move + 350, "cross", style=cross, linewidth=2)

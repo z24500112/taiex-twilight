@@ -1,0 +1,9 @@
+//@version=4
+study("Pine TW Legacy Valuewhen Numeric Shadow")
+active = time >= 1793667600000 and time <= 1795136400000
+fires = active and dayofmonth % 3 != 0
+source = close > open
+cached(src) =>
+    float source = src
+    valuewhen(fires, source, 0)
+plot(active ? cached(close) : na, "LT_shadow")

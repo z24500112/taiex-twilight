@@ -1,0 +1,42 @@
+//@version=4
+study("Pine Taiwan Array Stats 4", precision=10)
+i = cum(time >= 1793667600000 ? 1 : 0) - 1
+d = (close - open) / 10.0
+regime = i % 6
+a = array.from(d, (high - open) / 10.0 + 0.25, float(na), (low - open) / 10.0 - 0.25, d)
+b = array.from(float(na), d + 1.0, 7.0, d - 2.0, 2.0)
+if regime == 1
+    a := array.from(d)
+    b := array.from(d + 1.0)
+if regime == 2
+    a := array.from(d, d, d)
+    b := array.from(1.0, 2.0, 3.0)
+if regime == 3
+    a := array.new_float(3)
+    b := array.new_float(3)
+if regime == 4
+    a := array.new_float(0)
+    b := array.new_float(0)
+if regime == 5
+    a := array.from(d - 2.25, d + 1.75, d + 3.25, d + 7.0)
+    b := array.from(3.0, 2.0, 1.0, -1.0)
+pick(id, index) => array.size(id) > index ? array.get(id, index) : na
+z = array.standardize(a)
+plot(time >= 1793667600000 and time <= 1795482000000 ? (i) : na, "AC_idx")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.size(a)) : na, "AC_size")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.sum(a)) : na, "AC_sum")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.avg(a)) : na, "AC_avg")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.min(a)) : na, "AC_min")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.max(a)) : na, "AC_max")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.median(a)) : na, "AC_median")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.mode(a)) : na, "AC_mode")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.range(a)) : na, "AC_range")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.variance(a)) : na, "AC_var")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.stdev(a)) : na, "AC_stdev")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.covariance(a, b)) : na, "AC_cov")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (array.size(z)) : na, "AC_zsize")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (pick(z, 0)) : na, "AC_z0")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (pick(z, 1)) : na, "AC_z1")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (pick(z, 2)) : na, "AC_z2")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (pick(z, 3)) : na, "AC_z3")
+plot(time >= 1793667600000 and time <= 1795482000000 ? (pick(z, 4)) : na, "AC_z4")

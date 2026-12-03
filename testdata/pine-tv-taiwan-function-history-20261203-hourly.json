@@ -1,0 +1,51 @@
+{
+  "fixture": {
+    "file": "pine-tv-taiwan-function-history-20261203.json",
+    "sha256": "26f8546e6fb7c0b257b45f522d5690482717591ff829053d29218ef5c7112aee"
+  },
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "through": "2026-12-02",
+  "timeframe": "60",
+  "calcBarsCount": 24,
+  "captures": [
+    {
+      "tag": "FCH",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 function call history (10).csv",
+      "downloaded": "2026-12-02T20:57:53.567Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "510ff299313505ebd60e701980945f48be9134a48c3d2f887236479c0bfbe99a"
+    },
+    {
+      "tag": "FOR",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 function result overloads (10).csv",
+      "downloaded": "2026-12-02T20:57:54.770Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "9438d7060e406807e712c37d9c58d1a1f4d76848af6d08e94385f42d44914888"
+    },
+    {
+      "tag": "FCH",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 function call history (11).csv",
+      "downloaded": "2026-12-02T20:57:55.977Z",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000,
+      "csv_sha256": "510ff299313505ebd60e701980945f48be9134a48c3d2f887236479c0bfbe99a"
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-function-history-20261203-hourly-logs.json.gz",
+    "sha256": "5abee5e5f7b7ee756c44dbe26b01c46849237abbee2e4fd30094eeee89de3fec"
+  }
+}

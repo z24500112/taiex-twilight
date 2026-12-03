@@ -1,0 +1,56 @@
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+// https://mozilla.org/MPL/2.0/
+// Adapted from RelativeValue by TradingView (© TradingView).
+// Site implementation of the version 3 exports. See the native capture in
+// testdata/pine-tv-taiwan-relative-v3-20261127.json for the verified inputs.
+//@version=6
+library("RelativeValue")
+
+type Period
+    array<int> times
+    array<float> values
+    int start
+
+newPeriod(int start) => Period.new(array.new<int>(), array.new<float>(), start)
+
+averageAtOffset(array<Period> history, int offset) =>
+    float total = 0.0
+    for period in history
+        int index = period.times.binary_search_leftmost(period.start + offset)
+        total += index < period.values.size() ? period.values.get(index) : period.values.last()
+    total / history.size()
+
+export calcCumulativeSeries(series float source, series bool anchor, simple bool adjustRealtime = false) =>
+    var float total = 0.0
+    var int start = na
+    if anchor
+        total := 0.0
+        start := time
+    total += source
+    if adjustRealtime and not barstate.isconfirmed
+        int elapsed = math.min(timenow, time_close) - start
+        total := (total / elapsed) * (time_close - start)
+    total
+
+// Each written call to this function maintains its own periods. The boolean
+// overload begins with an unknown period start. The timeframe overload knows
+// the exchange's period opening time even when history starts mid-period.
+periodAverage(series float source, simple int length, series bool reset, series int periodStart, series int initialStart, simple bool cumulative) =>
+    var array<Period> history = array.new<Period>()
+    var Period current = newPeriod(initialStart)
+    float value = cumulative ? calcCumulativeSeries(source, reset) : source
+    if reset
+        history.push(current)
+        if history.size() > length
+            history.shift()
+        current := newPeriod(periodStart)
+    current.times.push(time)
+    current.values.push(value)
+    averageAtOffset(history, time - current.start)
+
+export averageAtTime(series float source, simple int length, series bool anchor, simple bool isCumulative = true) =>
+    periodAverage(source, length, anchor, time, int(na), isCumulative)
+
+export averageAtTime(series float source, simple int length, simple string timeframe, simple bool isCumulative = true) =>
+    int periodStart = time(timeframe)
+    periodAverage(source, length, timeframe.change(timeframe), periodStart, periodStart, isCumulative)

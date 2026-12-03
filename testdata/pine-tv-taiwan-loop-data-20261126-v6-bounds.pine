@@ -1,0 +1,39 @@
+//@version=6
+indicator("Pine Taiwan loop bounds 6", dynamic_requests=true, precision=10)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+emit(string field, string value) =>
+    log.info("PLDV~" + n(time) + "~" + field + "~|" + value + "|")
+active = time >= timestamp("Asia/Taipei", 2026, 11, 10, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 21, 0, 0)
+peer = ticker.new("TWSE", "3321", session.regular, adjustment.none)
+probe(int digit, array<int> trace, int base, string symbol) =>
+    trace.set(0, trace.get(0) * 10 + digit)
+    base + 2 * int(request.security(symbol, "1D", math.round(close * 10) % 2))
+if active
+    log.info("PLDQ~" + quote(time, time_close, open, high, low, close, volume))
+    [dT, dE, dO, dH, dL, dC, dV] = request.security(peer, "1D", [time, time_close, open, high, low, close, volume])
+    [wT, wE, wO, wH, wL, wC, wV] = request.security(peer, "1W", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)
+    emit("daily-input", quote(dT, dE, dO, dH, dL, dC, dV))
+    emit("weekly-input", quote(wT, wE, wO, wH, wL, wC, wV))
+    array<int> downTrace = array.from(0)
+    int downPath = 0
+    int lastDown = for i = probe(1, downTrace, 6, peer) to probe(2, downTrace, 1, peer) by probe(3, downTrace, 2, peer)
+        downPath := downPath * 10 + i
+        i
+    array<int> whileTrace = array.from(0)
+    int count = 0
+    int body = while count < probe(4, whileTrace, 1, peer)
+        count += 1
+        count * 10
+    array<int> initialTrace = array.from(0)
+    int initCount = 0
+    var float initial = while initCount < 3
+        initCount += 1
+        if time < timestamp("Asia/Taipei", 2026, 11, 11, 0, 0)
+            break
+        for j = 1 to probe(5, initialTrace, 1, peer)
+            request.security(peer, "1W", close, lookahead=barmerge.lookahead_on) + j
+    emit("descending", n(downPath) + "/" + n(lastDown) + "/" + n(downTrace.get(0)))
+    emit("while-call", n(count) + "/" + n(body) + "/" + n(whileTrace.get(0)))
+    emit("nested-initializer", n(initCount) + "/" + n(initial) + "/" + n(initialTrace.get(0)))
+plot(close, "PLD Close")

@@ -1,0 +1,539 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "adjustment": "unadjusted",
+  "start": "2023-01-01",
+  "through": "2026-11-24",
+  "columns": [
+    "hBasicFQ",
+    "hBasicFH",
+    "hBasicFY",
+    "hBasicTTM",
+    "hDilutedFQ",
+    "hDilutedFH",
+    "hDilutedFY",
+    "hDilutedTTM",
+    "hBasicSharesFQ",
+    "hBasicSharesFH",
+    "hBasicSharesFY",
+    "hDilutedSharesFQ",
+    "hDilutedSharesFH",
+    "hDilutedSharesFY",
+    "hNetFQ",
+    "hNetFY",
+    "hDilutedNetFQ",
+    "hBasicFill",
+    "hDilutedFill",
+    "gBasicFQ",
+    "gBasicFH",
+    "gBasicFY",
+    "gBasicTTM",
+    "gDilutedFQ",
+    "gDilutedFH",
+    "gDilutedFY",
+    "gDilutedTTM",
+    "gBasicSharesFQ",
+    "gBasicSharesFH",
+    "gBasicSharesFY",
+    "gDilutedSharesFQ",
+    "gDilutedSharesFH",
+    "gDilutedSharesFY",
+    "gNetFQ",
+    "gNetFY",
+    "gDilutedNetFQ",
+    "gBasicFill",
+    "gDilutedFill"
+  ],
+  "series": [
+    {
+      "name": "hBasicFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicTTM",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedTTM",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hBasicSharesFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hBasicSharesFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hBasicSharesFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFH",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hDilutedSharesFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "hNetFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNetFY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hDilutedNetFQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "DILUTED_NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hBasicFill",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hDilutedFill",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicFQ",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicFH",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicFY",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicTTM",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFQ",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFH",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFY",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedTTM",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gBasicSharesFQ",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gBasicSharesFH",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gBasicSharesFY",
+      "ticker": "TPEX:6488",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFQ",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFH",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FH",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gDilutedSharesFY",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "shares"
+    },
+    {
+      "name": "gNetFQ",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNetFY",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gDilutedNetFQ",
+      "ticker": "TPEX:6488",
+      "field": "DILUTED_NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gBasicFill",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gDilutedFill",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD/share"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-2330-1D-v6.csv.gz",
+      "csv_sha256": "a3851735be56c8dc3e989abe76ba98e2f66471e9798e60787a767d472d6910ba",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-2330-60-v6.csv.gz",
+      "csv_sha256": "8e9a32ddb346aba5b6c56d36ff13ffd9eccc3e243b43ee86c963c7b72ce2f70c",
+      "format": "pine-logs",
+      "rows": 4695,
+      "first": 1672707600000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-60-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-60-v6.csv.gz",
+      "csv_sha256": "498c5c363a12c40c262cdb86deecca75ab25f36ddce688e9dd22c1cae9a53b6e",
+      "format": "pine-logs",
+      "rows": 4695,
+      "first": 1672707600000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-1D-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-1D-v6.csv.gz",
+      "csv_sha256": "628bb6922805e1d18efc9dca5fcfcb9dbcf29450a340c0f0600c048f7c054c07",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1W-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-1W-v6.csv.gz",
+      "csv_sha256": "ed32572a5ba2e384a1a3d12bb879b9a23a2d959cb357cfe74a226164cf893421",
+      "format": "pine-logs",
+      "rows": 200,
+      "first": 1672707600000,
+      "last": 1794790800000
+    },
+    {
+      "id": "6488-1M-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v6.pine",
+        "sha256": "65aefc5bccc35e7b777025a447670211136dc4f3d4f8d1a2c3c2e976059518c9",
+        "editor_fingerprint": "a62e5444"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-1M-v6.csv.gz",
+      "csv_sha256": "7edd04a165cfe6cf410ef400fad3d231c999f9019bf8e11192d8a8318321f8db",
+      "format": "pine-logs",
+      "rows": 46,
+      "first": 1672707600000,
+      "last": 1790816400000
+    },
+    {
+      "id": "6488-1D-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v5.pine",
+        "sha256": "12dab0c382ef13738a6851dfe0a1a5e705ca80df92f1adffa67209a31b1d79a6",
+        "editor_fingerprint": "868fedc8"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-1D-v5.csv.gz",
+      "csv_sha256": "f7e479eb1949833a6caf293b2cc8fed5a59391c8abf02a51bd3e8b04ee3186ec",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D-v4",
+      "version": 4,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWEPSC",
+      "meta": "TWEPSCMETA",
+      "program": {
+        "file": "pine-tv-taiwan-eps-components-20261125-v4.pine",
+        "sha256": "f94caa780d5e2ed581c266fe2e8f801057272d0b16e33267310c6d2e3a57d1d3",
+        "editor_fingerprint": "802f83a4"
+      },
+      "file": "pine-tv-taiwan-eps-components-20261125-6488-1D-v4.csv.gz",
+      "csv_sha256": "7199acb1758b48cb70fbe8ca450698838770e93e274c3afaed2b8b9211b5632f",
+      "format": "chart-csv",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    }
+  ]
+}

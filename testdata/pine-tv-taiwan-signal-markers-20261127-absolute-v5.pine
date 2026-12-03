@@ -1,0 +1,8 @@
+//@version=5
+indicator("TW absolute boolean 5")
+up = close > open
+plot(-1, title="Lower")
+plot(2, title="Upper")
+plot(0, title="Zero")
+plot(1, title="One")
+plotshape(up, title="Up", style=shape.circle, location=location.absolute, color=color.fuchsia, size=size.small)

@@ -1,0 +1,25 @@
+//@version=6
+indicator("Pine Taiwan loop missing 6", precision=10)
+emit(string key, string value) =>
+    log.info("PITV~" + str.tostring(time) + "~" + key + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PITQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    int missingCount = 0
+    var float missingValue = for step = 1 to 3
+        missingCount += 1
+        float(na)
+    int delayedCount = 0
+    varip float delayedValue = while time > timestamp(2026, 11, 3, 9, 0) and delayedCount < 4
+        delayedCount += 1
+        open + delayedCount
+    int nestedCount = 0
+    var float nestedValue = for step = 1 to 4
+        nestedCount += 1
+        if step == 2
+            close + step
+        else
+            float(na)
+    emit("missing", str.tostring(missingCount) + "/" + str.tostring(missingValue))
+    emit("delayed", str.tostring(delayedCount) + "/" + str.tostring(delayedValue))
+    emit("nested", str.tostring(nestedCount) + "/" + str.tostring(nestedValue))
+plot(close, "PIT Close")

@@ -1,0 +1,478 @@
+{
+  "layout": "Pine 相容性驗證",
+  "observed": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "captures": [
+    {
+      "version": 4,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-assignments-20261127-v4.pine",
+      "source_sha256": "bfa9c628a33c44916de7a45701618659d19bc27a06a0d24bdb7cda9fcccb6ffa",
+      "original": "TWSE_DLY_2330, 1D (122).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v4-1D.csv.gz",
+      "packed_sha256": "0029f97838e079d886ff51e8525c9264979e5bd93ee44a31f502ec4e0902d86c",
+      "csv_sha256": "53dc76e194699b88e9dec717ec162a0858f8d00e3675de4abb937be375d7edda",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 5,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-assignments-20261127-v5.pine",
+      "source_sha256": "ca8970b37a6c0332f2e3054f74865927c9f4b492e4811d8361be701d37fd8b77",
+      "original": "TWSE_DLY_2330, 1D (123).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v5-1D.csv.gz",
+      "packed_sha256": "0029f97838e079d886ff51e8525c9264979e5bd93ee44a31f502ec4e0902d86c",
+      "csv_sha256": "53dc76e194699b88e9dec717ec162a0858f8d00e3675de4abb937be375d7edda",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-assignments-20261127-v6.pine",
+      "source_sha256": "107f9192e8ec2f0a6f3f10ff3656bd2edae70e63bb2cd91234210d95797c9ce0",
+      "original": "TWSE_DLY_2330, 1D (124).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v6-1D.csv.gz",
+      "packed_sha256": "0029f97838e079d886ff51e8525c9264979e5bd93ee44a31f502ec4e0902d86c",
+      "csv_sha256": "53dc76e194699b88e9dec717ec162a0858f8d00e3675de4abb937be375d7edda",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-v6.pine",
+      "source_sha256": "107f9192e8ec2f0a6f3f10ff3656bd2edae70e63bb2cd91234210d95797c9ce0",
+      "original": "TWSE_DLY_2330, 60 (35).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v6-60.csv.gz",
+      "packed_sha256": "91c5b6647d332cc704f3c710b246044c0b4a69be54215494a1cb1b36cc3a1b77",
+      "csv_sha256": "b8cc5638b0913ee15e31e742bd17e21e67fa149f49c11102b0ea131ea14b8827",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-v5.pine",
+      "source_sha256": "ca8970b37a6c0332f2e3054f74865927c9f4b492e4811d8361be701d37fd8b77",
+      "original": "TWSE_DLY_2330, 60 (36).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v5-60.csv.gz",
+      "packed_sha256": "91c5b6647d332cc704f3c710b246044c0b4a69be54215494a1cb1b36cc3a1b77",
+      "csv_sha256": "b8cc5638b0913ee15e31e742bd17e21e67fa149f49c11102b0ea131ea14b8827",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-v4.pine",
+      "source_sha256": "bfa9c628a33c44916de7a45701618659d19bc27a06a0d24bdb7cda9fcccb6ffa",
+      "original": "TWSE_DLY_2330, 60 (37).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-v4-60.csv.gz",
+      "packed_sha256": "91c5b6647d332cc704f3c710b246044c0b4a69be54215494a1cb1b36cc3a1b77",
+      "csv_sha256": "b8cc5638b0913ee15e31e742bd17e21e67fa149f49c11102b0ea131ea14b8827",
+      "columns": [
+        "End time",
+        "Shares",
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Remainder",
+        "Loop",
+        "Branch",
+        "Previous"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 1,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v1.pine",
+      "source_sha256": "829986da68cb55069f7242a5631f7e54e6d1af904c810c753996cd62ca40d642",
+      "original": "TWSE_DLY_2330, 60 (38).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-literal-v1-60.csv.gz",
+      "packed_sha256": "51a1d84f072c2e6349185f9f77ae1d0a7c5b8bf5476060aa2a0e23377058098e",
+      "csv_sha256": "19610520acea7417ba960d7326dc3289c68dbdc5ce030e8a05f80d99c531ba86",
+      "columns": [
+        "Start",
+        "Shares",
+        "Quoted += -= *= /= %="
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 2,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v2.pine",
+      "source_sha256": "b0ebf600147f8021b0350b42594e25d5391e0667c836fc7fa09db05820cc790d",
+      "original": "TWSE_DLY_2330, 60 (39).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-literal-v2-60.csv.gz",
+      "packed_sha256": "51a1d84f072c2e6349185f9f77ae1d0a7c5b8bf5476060aa2a0e23377058098e",
+      "csv_sha256": "19610520acea7417ba960d7326dc3289c68dbdc5ce030e8a05f80d99c531ba86",
+      "columns": [
+        "Start",
+        "Shares",
+        "Quoted += -= *= /= %="
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 3,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-literal-v3.pine",
+      "source_sha256": "bc665aede75df78707b2f29e96695a6ab7918368cbcff59632da3f4dda3db308",
+      "original": "TWSE_DLY_2330, 60 (40).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-literal-v3-60.csv.gz",
+      "packed_sha256": "51a1d84f072c2e6349185f9f77ae1d0a7c5b8bf5476060aa2a0e23377058098e",
+      "csv_sha256": "19610520acea7417ba960d7326dc3289c68dbdc5ce030e8a05f80d99c531ba86",
+      "columns": [
+        "Start",
+        "Shares",
+        "Quoted += -= *= /= %="
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 4,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v4.pine",
+      "source_sha256": "3063126873e7e45cd5909a585af017d70abc2bca89759a280efe62ba095afe17",
+      "original": "TWSE_DLY_2330, 60 (41).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-edges-v4-60.csv.gz",
+      "packed_sha256": "06ac8a63dab12da0d7ce836728b9f83e4f3dc9ad51ba8f6430d970c3b579cf28",
+      "csv_sha256": "60d5a18786423d1d4b244f6fb0df2280626728a9963289b627ac81337d649d56",
+      "extraPlot": true,
+      "columns": [
+        "End time",
+        "Shares",
+        "Positive by negative",
+        "Negative by positive",
+        "Binary positive",
+        "Binary negative",
+        "Division NA",
+        "Division greater",
+        "Remainder NA",
+        "Zero over zero NA",
+        "Product NA",
+        "Product greater",
+        "Nullable add"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 5,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v5.pine",
+      "source_sha256": "29eded33e5171b3a397fa80594812e82225b0a1669b2022b374fa788b2eef2a7",
+      "original": "TWSE_DLY_2330, 60 (42).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-edges-v5-60.csv.gz",
+      "packed_sha256": "06ac8a63dab12da0d7ce836728b9f83e4f3dc9ad51ba8f6430d970c3b579cf28",
+      "csv_sha256": "60d5a18786423d1d4b244f6fb0df2280626728a9963289b627ac81337d649d56",
+      "extraPlot": true,
+      "columns": [
+        "End time",
+        "Shares",
+        "Positive by negative",
+        "Negative by positive",
+        "Binary positive",
+        "Binary negative",
+        "Division NA",
+        "Division greater",
+        "Remainder NA",
+        "Zero over zero NA",
+        "Product NA",
+        "Product greater",
+        "Nullable add"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    },
+    {
+      "version": 6,
+      "timeframe": "60",
+      "program": "pine-tv-taiwan-assignments-20261127-edges-v6.pine",
+      "source_sha256": "4263694970ec53dd2b7cc5131836ef8b7d85659c9410bce86a235bf869721a10",
+      "original": "TWSE_DLY_2330, 60 (43).csv",
+      "file": "pine-tv-taiwan-assignments-20261127-edges-v6-60.csv.gz",
+      "packed_sha256": "06ac8a63dab12da0d7ce836728b9f83e4f3dc9ad51ba8f6430d970c3b579cf28",
+      "csv_sha256": "60d5a18786423d1d4b244f6fb0df2280626728a9963289b627ac81337d649d56",
+      "extraPlot": true,
+      "columns": [
+        "End time",
+        "Shares",
+        "Positive by negative",
+        "Negative by positive",
+        "Binary positive",
+        "Binary negative",
+        "Division NA",
+        "Division greater",
+        "Remainder NA",
+        "Zero over zero NA",
+        "Product NA",
+        "Product greater",
+        "Nullable add"
+      ],
+      "rows": 300,
+      "first": 1787878800000,
+      "last": 1795669200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-add-v1.pine",
+      "source_sha256": "b6b5f7bd2ab682f07b43187a5f41f2dc4519dd17509cb79877ec7fbb0fca3ecf",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x += 2|E|"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v1.pine",
+      "source_sha256": "f7b6bf3645cc9d195643588e868b7d434543631a0dbec08e872d2665630f2009",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x -= 2|E|"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v1.pine",
+      "source_sha256": "4823587af9ec242794f3e80cd44febd999b33fc52f7aacc3fe016bdf828f13da",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x *= 2|E|"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-div-v1.pine",
+      "source_sha256": "bd08029cf69157a9421609ec6bf9e104566b3749a97c951e67c0f3d2a676ea4f",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x /= 2|E|"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v1.pine",
+      "source_sha256": "0579223b6bfb80de85813e4e6cf89148cbdc16224cb575569f6f0beeecb64ed3",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x %= 2|E|"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v1.pine",
+      "source_sha256": "ea5805185a0a43793c44b6db50f3cf57cd59cfa88e91720453d9f5c2977cb28c",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|value+=high |E|"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-add-v2.pine",
+      "source_sha256": "c7ee6ef835abe8971ddef8577cdfc0c04eaf976f5bfd3c774b2e0f1f90539630",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '+'"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v2.pine",
+      "source_sha256": "56cc4a7b213a2da1b9544a16796228c70c586eab66299604c06671d7b9e26ca5",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '-'"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v2.pine",
+      "source_sha256": "9ec6d40aa47afcee566b1ed35380482e866dd2745e4dce9c7dbd61703e4d2711",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '*'"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-div-v2.pine",
+      "source_sha256": "09facebece73e1a6a8b7bb1918aea61da3e058105864d1b551d575d32f6773d6",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '/'"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v2.pine",
+      "source_sha256": "934f8537fd78c2c015fd92d95deda7ae9e356297432888ff580d8344e1497bb3",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '%'"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v2.pine",
+      "source_sha256": "c0a7f3403da0c3b264782a9d9fb2aaa6c0fd408584305dd9d4543a1fd0d93e30",
+      "line": 4,
+      "column": 1,
+      "message": "no viable alternative at input '+'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-add-v3.pine",
+      "source_sha256": "02876f434649523b1d04f86755ff57f68c73cc24aca9816b23097c2e7904e7c9",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '+'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-sub-v3.pine",
+      "source_sha256": "b0c7facc5d9ac476068eb29c780007fb6515597b51f0f6070e2ee821b95e2bfb",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '-'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-mul-v3.pine",
+      "source_sha256": "469f0b4e3d809f4381cfdcd792fd6d0cc218dbdea4a49318ea74288e8148b5f8",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '*'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-div-v3.pine",
+      "source_sha256": "1a239aa2345002da5ce95f4c777f5a5c4fcbd2068068fbfda87612682a0207f5",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '/'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-rem-v3.pine",
+      "source_sha256": "e8c7f87899a28bc8d3fc7fcbb287115a29a2d1e48aaaf6e74cf71234842e5ef0",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '%'"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-tight-v3.pine",
+      "source_sha256": "c15974e53614599ff00ae238e9041f57514bc52bb5da789474cc7ea25d4e2b17",
+      "line": 4,
+      "column": 1,
+      "message": "syntax error at input '+'"
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-assignments-20261127-omitted.pine",
+      "source_sha256": "81e2b86da540afb00b510bde8a1c32b5b71abf8719d7ebf5bdf03b5eca16efdb",
+      "line": 1,
+      "column": 1,
+      "message": "Script could not be translated from: |B|x += 2|E|"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-nested-add-v3.pine",
+      "source_sha256": "bf8aa1f91dc36ce48f2bf727caaeafaa3911a5603ce11a9a87a4fac46bf894e6",
+      "line": 5,
+      "column": 1,
+      "message": "syntax error at input '='"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-assignments-20261127-nested-sub-v3.pine",
+      "source_sha256": "f34b210c196f4413a9dbcf145a12b788f2861979ddce51b209bdbc870558366d",
+      "line": 5,
+      "column": 1,
+      "message": "syntax error at input '='"
+    }
+  ]
+}

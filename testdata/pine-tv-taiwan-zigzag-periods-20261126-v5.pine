@@ -1,0 +1,62 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag matched timeframes v5", precision=10, max_lines_count=500, max_labels_count=500)
+[zzWarm, zzFirst, zzLast] = switch timeframe.period
+    "1" => [1794533580000, 1794533940000, 1794543480000]
+    "5" => [1794793200000, 1794795000000, 1794882300000]
+    "10" => [1794546000000, 1794792600000, 1794978000000]
+    "15" => [1794446100000, 1794451500000, 1794977100000]
+    "30" => [1794447000000, 1794457800000, 1795136400000]
+    "60" => [1794448800000, 1794538800000, 1795064400000]
+    "W" => [1636333200000, 1639962000000, 1794790800000]
+    "M" => [1638320400000, 1654045200000, 1790816400000]
+    => [0, 0, -1]
+active = time >= zzFirst and time <= zzLast
+depth = input.int(4, "Depth", minval=2)
+reversal = input.float(0.65, "Minimum reversal")
+var zz.Settings settings = zz.Settings.new(devThreshold=reversal, depth=depth, projectionPivots=false)
+var zz.ZigZag tracker = zz.newInstance(settings)
+var zz.ZigZag isolated = zz.newInstance(zz.Settings.new(devThreshold=2.0, depth=6, projectionPivots=false, draw=false))
+bool changed = false
+bool otherChanged = false
+if active
+    changed := tracker.update()
+    otherChanged := isolated.update()
+zz.Pivot last = tracker.lastPivot()
+zz.Pivot other = isolated.lastPivot()
+has = not na(last)
+hasOther = not na(other)
+plot(active ? (time_close) : na, "TWZZ Clock")
+plot(active ? (changed ? 1 : 0) : na, "TWZZ Changed")
+plot(active ? (tracker.pivots.size()) : na, "TWZZ Count")
+plot(active ? (tracker.sumVol) : na, "TWZZ Sum")
+plot(active ? (has ? (last.isHigh ? 1 : 0) : na) : na, "TWZZ High")
+plot(active ? (has ? last.vol : na) : na, "TWZZ Volume")
+plot(active ? (has ? last.start.time : na) : na, "TWZZ Start")
+plot(active ? (has ? last.end.time : na) : na, "TWZZ End")
+plot(active ? (has ? last.start.price : na) : na, "TWZZ Before")
+plot(active ? (has ? last.end.price : na) : na, "TWZZ Price")
+plot(active ? (has ? last.end.index - bar_index : na) : na, "TWZZ Index")
+plot(active ? (has ? last.ln.get_x1() : na) : na, "TWZZ LineStart")
+plot(active ? (has ? last.ln.get_x2() : na) : na, "TWZZ LineEnd")
+plot(active ? (has ? last.ln.get_y2() : na) : na, "TWZZ LinePrice")
+plot(active ? (has ? last.lb.get_x() : na) : na, "TWZZ LabelTime")
+plot(active ? (has ? last.lb.get_y() : na) : na, "TWZZ LabelPrice")
+plot(active ? (otherChanged ? 1 : 0) : na, "TWZZ OtherChanged")
+plot(active ? (isolated.pivots.size()) : na, "TWZZ OtherCount")
+plot(active ? (hasOther ? other.end.price : na) : na, "TWZZ OtherPrice")
+plot(active ? (hasOther ? other.vol : na) : na, "TWZZ OtherVolume")
+
+zzfmt(float x) => str.tostring(x, "0.##########")
+zzobjects() =>
+    for [i, item] in line.all
+        log.info("ZZLINE~" + zzfmt(i) + "~" + zzfmt(line.get_x1(item)) + "~" + zzfmt(line.get_y1(item)) + "~" + zzfmt(line.get_x2(item)) + "~" + zzfmt(line.get_y2(item)))
+    for [i, item] in label.all
+        log.info("ZZLABEL~" + zzfmt(i) + "~" + zzfmt(label.get_x(item)) + "~" + zzfmt(label.get_y(item)) + "~" + str.replace_all(label.get_text(item), "\n", "<NL>"))
+    log.info("ZZOBJECTS~" + timeframe.period + "~" + zzfmt(time) + "~" + zzfmt(line.all.size()) + "~" + zzfmt(label.all.size()))
+if time >= zzWarm and time <= zzLast and barstate.isconfirmed
+    log.info("ZZQ~" + timeframe.period + "~" + zzfmt(time) + "~" + zzfmt(time_close) + "~" + zzfmt(open) + "~" + zzfmt(high) + "~" + zzfmt(low) + "~" + zzfmt(close) + "~" + zzfmt(volume))
+    if active
+        log.info("ZZV~" + timeframe.period + "~" + zzfmt(time) + "~" + zzfmt((time_close)) + "~" + zzfmt((changed ? 1 : 0)) + "~" + zzfmt((tracker.pivots.size())) + "~" + zzfmt((tracker.sumVol)) + "~" + zzfmt((has ? (last.isHigh ? 1 : 0) : na)) + "~" + zzfmt((has ? last.vol : na)) + "~" + zzfmt((has ? last.start.time : na)) + "~" + zzfmt((has ? last.end.time : na)) + "~" + zzfmt((has ? last.start.price : na)) + "~" + zzfmt((has ? last.end.price : na)) + "~" + zzfmt((has ? last.end.index - bar_index : na)) + "~" + zzfmt((has ? last.ln.get_x1() : na)) + "~" + zzfmt((has ? last.ln.get_x2() : na)) + "~" + zzfmt((has ? last.ln.get_y2() : na)) + "~" + zzfmt((has ? last.lb.get_x() : na)) + "~" + zzfmt((has ? last.lb.get_y() : na)) + "~" + zzfmt((otherChanged ? 1 : 0)) + "~" + zzfmt((isolated.pivots.size())) + "~" + zzfmt((hasOther ? other.end.price : na)) + "~" + zzfmt((hasOther ? other.vol : na)))
+    if time == zzLast
+        zzobjects()

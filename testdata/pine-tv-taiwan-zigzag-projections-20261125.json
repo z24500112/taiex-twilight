@@ -1,0 +1,264 @@
+{
+  "capturedDate": "2026-11-25",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "timeframe": "1D",
+  "session": "regular",
+  "chartType": "Candles",
+  "adjustment": "none",
+  "mode": "Bar Replay, date selection stops before the selected daily candle",
+  "library": {
+    "author": "TradingView",
+    "name": "ZigZag",
+    "version": 9,
+    "language": 6,
+    "license": "MPL-2.0",
+    "publication": "https://www.tradingview.com/script/bzIRuGXC-ZigZag/",
+    "file": "pine-tv-library-TradingView-ZigZag-9.pine",
+    "sha256": "21f16843d632bc0642a959e6e703780596e7f0ca2ce70f8f9e739d5f6f7c0d92",
+    "editor_fingerprint": "6b51a719"
+  },
+  "warmup": {
+    "file": "pine-tv-taiwan-zigzag-20261125-v6-construct-1D.csv.gz",
+    "csv_sha256": "8385c4096c81c070738570c0cd93a6690397bdc0556a2c4bf62bc4ad93f1e958",
+    "plots": [
+      "TWZZ Clock",
+      "TWZZ Depth",
+      "TWZZ Initial",
+      "TWZZ Default",
+      "TWZZ Deviation",
+      "TWZZ Color",
+      "TWZZ Slots",
+      "TWZZ Empty",
+      "TWZZ PivotMissing",
+      "TWZZ Draw"
+    ],
+    "bars": 10
+  },
+  "sources": {
+    "projection-v6": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-projection-v6.pine",
+      "sha256": "e147d96fd58cd48fbc57ee43d3c31b9a7b532cb719a008445d082e0d61ddc2df",
+      "version": 6,
+      "editor_fingerprint": "59fee9e0"
+    },
+    "projection-v5": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-projection-v5.pine",
+      "sha256": "6c0229000579360cbb4ccecbaf9eb933284c2198427be79d6d08da5011df7032",
+      "version": 5,
+      "editor_fingerprint": "10b3b5ec"
+    },
+    "history-v6": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-history-v6.pine",
+      "sha256": "f8e47f71c8aea4953a4a9ae510664396562b982c9cbf479a6b72ec86e682d31a",
+      "version": 6,
+      "editor_fingerprint": "57e1c281"
+    },
+    "history-v5": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-history-v5.pine",
+      "sha256": "7c4e9c74e497583236ae7062535fcf6311c182707c83ff39f76da2511829d9bc",
+      "version": 5,
+      "editor_fingerprint": "6eb08706"
+    },
+    "guard-v6": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-guard-v6.pine",
+      "sha256": "e001365832f5d0c99150181685ce63509730ad65916c333b5243a0fc48df0fcf",
+      "version": 6,
+      "editor_fingerprint": "ccea100a"
+    },
+    "guard-v5": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-guard-v5.pine",
+      "sha256": "1158e53815cd05ad5684f7b1b14331befb90f59bf1be0e9d70c30e3a573ab2be",
+      "version": 5,
+      "editor_fingerprint": "723b6686"
+    },
+    "read-v5": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-read-v5.pine",
+      "sha256": "a644b05b506af63251f045eab953b28f8dac1ed9770ec98c2fd80b337784c335",
+      "version": 5,
+      "editor_fingerprint": "94c78c66"
+    },
+    "read-v6": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-read-v6.pine",
+      "sha256": "d9cdc029edc9c38a5eb8efaa46621e0d9ed8a845aa71216a6525c2674549fd4d",
+      "version": 6,
+      "editor_fingerprint": "a3d8aedc"
+    },
+    "write-v6": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-write-v6.pine",
+      "sha256": "87a356a45b558c68701a27a3e4ef9a32c70fdc4a8e8bb66d75269f780c20c22f",
+      "version": 6,
+      "editor_fingerprint": "e821d0d3"
+    }
+  },
+  "captures": [
+    {
+      "id": "projection-nov23",
+      "source": "projection-v6",
+      "replayDate": "2026-11-24",
+      "tag": "TWZB",
+      "bars": 15,
+      "logs": 85,
+      "first": 1793667600000,
+      "last": 1795395600000,
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-projection-nov23.csv.gz",
+      "csv_sha256": "44c864b5f459b347043a314efa49cdbac73f53c4c6ad16602dd366023c41f00a",
+      "packed_sha256": "23107df487a20ee80a486f5de307a3564c3aa69a93aeb6dfd3ab37ab3bb584b4"
+    },
+    {
+      "id": "projection-nov24",
+      "source": "projection-v6",
+      "replayDate": "2026-11-25",
+      "tag": "TWZB",
+      "bars": 16,
+      "logs": 90,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-projection-nov24.csv.gz",
+      "csv_sha256": "2d6ff152bed1a3326f03060a356741c7ba05ab9a532f25730be174fd86ebf059",
+      "packed_sha256": "76bd0cfc34c92a4dd59521b041b68fb82036cfbb3b8ec39f74431bfd9f1a54ec"
+    },
+    {
+      "id": "history-v6",
+      "source": "history-v6",
+      "replayDate": "2026-11-25",
+      "tag": "TWBS",
+      "bars": 8,
+      "logs": 8,
+      "first": 1794531600000,
+      "last": 1795482000000,
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-history-v6.csv.gz",
+      "csv_sha256": "26d40fe5f89a8d4e26b1dc0464bc355b100e3aaecedf0567a9649d5e758869f0",
+      "packed_sha256": "c9ca7a152e2d4a7dcf8f6bdfe1b6ffdd6e9a51ef0953aa3130988b50027e68ed"
+    },
+    {
+      "id": "history-v5",
+      "source": "history-v5",
+      "replayDate": "2026-11-25",
+      "tag": "TWBS",
+      "bars": 8,
+      "logs": 8,
+      "first": 1794531600000,
+      "last": 1795482000000,
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-history-v5.csv.gz",
+      "csv_sha256": "3dc1b5ad23860b4f44593269cb7cb19675dda3b85687a782a1bb24f7d0d1f277",
+      "packed_sha256": "9c3708f69fd92f876c45451665dc7a776ac975a4e490f14b9c08bb512ca2fcbd"
+    },
+    {
+      "id": "guard-v6",
+      "source": "guard-v6",
+      "replayDate": "2026-11-25",
+      "tag": "TWOF",
+      "bars": 5,
+      "logs": 5,
+      "first": 1794963600000,
+      "last": 1795482000000,
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-guard-v6.csv.gz",
+      "csv_sha256": "38e0025571ea3a54ed06cd8de6549474d67f6e5d1adb339099ca5b804a8cf0b4",
+      "packed_sha256": "5d152f266d60bd1f6ca4aa905a848a0ce91c7d1c982bb6462f5c8f0fe24ec20d"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "projection-v5-nov23",
+      "source": "projection-v5",
+      "inputs": "projection-nov23",
+      "replayDate": "2026-11-24",
+      "bar": 7850,
+      "time": 1795395600000,
+      "phase": "runtime",
+      "line": 22,
+      "column": 1,
+      "message": "Cannot access the 'price' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "zz.findProjectionPivot():426",
+        "zz.update():505",
+        "#main():22"
+      ]
+    },
+    {
+      "id": "projection-v5-nov24",
+      "source": "projection-v5",
+      "inputs": "projection-nov24",
+      "replayDate": "2026-11-25",
+      "bar": 7851,
+      "time": 1795482000000,
+      "phase": "runtime",
+      "line": 22,
+      "column": 1,
+      "message": "Cannot access the 'price' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "zz.findProjectionPivot():426",
+        "zz.update():505",
+        "#main():22"
+      ]
+    },
+    {
+      "id": "guard-v5",
+      "source": "guard-v5",
+      "inputs": "history-v6",
+      "replayDate": "2026-11-25",
+      "bar": 4,
+      "time": 1795050000000,
+      "phase": "runtime",
+      "line": 4,
+      "column": 1,
+      "message": "Cannot access the 'price' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "#main():4"
+      ]
+    },
+    {
+      "id": "read-v5",
+      "source": "read-v5",
+      "inputs": "history-v6",
+      "replayDate": "2026-11-25",
+      "bar": 4,
+      "time": 1795050000000,
+      "phase": "runtime",
+      "line": 7,
+      "column": 1,
+      "message": "Cannot access the 'Box.closeValue' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "#main():7"
+      ]
+    },
+    {
+      "id": "read-v6",
+      "source": "read-v6",
+      "inputs": "history-v6",
+      "replayDate": "2026-11-25",
+      "bar": 4,
+      "time": 1795050000000,
+      "phase": "runtime",
+      "line": 7,
+      "column": 1,
+      "message": "Cannot access the 'Box.closeValue' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "#main():7"
+      ]
+    },
+    {
+      "id": "write-v6",
+      "source": "write-v6",
+      "inputs": "history-v6",
+      "replayDate": "2026-11-25",
+      "bar": 4,
+      "time": 1795050000000,
+      "phase": "runtime",
+      "line": 8,
+      "column": 1,
+      "message": "Cannot access the 'Box.closeValue' field of an undefined object. The object is 'na'.",
+      "stack": [
+        "#main():8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "source": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.pine",
+    "sha256": "b019be7795e9e26e8cb05cfa07edc91deb728ba43787a4e9d5066b70d2cb41fc"
+  },
+  "siteInputs": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-inputs.json.gz",
+    "sha256": "959506e02b55c8412134ca54188a32241ed0aba77b1e8849d2ed3f4a5366e83c",
+    "response_sha256": "4ae0ff0fd316797d83974f80f8c46497718e4cae6c444edfe5597d8215089864"
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "through": "2026-12-02",
+  "siteChart": "TWSE:2330",
+  "nativeChart": "TWSE_DLY:2330",
+  "ticker": "TWSE:2317",
+  "period": "FH",
+  "timeframe": "1M",
+  "native_csv_sha256": "0c547c4d4d357e038d9dcc5b2fa7e5ff3c830d107da499c672c577abbbaf8ac1",
+  "nativeEvents": 6,
+  "diagnostic": null,
+  "plots": [
+    382309492000,
+    20221815000
+  ],
+  "fields": [
+    {
+      "field": "TOTAL_EQUITY",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 150770867000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 196089781000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 220271163000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 285416374000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 332779650000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 382309492000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "SHRHLDRS_EQUITY",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 139328871000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 182142883000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 203751096000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 263159674000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 305944573000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 349495451000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "COMMON_EQUITY_TOTAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與合併財報股本附註 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 139328871000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 182142883000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 203751096000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 263159674000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 305944573000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 349495451000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "MINORITY_INTEREST",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 11441996000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 13946898000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 16520067000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 22256700000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 26835077000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 32814040999.999996,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "COMMON_STOCK_PAR",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 32387189000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 40383231000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 42699099000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1183089600000,
+            "value": 51681388000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 62907666000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "ADDITIONAL_PAID_IN_CAPITAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 14703241000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 14703241000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 21553307000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1183089600000,
+            "value": 20221815000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 20221815000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "PAID_IN_CAPITAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 47071529000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 55067571000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 64233505000.00001,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1183089600000,
+            "value": 71884302000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 83110580000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "RETAINED_EARNINGS",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 61294761000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 85795704000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 84741533000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1183089600000,
+            "value": 118029559000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 164458000000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "OTHER_COMMON_EQUITY",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 30962581000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 995279000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": -619808000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 18463531000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 50011232000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 47117310000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "TREASURY_STOCK_COMMON",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": -18901000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": -18901000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": -18901000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1183089600000,
+            "value": -18901000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": -18901000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "PREFERRED_STOCK_CARRYING_VALUE",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 0,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 0,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 0,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 0,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 0,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 0,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "LONG_TERM_DEBT",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 18909990000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 12128749000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 11671035000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 28460685000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 28628228000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 29987562000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "OTHER_LIABILITIES_TOTAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 882976000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 1069496000.0000001,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 2025091000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 1826718000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 2696840000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 3459014000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "DEFERRED_TAX_LIABILITIES",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 2615541000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 4455878000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 5332424000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 7486034000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 7056928000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 8708670000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "TOTAL_NON_CURRENT_LIABILITIES",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 23123145999.999977,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 17654122999.999992,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 19028550000.00002,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 37773436999.99998,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 38381996000.000046,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 42155245999.999985,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 18909990000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 12128749000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 11671035000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 28460685000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 28628228000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 29987562000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "TOTAL_LIABILITIES",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 173669479000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 262893136000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 270829944000.00003,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 341690539000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 394543797000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 486061364000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "TOTAL_ASSETS",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 324440346000,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 458982917000,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 491101107000,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 627106913000,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 727323447000,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 868370856000,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "EQUITY_TO_ASSET",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 0.4294437258429012,
+            "openTime": 1120104000000,
+            "closeTime": 1120190400000
+          },
+          {
+            "time": 1135918800000,
+            "value": 0.3968402227048463,
+            "openTime": 1135918800000,
+            "closeTime": 1136005200000
+          },
+          {
+            "time": 1151640000000,
+            "value": 0.4148862486681383,
+            "openTime": 1151640000000,
+            "closeTime": 1151726400000
+          },
+          {
+            "time": 1167368400000,
+            "value": 0.4196408436020542,
+            "openTime": 1167368400000,
+            "closeTime": 1167454800000
+          },
+          {
+            "time": 1183089600000,
+            "value": 0.420644452288639,
+            "openTime": 1183089600000,
+            "closeTime": 1183176000000
+          },
+          {
+            "time": 1199077200000,
+            "value": 0.40247257100484723,
+            "openTime": 1199077200000,
+            "closeTime": 1199163600000
+          }
+        ],
+        "unit": "ratio"
+      }
+    }
+  ]
+}

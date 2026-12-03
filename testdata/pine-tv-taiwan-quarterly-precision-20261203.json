@@ -1,0 +1,181 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/?symbol=TWSE%3A2330",
+  "chart": "TWSE_DLY:2330",
+  "through": "2026-12-02",
+  "verificationStart": "2021-01-01",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "marketState": "closed",
+  "hostCalcBarsCount": 1700,
+  "sourceCalcBarsCount": 24,
+  "previous": {
+    "file": "pine-tv-taiwan-quarterly-source-20261203.json",
+    "sha256": "791cc84c5beca322462596921bbd6c2e517a9027e6b087bee4bc1e6dee40355a"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.pine",
+    "sha256": "f24c336ceeab34d757228845ca2ddd56099f3e5cf8a91b354bf433e5534fcc25",
+    "editorFNV": "41a3aca6"
+  },
+  "captures": [
+    {
+      "tag": "QH",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 quarterly source history (5).csv",
+      "downloaded": "2026-12-02T20:10:24.180Z",
+      "rows": {
+        "QH": 38
+      },
+      "first": 1796173200000,
+      "last": 1796173200000,
+      "csv_sha256": "95f2a8127e01cd2bf8b3b23b9c0ff558a8cbe6491269665adbf95bcc5488dec4"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 quarterly precision.csv",
+      "downloaded": "2026-12-02T20:11:10.265Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 184,
+        "QPC": 1
+      },
+      "first": 1617152400000,
+      "last": 1796173200000,
+      "csv_sha256": "884a2c6a05dd2c621f0cc82524b5cc2993248eed40a5fb8116c4024c54eda190"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 quarterly precision (1).csv",
+      "downloaded": "2026-12-02T20:11:22.706Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 184,
+        "QPC": 1
+      },
+      "first": 1616979600000,
+      "last": 1795395600000,
+      "csv_sha256": "cc7e3906d7ff029a7b923b3e2a911e72c300e9038da62afbda7f595a8a30de7b"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 quarterly precision (2).csv",
+      "downloaded": "2026-12-02T20:11:30.109Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 184,
+        "QPC": 1
+      },
+      "first": 1614646800000,
+      "last": 1793581200000,
+      "csv_sha256": "ab97c49414eab78c2676c43f15a04b37f9a7c5aa4d181bebf3fc20a9fe879098"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 quarterly precision (3).csv",
+      "downloaded": "2026-12-02T20:11:31.425Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 8,
+        "QPC": 1
+      },
+      "first": 1795490820000,
+      "last": 1796189040000,
+      "csv_sha256": "31fb7a2f5a6c62868164ac7d80e04f24245ba31413bbaedc69fe7f4776c50d4d"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 quarterly precision (4).csv",
+      "downloaded": "2026-12-02T20:11:35.826Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 8,
+        "QPC": 1
+      },
+      "first": 1792040700000,
+      "last": 1796188800000,
+      "csv_sha256": "b8fab02ba9e763b1205710eb8d28e71363cc98871b047e433c99592675721be5"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 quarterly precision (5).csv",
+      "downloaded": "2026-12-02T20:11:37.317Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 16,
+        "QPC": 1
+      },
+      "first": 1788138600000,
+      "last": 1796188800000,
+      "csv_sha256": "cb5aeb505461b0dcde596a14186f0821a00e477631f7466e11e92fb48a50892c"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 quarterly precision (6).csv",
+      "downloaded": "2026-12-02T20:11:38.563Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 16,
+        "QPC": 1
+      },
+      "first": 1784172600000,
+      "last": 1796188500000,
+      "csv_sha256": "4e4354732af4119fce41c7a26d5cc91b46d0e4a0a182dac6c97c994fb9c422bc"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 quarterly precision (7).csv",
+      "downloaded": "2026-12-02T20:11:44.395Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 32,
+        "QPC": 1
+      },
+      "first": 1772069400000,
+      "last": 1796187600000,
+      "csv_sha256": "7fc10269f19bcc65d8695da207190075c35d5a84be3cd4f2d4d414f414a7fe62"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 quarterly precision (8).csv",
+      "downloaded": "2026-12-02T20:11:46.888Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 48,
+        "QPC": 1
+      },
+      "first": 1752195600000,
+      "last": 1796187600000,
+      "csv_sha256": "abd4682536066ac1d92855c3ec00ec976f9477da434399d1e901917da13d2e9c"
+    },
+    {
+      "tag": "QP",
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 quarterly precision (9).csv",
+      "downloaded": "2026-12-02T20:11:48.019Z",
+      "rows": {
+        "QPR": 8,
+        "QPF": 184,
+        "QPC": 1
+      },
+      "first": 1617152400000,
+      "last": 1796173200000,
+      "csv_sha256": "884a2c6a05dd2c621f0cc82524b5cc2993248eed40a5fb8116c4024c54eda190"
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203-logs.json.gz",
+    "sha256": "aca668ecfbc217f1987c083b585b1134340a95a274c6ba0fe37c03236e6afe06"
+  }
+}

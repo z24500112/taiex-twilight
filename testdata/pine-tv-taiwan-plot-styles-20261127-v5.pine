@@ -1,0 +1,14 @@
+//@version=5
+indicator("TW price plot styles 5", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move + 0, "line", style=plot.style_line, linewidth=2)
+plot(move + 50, "linebr", style=plot.style_linebr, linewidth=2)
+plot(move + 100, "stepline", style=plot.style_stepline, linewidth=2)
+plot(move + 150, "area", style=plot.style_area, linewidth=2)
+plot(move + 200, "areabr", style=plot.style_areabr, linewidth=2)
+plot(move + 250, "columns", style=plot.style_columns, linewidth=2)
+plot(move + 300, "histogram", style=plot.style_histogram, linewidth=2)
+plot(move + 350, "circles", style=plot.style_circles, linewidth=2)
+plot(move + 400, "cross", style=plot.style_cross, linewidth=2)
+plot(move + 450, "stepline_diamond", style=plot.style_stepline_diamond, linewidth=2)
+plot(move + 500, "steplinebr", style=plot.style_steplinebr, linewidth=2)

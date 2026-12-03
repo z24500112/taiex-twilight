@@ -1,0 +1,38 @@
+//@version=6
+indicator("TW v6 previous peer week box", overlay=false, precision=8, calc_bars_count=48, max_boxes_count=12)
+[t0, t1, hi, lo, cl] = request.security("TWSE_DLY:2317", "1W", [time[1], time_close[1], high[1], low[1], close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+var box band = na
+var box clone = na
+var int updates = 0
+if not na(t0)
+    firstPoint = chart.point.new(t0, bar_index, hi)
+    lastPoint = chart.point.new(t1, bar_index + 1, lo)
+    if na(band)
+        band := box.new(firstPoint, lastPoint, xloc=xloc.bar_time, border_color=color.purple)
+    else
+        box.set_top_left_point(band, firstPoint)
+        box.set_bottom_right_point(band, lastPoint)
+    if na(clone) or ta.change(t0) != 0
+        if not na(clone)
+            clone.delete()
+        clone := band.copy()
+        clone.set_right(t0)
+        clone.set_top(cl)
+        updates += 1
+plot(bar_index, "PX index")
+plot(time, "PX time")
+plot(time_close, "PX end")
+plot(volume, "PX shares")
+plot(t0, "PX peer start")
+plot(t1, "PX peer end")
+plot(hi, "PX peer high")
+plot(lo, "PX peer low")
+plot(cl, "PX peer close")
+plot(na(band) ? na : band.get_left(), "PX left")
+plot(na(band) ? na : band.get_right(), "PX right")
+plot(na(band) ? na : band.get_top(), "PX top")
+plot(na(band) ? na : band.get_bottom(), "PX bottom")
+plot(na(clone) ? na : clone.get_right(), "PX copy right")
+plot(na(clone) ? na : clone.get_top(), "PX copy top")
+plot(updates, "PX updates")
+plot(box.all.size(), "PX live")

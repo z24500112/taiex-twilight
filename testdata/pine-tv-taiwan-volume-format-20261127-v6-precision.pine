@@ -1,0 +1,9 @@
+//@version=6
+indicator("TW volume precision", format=format.volume, precision=4)
+plot(volume, title="Shares")
+plot(12345.6789, title="Inherit four")
+plot(12345.6789, title="Zero", format=format.volume, precision=0)
+plot(12345.6789, title="Two", format=format.volume, precision=2)
+plot(12345.6789, title="Six", format=format.volume, precision=6)
+plot(0.12567, title="Fraction four")
+plot(-0.001, title="Tiny negative")

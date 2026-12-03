@@ -1,0 +1,31 @@
+//@version=6
+indicator("Pine Taiwan Series Ranks 6")
+i = ta.cum(time >= 1748307600000 ? 1 : 0) - 1
+x = i < 0 or i % 7 == 1 or i % 7 == 2 ? na : close
+y = i < 0 or i % 5 == 1 or i % 5 == 3 ? na : open
+ties = i < 0 ? na : (i % 9 < 3 ? 3.0 : (i % 9 < 6 ? 1.0 : 2.0))
+n = i % 6 < 3 ? 3 : 7
+plot(i, "TWR_i")
+plot(x, "TWR_x")
+plot(y, "TWR_y")
+plot(ties, "TWR_ties")
+plot(n, "TWR_length")
+plot(ta.percentrank(close, 5), "TWR_rank_close")
+plot(ta.percentrank(x, 5), "TWR_rank_x")
+plot(ta.percentrank(x, n), "TWR_rank_len")
+plot(ta.percentrank(ties, 5), "TWR_rank_ties")
+plot(ta.percentile_nearest_rank(x, 5, 50), "TWR_nearest_x")
+plot(ta.percentile_nearest_rank(x, n, 75), "TWR_nearest_len")
+plot(ta.percentile_nearest_rank(ties, 5, 0), "TWR_nearest_zero")
+plot(ta.percentile_nearest_rank(ties, 5, 100), "TWR_nearest_high")
+plot(ta.percentile_linear_interpolation(x, 5, 50), "TWR_linear_x")
+plot(ta.percentile_linear_interpolation(x, n, 37.5), "TWR_linear_len")
+plot(ta.percentile_linear_interpolation(ties, 5, 0), "TWR_linear_zero")
+plot(ta.percentile_linear_interpolation(ties, 5, 100), "TWR_linear_high")
+plot(ta.median(x, n), "TWR_median_x")
+plot(ta.mode(ties, n), "TWR_mode_tie")
+plot(ta.correlation(x, y, n), "TWR_corr_len")
+plot(ta.linreg(x, n, 0), "TWR_lin_len")
+plot(ta.wma(x, n), "TWR_wma_len")
+plot(math.sum(x, n), "TWR_sum_len")
+plot(i % 4 != 2 ? ta.percentrank(x, 5) : na, "TWR_rank_skip")

@@ -1,0 +1,28 @@
+2026/11/18 09:15:59 market import TAIEX taiex_activity 2026-11-11: 來源尚未發布或連線失敗，等待重試
+2026/11/18 09:16:00 market import TAIEX taiex_activity 2026-11-11: 來源尚未發布或連線失敗，等待重試
+2026/11/18 09:16:01 market import TAIEX taiex_activity 2026-11-11: 重試後仍缺資料：來源尚未提供、格式異常或連線失敗
+--- FAIL: TestActivityPostmanSimulation (2.02s)
+    activity_simulation_test.go:50: 2 failed pending <nil>
+2026/11/18 09:16:04 market import TAIEX taiex_minute 2026-11-17: 來源尚未提供本時段資料，等待發布或修訂
+2026/11/18 09:16:04 market import TAIEX taiex_minute 2026-11-17: 重試後仍缺資料：來源尚未提供、格式異常或連線失敗
+--- FAIL: TestRecoveryPostmanSimulation (0.25s)
+    recovery_simulation_test.go:45: missing source throttle 資料來源連線失敗，將自動重試
+FAIL
+FAIL	twstock/internal/marketdata	7.294s
+ok  	twstock/internal/httpapi	24.550s
+--- FAIL: TestPostmanSimulation (0.00s)
+    --- FAIL: TestPostmanSimulation/auth (0.00s)
+        simulation_test.go:42: 資料來源連線失敗，將自動重試
+    --- FAIL: TestPostmanSimulation/subscription (0.00s)
+        simulation_test.go:42: 資料來源連線失敗，將自動重試
+    --- FAIL: TestPostmanSimulation/quota (0.00s)
+        simulation_test.go:42: 資料來源連線失敗，將自動重試
+    --- FAIL: TestPostmanSimulation/profile_required (0.00s)
+        simulation_test.go:42: 資料來源連線失敗，將自動重試
+    --- FAIL: TestPostmanSimulation/format (0.00s)
+        simulation_test.go:42: 資料來源連線失敗，將自動重試
+    simulation_test.go:51: TaiwanStockKBar [] 資料來源連線失敗，將自動重試
+FAIL
+FAIL	twstock/internal/provider	1.103s
+ok  	twstock/internal/store	0.663s
+FAIL

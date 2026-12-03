@@ -1,0 +1,123 @@
+{
+  "source": "TradingView Pine Editor, ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "chart": {
+    "symbol": "TWSE_DLY:2330",
+    "timezone": "Asia/Taipei",
+    "session": "regular",
+    "currency": "TWD",
+    "mintick": 5,
+    "adjustment": "dividends off"
+  },
+  "requested": "TWSE_DLY:0050",
+  "selectedDailyRange": [
+    "2021-06-01",
+    "2021-09-01"
+  ],
+  "sources": {
+    "4": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-v4.pine",
+      "sha256": "002f97c48577bc4bcf54093234c4db4be33d7d931cb3a0f5d48fa64707c8fed3"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-v5.pine",
+      "sha256": "952cf8ef1aff49fa77137710c75ff0149211ac8c3d28ee215fa475c89311bbf0"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-v6.pine",
+      "sha256": "c84f41bc25a92d8f20251c5cac83692cd4eb7cf35e051693b700042fe03f2998"
+    }
+  },
+  "captures": {
+    "1D": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-1D.csv.gz",
+      "csv_sha256": "dded12ac16b4474f62fb8f93ac69ac7fd727fb86b463a1649d09a33d93f5fdc6",
+      "rows": 1339,
+      "first": 1622077200000,
+      "last": 1795654800000
+    },
+    "1M": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-1M.csv.gz",
+      "csv_sha256": "8cba741381466bbc22683d9a526c988ba770d1166f7dd27b04036631691a37da",
+      "rows": 364,
+      "first": 838861200000,
+      "last": 1793581200000
+    },
+    "1W": {
+      "file": "pine-tv-taiwan-dividend-history-20261126-1W.csv.gz",
+      "csv_sha256": "f79bdc455b329437b832f842dc4dc42aecd1ecbe4bd4b401dbedb60bd18a0cb2",
+      "rows": 354,
+      "first": 1578877200000,
+      "last": 1795395600000
+    }
+  },
+  "firstMonth": {
+    "file": "pine-tv-taiwan-dividend-history-20261126-first-1M.csv.gz",
+    "csv_sha256": "504f20de35c9a1a65907d0a10c13d6902198b8d88bbd1d3d8ab399b5a2cc0fbb",
+    "rows": 364,
+    "first": 838861200000,
+    "last": 1793581200000,
+    "sources": {
+      "5": {
+        "file": "pine-tv-taiwan-dividend-history-20261126-first-v5.pine",
+        "sha256": "bce9e3074c6acc23ffb9019664ba3aed9a3732821a41e17b79e0152a6df2f119"
+      },
+      "6": {
+        "file": "pine-tv-taiwan-dividend-history-20261126-first-v6.pine",
+        "sha256": "64fd8df81c9a02fb95bd95714413285375ead70a1096f1fc84fc053505b578ad"
+      }
+    }
+  },
+  "earlierDaily": {
+    "file": "pine-tv-taiwan-dividend-history-20261126-earlier-1D.csv.gz",
+    "csv_sha256": "4db788f33f831fa306bb4e04cc9ca4cfe25506c53b67ad39db3341d1882ef156",
+    "rows": 1457,
+    "first": 1606352400000,
+    "last": 1795654800000,
+    "selectedRange": [
+      "2020-12-01",
+      "2021-02-26"
+    ]
+  },
+  "monthLimits": {
+    "file": "pine-tv-taiwan-dividend-history-20261126-limits-1M.csv.gz",
+    "csv_sha256": "ba11c04be7e0f0d17b63638e096f95b55dae72e061e6211771079c6e335b02ee",
+    "rows": 354,
+    "first": 865213200000,
+    "last": 1793581200000,
+    "sources": {
+      "63": {
+        "file": "pine-tv-taiwan-dividend-history-20261126-limit-63.pine",
+        "sha256": "49eccb7e3d223f429f4b83d6c9ec810d271ecf7241bf92fe3dbd91135bca50d0"
+      },
+      "70": {
+        "file": "pine-tv-taiwan-dividend-history-20261126-limit-70.pine",
+        "sha256": "b6d22e8b5490da298de7ae7a308644c4bf72535b7a54e4c55a261bfd6fba6476"
+      }
+    }
+  },
+  "firstWeekly": {
+    "file": "pine-tv-taiwan-dividend-history-20261126-first-1W.csv.gz",
+    "csv_sha256": "da0db4d13d8378dc32d34e25477fade656bf9db458840a006d182c116bc37533",
+    "rows": 354,
+    "first": 1578877200000,
+    "last": 1795395600000
+  },
+  "datedDaily": {
+    "file": "pine-tv-taiwan-dividend-history-20261126-dated-1D.csv.gz",
+    "csv_sha256": "2c026225836c6637135200faa541851d0ffe8de3e18f509f07e385071d8ec36d",
+    "rows": 1722,
+    "first": 1572310800000,
+    "last": 1795654800000,
+    "sources": {
+      "6": {
+        "file": "pine-tv-taiwan-dividend-history-20261126-dated-v6.pine",
+        "sha256": "9584fc7fdcd8b6cf3fa290513440174206a0b72fe340622d9945a436333bbe4c"
+      }
+    },
+    "selectedRange": [
+      "2019-11-01",
+      "2020-09-01"
+    ]
+  }
+}

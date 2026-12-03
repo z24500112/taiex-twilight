@@ -1,0 +1,12 @@
+//@version=6
+indicator("TW v6 strict fiscal growth", precision=12, calc_bars_count=12)
+caseNo = input.int(0, "Series", minval=0, maxval=5)
+issuer = caseNo >= 3 ? "TWSE_DLY:0050" : "TWSE_DLY:2330"
+field = switch caseNo % 3
+    0 => "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH"
+    1 => "REVENUE_ONE_YEAR_GROWTH"
+    => "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH"
+term = caseNo % 3 == 0 ? "TTM" : "FH"
+growth = request.financial(issuer, field, term)
+log.info("STRICT|" + str.tostring(caseNo) + "|" + issuer + "|" + field + "|" + term + "|" + str.tostring(time) + "|" + str.tostring(growth, "#.############"))
+plot(growth, "Strict growth")

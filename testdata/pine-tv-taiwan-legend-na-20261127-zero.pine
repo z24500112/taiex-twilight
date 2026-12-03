@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW zero decimal readouts", precision=4)
+plot(0, "Z Default")
+plot(0, "Z P0", precision=0)
+plot(0, "Z P1", precision=1)
+plot(0, "Z P2", precision=2)
+plot(0, "Z P4", precision=4)
+plot(0, "Z P8", precision=8)
+plot(0, "Z P12", precision=12)
+plot(0, "Z Price", format=format.price, precision=2)
+plot(0, "Z Percent", format=format.percent, precision=2)
+plot(0, "Z Volume", format=format.volume, precision=2)
+plot(1, "Z One", precision=2)

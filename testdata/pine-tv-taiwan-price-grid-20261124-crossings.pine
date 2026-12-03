@@ -1,0 +1,32 @@
+//@version=6
+indicator("Pine Taiwan Grid Crossings", precision=10)
+n(x) => str.tostring(x, "#.##########")
+s() =>
+    tick = syminfo.mintick
+    half = close + 0.5 * tick
+    syminfo.tickerid + "|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + n(syminfo.mintick) + "," + n(syminfo.minmove) + "," + n(syminfo.pricescale) + "," + n(syminfo.pointvalue) + "," + n(syminfo.mincontract) + "," + n(math.round_to_mintick(half)) + "," + n(math.round_to_mintick(-half)) + "," + n(math.round_to_mintick(2.5 * tick)) + "," + n(math.round_to_mintick(-2.5 * tick)) + "," + n(math.round_to_mintick(2.4999999 * tick)) + "," + n(math.round_to_mintick(-2.4999999 * tick)) + "," + n(math.round_to_mintick(2.5000001 * tick)) + "," + n(math.round_to_mintick(-2.5000001 * tick)) + "|" + str.tostring(half, format.mintick) + "|" + str.tostring(-half, format.mintick)
+self = s()
+s0 = request.security("TWSE_DLY:2882", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s1 = request.security("TWSE_DLY:5876", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s2 = request.security("TWSE_DLY:3049", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s3 = request.security("TWSE_DLY:3711", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s4 = request.security("TWSE_DLY:2308", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s5 = request.security("TWSE_DLY:00733", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s6 = request.security("TWSE_DLY:1449", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s7 = request.security("TPEX:6148", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s8 = request.security("TPEX:6488", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+s9 = request.security("TPEX:3479", timeframe.period, s(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+if barstate.isconfirmed and (bar_index >= last_bar_index - 59 or barstate.isfirst)
+    log.info("TWGR|" + n(time) + "|self|" + self)
+    log.info("TWGR|" + n(time) + "|s0|" + s0)
+    log.info("TWGR|" + n(time) + "|s1|" + s1)
+    log.info("TWGR|" + n(time) + "|s2|" + s2)
+    log.info("TWGR|" + n(time) + "|s3|" + s3)
+    log.info("TWGR|" + n(time) + "|s4|" + s4)
+    log.info("TWGR|" + n(time) + "|s5|" + s5)
+    log.info("TWGR|" + n(time) + "|s6|" + s6)
+    log.info("TWGR|" + n(time) + "|s7|" + s7)
+    log.info("TWGR|" + n(time) + "|s8|" + s8)
+    log.info("TWGR|" + n(time) + "|s9|" + s9)
+if barstate.islast
+    log.info("TWGRMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency)

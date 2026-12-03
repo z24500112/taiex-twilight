@@ -1,0 +1,49 @@
+.stock-table button.direction-trigger {
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.direction-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.direction-dialog {
+  width: min(720px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--panel);
+  color: inherit;
+  box-shadow: 0 20px 72px #0008;
+  overscroll-behavior: contain;
+}
+.direction-dialog::backdrop { background: rgb(3 8 15 / 72%); }
+.direction-surface { padding: 22px 24px; border: 1px solid var(--line); border-radius: inherit; }
+.direction-surface header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.direction-surface h2 { margin: 0; font-size: 1.25rem; }
+.direction-surface header p { margin: 5px 0 0; color: var(--muted); }
+.direction-surface header strong { color: var(--accent); }
+.direction-conditions { margin: 18px 0 0; }
+.direction-condition {
+  display: grid;
+  grid-template-columns: 9.5em 5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.direction-condition dt { font-weight: 600; }
+.direction-condition dd { margin: 0; }
+.direction-result { color: var(--muted); font-weight: 600; }
+.direction-result[data-result="true"] { color: var(--teal); }
+.direction-formula { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.direction-formula small { display: block; color: var(--muted); margin-bottom: 2px; }
+.direction-surface footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; border-top: 1px solid var(--line); padding-top: 14px; }
+.direction-surface footer strong { color: var(--accent); }
+.direction-unavailable { margin: 18px 0 0; }
+@media (max-width: 650px) {
+  .direction-surface { padding: 16px; }
+  .direction-condition { grid-template-columns: 1fr auto; gap: 5px 8px; }
+  .direction-formula { grid-column: 1 / -1; }
+  .stock-table button.direction-trigger { min-height: 36px; }
+}

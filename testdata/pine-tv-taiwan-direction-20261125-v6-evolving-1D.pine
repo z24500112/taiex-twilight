@@ -1,0 +1,16 @@
+//@version=6
+indicator("Pine Taiwan Direction 6 Evolving", precision=12, calc_bars_count=80)
+z = bar_index % 11 == 5 ? 0.0 : 2.0
+n = bar_index % 13 == 6 ? -2.0 : 2.0
+u = bar_index % 17 == 7 ? na : 2.0
+[lineZ, sideZ] = ta.supertrend(z, 5)
+[lineN, sideN] = ta.supertrend(n, 5)
+[lineU, sideU] = ta.supertrend(u, 5)
+plot(lineZ, "TTD_EVOLVE_ZERO")
+plot(sideZ, "TTD_EVOLVE_ZERO_DIR")
+plot(lineN, "TTD_EVOLVE_NEG")
+plot(sideN, "TTD_EVOLVE_NEG_DIR")
+plot(lineU, "TTD_EVOLVE_NA")
+plot(sideU, "TTD_EVOLVE_NA_DIR")
+plot(bar_index, "TTD_INDEX")
+plot(time_close, "TTD_END")

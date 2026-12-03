@@ -1,0 +1,21 @@
+//@version=4
+study("Pine Taiwan RSI Bindings 4", overlay=false, precision=12)
+ready = time >= 1756656000000
+a = ready ? close / 100.0 : na
+dynamic = dayofmonth % 5 + 3
+lengthInput = input(5, title="RSI length")
+float decimal = 5
+scalarFloat = 2.0 + 3.0
+form(src,period) => rsi(src,period)
+relay(src,period) => form(src,period)
+withLocal(src) =>
+    divisor = dayofmonth % 5 + 3
+    rsi(src,divisor)
+plot(rsi(a, decimal), title="TRS_TYPED_FLOAT")
+plot(rsi(a, scalarFloat), title="TRS_FLOAT_EXPRESSION")
+plot(rsi(x=a,y=dynamic), title="TRS_NAMED_RATIO")
+plot(rsi(x=a,y=lengthInput), title="TRS_NAMED_LENGTH")
+plot(form(a,lengthInput), title="TRS_FUNCTION_LENGTH")
+plot(form(a,dynamic), title="TRS_FUNCTION_RATIO")
+plot(relay(a,3.0), title="TRS_NESTED_FLOAT")
+plot(withLocal(a), title="TRS_LOCAL_RATIO")

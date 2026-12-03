@@ -1,0 +1,7 @@
+//@version=6
+indicator("Pine Taiwan Direction 6 Missing", precision=12)
+[line, sign] = ta.supertrend(dayofmonth % 7 == 3 ? na : 2.0, 5)
+plot(line, "TTD_ARG_ST")
+plot(sign, "TTD_ARG_DIR")
+plot(close, "TTD_CLOSE")
+plot(time_close, "TTD_END")

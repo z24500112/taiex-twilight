@@ -1,0 +1,563 @@
+{
+  "capturedDate": "2026-11-25",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "timeframe": "1D",
+  "session": "regular",
+  "chartType": "Candles",
+  "adjustment": "none",
+  "mode": "Bar Replay, manual Forward steps, cumulative Pine Logs",
+  "library": {
+    "author": "TradingView",
+    "name": "ZigZag",
+    "version": 9,
+    "language": 6,
+    "license": "MPL-2.0",
+    "publication": "https://www.tradingview.com/script/bzIRuGXC-ZigZag/",
+    "file": "pine-tv-library-TradingView-ZigZag-9.pine",
+    "sha256": "21f16843d632bc0642a959e6e703780596e7f0ca2ce70f8f9e739d5f6f7c0d92",
+    "editor_fingerprint": "6b51a719"
+  },
+  "warmup": {
+    "daily": {
+      "file": "pine-tv-taiwan-zigzag-20261125-v6-construct-1D.csv.gz",
+      "csv_sha256": "8385c4096c81c070738570c0cd93a6690397bdc0556a2c4bf62bc4ad93f1e958",
+      "plots": [
+        "TWZZ Clock",
+        "TWZZ Depth",
+        "TWZZ Initial",
+        "TWZZ Default",
+        "TWZZ Deviation",
+        "TWZZ Color",
+        "TWZZ Slots",
+        "TWZZ Empty",
+        "TWZZ PivotMissing",
+        "TWZZ Draw"
+      ],
+      "bars": 10
+    },
+    "minute": {
+      "file": "pine-tv-taiwan-zigzag-20261125-v6-trend-same-bars-30.csv.gz",
+      "csv_sha256": "659136b257cd86d4156871d36fda606ebd4e8c5fb09bc0e6d4ec0823e05f5317",
+      "plots": [
+        "TWZZ Clock",
+        "TWZZ Changed",
+        "TWZZ Count",
+        "TWZZ Sum",
+        "TWZZ High",
+        "TWZZ Volume",
+        "TWZZ Start",
+        "TWZZ End",
+        "TWZZ Before",
+        "TWZZ Price",
+        "TWZZ Index",
+        "TWZZ LineStart",
+        "TWZZ LineEnd",
+        "TWZZ LinePrice",
+        "TWZZ LabelTime",
+        "TWZZ LabelPrice",
+        "TWZZ OtherChanged",
+        "TWZZ OtherCount",
+        "TWZZ OtherPrice",
+        "TWZZ OtherVolume"
+      ],
+      "bars": 10
+    }
+  },
+  "sources": {
+    "daily": {
+      "file": "pine-tv-taiwan-zigzag-projections-20261125-projection-v6.pine",
+      "sha256": "e147d96fd58cd48fbc57ee43d3c31b9a7b532cb719a008445d082e0d61ddc2df",
+      "version": 6,
+      "editor_fingerprint": "59fee9e0"
+    },
+    "minute-wide": {
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide.pine",
+      "sha256": "eab9a41e502ef0aa97e4424f9cebf7b4f84f271d7f5fcd5c8f46c9626cb9f4f3",
+      "version": 6,
+      "editor_fingerprint": "38dc47c6"
+    },
+    "minute-matched": {
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched.pine",
+      "sha256": "bf1e8cc94bc2ed892ad2459035dd303fb8098bdf1313229fbab8ed341204b764",
+      "version": 6,
+      "editor_fingerprint": "2bbde040"
+    }
+  },
+  "lanes": [
+    {
+      "id": "daily",
+      "timeframe": "1D",
+      "step": "1D",
+      "startReplay": "2026-11-17",
+      "warmup": "daily",
+      "captures": 7,
+      "initialBars": 10,
+      "updates": 12,
+      "siteUpdates": 12,
+      "warmupDifferences": 0
+    },
+    {
+      "id": "minute-wide",
+      "timeframe": "30",
+      "step": "5",
+      "startReplay": "2026-11-18T10:30:00+08:00",
+      "warmup": "minute",
+      "captures": 16,
+      "initialBars": 32,
+      "updates": 29,
+      "siteUpdates": 18,
+      "warmupDifferences": 1
+    },
+    {
+      "id": "minute-matched",
+      "timeframe": "30",
+      "step": "5",
+      "startReplay": "2026-11-18T10:30:00+08:00",
+      "warmup": "minute",
+      "captures": 16,
+      "initialBars": 28,
+      "updates": 27,
+      "siteUpdates": 17,
+      "warmupDifferences": 0
+    }
+  ],
+  "captures": [
+    {
+      "lane": "daily",
+      "step": 0,
+      "rows": 59,
+      "executions": 10,
+      "first": 1793667600000,
+      "last": 1794790800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-00.csv.gz",
+      "csv_sha256": "7e458b90ce937fa6b93b9ddeb3b290ab99b247cdd4ab0fe40b93fd60cf54f085",
+      "packed_sha256": "9390af6e52429ffa19fb215b926cc75284857fff41ace7c9d91dca7650798511"
+    },
+    {
+      "lane": "daily",
+      "step": 1,
+      "rows": 87,
+      "executions": 2,
+      "first": 1794790800000,
+      "last": 1794877200000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-01.csv.gz",
+      "csv_sha256": "f510a150322f9dd7eb0be5ca1c184022b9721e6e526c290b78ab4d1e298ad6c8",
+      "packed_sha256": "0610b0ee7cccb870783c6429bfe57f11e4d66cf3de5aa6366c123519ef2c88a5"
+    },
+    {
+      "lane": "daily",
+      "step": 2,
+      "rows": 115,
+      "executions": 2,
+      "first": 1794877200000,
+      "last": 1794963600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-02.csv.gz",
+      "csv_sha256": "a8aab95bb29b2c9647c39a3903cfdd53da64ce02724b1d2b685692d0671198d7",
+      "packed_sha256": "1d89ea29f28ef154c821e273a11ffb50b77bc1fa9837e1f9d5fa0de940654106"
+    },
+    {
+      "lane": "daily",
+      "step": 3,
+      "rows": 144,
+      "executions": 2,
+      "first": 1794963600000,
+      "last": 1795050000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-03.csv.gz",
+      "csv_sha256": "8c10f4e1226369183edf01415bdd103ba9e59d1a776534fba7a388f838a031ee",
+      "packed_sha256": "1954303d64e1f5c00e130120c3c964d1a13b837aa4abfabf5a33495eb86cbc6a"
+    },
+    {
+      "lane": "daily",
+      "step": 4,
+      "rows": 174,
+      "executions": 2,
+      "first": 1795050000000,
+      "last": 1795136400000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-04.csv.gz",
+      "csv_sha256": "2a6b752b3311baf5b749a3c6784e9db0b4a8a24b777201eaabce58bd97458188",
+      "packed_sha256": "3282d7651e2b338c4ec4d2ed303953bfdec0310f93358849e805b0eecafd599d"
+    },
+    {
+      "lane": "daily",
+      "step": 5,
+      "rows": 204,
+      "executions": 2,
+      "first": 1795136400000,
+      "last": 1795395600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-05.csv.gz",
+      "csv_sha256": "220b20080207f08afe024f598c631741e2b6917287d1c2bccd80815dd90c75a3",
+      "packed_sha256": "576d10cb2b6f604d7dd1190391c0f2c292aebee5a9de079063e3cb24f594e5ba"
+    },
+    {
+      "lane": "daily",
+      "step": 6,
+      "rows": 234,
+      "executions": 2,
+      "first": 1795395600000,
+      "last": 1795482000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-daily-06.csv.gz",
+      "csv_sha256": "282365f817d292118e4705333f590f59c4e93d62bffc9f9c62949e896312a6e2",
+      "packed_sha256": "f69ae9dca00dcfbf4385c23e705dc8bd6930186e9e776eea04e94c7961672a40"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 0,
+      "rows": 169,
+      "executions": 32,
+      "first": 1794457800000,
+      "last": 1794967200000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-00.csv.gz",
+      "csv_sha256": "29db4be8588e6b87705781cc467fc7f078d3f8128410d12a3bb609c9e3974ccb",
+      "packed_sha256": "73b7f30a25b237a3b9bfff253498ecccd89930035295bdc43cb5952cf2c21289"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 1,
+      "rows": 213,
+      "executions": 3,
+      "first": 1794967200000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-01.csv.gz",
+      "csv_sha256": "7537a4cfb18fc76068d17a7bcf5f429050cecd74d6daad9f79f960d50802fffd",
+      "packed_sha256": "d5ce83ce80468ac416c1a45b6cc1706db695b29cc07d4bf1b927e9b7577feda7"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 2,
+      "rows": 228,
+      "executions": 1,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-02.csv.gz",
+      "csv_sha256": "0e8099070f384c1383e001e6b63852f338458c3201d001d24c557edc3e63134a",
+      "packed_sha256": "1e734a0a8463a8ecf4e9cf8397ee67eeee3a3c0aec446ee8aa3b43de0724e8e9"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 3,
+      "rows": 258,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-03.csv.gz",
+      "csv_sha256": "60e8718cc22e01003c59c241abeafb24952e09de8e33dc8f1fc10d6b2cbace07",
+      "packed_sha256": "0afdb32cff0364d7bb2941ad4b56417374582c01b7306555e463ac9c5573c932"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 4,
+      "rows": 288,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-04.csv.gz",
+      "csv_sha256": "440e9e794b014311907d3f38a6368e2d38e0a1e6c53e79f0255f298304b7146a",
+      "packed_sha256": "30563eda6a8ddf37a0ecf7a43fa950fc2856019806b800687bf623a2bc845bfb"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 5,
+      "rows": 318,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-05.csv.gz",
+      "csv_sha256": "04e9b474b48f282e79c0bfccd44ec0b0a15f9fa82900d3babccad576a8d06085",
+      "packed_sha256": "7e9460c915c7e6f4e265f627c1e56da768ebf9a7cf74098d6637ca8ee56a2c95"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 6,
+      "rows": 348,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-06.csv.gz",
+      "csv_sha256": "e1b2bd1abe0e9e9ba7c835c98bbe8b933d0a25af26ff7af601ba0026db2086ff",
+      "packed_sha256": "53f05645f327513a9f38facdd9ea5daf0ab6207b12f2177f674fd4624222f642"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 7,
+      "rows": 393,
+      "executions": 3,
+      "first": 1794969000000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-07.csv.gz",
+      "csv_sha256": "13486e8b3bba33f4a2436638b9de9a7182c56b561c1cce1becee87afb62bce3e",
+      "packed_sha256": "f8bba8b0604d9a51cc843fdfb7f598625cf9a2b6225e80ece1e01faaa19090fb"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 8,
+      "rows": 408,
+      "executions": 1,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-08.csv.gz",
+      "csv_sha256": "cb4e934b4e1b81f2879e0f6c44b5ffe4925c0f853db1fd8c78dba3e8fa632b04",
+      "packed_sha256": "0355fd3a7e0e575f3ecc6632f2b59f721f144e8f3976a02a12407676599da033"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 9,
+      "rows": 423,
+      "executions": 1,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-09.csv.gz",
+      "csv_sha256": "317fda90ef45dfa8e2326138fbf9faf1968d101837c65f646afeedf0ce082c8f",
+      "packed_sha256": "6cece2bf5a792eec972b89f91e301fdbd44b39ca8a8f4be6ff0ecaff8555accd"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 10,
+      "rows": 468,
+      "executions": 3,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-10.csv.gz",
+      "csv_sha256": "7063d0244a6abbf6f26bb9273307dc467a9ee0fb8322c5694d2aa13aba2361d0",
+      "packed_sha256": "e6723e358ef7335930c5137ed2219303bd0f945c28f7c1ed1f9740a29cd1b04b"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 11,
+      "rows": 498,
+      "executions": 2,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-11.csv.gz",
+      "csv_sha256": "4647648d144727651f4f082259c9cd5432ce38bdb73ae0905eda681574c238e0",
+      "packed_sha256": "4f7426bad6d7afe36b44ded2db5a364297d6200b0fea7deb6b76e6f1fc623d58"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 12,
+      "rows": 513,
+      "executions": 1,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-12.csv.gz",
+      "csv_sha256": "554db1518d8dd2fca7a33e3cebd231770dc0a55b1d43199d2f4c41d4f1c9e944",
+      "packed_sha256": "5aabc943cdb7728354c00c24bf953e373fe2c16114c4468df3147f91e4da6a31"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 13,
+      "rows": 573,
+      "executions": 4,
+      "first": 1794970800000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-13.csv.gz",
+      "csv_sha256": "9fd9a6777be56d3b212a951b2811fffebb6965510c3c1c027e68eb8239f8c668",
+      "packed_sha256": "255c5096795b9c27648bc4015ad81629ce10c811feca2d43e355d1e03f95e0bc"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 14,
+      "rows": 588,
+      "executions": 1,
+      "first": 1794972600000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-14.csv.gz",
+      "csv_sha256": "02d747b9004605b808e0046eace143a87f094d9416c96f44ee1a8e370e5e633c",
+      "packed_sha256": "15aece20c3c687b58319746cc72301be36d4992cf49f1cbe56fc25d944d9dcf5"
+    },
+    {
+      "lane": "minute-wide",
+      "step": 15,
+      "rows": 603,
+      "executions": 1,
+      "first": 1794972600000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-wide-15.csv.gz",
+      "csv_sha256": "efb99ccb857049ab45d109e5dbe124968790f14371226cf26b42d4f63771f40e",
+      "packed_sha256": "9cc87d5a7ccf84866905450f16bad3627a5a4189b82cc3ca1b45ee12f2eacc04"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 0,
+      "rows": 149,
+      "executions": 28,
+      "first": 1794535200000,
+      "last": 1794967200000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-00.csv.gz",
+      "csv_sha256": "9375770eedcdb353497b485460ff09aa5b47d74538d2db94df3ebc304e261f6d",
+      "packed_sha256": "8febe487cb707765813084895a9d46820c04003b5fb8ae1b2290bdb877b11064"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 1,
+      "rows": 193,
+      "executions": 3,
+      "first": 1794967200000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-01.csv.gz",
+      "csv_sha256": "ab726fad7680fde633aa92f7ca4ae37cbe4ed96cf61911a433b5508d46cc7171",
+      "packed_sha256": "c7d5079a0de94431d27dfd1ff1fcff7afa3e4c2f1ddd5d398fc106c344af04bd"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 2,
+      "rows": 208,
+      "executions": 1,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-02.csv.gz",
+      "csv_sha256": "d7cc748b47583707f64244731a95a7d2ca626fc42dd965938542c656c0023f4a",
+      "packed_sha256": "338a7d01172b8fc3bc862aa5fe2750eed89fff7d97dec16c92bbb7a45dc55497"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 3,
+      "rows": 238,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-03.csv.gz",
+      "csv_sha256": "155ba29601a0a60e528e1a7dad4775601a9122da436c8d9e663318cd4dac8260",
+      "packed_sha256": "d3096d94e19b28b9990afac8e16b7d93bcc66f0e6a9d0d4210a20e5b9611c397"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 4,
+      "rows": 253,
+      "executions": 1,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-04.csv.gz",
+      "csv_sha256": "072c59e3819af628897596e7080e9ac4e1ae4705cbfd14c345d68f6439a358f4",
+      "packed_sha256": "f4a688c2f258c80f8585baab0c90b30ffc25315ccbf4762408bf736de7c16842"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 5,
+      "rows": 268,
+      "executions": 1,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-05.csv.gz",
+      "csv_sha256": "16f72d104dfdbec16e7b7117182f925786aa4a5dda69776b5b5d1ed08d4e1acc",
+      "packed_sha256": "f0067a2ef04af64adcb5962f947419b9fae49a4ffacd22ba9addcbcecd70024c"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 6,
+      "rows": 298,
+      "executions": 2,
+      "first": 1794969000000,
+      "last": 1794969000000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-06.csv.gz",
+      "csv_sha256": "8e87ebfc4d8538cf4db77cc993b9eea2b7b414e7f0b264ff66ffab4bcd9162a5",
+      "packed_sha256": "7589682980d5e05b522a26aace3d545a8a36012a66a6a8a679b62ad1080b7aa4"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 7,
+      "rows": 358,
+      "executions": 4,
+      "first": 1794969000000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-07.csv.gz",
+      "csv_sha256": "757f67559d7990a2d2f741d1f82ff3b0bbaa2132537f0266e8a07e5415d9358d",
+      "packed_sha256": "5aab8854cd7ad4626af32cf11aedfa860ede28e0721bfe15a46311295a75c84c"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 8,
+      "rows": 373,
+      "executions": 1,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-08.csv.gz",
+      "csv_sha256": "9c66569bc4413c4e0bfe4039bf345cba7a760cd6f1b2eb9fcd30aecb62cad6c7",
+      "packed_sha256": "ec336884094ed270dd9fa3eb43cf8e026fd6b6976af95e4dd4573d6430a56d19"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 9,
+      "rows": 373,
+      "executions": 0,
+      "first": null,
+      "last": null,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-09.csv.gz",
+      "csv_sha256": "9c66569bc4413c4e0bfe4039bf345cba7a760cd6f1b2eb9fcd30aecb62cad6c7",
+      "packed_sha256": "ec336884094ed270dd9fa3eb43cf8e026fd6b6976af95e4dd4573d6430a56d19"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 10,
+      "rows": 418,
+      "executions": 3,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-10.csv.gz",
+      "csv_sha256": "71785a87bf7a22ab52fbf6a0fa837dc007aa6566e7e95a2a4a53395757a23541",
+      "packed_sha256": "0b85c6dcc2310dc63269d0b7b65ba9e15ae31870e0a955ef4674d8adc4f54565"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 11,
+      "rows": 448,
+      "executions": 2,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-11.csv.gz",
+      "csv_sha256": "436330facb37b5a4d472f279f634614e9ac18db54042b005235d6964ddca91b1",
+      "packed_sha256": "74103b611c83a4e7c647b07750998d24f489e70ba8218c73b1452c0d992afb34"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 12,
+      "rows": 463,
+      "executions": 1,
+      "first": 1794970800000,
+      "last": 1794970800000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-12.csv.gz",
+      "csv_sha256": "2b1c95f270102f6291997a09f9ad1f28d7dcc35d9d6e87b2b7e98086ab47d84a",
+      "packed_sha256": "d3ce2ad6e8bde654c86a10ee7e3a1ab838e5ef2c02fd7b18bf7d76ba0f45c88b"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 13,
+      "rows": 523,
+      "executions": 4,
+      "first": 1794970800000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-13.csv.gz",
+      "csv_sha256": "29532113cb2c36291cf9462b42218acfc8281ad009c82305843ae32a3fdeddaa",
+      "packed_sha256": "9c479bf8191faad7ee5e2566e9936acaabe9aa54dfb28e050bffb656877b00aa"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 14,
+      "rows": 538,
+      "executions": 1,
+      "first": 1794972600000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-14.csv.gz",
+      "csv_sha256": "44d0eff328667033fc3a2557d2f618adbeb85f9c60257a5391a81ecd31f4da23",
+      "packed_sha256": "ebe694a0e39c075fab8a8ff549a5d913fc3f7fd1c66e6be04b5eb7d7d56795f3"
+    },
+    {
+      "lane": "minute-matched",
+      "step": 15,
+      "rows": 553,
+      "executions": 1,
+      "first": 1794972600000,
+      "last": 1794972600000,
+      "file": "pine-tv-taiwan-zigzag-updates-20261125-minute-matched-15.csv.gz",
+      "csv_sha256": "b9ea04a41a32a26e1f0e90ae01ca8d96d4b7a1154f0b317de5095acf3b587137",
+      "packed_sha256": "e3d275f15d4451c3223765d0680cec3c81a3742028027df0e5a8deab9b8f3e9d"
+    }
+  ]
+}

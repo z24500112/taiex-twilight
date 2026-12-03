@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan Count 6 scalar folded negative")
+base=ticker.standard(syminfo.tickerid)
+data=request.security(base, timeframe.period, close, calc_bars_count=1 - 2)
+value=data
+plot(value, "request")
+if barstate.islastconfirmedhistory
+    log.info("ACOUNT|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "," + str.tostring(time_close) + "," + str.tostring(value) + "," + str.tostring(timenow))

@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-06",
+  "symbol": "6182",
+  "analysis_date": "2026-11-05",
+  "reproduction": "Pin a right-edge daily candle, move to volume, then back to price",
+  "cause": "Unmounted tooltip emitted zero dimensions; observer was not rebound on remount while selection remained pinned",
+  "before": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "center_width": 913,
+    "scroll_width": 1082,
+    "tooltip_outside_chart": true
+  },
+  "after": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "panel_round_trips": 3,
+      "center_width": 913,
+      "scroll_width": 913,
+      "tooltip_inside_chart": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "center_width": 375,
+      "scroll_width": 375,
+      "tooltip_inside_chart": true,
+      "escape_unpins": true
+    }
+  ],
+  "pinned_readouts": {
+    "date": "2026-11-05",
+    "volume_lots": "28,937.067"
+  },
+  "frontend_tests": {
+    "passed": 40,
+    "failed": 0
+  },
+  "typescript_vite_build": "passed",
+  "deployment": "API container frontend updated; download and realtime containers kept running",
+  "screenshot": "2026-11-06-chart-tooltip-fixed.png"
+}

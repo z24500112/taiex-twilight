@@ -1,0 +1,36 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/announcement?startDate=2021%2F01%2F01&endDate=2026%2F11%2F07&cate=all&txtKeyword=2254&response=json",
+  "body": {
+    "date": "20210101~20261107",
+    "tables": [
+      {
+        "subtitle": "查詢範圍: 110/01/01~115/11/07",
+        "fields": [
+          "項次",
+          "資料日期",
+          "發文字號",
+          "主旨",
+          "詳細資料"
+        ],
+        "data": [
+          [
+            1,
+            "112/12/29",
+            "證櫃審字第1120102254號",
+            "公告德信綜合證券股份有限公司申請辭任微矽電子股份有限公司（股票代號：8162）之興櫃股票推薦證券商，自113年1月3日起生效。",
+            "./announce/detail.html?content_file=MTEyMDEwMjI1NC5odG1s&docId=MTEyMDEwMjI1NA%3D%3D"
+          ],
+          [
+            2,
+            "112/10/19",
+            "證櫃審字第11200720481號",
+            "公告自112年10月20日起終止與巨鎧精密工業股份有限公司（股票代號：2254）簽訂之興櫃股票櫃檯買賣契約，並終止該公司已發行之普通股股票6...",
+            "./announce/detail.html?content_file=MTEyMDA3MjA0ODEuaHRtbA%3D%3D&docId=MTEyMDA3MjA0ODE%3D"
+          ]
+        ],
+        "totalCount": 2
+      }
+    ],
+    "stat": "ok"
+  }
+}

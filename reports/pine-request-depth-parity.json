@@ -1,0 +1,70 @@
+{
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "mainBars": 5464,
+  "minuteBars": 27316,
+  "hourBars": 457,
+  "referenceHourlyOffset": 6983,
+  "snapshot": 1794006925353,
+  "minuteInputs": {
+    "minuteCandles": "763376f87d38e0f8e9b4f22ca8f69ed5d79a725cf9c4c8b76028c3283156376b",
+    "aggregateTrades": "9a37644c220c551aa8ccd3816e0febd211c7aef86b0dba61af12546da1fb8738"
+  },
+  "precedingHourSha256": "0f22d3795ad45fd8543b8e82dd3da624b02d2debe576938f5d02c965c511cdb4",
+  "captures": [
+    {
+      "version": 5,
+      "script": "v5/parity/harness_security_cbc.pine",
+      "reference": "v5/parity/harness_security_cbc.BTCUSDT.5.csv",
+      "source_sha256": "5a6a52a91e11ec6daf3290bb1aed29a44cab565a83feb84abdd195e9df2c4ec8",
+      "reference_sha256": "1e3544a919e092966a46163df0dd556cfcd9621db2bcb7d01c5725df821d33ff",
+      "status": "model",
+      "bars": 277,
+      "loggedBars": 277,
+      "liveModels": 2,
+      "headerExact": true,
+      "summaryExact": true,
+      "summary": "OPSCSUM|bars=5464,h_bi_na=0,h_bi_first=0,l_cbc_empty=0,l_cbc_first=0",
+      "checks": {
+        "bar_index": {
+          "compared": 277,
+          "differences": 0
+        },
+        "time": {
+          "compared": 277,
+          "differences": 0
+        },
+        "h_bi": {
+          "compared": 277,
+          "differences": 0
+        },
+        "h_cum": {
+          "compared": 277,
+          "differences": 0
+        },
+        "h_all": {
+          "compared": 277,
+          "differences": 0
+        },
+        "l_cbc_size": {
+          "compared": 277,
+          "differences": 0
+        },
+        "l_cbc_first": {
+          "compared": 277,
+          "differences": 0
+        },
+        "l_all_size": {
+          "compared": 277,
+          "differences": 0
+        },
+        "l_all_first": {
+          "compared": 277,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "comparisons": 2493,
+  "differences": 0
+}

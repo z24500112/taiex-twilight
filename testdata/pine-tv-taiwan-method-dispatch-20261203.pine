@@ -1,0 +1,35 @@
+//@version=6
+indicator("TW v6 method overload dispatch", overlay=false, calc_bars_count=24)
+type Quote
+    float price
+type Spread
+    float width
+method project(Quote q, float delta) =>
+    q.price + delta
+method project(Quote q, bool rising) =>
+    q.price + (rising ? 1 : -1)
+method project(Quote q, string caption) =>
+    q.price + str.length(caption) * 10
+method project(Spread s, float delta) =>
+    s.width - delta
+method project(array<float> prices, float delta) =>
+    prices.get(0) + delta * 2
+rises(float price) =>
+    price >= open
+n(float value) =>
+    str.tostring(value, "#.############")
+q = Quote.new(close)
+s = Spread.new(high - low)
+prices = array.from(low, high)
+a = q.project(high - low)
+b = q.project(rises(close))
+c = q.project("open")
+d = s.project(delta=close - low)
+e = prices.project(high - low)
+f = project(q, open - low)
+g = q.project(2)
+h = project(s, delta=1)
+i = q.project(q.project("x") > close)
+if barstate.isconfirmed
+    log.info("MOD|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(a) + "|" + n(b) + "|" + n(c) + "|" + n(d) + "|" + n(e) + "|" + n(f) + "|" + n(g) + "|" + n(h) + "|" + n(i))
+plot(close, "Host close")

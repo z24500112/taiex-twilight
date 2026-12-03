@@ -1,0 +1,1503 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "clock": {
+    "capture": {
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.csv.gz",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    "columns": [
+      "Plot"
+    ],
+    "end": "End",
+    "volume": "Shares"
+  },
+  "captures": [
+    {
+      "group": "sizeConstants",
+      "version": 1,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v1.pine",
+      "source_sha256": "33892d1856e83323650fa91c8fe447f3ed39d4c7bf0c76f7418734973fe1bd6c",
+      "original": "TWSE_DLY_2330, 1D (363).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v1.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "sizeConstants",
+      "version": 2,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v2.pine",
+      "source_sha256": "e37ece3b1c5f113d696428ac535b14437a5c50702e8c924b2d80a4ed744e5273",
+      "original": "TWSE_DLY_2330, 1D (362).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v2.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "sizeConstants",
+      "version": 3,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v3.pine",
+      "source_sha256": "34e1e1119c36c6f73e05617a4c868b9bb34b8e0bec917a621deaf71b3e456ff7",
+      "original": "TWSE_DLY_2330, 1D (361).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v3.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "sizeConstants",
+      "version": 4,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v4.pine",
+      "source_sha256": "25a0dbc89391cf1a38ed9bc99e62a6dfe926be3946ee057c70edfe0bc8b3cbcf",
+      "original": "TWSE_DLY_2330, 1D (360).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v4.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "sizeConstants",
+      "version": 5,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v5.pine",
+      "source_sha256": "4ec873cbf6f09c3b13ec231e69162355d3e5165367a849854fcb1e303af1f513",
+      "original": "TWSE_DLY_2330, 1D (359).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v5.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "sizeConstants",
+      "version": 6,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-v6.pine",
+      "source_sha256": "2f8a9f3a265744013962f537997ca5723dec9b071492eaf3e33300d39e8b72f3",
+      "original": "TWSE_DLY_2330, 1D (358).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-v6.csv.gz",
+      "csv_sha256": "d8bafbda75c6b24c1f5b51645b22ce1ca091c4230ffb27e34b0c3f3f5e787931",
+      "packed_sha256": "1c06f722a3dba32837cea2629da4423ab228a8904e3babdc7a13955a95a72f87",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Size clock shares",
+        "auto",
+        "tiny",
+        "small",
+        "normal",
+        "large",
+        "huge"
+      ],
+      "firstPlot": "Size clock shares",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "group": "compactArrows",
+      "version": 6,
+      "program": "pine-tv-taiwan-stock-sizes-20261127-compact-v6.pine",
+      "source_sha256": "5be0124c5426772f071d97d2e52582e0fb5a14e55bc0899f7ee2cfd3d1d70d23",
+      "original": "TWSE_DLY_2330, 1D (357).csv",
+      "file": "pine-tv-taiwan-stock-sizes-20261127-compact-v6.csv.gz",
+      "csv_sha256": "fd351a298b3e0020001b578443e4badc2189f41e3090d9f199c398490a57cbb5",
+      "packed_sha256": "e1d069b60de97c2a7bd83e06cefe6426f332a9b408b598b6fef334668ae645a7",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Upper",
+        "Lower",
+        "up auto",
+        "down auto",
+        "up tiny",
+        "down tiny",
+        "up small",
+        "down small",
+        "up normal",
+        "down normal",
+        "up large",
+        "down large",
+        "up huge",
+        "down huge",
+        "Ceiling",
+        "Floor",
+        "Tiny up",
+        "Tiny down"
+      ],
+      "firstPlot": "Ceiling",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "images": [
+        {
+          "original": "2330_2026-11-27_07-21-20.png",
+          "original_sha256": "d45ea4095aca8931b73e97e83619c3c91c844f06aa15aa142d7a34f72db18691",
+          "crop": [
+            0,
+            298,
+            807,
+            328
+          ],
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-1.png",
+          "sha256": "2cdc3ad5b8dd003b15e3da44d1cbe1e2fe6f2049e1e27bd799ee0f97d2ecbe48",
+          "slotPixels": 31.157894736842106,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up tiny",
+              "box": [
+                36,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                67,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                98,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                129,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                160,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                192,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                223,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                254,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                285,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                316,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                347,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                379,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                410,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                441,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                472,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                503,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                534,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                565,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                597,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                628,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                36,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                67,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                98,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                129,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                160,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                192,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                223,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                254,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                285,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                316,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                347,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                379,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                410,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                441,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                472,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                503,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                534,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                565,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                597,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                628,
+                114,
+                17,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "original": "2330_2026-11-27_07-21-21.png",
+          "original_sha256": "b52afc96dd5eceddd0bdaef399aae769ac286a69e483d05606ffa9b9a0403d2c",
+          "crop": [
+            0,
+            298,
+            807,
+            328
+          ],
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-2.png",
+          "sha256": "938905b98d22d7644a58fdbd68a27eb45a28c70f917a9628d0f82c2e511be02d",
+          "slotPixels": 38.125,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up tiny",
+              "box": [
+                42,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                80,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                119,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                157,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                195,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                233,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                271,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                309,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                347,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                385,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                423,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                461,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                499,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                538,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                576,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                614,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                652,
+                66,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                42,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                80,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                119,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                157,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                195,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                233,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                271,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                309,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                347,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                385,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                423,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                461,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                499,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                538,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                576,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                614,
+                114,
+                17,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                652,
+                114,
+                17,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "original": "2330_2026-11-27_07-21-24.png",
+          "original_sha256": "644bb97b4074dd968ee13b39434133a86716f15fd56c48eb44fe80e492772159",
+          "crop": [
+            0,
+            298,
+            807,
+            328
+          ],
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-3.png",
+          "sha256": "43a0c7a135a59eb06e2bede61f55de8074cbd9718640b76ffe75e347f13d7dfe",
+          "slotPixels": 46.53846153846154,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up tiny",
+              "box": [
+                34,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                80,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                127,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                173,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                220,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                267,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                313,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                360,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                406,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                453,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                499,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                546,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                592,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                639,
+                66,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                33,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                79,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                126,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                172,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                219,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                266,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                312,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                359,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                405,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                452,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                498,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                545,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                591,
+                114,
+                26,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                638,
+                114,
+                26,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "original": "2330_2026-11-27_07-21-25.png",
+          "original_sha256": "26308a489d347ec2e06c9e8cb094f3c94f0538b77dd922b4b5bc51fec6e56796",
+          "crop": [
+            0,
+            298,
+            807,
+            328
+          ],
+          "file": "pine-tv-taiwan-stock-sizes-20261127-compact-zoom-4.png",
+          "sha256": "c2f26f774c232c728e5d98cc36fbe36045abc3a80689fd3b34343882b9e7eb54",
+          "slotPixels": 56.9,
+          "renderScale": 1.5,
+          "samples": [
+            {
+              "title": "up tiny",
+              "box": [
+                56,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                113,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                170,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                227,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                284,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                341,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                398,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                455,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                512,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                568,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "up tiny",
+              "box": [
+                625,
+                66,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                56,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                113,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                170,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                227,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                284,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                341,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                398,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                455,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                512,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                568,
+                114,
+                31,
+                12
+              ]
+            },
+            {
+              "title": "down tiny",
+              "box": [
+                625,
+                114,
+                31,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

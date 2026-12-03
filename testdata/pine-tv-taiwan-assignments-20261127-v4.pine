@@ -1,0 +1,38 @@
+//@version=4
+study("TW assignment 4", precision=10)
+delta = close - open
+step = close > open ? 2 : close < open ? -2 : 0
+a = open
+a += delta
+b = high
+b -= close + low
+c = delta - 0.5
+c *= step
+d = delta + 0.5
+d /= step
+e = delta - 0.5
+e %= step
+chain = delta
+for i = 1 to 3
+    chain += i
+    if close >= open
+        chain *= -0.5
+    else
+        chain -= i * 2
+branch = open
+if close > open
+    branch += high - low
+else
+    branch -= high - low
+prev = branch[1]
+prev += delta
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(a, "Add")
+plot(b, "Subtract")
+plot(c, "Multiply")
+plot(d, "Divide")
+plot(e, "Remainder")
+plot(chain, "Loop")
+plot(branch, "Branch")
+plot(prev, "Previous")

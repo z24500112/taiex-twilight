@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW plot paths", precision=0)
+value = dayofweek == dayofweek.wednesday ? na : dayofweek % 2 == 0 ? 1 : 2
+plot(value + 30, "diamonds", color=#d50000, linewidth=2, style=plot.style_stepline_diamond)
+plot(value + 20, "broken step", color=#00695c, linewidth=2, style=plot.style_steplinebr)
+plot(value + 10, "line", color=#304ffe, linewidth=2)
+plot(value, "broken line", color=#ff6d00, linewidth=2, style=plot.style_linebr)

@@ -1,0 +1,54 @@
+{
+  "native": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.json",
+    "sha256": "1774fc920d55ad9791a31922fd0715d6667b219f587bdf6eed77a8029d6f508a"
+  },
+  "site": {
+    "file": "pine-site-taiwan-quarterly-source-20261203.json",
+    "sha256": "d8708bbeeb181fad000a759eccd06e0b4bf0f4d06c1c8df550972b9645dcf73b"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-quarterly-precision-20261203.pine",
+    "sha256": "f24c336ceeab34d757228845ca2ddd56099f3e5cf8a91b354bf433e5534fcc25",
+    "editorFNV": "41a3aca6"
+  },
+  "through": "2026-12-02",
+  "verificationStart": "2021-01-01",
+  "nativeChart": "TWSE_DLY:2330",
+  "siteChart": "TWSE:2330",
+  "runtime_sha256": "9bc455738ca167ea7d522e67ae8c5c62863d9665c47bd4c5b75961195d7789d4",
+  "renderer_sha256": "1256cb60bc4de0f27fd0505e8dcdc6e63364a4ab15c2d247b4b3c56a37293cea",
+  "charts": [
+    {
+      "timeframe": "1D",
+      "siteRows": 163,
+      "native_csv_sha256": "884a2c6a05dd2c621f0cc82524b5cc2993248eed40a5fb8116c4024c54eda190",
+      "siteLogs_sha256": "2e76a09d78bfc0367122072dcb1919ba914e1ab134adc30727a82a33176d441f",
+      "normalizedLogs_sha256": "1935d514ce7f829d66583fa01b936476ae4fc4598c00891a618dbe18d1532b5a"
+    },
+    {
+      "timeframe": "1W",
+      "siteRows": 163,
+      "native_csv_sha256": "cc7e3906d7ff029a7b923b3e2a911e72c300e9038da62afbda7f595a8a30de7b",
+      "siteLogs_sha256": "ef941364cfb1629726b1f75c75734500e4a0b1055401ae03a039aee019057001",
+      "normalizedLogs_sha256": "0dd7d191462952f139b7138f97dbc7803a85a0d623dafc63a0aebe872a5877e7"
+    },
+    {
+      "timeframe": "1M",
+      "siteRows": 163,
+      "native_csv_sha256": "ab97c49414eab78c2676c43f15a04b37f9a7c5aa4d181bebf3fc20a9fe879098",
+      "siteLogs_sha256": "cfaf803c50c16335ed315944f8ac51d0750f2ecd3540335411f51f6aad499eac",
+      "normalizedLogs_sha256": "40001d4761df6c0c8061e43a920a16c134d82d426f9310a315e3dfa8dc5ea9ce"
+    }
+  ],
+  "api": [
+    "TPEX:6488 BASIC_SHARES_OUTSTANDING",
+    "TPEX:6488 DILUTED_SHARES_OUTSTANDING",
+    "TPEX:6488 EARNINGS_PER_SHARE_DILUTED",
+    "TPEX:6488 GROSS_PROFIT",
+    "TWSE:2317 BASIC_SHARES_OUTSTANDING",
+    "TWSE:2317 DILUTED_SHARES_OUTSTANDING",
+    "TWSE:2317 EARNINGS_PER_SHARE_DILUTED",
+    "TWSE:2317 GROSS_PROFIT"
+  ]
+}

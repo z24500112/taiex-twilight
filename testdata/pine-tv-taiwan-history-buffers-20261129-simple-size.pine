@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW v6 buffer simple-size", precision=8, calc_bars_count=12)
+simple int n = timeframe.multiplier
+max_bars_back(close, n)
+float out = close[1]
+log.info("HBC|simple-size|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + (na(out) ? "~" : str.tostring(out,"#.########")))
+plot(out)

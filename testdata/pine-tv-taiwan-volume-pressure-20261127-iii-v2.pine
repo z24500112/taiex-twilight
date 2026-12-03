@@ -1,0 +1,3 @@
+//@version=2
+study("Taiwan volume iii v2")
+plot(iii)

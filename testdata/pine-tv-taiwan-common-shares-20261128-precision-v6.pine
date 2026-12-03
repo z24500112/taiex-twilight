@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW reported share precision v6", precision=10, calc_bars_count=300)
+residuals(string ticker) =>
+    amount = request.financial(ticker, "TOTAL_SHARES_OUTSTANDING", "FQ", ignore_invalid_symbol=true)
+    integerShares = math.round(amount)
+    millions = integerShares / 1000000.0
+    [amount, (amount - integerShares) * 1000000000.0, (amount - millions * 1000000.0) * 1000000000.0]
+[tsmc, tsmcInteger, tsmcMillions] = residuals(syminfo.tickerid)
+[honHai, honHaiInteger, honHaiMillions] = residuals("TWSE_DLY:2317")
+[gwc, gwcInteger, gwcMillions] = residuals("TPEX:6488")
+plot(time_close, "Chart end")
+plot(volume, "Chart volume")
+plot(tsmc, "TSMC FQ")
+plot(tsmcInteger, "TSMC integer delta")
+plot(tsmcMillions, "TSMC millions delta")
+plot(honHai, "HonHai FQ")
+plot(honHaiInteger, "HonHai integer delta")
+plot(honHaiMillions, "HonHai millions delta")
+plot(gwc, "GWC FQ")
+plot(gwcInteger, "GWC integer delta")
+plot(gwcMillions, "GWC millions delta")

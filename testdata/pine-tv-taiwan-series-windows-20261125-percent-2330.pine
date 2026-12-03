@@ -1,0 +1,29 @@
+//@version=6
+indicator("Pine Taiwan Percentile Window Map 6")
+i = ta.cum(time >= 1748307600000 ? 1 : 0) - 1
+x = i < 0 or i % 7 == 1 or i % 7 == 2 ? na : close
+y = i < 0 or i % 5 == 1 or i % 5 == 3 ? na : open
+n = i % 6 < 3 ? 3 : 7
+b = ta.correlation(x, y, n)
+plot(i, "TPW_i")
+plot(x, "TPW_x")
+plot(n, "TPW_n")
+plot(ta.percentile_nearest_rank(x, n, 10), "TPW_R0")
+plot(ta.percentile_nearest_rank(x, n, 25), "TPW_R1")
+plot(ta.percentile_nearest_rank(x, n, 40), "TPW_R2")
+plot(ta.percentile_nearest_rank(x, n, 55), "TPW_R3")
+plot(ta.percentile_nearest_rank(x, n, 65), "TPW_R4")
+plot(ta.percentile_nearest_rank(x, n, 80), "TPW_R5")
+plot(ta.percentile_nearest_rank(x, n, 95), "TPW_R6")
+plot(ta.percentile_linear_interpolation(x, n, 0), "TPW_L0")
+plot(ta.percentile_linear_interpolation(x, n, 25), "TPW_L1")
+plot(ta.percentile_linear_interpolation(x, n, 37.5), "TPW_L2")
+plot(ta.percentile_linear_interpolation(x, n, 50), "TPW_L3")
+plot(ta.percentile_linear_interpolation(x, n, 65), "TPW_L4")
+plot(ta.percentile_linear_interpolation(x, n, 75), "TPW_L5")
+plot(ta.percentile_linear_interpolation(x, n, 100), "TPW_L6")
+plot(b, "TPW_b")
+plot(na(b) ? 1 : 0, "TPW_na")
+plot(b > 0 ? 1 : 0, "TPW_pos")
+plot(b < 0 ? 1 : 0, "TPW_neg")
+plot(nz(b, -79), "TPW_nz")

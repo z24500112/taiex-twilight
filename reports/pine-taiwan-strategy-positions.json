@@ -1,0 +1,4903 @@
+{
+  "fixture": "pine-tv-taiwan-strategy-positions-20261127.json",
+  "fixture_sha256": "94c2daecc46104079f0a777793c864e5c4b86dd9af3b4a678ce03fd602d80cc5",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "bars": 300,
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v6.pine",
+      "version": 6,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v5.pine",
+      "version": 5,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v4.pine",
+      "version": 4,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v3.pine",
+      "version": 3,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v2.pine",
+      "version": 2,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v1.pine",
+      "version": 1,
+      "kind": "positions",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 4200,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v6.pine",
+      "version": 6,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v5.pine",
+      "version": 5,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v4.pine",
+      "version": 4,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "End": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 6900,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v3.pine",
+      "version": 3,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v2.pine",
+      "version": 2,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v1.pine",
+      "version": 1,
+      "kind": "history",
+      "native": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Start": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Size": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "OpenTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "ClosedTrades": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakShort": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PeakAll": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameB": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameC": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "NameEmpty": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "PrevLong": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Short2": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "All5": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "tradeChecks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 5100,
+          "missing": 0,
+          "differences": 0
+        },
+        "ledger": {
+          "compared": 73,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v3.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 28 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;\n第 29 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;\n第 30 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;\n第 31 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;\n第 32 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;\n第 33 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v2.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 28 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 29 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 30 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 31 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 32 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 33 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v1.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;\n第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v3.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v3.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, series[integer]); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v2.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v2.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 4 行，第 1 欄：Cannot call `operator SQBR` with arguments (string, series__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v1.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v1.pine",
+      "timeframe": "1D",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Cannot call `operator SQBR` with arguments (string, series__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color",
+      "matched": true
+    }
+  ],
+  "totals": {
+    "native": {
+      "totals": {
+        "compared": 61200,
+        "missing": 0,
+        "differences": 0
+      },
+      "ledger": {
+        "compared": 876,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    "independent": {
+      "totals": {
+        "compared": 61200,
+        "missing": 0,
+        "differences": 0
+      },
+      "ledger": {
+        "compared": 876,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  },
+  "passed": true
+}

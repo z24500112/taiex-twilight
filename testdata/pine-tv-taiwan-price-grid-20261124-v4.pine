@@ -1,0 +1,13 @@
+//@version=4
+study("Pine Taiwan Price Grid 4", precision=10)
+plot(time, "TG4_TIME")
+plot(volume, "TG4_VOL")
+plot(syminfo.mintick, "TG4_TICK")
+plot(security("TWSE_DLY:0050", "D", syminfo.mintick), "TG4_ETF")
+plot(security("TPEX:6488", "D", syminfo.mintick), "TG4_TP")
+plot(syminfo.pointvalue, "TG4_POINT")
+plot(round_to_mintick(close + 0.5 * syminfo.mintick), "TG4_PLUS")
+plot(round_to_mintick(-close - 0.5 * syminfo.mintick), "TG4_MINUS")
+plot(round_to_mintick(2.4999999 * syminfo.mintick), "TG4_PLUSNEAR")
+plot(round_to_mintick(-2.4999999 * syminfo.mintick), "TG4_MINUSNEAR")
+plot(security("TWSE_DLY:0050", "D", round_to_mintick(close + 0.5 * syminfo.mintick)), "TG4_ETFR")

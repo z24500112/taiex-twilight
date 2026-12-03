@@ -1,0 +1,5 @@
+//@version=6
+indicator("TW invalid resolution v6", precision=0, calc_bars_count=12)
+string tf = bar_index == 2 ? "1H" : "1D"
+plot(timeframe.in_seconds(tf), "Seconds")
+plot(volume, "Shares")

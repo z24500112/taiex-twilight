@@ -1,0 +1,14 @@
+//@version=5
+indicator("Pine Taiwan Array Intrabars 5", precision=10)
+[tt, prices, spreads] = request.security_lower_tf("TWSE_DLY:2330", "1", [time, close, high - low])
+[ct, other] = request.security_lower_tf("TWSE_DLY:00981A", "1", [time, close])
+s = array.copy(prices)
+array.sort(s)
+q = array.copy(other)
+array.sort(q)
+z = array.standardize(prices)
+pick(id, index) => array.size(id) > index ? array.get(id, index) : na
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1794805200000 and time <= 1794978000000 and hour == 13
+    log.info("TWAL|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(array.size(prices)) + "|" + n(array.avg(prices)) + "|" + n(array.variance(prices)) + "|" + n(array.variance(prices, false)) + "|" + n(array.median(prices)) + "|" + n(array.mode(prices)) + "|" + n(array.covariance(prices, spreads)) + "|" + n(array.percentile_linear_interpolation(s, 25)) + "|" + n(array.percentile_nearest_rank(s, 90)) + "|" + n(array.size(prices) > 0 ? array.percentrank(prices, 0) : na) + "|" + n(pick(z, 0)) + "|" + n(array.size(z) > 0 ? array.last(z) : na) + "|" + n(array.size(other)) + "|" + n(array.avg(other)) + "|" + n(array.percentile_linear_interpolation(q, 25)) + "|" + (array.join(tt, "~")) + "|" + (array.join(prices, "~")) + "|" + (array.join(spreads, "~")) + "|" + (array.join(ct, "~")) + "|" + (array.join(other, "~")))
+plot(time >= 1794805200000 and time <= 1794978000000 and hour == 13 ? (array.size(prices)) : na, "AC_size")

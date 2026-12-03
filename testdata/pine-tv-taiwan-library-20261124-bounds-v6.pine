@@ -1,0 +1,14 @@
+//@version=6
+indicator("Pine Taiwan Search Bounds 6", precision=12, calc_bars_count=8)
+n(x) => str.tostring(x, "#.################")
+key = array.from(float(na), -1.0, 1.0, 2.0, 3.0, 4.0, 7.0, 8.0).get(bar_index)
+finite = array.from(float(na))
+withNa = array.from(float(na), float(na))
+integer = array.from(1, int(na))
+empty = array.new<float>()
+find(array<float> a, float x) => n(array.binary_search(a,x)) + "," + n(array.binary_search_leftmost(a,x)) + "," + n(array.binary_search_rightmost(a,x))
+if barstate.isconfirmed
+    log.info("TWSEARCH~" + n(bar_index) + "~" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "~" + n(key) + "," + find(finite,key) + "," + find(withNa,key) + "," + find(empty,key) + "," + n(integer.binary_search_leftmost(int(key))) + "," + n(integer.binary_search_rightmost(int(key))))
+if barstate.islast
+    log.info("TWSEARCHMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~0~" + (chart.is_standard ? "true" : "false") + "~" + n(time))
+plot(na)

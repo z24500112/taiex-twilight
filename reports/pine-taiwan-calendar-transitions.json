@@ -1,0 +1,1365 @@
+{
+  "fixture": "pine-tv-taiwan-calendar-transitions-20261127.json",
+  "fixture_sha256": "088b71ba5b73329d9ff0733ac492edf80b4fbe5b7766e0f8969616e5a5a280a1",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "version": 5,
+      "source_sha256": "0018718a7da0475b915acafcf275d350d228ad726b56cb97079ea13a3e864f2f",
+      "csv_sha256": "caaf78a31a9d98181ee2abfbbac3f44cb6f64bc2dce0cd028ccbcf4864cd11aa",
+      "first": 1784682000000,
+      "last": 1795654800000,
+      "bars": 87,
+      "weeklyBars": 24,
+      "independentlyExportedClosedWeeks": 23,
+      "positiveBars": {
+        "Week start": [
+          1785114000000,
+          1785718800000,
+          1786323600000,
+          1786928400000,
+          1787533200000,
+          1788138000000,
+          1788742800000,
+          1789347600000,
+          1789952400000,
+          1790643600000,
+          1791162000000,
+          1791766800000,
+          1792371600000,
+          1793062800000,
+          1793581200000,
+          1794186000000,
+          1794790800000,
+          1795395600000
+        ],
+        "Month start": [
+          1785718800000,
+          1788224400000,
+          1790816400000,
+          1793581200000
+        ],
+        "Quarter start": [
+          1790816400000
+        ],
+        "Year start": [],
+        "Requested month start": [
+          1786064400000,
+          1786323600000,
+          1786410000000,
+          1786496400000,
+          1786582800000,
+          1789088400000,
+          1789347600000,
+          1789434000000,
+          1789520400000,
+          1789606800000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000,
+          1793926800000,
+          1794186000000,
+          1794272400000,
+          1794358800000,
+          1794445200000
+        ],
+        "Requested quarter start": [
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000
+        ]
+      },
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1795395600000,
+            2180,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 783,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 783,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "71d9dfea22126ab48951e4d7690fbd4bcc96048c10a70804c22dad58332a526a",
+      "csv_sha256": "caaf78a31a9d98181ee2abfbbac3f44cb6f64bc2dce0cd028ccbcf4864cd11aa",
+      "first": 1784682000000,
+      "last": 1795654800000,
+      "bars": 87,
+      "weeklyBars": 24,
+      "independentlyExportedClosedWeeks": 23,
+      "positiveBars": {
+        "Week start": [
+          1785114000000,
+          1785718800000,
+          1786323600000,
+          1786928400000,
+          1787533200000,
+          1788138000000,
+          1788742800000,
+          1789347600000,
+          1789952400000,
+          1790643600000,
+          1791162000000,
+          1791766800000,
+          1792371600000,
+          1793062800000,
+          1793581200000,
+          1794186000000,
+          1794790800000,
+          1795395600000
+        ],
+        "Month start": [
+          1785718800000,
+          1788224400000,
+          1790816400000,
+          1793581200000
+        ],
+        "Quarter start": [
+          1790816400000
+        ],
+        "Year start": [],
+        "Requested month start": [
+          1786064400000,
+          1786323600000,
+          1786410000000,
+          1786496400000,
+          1786582800000,
+          1789088400000,
+          1789347600000,
+          1789434000000,
+          1789520400000,
+          1789606800000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000,
+          1793926800000,
+          1794186000000,
+          1794272400000,
+          1794358800000,
+          1794445200000
+        ],
+        "Requested quarter start": [
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000
+        ]
+      },
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1795395600000,
+            2180,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 783,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 87,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1784682000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 783,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "source_sha256": "8b3390ded6c4c841333de0daf98275d9729f27b1342a0732b3b09286b0195adc",
+      "csv_sha256": "2dc097b965dd2e5e8bbf1f409af0bdb968759e68395f7ed1afaf526a797b00a8",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "weeklyBars": 72,
+      "independentlyExportedClosedWeeks": 71,
+      "positiveBars": {
+        "Week start": [
+          1757293200000,
+          1757898000000,
+          1758502800000,
+          1759194000000,
+          1759798800000,
+          1760317200000,
+          1760922000000,
+          1761526800000,
+          1762131600000,
+          1762736400000,
+          1763341200000,
+          1763946000000,
+          1764550800000,
+          1765155600000,
+          1765760400000,
+          1766365200000,
+          1766970000000,
+          1767574800000,
+          1768179600000,
+          1768784400000,
+          1769389200000,
+          1769994000000,
+          1770598800000,
+          1771808400000,
+          1772413200000,
+          1773018000000,
+          1773622800000,
+          1774227600000,
+          1774832400000,
+          1775523600000,
+          1776042000000,
+          1776646800000,
+          1777251600000,
+          1777856400000,
+          1778461200000,
+          1779066000000,
+          1779670800000,
+          1780275600000,
+          1780880400000,
+          1781485200000,
+          1782090000000,
+          1782694800000,
+          1783299600000,
+          1783904400000,
+          1784509200000,
+          1785114000000,
+          1785718800000,
+          1786323600000,
+          1786928400000,
+          1787533200000,
+          1788138000000,
+          1788742800000,
+          1789347600000,
+          1789952400000,
+          1790643600000,
+          1791162000000,
+          1791766800000,
+          1792371600000,
+          1793062800000,
+          1793581200000,
+          1794186000000,
+          1794790800000,
+          1795395600000
+        ],
+        "Month start": [
+          1759280400000,
+          1762131600000,
+          1764550800000,
+          1767315600000,
+          1769994000000,
+          1772413200000,
+          1775005200000,
+          1777856400000,
+          1780275600000,
+          1782867600000,
+          1785718800000,
+          1788224400000,
+          1790816400000,
+          1793581200000
+        ],
+        "Quarter start": [
+          1759280400000,
+          1767315600000,
+          1775005200000,
+          1782867600000,
+          1790816400000
+        ],
+        "Year start": [
+          1767315600000
+        ],
+        "Requested month start": [
+          1757034000000,
+          1757293200000,
+          1757379600000,
+          1757466000000,
+          1757552400000,
+          1759971600000,
+          1760317200000,
+          1760403600000,
+          1760490000000,
+          1760576400000,
+          1762477200000,
+          1762736400000,
+          1762822800000,
+          1762909200000,
+          1762995600000,
+          1764896400000,
+          1765155600000,
+          1765242000000,
+          1765328400000,
+          1765414800000,
+          1767920400000,
+          1768179600000,
+          1768266000000,
+          1768352400000,
+          1768438800000,
+          1770339600000,
+          1770598800000,
+          1770685200000,
+          1772758800000,
+          1773018000000,
+          1773104400000,
+          1773190800000,
+          1773277200000,
+          1775782800000,
+          1776042000000,
+          1776128400000,
+          1776214800000,
+          1776301200000,
+          1778202000000,
+          1778461200000,
+          1778547600000,
+          1778634000000,
+          1778720400000,
+          1780621200000,
+          1780880400000,
+          1780966800000,
+          1781053200000,
+          1781139600000,
+          1783558800000,
+          1783904400000,
+          1783990800000,
+          1784077200000,
+          1784163600000,
+          1786064400000,
+          1786323600000,
+          1786410000000,
+          1786496400000,
+          1786582800000,
+          1789088400000,
+          1789347600000,
+          1789434000000,
+          1789520400000,
+          1789606800000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000,
+          1793926800000,
+          1794186000000,
+          1794272400000,
+          1794358800000,
+          1794445200000
+        ],
+        "Requested quarter start": [
+          1759971600000,
+          1760317200000,
+          1760403600000,
+          1760490000000,
+          1760576400000,
+          1767920400000,
+          1768179600000,
+          1768266000000,
+          1768352400000,
+          1768438800000,
+          1775782800000,
+          1776042000000,
+          1776128400000,
+          1776214800000,
+          1776301200000,
+          1783558800000,
+          1783904400000,
+          1783990800000,
+          1784077200000,
+          1784163600000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000
+        ]
+      },
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1795395600000,
+            2180,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2691,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2691,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "6ff29818e8a5d26b5e39adb1d226e56d2f1fc29274737e7842a397151a24f69f",
+      "csv_sha256": "2dc097b965dd2e5e8bbf1f409af0bdb968759e68395f7ed1afaf526a797b00a8",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "weeklyBars": 72,
+      "independentlyExportedClosedWeeks": 71,
+      "positiveBars": {
+        "Week start": [
+          1757293200000,
+          1757898000000,
+          1758502800000,
+          1759194000000,
+          1759798800000,
+          1760317200000,
+          1760922000000,
+          1761526800000,
+          1762131600000,
+          1762736400000,
+          1763341200000,
+          1763946000000,
+          1764550800000,
+          1765155600000,
+          1765760400000,
+          1766365200000,
+          1766970000000,
+          1767574800000,
+          1768179600000,
+          1768784400000,
+          1769389200000,
+          1769994000000,
+          1770598800000,
+          1771808400000,
+          1772413200000,
+          1773018000000,
+          1773622800000,
+          1774227600000,
+          1774832400000,
+          1775523600000,
+          1776042000000,
+          1776646800000,
+          1777251600000,
+          1777856400000,
+          1778461200000,
+          1779066000000,
+          1779670800000,
+          1780275600000,
+          1780880400000,
+          1781485200000,
+          1782090000000,
+          1782694800000,
+          1783299600000,
+          1783904400000,
+          1784509200000,
+          1785114000000,
+          1785718800000,
+          1786323600000,
+          1786928400000,
+          1787533200000,
+          1788138000000,
+          1788742800000,
+          1789347600000,
+          1789952400000,
+          1790643600000,
+          1791162000000,
+          1791766800000,
+          1792371600000,
+          1793062800000,
+          1793581200000,
+          1794186000000,
+          1794790800000,
+          1795395600000
+        ],
+        "Month start": [
+          1759280400000,
+          1762131600000,
+          1764550800000,
+          1767315600000,
+          1769994000000,
+          1772413200000,
+          1775005200000,
+          1777856400000,
+          1780275600000,
+          1782867600000,
+          1785718800000,
+          1788224400000,
+          1790816400000,
+          1793581200000
+        ],
+        "Quarter start": [
+          1759280400000,
+          1767315600000,
+          1775005200000,
+          1782867600000,
+          1790816400000
+        ],
+        "Year start": [
+          1767315600000
+        ],
+        "Requested month start": [
+          1757034000000,
+          1757293200000,
+          1757379600000,
+          1757466000000,
+          1757552400000,
+          1759971600000,
+          1760317200000,
+          1760403600000,
+          1760490000000,
+          1760576400000,
+          1762477200000,
+          1762736400000,
+          1762822800000,
+          1762909200000,
+          1762995600000,
+          1764896400000,
+          1765155600000,
+          1765242000000,
+          1765328400000,
+          1765414800000,
+          1767920400000,
+          1768179600000,
+          1768266000000,
+          1768352400000,
+          1768438800000,
+          1770339600000,
+          1770598800000,
+          1770685200000,
+          1772758800000,
+          1773018000000,
+          1773104400000,
+          1773190800000,
+          1773277200000,
+          1775782800000,
+          1776042000000,
+          1776128400000,
+          1776214800000,
+          1776301200000,
+          1778202000000,
+          1778461200000,
+          1778547600000,
+          1778634000000,
+          1778720400000,
+          1780621200000,
+          1780880400000,
+          1780966800000,
+          1781053200000,
+          1781139600000,
+          1783558800000,
+          1783904400000,
+          1783990800000,
+          1784077200000,
+          1784163600000,
+          1786064400000,
+          1786323600000,
+          1786410000000,
+          1786496400000,
+          1786582800000,
+          1789088400000,
+          1789347600000,
+          1789434000000,
+          1789520400000,
+          1789606800000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000,
+          1793926800000,
+          1794186000000,
+          1794272400000,
+          1794358800000,
+          1794445200000
+        ],
+        "Requested quarter start": [
+          1759971600000,
+          1760317200000,
+          1760403600000,
+          1760490000000,
+          1760576400000,
+          1767920400000,
+          1768179600000,
+          1768266000000,
+          1768352400000,
+          1768438800000,
+          1775782800000,
+          1776042000000,
+          1776128400000,
+          1776214800000,
+          1776301200000,
+          1783558800000,
+          1783904400000,
+          1783990800000,
+          1784077200000,
+          1784163600000,
+          1791421200000,
+          1791766800000,
+          1791853200000,
+          1791939600000,
+          1792026000000
+        ]
+      },
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1795395600000,
+            2180,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2691,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Week start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Year start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested month start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested quarter start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input volume": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2691,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

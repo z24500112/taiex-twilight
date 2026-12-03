@@ -1,0 +1,9 @@
+//@version=5
+indicator("TW Dividend Precision 5", overlay=true, precision=12)
+gross = request.dividends("TWSE_DLY:2330", dividends.gross, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+carried = request.dividends("TWSE_DLY:2330", dividends.gross, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+plot(gross, "DP5_event")
+plot(carried, "DP5_carry")
+plot((gross - math.floor(gross)) * 1000000000, "DP5_fraction")
+plot(volume, "DP5_volume")
+plot(time_close, "DP5_close_time")

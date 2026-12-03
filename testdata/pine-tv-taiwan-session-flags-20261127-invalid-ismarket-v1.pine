@@ -1,0 +1,3 @@
+//@version=1
+study("TW session check 1")
+plot(session.ismarket ? 1 : 0)

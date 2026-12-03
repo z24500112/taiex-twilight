@@ -1,0 +1,44 @@
+{
+  "source": "TradingView Supercharts Pine Logs download",
+  "sourceURL": "https://tw.tradingview.com/chart/",
+  "version": 6,
+  "chart": {
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "5",
+    "timezone": "Etc/UTC",
+    "displayTimezone": "Asia/Taipei",
+    "session": "24x7",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "timeframes": [
+    "2",
+    "3"
+  ],
+  "chosenBar": 1795451100000,
+  "windowStart": 1795451080000,
+  "windowEnd": 1795451182000,
+  "program": {
+    "file": "pine-tv-btcusdt-fill-callback-v6-20261124.pine",
+    "sha256": "3a94e63fe4e96c7f5e86d32c87f7fc5e73bae50475e6f4cc6aec81f4c240ee9d"
+  },
+  "live": {
+    "file": "pine-tv-btcusdt-fill-callback-v6-20261124-live.csv",
+    "sha256": "79a0843ae5d8f387f1e2e7b41b2fe3e12a004d8ef7a0e9c1df76696d7063951d",
+    "downloadedAt": "2026-11-23T16:26:42.318Z",
+    "rows": 194,
+    "realtimeRows": 192
+  },
+  "inputs": {
+    "file": "pine-binance-btcusdt-fill-callback-v6-20261124.json",
+    "sha256": "11b6a893115b4ce60375b92a2b714ff7a4a408be5c7605b88c6333ef3b5db429",
+    "source": "Binance Spot public market data REST API",
+    "minutes": 16,
+    "aggregates": 3293,
+    "expandedGroups": 54,
+    "individualFills": 747
+  },
+  "qty": 0.01,
+  "slippage": 1,
+  "commissionPercent": 0.06
+}

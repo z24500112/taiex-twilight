@@ -1,0 +1,2014 @@
+{
+  "chart": "TWSE_DLY:2330",
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "session": "regular",
+  "chartStyle": "candles",
+  "adjustment": "none",
+  "through": "2026-11-27",
+  "sources": {
+    "v6": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-v6.pine",
+      "sha256": "066764314e92b42ed14e9344d1f65b1792ecd788fd8ca452b0369c13b7c5ea09",
+      "editorFNV": "36e905d4"
+    },
+    "strict": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-strict.pine",
+      "sha256": "3c59fe6370dc5c7d16255d24a64a33473d057b39397f2cc2c348fc0dfe395850",
+      "editorFNV": "660600c3"
+    },
+    "signed": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-signed.pine",
+      "sha256": "97e7d373a19d06e09e8a668fd0f485a1c66715373c54202e118b91caa909a13b",
+      "editorFNV": "d13dc587"
+    },
+    "dense": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-dense.pine",
+      "sha256": "23742af222f32a7beadfdcb922ca6ac8a5d35ca32e09d02f071abd482299bc86",
+      "editorFNV": "10d27faf"
+    },
+    "operands": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-operands.pine",
+      "sha256": "62e4d9acdb955999c4864ede808d16bcfb1de55c74c33e1d71f7eff105fb4d09",
+      "editorFNV": "77dc759e"
+    },
+    "operands-first": {
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-operands-first.pine",
+      "sha256": "f542b83732539e8eade74a34ee1b27a1815496623c498cccf571b253bcc5d721",
+      "editorFNV": "37ad1fbe"
+    }
+  },
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "tape": {
+    "file": "pine-site-taiwan-footprint-rows-20261129-tape.json",
+    "sha256": "6c39baed935bd236cfd01e23075e15c3c08c26b4860fd41a24576085b2995b3a"
+  },
+  "siteFinancials": {
+    "file": "pine-site-taiwan-fiscal-growth-20261129-inputs.json.gz",
+    "sha256": "6a1b031aee76f4d683de3010003caa58f9f3b64ffca20664b2cadfd60ecd2e71"
+  },
+  "api": {
+    "before": {
+      "file": "pine-site-taiwan-fiscal-growth-20261129-before.json.gz",
+      "sha256": "712fc4e5a17527cadd888bb91f07c5a8bc9b408112952fc04592c73940e4b598",
+      "response_sha256": "4248584992f6aebedc651a91b6c37f007baee29eeb729156dbedaec2c07f7a16"
+    },
+    "after": {
+      "file": "pine-site-taiwan-fiscal-growth-20261129-after.json.gz",
+      "sha256": "b914cbe709f5b7cf5af8dc52ad8e5f05601270c02593864483820b63050399a9",
+      "response_sha256": "cd06e2dbd1af8712fb10430dc266ff1e92e638f00f6e7c94967b8311dc964fa7"
+    },
+    "native-operands": {
+      "file": "pine-site-taiwan-fiscal-growth-20261129-native-operands.json.gz",
+      "sha256": "5a21421e3101e55b2b7d26373f95891e37101e37cd9aa1ba52f792974a265860",
+      "response_sha256": "921070a1222844afd8f8e1c4fec91eb0931d67099129412b199b901e36ef1ad5"
+    }
+  },
+  "captures": [
+    {
+      "source": "v6",
+      "id": "2330-FQ-1W",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth.csv",
+      "csv_sha256": "aa98009d1dfce54dfc1e75cdbe9c177cff5766ed52763a697e6a55ff002d4045",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1W.csv.gz",
+      "sha256": "7a2fcc0d6c29b3a092fb5fe2c94ea83dc36f6366b1f9d2839cefa1a4f62b7914"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FH-1W",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 1
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (1).csv",
+      "csv_sha256": "57f009f4e4fa9d4b955607bdac42365a7ce29065260334c219df39efc8a944a0",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FH-1W.csv.gz",
+      "sha256": "a3d478c97fce5ef10b2a4798c59e2a23eff7b8f265a6bec30cb2eec4343427c6"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FY-1W",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 2
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (2).csv",
+      "csv_sha256": "d9af3229a0259b5ec3a5c820942225ec1532bdfacbac7aaad2b3975bf1964c15",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FY-1W.csv.gz",
+      "sha256": "68b57f7945b93fb37d6059f2283b0cae59bbd9508407e3cd4f77ca86b59ea2c2"
+    },
+    {
+      "source": "v6",
+      "id": "2330-TTM-1W",
+      "ticker": "TWSE_DLY:2330",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 3
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (3).csv",
+      "csv_sha256": "a4531bf64e790e4c8f6f76c6894304bed897386581be6fcb75faaccd73b8b717",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-TTM-1W.csv.gz",
+      "sha256": "932072126e066d1d953fb48bac6f5ea45ae3ed97a4d8cd2e9eb55cd1589f0f36"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1W",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (4).csv",
+      "csv_sha256": "88391d15131a77a0267b99eecd75c9af9a6d44015426876131349b6fefaae41a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1W.csv.gz",
+      "sha256": "235eb947721aedcefe60f19540be35458e7e0d44cfd221261337d5231e384160"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FH-1W",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FH",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 5
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (5).csv",
+      "csv_sha256": "1b5d23b9f649001689f8738a9d049b02683ba2a144c84efde8a082977dad62d8",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FH-1W.csv.gz",
+      "sha256": "318146faf8da9b90f49595eede648c2f8591a6976662c41f24760ae03be93512"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FY-1W",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 6
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (6).csv",
+      "csv_sha256": "8f441861a8a8576e7730e4e0e3d6d46400636be5d3ac9ba13be08a224e79591a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FY-1W.csv.gz",
+      "sha256": "b5d578bf411cb7c70fbeb6a03fe03e4385dd570ba82131b95e572057641402fc"
+    },
+    {
+      "source": "v6",
+      "id": "2317-TTM-1W",
+      "ticker": "TWSE_DLY:2317",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 7
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (7).csv",
+      "csv_sha256": "58e6156d6769bd837cd41b1d280dd4c3601fb112520b044387bc0bee71b0f4f9",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-TTM-1W.csv.gz",
+      "sha256": "72fb39dc15f7ae4f319d4cc6ad50d49b48e161695f936942aa50baa900cbce93"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1W",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (8).csv",
+      "csv_sha256": "2133f0f16001731e842b606161c1fc8df7940ccc059c81e1e6ab44743570645a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1W.csv.gz",
+      "sha256": "784a68525ae2f6b064542762ecd9428bfb74d363524fd73b323785c6ac5ad137"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FH-1W",
+      "ticker": "TPEX:6488",
+      "period": "FH",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 9
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (9).csv",
+      "csv_sha256": "c3d6160a959ad4908f43c0d1e9113e41df85f8b5e547368a14fb0bc416f74c80",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FH-1W.csv.gz",
+      "sha256": "332d7d6a748e5f0c505f95908f08a0b14231074ed991dcacdd6b6e3f93697593"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FY-1W",
+      "ticker": "TPEX:6488",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 10
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (10).csv",
+      "csv_sha256": "66343000fbefe2db19e8fa898a1ebb14e1571e638e5957f9c6e62af0ba938be5",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FY-1W.csv.gz",
+      "sha256": "933487356bd1f27caf3ed5a88134087f7270cbebe3160a2f4fce104aa70715b5"
+    },
+    {
+      "source": "v6",
+      "id": "6488-TTM-1W",
+      "ticker": "TPEX:6488",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 11
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (11).csv",
+      "csv_sha256": "717428b762b329f1140f5dc032cf9f8c3c76b814d24033aaaa8a444225262638",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-TTM-1W.csv.gz",
+      "sha256": "7da115336ece2f840f7addf4e0dfcd2f85ba0dd3629b9c6bb1f38ffcb51c6ebe"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FQ-1W",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 12
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (12).csv",
+      "csv_sha256": "f2bc655de90c2808f038d7840cca570b21b0ad50ae2716a360e3c2e6e7a9ac4e",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FQ-1W.csv.gz",
+      "sha256": "2d02a18b1baf9605b366e4d37f8c5a4cdac7beb0ec045a33a33cf263f47cb8b4"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FH-1W",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FH",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 13
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (13).csv",
+      "csv_sha256": "a333b6272cf2904182dded2af261d6b24833f2358a17c6ae7f3430594476c4bf",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FH-1W.csv.gz",
+      "sha256": "1d6e4501a9e5e523a20264841eca62280984523f8d5f08834d6454f8bd704c6a"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FY-1W",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 14
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (14).csv",
+      "csv_sha256": "d4167b446e5f117b45c0594de919fd35948af85c7803fb90fce4d0bd0a6d9816",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FY-1W.csv.gz",
+      "sha256": "dc16a560e5a9b29d5a2f64be5b611aacfc8f9359c8338ea3ecbfe0a50e2a6ef4"
+    },
+    {
+      "source": "v6",
+      "id": "0050-TTM-1W",
+      "ticker": "TWSE_DLY:0050",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 15
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (15).csv",
+      "csv_sha256": "f09d5b0149f6e51c303ba7b647f7ba3e34bad3c89a93a68889a12b4035865dc2",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-TTM-1W.csv.gz",
+      "sha256": "d07bd6437e8a01ea8626cac1574c8fc54ef912231225469566f76fc87f7de1b4"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FQ-1W",
+      "ticker": "TPEX:5425",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 16
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (16).csv",
+      "csv_sha256": "43f51ab34d52a5ac4dfb445fc0814163b4a3cb3441297f0594e17fcb073ae7a8",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FQ-1W.csv.gz",
+      "sha256": "49ed2cc5cc9f705e6191c18f348c121fc0bd41f4a2af7b2305285f680a8bec88"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FH-1W",
+      "ticker": "TPEX:5425",
+      "period": "FH",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 17
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (17).csv",
+      "csv_sha256": "0ef039f729a22818272e263dae9558afa598fe551faf0f9bd6f4069cacc62abf",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FH-1W.csv.gz",
+      "sha256": "0c8ba0ff2401e84d1e71c56bd5cbdc318187accdeed161c910b7553968b4f3ba"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FY-1W",
+      "ticker": "TPEX:5425",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 18
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (18).csv",
+      "csv_sha256": "122b8c34e6c43590a007ce1128cc958272b16d802ea74d2c4ebf35b113012220",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FY-1W.csv.gz",
+      "sha256": "602440fb978329d351721123bdd4590c278b327f17b886075b58151b8bfffc66"
+    },
+    {
+      "source": "v6",
+      "id": "5425-TTM-1W",
+      "ticker": "TPEX:5425",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 19
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (19).csv",
+      "csv_sha256": "b26e2febed361d2977b663829bf20d83b90bb0092f471205de6a6849b4272c9a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-TTM-1W.csv.gz",
+      "sha256": "ba0d5fd287acebf5748425d2163d822080a3977110b2656c92e917d08362cd72"
+    },
+    {
+      "source": "v6",
+      "id": "5425-TTM-1D",
+      "ticker": "TPEX:5425",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 19
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (20).csv",
+      "csv_sha256": "77943623fe7057b4106f8e356425e68c4a97b9f0a398c4b23e3e66e5a7464823",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-TTM-1D.csv.gz",
+      "sha256": "f4023d806814254b5a0ec588f94fb23a1c3db5bf09e0acde599455cee73228c3"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1D",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (21).csv",
+      "csv_sha256": "8cb41ee28562b4526349723dcbdee74d4f96a536129c68a5a8157d47cdca33dc",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1D.csv.gz",
+      "sha256": "791b567939d75c0bdd6dcdebe3eeccf35e445af02b86dadf203013a7222870fd"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FH-1D",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 1
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (22).csv",
+      "csv_sha256": "d41e1592ae1182aaaf8deac7ab482a232334b37a800f48b1b41eb7e400d4be67",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FH-1D.csv.gz",
+      "sha256": "287199cdf1b5cebff117210fc9f44f09570d1750d1667fa7fdd00a13a83825be"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FY-1D",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 2
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (23).csv",
+      "csv_sha256": "b2504e3232a9d05a287eb823a4a35a596dfc2d4a4242e59700cf3fe81764b23a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FY-1D.csv.gz",
+      "sha256": "681b64ca6a9c096a302f7939ee5610b433980cc6df1ec5b186db8dfc6075e1d7"
+    },
+    {
+      "source": "v6",
+      "id": "2330-TTM-1D",
+      "ticker": "TWSE_DLY:2330",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 3
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (24).csv",
+      "csv_sha256": "114b2483909faddc203bf4af6cef5772febbf9393878942dd5614dd445f23d3d",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-TTM-1D.csv.gz",
+      "sha256": "2eb84759700b9cb69411959eeaf23a73461bedbf27d8e6abb17d96aa39fe9558"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1D",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (25).csv",
+      "csv_sha256": "2d0ed3fb769d2d36988df73dbd9e3636f65aec17d8d82403e4f01a3c1a10ed8d",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1D.csv.gz",
+      "sha256": "6f4561033346db7b1c4ef9e3e7e43ad36afae3afa7c47450c70e7fe9c8da1fde"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FH-1D",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 5
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (26).csv",
+      "csv_sha256": "25bf20fbdeaa7ac270725cc1f34500d7df464882995261e4576b6198983778c6",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FH-1D.csv.gz",
+      "sha256": "9a19625f7848ed3504bb234f564a13b738eb86c3bf2b5cc517a1161cb1d9eeca"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FY-1D",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 6
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (27).csv",
+      "csv_sha256": "ab97b60b14502a9c4eb27706d2b79526aca355e7a0109643af578176516c52a0",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FY-1D.csv.gz",
+      "sha256": "c36f8993bd0df57cd20d2d0ed260f2b45679baf2ded06e907530429dcc6effda"
+    },
+    {
+      "source": "v6",
+      "id": "2317-TTM-1D",
+      "ticker": "TWSE_DLY:2317",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 7
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (28).csv",
+      "csv_sha256": "25a93a1bd1ab5ad53227d971f5bf532b367bf3589e0d78598f5f1843973c4400",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-TTM-1D.csv.gz",
+      "sha256": "74218e371d38daf2167e506edcd1ee6b00096e6d5c3c12150fc2f9de08c335af"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1D",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (29).csv",
+      "csv_sha256": "0d24008fd3b915fac6649d036c4545e619918794290b50eb24124f1725f579d0",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1D.csv.gz",
+      "sha256": "e330af7f21d15245db16391588fac779d52e88fe2515cdeef61f446c3ff50fb7"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FH-1D",
+      "ticker": "TPEX:6488",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 9
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (30).csv",
+      "csv_sha256": "e36451b7d462028907000c38543554dd7c75a9b28f501f909744777ead1936a3",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FH-1D.csv.gz",
+      "sha256": "d235cd54f58195c4732997bf1b33250d9d19c0940c6ea61ca68f9017a255455a"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FY-1D",
+      "ticker": "TPEX:6488",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 10
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (31).csv",
+      "csv_sha256": "a06c03d37d587eeca9a78688f88c787787fd4095384db2422de4d8c45e64c8a2",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FY-1D.csv.gz",
+      "sha256": "f9efebad8858be931000a88feba90058c60bc0c5b1a4b2268a51dc36de9a71c5"
+    },
+    {
+      "source": "v6",
+      "id": "6488-TTM-1D",
+      "ticker": "TPEX:6488",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 11
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (32).csv",
+      "csv_sha256": "5f3dd29e54ab75c2829be199b2a445ab0cd214e5574c5f08af54d5083eb19132",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-TTM-1D.csv.gz",
+      "sha256": "cc55ef9b1b039724021190b5c3f0bd0467015bac70f8e53c39c7b101065e9e0d"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FQ-1D",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 12
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (33).csv",
+      "csv_sha256": "905c65a51e6e0f9f8c85094ff7cb39c9011783dff810a2d9121bbf3d05741c11",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FQ-1D.csv.gz",
+      "sha256": "49a45242d3dd364209656f8af5ca51f5065c973436291a2dbe4269da9ae8d89e"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FH-1D",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 13
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (34).csv",
+      "csv_sha256": "57f7831f3d63b9ff8ddb8525bdfea02950722acb233c7963337b670d67be0178",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FH-1D.csv.gz",
+      "sha256": "d246e5eec70ab72c3a840307c11b7df360db816df971124c43616de1f476fb2d"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FY-1D",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 14
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (35).csv",
+      "csv_sha256": "234c12b61def2ce97226a68528941e3de132aac65bee439881ee1717cc9b6620",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FY-1D.csv.gz",
+      "sha256": "a743a78070569770cca6a4eaebb4e37fa63a46727e9add4c64df54780d4d8a60"
+    },
+    {
+      "source": "v6",
+      "id": "0050-TTM-1D",
+      "ticker": "TWSE_DLY:0050",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 15
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (36).csv",
+      "csv_sha256": "9b6e0080fc1f4bbbf46fc833024543e2fd3d232d5f69e31581715826efe2a728",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-TTM-1D.csv.gz",
+      "sha256": "f82d4091c4f32e6290b5560f1deb65c0590fe0445365cfcd69abc0e4b12ca776"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FQ-1D",
+      "ticker": "TPEX:5425",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 16
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (37).csv",
+      "csv_sha256": "aaaa4ec430c498a358da114d2f5421424059c801f1c8423f731a8bc624e48038",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FQ-1D.csv.gz",
+      "sha256": "1080b7a6bb598a60eaf5a4b815a6cad7f18cda98f6cbfb7da567ec3172e54c07"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FH-1D",
+      "ticker": "TPEX:5425",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 17
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (38).csv",
+      "csv_sha256": "2e49d5bc52a201fd2ff1fc18207b3e26c7e48c29d036cc5e8dcf2125b10c3a29",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FH-1D.csv.gz",
+      "sha256": "89a425f0c9080879910463aa70f126b50fd06db77ffac611118d5070405f78bf"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FY-1D",
+      "ticker": "TPEX:5425",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 18
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (39).csv",
+      "csv_sha256": "fa39b2a5754e97425d20391fa939407173707ebf7395514a2dc9918ffe013089",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FY-1D.csv.gz",
+      "sha256": "2d2d6783985c9a4a43dec868de18595312bd6683f0059562b4d0e5c4597e2884"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1D-repeat",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (40).csv",
+      "csv_sha256": "8cb41ee28562b4526349723dcbdee74d4f96a536129c68a5a8157d47cdca33dc",
+      "repeatOf": "2330-FQ-1D",
+      "byteIdentical": true,
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1D-repeat.csv.gz",
+      "sha256": "791b567939d75c0bdd6dcdebe3eeccf35e445af02b86dadf203013a7222870fd"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1M",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1007341200000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (41).csv",
+      "csv_sha256": "9bae2e201c068e11904c70f06a7081d85008864191fdf34d48cc2e1a441410b6",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1M.csv.gz",
+      "sha256": "59420068ed472243e6bc46a7cdd4d9fb9dc9a9022f83bceb7d89a0aa07717806"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1M",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1007341200000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (42).csv",
+      "csv_sha256": "137dea6abbbf159913d4af17266a557393770daf7c370a33f2fa0066905ba5e4",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1M.csv.gz",
+      "sha256": "994d6e2caafd66e82d43927dadd36575d98096730de606081c965c204b6d9787"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FQ-1M",
+      "ticker": "TPEX:5425",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 16
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1007341200000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (43).csv",
+      "csv_sha256": "4c2050696b96d8857175a18e3af73236e9584e3f6ad45d89cd21dc97da5497ee",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FQ-1M.csv.gz",
+      "sha256": "997ef4c8dcb528eb87aae86f99da867c4fd144798854bd18e647e04f0c9a3ca6"
+    },
+    {
+      "source": "v6",
+      "id": "5425-FQ-1",
+      "ticker": "TPEX:5425",
+      "period": "FQ",
+      "timeframe": "1",
+      "inputs": {
+        "caseNo": 16
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1795668060000,
+      "last": 1795757040000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (44).csv",
+      "csv_sha256": "295fe0721821b7bbcfb70bdc93b4744717703c6d144548979c6802dc18229e63",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-5425-FQ-1.csv.gz",
+      "sha256": "aecdce688c986fc971bf1fe3e08ebff517a393e094db34de27dceb5dc35e1bab"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1795668060000,
+      "last": 1795757040000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (45).csv",
+      "csv_sha256": "4346c3a70e623713e6411987b9801c8e544c7d07ec5e2e50b74de5400b1e5186",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1.csv.gz",
+      "sha256": "79c0d2b5fbdc0e59773ef346a47f6b8f2ca1ac73e7d9c472e06fd9d7175875f2"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-5",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "5",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1795141800000,
+      "last": 1795756800000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (46).csv",
+      "csv_sha256": "6050ba98ca3ac677975cf07bbc23c8dd9ebb02b8fe8de4bcc4163d4bb45f2882",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-5.csv.gz",
+      "sha256": "a4ac51abbc14258898e712ef4e19f5ee3239d3dfecc09a73e0260763561df859"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-10",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "10",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1794459600000,
+      "last": 1795756800000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (47).csv",
+      "csv_sha256": "967efef1c7c01c9725f789f7d7e84774b2b4fc3318b20c4cc5489a3e1c74afea",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-10.csv.gz",
+      "sha256": "c6ce20c52193b38af1225d9651110ae1a2a26233bbe1d8e2121ece31b2450ac5"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-15",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "15",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1793845800000,
+      "last": 1795756500000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (48).csv",
+      "csv_sha256": "a6e1680332d603c0c71c76ebc6cd72a5bedd5cc4b54d478e1cf9043c3353d835",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-15.csv.gz",
+      "sha256": "43c8d705122012c7e7b5626eb16ca396d8c2dd1e40cceb5480e4f8c7b50caad5"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-30",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "30",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1791432000000,
+      "last": 1795755600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (49).csv",
+      "csv_sha256": "851a43ab19c7f4d347d10c810b50df46986f73671ffd572fb37cb9cd70368b62",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-30.csv.gz",
+      "sha256": "a9a22f2de851677278b51541ec89328f77e580a3c95519c6fa20a9dd233caa21"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-60",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "60",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1788138000000,
+      "last": 1795755600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (50).csv",
+      "csv_sha256": "e1764f874ef1f52832545b1256ff7f02cfca49e5fca45f02053e27dba0540e3e",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-60.csv.gz",
+      "sha256": "1fd4fd49d62edb25b5ccaf1c6f58c77c9272e3bc51a334fe6977281e483717db"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-10-repeat",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "10",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1794459600000,
+      "last": 1795756800000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (51).csv",
+      "csv_sha256": "967efef1c7c01c9725f789f7d7e84774b2b4fc3318b20c4cc5489a3e1c74afea",
+      "repeatOf": "2330-FQ-10",
+      "byteIdentical": true,
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-10-repeat.csv.gz",
+      "sha256": "c6ce20c52193b38af1225d9651110ae1a2a26233bbe1d8e2121ece31b2450ac5"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1W-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (52).csv",
+      "csv_sha256": "fdf339b06ad7da897346f6d3cd5f16b470c31d6e39c30e49c9143651745aef31",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1W-48.csv.gz",
+      "sha256": "8ba5ee2777ec5bff19fb52652074dd0890263470c60ec198dda5ace1e70db76a"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1W-48",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (53).csv",
+      "csv_sha256": "a3bfa035dfc61a7f0dfb0e42c9381e0f61292db5f18d0b394c7343cf6b3c303a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1W-48.csv.gz",
+      "sha256": "d53c26cb2e78806edc72c7e13c5ebd9948b8b729ee0c383b9b7f58f4a77c8414"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1W-48",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (54).csv",
+      "csv_sha256": "b3a434bbcc1e672a4bbbc594c624cf5b414c031159c8d4f6c53f8853f235b4cb",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1W-48.csv.gz",
+      "sha256": "58949068d99781c5a625a017915c3204da60f56b4b238bb563cf4b456d531c79"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1W-48-repeat",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (55).csv",
+      "csv_sha256": "fdf339b06ad7da897346f6d3cd5f16b470c31d6e39c30e49c9143651745aef31",
+      "repeatOf": "2330-FQ-1W-48",
+      "byteIdentical": true,
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1W-48-repeat.csv.gz",
+      "sha256": "8ba5ee2777ec5bff19fb52652074dd0890263470c60ec198dda5ace1e70db76a"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1M-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (56).csv",
+      "csv_sha256": "a289fe35de8454fd8f382f7ac24fbe48deb64c75a4fe7fb57af78879729c4d4a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1M-48.csv.gz",
+      "sha256": "be708e760eff5e3786eb1170065a3795aed03b1d93bbfa450d29da16c6e72ed4"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1M-48",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (57).csv",
+      "csv_sha256": "927e3ea3c3a699a3d377069e523af6c870486d8c284c2b629f34012025989edb",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1M-48.csv.gz",
+      "sha256": "23e4b43b0471562b9d6a3454b6b990328045c7f60e49323fe2a42063cde25a62"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1M-48",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (58).csv",
+      "csv_sha256": "59d2878c9bd9856b11a29f57e73d711730249c93b5db20fdca55d90e51620861",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1M-48.csv.gz",
+      "sha256": "b0411630b51e75a96a3e45ae961cbc9a0cf1f4a5061e35b6c2e75bc40bbfd4e8"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1M-48-repeat",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (59).csv",
+      "csv_sha256": "a289fe35de8454fd8f382f7ac24fbe48deb64c75a4fe7fb57af78879729c4d4a",
+      "repeatOf": "2330-FQ-1M-48",
+      "byteIdentical": true,
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1M-48-repeat.csv.gz",
+      "sha256": "be708e760eff5e3786eb1170065a3795aed03b1d93bbfa450d29da16c6e72ed4"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1D-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (60).csv",
+      "csv_sha256": "da676061ffc2336b24c59d493d25f51b02b057905284ef213cb4d30161a4ae09",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1D-48.csv.gz",
+      "sha256": "58ca3345112c15cc349f8681c00ba48a10a1b18ec66627330634ace9ed6bba10"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1795754100000,
+      "last": 1795757040000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (61).csv",
+      "csv_sha256": "fe75e04509782eb36e38876abfb58e81292acb0da2dfe38fc244199fa4c648f3",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1-48.csv.gz",
+      "sha256": "8f25168f8d9acc6e0e9baf559fed2d27aee87f5d15ec2d47d6cea0d4615a7dd1"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-5-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "5",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (62).csv",
+      "csv_sha256": "0772a0752252249649512048cbda17f6f2d28f5885f3cf70a99726c19646b70c",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-5-48.csv.gz",
+      "sha256": "3b3638dc2cd668c83cf5d47fc9a7a14de3bcab336f0b3934215e8fe6d80beba6"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-10-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "10",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (63).csv",
+      "csv_sha256": "466712c4dfa47315601a82cfb8a95cf37262ad7f90ddf9815db96076d0b5030a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-10-48.csv.gz",
+      "sha256": "b210e24a1f13d590c7a7022e91fbc30f31a52a52f459c3c0e60dd93a21c1f856"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-15-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "15",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (64).csv",
+      "csv_sha256": "08225f7c75c001dedd1327986e76e56c87fa4f3943f16216e9c6577343d8ca6b",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-15-48.csv.gz",
+      "sha256": "3bfbd49ed2fee7640041dd8e539268950b237ec9be43a208b4fde34495cc1ab5"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-30-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "30",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (65).csv",
+      "csv_sha256": "5d1abcb4bbda26e37f5ad406e084deb091d078dafd8be5b1e26760af5c48c9db",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-30-48.csv.gz",
+      "sha256": "94ecadfd22f30b0eb034cfe6d6184ff3299634b943c7abe699374a2688f59ef5"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-60-48",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "60",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 48,
+      "rows": 48,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (66).csv",
+      "csv_sha256": "e229fb7ed5d036fbffff9d2a74ee49c3a79be616b756522ff0f3d8ebe31830ed",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-60-48.csv.gz",
+      "sha256": "095c13ff9c74ba8dd949eeabcbf12f33c3d10e8c859f94e114a8fb0c118a5512"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1M-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (67).csv",
+      "csv_sha256": "6014e042292b76ee5898dde65ebecca1054b980e4fff6e45ad10b0c5dd2076c9",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1M-12.csv.gz",
+      "sha256": "9cb6f1c015ca6fd1f704914470c90de4f7533d4acda1b306ff322b0e94c348e1"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FH-1M-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 1
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (68).csv",
+      "csv_sha256": "f2568fa82b62d6f06cdc551e7667c8f384bd7014de121ef02da11e03bf1e7386",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FH-1M-12.csv.gz",
+      "sha256": "c08a6d378e612c437e25e9debcbc46fd6c955d638232c3a5136a6a2a651b3d39"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FY-1M-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FY",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 2
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (69).csv",
+      "csv_sha256": "03cd6ef888b17b55fcd8f832bf1b907f2f68ad84bd96cfbecd2e4f45ad6e732a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FY-1M-12.csv.gz",
+      "sha256": "ae5f35d6d162f7847ba3ea08f427feadbaba145d37bccf0ec28a990085379bc4"
+    },
+    {
+      "source": "v6",
+      "id": "2330-TTM-1M-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "TTM",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 3
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (70).csv",
+      "csv_sha256": "8547f6185a84e8bd35b02a6550bdca6b1bbf6abeaac32292f2ccfc1b1318ecc1",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-TTM-1M-12.csv.gz",
+      "sha256": "a9f46e885483ff9b81d1925a2389808c908a618dd6fa1cccb17e3db470ffe958"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1M-12",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (71).csv",
+      "csv_sha256": "aea77aad2ca6882427871d70b80e5131391a8e41b394546e3435ade883176538",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1M-12.csv.gz",
+      "sha256": "4a430da5ca00e999cc3eba90d87351817e6f310e627cd9b06717a7f6af629f42"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FY-1M-12",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FY",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 6
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (72).csv",
+      "csv_sha256": "c0d52d83d884ba412e0c04bdff0fbd7ac91a55ce0161840a30199c7162e61dc4",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FY-1M-12.csv.gz",
+      "sha256": "4c032835616a7572944ce03a0d9531082d55d6f86f48236b7cdbf778b5ec7a85"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1M-12",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (73).csv",
+      "csv_sha256": "b9d79a93471a73d1a211a2ad766048d5381ae933e7b8396e4ea75436cc0fb6de",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1M-12.csv.gz",
+      "sha256": "185d1922214e233b4591456d10a83a7df144f34368b5038d90802cecac614181"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FY-1M-12",
+      "ticker": "TPEX:6488",
+      "period": "FY",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 10
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (74).csv",
+      "csv_sha256": "ce120a5017bcff66956e4b53d08b892caa19ce0ddb521d69932c9ced3e3d8123",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FY-1M-12.csv.gz",
+      "sha256": "3e6b56dd2cfbf61d6334d85335d9754a6342eaec72e3df3ca618d0c5acafa361"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FQ-1M-12",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1M",
+      "inputs": {
+        "caseNo": 12
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1764550800000,
+      "last": 1793581200000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (75).csv",
+      "csv_sha256": "3d4b6c239ce061516624b490a3a7637e38e97d2434f297672e0cd3b53eebe722",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FQ-1M-12.csv.gz",
+      "sha256": "3666c4e8515c885dcfbe5873fd8aefa5b20a4f6750f1aba1b910c36ebc6fe297"
+    },
+    {
+      "source": "v6",
+      "id": "0050-FQ-1W-12",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 12
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (76).csv",
+      "csv_sha256": "658c17a0f087b27b74f58c07e01f8e99a1b67580e262b8fe775cf5d008d10e3e",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-0050-FQ-1W-12.csv.gz",
+      "sha256": "2556d12ee824abbc8e423a7f4957df6d3673dc46f20176adcf2a19dd2ee04c44"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FQ-1W-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (77).csv",
+      "csv_sha256": "1ace068fc1a494a4d1eb2493c4d797df894738336990f706a3c917118f004ddd",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FQ-1W-12.csv.gz",
+      "sha256": "a247978d547f05880c49d3ce3764500e2b9eeb239f5fdee26e4eb9b84daa8101"
+    },
+    {
+      "source": "v6",
+      "id": "2330-FY-1W-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 2
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (78).csv",
+      "csv_sha256": "bb8874e08d7482c37a02e99335d61a62fd644be27b8180b5a55979d5e4e32b7d",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-FY-1W-12.csv.gz",
+      "sha256": "2a148d7a84b37f83af8ac2f4a4e751c2a4511ca5b1cd1a9e2092b87b601ddd3e"
+    },
+    {
+      "source": "v6",
+      "id": "2330-TTM-1W-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "TTM",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 3
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (79).csv",
+      "csv_sha256": "70a389a4cc3295711c7285e903f22efcfa2c7c220770590a0bea9d72b0a2d38d",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2330-TTM-1W-12.csv.gz",
+      "sha256": "41c999d17071d2a4998308feac7b03a39bd5f52a0c4bb5a23d4031e9246033d8"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FQ-1W-12",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (80).csv",
+      "csv_sha256": "2882a9a42815955727e43dbc68bd8f22948049fedb47e02f1f914abe133c9132",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FQ-1W-12.csv.gz",
+      "sha256": "f08b8e06a7b159d4080648c1dce01ca5e9433ae770852005ae2136e5bfc8cfa2"
+    },
+    {
+      "source": "v6",
+      "id": "2317-FY-1W-12",
+      "ticker": "TWSE_DLY:2317",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 6
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (81).csv",
+      "csv_sha256": "69448068c14a01e45fedbdba63e0938acbbf08610120ca0b81fdc18270b602c0",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-2317-FY-1W-12.csv.gz",
+      "sha256": "101ab5902651a949ed61b26bd2040c78b1a9b299b1e63ee34321b0d656b179ce"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FQ-1W-12",
+      "ticker": "TPEX:6488",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (82).csv",
+      "csv_sha256": "58665ee5b59a470485cae3d7c3a4659d381092a7c5821fe64a387b2bac4dbe28",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FQ-1W-12.csv.gz",
+      "sha256": "908a7d7143a6e22d44f5d6adbd3d3b82b71e8567b5a6018082030c88aa7d876f"
+    },
+    {
+      "source": "v6",
+      "id": "6488-FY-1W-12",
+      "ticker": "TPEX:6488",
+      "period": "FY",
+      "timeframe": "1W",
+      "inputs": {
+        "caseNo": 10
+      },
+      "calculatedBars": 12,
+      "rows": 12,
+      "first": 1788742800000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 fiscal year-over-year growth (83).csv",
+      "csv_sha256": "5904d52da119dc049a04222d0e8580c7bda519906a260517924a40b857a72d7b",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-6488-FY-1W-12.csv.gz",
+      "sha256": "b1f7e4f639c8ec6d2b645712b04c330c6622571b82b00dab9368c9646f0a0b98"
+    },
+    {
+      "source": "signed",
+      "id": "sign-2409-1W",
+      "ticker": "TWSE:2409",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:2409"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed EPS growth.csv",
+      "csv_sha256": "57468472609160ed48722ce0cb7c5a73a410b84bbdc877a4086a195b0c2847dc",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-sign-2409-1W.csv.gz",
+      "sha256": "bbd3347a893bf960514dc90cc7ebfd745a4a10109647fa3693b0e6b5a07dedd0"
+    },
+    {
+      "source": "signed",
+      "id": "sign-3481-1W",
+      "ticker": "TWSE:3481",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:3481"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed EPS growth (1).csv",
+      "csv_sha256": "56c472acbe1babf5099a849ad3ed223e6c99a5a9064d5cabad2689b4b95c3c41",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-sign-3481-1W.csv.gz",
+      "sha256": "060651d6c0bb9158b1cb8afcfa61738f9d00329ad91c795a8e1aff6d4c5ed7ad"
+    },
+    {
+      "source": "signed",
+      "id": "sign-2002-1W",
+      "ticker": "TWSE:2002",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:2002"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed EPS growth (2).csv",
+      "csv_sha256": "a9af6731833dfefa6cfda004356f8036325f869f804e1c7f23449d24739c90ba",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-sign-2002-1W.csv.gz",
+      "sha256": "8756e46d81d3ea600f6dcdae988f5f6d64136dfb3a8c90e1f002c8847056ff3f"
+    },
+    {
+      "source": "dense",
+      "id": "dense-2409-1W",
+      "ticker": "TWSE:2409",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:2409"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed growth gaps.csv",
+      "csv_sha256": "8f814d6705224fecc803cf4379b96ff3b145185e797df560885d6e80afcdaf0e",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-dense-2409-1W.csv.gz",
+      "sha256": "f018d71ab31175eb56a1fb4f28f2b3ba159374a73db0979a90772d60845b24a0"
+    },
+    {
+      "source": "dense",
+      "id": "dense-3481-1W",
+      "ticker": "TWSE:3481",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:3481"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed growth gaps (1).csv",
+      "csv_sha256": "28af7c7f17b3b9870f2dac81303e857f1de0ad4809b307bc3c481aabbf77658b",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-dense-3481-1W.csv.gz",
+      "sha256": "868c137b2c6986e072e34567c965f4561e63b15726c5f0a31161d26b1e0327bd"
+    },
+    {
+      "source": "dense",
+      "id": "dense-2002-1W",
+      "ticker": "TWSE:2002",
+      "period": "FQ",
+      "timeframe": "1W",
+      "inputs": {
+        "issuer": "TWSE:2002"
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "originalFilename": "pine-logs-TW v6 signed growth gaps (2).csv",
+      "csv_sha256": "bc2271a7ea333254b46c0f4c3f7bf33c534a9dc691a11dc44332216de59f2471",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-dense-2002-1W.csv.gz",
+      "sha256": "aff4fd780a216193b6d90ae266fca7484ff42ba57120d609808e7a4be2eb6338"
+    },
+    {
+      "source": "operands",
+      "id": "availability-0",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 0
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability.csv",
+      "csv_sha256": "c65e4417a8a7584f037cf03863d5a5d9b63881e26c816fbbe5155a5092ef05f9",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-0.csv.gz",
+      "sha256": "5e77cd4af52909a1afd2705c6db8a60d18f249c4a8215f82712f97d0615a168d"
+    },
+    {
+      "source": "operands",
+      "id": "availability-1",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 1
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (1).csv",
+      "csv_sha256": "28b5425819180a70db84ff42d2dff64789aa378b81f988ab9e281205f028a6d4",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-1.csv.gz",
+      "sha256": "ec702e036f4c3803ab9c3f824d651ae44ff9b82335649df2b27dc0ca92e66b6e"
+    },
+    {
+      "source": "operands",
+      "id": "availability-2",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FQ",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 2
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (2).csv",
+      "csv_sha256": "11c7d7586abb20a327b1aa75a190f97012952abc6dbc0b5436b9829e0d6920ad",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-2.csv.gz",
+      "sha256": "46277ae28280e04c47b81b1fd3408b9f9ad826ba19dcea24b36e286288f76ca9"
+    },
+    {
+      "source": "operands",
+      "id": "availability-3",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 3
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (3).csv",
+      "csv_sha256": "7f130445ff3b92968dda0c5a55c5d9000f9af82ae2bbbf608e762a1b3a9f4fd0",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-3.csv.gz",
+      "sha256": "8da73e18514ab697d00c3ce4219fd5e0d93a4aad0bda6fff6c2b6d2c99748d60"
+    },
+    {
+      "source": "operands",
+      "id": "availability-4",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 4
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (4).csv",
+      "csv_sha256": "f12bc0d58cdc43ac8cc06906e0ed00b8c574e33f1e7a47167a576f96c493bdcd",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-4.csv.gz",
+      "sha256": "b9b9c39403cf9460d05581c39664ae02b7085b8270130d71bcc7dcf1077ca9b0"
+    },
+    {
+      "source": "operands",
+      "id": "availability-5",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 5
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (5).csv",
+      "csv_sha256": "b77ca710b3dd93cfcf8fa5369cd58256202dc11f558141e31f02ddfccc480212",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-5.csv.gz",
+      "sha256": "36557e88f6c5bebc530d79cdc53d39db7d4925cb974882d35a62c73db9a78340"
+    },
+    {
+      "source": "operands",
+      "id": "availability-6",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 6
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (6).csv",
+      "csv_sha256": "9db6554d3561c2e33e357eec17747446400b78bade62bb5d8a6a200db71b1fe4",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-6.csv.gz",
+      "sha256": "221e4e9d9cb389d1c206b9f8dbf6cd183c5f22865aa3030ddaa0a60714758224"
+    },
+    {
+      "source": "operands",
+      "id": "availability-7",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 7
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (7).csv",
+      "csv_sha256": "922b0710b54956c43c46bd60f5992d983c739e5678ea885c4123595a24a1dd89",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-7.csv.gz",
+      "sha256": "29500de0b30ef8900b5ae28f40c10b8424f0de081bd817938747a94acc77bd87"
+    },
+    {
+      "source": "operands",
+      "id": "availability-8",
+      "ticker": "TWSE_DLY:0050",
+      "period": "FY",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 8
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (8).csv",
+      "csv_sha256": "b6dbb174455a44053f15a7593e7a11b83c74e1b7b08ee660a1995f5f759f1255",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-8.csv.gz",
+      "sha256": "4b26d09a79909bdd92fd98e97168040e256c15373432b5ba498f4c049ed5d501"
+    },
+    {
+      "source": "operands",
+      "id": "availability-9",
+      "ticker": "TWSE_DLY:0050",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 9
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (9).csv",
+      "csv_sha256": "ef99c575e3468c1d10893ea012bca6b784beb62b75944781aec5f8f523700232",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-9.csv.gz",
+      "sha256": "e8f7855a6d2cf826b8cd1e32a03fa6f00d8b6b9e17d34fc61f8694c6af701e5a"
+    },
+    {
+      "source": "operands",
+      "id": "availability-10",
+      "ticker": "TWSE_DLY:0050",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 10
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (10).csv",
+      "csv_sha256": "5b03c53cb538685381fe2692df1ec1eed5fdc51a6035781d0c8c9164966c50b8",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-10.csv.gz",
+      "sha256": "b90598968a8156e0afa3dd8e5faf765e67bd0e2eb85d870dc208a2c93f3bd4f9"
+    },
+    {
+      "source": "operands",
+      "id": "availability-11",
+      "ticker": "TWSE_DLY:0050",
+      "period": "TTM",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 11
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (11).csv",
+      "csv_sha256": "50229fcbca20903a2985bc0644725480b96f2cb8f7467566f00eb6f7386fd39a",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-11.csv.gz",
+      "sha256": "ba4f7d9b9e052c90cb05eef10d43d2598da1fa8fea3ff6f3cc0cadd66598f53d"
+    },
+    {
+      "source": "operands",
+      "id": "availability-12",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 12
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (12).csv",
+      "csv_sha256": "c3ac71f55edd23b36af8b1b40d14cb1278a3f6106c66110ac062701cee18d8c2",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-12.csv.gz",
+      "sha256": "0e5439196744971f1d86a4cc322749921c2aa1d77512fe4a44fb773963323fee"
+    },
+    {
+      "source": "operands",
+      "id": "availability-13",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 13
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (13).csv",
+      "csv_sha256": "0b6a2c0561c547314900090c28ee6641b020d5735fe0e03ea5cbd2a93918cd8d",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-13.csv.gz",
+      "sha256": "6521c5e8fbcf261503beec09c683e215bd6ec3586822c0f7f305b7871f996c1f"
+    },
+    {
+      "source": "operands",
+      "id": "availability-14",
+      "ticker": "TWSE_DLY:2330",
+      "period": "FH",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 14
+      },
+      "calculatedBars": 300,
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "originalFilename": "pine-logs-TW v6 fiscal operand availability (14).csv",
+      "csv_sha256": "e04cfb03a95a4de625dd343b328dcb6915caef51a7e1b8e2c2b3d8c38403cfcd",
+      "file": "pine-tv-taiwan-fiscal-growth-20261129-availability-14.csv.gz",
+      "sha256": "da782f961b58fe2c741cdb89740fc8f020447686925b4ca945c560abdeffbbff"
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "strict",
+      "timeframe": "10",
+      "inputs": {
+        "caseNo": 0
+      },
+      "ticker": "TWSE_DLY:2330",
+      "field": "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH",
+      "period": "TTM",
+      "message": "Symbol resolve error: FUND:TWSE_DLY;2330;EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH_TTM"
+    },
+    {
+      "source": "strict",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 3
+      },
+      "ticker": "TWSE_DLY:0050",
+      "field": "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH",
+      "period": "TTM",
+      "message": "Symbol resolve error: FUND:TWSE_DLY;0050;EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH_TTM"
+    }
+  ],
+  "observations": [
+    {
+      "source": "strict",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 4
+      },
+      "panel": "No data",
+      "status": "No export or diagnostic was available for this run."
+    },
+    {
+      "source": "operands-first",
+      "timeframe": "1D",
+      "inputs": {
+        "caseNo": 0
+      },
+      "diagnostic": "CE10150",
+      "status": "Compilation error in the original conditional switch declaration."
+    }
+  ]
+}

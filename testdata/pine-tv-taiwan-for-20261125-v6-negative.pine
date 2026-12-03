@@ -1,0 +1,8 @@
+//@version=6
+indicator("Pine Taiwan For Negative 6", calc_bars_count=3)
+int n = input.int(-1)
+log.info("TWFORDIAG~Negative~" + str.tostring(bar_index))
+int result = for i = 0 to 3 by n
+    i
+log.info("TWFORDIAGVAL~" + str.tostring(bar_index) + "~" + str.tostring(result))
+plot(result, "loop")

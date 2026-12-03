@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject Fix")
+bool flag = close > open
+plot(fixnan(flag) ? 1 : 0)

@@ -1,0 +1,46 @@
+{
+  "source": {
+    "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+    "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3"
+  },
+  "through": "2026-12-02",
+  "siteChart": "TWSE:2330",
+  "nativeChart": "TWSE_DLY:2330",
+  "runtime_sha256": "9bc455738ca167ea7d522e67ae8c5c62863d9665c47bd4c5b75961195d7789d4",
+  "renderer_sha256": "eada953c8639f3e5093c4a9fc3a35e3aaa5b18433317cee213b50e94a4304632",
+  "charts": [
+    {
+      "timeframe": "1D",
+      "native_csv_sha256": "5c6a6a63a90ec0ad413954052859e07e87bdf7b9859b3c3252669d9ba688e63f",
+      "closed": 24,
+      "matched": 576,
+      "legend": [
+        "382,309,492,000.0000000000000000",
+        "1.7428774893073100"
+      ],
+      "site_logs_sha256": "159fa57497c8e0a4449d23884b24fe4718bfa3956736d28fa500c223cdeef692"
+    },
+    {
+      "timeframe": "1W",
+      "native_csv_sha256": "d399c8a39101423d55cf659a35cf71c5dcdd9ee8dc08070ddbbe62f7949e70a1",
+      "closed": 23,
+      "matched": 552,
+      "legend": [
+        "382,309,492,000.0000000000000000",
+        "1.7428774893073100"
+      ],
+      "site_logs_sha256": "a3a4b4098c58d57d56798fa00125266463e8d4883a88109b37addf87dd61bcd7"
+    },
+    {
+      "timeframe": "1M",
+      "native_csv_sha256": "faa25469dbf3adbf7a84091428f0d7dfc40e7d506c70dc5430cc63c138c32e46",
+      "closed": 23,
+      "matched": 552,
+      "legend": [
+        "382,309,492,000.0000000000000000",
+        "1.7428774893073100"
+      ],
+      "site_logs_sha256": "669c209d189305a1d033038e0eba038d0d75a352a196257cbf510ea634a91215"
+    }
+  ]
+}

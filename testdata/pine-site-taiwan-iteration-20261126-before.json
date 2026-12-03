@@ -1,0 +1,636 @@
+{
+  "runtime_sha256": "68175848ad9efa6accb255a0698d58d5632fb85fb917435b526f049ec55ad94c",
+  "fixture": "pine-tv-taiwan-iteration-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "fixture": "91dd59510afc0bd6a6bca8ad2813f314bc58020f3672638bbe97ce85bc65eb28",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cases": [
+    {
+      "id": "v5-while",
+      "version": 5,
+      "source_sha256": "5a832e18b15a1bd30f2e54736ec6ed3189eebb1ed5ea9457b5e480b3c7d88c23",
+      "csv_sha256": "033f8094cac3d90c16dd7ed2d9573669362772e2fd8123006be63543337809dd",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 84,
+      "extraValues": 0,
+      "fields": {
+        "break-tuple": {
+          "compared": 14,
+          "differences": 0
+        },
+        "zero": {
+          "compared": 14,
+          "differences": 0
+        },
+        "all-skipped": {
+          "compared": 14,
+          "differences": 0
+        },
+        "var": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "1/2296"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "4/2299"
+            }
+          }
+        },
+        "varip": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "varip",
+              "text": "1/2301"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "varip",
+              "text": "4/2304"
+            }
+          }
+        },
+        "final-continue": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 84,
+      "differences": 28
+    },
+    {
+      "id": "v6-while",
+      "version": 6,
+      "source_sha256": "eca1d9c3b231f4379e06988dd7097313d645bec39489780d26591fa3979a2a7f",
+      "csv_sha256": "033f8094cac3d90c16dd7ed2d9573669362772e2fd8123006be63543337809dd",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 84,
+      "extraValues": 0,
+      "fields": {
+        "break-tuple": {
+          "compared": 14,
+          "differences": 0
+        },
+        "zero": {
+          "compared": 14,
+          "differences": 0
+        },
+        "all-skipped": {
+          "compared": 14,
+          "differences": 0
+        },
+        "var": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "1/2296"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "4/2299"
+            }
+          }
+        },
+        "varip": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "varip",
+              "text": "1/2301"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "varip",
+              "text": "4/2304"
+            }
+          }
+        },
+        "final-continue": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 84,
+      "differences": 28
+    },
+    {
+      "id": "v5-collections",
+      "version": 5,
+      "source_sha256": "5a180099fadae35c1d9da91be3563125be3fb302be089fa149948a0cd6ae9edb",
+      "csv_sha256": "0b99ec231d66f77f94484c99f84f5dfccbe8e037317e2cef9119f74deea45aba",
+      "bars": 14,
+      "status": "diagnostic",
+      "message": ".for is not iterable",
+      "prepared": true,
+      "rendered": false,
+      "quoteMatch": false,
+      "valueCount": 0,
+      "extraValues": 0,
+      "fields": {
+        "array": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array",
+              "text": "3/13897/3"
+            },
+            "actual": null
+          }
+        },
+        "array-alias": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array-alias",
+              "text": "2/4595/3"
+            },
+            "actual": null
+          }
+        },
+        "array-empty": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array-empty",
+              "text": "0/NaN"
+            },
+            "actual": null
+          }
+        },
+        "matrix": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "3/20761/2300"
+            },
+            "actual": null
+          }
+        },
+        "map": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "map",
+              "text": "close/open/low/|6875.5"
+            },
+            "actual": null
+          }
+        },
+        "var": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "1/4600"
+            },
+            "actual": null
+          }
+        }
+      },
+      "compared": 84,
+      "differences": 84
+    },
+    {
+      "id": "v6-collections",
+      "version": 6,
+      "source_sha256": "ed5db80e963c60548dabec6b31a8be2cd3af49a6fc03fe936b36364442bb4069",
+      "csv_sha256": "0b99ec231d66f77f94484c99f84f5dfccbe8e037317e2cef9119f74deea45aba",
+      "bars": 14,
+      "status": "diagnostic",
+      "message": ".for is not iterable",
+      "prepared": true,
+      "rendered": false,
+      "quoteMatch": false,
+      "valueCount": 0,
+      "extraValues": 0,
+      "fields": {
+        "array": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array",
+              "text": "3/13897/3"
+            },
+            "actual": null
+          }
+        },
+        "array-alias": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array-alias",
+              "text": "2/4595/3"
+            },
+            "actual": null
+          }
+        },
+        "array-empty": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "array-empty",
+              "text": "0/NaN"
+            },
+            "actual": null
+          }
+        },
+        "matrix": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "matrix",
+              "text": "3/20761/2300"
+            },
+            "actual": null
+          }
+        },
+        "map": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "map",
+              "text": "close/open/low/|6875.5"
+            },
+            "actual": null
+          }
+        },
+        "var": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "var",
+              "text": "1/4600"
+            },
+            "actual": null
+          }
+        }
+      },
+      "compared": 84,
+      "differences": 84
+    },
+    {
+      "id": "v5-reassign",
+      "version": 5,
+      "source_sha256": "3e46ce2efbbd5cf53759d0249f5c86b900e62c5aaddf397d233eed17045e3bb3",
+      "csv_sha256": "6f896cd76312967e42ab84a1aba3119996e39e8b040bd888fa3f1d16be6bce65",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 14,
+      "extraValues": 0,
+      "fields": {
+        "assign": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 14,
+      "differences": 0
+    },
+    {
+      "id": "v6-reassign",
+      "version": 6,
+      "source_sha256": "486372c17a4732e1639fc7aaf14caecdd210169a8b1118a6359dd28259b0dd97",
+      "csv_sha256": "6f896cd76312967e42ab84a1aba3119996e39e8b040bd888fa3f1d16be6bce65",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 14,
+      "extraValues": 0,
+      "fields": {
+        "assign": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 14,
+      "differences": 0
+    },
+    {
+      "id": "v6-initialization",
+      "version": 6,
+      "source_sha256": "9b7fbb87f59fc66978313451470dadfe264d2b40a2bcd65024994f687ca70dd5",
+      "csv_sha256": "cc7bfc9131e5ba1e6e67920278d191e75b034c0ce02b0099fe5cd60573e14b7d",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 56,
+      "extraValues": 0,
+      "fields": {
+        "numeric": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "numeric",
+              "text": "1/2296"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "numeric",
+              "text": "4/2299"
+            }
+          }
+        },
+        "skipped": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "skipped",
+              "text": "2/2297"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "skipped",
+              "text": "4/2299"
+            }
+          }
+        },
+        "break": {
+          "compared": 14,
+          "differences": 0
+        },
+        "empty": {
+          "compared": 14,
+          "differences": 0
+        }
+      },
+      "compared": 56,
+      "differences": 28
+    },
+    {
+      "id": "v6-missing",
+      "version": 6,
+      "source_sha256": "7d5a4ede490c7ae7be8baffb89fa9a4b110352ea0974720bbca65ddb696c61d3",
+      "csv_sha256": "792e395935dc4e9b30cdf089b2dca51095e8da83795787f902ef8341fe226915",
+      "bars": 14,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "quoteMatch": true,
+      "valueCount": 42,
+      "extraValues": 0,
+      "fields": {
+        "missing": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "missing",
+              "text": "1/NaN"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "missing",
+              "text": "3/NaN"
+            }
+          }
+        },
+        "delayed": {
+          "compared": 14,
+          "differences": 13,
+          "first": {
+            "expected": {
+              "time": 1793754000000,
+              "field": "delayed",
+              "text": "1/2321"
+            },
+            "actual": {
+              "time": 1793754000000,
+              "field": "delayed",
+              "text": "4/NaN"
+            }
+          }
+        },
+        "nested": {
+          "compared": 14,
+          "differences": 14,
+          "first": {
+            "expected": {
+              "time": 1793667600000,
+              "field": "nested",
+              "text": "1/NaN"
+            },
+            "actual": {
+              "time": 1793667600000,
+              "field": "nested",
+              "text": "4/NaN"
+            }
+          }
+        }
+      },
+      "compared": 42,
+      "differences": 41
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-while",
+      "source_sha256": "97ba1cde345914e6bf484835981bb8ec0467e4f8d90fcbd19455b8cb5157fa3e",
+      "status": "diagnostic",
+      "phase": "compile",
+      "native": {
+        "id": "v1-while",
+        "source": "v1-while",
+        "version": 1,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 1,
+            "column": 1,
+            "message": "Script could not be translated from: |B|while counter < 3"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 4,
+          "column": 18,
+          "message": "extraneous input '<BEGIN>' expecting {<EOF>, LEND, 'if', 'for', 'break', 'continue', 'not', BOOL_LITERAL, '+', '-', '(', '[', INT_LITERAL, FLOAT_LITERAL, STR_LITERAL, COLOR_LITERAL, ID}"
+        }
+      ],
+      "matched": false
+    },
+    {
+      "id": "v2-while",
+      "source_sha256": "02a570c5a44ff7f857364b54ba77c32b1dd5081d9298b82acf9da4af00e96898",
+      "status": "diagnostic",
+      "phase": "compile",
+      "native": {
+        "id": "v2-while",
+        "source": "v2-while",
+        "version": 2,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 4,
+            "column": 1,
+            "message": "no viable alternative at input 'counter'"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 4,
+          "column": 18,
+          "message": "extraneous input '<BEGIN>' expecting {<EOF>, LEND, 'if', 'for', 'break', 'continue', 'not', BOOL_LITERAL, '+', '-', '(', '[', INT_LITERAL, FLOAT_LITERAL, STR_LITERAL, COLOR_LITERAL, ID}"
+        }
+      ],
+      "matched": false
+    },
+    {
+      "id": "v3-while",
+      "source_sha256": "4c0547c07d742b9930c7a31e8d4354194521b71d00d0e6bd00b618fe4b460ebc",
+      "status": "diagnostic",
+      "phase": "compile",
+      "native": {
+        "id": "v3-while",
+        "source": "v3-while",
+        "version": 3,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 4,
+            "column": 1,
+            "message": "syntax error at input 'counter'"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 4,
+          "column": 18,
+          "message": "extraneous input '<BEGIN>' expecting {<EOF>, LEND, 'if', 'for', 'break', 'continue', 'not', BOOL_LITERAL, '+', '-', '(', '[', INT_LITERAL, FLOAT_LITERAL, STR_LITERAL, COLOR_LITERAL, ID}"
+        }
+      ],
+      "matched": false
+    },
+    {
+      "id": "v4-while",
+      "source_sha256": "72cb606c7418200c7ea62fad9909a6e3162dd3d0c7e84828bcb7d96f6bcf57ad",
+      "status": "diagnostic",
+      "phase": "compile",
+      "native": {
+        "id": "v4-while",
+        "source": "v4-while",
+        "version": 4,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 4,
+            "column": 1,
+            "message": "'while' is not a valid type keyword in variable declaration"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 4,
+          "column": 18,
+          "message": "extraneous input '<BEGIN>' expecting {<EOF>, LEND, 'var', 'varip', 'series', 'simple', 'const', 'int', 'float', 'bool', 'string', 'color', 'line', 'label', 'box', 'table', 'if', 'for', 'break', 'continue', 'not', BOOL_LITERAL, '+', '-', '(', '[', INT_LITERAL, FLOAT_LITERAL, STR_LITERAL, COLOR_LITERAL, ID}"
+        }
+      ],
+      "matched": false
+    },
+    {
+      "id": "v4-collections",
+      "source_sha256": "30431849df096d47c9bf6793ebde0fbdabed1170462c54432db1645685160f60",
+      "status": "diagnostic",
+      "phase": "compile",
+      "native": {
+        "id": "v4-collections",
+        "source": "v4-collections",
+        "version": 4,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 5,
+            "column": 1,
+            "message": "'item' is not a valid type keyword in variable declaration"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 5,
+          "column": 10,
+          "message": "no viable alternative at input 'foritemin'"
+        }
+      ],
+      "matched": false
+    }
+  ],
+  "summary": {
+    "bars": 112,
+    "compared": 462,
+    "differences": 293,
+    "quotes": 6,
+    "diagnostics": 5,
+    "matched": 0,
+    "entries": 5,
+    "matchedEntries": 0
+  },
+  "passed": false
+}

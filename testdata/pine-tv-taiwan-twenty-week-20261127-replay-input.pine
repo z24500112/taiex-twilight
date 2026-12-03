@@ -1,0 +1,9 @@
+//@version=2
+study("TW 2330 replay weekly inputs", precision=10)
+plot(volume, title="Shares")
+plot(security("TWSE:2330", "1W", time), title="Requested time")
+plot(security("TWSE:2330", "1W", open), title="Requested open")
+plot(security("TWSE:2330", "1W", high), title="Requested high")
+plot(security("TWSE:2330", "1W", low), title="Requested low")
+plot(security("TWSE:2330", "1W", close), title="Requested close")
+plot(security("TWSE:2330", "1W", volume), title="Requested volume")

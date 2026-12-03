@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_var", precision=8)
+var color tone = color.red
+plot(close, "PCR_after_var", color=tone)
+plot(tone == color.lime ? close : open, "PCR_after_var_state")
+if close > open
+    tone := color.lime

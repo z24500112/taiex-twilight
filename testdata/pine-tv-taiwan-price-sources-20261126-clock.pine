@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine Taiwan Price Source Inputs", overlay=true, precision=10)
+plot(time_close, "PS_CLOSE_TIME")
+plot(volume, "PS_VOLUME")

@@ -1,0 +1,9 @@
+//@version=6
+indicator("TW 5274 split fields", precision=8)
+n = request.splits("TPEX:5274", splits.numerator, gaps=barmerge.gaps_on)
+d = request.splits("TPEX:5274", splits.denominator, gaps=barmerge.gaps_on)
+plot(n, "5274 numerator event")
+plot(d, "5274 denominator event")
+plot(ta.valuewhen(not na(n), n, 0), "5274 last numerator")
+plot(ta.valuewhen(not na(d), d, 0), "5274 last denominator")
+plot(ta.valuewhen(not na(n), time / 1000, 0), "5274 last event time")

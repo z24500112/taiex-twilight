@@ -1,0 +1,27 @@
+//@version=6
+indicator("TW v6 color rounding", overlay=true)
+n(float x) => str.tostring(x, "#.################")
+rgba(color c) => n(color.r(c)) + "," + n(color.g(c)) + "," + n(color.b(c)) + "," + n(color.t(c))
+if barstate.islast and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    head = "PX6|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|"
+    for i = 0 to 1020
+        x = i / 4.0
+        log.info(head + "rgb|" + n(i) + "|" + rgba(color.rgb(x, 255 - x, x, 0)))
+    for i = 0 to 400
+        x = i / 4.0
+        a = color.rgb(127, 128, 129, x)
+        b = color.new(#7f808100, x)
+        log.info(head + "alpha|" + n(i) + "|" + rgba(a) + ";" + rgba(b) + ";" + str.tostring(a == b))
+    for i = -4 to 260
+        x = i / 256.0
+        a = color.from_gradient(x, 0, 1, #007fff11, #ff0081ee)
+        b = color.from_gradient(x, 0, 1, na, #ff0081ee)
+        c = color.from_gradient(x, 0, 1, #007fff11, na)
+        log.info(head + "gradient|" + n(i) + "|" + rgba(a) + ";" + rgba(b) + ";" + rgba(c))
+    a = color.rgb(float(na), 128, 129, 50)
+    b = color.rgb(127, 128, 129, float(na))
+    c = color.new(color(na), 62.5)
+    d = color.from_gradient(float(na), 0, 1, color.aqua, color.red)
+    e = color.from_gradient(0, 0, 0, color.aqua, color.red)
+    log.info(head + "missing|0|" + rgba(a) + ";" + rgba(b) + ";" + rgba(c) + ";" + rgba(d) + ";" + rgba(e))
+plot(close)

@@ -1,0 +1,189 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TPEx historical daily price and issued-share archives",
+    "version": "2026-11-07",
+    "description": "Public official daily archives verified with captured live responses; reject mismatched dates, schemas or units. No authentication required."
+  },
+  "servers": [
+    {
+      "url": "https://www.tpex.org.tw"
+    }
+  ],
+  "paths": {
+    "/www/zh-tw/psb/stkQuote": {
+      "get": {
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2023/11/01"
+            }
+          },
+          {
+            "name": "response",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Check stat=ok and returned YYYYMMDD date before accepting the fields/data tables. 成交股數 is shares, 成交金額(元) is TWD, 發行股數 is dated issued shares. --- prices remain null. The historical board merged into emerging on 2024-01-01; no post-merger queries are scheduled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "stat",
+                    "tables"
+                  ],
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "stat": {
+                      "type": "string"
+                    },
+                    "tables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/www/zh-tw/emerging/des010": {
+      "get": {
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2024/05/29"
+            }
+          },
+          {
+            "name": "response",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Check stat=ok and requested YYYYMMDD date. Strict 17-field table; 成交量 is shares, 成交金額 is TWD. 最後 is last trade, 前日均價 is previous average and never open. A dash is unavailable. 發行股數 can exclude private placements and must not be used as the capital denominator.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "stat",
+                    "tables"
+                  ],
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "stat": {
+                      "type": "string"
+                    },
+                    "tables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/www/zh-tw/emerging/dss005": {
+      "get": {
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2021/11/08"
+            }
+          },
+          {
+            "name": "response",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Check stat=ok and requested YYYYMMDD date. Strict 8-field table includes 發行股數 in shares including private placement. Retain explicit zero in raw evidence but exclude it as an effective denominator; reject malformed or negative shares.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "stat",
+                    "tables"
+                  ],
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "stat": {
+                      "type": "string"
+                    },
+                    "tables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://www.tpex.org.tw/zh-tw/esb/psb/trading/info/pricing.html"
+  }
+}

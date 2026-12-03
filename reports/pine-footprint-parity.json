@@ -1,0 +1,308 @@
+{
+  "source": "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/tests/namespaces/request-footprint-tv.test.ts",
+  "reference_sha256": "11e1db85cb1fdf5c67e6b7efd54ff53ff538f4baefb936ed14321a17cd748ba4",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": "Nonempty classified volume by row and candle low/high. Trade classification is outside this comparison.",
+  "comparisons": 220,
+  "differences": 0,
+  "captures": [
+    {
+      "script": "btc",
+      "market": "BINANCE:BTCUSDT",
+      "timeframe": 60,
+      "bars": 9,
+      "status": "model",
+      "checks": {
+        "rows": {
+          "compared": 9,
+          "differences": 0
+        },
+        "bottom": {
+          "compared": 9,
+          "differences": 0
+        },
+        "top": {
+          "compared": 9,
+          "differences": 0
+        },
+        "poc": {
+          "compared": 9,
+          "differences": 0
+        },
+        "vah": {
+          "compared": 9,
+          "differences": 0
+        },
+        "val": {
+          "compared": 9,
+          "differences": 0
+        },
+        "buy": {
+          "compared": 9,
+          "differences": 0
+        },
+        "sell": {
+          "compared": 9,
+          "differences": 0
+        },
+        "delta": {
+          "compared": 9,
+          "differences": 0
+        },
+        "flags": {
+          "compared": 9,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "script": "eth",
+      "market": "BINANCE:ETHUSDT",
+      "timeframe": 15,
+      "bars": 8,
+      "status": "model",
+      "checks": {
+        "rows": {
+          "compared": 8,
+          "differences": 0
+        },
+        "bottom": {
+          "compared": 8,
+          "differences": 0
+        },
+        "top": {
+          "compared": 8,
+          "differences": 0
+        },
+        "poc": {
+          "compared": 8,
+          "differences": 0
+        },
+        "vah": {
+          "compared": 8,
+          "differences": 0
+        },
+        "val": {
+          "compared": 8,
+          "differences": 0
+        },
+        "buy": {
+          "compared": 8,
+          "differences": 0
+        },
+        "sell": {
+          "compared": 8,
+          "differences": 0
+        },
+        "delta": {
+          "compared": 8,
+          "differences": 0
+        },
+        "flags": {
+          "compared": 8,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "script": "sol",
+      "market": "BINANCE:SOLUSDT",
+      "timeframe": 5,
+      "bars": 5,
+      "status": "model",
+      "checks": {
+        "rows": {
+          "compared": 5,
+          "differences": 0
+        },
+        "bottom": {
+          "compared": 5,
+          "differences": 0
+        },
+        "top": {
+          "compared": 5,
+          "differences": 0
+        },
+        "poc": {
+          "compared": 5,
+          "differences": 0
+        },
+        "vah": {
+          "compared": 5,
+          "differences": 0
+        },
+        "val": {
+          "compared": 5,
+          "differences": 0
+        },
+        "buy": {
+          "compared": 5,
+          "differences": 0
+        },
+        "sell": {
+          "compared": 5,
+          "differences": 0
+        },
+        "delta": {
+          "compared": 5,
+          "differences": 0
+        },
+        "flags": {
+          "compared": 5,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "requestedContext": {
+    "reference": "https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/#requesting-footprints-on-other-datasets",
+    "comparisons": 44,
+    "differences": 0,
+    "runs": [
+      {
+        "symbol": "BINANCE:BTCUSDT",
+        "timeframe": "60",
+        "bars": 9,
+        "source_sha256": "f15cc42373a14beddd286ea7b42449dde49dbef8d8a6dfb005f9478eb48a5471",
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "BINANCE:BTCUSDT",
+            "60"
+          ],
+          [
+            "footprints",
+            "BINANCE:BTCUSDT",
+            "60"
+          ]
+        ],
+        "checks": {
+          "buy": {
+            "compared": 9,
+            "differences": 0
+          },
+          "sell": {
+            "compared": 9,
+            "differences": 0
+          }
+        },
+        "both": {
+          "source_sha256": "11dc94c9fad6ad9df569972973812d89f85ce684c234ce8c3f7e5232ceb179e5",
+          "status": "diagnostic",
+          "prepared": true,
+          "rendered": false,
+          "reads": [
+            [
+              "footprints",
+              "BINANCE:BTCUSDT",
+              "1"
+            ],
+            [
+              "bars",
+              "BINANCE:BTCUSDT",
+              "60"
+            ]
+          ],
+          "message": "The script executes too many request.footprint() function calls."
+        }
+      },
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "timeframe": "15",
+        "bars": 8,
+        "source_sha256": "c3b8da81a1c2e65154cf748a7889a43cb118f882074720beb3cff4e8bf4a0e0b",
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "BINANCE:ETHUSDT",
+            "15"
+          ],
+          [
+            "footprints",
+            "BINANCE:ETHUSDT",
+            "15"
+          ]
+        ],
+        "checks": {
+          "buy": {
+            "compared": 8,
+            "differences": 0
+          },
+          "sell": {
+            "compared": 8,
+            "differences": 0
+          }
+        },
+        "both": {
+          "source_sha256": "7d4d2b997766fdf63e98edd53cd317db1dbe11f149970a48470e484085cfc412",
+          "status": "diagnostic",
+          "prepared": true,
+          "rendered": false,
+          "reads": [
+            [
+              "footprints",
+              "BINANCE:ETHUSDT",
+              "1"
+            ],
+            [
+              "bars",
+              "BINANCE:ETHUSDT",
+              "15"
+            ]
+          ],
+          "message": "The script executes too many request.footprint() function calls."
+        }
+      },
+      {
+        "symbol": "BINANCE:SOLUSDT",
+        "timeframe": "5",
+        "bars": 5,
+        "source_sha256": "01923fb3792f835f54ff5ba017c55274d04dd24c5c27bc60ef09ade61ae82f85",
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "BINANCE:SOLUSDT",
+            "5"
+          ],
+          [
+            "footprints",
+            "BINANCE:SOLUSDT",
+            "5"
+          ]
+        ],
+        "checks": {
+          "buy": {
+            "compared": 5,
+            "differences": 0
+          },
+          "sell": {
+            "compared": 5,
+            "differences": 0
+          }
+        },
+        "both": {
+          "source_sha256": "08743adada6e2ddc08edb74623397041933ab5ead872dba5822d3907e7261942",
+          "status": "diagnostic",
+          "prepared": true,
+          "rendered": false,
+          "reads": [
+            [
+              "footprints",
+              "BINANCE:SOLUSDT",
+              "1"
+            ],
+            [
+              "bars",
+              "BINANCE:SOLUSDT",
+              "5"
+            ]
+          ],
+          "message": "The script executes too many request.footprint() function calls."
+        }
+      }
+    ]
+  }
+}

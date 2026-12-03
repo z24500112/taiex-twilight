@@ -1,0 +1,2337 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-eps-fields-20261124.json",
+  "fixture_sha256": "298d049f92a7f48b190be20ab3803756471eea3a5c5a0b960d5cb5a67a3f9d3e",
+  "clocks": {
+    "gstandardized": [
+      {
+        "date": "2024-02-29",
+        "time": 1709187300000,
+        "value": 9.9919,
+        "width": 15
+      },
+      {
+        "date": "2024-05-08",
+        "time": 1715130000000,
+        "value": 8.01,
+        "width": 15
+      },
+      {
+        "date": "2024-08-06",
+        "time": 1722906000000,
+        "value": 6.0174,
+        "width": 15
+      },
+      {
+        "date": "2024-11-05",
+        "time": 1730768400000,
+        "value": 6.1685,
+        "width": 15
+      },
+      {
+        "date": "2025-03-10",
+        "time": 1741589100000,
+        "value": 0.8477,
+        "width": 15
+      },
+      {
+        "date": "2025-05-06",
+        "time": 1746493200000,
+        "value": 3.0409,
+        "width": 15
+      },
+      {
+        "date": "2025-08-05",
+        "time": 1754355600000,
+        "value": 3.5137,
+        "width": 15
+      },
+      {
+        "date": "2025-11-04",
+        "time": 1762218000000,
+        "value": 4.1167,
+        "width": 15
+      },
+      {
+        "date": "2026-03-19",
+        "time": 1773882000000,
+        "value": 4.5925,
+        "width": 5
+      },
+      {
+        "date": "2026-05-26",
+        "time": 1779778500000,
+        "value": 3.958,
+        "width": 5
+      },
+      {
+        "date": "2026-08-04",
+        "time": 1785826500000,
+        "value": 7.8992,
+        "width": 5
+      },
+      {
+        "date": "2026-11-03",
+        "time": 1793689200000,
+        "value": 3.1309,
+        "width": 1
+      }
+    ],
+    "gestimate": [
+      {
+        "date": "2024-02-29",
+        "time": 1709187300000,
+        "value": 8.659746,
+        "width": 15
+      },
+      {
+        "date": "2024-05-08",
+        "time": 1715130000000,
+        "value": 7.621607,
+        "width": 15
+      },
+      {
+        "date": "2024-08-06",
+        "time": 1722906000000,
+        "value": 7.601392,
+        "width": 15
+      },
+      {
+        "date": "2024-11-05",
+        "time": 1730768400000,
+        "value": 7.849747,
+        "width": 15
+      },
+      {
+        "date": "2025-03-10",
+        "time": 1741589100000,
+        "value": 2.478586,
+        "width": 15
+      },
+      {
+        "date": "2025-05-06",
+        "time": 1746493200000,
+        "value": 5.867683,
+        "width": 15
+      },
+      {
+        "date": "2025-08-05",
+        "time": 1754355600000,
+        "value": 5.063334,
+        "width": 15
+      },
+      {
+        "date": "2025-11-04",
+        "time": 1762218000000,
+        "value": 4.962811,
+        "width": 15
+      },
+      {
+        "date": "2026-03-19",
+        "time": 1773882000000,
+        "value": 4.343875,
+        "width": 5
+      },
+      {
+        "date": "2026-05-26",
+        "time": 1779778500000,
+        "value": 3.907332,
+        "width": 5
+      },
+      {
+        "date": "2026-08-04",
+        "time": 1785826500000,
+        "value": 5.011097,
+        "width": 5
+      },
+      {
+        "date": "2026-11-03",
+        "time": 1793689200000,
+        "value": 3.339057,
+        "width": 1
+      }
+    ],
+    "hstandardized": [
+      {
+        "date": "2024-03-15",
+        "time": 1710464400000,
+        "value": 3.7548,
+        "width": 15
+      },
+      {
+        "date": "2024-05-14",
+        "time": 1715648400000,
+        "value": 1.5656,
+        "width": 15
+      },
+      {
+        "date": "2024-08-15",
+        "time": 1723683600000,
+        "value": 2.501,
+        "width": 15
+      },
+      {
+        "date": "2024-11-14",
+        "time": 1731546000000,
+        "value": 3.5172,
+        "width": 15
+      },
+      {
+        "date": "2025-03-14",
+        "time": 1741914000000,
+        "value": 3.2315,
+        "width": 15
+      },
+      {
+        "date": "2025-05-16",
+        "time": 1747377900000,
+        "value": 2.9954,
+        "width": 15
+      },
+      {
+        "date": "2025-08-14",
+        "time": 1755153900000,
+        "value": 3.161,
+        "width": 15
+      },
+      {
+        "date": "2025-11-13",
+        "time": 1762995600000,
+        "value": 4.0842,
+        "width": 15
+      },
+      {
+        "date": "2026-03-16",
+        "time": 1773622800000,
+        "value": 3.2053,
+        "width": 5
+      },
+      {
+        "date": "2026-05-14",
+        "time": 1778720400000,
+        "value": 3.5163,
+        "width": 5
+      },
+      {
+        "date": "2026-08-12",
+        "time": 1786496400000,
+        "value": 4.2388,
+        "width": 5
+      },
+      {
+        "date": "2026-11-12",
+        "time": 1794445200000,
+        "value": 5.46,
+        "width": 1
+      }
+    ],
+    "hestimate": [
+      {
+        "date": "2024-03-15",
+        "time": 1710464400000,
+        "value": 3.438302,
+        "width": 15
+      },
+      {
+        "date": "2024-05-14",
+        "time": 1715648400000,
+        "value": 2.177505,
+        "width": 15
+      },
+      {
+        "date": "2024-08-15",
+        "time": 1723683600000,
+        "value": 2.542854,
+        "width": 15
+      },
+      {
+        "date": "2024-11-14",
+        "time": 1731546000000,
+        "value": 3.347182,
+        "width": 15
+      },
+      {
+        "date": "2025-03-14",
+        "time": 1741914000000,
+        "value": 3.876668,
+        "width": 15
+      },
+      {
+        "date": "2025-05-16",
+        "time": 1747377900000,
+        "value": 2.689918,
+        "width": 15
+      },
+      {
+        "date": "2025-08-14",
+        "time": 1755153900000,
+        "value": 2.742782,
+        "width": 15
+      },
+      {
+        "date": "2025-11-13",
+        "time": 1762995600000,
+        "value": 3.806175,
+        "width": 15
+      },
+      {
+        "date": "2026-03-16",
+        "time": 1773622800000,
+        "value": 4.418201,
+        "width": 5
+      },
+      {
+        "date": "2026-05-14",
+        "time": 1778720400000,
+        "value": 3.568828,
+        "width": 5
+      },
+      {
+        "date": "2026-08-12",
+        "time": 1786496400000,
+        "value": 4.136888,
+        "width": 5
+      },
+      {
+        "date": "2026-11-12",
+        "time": 1794445200000,
+        "value": 4.966056,
+        "width": 1
+      }
+    ],
+    "tstandardized": [
+      {
+        "date": "2024-04-18",
+        "time": 1713420000000,
+        "value": 8.696,
+        "width": 15
+      },
+      {
+        "date": "2024-07-18",
+        "time": 1721285100000,
+        "value": 9.558,
+        "width": 15
+      },
+      {
+        "date": "2024-10-17",
+        "time": 1729147500000,
+        "value": 12.5445,
+        "width": 15
+      },
+      {
+        "date": "2025-01-16",
+        "time": 1737006300000,
+        "value": 14.4516,
+        "width": 15
+      },
+      {
+        "date": "2025-04-17",
+        "time": 1744872300000,
+        "value": 13.9445,
+        "width": 15
+      },
+      {
+        "date": "2025-07-17",
+        "time": 1752731100000,
+        "value": 15.3602,
+        "width": 15
+      },
+      {
+        "date": "2025-10-16",
+        "time": 1760592600000,
+        "value": 17.4431,
+        "width": 15
+      },
+      {
+        "date": "2026-01-15",
+        "time": 1768455000000,
+        "value": 19.5023,
+        "width": 5
+      },
+      {
+        "date": "2026-04-16",
+        "time": 1776301200000,
+        "value": 22.0768,
+        "width": 5
+      },
+      {
+        "date": "2026-07-16",
+        "time": 1784179800000,
+        "value": 27.247,
+        "width": 5
+      },
+      {
+        "date": "2026-10-15",
+        "time": 1792042500000,
+        "value": 29.4256,
+        "width": 1
+      }
+    ],
+    "testimate": [
+      {
+        "date": "2024-04-18",
+        "time": 1713420000000,
+        "value": 8.313365,
+        "width": 15
+      },
+      {
+        "date": "2024-07-18",
+        "time": 1721285100000,
+        "value": 9.140173,
+        "width": 15
+      },
+      {
+        "date": "2024-10-17",
+        "time": 1729147500000,
+        "value": 11.492652,
+        "width": 15
+      },
+      {
+        "date": "2025-01-16",
+        "time": 1737006300000,
+        "value": 14.335985,
+        "width": 15
+      },
+      {
+        "date": "2025-04-17",
+        "time": 1744872300000,
+        "value": 13.618689,
+        "width": 15
+      },
+      {
+        "date": "2025-07-17",
+        "time": 1752731100000,
+        "value": 14.472737,
+        "width": 15
+      },
+      {
+        "date": "2025-10-16",
+        "time": 1760592600000,
+        "value": 15.90562,
+        "width": 15
+      },
+      {
+        "date": "2026-01-15",
+        "time": 1768455000000,
+        "value": 18.184974,
+        "width": 5
+      },
+      {
+        "date": "2026-04-16",
+        "time": 1776301200000,
+        "value": 20.921894,
+        "width": 5
+      },
+      {
+        "date": "2026-07-16",
+        "time": 1784179800000,
+        "value": 24.201256,
+        "width": 5
+      },
+      {
+        "date": "2026-10-15",
+        "time": 1792042500000,
+        "value": 28.545873,
+        "width": 1
+      }
+    ]
+  },
+  "from": {
+    "gactual": 1715302800000,
+    "hactual": 1715821200000,
+    "tactual": 1714525200000,
+    "gstandardized": 1715302800000,
+    "gestimate": 1715302800000,
+    "hstandardized": 1715821200000,
+    "hestimate": 1715821200000,
+    "tstandardized": 1714525200000,
+    "testimate": 1714525200000
+  },
+  "siteFrom": {
+    "tactual": 1714525200000,
+    "tstandardized": 1776387600000
+  },
+  "siteHashes": {
+    "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+    "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c",
+    "minute-candles.json": "fd5f49be4421204ed02e90ab39da52c11ace8dbbe95d87416061141427e3c49f"
+  },
+  "standardizedSource": {
+    "inputs": [
+      {
+        "time": 1778846078000,
+        "value": 22.0768,
+        "availableAt": 1778846078000,
+        "historicalOpenTime": 1776301200000,
+        "historicalIntradayTime": 1776301200000
+      },
+      {
+        "time": 1786701753000,
+        "value": 27.247,
+        "availableAt": 1786701753000,
+        "historicalOpenTime": 1784163600000,
+        "historicalIntradayTime": 1784179800000
+      },
+      {
+        "time": 1794567750000,
+        "value": 29.4256,
+        "availableAt": 1794567750000,
+        "historicalOpenTime": 1792026000000,
+        "historicalIntradayTime": 1792042500000
+      }
+    ],
+    "source": "internal/httpapi/pine_tsmc_diluted_eps.json",
+    "source_sha256": "35899ac81fd46f7137b8760519ee4107c7b6b8d82160c55ed9974792a144dcca",
+    "filings": [
+      {
+        "period": "2026-03-31",
+        "announcement_date": "2026-04-16",
+        "accepted_at": "2026-05-15T07:54:38-04:00",
+        "earnings_thousands_twd": 572479752,
+        "diluted_weighted_shares_thousands": 25931285,
+        "historical_intraday": "2026-04-16T09:00:00+08:00",
+        "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm"
+      },
+      {
+        "period": "2026-06-30",
+        "announcement_date": "2026-07-16",
+        "accepted_at": "2026-08-14T06:02:33-04:00",
+        "earnings_thousands_twd": 706561938,
+        "diluted_weighted_shares_thousands": 25931771,
+        "historical_intraday": "2026-07-16T13:30:00+08:00",
+        "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm"
+      },
+      {
+        "period": "2026-09-30",
+        "announcement_date": "2026-10-15",
+        "accepted_at": "2026-11-13T06:02:30-05:00",
+        "earnings_thousands_twd": 763064422,
+        "diluted_weighted_shares_thousands": 25931952,
+        "historical_intraday": "2026-10-15T13:35:00+08:00",
+        "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm"
+      }
+    ]
+  },
+  "statementObservations": [
+    {
+      "time": 1711674000000,
+      "values": {
+        "gBASICFQS": 8.103,
+        "gDILUTEDFQS": 8.01,
+        "hBASICFQS": 1.5878,
+        "hDILUTEDFQS": 1.5656,
+        "tBASICFQS": 8.6962,
+        "tDILUTEDFQS": 8.696
+      }
+    },
+    {
+      "time": 1719536400000,
+      "values": {
+        "gBASICFQS": 6.0228,
+        "gDILUTEDFQS": 6.0174,
+        "hBASICFQS": 2.5282,
+        "hDILUTEDFQS": 2.501,
+        "tBASICFQS": 9.5586,
+        "tDILUTEDFQS": 9.558
+      }
+    },
+    {
+      "time": 1727658000000,
+      "values": {
+        "gBASICFQS": 6.1783,
+        "gDILUTEDFQS": 6.1685,
+        "hBASICFQS": 3.5532,
+        "hDILUTEDFQS": 3.5172,
+        "tBASICFQS": 12.5456,
+        "tDILUTEDFQS": 12.5445
+      }
+    },
+    {
+      "time": 1735606800000,
+      "values": {
+        "gBASICFQS": 1.0013,
+        "gBASICFYS": 21.0599,
+        "gDILUTEDFQS": 0.8477,
+        "gDILUTEDFYS": 20.6562,
+        "hBASICFQS": 3.3354,
+        "hBASICFYS": 11.0067,
+        "hDILUTEDFQS": 3.2315,
+        "hDILUTEDFYS": 10.7946,
+        "tBASICFQS": 14.4516,
+        "tBASICFYS": 45.2518,
+        "tDILUTEDFQS": 14.4516,
+        "tDILUTEDFYS": 45.2518
+      }
+    },
+    {
+      "time": 1743382800000,
+      "values": {
+        "gBASICFQS": 3.0459,
+        "gDILUTEDFQS": 3.0409,
+        "hBASICFQS": 3.0378,
+        "hDILUTEDFQS": 2.9954,
+        "tBASICFQS": 13.9456,
+        "tDILUTEDFQS": 13.9445
+      }
+    },
+    {
+      "time": 1751245200000,
+      "values": {
+        "gBASICFQS": 3.5175,
+        "gDILUTEDFQS": 3.5137,
+        "hBASICFQS": 3.1936,
+        "hDILUTEDFQS": 3.161,
+        "tBASICFQS": 15.3606,
+        "tDILUTEDFQS": 15.3602
+      }
+    },
+    {
+      "time": 1759194000000,
+      "values": {
+        "gBASICFQS": 4.1187,
+        "gDILUTEDFQS": 4.1167,
+        "hBASICFQS": 4.1506,
+        "hDILUTEDFQS": 4.0842,
+        "tBASICFQS": 17.4441,
+        "tDILUTEDFQS": 17.4431
+      }
+    },
+    {
+      "time": 1767142800000,
+      "values": {
+        "gBASICFQS": 4.6115,
+        "gBASICFYS": 15.2935,
+        "gDILUTEDFQS": 4.5925,
+        "gDILUTEDFYS": 15.2563,
+        "hBASICFQS": 3.2381,
+        "hBASICFYS": 13.6054,
+        "hDILUTEDFQS": 3.2053,
+        "hDILUTEDFYS": 13.4002,
+        "tBASICFQS": 19.5023,
+        "tBASICFYS": 66.2552,
+        "tDILUTEDFQS": 19.5023,
+        "tDILUTEDFYS": 66.2494
+      }
+    },
+    {
+      "time": 1774918800000,
+      "values": {
+        "gBASICFQS": 3.9652,
+        "gDILUTEDFQS": 3.958,
+        "hBASICFQS": 3.5634,
+        "hDILUTEDFQS": 3.5163,
+        "tBASICFQS": 22.0781,
+        "tDILUTEDFQS": 22.0768
+      }
+    },
+    {
+      "time": 1782781200000,
+      "values": {
+        "gBASICFQS": 7.9042,
+        "gDILUTEDFQS": 7.8992,
+        "hBASICFQS": 4.2717,
+        "hDILUTEDFQS": 4.2388,
+        "tBASICFQS": 27.2482,
+        "tDILUTEDFQS": 27.247
+      }
+    },
+    {
+      "time": 1790730000000,
+      "values": {
+        "gBASICFQS": 3.133,
+        "gDILUTEDFQS": 3.1309,
+        "hBASICFQS": 5.5083,
+        "hDILUTEDFQS": 5.46,
+        "tBASICFQS": 29.427,
+        "tDILUTEDFQS": 29.4256
+      }
+    }
+  ],
+  "otherIssuers": {
+    "fixture": "pine-taiwan-eps-statement-audit-20261124.json",
+    "fixture_sha256": "15c9c2423b9af395bd400763d94eb3b866faa660d7abb72e2af50849a7a5a08b",
+    "checks": [
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2024-06-30",
+        "source": "https://image.honhai.com/upload/202508/financy_by_quarterly/2025Q2_consolidared_report(c)_20250814_9796.pdf",
+        "pdf_page": 82,
+        "earnings_thousands_twd": 35045393,
+        "basic_weighted_shares_thousands": 13861508,
+        "diluted_weighted_shares_thousands": 14012650,
+        "basic_reported": 2.53,
+        "diluted_reported": 2.5,
+        "siteBasic": 2.53,
+        "filingBasicAtFourPlaces": 2.5283,
+        "filingDilutedAtFourPlaces": 2.501,
+        "nativeActual": 2.5,
+        "nativeStandardized": 2.501,
+        "nativeFinancialBasic": 2.5282,
+        "nativeFinancialDiluted": 2.501,
+        "nativeReportDate": "2024-08-15",
+        "mopsPublishedAt": "2024-08-14T14:15:06+08:00"
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2025-06-30",
+        "source": "https://image.honhai.com/upload/202608/financy_by_quarterly/2026Q2_consolidared_report(c)_20260814_6992.pdf",
+        "pdf_page": 81,
+        "earnings_thousands_twd": 44360558,
+        "basic_weighted_shares_thousands": 13890231,
+        "diluted_weighted_shares_thousands": 14033686,
+        "basic_reported": 3.19,
+        "diluted_reported": 3.16,
+        "siteBasic": 3.19,
+        "filingBasicAtFourPlaces": 3.1937,
+        "filingDilutedAtFourPlaces": 3.161,
+        "nativeActual": 3.16,
+        "nativeStandardized": 3.161,
+        "nativeFinancialBasic": 3.1936,
+        "nativeFinancialDiluted": 3.161,
+        "nativeReportDate": "2025-08-14",
+        "mopsPublishedAt": "2025-08-14T14:15:05+08:00"
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-03-31",
+        "source": "https://image.honhai.com/upload/202605/financy_by_quarterly/2026Q1_consolidared_report(c)_20260515_2694.pdf",
+        "pdf_page": 73,
+        "earnings_thousands_twd": 49919449,
+        "basic_weighted_shares_thousands": 14009135,
+        "diluted_weighted_shares_thousands": 14196613,
+        "basic_reported": 3.56,
+        "diluted_reported": 3.52,
+        "siteBasic": 3.56,
+        "filingBasicAtFourPlaces": 3.5633,
+        "filingDilutedAtFourPlaces": 3.5163,
+        "nativeActual": 3.52,
+        "nativeStandardized": 3.5163,
+        "nativeFinancialBasic": 3.5634,
+        "nativeFinancialDiluted": 3.5163,
+        "nativeReportDate": "2026-05-14",
+        "mopsPublishedAt": "2026-05-14T14:15:12+08:00"
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-06-30",
+        "source": "https://image.honhai.com/upload/202608/financy_by_quarterly/2026Q2_consolidared_report(c)_20260814_6992.pdf",
+        "pdf_page": 81,
+        "earnings_thousands_twd": 59973771,
+        "basic_weighted_shares_thousands": 14039670,
+        "diluted_weighted_shares_thousands": 14148816,
+        "basic_reported": 4.27,
+        "diluted_reported": 4.24,
+        "siteBasic": 4.27,
+        "filingBasicAtFourPlaces": 4.2717,
+        "filingDilutedAtFourPlaces": 4.2388,
+        "nativeActual": 4.27,
+        "nativeStandardized": 4.2388,
+        "nativeFinancialBasic": 4.2717,
+        "nativeFinancialDiluted": 4.2388,
+        "nativeReportDate": "2026-08-12",
+        "mopsPublishedAt": "2026-08-12T14:15:01+08:00"
+      },
+      {
+        "ticker": "TWSE_DLY:2317",
+        "period": "2026-09-30",
+        "source": "https://image.honhai.com/upload/202611/financy_by_quarterly/2026Q3_consolidared_report(c)_20261116_7309.pdf",
+        "pdf_page": 80,
+        "earnings_thousands_twd": 77523689,
+        "basic_weighted_shares_thousands": 14074061,
+        "diluted_weighted_shares_thousands": 14198610,
+        "basic_reported": 5.51,
+        "diluted_reported": 5.46,
+        "siteBasic": 5.51,
+        "filingBasicAtFourPlaces": 5.5083,
+        "filingDilutedAtFourPlaces": 5.4599,
+        "nativeActual": 5.51,
+        "nativeStandardized": 5.46,
+        "nativeFinancialBasic": 5.5083,
+        "nativeFinancialDiluted": 5.46,
+        "nativeReportDate": "2026-11-12",
+        "mopsPublishedAt": "2026-11-12T14:15:06+08:00"
+      },
+      {
+        "ticker": "TPEX:6488",
+        "period": "2026-03-31",
+        "source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+        "pdf_page": 29,
+        "earnings_thousands_twd": 1895821,
+        "basic_weighted_shares_thousands": 478114,
+        "diluted_weighted_shares_thousands": 478982,
+        "basic_reported": 3.97,
+        "diluted_reported": 3.96,
+        "siteBasic": 3.97,
+        "filingBasicAtFourPlaces": 3.9652,
+        "filingDilutedAtFourPlaces": 3.958,
+        "nativeActual": 3.97,
+        "nativeStandardized": 3.958,
+        "nativeFinancialBasic": 3.9652,
+        "nativeFinancialDiluted": 3.958,
+        "nativeReportDate": "2026-05-26",
+        "mopsPublishedAt": "2026-05-05T15:11:12+08:00"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "daily-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "testimateOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "testimateSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "testimateOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "testimateSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tstandardizedOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tstandardizedSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tstandardizedOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tstandardizedSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "gactualOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gactualSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gactualOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gactualSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "gestimateOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gestimateSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gestimateOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gestimateSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "gstandardizedOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gstandardizedSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gstandardizedOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gstandardizedSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "hactualOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hactualSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hactualOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hactualSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          },
+          "hestimateOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hestimateSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hestimateOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hestimateSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          },
+          "hstandardizedOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hstandardizedSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hstandardizedOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hstandardizedSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 1884
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tstandardizedOE": {
+            "compared": 149,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1776387600000
+          },
+          "tstandardizedSE": {
+            "compared": 149,
+            "missing": 147,
+            "differences": 0,
+            "firstValid": 1784163600000
+          },
+          "tstandardizedOC": {
+            "compared": 149,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1776387600000
+          },
+          "tstandardizedSC": {
+            "compared": 149,
+            "missing": 146,
+            "differences": 0,
+            "firstValid": 1776387600000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 2272
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "daily-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "native": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "testimateOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "testimateSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "testimateOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "testimateSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tstandardizedOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tstandardizedSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tstandardizedOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tstandardizedSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "gactualOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gactualSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gactualOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gactualSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "gestimateOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gestimateSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gestimateOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gestimateSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "gstandardizedOE": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gstandardizedSE": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722906000000
+          },
+          "gstandardizedOC": {
+            "compared": 617,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715302800000
+          },
+          "gstandardizedSC": {
+            "compared": 617,
+            "missing": 607,
+            "differences": 0,
+            "firstValid": 1722992400000
+          },
+          "hactualOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hactualSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hactualOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hactualSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          },
+          "hestimateOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hestimateSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hestimateOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hestimateSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          },
+          "hstandardizedOE": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hstandardizedSE": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hstandardizedOC": {
+            "compared": 613,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1715821200000
+          },
+          "hstandardizedSC": {
+            "compared": 613,
+            "missing": 603,
+            "differences": 0,
+            "firstValid": 1723770000000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 1884
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSE": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721264400000
+          },
+          "tactualOC": {
+            "compared": 623,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1714611600000
+          },
+          "tactualSC": {
+            "compared": 623,
+            "missing": 613,
+            "differences": 0,
+            "firstValid": 1721350800000
+          },
+          "tstandardizedOE": {
+            "compared": 149,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1776387600000
+          },
+          "tstandardizedSE": {
+            "compared": 149,
+            "missing": 147,
+            "differences": 0,
+            "firstValid": 1784163600000
+          },
+          "tstandardizedOC": {
+            "compared": 149,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1776387600000
+          },
+          "tstandardizedSC": {
+            "compared": 149,
+            "missing": 146,
+            "differences": 0,
+            "firstValid": 1776387600000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 2272
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "10m-v6",
+      "version": 6,
+      "timeframe": "10",
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gactualSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "gactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gactualSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "gestimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gestimateSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "gestimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gestimateSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "gstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gstandardizedSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "gstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "gstandardizedSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773882000000
+          },
+          "hactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hactualSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "hactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hactualSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "hestimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hestimateSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "hestimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hestimateSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "hstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hstandardizedSE": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "hstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "hstandardizedSC": {
+            "compared": 4999,
+            "missing": 4995,
+            "differences": 0,
+            "firstValid": 1773622800000
+          },
+          "tactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "tactualSE": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          },
+          "tactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "tactualSC": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          },
+          "testimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "testimateSE": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          },
+          "testimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "testimateSC": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          },
+          "tstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "tstandardizedSE": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          },
+          "tstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1769734800000
+          },
+          "tstandardizedSC": {
+            "compared": 4999,
+            "missing": 4996,
+            "differences": 0,
+            "firstValid": 1776301200000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 0
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 308,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668200000
+          },
+          "tactualSE": {
+            "compared": 308,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 308,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668200000
+          },
+          "tactualSC": {
+            "compared": 308,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tstandardizedOE": {
+            "compared": 308,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668200000
+          },
+          "tstandardizedSE": {
+            "compared": 308,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tstandardizedOC": {
+            "compared": 308,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793668200000
+          },
+          "tstandardizedSC": {
+            "compared": 308,
+            "missing": 308,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "exclusions": {
+          "inputs": 4665,
+          "context": 27,
+          "earlier": 0
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "30m-v6",
+      "version": 6,
+      "timeframe": "30",
+      "native": {
+        "status": "model",
+        "checks": {
+          "gactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gactualSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "gactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gactualSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "gestimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gestimateSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "gestimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gestimateSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "gstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gstandardizedSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "gstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "gstandardizedSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1730768400000
+          },
+          "hactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hactualSE": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hactualSC": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hestimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hestimateSE": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hestimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hestimateSC": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hstandardizedSE": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "hstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "hstandardizedSC": {
+            "compared": 4999,
+            "missing": 4989,
+            "differences": 0,
+            "firstValid": 1723683600000
+          },
+          "tactualOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "tactualSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          },
+          "tactualOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "tactualSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          },
+          "testimateOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "testimateSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          },
+          "testimateOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "testimateSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          },
+          "tstandardizedOE": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "tstandardizedSE": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          },
+          "tstandardizedOC": {
+            "compared": 4999,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1723174200000
+          },
+          "tstandardizedSC": {
+            "compared": 4999,
+            "missing": 4990,
+            "differences": 0,
+            "firstValid": 1729213200000
+          }
+        },
+        "exclusions": {
+          "inputs": 0,
+          "context": 1,
+          "earlier": 0
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "tactualOE": {
+            "compared": 85,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "tactualSE": {
+            "compared": 85,
+            "missing": 85,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tactualOC": {
+            "compared": 85,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "tactualSC": {
+            "compared": 85,
+            "missing": 85,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tstandardizedOE": {
+            "compared": 85,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "tstandardizedSE": {
+            "compared": 85,
+            "missing": 85,
+            "differences": 0,
+            "firstValid": null
+          },
+          "tstandardizedOC": {
+            "compared": 85,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793669400000
+          },
+          "tstandardizedSC": {
+            "compared": 85,
+            "missing": 85,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "exclusions": {
+          "inputs": 4899,
+          "context": 16,
+          "earlier": 0
+        },
+        "reads": [
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TPEX:6488"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2317"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ],
+          [
+            "events",
+            "earnings",
+            "TWSE_DLY:2330"
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 404400,
+      "missing": 201606,
+      "differences": 0
+    },
+    "site": {
+      "compared": 9320,
+      "missing": 4610,
+      "differences": 0
+    }
+  },
+  "regression": {
+    "runtime_sha256": "bd108b4b26f4b7ac67a444429f9a9d91aaaa51b74280818e60a16bb7c964602f",
+    "summary": {
+      "native": {
+        "compared": 404400,
+        "missing": 201606,
+        "differences": 180
+      },
+      "site": {
+        "compared": 9320,
+        "missing": 4610,
+        "differences": 132
+      }
+    }
+  }
+}

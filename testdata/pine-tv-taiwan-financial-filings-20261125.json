@@ -1,0 +1,516 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "adjustment": "unadjusted",
+  "start": "2023-01-01",
+  "through": "2026-11-24",
+  "columns": [
+    "hRevQ",
+    "hRevY",
+    "hRevT",
+    "hGross",
+    "hOper",
+    "hPretax",
+    "hNonoper",
+    "hNetQ",
+    "hNetY",
+    "hNetT",
+    "hCost",
+    "hOperCost",
+    "hAssets",
+    "hLiab",
+    "hEquity",
+    "hMinority",
+    "hLiabEquity",
+    "hBasicEPS",
+    "hRevFill",
+    "gRevQ",
+    "gRevY",
+    "gRevT",
+    "gGross",
+    "gOper",
+    "gPretax",
+    "gNonoper",
+    "gNetQ",
+    "gNetY",
+    "gNetT",
+    "gCost",
+    "gOperCost",
+    "gAssets",
+    "gLiab",
+    "gEquity",
+    "gMinority",
+    "gLiabEquity",
+    "gBasicEPS",
+    "gRevFill"
+  ],
+  "series": [
+    {
+      "name": "hRevQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_REVENUE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hRevY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_REVENUE",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hRevT",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_REVENUE",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hGross",
+      "ticker": "TWSE_DLY:2317",
+      "field": "GROSS_PROFIT",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hOper",
+      "ticker": "TWSE_DLY:2317",
+      "field": "OPER_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hPretax",
+      "ticker": "TWSE_DLY:2317",
+      "field": "PRETAX_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNonoper",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_NON_OPER_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNetQ",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNetY",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hNetT",
+      "ticker": "TWSE_DLY:2317",
+      "field": "NET_INCOME",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hCost",
+      "ticker": "TWSE_DLY:2317",
+      "field": "COST_OF_GOODS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hOperCost",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_OPER_EXPENSE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hAssets",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_ASSETS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hLiab",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_LIABILITIES",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hEquity",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_EQUITY",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hMinority",
+      "ticker": "TWSE_DLY:2317",
+      "field": "MINORITY_INTEREST",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hLiabEquity",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "hBasicEPS",
+      "ticker": "TWSE_DLY:2317",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "hRevFill",
+      "ticker": "TWSE_DLY:2317",
+      "field": "TOTAL_REVENUE",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD"
+    },
+    {
+      "name": "gRevQ",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_REVENUE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gRevY",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_REVENUE",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gRevT",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_REVENUE",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gGross",
+      "ticker": "TPEX:6488",
+      "field": "GROSS_PROFIT",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gOper",
+      "ticker": "TPEX:6488",
+      "field": "OPER_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gPretax",
+      "ticker": "TPEX:6488",
+      "field": "PRETAX_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNonoper",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_NON_OPER_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNetQ",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNetY",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "FY",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gNetT",
+      "ticker": "TPEX:6488",
+      "field": "NET_INCOME",
+      "period": "TTM",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gCost",
+      "ticker": "TPEX:6488",
+      "field": "COST_OF_GOODS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gOperCost",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_OPER_EXPENSE",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gAssets",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_ASSETS",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gLiab",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_LIABILITIES",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gEquity",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_EQUITY",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gMinority",
+      "ticker": "TPEX:6488",
+      "field": "MINORITY_INTEREST",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gLiabEquity",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD"
+    },
+    {
+      "name": "gBasicEPS",
+      "ticker": "TPEX:6488",
+      "field": "EARNINGS_PER_SHARE_BASIC",
+      "period": "FQ",
+      "gaps": "on",
+      "unit": "TWD/share"
+    },
+    {
+      "name": "gRevFill",
+      "ticker": "TPEX:6488",
+      "field": "TOTAL_REVENUE",
+      "period": "FQ",
+      "gaps": "off",
+      "unit": "TWD"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v6.pine",
+        "sha256": "2b6b376f75176fea0a8b68b8b93830db9fba6ee2bd89532b1764e8cc64a814e3",
+        "editor_fingerprint": "96990862"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-2330-1D-v6.csv.gz",
+      "csv_sha256": "aad6f3395941d65e92044c37d663496ef9454af892bd330acec719076f2af26a",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v6.pine",
+        "sha256": "2b6b376f75176fea0a8b68b8b93830db9fba6ee2bd89532b1764e8cc64a814e3",
+        "editor_fingerprint": "96990862"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-2330-60-v6.csv.gz",
+      "csv_sha256": "ec653e55941dfa9126d8a08c789d8167f91b242d701597fd363fe0b472b588ad",
+      "format": "pine-logs",
+      "rows": 4695,
+      "first": 1672707600000,
+      "last": 1795496400000
+    },
+    {
+      "id": "6488-1W-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v6.pine",
+        "sha256": "2b6b376f75176fea0a8b68b8b93830db9fba6ee2bd89532b1764e8cc64a814e3",
+        "editor_fingerprint": "96990862"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-6488-1W-v6.csv.gz",
+      "csv_sha256": "831c8a6055f5566cf52e31109b502339a51de4edca57c330fb0f483aef59a5a8",
+      "format": "pine-logs",
+      "rows": 200,
+      "first": 1672707600000,
+      "last": 1794790800000
+    },
+    {
+      "id": "6488-1M-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v6.pine",
+        "sha256": "2b6b376f75176fea0a8b68b8b93830db9fba6ee2bd89532b1764e8cc64a814e3",
+        "editor_fingerprint": "96990862"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-6488-1M-v6.csv.gz",
+      "csv_sha256": "558ec7a28187c1ca5864e9a7ba8de18c3410fff044360a09fa5b6c2c40334d8f",
+      "format": "pine-logs",
+      "rows": 46,
+      "first": 1672707600000,
+      "last": 1790816400000
+    },
+    {
+      "id": "6488-1D-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v6.pine",
+        "sha256": "2b6b376f75176fea0a8b68b8b93830db9fba6ee2bd89532b1764e8cc64a814e3",
+        "editor_fingerprint": "96990862"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-6488-1D-v6.csv.gz",
+      "csv_sha256": "ae27773ed5ea44cc8ce3dc8e634ce1bc5516cea0bed67aba3eff59a9d7fb68cf",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v5.pine",
+        "sha256": "885be0c3775ec2b1f626c452dc15dcf2b0f8037c894e405a1e534d4b989ad17e",
+        "editor_fingerprint": "204336b6"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-6488-1D-v5.csv.gz",
+      "csv_sha256": "4ccfd8710680a96dbe09ac9e8598afd03d858ccc705cda2872b49695624d2ff8",
+      "format": "pine-logs",
+      "rows": 939,
+      "first": 1672707600000,
+      "last": 1795482000000
+    },
+    {
+      "id": "6488-1D-v4",
+      "version": 4,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5,
+      "tag": "TWFILING",
+      "meta": "TWFILINGMETA",
+      "program": {
+        "file": "pine-tv-taiwan-financial-filings-20261125-v4.pine",
+        "sha256": "0d5f65d8d658891a7393dd27970ce31ee215ecdd2d39845035ec53b469ef7880",
+        "editor_fingerprint": "21eb5d7e"
+      },
+      "file": "pine-tv-taiwan-financial-filings-20261125-6488-1D-v4.csv.gz",
+      "csv_sha256": "ab98e39df429e270f79cea1bc24251a5cf4174f14c10e0b21056c1af8a5e258c",
+      "format": "chart-csv",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    }
+  ]
+}

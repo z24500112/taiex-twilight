@@ -1,0 +1,19 @@
+//@version=6
+strategy("TW mixed OCA v6", overlay=true, initial_capital=1000000, pyramiding=20)
+setup = time == 1794531600000
+finish = time == 1794877200000
+if setup
+    strategy.order("c.first", strategy.long, qty=2, limit=2310, oca_name="C", oca_type=strategy.oca.cancel)
+    strategy.order("c.second", strategy.long, qty=5, limit=2250, oca_name="C", oca_type="ONE_CANCEL_OTHERS")
+    strategy.order("r.first", strategy.long, qty=2, limit=2305, oca_name="R", oca_type="REDUCE_SIZE")
+    strategy.order("r.second", strategy.long, qty=5, limit=2245, oca_name="R", oca_type=strategy.oca.reduce)
+    strategy.order("n.first", strategy.long, qty=1, limit=2300, oca_name="N", oca_type=strategy.oca.none)
+    strategy.order("n.second", strategy.long, qty=4, limit=2240, oca_name="N", oca_type="NONE")
+if finish
+    strategy.close_all()
+plot(volume, title="Shares")
+plot(strategy.position_size, title="position_size")
+plot(strategy.opentrades, title="opentrades")
+plot(strategy.closedtrades, title="closedtrades")
+plot(strategy.netprofit, title="netprofit")
+plot(strategy.openprofit, title="openprofit")

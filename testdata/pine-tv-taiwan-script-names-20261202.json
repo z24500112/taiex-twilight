@@ -1,0 +1,360 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "version": 6,
+  "chart": 2,
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "calcBarsCount": 16,
+  "sources": {
+    "declared": {
+      "file": "pine-tv-taiwan-script-names-20261202-declared.pine",
+      "sha256": "eab8c8ebaa7b7bfe1e3543428ca63794de4fac1334331dcffce6a5fc179ecc91"
+    },
+    "variables": {
+      "file": "pine-tv-taiwan-script-names-20261202-variables.pine",
+      "sha256": "c1d71d540586d5b98514faa27f5e7825e848247d530cb386f7cc5b737ffdf8e6"
+    },
+    "box-styles": {
+      "file": "pine-tv-taiwan-script-names-20261202-box-styles.pine",
+      "sha256": "b13a2933b974a13cc5c55908c5b34e526d9150b626a1df1fcce5f7e1b4432790"
+    },
+    "safe_add": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_add.pine",
+      "sha256": "51fece0d3a949ca5d39c72f06e4db37fcef6ee324c872507a7cc3bf816579d8f"
+    },
+    "safe_sub": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_sub.pine",
+      "sha256": "9477c4d6dcc2c650166d274373cc14155b1f5d4a1fc6dae2b23081f5c74528e6"
+    },
+    "safe_eq": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_eq.pine",
+      "sha256": "673736a57088d81ab91fb172033008a8c8dbed01ea21c022633b020c4ef47803"
+    },
+    "safe_ge": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_ge.pine",
+      "sha256": "45573a5a4c1dd489dfab5bcab4383848c787bdb69f2c7b51b9d318c6527bf6e1"
+    },
+    "safe_gt": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_gt.pine",
+      "sha256": "be1cbd7254d4c99fcd8555daad626268cb7851031c077823fce27f99d52204b5"
+    },
+    "safe_le": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_le.pine",
+      "sha256": "6423e25cd481d7dd145c9c086f6b4d05b07bcab6be52c37758397b72b0f3e890"
+    },
+    "safe_lt": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_lt.pine",
+      "sha256": "650ade39a04d5eed5f9a5aea923027bf43d9d98de21e9a6cec71d340fd1d21b9"
+    },
+    "safe_ne": {
+      "file": "pine-tv-taiwan-script-names-20261202-safe_ne.pine",
+      "sha256": "fccdbe8b2cba12d4353ec3f164669fa3517ce1fa0d72792e3670fe7e2d1901f0"
+    },
+    "requestKey": {
+      "file": "pine-tv-taiwan-script-names-20261202-requestKey.pine",
+      "sha256": "ff04c47f4a90fdeb6afe766d418e387793ea491865547526c14558c9976c359c"
+    },
+    "strategy-method": {
+      "file": "pine-tv-taiwan-script-names-20261202-strategy-method.pine",
+      "sha256": "08a167c57d361565dc7adedb813b0dd2bf940806292c2cbd29f9fbeab552f0e8"
+    },
+    "dollar": {
+      "file": "pine-tv-taiwan-script-names-20261202-dollar.pine",
+      "sha256": "11fc7967e74d21d0975e4568caf67f8d3c63317f2d32bcb90ddf4323baa277a5"
+    },
+    "read-color_black": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_black.pine",
+      "sha256": "9f62b44d978bed0ddc67ad1301f166f82ec17e8443f545df17b20da5b31ff051"
+    },
+    "read-color_blue": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_blue.pine",
+      "sha256": "12d885a18f081b0b8de77ce6cc418745217311b8794660dedd944db1798b2f8f"
+    },
+    "read-color_gray": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_gray.pine",
+      "sha256": "1d754c68f942f0e1a12f6742267ba280d22fec67bf5ad44a086c779d8bfd8b02"
+    },
+    "read-color_green": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_green.pine",
+      "sha256": "371adee4fe0526429baa6af4ccb04b768a9843692ca1e35bf9805d15f5ae7ca1"
+    },
+    "read-color_navy": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_navy.pine",
+      "sha256": "c40dc08738ec005e2ea59ee14b413ee75efbf9b1825417437907efa146988df2"
+    },
+    "read-color_orange": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_orange.pine",
+      "sha256": "dc2f485ae277c275a6afc21b93df4e84b1d84f37c78d23062b8312beeb5852bb"
+    },
+    "read-color_purple": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_purple.pine",
+      "sha256": "11f8233b6568a890daa8144008e7abecf780bc822d411db56c580cf0eb313423"
+    },
+    "read-color_red": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_red.pine",
+      "sha256": "511d10506b3a8caffa61a3372a576dbf9d92c289c632f65f8175e3d06ef0a8d4"
+    },
+    "read-color_teal": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_teal.pine",
+      "sha256": "c69a316d10f359a2051ce0cbfdc65e354cea87c12372e44c38cf733a9f265ca3"
+    },
+    "read-color_white": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-color_white.pine",
+      "sha256": "55519b091b976ee5c85bf1878240b0fbc9b84c41c9108b60fd6bc7ec1f2b57e8"
+    },
+    "read-FLOAT_TOLERANCE": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-FLOAT_TOLERANCE.pine",
+      "sha256": "4b89b4c3421039d9d04221a52ff492301d8ae1853118717bbab83cb4dc11aa6d"
+    },
+    "read-FORMAT_PREFIX": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-FORMAT_PREFIX.pine",
+      "sha256": "7362d837c54ad2911379f975bc55abb1762eed6b7c689120054ef98dfbbbd5e9"
+    },
+    "read-HEIKINASHI_PREFIX": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-HEIKINASHI_PREFIX.pine",
+      "sha256": "b92911222ff7854eec07ba542961b95826887b827dfd8db25d07b81eec023440"
+    },
+    "read-MATRIX_TAG": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-MATRIX_TAG.pine",
+      "sha256": "27b879f34c42a47ff4ad2c26eed7ead51a9eb718415d35348f3e36181ad3ad53"
+    },
+    "read-box.style_dashed": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-box.style_dashed.pine",
+      "sha256": "19f4254af9ab6b96c1aebccd1cecbdaa1e09eb0e0a7afc13b845f9155a91575f"
+    },
+    "read-box.style_dotted": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-box.style_dotted.pine",
+      "sha256": "0777ba24c856bf6a09b9801cf4bc863e7ffcae017543bd42a9593e2241dca621"
+    },
+    "read-box.style_solid": {
+      "file": "pine-tv-taiwan-script-names-20261202-read-box.style_solid.pine",
+      "sha256": "e088687840d2a9babb5ed09906b074b10ea50eea9d390e915ff00c1f5135a420"
+    },
+    "scopes": {
+      "file": "pine-tv-taiwan-script-names-20261202-scopes.pine",
+      "sha256": "171b92b548860d78fd544688a92aefd9b24e1d816eab63d0d753329b726113b1"
+    },
+    "outside-local": {
+      "file": "pine-tv-taiwan-script-names-20261202-outside-local.pine",
+      "sha256": "9165bdfeab1b404c51179200f7bda7c451b70e211f5bd8b9060b7c421b28f0a7"
+    },
+    "outside-block": {
+      "file": "pine-tv-taiwan-script-names-20261202-outside-block.pine",
+      "sha256": "ac765f3facadc3b4995e97818e04d180b5da8c7ae30dfaacce25d09b8940f554"
+    }
+  },
+  "diagnostics": {
+    "file": "pine-tv-taiwan-script-names-20261202-diagnostics.json",
+    "sha256": "8186d47b8b59665881eb83cd0e5ff31ad39cb71b43e05aa4db2dfcea037f8230"
+  },
+  "captures": [
+    {
+      "id": "2330-1D",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:55:54.961Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 user-declared names.csv",
+      "file": "pine-tv-taiwan-script-names-20261202-2330-1D.csv.gz",
+      "sha256": "7bb999a038b69473015e21677ad8bb5d9175d1dab2c4ca4bac6b1fb9deb58596",
+      "csv_sha256": "c8cc8bdc8ce9ac2bf84dcadb35c967a4c1ec1969b3c378ef1181d91f8f378ddf"
+    },
+    {
+      "id": "6488-1D",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:20.803Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 user-declared names (1).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-1D.csv.gz",
+      "sha256": "079f180172421fccfcb3a5f97895a2884093953942a1087be48c30c913ec8443",
+      "csv_sha256": "380988be94bc19df5eecfce5c1ba3b01a38886c536f1148099e63521b65a10fb"
+    },
+    {
+      "id": "6488-1",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:29.650Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "download": "pine-logs-TW v6 user-declared names (2).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-1.csv.gz",
+      "sha256": "58ccf764c5767abdd247f6ea6756d7a3cb3c49f70ee1096fd92159024eec557a",
+      "csv_sha256": "4f29583d6e59a6638846218803913f1e8c6c7b8ae497e68012e90fe540f97531"
+    },
+    {
+      "id": "6488-5",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:31.083Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000,
+      "download": "pine-logs-TW v6 user-declared names (3).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-5.csv.gz",
+      "sha256": "43febe20b38299a602c6dd221e725ea003685b547dc06e7a10182046c44c9949",
+      "csv_sha256": "5a49b37e92dd90f53d5636d461212080d60c69889f9a83986cf31240c59c0502"
+    },
+    {
+      "id": "6488-10",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:32.580Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "download": "pine-logs-TW v6 user-declared names (4).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-10.csv.gz",
+      "sha256": "d93087e7438d14492d50e65afb42804563c90ec88027a21a0ca92425e135aada",
+      "csv_sha256": "dd4d2a808950d34cfaf0564791821ecf6db36bf302aa4f811b0a55d52500e34b"
+    },
+    {
+      "id": "6488-15",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:33.960Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000,
+      "download": "pine-logs-TW v6 user-declared names (5).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-15.csv.gz",
+      "sha256": "8cc72a3ce2a65d6f9d4dc072fa351472dd70e9ad8b77a6baff644a8f26fc4fb7",
+      "csv_sha256": "6f0412d8dc421192e7c339452de1b840d380f06c345fb9dd312b97b8cb8489fe"
+    },
+    {
+      "id": "6488-30",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:35.598Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000,
+      "download": "pine-logs-TW v6 user-declared names (6).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-30.csv.gz",
+      "sha256": "3c0967e9ae915b6414ea7e142a44793fcba21c64db33f53974e263b201626853",
+      "csv_sha256": "be276972eb2897cdb9ca0125e0192ec1288193cccb2eb7f6bc350f8fcc1cba04"
+    },
+    {
+      "id": "6488-60",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:37.106Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000,
+      "download": "pine-logs-TW v6 user-declared names (7).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-60.csv.gz",
+      "sha256": "3438f3c80f53a62a8aa32727da281a08511dfa47772986caeebffd74d8874ac2",
+      "csv_sha256": "1b8af9b48661980923c9529bf3132729011edfb724f50dac8abbce058fef3221"
+    },
+    {
+      "id": "6488-1W",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:38.595Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000,
+      "download": "pine-logs-TW v6 user-declared names (8).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-1W.csv.gz",
+      "sha256": "dcf7302756532e43ae302850a51e03816372b242268ac6a0b22180ad8c6ff22f",
+      "csv_sha256": "7f9b667eb9d858333fd87029aaec0fe7c46e94baeca9d04dd80de5663aad46e6"
+    },
+    {
+      "id": "6488-1M",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:39.996Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000,
+      "download": "pine-logs-TW v6 user-declared names (9).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-1M.csv.gz",
+      "sha256": "b0be9cc8d65bb89291d352dc9c756e89cc10256d6ce7a3775813953165e9313e",
+      "csv_sha256": "0dfcde80b978c3c2c6c604844523cfd903b97d6226e532885c7a42bf3ca01ec3"
+    },
+    {
+      "id": "6488-1D-repeat",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:41.428Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 user-declared names (10).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-6488-1D-repeat.csv.gz",
+      "sha256": "079f180172421fccfcb3a5f97895a2884093953942a1087be48c30c913ec8443",
+      "csv_sha256": "380988be94bc19df5eecfce5c1ba3b01a38886c536f1148099e63521b65a10fb"
+    },
+    {
+      "id": "0050-1D",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:56.379Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 user-declared names (11).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-0050-1D.csv.gz",
+      "sha256": "1a55122be5869628fbed426d7a6d3566ab3595700e3684d43cfca1950ebf8eb2",
+      "csv_sha256": "f14f7e801f7df57e9c897b4b9528d581d76486662ccb332156703e24bbd92e05"
+    },
+    {
+      "id": "2330-1D-repeat",
+      "source": "declared",
+      "downloaded": "2026-12-02T10:56:57.891Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 user-declared names (12).csv",
+      "file": "pine-tv-taiwan-script-names-20261202-2330-1D-repeat.csv.gz",
+      "sha256": "7bb999a038b69473015e21677ad8bb5d9175d1dab2c4ca4bac6b1fb9deb58596",
+      "csv_sha256": "c8cc8bdc8ce9ac2bf84dcadb35c967a4c1ec1969b3c378ef1181d91f8f378ddf"
+    },
+    {
+      "id": "scopes-2330-1D",
+      "source": "scopes",
+      "downloaded": "2026-12-02T10:59:32.732Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "download": "pine-logs-TW v6 names in local scopes.csv",
+      "file": "pine-tv-taiwan-script-names-20261202-scopes-2330-1D.csv.gz",
+      "sha256": "0fc7c9e6c0f2794421e4d9bea72118180e6693822a372e07cd9f9979040eadbc",
+      "csv_sha256": "40996372828f477ed7b2d0203634eb2bfc2dfc0cd9563a02841ece6cd0dc2245"
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-minute-reconciliation-20261202-exchange.json",
+    "sha256": "28a0620a2f4ad8ee7595d012327f10eeee28733793e83ce0e5deb951c78b0cf4"
+  },
+  "periodCalendars": {
+    "file": "pine-site-taiwan-script-name-calendars-20261202.json.gz",
+    "sha256": "1987752b88974b51d6205063005a9f520db88a902c82c155d2c7efce89b00ece"
+  }
+}

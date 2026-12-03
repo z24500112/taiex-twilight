@@ -1,0 +1,21 @@
+//@version=5
+indicator("TW price math v5")
+d = (close - open) / 2.0
+s = dayofmonth % 4 == 0 ? na : d
+u = (high - close) / 2.0
+v = (low - close) / 2.0
+plot(volume, title="Shares")
+plot(d, title="Half body")
+plot(s, title="Signal source")
+plot(math.abs(s), title="Absolute")
+plot(math.sign(s), title="Direction")
+plot(math.round(s), title="Rounded")
+plot(math.floor(s), title="Floor")
+plot(math.ceil(s), title="Ceiling")
+plot(math.min(s,u), title="Pair minimum")
+plot(math.max(s,v), title="Pair maximum")
+plot(math.min(u,s,v), title="Three minimum")
+plot(math.max(v,s,u), title="Three maximum")
+plot(math.avg(s,u,v,0.0)*4.0, title="Four mean x4")
+plot(math.sign(s) == 1 and s >= math.avg(u,v) ? 1 : 0, title="Long filter")
+plot(math.sign(s) == -1 and s <= math.avg(u,v) ? 1 : 0, title="Short filter")

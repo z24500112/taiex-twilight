@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "00420A",
+    "name": "主動野村亞洲科技",
+    "market": "twse",
+    "section": "ETF",
+    "listed_on": "2026/11/19",
+    "cfi": "CEOIEU",
+    "kind": "etf"
+  },
+  {
+    "symbol": "009833",
+    "name": "野村韓國科技30",
+    "market": "twse",
+    "section": "ETF",
+    "listed_on": "2026/11/19",
+    "cfi": "CEOIEU",
+    "kind": "etf"
+  },
+  {
+    "symbol": "4548",
+    "name": "名超",
+    "market": "emerging",
+    "section": "",
+    "listed_on": "2026/11/16",
+    "cfi": "ESVUFR",
+    "kind": "stock"
+  },
+  {
+    "symbol": "7967",
+    "name": "旭電馳*",
+    "market": "emerging",
+    "section": "",
+    "listed_on": "2026/11/13",
+    "cfi": "ESVUFR",
+    "kind": "stock"
+  }
+]

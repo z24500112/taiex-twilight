@@ -1,0 +1,17 @@
+version: 1
+id: fea956b1-cb0f-44f9-85e3-f2a98bed5490
+name: finmind
+slug: finmind
+protocol: http
+port: 4011
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: spec
+  mode: static
+  path: ../../contracts/finmind.openapi.json
+
+interceptRequests: true
+origin: api.finmindtrade.com

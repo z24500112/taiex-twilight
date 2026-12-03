@@ -1,0 +1,7 @@
+//@version=1
+strategy("TW sizing literal diagnosis 1", precision=0)
+plot(strategy.cash == "cash_per_order" ? 11 : 12, "Cash value")
+plot(strategy.cash == "cash" ? 21 : 22, "Cash short name")
+plot(strategy.cash == strategy.commission.cash_per_order ? 31 : 32, "Same value")
+plot(2, strategy.cash)
+plot(4, strategy.commission.cash_per_order)

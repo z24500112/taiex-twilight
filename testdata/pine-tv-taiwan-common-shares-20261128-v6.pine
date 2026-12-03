@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW reported common shares v6", precision=6, calc_bars_count=300)
+shares(string ticker, string period) =>
+    request.financial(ticker, "TOTAL_SHARES_OUTSTANDING", period, gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+released(string period) =>
+    request.financial(syminfo.tickerid, "TOTAL_SHARES_OUTSTANDING", period, gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+quarterly = shares(syminfo.tickerid, "FQ")
+plot(time_close, "Chart end")
+plot(volume, "Chart volume")
+plot(bar_index, "Chart index")
+plot(syminfo.shares_outstanding_total, "Profile shares")
+plot(quarterly, "TSMC FQ")
+plot(released("FQ"), "TSMC FQ gaps")
+plot(shares(syminfo.tickerid, "FH"), "TSMC FH")
+plot(released("FH"), "TSMC FH gaps")
+plot(shares(syminfo.tickerid, "FY"), "TSMC FY")
+plot(released("FY"), "TSMC FY gaps")
+plot(quarterly * close, "TSMC FQ market cap")
+plot(shares("TWSE_DLY:2317", "FQ"), "HonHai FQ")
+plot(shares("TPEX:6488", "FQ"), "GWC FQ")
+plot(shares("TWSE_DLY:0050", "FQ"), "ETF FQ")

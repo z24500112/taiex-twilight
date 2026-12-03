@@ -1,0 +1,725 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-request-count-20261125.json",
+  "fixture_sha256": "86245110e4e2ea99714c3afebc30026f62eeb41435e367341de790d4da80a2c8",
+  "inputs": "pine-tv-taiwan-atr-windows-20261125.json",
+  "inputs_sha256": "6fcf594023bcd60415b6b1f8fa90442faef15b6e9542975d8902bce62d8fa05c",
+  "source": {
+    "daily": 367,
+    "hour": 1835,
+    "siteDailyMatched": 366,
+    "siteDaily": 366,
+    "siteArchive": "pine-site-taiwan-price-grid-20261124.json.gz",
+    "site_sha256": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",
+    "calendar": "pine-site-calendar-multiples-20261124.json",
+    "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "diagnostics": [
+    {
+      "id": "raw-zero",
+      "version": 6,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "d394b11a5f09f964251ab49627476ec3fe80535555c33bc113c5462bf2df17a3",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-zero",
+      "version": 5,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "9b285ed23aacf91d6a82ce0ad8121e926f12e4c4335ed777b29f1b2261428d41",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-zero",
+      "version": 5,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "134412917a3957de8f83b50b9073003e5b1efc13ec359b1bd5815b73d4777164",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-lower-zero",
+      "version": 6,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "82c1af4d02ffad97049711c01c9a840a5c1e07955e0b7fbafeeb7f7827ffd5e7",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (0) in the 'request.security' function. It must be > 0. (RE10001)",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-scalar-negative",
+      "version": 6,
+      "expected": {
+        "phase": "compile",
+        "message": "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "line": 4,
+        "column": 70,
+        "code": "CE10039"
+      },
+      "source_sha256": "fd6a74ebc1966181607850485a492f3e09fd602a22439d49972c1b8928d97ee8",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 70 欄：The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "location": {
+          "line": 4,
+          "column": 70
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-lower-negative",
+      "version": 6,
+      "expected": {
+        "phase": "compile",
+        "message": "The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "line": 4,
+        "column": 67,
+        "code": "CE10039"
+      },
+      "source_sha256": "bd596b3c09844e182f2e8813f66274b120658a17ebb82f4a4a27150935a01063",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 67 欄：The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "location": {
+          "line": 4,
+          "column": 67
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-negative",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "The `request.security()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "line": 4,
+        "column": 70
+      },
+      "source_sha256": "7ba7b36b809779c19d096d9c2069921160ef2e958bb82797bb3bdb33f7040144",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 70 欄：The `request.security()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "location": {
+          "line": 4,
+          "column": 70
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-negative",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "line": 4,
+        "column": 67
+      },
+      "source_sha256": "8fd270e7d383384e3036a0b26182f3fe92acdfc1aeb191ebba7632d884ba6e60",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 67 欄：The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "location": {
+          "line": 4,
+          "column": 67
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-lower-input-negative",
+      "version": 6,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "3b84b919883d034bbde0a9fda814adb4430e3282a60e0dc4cfd9135be1232710",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0. (RE10001)",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-input-negative",
+      "version": 5,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "9477f6c4f3b40f6d40c24ddf3e98dcf86ffbcdedb30e3a1a054862295c021a8e",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-input-negative",
+      "version": 5,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "57626b794f5bb2f46cdb0b4e10eca06d20c8cdf4e24b9c739a3fbcbf7a0ff787",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-scalar-input-negative",
+      "version": 6,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "301868869a06cd7b59380d887a6641d106f574ea8b0bb4c95ad941bb997ec8c3",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-scalar-folded-negative",
+      "version": 6,
+      "expected": {
+        "phase": "compile",
+        "message": "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "line": 4,
+        "column": 70,
+        "code": "CE10039"
+      },
+      "source_sha256": "9659017b46d9da765178990b5f50ddf9a87321e7addef37fbf991f03a7ab4b6e",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 70 欄：The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "location": {
+          "line": 4,
+          "column": 70
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-constant-negative",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "line": 5,
+        "column": 67
+      },
+      "source_sha256": "80f49c2e6f4068561290f707ac3e3d6125d21fe3258964d9b7413b2ba67e5149",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 5 行，第 67 欄：The `request.security_lower_tf()` function cannot have a negative `calc_bars_count` value. Use a positive value in the function call.",
+        "location": {
+          "line": 5,
+          "column": 67
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-default-scalar",
+      "version": 5,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "52ec09017493c108ed67d8e81390e082bb753250a55296d3eceaf6f6b553db13",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-default-lower",
+      "version": 6,
+      "expected": {
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0.",
+        "code": "RE10001"
+      },
+      "source_sha256": "31168f81ece930f0c47eec381ffbd309eb518022275e62e5682f95731597b2c3",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "Invalid value of the 'calc_bars_count' argument (-1) in the 'request.security' function. It must be > 0. (RE10001)",
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-positional",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "69835cc44717d25718e93868fae7c5258a5e0ba3d540162b38b0a5ad00ff6a72",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-scalar-positional",
+      "version": 6,
+      "expected": {
+        "phase": "compile",
+        "message": "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "line": 4,
+        "column": 119,
+        "code": "CE10039"
+      },
+      "source_sha256": "9d6398c61a1296d3486d8bd2886dc8bbed1fea7a8cf703245d48fc558740d815",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 119 欄：The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "location": {
+          "line": 4,
+          "column": 119
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-positional",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "213d7fa7383cd855e40f8e3ab1de4bc06a89b0a8b6145cc5cb2078c87023c5fb",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "6-lower-positional",
+      "version": 6,
+      "expected": {
+        "phase": "compile",
+        "message": "The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "line": 4,
+        "column": 80,
+        "code": "CE10039"
+      },
+      "source_sha256": "98df094a7d0c78c01a708036d1284ebffdf2f7c1fdd228f3c5663f07ebe6dc93",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 80 欄：The \"request.security_lower_tf()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)",
+        "location": {
+          "line": 4,
+          "column": 80
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-positional-positive",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "5b51cdedccde3089d06e03b8c737f8f2847f35df286e8de5d2eb60061498d0a8",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-positional-positive",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "d38809dcbe38760477dacef7df0b8a1400453cfbd2027e6d128f7edceed26de3",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-scalar-positional-extra",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "b3e346aeed16f38a222394f9c215809b499c111d35dc1fecdaa68776e6ea0fa7",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security()` function call. Passed 9 arguments but expected 8.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    },
+    {
+      "id": "5-lower-positional-omitted",
+      "version": 5,
+      "expected": {
+        "phase": "compile",
+        "message": "Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "line": 4,
+        "column": 6
+      },
+      "source_sha256": "65b385a9022551663dc321d5586b83d6f3889920f18a561f6f7e9f18291abf24",
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 4 行，第 6 欄：Too many arguments passed into the `request.security_lower_tf()` function call. Passed 8 arguments but expected 7.",
+        "location": {
+          "line": 4,
+          "column": 6
+        },
+        "reads": []
+      },
+      "matched": true
+    }
+  ],
+  "results": [
+    {
+      "id": "6-scalar-missing",
+      "version": 6,
+      "source_sha256": "fe04168387118e971be08d30e1220baa63ebb95c22680a78617c67cc80dd6c55",
+      "csv_sha256": "3568116896697bdf80bf0c519a1d50e5c7c5c3aaabb58689fb96ef3adf89a0b9",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        22.04
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,22.04,1795592342545",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,22.04,1795592342545"
+      ],
+      "status": "model",
+      "reads": [],
+      "matched": true
+    },
+    {
+      "id": "5-lower-missing",
+      "version": 5,
+      "source_sha256": "3106ace1fc13e853c6263a4e74e6145994b80526b51a5b6ba905947cde502809",
+      "csv_sha256": "81b2f1c42e3640d51d924aca1e22f7e653b9fdf706641549833bde88be2b76ad",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        5
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795592495008",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795592495008"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "6-lower-missing",
+      "version": 6,
+      "source_sha256": "d8a3740f6d5781488427d87266e74cb1dbebae8ac31fe95b1b63adbe1bc9fbdd",
+      "csv_sha256": "66a2b988be496391bac2e958993a2f0da29d3518e9502eabea087c82c1c31968",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        5
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,5,1795592498009",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,5,1795592498009"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "6-lower-one",
+      "version": 6,
+      "source_sha256": "1b95a045b2cc5bb49138c03996d860dd141fa99e4ddd672a599756e7e3620343",
+      "csv_sha256": "ea5bd4844fb4e1934911fc3c547b62dd7d6e588de192375bbd67b16bd8e80141",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        0
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,0,1795592501307",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,0,1795592501307"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "6-default-valid",
+      "version": 6,
+      "source_sha256": "10773be230c45274b87017da923e890700461e341f8ffc7efe04e78273da2b48",
+      "csv_sha256": "c786b6264467128dcc32b98d28457c5d787a4dc18606579694161734f4d57e19",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        22.04,
+        5
+      ],
+      "reference": "ADEFAULT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,22.04,5,1795592911673",
+      "output": [
+        "ADEFAULT|TWSE_DLY:00981A|1D|1795482000000,1795497900000,22.04,5,1795592911673"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "5-default-valid",
+      "version": 5,
+      "source_sha256": "05d9aea06e6c0e45c4dc31f0b6705d95294b246ad00c5ce522b422e8d1a98c4f",
+      "csv_sha256": "b3094aff931f3aac2bb9aba3a7db833c6a1a147615c6344aa93358330f40bff1",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        22.04,
+        5
+      ],
+      "reference": "ADEFAULT|TWSE_DLY:00981A|D|1795482000000,1795497900000,22.04,5,1795592913955",
+      "output": [
+        "ADEFAULT|TWSE_DLY:00981A|D|1795482000000,1795497900000,22.04,5,1795592913955"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "5-scalar-positional-omitted",
+      "version": 5,
+      "source_sha256": "3b2a20ef90e4d7a40b7793f23162d3e0bc5ec2b52283a971aeeb7676dc4c22e9",
+      "csv_sha256": "8b78b63c1a17e533582a4ed59c6c6d5ea4ebfadf0d32320493766be7a1aa5d68",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        22.04
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,22.04,1795593007909",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,22.04,1795593007909"
+      ],
+      "status": "model",
+      "reads": [],
+      "matched": true
+    },
+    {
+      "id": "5-lower-positional-five",
+      "version": 5,
+      "source_sha256": "d9a2c061d79bdbd0136ba27a22949543ce18e0f41e64df3479ec21eb8eccdcdc",
+      "csv_sha256": "d6ba0c23971a00cf70cedd90ebd528cb01b23deea523414394d3d718c61f19d6",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        5
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795593026911",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795593026911"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "id": "5-lower-positional-named",
+      "version": 5,
+      "source_sha256": "968b792bfd36b6ca5ab2a6aa7ea1dca3df7d5f8fdba4cf41e369b3a974a86e92",
+      "csv_sha256": "f4081aaad7f80983097ad7b88046c5d66653488c04432efd4f8a6727154dc4b1",
+      "time": 1795482000000,
+      "closeTime": 1795497900000,
+      "expected": [
+        5
+      ],
+      "reference": "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795593030841",
+      "output": [
+        "ACOUNT|TWSE_DLY:00981A|D|1795482000000,1795497900000,5,1795593030841"
+      ],
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "60"
+        ]
+      ],
+      "matched": true
+    }
+  ],
+  "summary": {
+    "diagnostics": 24,
+    "diagnosticsMatched": 24,
+    "values": 9,
+    "valuesMatched": 9
+  },
+  "baseline": {
+    "runtime_sha256": "a86f5aeebf94d6d4fbfb566c99fdb68fdb816e65cb5d7e28e2dc9c8fe3f0d326",
+    "summary": {
+      "diagnostics": 24,
+      "diagnosticsMatched": 8,
+      "values": 9,
+      "valuesMatched": 7
+    }
+  }
+}

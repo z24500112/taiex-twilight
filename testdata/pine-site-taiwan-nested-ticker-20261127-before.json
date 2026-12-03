@@ -1,0 +1,621 @@
+{
+  "fixture": "pine-tv-taiwan-nested-ticker-20261127.json",
+  "fixture_sha256": "68bae0b72e39fbc675712f73027fc6c6f1c5887b954378fb4892d0b927db1349",
+  "cutoff": "2026-11-26",
+  "history": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "recent": {
+    "file": "pine-site-taiwan-issuer-profiles-20261127.json",
+    "sha256": "de4abdbfc1692132e2075a5344d927fc8276ba830d2abe31f4e1ce17db01a82d"
+  },
+  "source_sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21",
+  "cases": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "csv_sha256": "3d9934710997466b0f93cf46cf3bc31bfce7b4647d66098bd17f3a6251a4ebe5",
+      "excluded": [
+        {
+          "time": 1795741200000,
+          "reason": "after cutoff"
+        }
+      ],
+      "site": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "native": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "symbol": "TPEX:6488",
+      "csv_sha256": "8b4a4eb0807b59c3451f4a3563daa75fe6138481832e0a5da294b20028c529cf",
+      "excluded": [
+        {
+          "time": 1795741200000,
+          "reason": "after cutoff"
+        }
+      ],
+      "site": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "native": {
+        "rows": 299,
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2330"
+          ]
+        ],
+        "checks": {
+          "Chart ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested ticker": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main ticker inside request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested main close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Nested local close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer open": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer high": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer low": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer start": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Peer end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart end": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Chart shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 4186,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "source_sha256": "2d63f7ce7e7f5190125a4be4626633829672b26bcdfe8fdba9f2fc15d111df9d",
+      "expected": "第 1 行，第 1 欄：Error: Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v1 Error at @L3:C5: 'syminfo.main_tickerid' is not available in Pine Script v1. It was added in a later version.",
+      "matched": false
+    },
+    {
+      "version": 2,
+      "source_sha256": "397c2bf9bd02d0fdf8b8229165350ce768b763aa631e7898e871f2f0e9bcdd5e",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v2 Error at @L3:C5: 'syminfo.main_tickerid' is not available in Pine Script v2. It was added in a later version.",
+      "matched": false
+    },
+    {
+      "version": 3,
+      "source_sha256": "c31f08bbcaacd734fd21146645a159e1386241624a212ccdd3e35a4d27f451b4",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `syminfo.main_tickerid`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v3 Error at @L3:C5: 'syminfo.main_tickerid' is not available in Pine Script v3. It was added in a later version.",
+      "matched": false
+    },
+    {
+      "version": 4,
+      "source_sha256": "1dcffade972740913264132909ac58c22a184a88686425bffa1d853dd2e36384",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier 'syminfo.main_tickerid'",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v4 Error at @L3:C5: 'syminfo.main_tickerid' is not available in Pine Script v4. It was added in a later version.",
+      "matched": false
+    },
+    {
+      "version": 5,
+      "source_sha256": "97a3c8988c9e2989b161360446edd3fea3b35245557c09e3bdcd2cbc71b2107b",
+      "expected": "第 3 行，第 6 欄：Undeclared identifier 'syminfo'",
+      "status": "model",
+      "prepared": true,
+      "message": null,
+      "matched": false
+    }
+  ],
+  "runtime_sha256": "be3d34db45175efa2605e81bb85b81acd94d1b0a4b04497217ed001e9120c28c",
+  "passed": false
+}

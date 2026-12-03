@@ -1,0 +1,10 @@
+//@version=6
+indicator("Pine Taiwan CBC iso 6 61 1M security default", overlay=true, calc_bars_count=61)
+num(float v) => str.tostring(v, "0.##########")
+[t, q, i, c, p, a, n] = request.security("TPEX:6488", "1M", [time, time_close, bar_index, close, close[1], ta.sma(close, 3), ta.cum(1)], lookahead=barmerge.lookahead_on)
+plot(close, "CBC main close", display=display.data_window)
+if barstate.isconfirmed or barstate.islast
+    main = str.tostring(time) + "," + str.tostring(time_close) + "," + num(open) + "," + num(high) + "," + num(low) + "," + num(close) + "," + num(volume) + "," + str.tostring(bar_index) + "," + str.tostring(last_bar_index) + "," + str.tostring(barstate.isconfirmed) + "," + str.tostring(barstate.isrealtime)
+    log.info("TWCZ|" + main + "|" + str.tostring(t) + "," + str.tostring(q) + "," + str.tostring(i) + "," + num(c) + "," + num(p) + "," + num(a) + "," + num(n))
+if barstate.islast
+    log.info("TWCBMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

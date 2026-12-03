@@ -1,0 +1,322 @@
+{
+  "method": "TradingView in-app browser Pine Editor and Download logs",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chart_type": "Candles",
+  "dividendAdjustment": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-23"
+  ],
+  "inputs": {},
+  "captures": [
+    {
+      "id": "v5-values",
+      "version": 5,
+      "source": "v5-values",
+      "file": "pine-tv-taiwan-format-types-20261126-v5-values.csv.gz",
+      "packed_sha256": "0166317d149a1e5f549b74f34e7346001d7b77ce8e1be64a0efcdb1cd3cf1012",
+      "csv_sha256": "32c733928972dcd50d0b3039c4c4633d2b97bffc503d9ee2cefa16df9814f378",
+      "exported_at": "2026-11-26T03:22:43.054Z",
+      "bars": 14,
+      "logs": 196,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "prices",
+        "booleans",
+        "strings",
+        "matrix",
+        "enum",
+        "utc",
+        "bare",
+        "missing",
+        "hex-string",
+        "bare-log",
+        "pattern",
+        "raw-array",
+        "after-error"
+      ]
+    },
+    {
+      "id": "v6-values",
+      "version": 6,
+      "source": "v6-values",
+      "file": "pine-tv-taiwan-format-types-20261126-v6-values.csv.gz",
+      "packed_sha256": "0166317d149a1e5f549b74f34e7346001d7b77ce8e1be64a0efcdb1cd3cf1012",
+      "csv_sha256": "32c733928972dcd50d0b3039c4c4633d2b97bffc503d9ee2cefa16df9814f378",
+      "exported_at": "2026-11-26T03:21:36.568Z",
+      "bars": 14,
+      "logs": 196,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "prices",
+        "booleans",
+        "strings",
+        "matrix",
+        "enum",
+        "utc",
+        "bare",
+        "missing",
+        "hex-string",
+        "bare-log",
+        "pattern",
+        "raw-array",
+        "after-error"
+      ]
+    }
+  ],
+  "sources": {
+    "v4-tostring-color": {
+      "file": "pine-tv-taiwan-format-types-20261126-v4-tostring-color.pine",
+      "version": 4,
+      "sha256": "4ea22182ea461dc2b99c771e369d644cfe7a23494c4897135dd3d52bc4ec62ed",
+      "editor_fingerprint": "ab83b485"
+    },
+    "v5-tostring-color": {
+      "file": "pine-tv-taiwan-format-types-20261126-v5-tostring-color.pine",
+      "version": 5,
+      "sha256": "d30adab936bebf4485c6724207dd1991b8d3c016d78e228e4f879d6cb799df96",
+      "editor_fingerprint": "8ade6530"
+    },
+    "v6-tostring-color": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-tostring-color.pine",
+      "version": 6,
+      "sha256": "9f8f8f11fc618e084d2af0414607efc68e53341880af6f1b9ab78f6ecccabb22",
+      "editor_fingerprint": "dff17914"
+    },
+    "v6-reserved-text": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-reserved-text.pine",
+      "version": 6,
+      "sha256": "ed6c6f82bbcf614d941df9b6de797d4f1f83b64127150b92a7f950f8294f8ffc",
+      "editor_fingerprint": "e7b31b20"
+    },
+    "v5-values": {
+      "file": "pine-tv-taiwan-format-types-20261126-v5-values.pine",
+      "version": 5,
+      "sha256": "a5dcf3b1c41f6283255223f8afa2be10b8a0d46e21940910c532138047041d2b",
+      "editor_fingerprint": "f3715b9e"
+    },
+    "v6-values": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-values.pine",
+      "version": 6,
+      "sha256": "4ea9fbe6783bb8ad7fca46554c9ae9d34476b784fb1eac1a3c042fb0b1858f89",
+      "editor_fingerprint": "ab2da834"
+    },
+    "v6-format-arity": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-format-arity.pine",
+      "version": 6,
+      "sha256": "7682a3040e5328543a5cde9c2dc50cdb9f905e77a723b95a64a3b1a9633bd8ef",
+      "editor_fingerprint": "b358877a"
+    },
+    "v6-rejected-types": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-rejected-types.pine",
+      "version": 6,
+      "sha256": "6f1e03b1281e3d435dfe7307527e390131afa042c6f6905c6a6c5571fc73c6a1",
+      "editor_fingerprint": "d3423e9"
+    },
+    "v6-rejected-logs": {
+      "file": "pine-tv-taiwan-format-types-20261126-v6-rejected-logs.pine",
+      "version": 6,
+      "sha256": "4055b92554d5ce7fed1da4ce124299b4046521dcc710e6fcbef4338450ee2771",
+      "editor_fingerprint": "d3b53176"
+    },
+    "v6-color-log-original": {
+      "file": "pine-tv-taiwan-color-calls-20261126-v6-log.pine",
+      "version": 6,
+      "sha256": "da011ae96c583d38c97c2f79b05990bc313fbad0905f6b84d642951931bdaf6b",
+      "editor_fingerprint": "3a2e7cfa"
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "v4-tostring-color",
+      "source": "v4-tostring-color",
+      "version": 4,
+      "phase": "compile",
+      "chart_code": null,
+      "editor_problems": 3,
+      "entries": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Cannot call 'tostring' with 'x'=input color. The argument should be of type: series[float];"
+        }
+      ]
+    },
+    {
+      "id": "v5-tostring-color",
+      "source": "v5-tostring-color",
+      "version": 5,
+      "phase": "compile",
+      "chart_code": "CE10271",
+      "editor_problems": 2,
+      "entries": [
+        {
+          "line": 4,
+          "column": 29,
+          "message": "Cannot call 'str.tostring' with argument 'value'='shade'. An argument of 'input color' type was used but a 'series float' is expected."
+        }
+      ]
+    },
+    {
+      "id": "v6-tostring-color",
+      "source": "v6-tostring-color",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10123",
+      "editor_problems": 2,
+      "entries": [
+        {
+          "line": 4,
+          "column": 29,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"shade\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        }
+      ]
+    },
+    {
+      "id": "v6-reserved-text",
+      "source": "v6-reserved-text",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10150",
+      "editor_problems": 1,
+      "entries": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "\"text\" cannot be used as a variable or function name. (CE10150)"
+        }
+      ]
+    },
+    {
+      "id": "v6-format-arity",
+      "source": "v6-format-arity",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10118",
+      "editor_problems": 2,
+      "entries": [
+        {
+          "line": 26,
+          "column": 18,
+          "message": "Wrong number of args: 1 (CE10118)"
+        }
+      ]
+    },
+    {
+      "id": "v6-rejected-types",
+      "source": "v6-rejected-types",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10122",
+      "editor_problems": 3,
+      "entries": [
+        {
+          "line": 4,
+          "column": 31,
+          "message": "Cannot call \"str.format\" with argument \"arg_1\"=\"shade\". An argument of \"input color\" type was used but one from \"simple int/float/bool/string\" is expected (CE10122)"
+        },
+        {
+          "line": 5,
+          "column": 36,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"#e6cf1920\". An argument of \"literal color\" type was used but a \"simple float\" is expected. (CE10123)"
+        },
+        {
+          "line": 7,
+          "column": 26,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"palette\". An argument of \"array<color>\" type was used but a \"series float\" is expected. (CE10123)"
+        }
+      ]
+    },
+    {
+      "id": "v6-rejected-logs",
+      "source": "v6-rejected-logs",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10122",
+      "editor_problems": 3,
+      "entries": [
+        {
+          "line": 5,
+          "column": 46,
+          "message": "Cannot call \"log.warning\" with argument \"arg_2\"=\"shade\". An argument of \"input color\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 6,
+          "column": 23,
+          "message": "Cannot call \"log.error\" with argument \"arg_1\"=\"values\". An argument of \"matrix<float>\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 7,
+          "column": 10,
+          "message": "Cannot call \"log.info\" with argument \"message\"=\"shade\". An argument of \"input color\" type was used but a \"series string\" is expected. (CE10123)"
+        }
+      ]
+    },
+    {
+      "id": "v6-color-log-original",
+      "source": "v6-color-log-original",
+      "version": 6,
+      "phase": "compile",
+      "chart_code": "CE10123",
+      "editor_problems": 10,
+      "entries": [
+        {
+          "line": 38,
+          "column": 50,
+          "message": "Cannot call \"log.info\" with argument \"arg_1\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 38,
+          "column": 63,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"lower\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        },
+        {
+          "line": 38,
+          "column": 71,
+          "message": "Cannot call \"log.info\" with argument \"arg_2\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 38,
+          "column": 84,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"upper\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        },
+        {
+          "line": 38,
+          "column": 92,
+          "message": "Cannot call \"log.info\" with argument \"arg_3\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 38,
+          "column": 105,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"other\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        },
+        {
+          "line": 38,
+          "column": 113,
+          "message": "Cannot call \"log.info\" with argument \"arg_4\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 38,
+          "column": 126,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"opaque\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        },
+        {
+          "line": 38,
+          "column": 135,
+          "message": "Cannot call \"log.info\" with argument \"arg_5\"=\"call \"str.tostring\" (unknown)\". An argument of \"unknown\" type was used but one from \"series int/float/bool/string/array<int/float/bool/string>\" is expected (CE10122)"
+        },
+        {
+          "line": 38,
+          "column": 148,
+          "message": "Cannot call \"str.tostring\" with argument \"value\"=\"exact\". An argument of \"input color\" type was used but a \"series float\" is expected. (CE10123)"
+        }
+      ]
+    }
+  ]
+}

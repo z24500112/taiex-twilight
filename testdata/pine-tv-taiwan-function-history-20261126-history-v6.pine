@@ -1,0 +1,30 @@
+//@version=6
+indicator("Pine Taiwan Function History 6", precision=2)
+twPrior(src) => src[1]
+twNest(src) => twPrior(src)
+twExpression(src) => twPrior(src + 0.5)
+twInside(src, take) => take ? twPrior(src) : na
+twLocal(src, take) =>
+    current = src * 2.0
+    take ? current[1] : na
+delta = close - open
+twExternal() => delta[1]
+twChart() => close[1]
+twOffset(src, back) => src[back]
+twMean(src) => ta.sma(src, 2)
+active = time >= 1756429200000
+pick = active and dayofmonth % 3 != 0
+localPick = dayofmonth % 4 != 0
+back = 1 + dayofmonth % 3
+plot(pick ? twPrior(close) : na, "HXClose")
+plot(pick ? twPrior(delta) : na, "HXBound")
+plot(pick ? twPrior(close - open) : na, "HXExpr")
+plot(pick ? twNest(close - open) : na, "HXNested")
+plot(pick ? twExpression(close) : na, "HXNestedExpr")
+plot(twInside(delta, pick), "HXInnerGuard")
+plot(pick ? twLocal(delta, localPick) : na, "HXLocal")
+plot(pick ? twExternal() : na, "HXExternal")
+plot(pick ? twChart() : na, "HXChart")
+plot(pick ? twOffset(delta, back) : na, "HXDynamic")
+plot(pick ? twMean(close) : na, "HXMeanClose")
+plot(pick ? twMean(close - open) : na, "HXMeanExpr")

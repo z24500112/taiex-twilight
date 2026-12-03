@@ -1,0 +1,1759 @@
+{
+  "fixture": "pine-tv-taiwan-atr-windows-20261125.json",
+  "fixture_sha256": "6fcf594023bcd60415b6b1f8fa90442faef15b6e9542975d8902bce62d8fa05c",
+  "implementation_sha256": "ee09976163fe2e01cf9d33b10ed9c2538e00c1c5f3d9b9ffd075de91fe1a858b",
+  "windows": [
+    {
+      "id": "windows-2330-d",
+      "host": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "mintick": 5,
+      "frames": [
+        {
+          "timeframe": "1D",
+          "sourceBars": 2000,
+          "first": 1535936400000,
+          "last": 1795568400000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 200,
+              "nativeATR": 210,
+              "precedingATR": 200,
+              "lastRounded": 210,
+              "precedingRounded": 200,
+              "candidateTimes": [
+                1795482000000
+              ]
+            },
+            {
+              "length": 2,
+              "observed": 115,
+              "nativeATR": 179.0337911404,
+              "precedingATR": 148.0675822808,
+              "lastRounded": 180,
+              "precedingRounded": 150,
+              "candidateTimes": [
+                1777251600000,
+                1777856400000,
+                1784250000000
+              ]
+            },
+            {
+              "length": 3,
+              "observed": 110,
+              "nativeATR": 157.7165807347,
+              "precedingATR": 131.574871102,
+              "lastRounded": 160,
+              "precedingRounded": 130,
+              "candidateTimes": [
+                1793926800000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 105,
+              "nativeATR": 144.5634261716,
+              "precedingATR": 122.7512348954,
+              "lastRounded": 145,
+              "precedingRounded": 125,
+              "candidateTimes": [
+                1795136400000
+              ]
+            },
+            {
+              "length": 6,
+              "observed": 95,
+              "nativeATR": 128.2571396518,
+              "precedingATR": 111.9085675822,
+              "lastRounded": 130,
+              "precedingRounded": 110,
+              "candidateTimes": [
+                1785459600000,
+                1794877200000,
+                1795136400000,
+                1795395600000
+              ]
+            },
+            {
+              "length": 7,
+              "observed": 95,
+              "nativeATR": 122.3597943506,
+              "precedingATR": 107.753093409,
+              "lastRounded": 120,
+              "precedingRounded": 110,
+              "candidateTimes": [
+                1795136400000
+              ]
+            },
+            {
+              "length": 11,
+              "observed": 45,
+              "nativeATR": 105.249517959,
+              "precedingATR": 94.7744697549,
+              "lastRounded": 105,
+              "precedingRounded": 95,
+              "candidateTimes": [
+                1771894800000,
+                1771981200000,
+                1772413200000,
+                1772499600000,
+                1772586000000,
+                1774918800000,
+                1776819600000,
+                1787792400000,
+                1787878800000,
+                1788138000000,
+                1788224400000,
+                1788310800000,
+                1788397200000,
+                1788483600000,
+                1788742800000,
+                1788829200000,
+                1793754000000,
+                1793840400000
+              ]
+            },
+            {
+              "length": 13,
+              "observed": 45,
+              "nativeATR": 99.0838058129,
+              "precedingATR": 89.8407896306,
+              "lastRounded": 100,
+              "precedingRounded": 90,
+              "candidateTimes": [
+                1771981200000,
+                1772499600000,
+                1772586000000,
+                1772758800000,
+                1774918800000,
+                1776819600000,
+                1788397200000,
+                1788483600000,
+                1788742800000,
+                1788829200000,
+                1788915600000,
+                1789002000000,
+                1789088400000,
+                1793754000000,
+                1793840400000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 45,
+              "nativeATR": 96.4183529692,
+              "precedingATR": 87.6813031976,
+              "lastRounded": 95,
+              "precedingRounded": 90,
+              "candidateTimes": [
+                1771981200000,
+                1772586000000,
+                1772758800000,
+                1774918800000,
+                1776819600000,
+                1788397200000,
+                1788483600000,
+                1788742800000,
+                1788829200000,
+                1788915600000,
+                1789002000000,
+                1789088400000,
+                1789347600000,
+                1793754000000,
+                1793840400000
+              ]
+            },
+            {
+              "length": 15,
+              "observed": 45,
+              "nativeATR": 93.9896132494,
+              "precedingATR": 85.703157053,
+              "lastRounded": 95,
+              "precedingRounded": 85,
+              "candidateTimes": [
+                1772586000000,
+                1772672400000,
+                1772758800000,
+                1774918800000,
+                1776819600000,
+                1788483600000,
+                1788742800000,
+                1788829200000,
+                1788915600000,
+                1789002000000,
+                1789088400000,
+                1789347600000,
+                1793754000000,
+                1793840400000
+              ]
+            },
+            {
+              "length": 21,
+              "observed": 75,
+              "nativeATR": 83.1713462158,
+              "precedingATR": 76.8299135266,
+              "lastRounded": 85,
+              "precedingRounded": 75,
+              "candidateTimes": [
+                1785459600000,
+                1785891600000,
+                1795482000000
+              ]
+            },
+            {
+              "length": 28,
+              "observed": 70,
+              "nativeATR": 75.6890627757,
+              "precedingATR": 70.7145836192,
+              "lastRounded": 75,
+              "precedingRounded": 70,
+              "candidateTimes": [
+                1785459600000,
+                1785718800000,
+                1785805200000,
+                1785891600000,
+                1785978000000,
+                1786064400000,
+                1795482000000
+              ]
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "60",
+          "sourceBars": 2000,
+          "first": 1535950800000,
+          "last": 1795582800000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 85,
+              "nativeATR": 30,
+              "precedingATR": 0,
+              "lastRounded": 30,
+              "precedingRounded": 5,
+              "candidateTimes": []
+            },
+            {
+              "length": 2,
+              "observed": 90,
+              "nativeATR": 46.4648023734,
+              "precedingATR": 6.8736759495,
+              "lastRounded": 45,
+              "precedingRounded": 5,
+              "candidateTimes": []
+            },
+            {
+              "length": 3,
+              "observed": 75,
+              "nativeATR": 52.4342788098,
+              "precedingATR": 16.9228047121,
+              "lastRounded": 50,
+              "precedingRounded": 15,
+              "candidateTimes": []
+            },
+            {
+              "length": 4,
+              "observed": 70,
+              "nativeATR": 53.7914230992,
+              "precedingATR": 23.590194459,
+              "lastRounded": 55,
+              "precedingRounded": 25,
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 35,
+              "nativeATR": 53.4172229073,
+              "precedingATR": 30.8455441047,
+              "lastRounded": 55,
+              "precedingRounded": 30,
+              "candidateTimes": [
+                1785474000000,
+                1794286800000,
+                1794805200000,
+                1794891600000,
+                1794978000000
+              ]
+            },
+            {
+              "length": 7,
+              "observed": 65,
+              "nativeATR": 52.8860268947,
+              "precedingATR": 32.8800738194,
+              "lastRounded": 55,
+              "precedingRounded": 35,
+              "candidateTimes": []
+            },
+            {
+              "length": 11,
+              "observed": 55,
+              "nativeATR": 50.6439808921,
+              "precedingATR": 36.7458376665,
+              "lastRounded": 50,
+              "precedingRounded": 35,
+              "candidateTimes": []
+            },
+            {
+              "length": 13,
+              "observed": 55,
+              "nativeATR": 49.6358736894,
+              "precedingATR": 37.504832376,
+              "lastRounded": 50,
+              "precedingRounded": 40,
+              "candidateTimes": []
+            },
+            {
+              "length": 14,
+              "observed": 55,
+              "nativeATR": 49.1665157558,
+              "precedingATR": 37.7465564119,
+              "lastRounded": 50,
+              "precedingRounded": 40,
+              "candidateTimes": []
+            },
+            {
+              "length": 15,
+              "observed": 50,
+              "nativeATR": 48.718603397,
+              "precedingATR": 37.9233159074,
+              "lastRounded": 50,
+              "precedingRounded": 40,
+              "candidateTimes": [
+                1795582800000
+              ]
+            },
+            {
+              "length": 21,
+              "observed": 50,
+              "nativeATR": 46.3826087852,
+              "precedingATR": 38.1712277882,
+              "lastRounded": 45,
+              "precedingRounded": 40,
+              "candidateTimes": []
+            },
+            {
+              "length": 28,
+              "observed": 35,
+              "nativeATR": 44.131504835,
+              "precedingATR": 37.6097976385,
+              "lastRounded": 45,
+              "precedingRounded": 40,
+              "candidateTimes": [
+                1794200400000,
+                1794286800000,
+                1794373200000,
+                1794805200000,
+                1794891600000,
+                1794978000000,
+                1795064400000
+              ]
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "1W",
+          "sourceBars": 424,
+          "first": 1535331600000,
+          "last": 1794790800000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 380,
+              "nativeATR": 380,
+              "precedingATR": 260,
+              "lastRounded": 380,
+              "precedingRounded": 260,
+              "candidateTimes": [
+                1794790800000
+              ]
+            },
+            {
+              "length": 2,
+              "observed": 105,
+              "nativeATR": 307.8766768848,
+              "precedingATR": 235.7533537696,
+              "lastRounded": 310,
+              "precedingRounded": 235,
+              "candidateTimes": [
+                1743987600000,
+                1774832400000,
+                1780275600000
+              ]
+            },
+            {
+              "length": 3,
+              "observed": 95,
+              "nativeATR": 258.8765105846,
+              "precedingATR": 198.314765877,
+              "lastRounded": 260,
+              "precedingRounded": 200,
+              "candidateTimes": [
+                1770598800000,
+                1788138000000,
+                1788742800000,
+                1789347600000,
+                1791766800000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 95,
+              "nativeATR": 226.3971862563,
+              "precedingATR": 175.1962483417,
+              "lastRounded": 225,
+              "precedingRounded": 175,
+              "candidateTimes": [
+                1791766800000
+              ]
+            },
+            {
+              "length": 6,
+              "observed": 165,
+              "nativeATR": 189.8515830188,
+              "precedingATR": 151.8218996225,
+              "lastRounded": 190,
+              "precedingRounded": 150,
+              "candidateTimes": [
+                1785114000000
+              ]
+            },
+            {
+              "length": 7,
+              "observed": 160,
+              "nativeATR": 179.2468140426,
+              "precedingATR": 145.7879497164,
+              "lastRounded": 180,
+              "precedingRounded": 145,
+              "candidateTimes": [
+                1785114000000
+              ]
+            },
+            {
+              "length": 11,
+              "observed": 150,
+              "nativeATR": 156.6481652795,
+              "precedingATR": 134.3129818075,
+              "lastRounded": 155,
+              "precedingRounded": 135,
+              "candidateTimes": []
+            },
+            {
+              "length": 13,
+              "observed": 145,
+              "nativeATR": 150.3942787791,
+              "precedingATR": 131.2604686774,
+              "lastRounded": 150,
+              "precedingRounded": 130,
+              "candidateTimes": []
+            },
+            {
+              "length": 14,
+              "observed": 140,
+              "nativeATR": 147.8046139218,
+              "precedingATR": 129.9434303774,
+              "lastRounded": 150,
+              "precedingRounded": 130,
+              "candidateTimes": [
+                1785114000000
+              ]
+            },
+            {
+              "length": 15,
+              "observed": 140,
+              "nativeATR": 145.4582150965,
+              "precedingATR": 128.7052304606,
+              "lastRounded": 145,
+              "precedingRounded": 130,
+              "candidateTimes": []
+            },
+            {
+              "length": 21,
+              "observed": 125,
+              "nativeATR": 134.316802896,
+              "precedingATR": 122.0326430408,
+              "lastRounded": 135,
+              "precedingRounded": 120,
+              "candidateTimes": [
+                1785114000000,
+                1785718800000
+              ]
+            },
+            {
+              "length": 28,
+              "observed": 115,
+              "nativeATR": 124.5282690181,
+              "precedingATR": 115.0663530558,
+              "lastRounded": 125,
+              "precedingRounded": 115,
+              "candidateTimes": [
+                1785114000000,
+                1785718800000,
+                1794186000000
+              ]
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        }
+      ]
+    },
+    {
+      "id": "windows-00981a-d",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "mintick": 0.01,
+      "frames": [
+        {
+          "timeframe": "1D",
+          "sourceBars": 367,
+          "first": 1748307600000,
+          "last": 1795568400000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 2,
+              "nativeATR": 2.2,
+              "precedingATR": 2,
+              "lastRounded": 2.2,
+              "precedingRounded": 2,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1795482000000
+              ]
+            },
+            {
+              "length": 2,
+              "observed": 1.5,
+              "nativeATR": 2.0514945007,
+              "precedingATR": 1.9029890013,
+              "lastRounded": 2.05,
+              "precedingRounded": 1.9,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1793754000000,
+                1794358800000
+              ]
+            },
+            {
+              "length": 3,
+              "observed": 1.5,
+              "nativeATR": 1.9607528621,
+              "precedingATR": 1.8411292931,
+              "lastRounded": 1.96,
+              "precedingRounded": 1.84,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785805200000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 2,
+              "nativeATR": 1.9020531638,
+              "precedingATR": 1.8027375518,
+              "lastRounded": 1.9,
+              "precedingRounded": 1.8,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 1.5,
+              "nativeATR": 1.8208596826,
+              "precedingATR": 1.7450316192,
+              "lastRounded": 1.82,
+              "precedingRounded": 1.75,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 7,
+              "observed": 1.5,
+              "nativeATR": 1.7858829548,
+              "precedingATR": 1.7168634473,
+              "lastRounded": 1.79,
+              "precedingRounded": 1.72,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1793926800000
+              ]
+            },
+            {
+              "length": 11,
+              "observed": 0.8,
+              "nativeATR": 1.6566578134,
+              "precedingATR": 1.6023235948,
+              "lastRounded": 1.66,
+              "precedingRounded": 1.6,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1775782800000,
+                1789002000000,
+                1789347600000,
+                1789693200000,
+                1790125200000,
+                1792112400000
+              ]
+            },
+            {
+              "length": 13,
+              "observed": 0.8,
+              "nativeATR": 1.5992770286,
+              "precedingATR": 1.549216781,
+              "lastRounded": 1.6,
+              "precedingRounded": 1.55,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1775696400000,
+                1776646800000,
+                1776733200000,
+                1776819600000,
+                1792112400000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 0.7,
+              "nativeATR": 1.5728063834,
+              "precedingATR": 1.5245607205,
+              "lastRounded": 1.57,
+              "precedingRounded": 1.52,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1774400400000,
+                1774918800000
+              ]
+            },
+            {
+              "length": 15,
+              "observed": 1.5,
+              "nativeATR": 1.5478608081,
+              "precedingATR": 1.5012794372,
+              "lastRounded": 1.55,
+              "precedingRounded": 1.5,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1795482000000
+              ]
+            },
+            {
+              "length": 21,
+              "observed": 1.5,
+              "nativeATR": 1.4279534583,
+              "precedingATR": 1.3893511312,
+              "lastRounded": 1.43,
+              "precedingRounded": 1.39,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 28,
+              "observed": 1.5,
+              "nativeATR": 1.3367017139,
+              "precedingATR": 1.3047277033,
+              "lastRounded": 1.34,
+              "precedingRounded": 1.3,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "60",
+          "sourceBars": 367,
+          "first": 1748322000000,
+          "last": 1795582800000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 0.85,
+              "nativeATR": 0.26,
+              "precedingATR": 0,
+              "lastRounded": 0.26,
+              "precedingRounded": 0.01,
+              "candidateTimes": []
+            },
+            {
+              "length": 2,
+              "observed": 1,
+              "nativeATR": 0.4454027641,
+              "precedingATR": 0.09288845,
+              "lastRounded": 0.45,
+              "precedingRounded": 0.09,
+              "candidateTimes": []
+            },
+            {
+              "length": 3,
+              "observed": 0.8,
+              "nativeATR": 0.5142472708,
+              "precedingATR": 0.2219402123,
+              "lastRounded": 0.51,
+              "precedingRounded": 0.22,
+              "candidateTimes": []
+            },
+            {
+              "length": 4,
+              "observed": 0.7,
+              "nativeATR": 0.54116294,
+              "precedingATR": 0.3085220186,
+              "lastRounded": 0.54,
+              "precedingRounded": 0.31,
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 0.8,
+              "nativeATR": 0.5625901116,
+              "precedingATR": 0.4034370266,
+              "lastRounded": 0.56,
+              "precedingRounded": 0.4,
+              "candidateTimes": []
+            },
+            {
+              "length": 7,
+              "observed": 0.75,
+              "nativeATR": 0.5676295742,
+              "precedingATR": 0.4306957631,
+              "lastRounded": 0.57,
+              "precedingRounded": 0.43,
+              "candidateTimes": []
+            },
+            {
+              "length": 11,
+              "observed": 0.7,
+              "nativeATR": 0.576040475,
+              "precedingATR": 0.4879723454,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.49,
+              "candidateTimes": []
+            },
+            {
+              "length": 13,
+              "observed": 0.65,
+              "nativeATR": 0.577503971,
+              "precedingATR": 0.5026560968,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.5,
+              "candidateTimes": []
+            },
+            {
+              "length": 14,
+              "observed": 0.65,
+              "nativeATR": 0.5779666058,
+              "precedingATR": 0.5083274713,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.51,
+              "candidateTimes": []
+            },
+            {
+              "length": 15,
+              "observed": 0.65,
+              "nativeATR": 0.5783057066,
+              "precedingATR": 0.5131867599,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.51,
+              "candidateTimes": []
+            },
+            {
+              "length": 21,
+              "observed": 0.65,
+              "nativeATR": 0.5784880034,
+              "precedingATR": 0.5313926166,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.53,
+              "candidateTimes": []
+            },
+            {
+              "length": 28,
+              "observed": 0.6,
+              "nativeATR": 0.5752350068,
+              "precedingATR": 0.5390345964,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.54,
+              "candidateTimes": []
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "1W",
+          "sourceBars": 77,
+          "first": 1748221200000,
+          "last": 1794790800000,
+          "unavailable": 2,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 6,
+              "nativeATR": 6.15,
+              "precedingATR": 4.16,
+              "lastRounded": 6.15,
+              "precedingRounded": 4.16,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 2,
+              "observed": 4,
+              "nativeATR": 5.1638129635,
+              "precedingATR": 4.177625927,
+              "lastRounded": 5.16,
+              "precedingRounded": 4.18,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 3,
+              "observed": 2,
+              "nativeATR": 4.5142212398,
+              "precedingATR": 3.6963318597,
+              "lastRounded": 4.51,
+              "precedingRounded": 3.7,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1777856400000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 2,
+              "nativeATR": 4.0608330545,
+              "precedingATR": 3.3644440727,
+              "lastRounded": 4.06,
+              "precedingRounded": 3.36,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 3,
+              "nativeATR": 3.5349257156,
+              "precedingATR": 3.0119108588,
+              "lastRounded": 3.53,
+              "precedingRounded": 3.01,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 7,
+              "observed": 3,
+              "nativeATR": 3.376694384,
+              "precedingATR": 2.9144767814,
+              "lastRounded": 3.38,
+              "precedingRounded": 2.91,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 11,
+              "observed": 2.5,
+              "nativeATR": 3.0013743271,
+              "precedingATR": 2.6865117598,
+              "lastRounded": 3,
+              "precedingRounded": 2.69,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1784509200000
+              ]
+            },
+            {
+              "length": 13,
+              "observed": 2.5,
+              "nativeATR": 2.8761299059,
+              "precedingATR": 2.603307398,
+              "lastRounded": 2.88,
+              "precedingRounded": 2.6,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1787533200000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 2.5,
+              "nativeATR": 2.8202003255,
+              "precedingATR": 2.564061889,
+              "lastRounded": 2.82,
+              "precedingRounded": 2.56,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 15,
+              "observed": 2.5,
+              "nativeATR": 2.7674974352,
+              "precedingATR": 2.5258901091,
+              "lastRounded": 2.77,
+              "precedingRounded": 2.53,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 21,
+              "observed": 2,
+              "nativeATR": 2.4973610647,
+              "precedingATR": 2.314729118,
+              "lastRounded": 2.5,
+              "precedingRounded": 2.31,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1790643600000,
+                1792371600000
+              ]
+            },
+            {
+              "length": 28,
+              "observed": 2,
+              "nativeATR": 2.2518418289,
+              "precedingATR": 2.1074656003,
+              "lastRounded": 2.25,
+              "precedingRounded": 2.11,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        }
+      ]
+    },
+    {
+      "id": "windows-00981a-60",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "mintick": 0.01,
+      "frames": [
+        {
+          "timeframe": "1D",
+          "sourceBars": 367,
+          "first": 1748307600000,
+          "last": 1795568400000,
+          "unavailable": 4,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 2,
+              "nativeATR": 2.2,
+              "precedingATR": 2,
+              "lastRounded": 2.2,
+              "precedingRounded": 2,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1795482000000
+              ]
+            },
+            {
+              "length": 2,
+              "observed": 1.5,
+              "nativeATR": 2.0514945007,
+              "precedingATR": 1.9029890013,
+              "lastRounded": 2.05,
+              "precedingRounded": 1.9,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1793754000000,
+                1794358800000
+              ]
+            },
+            {
+              "length": 3,
+              "observed": 1.5,
+              "nativeATR": 1.9607528621,
+              "precedingATR": 1.8411292931,
+              "lastRounded": 1.96,
+              "precedingRounded": 1.84,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785805200000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 2,
+              "nativeATR": 1.9020531638,
+              "precedingATR": 1.8027375518,
+              "lastRounded": 1.9,
+              "precedingRounded": 1.8,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 1.5,
+              "nativeATR": 1.8208596826,
+              "precedingATR": 1.7450316192,
+              "lastRounded": 1.82,
+              "precedingRounded": 1.75,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 7,
+              "observed": 1.5,
+              "nativeATR": 1.7858829548,
+              "precedingATR": 1.7168634473,
+              "lastRounded": 1.79,
+              "precedingRounded": 1.72,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1793926800000
+              ]
+            },
+            {
+              "length": 11,
+              "observed": 0.8,
+              "nativeATR": 1.6566578134,
+              "precedingATR": 1.6023235948,
+              "lastRounded": 1.66,
+              "precedingRounded": 1.6,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1775782800000,
+                1789002000000,
+                1789347600000,
+                1789693200000,
+                1790125200000,
+                1792112400000
+              ]
+            },
+            {
+              "length": 13,
+              "observed": 0.8,
+              "nativeATR": 1.5992770286,
+              "precedingATR": 1.549216781,
+              "lastRounded": 1.6,
+              "precedingRounded": 1.55,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1775696400000,
+                1776646800000,
+                1776733200000,
+                1776819600000,
+                1792112400000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 0.7,
+              "nativeATR": 1.5728063834,
+              "precedingATR": 1.5245607205,
+              "lastRounded": 1.57,
+              "precedingRounded": 1.52,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1774400400000,
+                1774918800000
+              ]
+            },
+            {
+              "length": 15,
+              "observed": 1.5,
+              "nativeATR": 1.5478608081,
+              "precedingATR": 1.5012794372,
+              "lastRounded": 1.55,
+              "precedingRounded": 1.5,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1795482000000
+              ]
+            },
+            {
+              "length": 21,
+              "observed": 1.5,
+              "nativeATR": 1.4279534583,
+              "precedingATR": 1.3893511312,
+              "lastRounded": 1.43,
+              "precedingRounded": 1.39,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 28,
+              "observed": 1.5,
+              "nativeATR": 1.3367017139,
+              "precedingATR": 1.3047277033,
+              "lastRounded": 1.34,
+              "precedingRounded": 1.3,
+              "replay": {
+                "compared": 367,
+                "differences": 0
+              },
+              "candidateTimes": []
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "60",
+          "sourceBars": 1835,
+          "first": 1748307600000,
+          "last": 1795582800000,
+          "unavailable": 0,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 0.85,
+              "nativeATR": 0.26,
+              "precedingATR": 0.5,
+              "lastRounded": 0.26,
+              "precedingRounded": 0.5,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1793235600000
+              ]
+            },
+            {
+              "length": 2,
+              "observed": 1,
+              "nativeATR": 0.4454027641,
+              "precedingATR": 0.6308055281,
+              "lastRounded": 0.45,
+              "precedingRounded": 0.63,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1781226000000,
+                1785200400000,
+                1794790800000
+              ]
+            },
+            {
+              "length": 3,
+              "observed": 0.8,
+              "nativeATR": 0.5142472708,
+              "precedingATR": 0.6413709061,
+              "lastRounded": 0.51,
+              "precedingRounded": 0.64,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785200400000,
+                1785380400000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 0.7,
+              "nativeATR": 0.54116294,
+              "precedingATR": 0.63488392,
+              "lastRounded": 0.54,
+              "precedingRounded": 0.63,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1776992400000,
+                1785200400000
+              ]
+            },
+            {
+              "length": 6,
+              "observed": 0.8,
+              "nativeATR": 0.5625901116,
+              "precedingATR": 0.623108134,
+              "lastRounded": 0.56,
+              "precedingRounded": 0.62,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785376800000,
+                1793934000000
+              ]
+            },
+            {
+              "length": 7,
+              "observed": 0.75,
+              "nativeATR": 0.5676295742,
+              "precedingATR": 0.6189011699,
+              "lastRounded": 0.57,
+              "precedingRounded": 0.62,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785373200000,
+                1794189600000
+              ]
+            },
+            {
+              "length": 11,
+              "observed": 0.7,
+              "nativeATR": 0.576040475,
+              "precedingATR": 0.6076445225,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.61,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 13,
+              "observed": 0.65,
+              "nativeATR": 0.577503971,
+              "precedingATR": 0.6039626352,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.6,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785384000000,
+                1794193200000,
+                1794279600000,
+                1794790800000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 0.65,
+              "nativeATR": 0.5779666058,
+              "precedingATR": 0.6024255755,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.6,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1794193200000
+              ]
+            },
+            {
+              "length": 15,
+              "observed": 0.65,
+              "nativeATR": 0.5783057066,
+              "precedingATR": 0.6010418285,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.6,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785466800000,
+                1793937600000,
+                1794272400000
+              ]
+            },
+            {
+              "length": 21,
+              "observed": 0.65,
+              "nativeATR": 0.5784880034,
+              "precedingATR": 0.5944124035,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.59,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 28,
+              "observed": 0.6,
+              "nativeATR": 0.5752350068,
+              "precedingATR": 0.5869103774,
+              "lastRounded": 0.58,
+              "precedingRounded": 0.59,
+              "replay": {
+                "compared": 1835,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1785463200000,
+                1794790800000,
+                1795485600000
+              ]
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        },
+        {
+          "timeframe": "1W",
+          "sourceBars": 77,
+          "first": 1748221200000,
+          "last": 1794790800000,
+          "unavailable": 14,
+          "versionChanges": 0,
+          "lengths": [
+            {
+              "length": 1,
+              "observed": 6,
+              "nativeATR": 6.15,
+              "precedingATR": 4.16,
+              "lastRounded": 6.15,
+              "precedingRounded": 4.16,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 2,
+              "observed": 4,
+              "nativeATR": 5.1638129635,
+              "precedingATR": 4.177625927,
+              "lastRounded": 5.16,
+              "precedingRounded": 4.18,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 3,
+              "observed": 2,
+              "nativeATR": 4.5142212398,
+              "precedingATR": 3.6963318597,
+              "lastRounded": 4.51,
+              "precedingRounded": 3.7,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1777856400000
+              ]
+            },
+            {
+              "length": 4,
+              "observed": 2,
+              "nativeATR": 4.0608330545,
+              "precedingATR": 3.3644440727,
+              "lastRounded": 4.06,
+              "precedingRounded": 3.36,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 6,
+              "observed": 3,
+              "nativeATR": 3.5349257156,
+              "precedingATR": 3.0119108588,
+              "lastRounded": 3.53,
+              "precedingRounded": 3.01,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 7,
+              "observed": 3,
+              "nativeATR": 3.376694384,
+              "precedingATR": 2.9144767814,
+              "lastRounded": 3.38,
+              "precedingRounded": 2.91,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 11,
+              "observed": 2.5,
+              "nativeATR": 3.0013743271,
+              "precedingATR": 2.6865117598,
+              "lastRounded": 3,
+              "precedingRounded": 2.69,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1784509200000
+              ]
+            },
+            {
+              "length": 13,
+              "observed": 2.5,
+              "nativeATR": 2.8761299059,
+              "precedingATR": 2.603307398,
+              "lastRounded": 2.88,
+              "precedingRounded": 2.6,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1787533200000
+              ]
+            },
+            {
+              "length": 14,
+              "observed": 2.5,
+              "nativeATR": 2.8202003255,
+              "precedingATR": 2.564061889,
+              "lastRounded": 2.82,
+              "precedingRounded": 2.56,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 15,
+              "observed": 2.5,
+              "nativeATR": 2.7674974352,
+              "precedingATR": 2.5258901091,
+              "lastRounded": 2.77,
+              "precedingRounded": 2.53,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            },
+            {
+              "length": 21,
+              "observed": 2,
+              "nativeATR": 2.4973610647,
+              "precedingATR": 2.314729118,
+              "lastRounded": 2.5,
+              "precedingRounded": 2.31,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": [
+                1790643600000,
+                1792371600000
+              ]
+            },
+            {
+              "length": 28,
+              "observed": 2,
+              "nativeATR": 2.2518418289,
+              "precedingATR": 2.1074656003,
+              "lastRounded": 2.25,
+              "precedingRounded": 2.11,
+              "replay": {
+                "compared": 77,
+                "differences": 0
+              },
+              "candidateTimes": []
+            }
+          ],
+          "commonTickRoundedAnchors": []
+        }
+      ]
+    }
+  ],
+  "depth": [
+    {
+      "id": "depth-00981a-60",
+      "timeframe": "60",
+      "bars": 1100,
+      "widths": {
+        "regular": [
+          0.65
+        ],
+        "explicit": [
+          0.65
+        ],
+        "extended": [
+          0.55
+        ]
+      },
+      "regularVersusExplicit": {
+        "time": 0,
+        "closeTime": 0,
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 4,
+        "volume": 7,
+        "index": 0,
+        "atr": 0
+      },
+      "regularVersusExtended": {
+        "time": 220,
+        "closeTime": 220,
+        "open": 207,
+        "high": 197,
+        "low": 200,
+        "close": 200,
+        "volume": 227,
+        "index": 1100,
+        "atr": 1100
+      },
+      "depth": [
+        {
+          "count": 1,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 2,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 7,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 14,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 21,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 40,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 100,
+          "compared": 1100,
+          "differences": 0
+        },
+        {
+          "count": 400,
+          "compared": 1100,
+          "differences": 0
+        }
+      ]
+    },
+    {
+      "id": "depth-00981a-d",
+      "timeframe": "1D",
+      "bars": 367,
+      "widths": {
+        "regular": [
+          0.7
+        ],
+        "explicit": [
+          0.7
+        ],
+        "extended": [
+          0.7
+        ]
+      },
+      "regularVersusExplicit": {
+        "time": 0,
+        "closeTime": 0,
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "index": 0,
+        "atr": 0
+      },
+      "regularVersusExtended": {
+        "time": 367,
+        "closeTime": 367,
+        "open": 365,
+        "high": 362,
+        "low": 363,
+        "close": 362,
+        "volume": 367,
+        "index": 367,
+        "atr": 355
+      },
+      "depth": [
+        {
+          "count": 1,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 2,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 7,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 14,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 21,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 40,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 100,
+          "compared": 367,
+          "differences": 0
+        },
+        {
+          "count": 400,
+          "compared": 367,
+          "differences": 0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "distinctWidths": 72,
+    "hostWidthMatches": 36,
+    "lastWidthMatches": 2,
+    "precedingWidthMatches": 6,
+    "groupsWithCommonAnchor": 0,
+    "rawATRCompared": 27348,
+    "rawATRDifferences": 0,
+    "sharedDepthRows": 11736,
+    "sharedDepthDifferences": 0,
+    "status": "Renko ATR size selection pending"
+  }
+}

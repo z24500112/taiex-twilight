@@ -1,0 +1,970 @@
+{
+  "version": 6,
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chart": 2,
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "calcBarsCount": 16,
+  "script": "TW v6 table row metrics",
+  "source": {
+    "file": "pine-tv-taiwan-table-row-metrics-20261202.pine",
+    "sha256": "730db559778f885a8f61b9f7686add0c2d7f85510ce46fb2c5015432c03b0015"
+  },
+  "marketReference": {
+    "file": "pine-tv-taiwan-table-cells-20261202.json",
+    "sha256": "a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1"
+  },
+  "captures": [
+    {
+      "id": "2330-10-standard",
+      "downloaded": "2026-12-02T12:40:37.068Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "75dd3504ffc41990732b4b92f38c7997903928c48fc5124d9a795e26963beed5"
+    },
+    {
+      "id": "2330-10-extended",
+      "downloaded": "2026-12-02T12:42:48.101Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "sample": "Extended",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "3821d09e1e4c87f73338667f6937a47cdb8ca7baf08c1e41805fd4d13266e8ca"
+    },
+    {
+      "id": "2330-10-empty",
+      "downloaded": "2026-12-02T12:42:50.260Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "sample": "Empty lines",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "1f0dcd3f260b87336d7a5b57215bcce3aef81133870af92862c754a6a857b1d6"
+    },
+    {
+      "id": "2330-10-standard-repeat",
+      "downloaded": "2026-12-02T12:43:10.440Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "75dd3504ffc41990732b4b92f38c7997903928c48fc5124d9a795e26963beed5"
+    },
+    {
+      "id": "2330-1-standard",
+      "downloaded": "2026-12-02T12:43:24.755Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "226affd200caf774c8e137d12fadba186de63e74e2397023072a7fd8dc5ab2bd"
+    },
+    {
+      "id": "2330-5-standard",
+      "downloaded": "2026-12-02T12:43:26.079Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000,
+      "csv_sha256": "6dfd8e19acd9ddedc9423ae4a4a4fa4c4c1eac60c8b9134e8b79f56372981f6e"
+    },
+    {
+      "id": "2330-15-standard",
+      "downloaded": "2026-12-02T12:43:27.372Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000,
+      "csv_sha256": "1ccfe42703c2e6b2f35824b2f5d6b86e9a19a4bd17dd009e0feeba9700b90167"
+    },
+    {
+      "id": "2330-30-standard",
+      "downloaded": "2026-12-02T12:43:28.636Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000,
+      "csv_sha256": "51ed05bddd6c218c2d57e567dc3ff6baf8740698f552855ca4e98a050b5daef5"
+    },
+    {
+      "id": "2330-60-standard",
+      "downloaded": "2026-12-02T12:43:29.934Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000,
+      "csv_sha256": "a3a360a3b4e3aa27cfe796f9245b90300ba2499ab237d6213af047e3ef05f498"
+    },
+    {
+      "id": "2330-1D-standard",
+      "downloaded": "2026-12-02T12:43:31.370Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "csv_sha256": "6754d76d966508818b22b713761523b5f1641125a3273aaaee0cababafa2c27e"
+    },
+    {
+      "id": "2330-1W-standard",
+      "downloaded": "2026-12-02T12:43:32.665Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000,
+      "csv_sha256": "28a559b9e051d384d991feb0b8a11c82e561261b6a07ad0eaf445dd1ac98bd1b"
+    },
+    {
+      "id": "2330-1M-standard",
+      "downloaded": "2026-12-02T12:43:33.926Z",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000,
+      "csv_sha256": "30577d1b0584093ba060a27ba52dc931627bdb014d1e8eea192f7a5b5a2f96ad"
+    },
+    {
+      "id": "0050-1M-standard",
+      "downloaded": "2026-12-02T12:44:25.250Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1M",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000,
+      "csv_sha256": "fa5f011ad4bad2afbf32915a1ef7ad764c7bc15dff75d9f84a5d1ad910b586b1"
+    },
+    {
+      "id": "0050-1W-standard",
+      "downloaded": "2026-12-02T12:44:26.533Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1W",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000,
+      "csv_sha256": "82ac4014aece25e2e9c88dfaf6249802e60fc6b308cd0a8f547a07418a083663"
+    },
+    {
+      "id": "0050-1D-standard",
+      "downloaded": "2026-12-02T12:44:27.948Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "csv_sha256": "23ad401d6d3452e0b1c2382278f11e8e65cd2ce1b0d75e9ca9bf3627653d96a7"
+    },
+    {
+      "id": "0050-60-standard",
+      "downloaded": "2026-12-02T12:44:29.227Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "60",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000,
+      "csv_sha256": "88ca086c1f84a1f71b0143e132b638f929d16bb02b1b45fc2ee508489a690a59"
+    },
+    {
+      "id": "0050-30-standard",
+      "downloaded": "2026-12-02T12:44:30.515Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "30",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000,
+      "csv_sha256": "61d9a18eb72ae22e5ba7119d718d29fc0ec66856d9c3f159dd28607f6833bfb9"
+    },
+    {
+      "id": "0050-15-standard",
+      "downloaded": "2026-12-02T12:44:31.804Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "15",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000,
+      "csv_sha256": "a627ae10cb726e6808580d6cddce91c3f32d2700ddea0ac01aefb686ee3b1cfd"
+    },
+    {
+      "id": "0050-10-standard",
+      "downloaded": "2026-12-02T12:44:33.051Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "10",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "7f5a6e7ad08402131cc062f9233170d50b64ecf5aea554f38ce208ff139cb694"
+    },
+    {
+      "id": "0050-5-standard",
+      "downloaded": "2026-12-02T12:44:34.322Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "5",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000,
+      "csv_sha256": "5fde7066eaf3dbab0bd2c7a6fb76dd2bdd4715a2e9cb279b0225d42a70b9123d"
+    },
+    {
+      "id": "0050-1-standard",
+      "downloaded": "2026-12-02T12:44:35.601Z",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "1d2473655f474bde9980278848f489475cfcdd6a0a49ffb3182f7970b41c641e"
+    },
+    {
+      "id": "6488-1-standard",
+      "downloaded": "2026-12-02T12:44:50.627Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "668ea1eb2cc6f7863d842bd70bfd06211c6d7c3b3a363d63558f9b48bad74f48"
+    },
+    {
+      "id": "6488-1-extended",
+      "downloaded": "2026-12-02T12:44:52.740Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Extended",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "93678e87002e5921f8318d808868da13d84ef4978b9204276bb23712f95e8138"
+    },
+    {
+      "id": "6488-1-empty",
+      "downloaded": "2026-12-02T12:44:55.040Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Empty lines",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "c0a38755e2e9eb7fe669154bf754aa74413f5f01bef7303c7b0e9635321d46ec"
+    },
+    {
+      "id": "6488-1-standard-repeat",
+      "downloaded": "2026-12-02T12:44:57.377Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "668ea1eb2cc6f7863d842bd70bfd06211c6d7c3b3a363d63558f9b48bad74f48"
+    },
+    {
+      "id": "6488-5-standard",
+      "downloaded": "2026-12-02T12:44:58.962Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796184300000,
+      "last": 1796188800000,
+      "csv_sha256": "1301c8de5eb25678f4c10290197d483336586706498ef82bfbec403e4ea82b98"
+    },
+    {
+      "id": "6488-10-standard",
+      "downloaded": "2026-12-02T12:45:00.224Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796179800000,
+      "last": 1796188800000,
+      "csv_sha256": "fa19b7d3bbb88c6ec4d2a6132f1e2aef369622955aab769b8cfb969b260d6ae7"
+    },
+    {
+      "id": "6488-15-standard",
+      "downloaded": "2026-12-02T12:45:01.835Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796175000000,
+      "last": 1796188500000,
+      "csv_sha256": "c03d6bb8a8560000314196f1b5cdc641f0965ed8bcf0b85f03d988822b13a777"
+    },
+    {
+      "id": "6488-30-standard",
+      "downloaded": "2026-12-02T12:45:03.109Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796090400000,
+      "last": 1796187600000,
+      "csv_sha256": "099ecb226a118a2cb03701ef6eaf13977207a66e7ca5f51783e666d48a2ae248"
+    },
+    {
+      "id": "6488-60-standard",
+      "downloaded": "2026-12-02T12:45:04.362Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1795755600000,
+      "last": 1796187600000,
+      "csv_sha256": "f88f45adfe769ad3672eb115c35f582389aae9cdb986f0d47f6e8f3f0353db3d"
+    },
+    {
+      "id": "6488-1D-standard",
+      "downloaded": "2026-12-02T12:45:05.638Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1794358800000,
+      "last": 1796173200000,
+      "csv_sha256": "9827cc09322376593b47f969348219a2a9d71b76a81a73d77b0ddc9e9a1de70c"
+    },
+    {
+      "id": "6488-1W-standard",
+      "downloaded": "2026-12-02T12:45:06.897Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1786928400000,
+      "last": 1796000400000,
+      "csv_sha256": "c9b0527b7716af6f6b3a2d4b294648463d772c7e3857a69a26a10f3557e85321"
+    },
+    {
+      "id": "6488-1M-standard",
+      "downloaded": "2026-12-02T12:45:08.163Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1756688400000,
+      "last": 1796086800000,
+      "csv_sha256": "39312ad036e0132a4702b59bb4b4c195deb2ad3eb1b20315923dda576e4052b4"
+    },
+    {
+      "id": "6488-1-standard-calibrated",
+      "downloaded": "2026-12-02T12:49:22.827Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Standard",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "668ea1eb2cc6f7863d842bd70bfd06211c6d7c3b3a363d63558f9b48bad74f48"
+    },
+    {
+      "id": "6488-1-extended-calibrated",
+      "downloaded": "2026-12-02T12:50:04.439Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Extended",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "93678e87002e5921f8318d808868da13d84ef4978b9204276bb23712f95e8138"
+    },
+    {
+      "id": "6488-1-empty-calibrated",
+      "downloaded": "2026-12-02T12:50:15.988Z",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "sample": "Empty lines",
+      "rows": 16,
+      "first": 1796188140000,
+      "last": 1796189040000,
+      "csv_sha256": "c0a38755e2e9eb7fe669154bf754aa74413f5f01bef7303c7b0e9635321d46ec"
+    }
+  ],
+  "images": [
+    {
+      "id": "2330-10-standard-wide",
+      "source": "browser",
+      "capture": "2330-10-standard",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-10-standard-wide.png",
+      "sha256": "071330c0fa77319e700e6577eb45c81ab9d58a8130168c8802b07c576313b3c3"
+    },
+    {
+      "id": "2330-10-standard",
+      "source": "browser",
+      "capture": "2330-10-standard",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-10-standard.png",
+      "sha256": "3587653a8820e949db55b2e59986238820d6ea9393b7725ec2547bb139d82f83"
+    },
+    {
+      "id": "2330-10-extended",
+      "source": "browser",
+      "capture": "2330-10-extended",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-10-extended.png",
+      "sha256": "b7e76e4c3bdd1843efa06b5c87bb8a7d08f04a1d1c4d724cf87a0bbd072aced3"
+    },
+    {
+      "id": "2330-10-empty",
+      "source": "browser",
+      "capture": "2330-10-empty",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-10-empty.png",
+      "sha256": "af927ee3561a5621b7a786601c94ef2bfdc74816a971caff8966063c2586e3be"
+    },
+    {
+      "id": "2330-10-standard-default",
+      "source": "browser",
+      "capture": "2330-10-standard",
+      "viewport": [
+        623,
+        773
+      ],
+      "pixels": [
+        935,
+        1160
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-10-standard-default.png",
+      "sha256": "260739520738231d5fd34298e5fe780ff40a54a6233c05ff7e10d6665d87f32c"
+    },
+    {
+      "id": "2330-1-standard",
+      "source": "browser",
+      "capture": "2330-1-standard",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-2330-1-standard.png",
+      "sha256": "4099f0d5ba715f4eb0a92f8ba71a32cfa911ac1afe188b0f6d30ec5cb1825f4e"
+    },
+    {
+      "id": "0050-1-standard",
+      "source": "browser",
+      "capture": "0050-1-standard",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-0050-1-standard.png",
+      "sha256": "c0c7e669c3ec18eb537a2fe86fd087e6b2bd02ac2614ee17827f2cd8253e1083"
+    },
+    {
+      "id": "6488-1-standard",
+      "source": "browser",
+      "capture": "6488-1-standard",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-standard.png",
+      "sha256": "97ac544cbc3a5231fd69206515dc98f386b3f707de6c4acfa830a52b4cfea4bb"
+    },
+    {
+      "id": "6488-1-extended",
+      "source": "browser",
+      "capture": "6488-1-extended",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-extended.png",
+      "sha256": "f037b24a0821e66b2d8f8792c109cdf32d79228da6effcd9c1e1b794cde6360d"
+    },
+    {
+      "id": "6488-1-extended-default",
+      "source": "browser",
+      "capture": "6488-1-extended",
+      "viewport": [
+        623,
+        773
+      ],
+      "pixels": [
+        935,
+        1160
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-extended-default.png",
+      "sha256": "f95750847695c9e332ed638122ce633e02935fc7a2de4e4b90f29c79f3622fbd"
+    },
+    {
+      "id": "6488-1-empty",
+      "source": "browser",
+      "capture": "6488-1-empty",
+      "viewport": [
+        1440,
+        850
+      ],
+      "pixels": [
+        1440,
+        850
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-empty.png",
+      "sha256": "1ef4087bf2aeaf1556b4b9d583312648a63a56929f9cfd02e4f6693b99dfcb88"
+    },
+    {
+      "id": "6488-1-empty-default",
+      "source": "browser",
+      "capture": "6488-1-empty",
+      "viewport": [
+        623,
+        773
+      ],
+      "pixels": [
+        935,
+        1160
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-empty-default.png",
+      "sha256": "59e2810ba636f6cc6b39b437ff8a99c90128dd260975ca67cee75793944b4481"
+    },
+    {
+      "id": "6488-1-standard-default",
+      "source": "browser",
+      "capture": "6488-1-standard",
+      "viewport": [
+        623,
+        773
+      ],
+      "pixels": [
+        935,
+        1160
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-standard-default.png",
+      "sha256": "3b10a8e04ef15823e881221311f0565f263d2e379423d0e3ce672777abedb019"
+    },
+    {
+      "id": "6488-1-standard-chart",
+      "source": "chart",
+      "capture": "6488-1-standard-calibrated",
+      "viewport": [
+        1280,
+        900
+      ],
+      "pixels": [
+        1305,
+        1254
+      ],
+      "pane": [
+        822,
+        499
+      ],
+      "canvas": [
+        1233,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-standard-chart.png",
+      "sha256": "1cefc24d6b88cbe59b029a056f11fadcc6a5b27c2c61182c68709ec8e2db4b11"
+    },
+    {
+      "id": "6488-1-standard-chart-compact",
+      "source": "chart",
+      "capture": "6488-1-standard-calibrated",
+      "viewport": [
+        1050,
+        900
+      ],
+      "pixels": [
+        960,
+        1254
+      ],
+      "pane": [
+        592,
+        499
+      ],
+      "canvas": [
+        888,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-standard-chart-compact.png",
+      "sha256": "403fcc5f4a591d1cdb54792c28039d58de623e4e64b41e745a50bea84ccfd962"
+    },
+    {
+      "id": "6488-1-extended-chart-compact",
+      "source": "chart",
+      "capture": "6488-1-extended-calibrated",
+      "viewport": [
+        1050,
+        900
+      ],
+      "pixels": [
+        960,
+        1254
+      ],
+      "pane": [
+        592,
+        499
+      ],
+      "canvas": [
+        888,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-extended-chart-compact.png",
+      "sha256": "930ace6687c2cb2680645aa3926a6f0264a2a7102fd3eeb7f72348c3f108d570"
+    },
+    {
+      "id": "6488-1-extended-chart",
+      "source": "chart",
+      "capture": "6488-1-extended-calibrated",
+      "viewport": [
+        1280,
+        900
+      ],
+      "pixels": [
+        1305,
+        1254
+      ],
+      "pane": [
+        822,
+        499
+      ],
+      "canvas": [
+        1233,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-extended-chart.png",
+      "sha256": "5fa234170a7880f77c67c5517a28a197dbe06f71a58628480b66b3ac02c9fbf2"
+    },
+    {
+      "id": "6488-1-empty-chart-compact",
+      "source": "chart",
+      "capture": "6488-1-empty-calibrated",
+      "viewport": [
+        1050,
+        900
+      ],
+      "pixels": [
+        960,
+        1254
+      ],
+      "pane": [
+        592,
+        499
+      ],
+      "canvas": [
+        888,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-empty-chart-compact.png",
+      "sha256": "8b16613819e87f47c0862826f7be947812dea0ebda853a409782b0c8bc983b5e"
+    },
+    {
+      "id": "6488-1-empty-chart",
+      "source": "chart",
+      "capture": "6488-1-empty-calibrated",
+      "viewport": [
+        1280,
+        900
+      ],
+      "pixels": [
+        1305,
+        1254
+      ],
+      "pane": [
+        822,
+        499
+      ],
+      "canvas": [
+        1233,
+        749
+      ],
+      "file": "pine-tv-taiwan-table-row-metrics-20261202-6488-1-empty-chart.png",
+      "sha256": "103750e510436cae54bf9462573e7cfdb471f5954d1a6df1ed61712d3d7b1a75"
+    }
+  ],
+  "borders": {
+    "script": "TW v6 table borders and auto height",
+    "source": {
+      "file": "pine-tv-taiwan-table-borders-20261202.pine",
+      "sha256": "7992363ff5b39c23665af8e3e2a5b737fc61177ecb05d68804a6ea3f6da067ba"
+    },
+    "log": {
+      "file": "pine-tv-taiwan-table-borders-20261202-logs.csv.gz",
+      "sha256": "c7327fb13a894450bacadfbc4dc2c68dc00a39af2eadef740fbab867bf7ae3c7"
+    },
+    "csv_sha256": "4fb8681156f2475a516f282615f192241744743a8a49f1c9c7a117a12f3ce6a9",
+    "symbol": "TPEX:6488",
+    "timeframe": "1",
+    "rows": 16,
+    "first": 1796188140000,
+    "last": 1796189040000,
+    "downloaded": "2026-12-02T12:59:02.306Z",
+    "images": [
+      {
+        "id": "6488-1-chart",
+        "file": "pine-tv-taiwan-table-borders-20261202-6488-1-chart.png",
+        "sha256": "4e186a4af3c3b5fe2d839c130db858ea392207097b66cd106230f1f23fe0b32e",
+        "maximized": false,
+        "viewport": [
+          1280,
+          900
+        ],
+        "pixels": [
+          1272,
+          1252
+        ],
+        "canvases": [
+          {
+            "height": 374,
+            "pixelHeight": 561,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 374,
+            "pixelHeight": 561,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 417
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 417
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 605
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 605
+          }
+        ]
+      },
+      {
+        "id": "6488-1-chart-compact",
+        "file": "pine-tv-taiwan-table-borders-20261202-6488-1-chart-compact.png",
+        "sha256": "51b4da77941a7b4eb453ccd27e7d45ed56b3e134978f88b1c51e379164ea5ec4",
+        "maximized": false,
+        "viewport": [
+          1050,
+          900
+        ],
+        "pixels": [
+          927,
+          1252
+        ],
+        "canvases": [
+          {
+            "height": 374,
+            "pixelHeight": 561,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 374,
+            "pixelHeight": 561,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 417
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 417
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 605
+          },
+          {
+            "height": 187,
+            "pixelHeight": 280,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 605
+          }
+        ]
+      },
+      {
+        "id": "6488-1-full-compact",
+        "file": "pine-tv-taiwan-table-borders-20261202-6488-1-full-compact.png",
+        "sha256": "98eec8cbb78800d1e438417fb69092d5cc1ae24ea6a0b299d6969aa50eaf6979",
+        "maximized": true,
+        "viewport": [
+          1050,
+          900
+        ],
+        "pixels": [
+          927,
+          1253
+        ],
+        "canvases": [
+          {
+            "height": 749,
+            "pixelHeight": 1124,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 749,
+            "pixelHeight": 1124,
+            "pixelWidth": 789,
+            "width": 526,
+            "x": 56,
+            "y": 42
+          }
+        ]
+      },
+      {
+        "id": "6488-1-full",
+        "file": "pine-tv-taiwan-table-borders-20261202-6488-1-full.png",
+        "sha256": "580f34cef7043ac226a0aaf85b6ec4fd31fb7f171553d8b0cef3aa525f90920e",
+        "maximized": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "pixels": [
+          1272,
+          1253
+        ],
+        "canvases": [
+          {
+            "height": 749,
+            "pixelHeight": 1124,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 42
+          },
+          {
+            "height": 749,
+            "pixelHeight": 1124,
+            "pixelWidth": 1134,
+            "width": 756,
+            "x": 56,
+            "y": 42
+          }
+        ]
+      }
+    ]
+  },
+  "logs": {
+    "file": "pine-tv-taiwan-table-row-metrics-20261202-logs.json.gz",
+    "sha256": "c4d795c3123494812668115ed053315b167fc8a363870db85b68c995cd8087fc"
+  }
+}

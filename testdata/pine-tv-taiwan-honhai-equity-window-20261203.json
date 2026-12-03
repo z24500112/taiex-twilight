@@ -1,0 +1,154 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "through": "2026-12-02",
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustment": "none",
+  "timezone": "Asia/Taipei",
+  "period": "FH",
+  "ticker": "TWSE:2317",
+  "fields": [
+    "TOTAL_EQUITY",
+    "SHRHLDRS_EQUITY",
+    "COMMON_EQUITY_TOTAL",
+    "MINORITY_INTEREST",
+    "COMMON_STOCK_PAR",
+    "ADDITIONAL_PAID_IN_CAPITAL",
+    "PAID_IN_CAPITAL",
+    "RETAINED_EARNINGS",
+    "OTHER_COMMON_EQUITY",
+    "TREASURY_STOCK_COMMON",
+    "PREFERRED_STOCK_CARRYING_VALUE",
+    "LONG_TERM_DEBT",
+    "OTHER_LIABILITIES_TOTAL",
+    "DEFERRED_TAX_LIABILITIES",
+    "TOTAL_NON_CURRENT_LIABILITIES",
+    "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE",
+    "TOTAL_LIABILITIES",
+    "TOTAL_ASSETS",
+    "EQUITY_TO_ASSET"
+  ],
+  "gaps": [
+    "off",
+    "on"
+  ],
+  "calcBarsCount": 24,
+  "editorFNV": "03eefb21",
+  "source": {
+    "file": "pine-tv-taiwan-honhai-equity-window-20261203.pine",
+    "sha256": "f3c734dbe40ec9327428d7959de820c3fb6168f2b0c48f962e84f1c0640ee484"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-honhai-equity-window-20261203-logs.json.gz",
+    "sha256": "9800a3d38b07616157b6bfa92ba0440b1d281fa4261fd1ddc1b6928fbd6f7fde"
+  },
+  "captures": [
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH equity window.csv",
+      "downloaded": "2026-12-02T17:15:25.688Z",
+      "csv_sha256": "6a9aa0d1c91ee54dbabc8ee1dc6f50713e36831e82a9c0a6c05193a57f354fc0",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000
+    },
+    {
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH equity window (1).csv",
+      "downloaded": "2026-12-02T17:15:54.951Z",
+      "csv_sha256": "1ce8a878c9ef8b43817d6c5c799d2526a43713961d84d6d7445a942e3ea7c8ed",
+      "rows": 24,
+      "first": 1782090000000,
+      "last": 1796000400000
+    },
+    {
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH equity window (2).csv",
+      "downloaded": "2026-12-02T17:15:57.007Z",
+      "csv_sha256": "916c61daa82e891df69297a0f6b80a1fba4810aa4f224b8b5cd4b0224a980167",
+      "rows": 24,
+      "first": 1735779600000,
+      "last": 1796086800000
+    },
+    {
+      "timeframe": "1",
+      "file": "pine-logs-TW v6 FH equity window (3).csv",
+      "downloaded": "2026-12-02T17:16:00.493Z",
+      "csv_sha256": "88f730a6a2f664b048c099d747889b698d77b88058639b8b9ead0ff9945c01c4",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000
+    },
+    {
+      "timeframe": "5",
+      "file": "pine-logs-TW v6 FH equity window (4).csv",
+      "downloaded": "2026-12-02T17:16:07.322Z",
+      "csv_sha256": "220a31d81c42d85936d084da295b5257a4a432ea91693518f4329829f136d572",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000
+    },
+    {
+      "timeframe": "10",
+      "file": "pine-logs-TW v6 FH equity window (5).csv",
+      "downloaded": "2026-12-02T17:16:10.688Z",
+      "csv_sha256": "3611e10438359c39cd282e850120a6ae1a372cf173a358d2f5326fb0c4cfc481",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000
+    },
+    {
+      "timeframe": "15",
+      "file": "pine-logs-TW v6 FH equity window (6).csv",
+      "downloaded": "2026-12-02T17:16:12.672Z",
+      "csv_sha256": "3083f6d80193b4b2d21e856f12b8608ad96e3eba1d67722056fa23419883b8b1",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000
+    },
+    {
+      "timeframe": "30",
+      "file": "pine-logs-TW v6 FH equity window (7).csv",
+      "downloaded": "2026-12-02T17:16:15.873Z",
+      "csv_sha256": "7bad8014e2f004284264575cf48abc28af40026b84a42d0e109a31e8b206b854",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000
+    },
+    {
+      "timeframe": "60",
+      "file": "pine-logs-TW v6 FH equity window (8).csv",
+      "downloaded": "2026-12-02T17:16:19.315Z",
+      "csv_sha256": "6a894f0e98db79acebb51ee55a2127e30d9dd7f00250cb5df9e4d18e3c484c8a",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000
+    },
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH equity window (9).csv",
+      "downloaded": "2026-12-02T17:16:21.296Z",
+      "csv_sha256": "6a9aa0d1c91ee54dbabc8ee1dc6f50713e36831e82a9c0a6c05193a57f354fc0",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "identicalTo": 0
+    }
+  ],
+  "history": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.json",
+    "sha256": "f75c70c194464e2ccd894c8ecbc43ffe90b55969c7efb3eb60a25aa8efc2d3a9"
+  },
+  "historyRepeat": {
+    "timeframe": "1D",
+    "file": "pine-logs-TW v6 FH equity accounts (4).csv",
+    "downloaded": "2026-12-02T17:14:26.176Z",
+    "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+    "events": 6,
+    "first": 1120093200000,
+    "last": 1199062800000,
+    "identicalTo": 0
+  }
+}

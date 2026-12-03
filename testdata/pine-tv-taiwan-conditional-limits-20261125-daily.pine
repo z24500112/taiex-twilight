@@ -1,0 +1,9 @@
+//@version=5
+indicator("Taiwan daily inputs for Pine limits")
+n(x) => str.tostring(x, "#.################")
+stop = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+if time < stop
+    log.info("TWDAY~" + n(bar_index) + "~" + n(time) + "~" + n(time_close) + "~" + n(open) + "~" + n(high) + "~" + n(low) + "~" + n(close) + "~" + n(volume) + "~" + (barstate.isconfirmed ? "confirmed" : "forming"))
+if barstate.islast
+    log.info("TWDAYMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session)
+plot(close, "Reference close", display=display.none)

@@ -1,0 +1,540 @@
+{
+  "source": "TradingView in-app browser, Pine Editor, chart CSV and native diagnostics",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "first": 1793667600000,
+  "last": 1795482000000,
+  "exactSource": true,
+  "nativeInputs": {
+    "cross": {
+      "file": "pine-tv-taiwan-self-actions-20261124-3321-1D-v6-history.csv.gz",
+      "packed_sha256": "00317e5f8f6b34d22a838cb7fcdec47b18c2e5a67a8ca25f2759e4a9966c22b4"
+    }
+  },
+  "captured_through": "2026-11-25T02:25:42.961Z",
+  "sources": {
+    "v6-auto-inline-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-inline-38.pine",
+      "title": "Pine TW Nested v6-auto-inline-38",
+      "sha256": "ad47bf19db9e86b61ec2268cd568a617a5e159b873461708ee996ddaeee4fa39",
+      "editor_fingerprint": "5ad7b30a"
+    },
+    "v6-auto-inline-39": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-inline-39.pine",
+      "title": "Pine TW Nested v6-auto-inline-39",
+      "sha256": "09b711d52b9525f57620ca204464aacd5d7037460be31cf39220b741f5808555",
+      "editor_fingerprint": "436c8f9a"
+    },
+    "v6-auto-both-36": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-both-36.pine",
+      "title": "Pine TW Nested v6-auto-both-36",
+      "sha256": "6c2c98fb79973e5def164e8ce18d3604d8aa59f6345b7db9bc07aaf91f00721d",
+      "editor_fingerprint": "260bb340"
+    },
+    "v6-auto-both-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-both-37.pine",
+      "title": "Pine TW Nested v6-auto-both-37",
+      "sha256": "04a18e69b1b67f5ed43d12fd50e399f60bd4ba1bbf9f77ae924e09c1566cf1e1",
+      "editor_fingerprint": "9ca7c53c"
+    },
+    "v6-auto-explicit-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-explicit-37.pine",
+      "title": "Pine TW Nested v6-auto-explicit-37",
+      "sha256": "cdacec216ea806cb6f2fb9cdc6120937c4b7fec5a3803dbfd79e475b597aa777",
+      "editor_fingerprint": "1c28b941"
+    },
+    "v6-auto-onmain-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-onmain-37.pine",
+      "title": "Pine TW Nested v6-auto-onmain-37",
+      "sha256": "4615f4d43b86c469bfcf89020ea8151f1d8cd0774992db9c2d098b489e83c868",
+      "editor_fingerprint": "1411aad1"
+    },
+    "v6-auto-mainalias-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainalias-38.pine",
+      "title": "Pine TW Nested v6-auto-mainalias-38",
+      "sha256": "8c985f33863be2cf3d7cb59caaea65e2185ca83b051d6ec6cb85926b23c3b595",
+      "editor_fingerprint": "148f7217"
+    },
+    "v6-auto-samefriend-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-samefriend-37.pine",
+      "title": "Pine TW Nested v6-auto-samefriend-37",
+      "sha256": "43c1ca12555d6012bdb78bb34c2e8fb9d8c3c706b7d034c9208b15d897ef587f",
+      "editor_fingerprint": "5f9f6c47"
+    },
+    "v6-auto-mainempty-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainempty-38.pine",
+      "title": "Pine TW Nested v6-auto-mainempty-38",
+      "sha256": "a3bf46aaa7f9ace279453d2cbd1da4fa2805e0c5f5089d80420f9bd4095801f2",
+      "editor_fingerprint": "166f0bee"
+    },
+    "v6-auto-mainexplicit-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainexplicit-38.pine",
+      "title": "Pine TW Nested v6-auto-mainexplicit-38",
+      "sha256": "02da26e5474e9360588ee42415be2d87b73b68aefcd7bf37e3afa546fd401511",
+      "editor_fingerprint": "f2c5648b"
+    },
+    "v6-auto-twoaliases-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-twoaliases-37.pine",
+      "title": "Pine TW Nested v6-auto-twoaliases-37",
+      "sha256": "e3721e22fe46a4b46a0f7299a1be5f43a3dd4baa6b0d7a2cb338ddea825b5079",
+      "editor_fingerprint": "40106bb1"
+    },
+    "v6-auto-bound-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-bound-38.pine",
+      "title": "Pine TW Nested v6-auto-bound-38",
+      "sha256": "41c105ac7f25780c5ae8d59c7b37f2829d8d88b8a52813293594a880332de55e",
+      "editor_fingerprint": "e0533f08"
+    },
+    "v6-auto-boundplot-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-boundplot-37.pine",
+      "title": "Pine TW Nested v6-auto-boundplot-37",
+      "sha256": "26bc7a2b7cdb0cbc76e613c62fd377b0e53bef3530d2d71525c32348197e6bfd",
+      "editor_fingerprint": "44233a4d"
+    },
+    "v6-auto-boundplot-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-boundplot-38.pine",
+      "title": "Pine TW Nested v6-auto-boundplot-38",
+      "sha256": "753d6ea442560260a3b4eb0e93069646ab717eee4edf17f0f3d9e28e8a6f9954",
+      "editor_fingerprint": "f1e9283e"
+    },
+    "v6-static-inline-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-inline-38.pine",
+      "title": "Pine TW Nested v6-static-inline-38",
+      "sha256": "1158254354a573a459977ba0e6e9d31414a9f51a36d60d7ab0bd2b546e442f60",
+      "editor_fingerprint": "f93ce371"
+    },
+    "v6-static-both-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-both-37.pine",
+      "title": "Pine TW Nested v6-static-both-37",
+      "sha256": "a34c605b5016f25835730cd08edf825a6b933e0650cb6086c41699b3ef5c6057",
+      "editor_fingerprint": "6aab5eb5"
+    },
+    "v6-static-both-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-both-38.pine",
+      "title": "Pine TW Nested v6-static-both-38",
+      "sha256": "57d8eadf0ffe876ddb130847ce5516b7d287655ca9e05e5fc6aaaa033dbf4556",
+      "editor_fingerprint": "8766aae0"
+    },
+    "v5-auto-both-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-auto-both-38.pine",
+      "title": "Pine TW Nested v5-auto-both-38",
+      "sha256": "bc052d87570401bb2600b545cadfe94a303de24173f3c4713af8365d245cf8c9",
+      "editor_fingerprint": "5298db3b"
+    },
+    "v5-dynamic-both-36": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-dynamic-both-36.pine",
+      "title": "Pine TW Nested v5-dynamic-both-36",
+      "sha256": "85e6946bd23ed2777fa46106c76d5be8cbd645143762f4c0b4564218f55bcc06",
+      "editor_fingerprint": "933c0af9"
+    },
+    "v5-dynamic-both-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-dynamic-both-37.pine",
+      "title": "Pine TW Nested v5-dynamic-both-37",
+      "sha256": "3c66892a83fb9fd5499b6038143b3c4c4db6fe869cdd15de17fda0aa79e716cf",
+      "editor_fingerprint": "b97eab47"
+    },
+    "v5-auto-both-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-auto-both-37.pine",
+      "title": "Pine TW Nested v5-auto-both-37",
+      "sha256": "484661c214fe5bf79850338a23fd8d8312b3871e13841847c6c8ff08d6fef920",
+      "editor_fingerprint": "237b11ee"
+    },
+    "v6-static-boundplot-38": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-boundplot-38.pine",
+      "title": "Pine TW Nested v6-static-boundplot-38",
+      "sha256": "828d7154a73797bded846774346e4ce2bb2e10cb81d9cb6019cf1afc1082d783",
+      "editor_fingerprint": "e36b067b"
+    },
+    "v6-auto-mainempty-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainempty-37.pine",
+      "title": "Pine TW Nested v6-auto-mainempty-37",
+      "sha256": "b0b83c9780a1d5ed92d0596d9c37a702ff2ecd53be6f0a71de72a98a4e86c77a",
+      "editor_fingerprint": "86e1e0ef"
+    },
+    "v6-auto-mainexplicit-37": {
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainexplicit-37.pine",
+      "title": "Pine TW Nested v6-auto-mainexplicit-37",
+      "sha256": "c79feb3b1d001c60a43e7258559b4ae539a5a06853917081f12502163e7595b2",
+      "editor_fingerprint": "8d0daacc"
+    }
+  },
+  "captures": [
+    {
+      "id": "v6-auto-inline-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "inline",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-inline-38.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (177).csv",
+      "csv_sha256": "04471196c55e5989a0c4a1ca3f2e178f26f6c360e3d9cca6bf497251046e31f1",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-both-36",
+      "version": 6,
+      "mode": "auto",
+      "kind": "both",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-both-36.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (178).csv",
+      "csv_sha256": "993b6494847ab330e0cac7ccf0463ea9f997148417e8615548c1b9708f83bd43",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-explicit-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "explicit",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-explicit-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (179).csv",
+      "csv_sha256": "cdc14f6d78d7ed5a285604514136e88a0076728a6e4540184bc05c5d32ec1425",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-onmain-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "onmain",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-onmain-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (180).csv",
+      "csv_sha256": "f531c83a837307948e4edb497fdd77be584458241c3d747e99ae76758871f858",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-samefriend-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "samefriend",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-samefriend-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (181).csv",
+      "csv_sha256": "6f28876b7154089fa4c566ca3f261f9ff6c659a64a35b81db4c52a8e170d3a8f",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-bound-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "bound",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-bound-38.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (182).csv",
+      "csv_sha256": "d3e99b5175f4cdf1b74f1fa23c1fd476de9ecfbc78ee519962efab4301c354fd",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-boundplot-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "boundplot",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-boundplot-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (183).csv",
+      "csv_sha256": "4a3be11bc7bcd4eab16ef1f7b94affa4553256ce29286313fe4513b0479a071e",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-static-inline-38",
+      "version": 6,
+      "mode": "static",
+      "kind": "inline",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-inline-38.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (184).csv",
+      "csv_sha256": "3afe3a0626beeb6e993d82a4e0c393ce48149bcbfc6db0cd7862e634de2b4cd0",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-static-both-37",
+      "version": 6,
+      "mode": "static",
+      "kind": "both",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-both-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (185).csv",
+      "csv_sha256": "44b007b387b586a3a47e44a06ac64bbbf3261e5550c74ae24826699c0e4719c4",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-dynamic-both-36",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "both",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-dynamic-both-36.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (186).csv",
+      "csv_sha256": "0bdcc5236392e20d034bcffa5265aab8bad943befecc44728d74566cd6af7806",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-both-37",
+      "version": 5,
+      "mode": "auto",
+      "kind": "both",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v5-auto-both-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (187).csv",
+      "csv_sha256": "3d133110816cd44abd772e72b5ec55a3c00d3ef5c02be6b4ffcef68d52a8fcf1",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-static-boundplot-38",
+      "version": 6,
+      "mode": "static",
+      "kind": "boundplot",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-static-boundplot-38.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (188).csv",
+      "csv_sha256": "4243d12df94e0aff191b34a98db6d3d0446bee4ed78edd07b71324c5e98944a9",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-mainempty-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mainempty",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainempty-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (189).csv",
+      "csv_sha256": "a60e098f90bc68e7a01ad1837f3eac0b320b2876738171ca5900ddf67e8a83ba",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-mainexplicit-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mainexplicit",
+      "plots": [
+        "TWNB Sum",
+        "TWNB Clock",
+        "TWNB A",
+        "TWNB B"
+      ],
+      "clock": "TWNB Clock",
+      "file": "pine-tv-taiwan-nested-requests-20261125-v6-auto-mainexplicit-37.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (190).csv",
+      "csv_sha256": "5b1a1859e15b2c28c1269ecf4795a8a7702e807a363729b073f9c9e0b676f0be",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-auto-inline-39",
+      "version": 6,
+      "mode": "auto",
+      "kind": "inline",
+      "phase": "runtime",
+      "at": "#main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-both-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "both",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-mainalias-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mainalias",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-mainempty-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mainempty",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-mainexplicit-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mainexplicit",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-twoaliases-37",
+      "version": 6,
+      "mode": "auto",
+      "kind": "twoaliases",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-boundplot-38",
+      "version": 6,
+      "mode": "auto",
+      "kind": "boundplot",
+      "phase": "runtime",
+      "at": "#main():42",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-static-both-38",
+      "version": 6,
+      "mode": "static",
+      "kind": "both",
+      "phase": "runtime",
+      "at": "#global():44",
+      "code": "RE10137",
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v5-auto-both-38",
+      "version": 5,
+      "mode": "auto",
+      "kind": "both",
+      "phase": "compile",
+      "at": "1:1",
+      "code": null,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v5-dynamic-both-37",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "both",
+      "phase": "runtime",
+      "at": "sample():4 at #main():43",
+      "code": "RE10137",
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "weeklyReference": {
+    "file": "pine-tv-taiwan-twenty-week-20261127.json",
+    "sha256": "c8ebbd890c7d7f9ed26842fbbc9dd0dbeaf4759a6070c2c59f8d5ea02cb9f04a"
+  },
+  "compareThrough": "2026-11-20",
+  "requestedSymbol": "TWSE:2330",
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "captures": [
+    {
+      "id": "v1",
+      "version": 1,
+      "program": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v1.pine",
+      "source_sha256": "3075a5c05d148dd2b826d1f42df6922ff9b99c1275f866c51dbb77ae8525558b",
+      "original": "TWSE_DLY_2330, 1D (513).csv",
+      "file": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v1.csv.gz",
+      "packed_sha256": "d8e8bfbbf7254e8d00e577251ca2fa8555d8e44ee49b42e8dea649d74f4296be",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "columns": [
+        "Plot",
+        "Week delta",
+        "Month delta",
+        "Quarter delta",
+        "Year delta",
+        "Two bar delta",
+        "Weekly month delta",
+        "Requested week",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "program": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v2.pine",
+      "source_sha256": "96cf608efce415529c7460ae550cbeebfd101b38f4949f2b092cc48e10d0990b",
+      "original": "TWSE_DLY_2330, 1D (514).csv",
+      "file": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v2.csv.gz",
+      "packed_sha256": "d8e8bfbbf7254e8d00e577251ca2fa8555d8e44ee49b42e8dea649d74f4296be",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "columns": [
+        "Plot",
+        "Week delta",
+        "Month delta",
+        "Quarter delta",
+        "Year delta",
+        "Two bar delta",
+        "Weekly month delta",
+        "Requested week",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "program": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v3.pine",
+      "source_sha256": "7763c7aa2710a2cc495bd14ed2772ac862ae42fb124f8bafa847888f5ce592b3",
+      "original": "TWSE_DLY_2330, 1D (515).csv",
+      "file": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v3.csv.gz",
+      "packed_sha256": "cb5d0ca2ca11a2e047684c523c833cd617411f1ceab87312d17de07a1e52b465",
+      "csv_sha256": "e82ff3e84d9caed7d6a614bf4937554fb86a80da01d1e5a6b9badff79abcc886",
+      "columns": [
+        "Plot",
+        "Week delta",
+        "Month delta",
+        "Quarter delta",
+        "Year delta",
+        "Two bar delta",
+        "Weekly month delta",
+        "Requested week",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "program": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v4.pine",
+      "source_sha256": "fa7231fd89d2bd10c5362f42e665c123b15d132895fbb5a2e28ae9bc2550b64f",
+      "original": "TWSE_DLY_2330, 1D (516).csv",
+      "file": "pine-tv-taiwan-legacy-calendar-deltas-20261127-v4.csv.gz",
+      "packed_sha256": "cb5d0ca2ca11a2e047684c523c833cd617411f1ceab87312d17de07a1e52b465",
+      "csv_sha256": "e82ff3e84d9caed7d6a614bf4937554fb86a80da01d1e5a6b9badff79abcc886",
+      "columns": [
+        "Plot",
+        "Week delta",
+        "Month delta",
+        "Quarter delta",
+        "Year delta",
+        "Two bar delta",
+        "Weekly month delta",
+        "Requested week",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "default",
+      "version": 1,
+      "program": "pine-tv-taiwan-legacy-calendar-deltas-20261127-default.pine",
+      "source_sha256": "750c770719a9d6e6498b32b88948866e07e807bfd206dd60a8aa77edbaee8411",
+      "original": "TWSE_DLY_2330, 1D (517).csv",
+      "file": "pine-tv-taiwan-legacy-calendar-deltas-20261127-default.csv.gz",
+      "packed_sha256": "d8e8bfbbf7254e8d00e577251ca2fa8555d8e44ee49b42e8dea649d74f4296be",
+      "csv_sha256": "cfc242eb1deab7c4c5eb0c2303ab6c2b1dce38748cc202c235a718025675098c",
+      "columns": [
+        "Plot",
+        "Week delta",
+        "Month delta",
+        "Quarter delta",
+        "Year delta",
+        "Two bar delta",
+        "Weekly month delta",
+        "Requested week",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ]
+}

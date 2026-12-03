@@ -1,0 +1,591 @@
+{
+  "source": "TradingView Pine Editor in ChatGPT internal browser, Pine Logs, Data Window, and native compiler diagnostics",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chart": "Candles",
+  "adjustment": "none",
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "hourWindow": [
+    "2026-11-16",
+    "2026-11-18"
+  ],
+  "hourWarmup": {
+    "date": "2026-11-13",
+    "capture": "2330-60-v6"
+  },
+  "hourProof": "pine-tv-taiwan-hour-data-20261125.json",
+  "captures": [
+    {
+      "id": "daily-v5",
+      "kind": "daily",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-vwap-20261125-daily.txt.gz",
+      "sha256": "56745facaf4f2a216ffc5fabeb87e9eaa79b2cc0a55580025cb111c301bf5163",
+      "raw_sha256": "0d900d01b369eb28f9bbc10023bd661c0c7fe12237ef3db1da985625b3c4da7a",
+      "browserFNV": "a75a9516",
+      "fields": [
+        "a",
+        "hi",
+        "lo",
+        "gap",
+        "gap_hi",
+        "gap_lo",
+        "neg_hi",
+        "neg_lo",
+        "nm",
+        "na_hi",
+        "na_lo",
+        "implicit",
+        "simple",
+        "masked_default",
+        "anchored",
+        "never",
+        "conditional"
+      ],
+      "tag": "TWVD",
+      "rows": 16
+    },
+    {
+      "id": "daily-v6",
+      "kind": "daily",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-vwap-20261125-daily.txt.gz",
+      "sha256": "56745facaf4f2a216ffc5fabeb87e9eaa79b2cc0a55580025cb111c301bf5163",
+      "raw_sha256": "0d900d01b369eb28f9bbc10023bd661c0c7fe12237ef3db1da985625b3c4da7a",
+      "browserFNV": "a75a9516",
+      "fields": [
+        "a",
+        "hi",
+        "lo",
+        "gap",
+        "gap_hi",
+        "gap_lo",
+        "neg_hi",
+        "neg_lo",
+        "nm",
+        "na_hi",
+        "na_lo",
+        "implicit",
+        "simple",
+        "masked_default",
+        "anchored",
+        "never",
+        "conditional"
+      ],
+      "tag": "TWVD",
+      "rows": 16
+    },
+    {
+      "id": "hour-v5",
+      "kind": "hour",
+      "version": 5,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-hour.txt.gz",
+      "sha256": "df8df6b43f5e1d3a204426a719d4707860baa8012d507d428c2ae4911e3af7ed",
+      "raw_sha256": "30b9afdc02a1f5de7b917763dcbccb8a9a55da0bca8b7e4def734978f1cefe19",
+      "browserFNV": "018cfdae",
+      "fields": [
+        "builtin",
+        "plain",
+        "daily",
+        "masked_default",
+        "masked_daily",
+        "a",
+        "hi",
+        "lo",
+        "w",
+        "w_hi",
+        "w_lo",
+        "c",
+        "c_hi",
+        "c_lo",
+        "z",
+        "z_hi",
+        "z_lo",
+        "rt",
+        "ri",
+        "rp",
+        "rw"
+      ],
+      "tag": "TWVH",
+      "rows": 15
+    },
+    {
+      "id": "hour-v6",
+      "kind": "hour",
+      "version": 6,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-hour.txt.gz",
+      "sha256": "df8df6b43f5e1d3a204426a719d4707860baa8012d507d428c2ae4911e3af7ed",
+      "raw_sha256": "30b9afdc02a1f5de7b917763dcbccb8a9a55da0bca8b7e4def734978f1cefe19",
+      "browserFNV": "018cfdae",
+      "fields": [
+        "builtin",
+        "plain",
+        "daily",
+        "masked_default",
+        "masked_daily",
+        "a",
+        "hi",
+        "lo",
+        "w",
+        "w_hi",
+        "w_lo",
+        "c",
+        "c_hi",
+        "c_lo",
+        "z",
+        "z_hi",
+        "z_lo",
+        "rt",
+        "ri",
+        "rp",
+        "rw"
+      ],
+      "tag": "TWVH",
+      "rows": 15
+    },
+    {
+      "id": "lower-v5",
+      "kind": "lower",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-vwap-20261125-lower.txt.gz",
+      "sha256": "9e47fb77b74cb3db1b6cfa33234cfa3dd7731ee2ae9ceb08fec8d8e09a64dc1c",
+      "raw_sha256": "24fde27c8b238c915b6101454b3a3f22a83b9e9f7f885117fced77ec628b1beb",
+      "browserFNV": "439b57a5",
+      "fields": [
+        "parent",
+        "count",
+        "implicit",
+        "plain",
+        "weekly"
+      ],
+      "tag": "TWVL",
+      "rows": 15
+    },
+    {
+      "id": "lower-v6",
+      "kind": "lower",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-vwap-20261125-lower.txt.gz",
+      "sha256": "9e47fb77b74cb3db1b6cfa33234cfa3dd7731ee2ae9ceb08fec8d8e09a64dc1c",
+      "raw_sha256": "24fde27c8b238c915b6101454b3a3f22a83b9e9f7f885117fced77ec628b1beb",
+      "browserFNV": "439b57a5",
+      "fields": [
+        "parent",
+        "count",
+        "implicit",
+        "plain",
+        "weekly"
+      ],
+      "tag": "TWVL",
+      "rows": 15
+    },
+    {
+      "id": "legacy-v1",
+      "kind": "legacy",
+      "version": 1,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-legacy.txt.gz",
+      "sha256": "84cc30f83dd89940a6a9bbe71c8e01d0bcd49a2243ba31680dc4e3946e549a4f",
+      "raw_sha256": "81b32f84fb879088c828dcb3fd8a186500b3ef081f5df819b922ecbac59ac88f",
+      "browserFNV": "9c65b771",
+      "fields": [
+        "bare",
+        "source",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-v2",
+      "kind": "legacy",
+      "version": 2,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-legacy.txt.gz",
+      "sha256": "84cc30f83dd89940a6a9bbe71c8e01d0bcd49a2243ba31680dc4e3946e549a4f",
+      "raw_sha256": "81b32f84fb879088c828dcb3fd8a186500b3ef081f5df819b922ecbac59ac88f",
+      "browserFNV": "9c65b771",
+      "fields": [
+        "bare",
+        "source",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-v3",
+      "kind": "legacy",
+      "version": 3,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-legacy.txt.gz",
+      "sha256": "84cc30f83dd89940a6a9bbe71c8e01d0bcd49a2243ba31680dc4e3946e549a4f",
+      "raw_sha256": "81b32f84fb879088c828dcb3fd8a186500b3ef081f5df819b922ecbac59ac88f",
+      "browserFNV": "9c65b771",
+      "fields": [
+        "bare",
+        "source",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-v4",
+      "kind": "legacy",
+      "version": 4,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-legacy.txt.gz",
+      "sha256": "84cc30f83dd89940a6a9bbe71c8e01d0bcd49a2243ba31680dc4e3946e549a4f",
+      "raw_sha256": "81b32f84fb879088c828dcb3fd8a186500b3ef081f5df819b922ecbac59ac88f",
+      "browserFNV": "9c65b771",
+      "fields": [
+        "bare",
+        "source",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-implicit",
+      "kind": "legacy",
+      "version": 1,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-legacy.txt.gz",
+      "sha256": "84cc30f83dd89940a6a9bbe71c8e01d0bcd49a2243ba31680dc4e3946e549a4f",
+      "raw_sha256": "81b32f84fb879088c828dcb3fd8a186500b3ef081f5df819b922ecbac59ac88f",
+      "browserFNV": "9c65b771",
+      "fields": [
+        "bare",
+        "source",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-context-v1",
+      "kind": "legacy-context",
+      "version": 1,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-contextEarly.txt.gz",
+      "sha256": "65d583924adf53ffecc95357cece102c98e20bf506cd49fc007bc38aae4ea681",
+      "raw_sha256": "f22458948bb7cc9a7422ab50ae71b8c1622dad20b9b517d69ef0ddfffb68dc0a",
+      "browserFNV": "4fa2e16f",
+      "fields": [
+        "named",
+        "previous",
+        "daily",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-context-v2",
+      "kind": "legacy-context",
+      "version": 2,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-contextEarly.txt.gz",
+      "sha256": "65d583924adf53ffecc95357cece102c98e20bf506cd49fc007bc38aae4ea681",
+      "raw_sha256": "f22458948bb7cc9a7422ab50ae71b8c1622dad20b9b517d69ef0ddfffb68dc0a",
+      "browserFNV": "4fa2e16f",
+      "fields": [
+        "named",
+        "previous",
+        "daily",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-context-v3",
+      "kind": "legacy-context",
+      "version": 3,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-contextLater.txt.gz",
+      "sha256": "217fdc2c7a782f7d0cbe1ce0f261f18b8122c01543cfedd6fff3315e7d183f40",
+      "raw_sha256": "ab99c47010a268e27f6c0ae651e664458d263399d69700e888da2ca1a15850be",
+      "browserFNV": "ac271967",
+      "fields": [
+        "named",
+        "previous",
+        "daily",
+        "volume"
+      ],
+      "rows": 15
+    },
+    {
+      "id": "legacy-context-v4",
+      "kind": "legacy-context",
+      "version": 4,
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-vwap-20261125-contextLater.txt.gz",
+      "sha256": "217fdc2c7a782f7d0cbe1ce0f261f18b8122c01543cfedd6fff3315e7d183f40",
+      "raw_sha256": "ab99c47010a268e27f6c0ae651e664458d263399d69700e888da2ca1a15850be",
+      "browserFNV": "ac271967",
+      "fields": [
+        "named",
+        "previous",
+        "daily",
+        "volume"
+      ],
+      "rows": 15
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "anchor-v1",
+      "diagnostic": "Error: Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "id": "anchor-v2",
+      "diagnostic": "Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "id": "anchor-v3",
+      "diagnostic": "Cannot call `vwap` with arguments (series, literal bool); available overloads: vwap(series) => series",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "id": "anchor-v4",
+      "diagnostic": "Too much arguments",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "id": "empty-v1",
+      "diagnostic": "Error: Cannot call `vwap` with arguments (); available overloads: vwap(series) => series",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "id": "empty-v4",
+      "diagnostic": "Unassigned argument x",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "id": "empty-v5",
+      "diagnostic": "No value assigned to the `source` parameter in ta.vwap()",
+      "line": 3,
+      "column": 6
+    },
+    {
+      "id": "empty-v6",
+      "diagnostic": "No value assigned to the \"source\" parameter in ta.vwap()",
+      "line": 3,
+      "column": 6,
+      "code": "CE10165"
+    },
+    {
+      "id": "named-v4",
+      "diagnostic": "Unknown argument 'source' of type 'series[float]'",
+      "line": 3,
+      "column": 1
+    }
+  ],
+  "named": [
+    {
+      "id": "named-x-v1",
+      "version": 1
+    },
+    {
+      "id": "named-x-v2",
+      "version": 2
+    },
+    {
+      "id": "named-x-v3",
+      "version": 3
+    },
+    {
+      "id": "named-x-v4",
+      "version": 4
+    }
+  ],
+  "sources": {
+    "daily-v5": {
+      "file": "pine-tv-taiwan-vwap-20261125-daily-v5.pine",
+      "sha256": "d6d98959add4be2476a410292c3228db08ac07c08800238be4f733c1215baad7",
+      "browserFNV": "41690965",
+      "version": 5
+    },
+    "daily-v6": {
+      "file": "pine-tv-taiwan-vwap-20261125-daily-v6.pine",
+      "sha256": "5dc9f629669085058c49535dccd9874ef422407c4057d05b9dc399e589f7e2dd",
+      "browserFNV": "c10c3509",
+      "version": 6
+    },
+    "hour-v5": {
+      "file": "pine-tv-taiwan-vwap-20261125-hour-v5.pine",
+      "sha256": "6809cb66db853a13e096fecf12a9eda675b14398295e695685c94d0a2e07de5d",
+      "browserFNV": "10b18974",
+      "version": 5
+    },
+    "hour-v6": {
+      "file": "pine-tv-taiwan-vwap-20261125-hour-v6.pine",
+      "sha256": "e37b805a5c3f8b786c52ca25db370925c2ad96c86d9b21b7fde61425f3fdf27c",
+      "browserFNV": "35ef31d2",
+      "version": 6
+    },
+    "lower-v5": {
+      "file": "pine-tv-taiwan-vwap-20261125-lower-v5.pine",
+      "sha256": "848aec5b7b9c6a894604a21b4b327f028ea074d56d1eec434f214367f3318c07",
+      "browserFNV": "561d0d63",
+      "version": 5
+    },
+    "lower-v6": {
+      "file": "pine-tv-taiwan-vwap-20261125-lower-v6.pine",
+      "sha256": "924fffc1ecf8a4eadb27d0d86223260de1c088cc5c0300cd8475be2c1a5d722e",
+      "browserFNV": "c8655b63",
+      "version": 6
+    },
+    "legacy-v1": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-v1.pine",
+      "sha256": "a0d85130a3d770fe357fe1d01c5edacaccf73ad543add4a6910592014844c044",
+      "browserFNV": "e5cce965",
+      "version": 1
+    },
+    "legacy-v2": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-v2.pine",
+      "sha256": "4d8b6b58377e9908fe4d9f82586cd97c66413f5a9480771955a5504d99268e87",
+      "browserFNV": "b0c7252f",
+      "version": 2
+    },
+    "legacy-v3": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-v3.pine",
+      "sha256": "0992a4396135ca3eeb4a6e15ce79524f1c7485b57df5ec8604779aee3a1089ae",
+      "browserFNV": "2e1f55e5",
+      "version": 3
+    },
+    "legacy-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-v4.pine",
+      "sha256": "3a1705e415bac056357771b87be0ae6e322f37d491ab3fceec1e73a6969ffcf3",
+      "browserFNV": "58bd03e3",
+      "version": 4
+    },
+    "legacy-implicit": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-implicit.pine",
+      "sha256": "397c92dc171f7360b6a1d625491183b3994921a480af4ad220089a9034553c83",
+      "browserFNV": "64107c43",
+      "version": 1
+    },
+    "legacy-context-v1": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-context-v1.pine",
+      "sha256": "d5400493af41456a609773c19a703796a09f45058b34e1ff76ba306966c735a0",
+      "browserFNV": "541f5b62",
+      "version": 1
+    },
+    "legacy-context-v2": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-context-v2.pine",
+      "sha256": "63a8cc23c72b853e93c13b04ba139c2040811f7c50a9f5bd4a43d5394d0718f1",
+      "browserFNV": "585b7ca2",
+      "version": 2
+    },
+    "legacy-context-v3": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-context-v3.pine",
+      "sha256": "1acd2bc515a64b9b88c1b39a6d0635f1719d58c77eaf96571d44676afca0ad4f",
+      "browserFNV": "56f85d0a",
+      "version": 3
+    },
+    "legacy-context-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-legacy-context-v4.pine",
+      "sha256": "6ea603731bb75bbd44ee82a703e851d6c11d34fa13cc67d67559dc92294a4bdc",
+      "browserFNV": "34d696eb",
+      "version": 4
+    },
+    "anchor-v1": {
+      "file": "pine-tv-taiwan-vwap-20261125-anchor-v1.pine",
+      "sha256": "4773676dd8a73bd68de1ec79e0068fbe79bd0fab9a6912e8b784ea3a4a7d659e",
+      "browserFNV": "c1fe7750",
+      "version": 1
+    },
+    "anchor-v2": {
+      "file": "pine-tv-taiwan-vwap-20261125-anchor-v2.pine",
+      "sha256": "baa5984ac7466a7ab0babb549986a71e9602a7c07b2103f9c68410c5827fdd37",
+      "browserFNV": "a77e957e",
+      "version": 2
+    },
+    "anchor-v3": {
+      "file": "pine-tv-taiwan-vwap-20261125-anchor-v3.pine",
+      "sha256": "6f47248b2c0fc77d2767e517f4986c16e93214b13a0ed0091a1ae92c576090c9",
+      "browserFNV": "fbd9effc",
+      "version": 3
+    },
+    "anchor-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-anchor-v4.pine",
+      "sha256": "4f3c4632854f860b929efa30b20c6a83da9033028585bf800e949be122b14bbc",
+      "browserFNV": "d829a46e",
+      "version": 4
+    },
+    "empty-v1": {
+      "file": "pine-tv-taiwan-vwap-20261125-empty-v1.pine",
+      "sha256": "eeded14b9168874243a8ca83bcff8ee730cf6f563477dc77e70b209671fa2443",
+      "browserFNV": "a49d43d4",
+      "version": 1
+    },
+    "empty-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-empty-v4.pine",
+      "sha256": "3aaae488adb3d143b9a3e96f513ead85662f12a1f62923468576b660c08f045a",
+      "browserFNV": "14733f38",
+      "version": 4
+    },
+    "empty-v5": {
+      "file": "pine-tv-taiwan-vwap-20261125-empty-v5.pine",
+      "sha256": "cb7e57b1ee9343b9f696aec23f5e0eda93f1b39e3da53c48edcff4a378637d19",
+      "browserFNV": "20d662d9",
+      "version": 5
+    },
+    "empty-v6": {
+      "file": "pine-tv-taiwan-vwap-20261125-empty-v6.pine",
+      "sha256": "82fe84ff5a1c9debbe3abf66c8a439dde33ded46cc86167aa628fb9eb6a0385f",
+      "browserFNV": "ed3bb735",
+      "version": 6
+    },
+    "named-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-named-v4.pine",
+      "sha256": "6658869f181574b33e834cbd9f25e343bb3d56583796e7a7a99e47f5855f50fc",
+      "browserFNV": "0f8d23c8",
+      "version": 4
+    },
+    "named-x-v1": {
+      "file": "pine-tv-taiwan-vwap-20261125-named-x-v1.pine",
+      "sha256": "e766d8febe4984bcec49122f71761277721cff1ee5931070b5aff9bc0538a53d",
+      "browserFNV": "129bb3a1",
+      "version": 1
+    },
+    "named-x-v2": {
+      "file": "pine-tv-taiwan-vwap-20261125-named-x-v2.pine",
+      "sha256": "2596366028697af8cce537c0cfb2cb0052f61c58169ee9205e2184ce56136b3b",
+      "browserFNV": "aab5f83d",
+      "version": 2
+    },
+    "named-x-v3": {
+      "file": "pine-tv-taiwan-vwap-20261125-named-x-v3.pine",
+      "sha256": "c87ddb4f923b84c79bea6f2d1fa6ecffe61c71f9976648668bd8b3744c8b2647",
+      "browserFNV": "b72233ed",
+      "version": 3
+    },
+    "named-x-v4": {
+      "file": "pine-tv-taiwan-vwap-20261125-named-x-v4.pine",
+      "sha256": "9eaed6f3006ea4b148addf10d8c1d395ff7ed0c9fb2b2d38644d4e5024fede90",
+      "browserFNV": "097b1941",
+      "version": 4
+    }
+  }
+}

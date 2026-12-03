@@ -1,0 +1,459 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 4,
+      "mode": "study",
+      "title": "TW display v4",
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-study.pine",
+      "source_sha256": "beb812ed60099238817a1762b58417e63483bf17654121e79484e0fac59d8814",
+      "file": "pine-tv-taiwan-volume-format-20261127-v4-study.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (436).csv",
+      "csv_sha256": "acc2194aaff267521c4311e8491d840e934f28101f4f17d5adb131c4edbebb6f",
+      "packed_sha256": "27c428575fce367dad971254226622de921b9bbb50970cbdf53851a06acd15b3",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Trade price",
+        "Negative million",
+        "Ten thousand",
+        "Fraction"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0,
+      "additionalLiveLegends": [
+        [
+          "14.82 M",
+          "2.17 K",
+          "−1.23 M",
+          "12.35 K",
+          "0.13"
+        ]
+      ]
+    },
+    {
+      "version": 5,
+      "mode": "study",
+      "title": "TW display v5",
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-study.pine",
+      "source_sha256": "67cbc7587cbd3048ab7f44a804130b8b0d16a3d64207800c2e99da0926950c5c",
+      "file": "pine-tv-taiwan-volume-format-20261127-v5-study.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (435).csv",
+      "csv_sha256": "6c186267073df76d7a0473ea7138fb55f63297bf380e79a16fda1ca2fae35521",
+      "packed_sha256": "93eb8b784203c82337459c93fe140b54e62da5baaa7c1077e863ddf330f969a3",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Trade price",
+        "Negative million",
+        "Ten thousand",
+        "Fraction"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0,
+      "additionalLiveLegends": [
+        [
+          "14.81 M",
+          "2.17 K",
+          "−1.23 M",
+          "12.35 K",
+          "0.13"
+        ]
+      ]
+    },
+    {
+      "version": 6,
+      "mode": "study",
+      "title": "TW display v6",
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-study.pine",
+      "source_sha256": "bbdc7f2524c94727f0766488f82eb3e2647d115fcdcb52bf7a93a1847670845a",
+      "file": "pine-tv-taiwan-volume-format-20261127-v6-study.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (434).csv",
+      "csv_sha256": "405889cec733ec189f2fa273625ed02f2c0800eca95e0c7628b82bff57da3ebb",
+      "packed_sha256": "b66a63e23cec1b69ed6e04d402406d21dd5db116f66ec80efe75cfd1af3b5bd0",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Trade price",
+        "Negative million",
+        "Ten thousand",
+        "Fraction"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "14.8 M",
+        "2.17 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13"
+      ],
+      "legendBarTime": 1795741200000,
+      "fixedLegendStart": 2,
+      "additionalLiveLegends": [
+        [
+          "14.79 M",
+          "2.17 K",
+          "−1.23 M",
+          "12.35 K",
+          "0.13"
+        ]
+      ]
+    },
+    {
+      "version": 6,
+      "mode": "edges",
+      "title": "TW display v6 edges",
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-edges.pine",
+      "source_sha256": "bf82de501aaae469f30a81ec1acd7dc1b16ef84d0553ab685d5380428db22295",
+      "file": "pine-tv-taiwan-volume-format-20261127-v6-edges.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (437).csv",
+      "csv_sha256": "c7ef4541cd20d038d5605f77681ca54282ac7a301295d0d17df53934d3d6716e",
+      "packed_sha256": "aa3a48d9f67113e77c841681d8bf7c2788f22eb76125ac895c221230b2e3f86c",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Trade price",
+        "Negative million",
+        "Ten thousand",
+        "Fraction",
+        "Edge 0",
+        "Edge 1",
+        "Edge 2",
+        "Edge 3",
+        "Edge 4",
+        "Edge 5",
+        "Edge 6",
+        "Edge 7",
+        "Edge 8",
+        "Edge 9",
+        "Edge 10",
+        "Edge 11",
+        "Edge 12",
+        "Edge 13"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "2.15 K",
+        "−1.23 M",
+        "12.35 K",
+        "0.13",
+        "0",
+        "0.1",
+        "0",
+        "999",
+        "999.9",
+        "1 K",
+        "1 K",
+        "1 K",
+        "10 K",
+        "1 M",
+        "1 M",
+        "1 B",
+        "1 B",
+        "1 T"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0
+    },
+    {
+      "version": 6,
+      "mode": "precision",
+      "title": "TW volume precision",
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-precision.pine",
+      "source_sha256": "b0cb4dab5856f107402899b5a220ed573102ade851b0787397caa1598a01fcf6",
+      "file": "pine-tv-taiwan-volume-format-20261127-v6-precision.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (438).csv",
+      "csv_sha256": "a45acb3112ecf1a8a04d968951d5a3b2463d84120927af2ea91dd8a3255be770",
+      "packed_sha256": "2fb51ad41b640004e8a7c2afd203e3245bc036a98be8846c2531abff40015e63",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Inherit four",
+        "Zero",
+        "Two",
+        "Six",
+        "Fraction four",
+        "Tiny negative"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "12.35 K",
+        "0.1257",
+        "−0.001"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0
+    },
+    {
+      "version": 6,
+      "mode": "scale",
+      "title": "TW volume scale",
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-scale.pine",
+      "source_sha256": "4df6d9cbff2031f8f59ae4d353c466944830cf24de22e1f2a902d6954468a2c7",
+      "file": "pine-tv-taiwan-volume-format-20261127-v6-scale.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (439).csv",
+      "csv_sha256": "54a170308fb87c6a3d0312ff7be218f813601397de89044326d7cdfa4de4d6e7",
+      "packed_sha256": "30d0aaa71af55015d1324a6370ceb9920e61861d7b76fb50fe25989efc2c60af",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Scale 0",
+        "Scale 1",
+        "Scale 2",
+        "Scale 3",
+        "Scale 4",
+        "Scale 5",
+        "Scale 6",
+        "Scale 7",
+        "Scale 8",
+        "Scale 9",
+        "Scale 10",
+        "Scale 11"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "14.93 M",
+        "1.23 K",
+        "1.23 K",
+        "1.23 K",
+        "123.46 K",
+        "1.23 M",
+        "1",
+        "1.23",
+        "1.234568",
+        "999.995",
+        "1 K",
+        "987.654321",
+        "0"
+      ],
+      "legendBarTime": 1795741200000,
+      "fixedLegendStart": 1,
+      "additionalLiveLegends": [
+        [
+          "14.94 M",
+          "1.23 K",
+          "1.23 K",
+          "1.23 K",
+          "123.46 K",
+          "1.23 M",
+          "1",
+          "1.23",
+          "1.234568",
+          "999.995",
+          "1 K",
+          "987.654321",
+          "0"
+        ]
+      ]
+    },
+    {
+      "version": 4,
+      "mode": "default",
+      "title": "TW volume defaults v4",
+      "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
+      "source_sha256": "61118b1fa8db5a63192375be434681675d856b67092810b22f8cc31a385a6405",
+      "file": "pine-tv-taiwan-volume-format-20261127-v4-default.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (442).csv",
+      "csv_sha256": "20b52b0e45d6bf6c589a0e49a45e141e6af9ae961a4eccddb5959266d1bcd8ef",
+      "packed_sha256": "9eba5266af6e1ce6a934156b046cfff1182133a4285d73e9e467beb4f608a2f2",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Cutoff shares",
+        "Pi",
+        "Small negative",
+        "Near thousand",
+        "Scaled"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0,
+      "additionalLiveLegends": [
+        [
+          "15.72 M",
+          "44.45 M",
+          "3",
+          "0",
+          "1 K",
+          "12.35 K"
+        ]
+      ]
+    },
+    {
+      "version": 5,
+      "mode": "default",
+      "title": "TW volume defaults v5",
+      "program": "pine-tv-taiwan-volume-format-20261127-v5-default.pine",
+      "source_sha256": "1568a4151338f754b110387e21614d4c266efdac2501f81703a6d358a22b9269",
+      "file": "pine-tv-taiwan-volume-format-20261127-v5-default.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (441).csv",
+      "csv_sha256": "b722f4449191603fae1206bd525bb364bb47876ee62e894d3e97aced04cb4e5a",
+      "packed_sha256": "2df84b1ea3319fcd793e661c45b8d5c44a685eb4bef9afba657b4e9c9ff7a8c6",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Cutoff shares",
+        "Pi",
+        "Small negative",
+        "Near thousand",
+        "Scaled"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "44.45 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "legendBarTime": 1795654800000,
+      "fixedLegendStart": 0
+    },
+    {
+      "version": 6,
+      "mode": "default",
+      "title": "TW volume defaults v6",
+      "program": "pine-tv-taiwan-volume-format-20261127-v6-default.pine",
+      "source_sha256": "02eac329161a9da0552b6c079ce776f0a5a67184e173521878802e8f1ab8e2fe",
+      "file": "pine-tv-taiwan-volume-format-20261127-v6-default.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (440).csv",
+      "csv_sha256": "0961f34ba49433e5a4cc973cd35cf3a26aa025c593618fbd7205bbcb8cabb3b7",
+      "packed_sha256": "356af9524f77664354c134d3310a08f3f4de79e5d31587521a83e06dbbdc8368",
+      "columns": [
+        "Plot",
+        "Plot",
+        "Shares",
+        "Cutoff shares",
+        "Pi",
+        "Small negative",
+        "Near thousand",
+        "Scaled"
+      ],
+      "rows": 301,
+      "first": 1756688400000,
+      "last": 1795741200000,
+      "legend": [
+        "15.63 M",
+        "44.45 M",
+        "3",
+        "0",
+        "1 K",
+        "12.35 K"
+      ],
+      "legendBarTime": 1795741200000,
+      "fixedLegendStart": 1,
+      "additionalLiveLegends": [
+        [
+          "15.62 M",
+          "44.45 M",
+          "3",
+          "0",
+          "1 K",
+          "12.35 K"
+        ]
+      ]
+    }
+  ],
+  "peer": {
+    "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
+    "source_sha256": "61118b1fa8db5a63192375be434681675d856b67092810b22f8cc31a385a6405",
+    "version": 4,
+    "title": "TW volume defaults v4",
+    "symbol": "TWSE_DLY:00981A",
+    "siteAPI": {
+      "file": "pine-site-taiwan-etf-volume-20261127-api.json",
+      "sha256": "0276f1d9a19d3cc4716e1a1fb9afe38301076412029201c6e31be597f28eea88"
+    },
+    "file": "pine-tv-taiwan-volume-format-20261127-00981a.csv.gz",
+    "original": "TWSE_DLY_00981A, 1D (1).csv",
+    "csv_sha256": "a2e3312be29c28408fd3580019cf8592652d73b0486b2369783ef78b4c68aa91",
+    "packed_sha256": "c6ed24c6954be91d70cc5a602cb2274b05bc987167bc7d1930927cc08571431e",
+    "columns": [
+      "Plot",
+      "Plot",
+      "Shares",
+      "Cutoff shares",
+      "Pi",
+      "Small negative",
+      "Near thousand",
+      "Scaled"
+    ],
+    "first": 1756774800000,
+    "last": 1795741200000,
+    "rows": 300,
+    "liveLegend": [
+      "204.93 M",
+      "619.19 M",
+      "3",
+      "0",
+      "1 K",
+      "12.35 K"
+    ]
+  }
+}

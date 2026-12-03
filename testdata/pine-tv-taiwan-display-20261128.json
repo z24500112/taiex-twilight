@@ -1,0 +1,1809 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "version": 6,
+  "sites": {
+    "2317": {
+      "file": "pine-site-taiwan-calculation-modes-20261128-prices.json.gz",
+      "sha256": "6d404641c397b2acf66c08d221b620d54599fcf8d7b3990bd2acdf3f980c4f12"
+    },
+    "2330": {
+      "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+      "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+    }
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "minuteAPI": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-api.json.gz",
+    "sha256": "b55947c783b3152e5307bd7c77f7ebe57b42b0f3152e013e5eff1102bac53b5a",
+    "response_sha256": "1bdd15511e67b4fb97e6dbf7e3d9a134a00af6c64e932ecc2d82d5ae74abe6bd"
+  },
+  "minuteInputs": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-minutes.json.gz",
+    "sha256": "df52953de2ca56c949221ab735935df0f87196038635efd92967b2a83f915694"
+  },
+  "peerControls": [
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1D.csv.gz",
+      "sha256": "98742217b4385a552bb3a329ef86a9c6d4e89e6e8d45762d92c2c4ac9254edbc",
+      "csv_sha256": "4b34c8f6b8543a7a6e258c55e6cab76994105fa8ccbe0fc566cf97ff4a60f6b6",
+      "download": "TWSE_DLY_2330, 1D (658).csv",
+      "downloaded_at": "2026-11-28T04:26:14.794983+00:00",
+      "logs": {
+        "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-logs-2317-1D.csv.gz",
+        "sha256": "0927207895e1f4a52ff9825fd73ab70f28b921d302c5ec7ed43d64c9ec5be944",
+        "csv_sha256": "11da946457e16ddb46c69531538276464bf97fa54708fbbde754adafc742363c",
+        "download": "pine-logs-TW v6 requested candle control.csv",
+        "downloaded_at": "2026-11-28T04:26:23.625091+00:00",
+        "rows": 899
+      }
+    },
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1W.csv.gz",
+      "sha256": "db992d371c62911078587216b233accb56c9a1607a0801905f8823d6ab379a1d",
+      "csv_sha256": "fe824a0bdf8d2ac6763d9b2ee5bd70189e35340073b28b49a2be70193f8e1c0f",
+      "download": "TWSE_DLY_2330, 1W (38).csv",
+      "downloaded_at": "2026-11-28T04:29:11.275684+00:00"
+    }
+  ],
+  "controlProgram": {
+    "file": "pine-tv-taiwan-equity-ticker-options-20261128-control.pine",
+    "sha256": "27db190c77f4fbcc897298b5680dd6428d139a158a65381d48f09d9fec653a82"
+  },
+  "sources": {
+    "singles": {
+      "file": "pine-tv-taiwan-display-20261128-singles.pine",
+      "sha256": "819f39a573e0613bf0e9a2d544d2dce139fc7ec130b7f8cbe09c97bbc407e3df"
+    },
+    "unions-low": {
+      "file": "pine-tv-taiwan-display-20261128-unions-low.pine",
+      "sha256": "2b6d84cd879fc883572246e8ea8df313c44b26157f04b993d9765f469bb44d61"
+    },
+    "unions-high": {
+      "file": "pine-tv-taiwan-display-20261128-unions-high.pine",
+      "sha256": "30e03d0b3017d89710ea2072d18a9c77aaf05814341ff51baaaf4fbaeb87d79f"
+    },
+    "minus-low": {
+      "file": "pine-tv-taiwan-display-20261128-minus-low.pine",
+      "sha256": "1b20f59425bcf38100ce933e8242a420a764952c1a7330419a1d28803a89a379"
+    },
+    "minus-high": {
+      "file": "pine-tv-taiwan-display-20261128-minus-high.pine",
+      "sha256": "113220da1047b184dbaec3df50b66131d653790ff2f5caba9aee6d3a5b18d453"
+    },
+    "aliases": {
+      "file": "pine-tv-taiwan-display-20261128-aliases.pine",
+      "sha256": "740acf25ba4c95e2001de63e86ef7e8301c923692f0f97d9c5627bf8df7f12d4"
+    },
+    "aliases-off": {
+      "file": "pine-tv-taiwan-display-20261128-aliases-off.pine",
+      "sha256": "cdc74cca0b8c1f9b5cc880ecfc2d04e8bb5ebb3a2a3697226f11235b4c0deb93"
+    },
+    "equality": {
+      "file": "pine-tv-taiwan-display-20261128-equality.pine",
+      "sha256": "41b0a8658881677c921ca7dd37e034a1f5bb373498fdf16f3ad136a6a5b24ef6"
+    },
+    "integer": {
+      "file": "pine-tv-taiwan-display-20261128-integer.pine",
+      "sha256": "b58a429f52a0e2a42ea9a5d5a62c2741a4c43999ac75e30aa01e6dfdedd46fce"
+    },
+    "dynamic-return": {
+      "file": "pine-tv-taiwan-display-20261128-dynamic-return.pine",
+      "sha256": "4546837b2e2fa94eb6984fccf9295ad9078395467945fde62555c5b4ac783eb1"
+    },
+    "pairs-0": {
+      "file": "pine-tv-taiwan-display-20261128-pairs-0.pine",
+      "sha256": "5fc98efa3c56774f714dcb028d6f3cffaaee91751c82335b8bf698743a7937ad"
+    },
+    "positive": {
+      "file": "pine-tv-taiwan-display-20261128-positive.pine",
+      "sha256": "996734ec3ab2db4f823d5116ba2cd340548ccbb89347dac9d28f5ba0db80c333"
+    },
+    "complement": {
+      "file": "pine-tv-taiwan-display-20261128-complement.pine",
+      "sha256": "e3d0c9553ca3e24b179e5d56da3411414d1def2263ff122f27b11a4ceec18e08"
+    },
+    "pair-small": {
+      "file": "pine-tv-taiwan-display-20261128-pair-small.pine",
+      "sha256": "9fec65c0386782849771d42132320e56f002f016945d74ee7fa08566d344173f"
+    },
+    "operators-0": {
+      "file": "pine-tv-taiwan-display-20261128-operators-0.pine",
+      "sha256": "8c6ee171922676ad29bf37490d53b07183644556652d31f5ed7e55ef450e303a"
+    },
+    "truth-0": {
+      "file": "pine-tv-taiwan-display-20261128-truth-0.pine",
+      "sha256": "b70563d6cbfc3768443c6cc111e511d27e7f73b81eba6d5f856ffca026ab0048"
+    },
+    "truth-1": {
+      "file": "pine-tv-taiwan-display-20261128-truth-1.pine",
+      "sha256": "19e91a95658089275127d23008d3b84e7df27476f83e6bc36e4b9b9c3c9c7d09"
+    },
+    "truth-2": {
+      "file": "pine-tv-taiwan-display-20261128-truth-2.pine",
+      "sha256": "c86b5d97ff937629b518024d2ec251b6a58bf417b0c25c5cad6a082c374b2225"
+    },
+    "truth-3": {
+      "file": "pine-tv-taiwan-display-20261128-truth-3.pine",
+      "sha256": "1ad06cd46584b56a79099110e44862e3edb802a1bb321381718bb38bf2bd1c71"
+    },
+    "truth-4": {
+      "file": "pine-tv-taiwan-display-20261128-truth-4.pine",
+      "sha256": "15fa52c378b4561328305e0246d2ea42029b18b69a27f0610092fbd315dda67b"
+    },
+    "truth-5": {
+      "file": "pine-tv-taiwan-display-20261128-truth-5.pine",
+      "sha256": "8c6f1b7c5150fbc8add739929b15d362deaf696c97c4cc669a2bab66bfce892a"
+    },
+    "truth-6": {
+      "file": "pine-tv-taiwan-display-20261128-truth-6.pine",
+      "sha256": "da33572c4d4182c6c8cb6b83429a7f381c3b224a66fa9bbdd6bdc1a82f60d24e"
+    },
+    "truth-7": {
+      "file": "pine-tv-taiwan-display-20261128-truth-7.pine",
+      "sha256": "8d6e92074be9aa48033d0acecfe2a6121c5827e8cf02c0dd316b0f3999eb67fe"
+    },
+    "integer-pane": {
+      "file": "pine-tv-taiwan-display-20261128-integer-pane.pine",
+      "sha256": "c44500cb6430c65adca9b3c364bdf36fe3e63f5525e7c47f1b04dcddf413cab1"
+    },
+    "string-pane": {
+      "file": "pine-tv-taiwan-display-20261128-string-pane.pine",
+      "sha256": "803fb2bd854bf7b0f8d636fadb79bfba790e3740d08495698e3fc8a41fc70d3a"
+    },
+    "numeric-arg": {
+      "file": "pine-tv-taiwan-display-20261128-numeric-arg.pine",
+      "sha256": "50a58a3a9663bd3e764f8c7329660e222405afce0413aac9ecf3b706b235314b"
+    },
+    "dynamic-plot": {
+      "file": "pine-tv-taiwan-display-20261128-dynamic-plot.pine",
+      "sha256": "e25aa03ccb83a58d2cdcafaa89624f32925578e3b5d10d13de149e2baf42763f"
+    },
+    "peer": {
+      "file": "pine-tv-taiwan-display-20261128-peer.pine",
+      "sha256": "3b0dc070a872577c2c7b56cf487825c5b24ffcaf80b0871a1bee00da44a1b147"
+    }
+  },
+  "captures": [
+    {
+      "id": "singles",
+      "source": "singles",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (808).csv",
+      "downloaded_at": "2026-11-28T11:10:45.373Z",
+      "file": "pine-tv-taiwan-display-20261128-singles.csv.gz",
+      "packed_sha256": "5bb674ee3d09efba0de591c1b22f96b92001dc06a027a5795d197d1b848b9ca9",
+      "csv_sha256": "97f0427a1a15a366c31aab26dda4d2ec454eec071c495ead0f6955dba59b073e",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "75.00",
+          "105.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS data_window 85.00 DS all 105.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-singles.png",
+        "sha256": "6dd8cd852b7b813071379b8fa446581f1ba0513413f36f7d592acbf43a20cb23",
+        "original": "2330_2026-11-28_19-11-00.png"
+      }
+    },
+    {
+      "id": "unions-low",
+      "source": "unions-low",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (809).csv",
+      "downloaded_at": "2026-11-28T11:11:08.959Z",
+      "file": "pine-tv-taiwan-display-20261128-unions-low.csv.gz",
+      "packed_sha256": "2cd3dabd638e45f3f8cf79503ad8643c8ae3c935c5903ea5555b939d1ff62686",
+      "csv_sha256": "253fb9131a2a78eb9cdb0ddbd4e3244c8deaeeccec80bea8d083cd83bff8b514",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS M01",
+        "DS M02",
+        "DS M03",
+        "DS M04",
+        "DS M05",
+        "DS M06",
+        "DS M07",
+        "DS M08",
+        "DS M09",
+        "DS M10",
+        "DS M11",
+        "DS M12",
+        "DS M13",
+        "DS M14",
+        "DS M15"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "85.00",
+          "95.00",
+          "105.00",
+          "115.00",
+          "165.00",
+          "175.00",
+          "185.00",
+          "195.00"
+        ],
+        "dataWindow": "TW v6 display unions-low (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M08 125.00 DS M09 135.00 DS M10 145.00 DS M11 155.00 DS M12 165.00 DS M13 175.00 DS M14 185.00 DS M15 195.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-unions-low.png",
+        "sha256": "217d2f629e39c0c395706d95a593b132d1d7109f8a8027ea883a36b25ad55565",
+        "original": "2330_2026-11-28_19-11-09.png"
+      }
+    },
+    {
+      "id": "unions-high",
+      "source": "unions-high",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (810).csv",
+      "downloaded_at": "2026-11-28T11:11:25.463Z",
+      "file": "pine-tv-taiwan-display-20261128-unions-high.csv.gz",
+      "packed_sha256": "78a538c30a4989aae90713dfd178c94e8717f5f6a7aead6411497525a7bae23b",
+      "csv_sha256": "403e505b746a0b2ce26295e61f99acc46a157831719bc56998da9b37a33ec3bc",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS M16",
+        "DS M17",
+        "DS M18",
+        "DS M19",
+        "DS M20",
+        "DS M21",
+        "DS M22",
+        "DS M23",
+        "DS M24",
+        "DS M25",
+        "DS M26",
+        "DS M27",
+        "DS M28",
+        "DS M29",
+        "DS M30",
+        "DS M31"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "85.00",
+          "95.00",
+          "105.00",
+          "115.00",
+          "165.00",
+          "175.00",
+          "185.00",
+          "195.00"
+        ],
+        "dataWindow": "TW v6 display unions-high (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M24 125.00 DS M25 135.00 DS M26 145.00 DS M27 155.00 DS M28 165.00 DS M29 175.00 DS M30 185.00 DS M31 195.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-unions-high.png",
+        "sha256": "042ade08b6a0d3dbb20f3bb86850428390f66b38f755ce6e1ca21fcbbd2c47f0",
+        "original": "2330_2026-11-28_19-11-26.png"
+      }
+    },
+    {
+      "id": "minus-low",
+      "source": "minus-low",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (811).csv",
+      "downloaded_at": "2026-11-28T11:11:34.737Z",
+      "file": "pine-tv-taiwan-display-20261128-minus-low.csv.gz",
+      "packed_sha256": "c71fac7386b4d348690ee483208a3e54f031fcb502d78b4e596d7a204e357a91",
+      "csv_sha256": "15781e0b8d2184670524e9fefa807947b2194c55d0e9150b948765332e978806",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS M00",
+        "DS M01",
+        "DS M02",
+        "DS M03",
+        "DS M04",
+        "DS M05",
+        "DS M06",
+        "DS M07",
+        "DS M08",
+        "DS M09",
+        "DS M10",
+        "DS M11",
+        "DS M12",
+        "DS M13",
+        "DS M14",
+        "DS M15"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "85.00",
+          "95.00",
+          "105.00",
+          "115.00",
+          "165.00",
+          "175.00",
+          "185.00",
+          "195.00"
+        ],
+        "dataWindow": "TW v6 display minus-low (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M08 125.00 DS M09 135.00 DS M10 145.00 DS M11 155.00 DS M12 165.00 DS M13 175.00 DS M14 185.00 DS M15 195.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-minus-low.png",
+        "sha256": "dd33ded094548a1dad9e035371bc44bac91754350fd5bd9401dd5dfbd730b0f4",
+        "original": "2330_2026-11-28_19-11-35.png"
+      }
+    },
+    {
+      "id": "minus-high",
+      "source": "minus-high",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (812).csv",
+      "downloaded_at": "2026-11-28T11:11:44.363Z",
+      "file": "pine-tv-taiwan-display-20261128-minus-high.csv.gz",
+      "packed_sha256": "78a538c30a4989aae90713dfd178c94e8717f5f6a7aead6411497525a7bae23b",
+      "csv_sha256": "403e505b746a0b2ce26295e61f99acc46a157831719bc56998da9b37a33ec3bc",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS M16",
+        "DS M17",
+        "DS M18",
+        "DS M19",
+        "DS M20",
+        "DS M21",
+        "DS M22",
+        "DS M23",
+        "DS M24",
+        "DS M25",
+        "DS M26",
+        "DS M27",
+        "DS M28",
+        "DS M29",
+        "DS M30",
+        "DS M31"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "85.00",
+          "95.00",
+          "105.00",
+          "115.00",
+          "165.00",
+          "175.00",
+          "185.00",
+          "195.00"
+        ],
+        "dataWindow": "TW v6 display minus-high (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M24 125.00 DS M25 135.00 DS M26 145.00 DS M27 155.00 DS M28 165.00 DS M29 175.00 DS M30 185.00 DS M31 195.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-minus-high.png",
+        "sha256": "186481280197c83a53b38fb3c156238a0d0065d65bfe2c7f5245001f39392d00",
+        "original": "2330_2026-11-28_19-11-45.png"
+      }
+    },
+    {
+      "id": "aliases",
+      "source": "aliases",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (813).csv",
+      "downloaded_at": "2026-11-28T11:12:10.710Z",
+      "file": "pine-tv-taiwan-display-20261128-aliases.csv.gz",
+      "packed_sha256": "fda0e4fd80f01eab973939cd5c27530ff674d31c596d46b583a2f522a5c5781c",
+      "csv_sha256": "67ee30c7d8027646f58e0a59d062f6ec55ecaf2beb737349a8f0ad26ceb70bdd",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS same",
+        "DS absent",
+        "DS restore",
+        "DS minusNone",
+        "DS switch",
+        "DS screenOnly",
+        "DS screenOff",
+        "DS removeTwice",
+        "DS intersection",
+        "DS aliased",
+        "DS conditional",
+        "DS mix",
+        "DS screenAdd"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "45.00",
+          "55.00",
+          "75.00",
+          "95.00",
+          "115.00",
+          "125.00",
+          "145.00",
+          "155.00",
+          "175.00"
+        ],
+        "dataWindow": "TW v6 display aliases (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS restore 75.00 DS minusNone 85.00 DS switch 95.00 DS screenOff 115.00 DS intersection 135.00 DS aliased 145.00 DS conditional 155.00",
+        "dataWindowTruncated": false
+      },
+      "image": {
+        "file": "pine-tv-taiwan-display-20261128-aliases.png",
+        "sha256": "7c21fb8e5ec4f3266cf4d658f7384bc5b5139dddfb10304b3f847fdfc7996c96",
+        "original": "2330_2026-11-28_19-12-11.png"
+      }
+    },
+    {
+      "id": "equality",
+      "source": "equality",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (814).csv",
+      "downloaded_at": "2026-11-28T11:12:39.348Z",
+      "file": "pine-tv-taiwan-display-20261128-equality.csv.gz",
+      "packed_sha256": "91bc203e24749f0e283f2708e07b9d0eb771a22e85c5d939eb9f9bb9e1db0939",
+      "csv_sha256": "9820713509106c5e300d250bbbce018251e31c4855dc773d15bcdd8e789fe8c2",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS eq identical",
+        "DS eq distinct",
+        "DS eq set",
+        "DS eq allFive",
+        "DS eq noScreen",
+        "DS eq onlyScreen",
+        "DS eq zero"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "1.00",
+          "1.00",
+          "1.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "1.00"
+        ],
+        "dataWindow": "TW v6 display equality (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS eq identical 1.00 DS eq distinct 1.00 DS eq set 1.00 DS eq allFive 0.00 DS eq noScreen 0.00 DS eq onlyScreen 0.00 DS eq zero 1.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "positive",
+      "source": "positive",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (815).csv",
+      "downloaded_at": "2026-11-28T11:15:41.776Z",
+      "file": "pine-tv-taiwan-display-20261128-positive.csv.gz",
+      "packed_sha256": "2d8f84f97ed7f74cbbe16f560c2ce4cf1f75612335b88be4f3d111266b2d2b34",
+      "csv_sha256": "6537460bc363d04125640e766ac069e88fc79457686437c240c251def6ffe1f3",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS value 0",
+        "DS value 1",
+        "DS value 2",
+        "DS value 3",
+        "DS value 4",
+        "DS value 5",
+        "DS value 6",
+        "DS value 7",
+        "DS value 8",
+        "DS value 9",
+        "DS value 10",
+        "DS value 11",
+        "DS value 12",
+        "DS value 13",
+        "DS value 14",
+        "DS value 15",
+        "DS value 16",
+        "DS value 17",
+        "DS value 18",
+        "DS value 19",
+        "DS value 20",
+        "DS value 21",
+        "DS value 22",
+        "DS value 23",
+        "DS value 24",
+        "DS value 25",
+        "DS value 26",
+        "DS value 27",
+        "DS value 28",
+        "DS value 29",
+        "DS value 30",
+        "DS value 31"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display positive (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS value 0 0.00 DS value 1 1.00 DS value 2 2.00 DS value 3 3.00 DS value 4 4.00 DS value 5 5.00 DS value 6 6.00 DS value 7 7.00 DS value 8 8.00 DS value 9 9.00 DS value 10 10.00 DS value 11 11.00 DS value 12 12.00 DS value 13 13.00 DS value 14 14.00",
+        "dataWindowTruncated": true
+      }
+    },
+    {
+      "id": "complement",
+      "source": "complement",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (816).csv",
+      "downloaded_at": "2026-11-28T11:16:00.346Z",
+      "file": "pine-tv-taiwan-display-20261128-complement.csv.gz",
+      "packed_sha256": "41b5beb6e915997ae78ad23ab58b0ab2d2e91478844effbf5d546348af3b510f",
+      "csv_sha256": "f8b4b1510d1a5b8f6a48bc5b535809b1771c325a7a3795b957158aec5c85527a",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS value 32",
+        "DS value 33",
+        "DS value 34",
+        "DS value 35",
+        "DS value 36",
+        "DS value 37",
+        "DS value 38",
+        "DS value 39",
+        "DS value 40",
+        "DS value 41",
+        "DS value 42",
+        "DS value 43",
+        "DS value 44",
+        "DS value 45",
+        "DS value 46",
+        "DS value 47",
+        "DS value 48",
+        "DS value 49",
+        "DS value 50",
+        "DS value 51",
+        "DS value 52",
+        "DS value 53",
+        "DS value 54",
+        "DS value 55",
+        "DS value 56",
+        "DS value 57",
+        "DS value 58",
+        "DS value 59",
+        "DS value 60",
+        "DS value 61",
+        "DS value 62",
+        "DS value 63"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display complement (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS value 32 32.00 DS value 33 33.00 DS value 34 34.00 DS value 35 35.00 DS value 36 36.00 DS value 37 37.00 DS value 38 38.00 DS value 39 39.00 DS value 40 40.00 DS value 41 41.00 DS value 42 42.00 DS value 43 43.00 DS value 44 44.00 DS value 45 45.00 DS value 46 46.00",
+        "dataWindowTruncated": true
+      }
+    },
+    {
+      "id": "pair-small",
+      "source": "pair-small",
+      "timeframe": "1D",
+      "calculatedBars": 8,
+      "original": "TWSE_DLY_2330, 1D (817).csv",
+      "downloaded_at": "2026-11-28T11:16:08.850Z",
+      "file": "pine-tv-taiwan-display-20261128-pair-small.csv.gz",
+      "packed_sha256": "39eb8a1abf2d4f5f443c976c7c1398cb9716d2553eceb1a3f0d9a35e3e3526eb",
+      "csv_sha256": "8b1f4a72de24e42cd3e0b355c34c0bc2296f53b999989c596319c0ef5725ce24",
+      "exported": 300,
+      "activeRows": 8,
+      "first": 1794963600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS packed pair"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display pair-small (8) DS ordinal 7.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS packed pair 135.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-0",
+      "source": "truth-0",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (818).csv",
+      "downloaded_at": "2026-11-28T11:17:09.651Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-0.csv.gz",
+      "packed_sha256": "ee54fa1ba8697e631c68d176d2e20110a544f24ee222fadc011e8b8b7d23de85",
+      "csv_sha256": "3a1789ecc196f1a6abfc2fae01a3b01731dd8d537f2b4e9e8bd42e54dd4e0cb6",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 0",
+        "DS truth 1",
+        "DS truth 2",
+        "DS truth 3",
+        "DS truth 4",
+        "DS truth 5",
+        "DS truth 6",
+        "DS truth 7"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-0 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 0 7.00 DS truth 1 7.00 DS truth 2 7.00 DS truth 3 7.00 DS truth 4 7.00 DS truth 5 7.00 DS truth 6 7.00 DS truth 7 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-1",
+      "source": "truth-1",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (819).csv",
+      "downloaded_at": "2026-11-28T11:17:26.541Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-1.csv.gz",
+      "packed_sha256": "d6f89ff1b6720d714c3836ed08219e0f1060dc5a3c87e58f6d11ed4b32d0c43f",
+      "csv_sha256": "2aa701e60828b051d4148849a3093b6ea145543c05040d1687bd3daf165a4824",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 8",
+        "DS truth 9",
+        "DS truth 10",
+        "DS truth 11",
+        "DS truth 12",
+        "DS truth 13",
+        "DS truth 14",
+        "DS truth 15"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-1 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 8 7.00 DS truth 9 7.00 DS truth 10 7.00 DS truth 11 7.00 DS truth 12 7.00 DS truth 13 7.00 DS truth 14 7.00 DS truth 15 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-2",
+      "source": "truth-2",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (820).csv",
+      "downloaded_at": "2026-11-28T11:17:38.234Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-2.csv.gz",
+      "packed_sha256": "9c530c373656026698e5e3012a3d4419872bda11e0387252414d4edd2e863705",
+      "csv_sha256": "773c3025cdc77c7db4712f4813fd9b9a9ec2a698d8f9e4804fe1c0daf7d4cb16",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 16",
+        "DS truth 17",
+        "DS truth 18",
+        "DS truth 19",
+        "DS truth 20",
+        "DS truth 21",
+        "DS truth 22",
+        "DS truth 23"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-2 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 16 7.00 DS truth 17 7.00 DS truth 18 7.00 DS truth 19 7.00 DS truth 20 7.00 DS truth 21 7.00 DS truth 22 7.00 DS truth 23 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-3",
+      "source": "truth-3",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (821).csv",
+      "downloaded_at": "2026-11-28T11:17:49.922Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-3.csv.gz",
+      "packed_sha256": "7948a087487eb96da14ef287c4efac9b78ddb7c4ca55f3fc7630dc06e22f7f90",
+      "csv_sha256": "fcb6972327919de919b9805a081823e1c4c9b31fc289cb84230894ca9db74daa",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 24",
+        "DS truth 25",
+        "DS truth 26",
+        "DS truth 27",
+        "DS truth 28",
+        "DS truth 29",
+        "DS truth 30",
+        "DS truth 31"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-3 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 24 7.00 DS truth 25 7.00 DS truth 26 7.00 DS truth 27 7.00 DS truth 28 7.00 DS truth 29 7.00 DS truth 30 7.00 DS truth 31 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-4",
+      "source": "truth-4",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (822).csv",
+      "downloaded_at": "2026-11-28T11:18:06.249Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-4.csv.gz",
+      "packed_sha256": "268fba1800da48961feb3709c9365846ffc2a8c1e0b03032faf684f2089d8ade",
+      "csv_sha256": "07b63188b840b3e5a7ef0e92803d292d91d1361c03680938ef34a8fdc05ca8e9",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 32",
+        "DS truth 33",
+        "DS truth 34",
+        "DS truth 35",
+        "DS truth 36",
+        "DS truth 37",
+        "DS truth 38",
+        "DS truth 39"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-4 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 32 7.00 DS truth 33 7.00 DS truth 34 7.00 DS truth 35 7.00 DS truth 36 7.00 DS truth 37 7.00 DS truth 38 7.00 DS truth 39 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-5",
+      "source": "truth-5",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (823).csv",
+      "downloaded_at": "2026-11-28T11:18:18.142Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-5.csv.gz",
+      "packed_sha256": "6006bbbe882addbea3ff4da1d3715ab3f0c876ec04d74893bd9e6dbc95e0de04",
+      "csv_sha256": "0f201a9cd831e352e4c76e1de8b94aa80df2ed44034662ed08abb610c8d15bca",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 40",
+        "DS truth 41",
+        "DS truth 42",
+        "DS truth 43",
+        "DS truth 44",
+        "DS truth 45",
+        "DS truth 46",
+        "DS truth 47"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-5 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 40 7.00 DS truth 41 7.00 DS truth 42 7.00 DS truth 43 7.00 DS truth 44 7.00 DS truth 45 7.00 DS truth 46 7.00 DS truth 47 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-6",
+      "source": "truth-6",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (824).csv",
+      "downloaded_at": "2026-11-28T11:18:30.723Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-6.csv.gz",
+      "packed_sha256": "56edf36c0b8addf72dedaf108fd78ab4661e7091a07cb1cb855b7d4efdf94fa5",
+      "csv_sha256": "359fad435ba6e93ef9b1e57481c883ac23f94b15967fd6b05b8ac16ef5e626ad",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 48",
+        "DS truth 49",
+        "DS truth 50",
+        "DS truth 51",
+        "DS truth 52",
+        "DS truth 53",
+        "DS truth 54",
+        "DS truth 55"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-6 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 48 7.00 DS truth 49 7.00 DS truth 50 7.00 DS truth 51 7.00 DS truth 52 7.00 DS truth 53 7.00 DS truth 54 7.00 DS truth 55 7.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "truth-7",
+      "source": "truth-7",
+      "timeframe": "1D",
+      "calculatedBars": 64,
+      "original": "TWSE_DLY_2330, 1D (825).csv",
+      "downloaded_at": "2026-11-28T11:18:43.272Z",
+      "file": "pine-tv-taiwan-display-20261128-truth-7.csv.gz",
+      "packed_sha256": "a25ec174faabe69b290c2d7ad1ffebf0af01554d89938a56a2c4d407edeb41bb",
+      "csv_sha256": "884fa89719a8b90ee03eb940b94347368dc173c8c53e43ce0f62c178beaf567d",
+      "exported": 300,
+      "activeRows": 64,
+      "first": 1787619600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS truth 56",
+        "DS truth 57",
+        "DS truth 58",
+        "DS truth 59",
+        "DS truth 60",
+        "DS truth 61",
+        "DS truth 62",
+        "DS truth 63"
+      ],
+      "ui": {
+        "legend": [
+          "35.00"
+        ],
+        "dataWindow": "TW v6 display truth-7 (64) DS ordinal 63.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS truth 56 7.00 DS truth 57 7.00 DS truth 58 7.00 DS truth 59 7.00 DS truth 60 7.00 DS truth 61 7.00 DS truth 62 7.00 DS truth 63 15.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-repeat",
+      "source": "singles",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (826).csv",
+      "downloaded_at": "2026-11-28T11:22:15.144Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-repeat.csv.gz",
+      "packed_sha256": "5bb674ee3d09efba0de591c1b22f96b92001dc06a027a5795d197d1b848b9ca9",
+      "csv_sha256": "97f0427a1a15a366c31aab26dda4d2ec454eec071c495ead0f6955dba59b073e",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "75.00",
+          "105.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS data_window 85.00 DS all 105.00",
+        "dataWindowTruncated": false
+      },
+      "repeatOf": "singles",
+      "byteIdentical": true
+    },
+    {
+      "id": "peer",
+      "source": "peer",
+      "timeframe": "1D",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 1D (827).csv",
+      "downloaded_at": "2026-11-28T11:22:23.379Z",
+      "file": "pine-tv-taiwan-display-20261128-peer.csv.gz",
+      "packed_sha256": "db29bda6d3f130775d8417cadb06d88bf6cb25f002d4c0b18e5c4dca4e6471a2",
+      "csv_sha256": "83ac70343013c21e88e7631ca25b97f793cf3275125457973744d588903851c9",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795395600000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-W",
+      "source": "singles",
+      "timeframe": "1W",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1W (67).csv",
+      "downloaded_at": "2026-11-28T11:26:16.784Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-W.csv.gz",
+      "packed_sha256": "1de3fe8dd562b6d1485c2235fcefcf71202fef0f1fccd1f6e2f2ce7d679869e0",
+      "csv_sha256": "05dbe541c197c88069fb5ba9de57199094c9e50813e0e466b94dd6ed67c1805c",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1762131600000,
+      "last": 1795395600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "190.00",
+          "230.00",
+          "260.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,395,600,000.00 DS close time 1,795,757,100,000.00 DS volume 247,952,600.00 DS data_window 240.00 DS all 260.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-W",
+      "source": "peer",
+      "timeframe": "1W",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 1W (68).csv",
+      "downloaded_at": "2026-11-28T11:26:25.674Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-W.csv.gz",
+      "packed_sha256": "a8361766b35cea2b12d84c5ab1c456b90e01b45738411c6165d8bb620eda0a3c",
+      "csv_sha256": "2efcf35ab72327bff9f6b01108a6a69738de3085742f79758929447303976e0a",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1793062800000,
+      "last": 1795395600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "190.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,395,600,000.00 DS close time 1,795,757,100,000.00 DS volume 247,952,600.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-M",
+      "source": "singles",
+      "timeframe": "1M",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1M (65).csv",
+      "downloaded_at": "2026-11-28T11:26:49.484Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-M.csv.gz",
+      "packed_sha256": "0bde0730b4952685f78e096baa234599f63f25824535bf51991233933ce4c670",
+      "csv_sha256": "fbf239ebe4d363ce9cf542bcd210df7fcd40ba7be3207f29497e156c5ac1e52f",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1651539600000,
+      "last": 1793581200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−130.00",
+          "−90.00",
+          "−60.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,793,581,200,000.00 DS close time 1,796,016,300,000.00 DS volume 1,007,238,760.00 DS data_window −80.00 DS all −60.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-M",
+      "source": "peer",
+      "timeframe": "1M",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 1M (66).csv",
+      "downloaded_at": "2026-11-28T11:26:58.651Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-M.csv.gz",
+      "packed_sha256": "d631a061521e6e70176a68a5237315382c28e78429dc5a5b72736aca457c3a1d",
+      "csv_sha256": "ad35022579ca4df7c634be7c57a5e17eda5e68b83ff3d10fa4f02579b3ef4b4a",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1782867600000,
+      "last": 1793581200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−130.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,793,581,200,000.00 DS close time 1,796,016,300,000.00 DS volume 1,007,238,760.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-1",
+      "source": "singles",
+      "timeframe": "1",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1 (92).csv",
+      "downloaded_at": "2026-11-28T11:27:09.489Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-1.csv.gz",
+      "packed_sha256": "fb830f404666ab1f9399dfdaa42283dc4ff6e9744bc12c4b0a2f7ad7ec15d0df",
+      "csv_sha256": "b0ebf07a8723de602fa4875331e0dc255df3c096fc2f2f274d381f30a5fa60ee",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1795753680000,
+      "last": 1795757040000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "30.00",
+          "60.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,757,040,000.00 DS close time 1,795,757,100,000.00 DS volume 240,000.00 DS data_window 40.00 DS all 60.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-1",
+      "source": "peer",
+      "timeframe": "1",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 1 (93).csv",
+      "downloaded_at": "2026-11-28T11:27:18.453Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-1.csv.gz",
+      "packed_sha256": "9de36b914993bf7fd606a280cca5a4107d5b4f920b6bdc052c3fc7954c6e95b3",
+      "csv_sha256": "ba01174a1bb5a92ed96d543b5e75b1127d0fc90cb2ab2aeed5b839078e49795e",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795756800000,
+      "last": 1795757040000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,757,040,000.00 DS close time 1,795,757,100,000.00 DS volume 240,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-5",
+      "source": "singles",
+      "timeframe": "5",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 5 (43).csv",
+      "downloaded_at": "2026-11-28T11:27:39.171Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-5.csv.gz",
+      "packed_sha256": "694346def1c5ba7d41b6dc887b57af9768ad3eec9c8a50bf3ba1e26ad1c01bd7",
+      "csv_sha256": "3376ed481261f2cec2b1a1bc55173f5f5d9a77ef34affbc339f3b99ef9b32b5b",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1795670100000,
+      "last": 1795756800000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "30.00",
+          "60.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,756,800,000.00 DS close time 1,795,757,100,000.00 DS volume 957,000.00 DS data_window 40.00 DS all 60.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-5",
+      "source": "peer",
+      "timeframe": "5",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 5 (44).csv",
+      "downloaded_at": "2026-11-28T11:27:48.529Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-5.csv.gz",
+      "packed_sha256": "b25cd28771516cd0114167d1fbefddfabdcc355f63880609510c0fd37430b869",
+      "csv_sha256": "f5aa193268acd2228f048840fe81ebc34b0554ab58bec3a13bade389c2cf6228",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795755600000,
+      "last": 1795756800000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,756,800,000.00 DS close time 1,795,757,100,000.00 DS volume 957,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-10",
+      "source": "singles",
+      "timeframe": "10",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 10 (41).csv",
+      "downloaded_at": "2026-11-28T11:27:59.434Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-10.csv.gz",
+      "packed_sha256": "5be15e8612a91ba99638d12c347ee0af31979cfaed17e9f75ae9ae7815731175",
+      "csv_sha256": "91a95c5b7b5bf4c93da37dfb1fb921ed444d7b29e436a001462e85f1abec72e0",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1795584000000,
+      "last": 1795756800000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "30.00",
+          "60.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,756,800,000.00 DS close time 1,795,757,100,000.00 DS volume 957,000.00 DS data_window 40.00 DS all 60.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-10",
+      "source": "peer",
+      "timeframe": "10",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 10 (42).csv",
+      "downloaded_at": "2026-11-28T11:28:07.186Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-10.csv.gz",
+      "packed_sha256": "3a1c3217c831b6f5256a9d672c669f270059f02b8e95be604aa9a3f3973b3c68",
+      "csv_sha256": "c6131c3df2c5390dd34311d55971cfb62183da373aa2fecfb57d80d3db5778d3",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795754400000,
+      "last": 1795756800000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−10.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,756,800,000.00 DS close time 1,795,757,100,000.00 DS volume 957,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-15",
+      "source": "singles",
+      "timeframe": "15",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 15 (41).csv",
+      "downloaded_at": "2026-11-28T11:28:26.318Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-15.csv.gz",
+      "packed_sha256": "8b1fb7f7c17a61318ab1605ad71b569894737e12ab0caad2f58423ed886d50f0",
+      "csv_sha256": "f30f7b9a056f038a2f7216d2fbe222c246db9f2b5f8330c000689361f418ef84",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1795497300000,
+      "last": 1795756500000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−15.00",
+          "25.00",
+          "55.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,756,500,000.00 DS close time 1,795,757,100,000.00 DS volume 2,109,000.00 DS data_window 35.00 DS all 55.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-15",
+      "source": "peer",
+      "timeframe": "15",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 15 (42).csv",
+      "downloaded_at": "2026-11-28T11:28:35.832Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-15.csv.gz",
+      "packed_sha256": "6c6410bf5829d25797527fe3bda1dd3f9c866259a6f4c0fc0115b0dc351dfea3",
+      "csv_sha256": "dbfd16b0aa996093e2dd356b29116fcf5d2556340233839b8cf57f8681be911c",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795752900000,
+      "last": 1795756500000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−15.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,756,500,000.00 DS close time 1,795,757,100,000.00 DS volume 2,109,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-30",
+      "source": "singles",
+      "timeframe": "30",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 30 (46).csv",
+      "downloaded_at": "2026-11-28T11:28:47.186Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-30.csv.gz",
+      "packed_sha256": "7556065756a4208216634073d35f079d745c48dfc74b0c8054c3b30fb852f05e",
+      "csv_sha256": "8152588209b2d248eca1e7cad7ff357dbed2b58a0cd1217d4563a5011be2b2fb",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1795064400000,
+      "last": 1795755600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−5.00",
+          "35.00",
+          "65.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,755,600,000.00 DS close time 1,795,757,100,000.00 DS volume 4,822,000.00 DS data_window 45.00 DS all 65.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-30",
+      "source": "peer",
+      "timeframe": "30",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 30 (47).csv",
+      "downloaded_at": "2026-11-28T11:28:56.745Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-30.csv.gz",
+      "packed_sha256": "00c00fc3beb438978faad0851957baca15b5ff45296bd5cba1c92a949e98c8ff",
+      "csv_sha256": "46656f3f7b749c8a73a42f0beb3c577a0c8c012959814d8b58ece6959ced5ea5",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795748400000,
+      "last": 1795755600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−5.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,755,600,000.00 DS close time 1,795,757,100,000.00 DS volume 4,822,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "singles-60",
+      "source": "singles",
+      "timeframe": "60",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 60 (124).csv",
+      "downloaded_at": "2026-11-28T11:29:17.190Z",
+      "file": "pine-tv-taiwan-display-20261128-singles-60.csv.gz",
+      "packed_sha256": "b7a35e9fc6894a242e8014e432a9e068df96d60a018250a525e7bfec6dcd330a",
+      "csv_sha256": "2ec3b6a3746d45b3caa145f06a2e61b3c40f29ea69d57ce9ae97ae46e5e33b9f",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1794531600000,
+      "last": 1795755600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS pane",
+        "DS price_scale",
+        "DS status_line",
+        "DS data_window",
+        "DS pine_screener",
+        "DS all"
+      ],
+      "ui": {
+        "legend": [
+          "−5.00",
+          "35.00",
+          "65.00"
+        ],
+        "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,755,600,000.00 DS close time 1,795,757,100,000.00 DS volume 4,822,000.00 DS data_window 45.00 DS all 65.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "peer-60",
+      "source": "peer",
+      "timeframe": "60",
+      "calculatedBars": 5,
+      "original": "TWSE_DLY_2330, 60 (125).csv",
+      "downloaded_at": "2026-11-28T11:29:25.787Z",
+      "file": "pine-tv-taiwan-display-20261128-peer-60.csv.gz",
+      "packed_sha256": "1e2b903bd3a85c061e443de485ac8caeacc0d5c4ecc93142e9c44053266f1d3f",
+      "csv_sha256": "f6c452a6e26f0b2e13677cbde4e4a83cedbc337801cb0e6182bdf3c25333bcc0",
+      "exported": 300,
+      "activeRows": 5,
+      "first": 1795741200000,
+      "last": 1795755600000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS peer pt",
+        "DS peer pend",
+        "DS peer po",
+        "DS peer ph",
+        "DS peer pl",
+        "DS peer pc",
+        "DS peer pv",
+        "DS peer change",
+        "DS peer pane"
+      ],
+      "ui": {
+        "legend": [
+          "−5.00",
+          "14.00"
+        ],
+        "dataWindow": "TW v6 display peer (5) DS ordinal 4.00 DS time 1,795,755,600,000.00 DS close time 1,795,757,100,000.00 DS volume 4,822,000.00 DS peer pt 1,795,395,600,000.00 DS peer pend 1,795,757,100,000.00 DS peer po 205.00 DS peer ph 226.50 DS peer pl 204.00 DS peer pc 219.00 DS peer pv 268,344,586.00 DS peer change 14.00",
+        "dataWindowTruncated": false
+      }
+    },
+    {
+      "id": "aliases-off",
+      "source": "aliases-off",
+      "timeframe": "1D",
+      "calculatedBars": 55,
+      "original": "TWSE_DLY_2330, 1D (828).csv",
+      "downloaded_at": "2026-11-28T11:29:34.644Z",
+      "file": "pine-tv-taiwan-display-20261128-aliases-off.csv.gz",
+      "packed_sha256": "fda0e4fd80f01eab973939cd5c27530ff674d31c596d46b583a2f522a5c5781c",
+      "csv_sha256": "67ee30c7d8027646f58e0a59d062f6ec55ecaf2beb737349a8f0ad26ceb70bdd",
+      "exported": 300,
+      "activeRows": 55,
+      "first": 1788742800000,
+      "last": 1795741200000,
+      "titles": [
+        "DS ordinal",
+        "DS time",
+        "DS close time",
+        "DS volume",
+        "DS control",
+        "DS same",
+        "DS absent",
+        "DS restore",
+        "DS minusNone",
+        "DS switch",
+        "DS screenOnly",
+        "DS screenOff",
+        "DS removeTwice",
+        "DS intersection",
+        "DS aliased",
+        "DS conditional",
+        "DS mix",
+        "DS screenAdd"
+      ],
+      "ui": {
+        "legend": [
+          "35.00",
+          "45.00",
+          "55.00",
+          "75.00",
+          "95.00",
+          "115.00",
+          "125.00",
+          "145.00",
+          "175.00"
+        ],
+        "dataWindow": "TW v6 display aliases-off (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS restore 75.00 DS minusNone 85.00 DS switch 95.00 DS screenOff 115.00 DS intersection 135.00 DS aliased 145.00",
+        "dataWindowTruncated": false
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "integer-pane",
+      "phase": "compile",
+      "code": "CE10123",
+      "line": 9,
+      "column": 10,
+      "message": "Cannot call \"int\" with argument \"x\"=\"display.pane\". An argument of \"const plot_display\" type was used but a \"simple int\" is expected."
+    },
+    {
+      "source": "string-pane",
+      "phase": "compile",
+      "code": "CE10123",
+      "line": 9,
+      "column": 30,
+      "message": "Cannot call \"str.tostring\" with argument \"value\"=\"display.pane\". An argument of \"const plot_display\" type was used but a \"series float\" is expected."
+    },
+    {
+      "source": "numeric-arg",
+      "phase": "compile",
+      "code": "CE10068",
+      "line": 9,
+      "column": 35,
+      "message": "Invalid argument \"display\" in \"plot\" call. Possible values: [display.pane, display.data_window, display.status_line, display.price_scale, display.pine_screener, display.none, display.all]"
+    },
+    {
+      "source": "dynamic-plot",
+      "phase": "compile",
+      "code": "CE10123",
+      "line": 9,
+      "column": 35,
+      "message": "Cannot call \"plot\" with argument \"display\"=\"operator ?:\". An argument of \"series plot_simple_display\" type was used but a \"input plot_display\" is expected."
+    },
+    {
+      "source": "dynamic-return",
+      "phase": "compile",
+      "code": "CE10139",
+      "line": 12,
+      "column": 8,
+      "message": "const built-in variable can not be used as return value in if statement in case its condition is not constant."
+    },
+    {
+      "source": "operators-0",
+      "phase": "compile",
+      "code": "CE10123",
+      "line": 13,
+      "column": 5,
+      "message": "Cannot call \"operator +\" with argument \"expr0\"=\"call \"operator ?:\" (series plot_display)\". An argument of \"series plot_display\" type was used but a \"const int\" is expected."
+    },
+    {
+      "source": "integer",
+      "phase": "compile",
+      "code": "CE10123",
+      "line": 9,
+      "column": 10,
+      "message": "Cannot call \"int\" with argument \"x\"=\"display.none\". An argument of \"const plot_simple_display\" type was used but a \"simple int\" is expected."
+    }
+  ],
+  "nativeFailure": {
+    "source": "pairs-0",
+    "message": "Internal server pine compilation error",
+    "outputAvailable": false
+  }
+}

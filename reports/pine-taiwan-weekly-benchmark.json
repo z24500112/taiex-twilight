@@ -1,0 +1,1190 @@
+{
+  "fixture": "pine-tv-taiwan-weekly-benchmark-20261127.json",
+  "fixture_sha256": "35273b35e59abc06a7fb1c239a14e6ad7cd105c191cda1bcd25e6f81c7736e41",
+  "cutoff": "2026-11-26",
+  "chartBars": 300,
+  "warmup": 5,
+  "peerWeeks": 78,
+  "formingWeeks": [
+    1795395600000
+  ],
+  "differentWeeks": [
+    {
+      "time": 1777251600000,
+      "fields": {
+        "volume": {
+          "native": 2252976589,
+          "site": 2252976586
+        }
+      }
+    },
+    {
+      "time": 1777856400000,
+      "fields": {
+        "volume": {
+          "native": 2674332875,
+          "site": 2674332879
+        }
+      }
+    },
+    {
+      "time": 1778461200000,
+      "fields": {
+        "volume": {
+          "native": 1891411137,
+          "site": 1891411136
+        }
+      }
+    },
+    {
+      "time": 1780275600000,
+      "fields": {
+        "volume": {
+          "native": 1325919975,
+          "site": 1325919979
+        }
+      }
+    },
+    {
+      "time": 1780880400000,
+      "fields": {
+        "volume": {
+          "native": 1717091251,
+          "site": 1717091255
+        }
+      }
+    },
+    {
+      "time": 1782090000000,
+      "fields": {
+        "volume": {
+          "native": 1328441021,
+          "site": 1328441026
+        }
+      }
+    },
+    {
+      "time": 1795395600000,
+      "fields": {
+        "volume": {
+          "native": 4470000077,
+          "site": null
+        }
+      }
+    }
+  ],
+  "exclusions": {
+    "native": [
+      [
+        1795395600000,
+        "forming ETF week"
+      ],
+      [
+        1795482000000,
+        "forming ETF week"
+      ],
+      [
+        1795568400000,
+        "forming ETF week"
+      ],
+      [
+        1795654800000,
+        "forming ETF week"
+      ]
+    ],
+    "site": [
+      [
+        1777251600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1777338000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1777424400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1777510800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1777856400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1777942800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778029200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778115600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778202000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778461200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778547600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778634000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778720400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1778806800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779066000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779152400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779238800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779325200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779411600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779670800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779757200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779843600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1779930000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780016400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780275600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780362000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780448400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780534800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780621200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780880400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1780966800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781053200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781139600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781226000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781485200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781571600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781658000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1781744400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782090000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782176400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782262800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782349200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782435600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782694800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782781200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782867600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1782954000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783040400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783299600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783386000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783472400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783558800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783904400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1783990800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784077200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784163600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784250000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784509200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784595600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784682000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784768400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1784854800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1785114000000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1785200400000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1785286800000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1785373200000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1785459600000,
+        "different ETF weekly input within lookback"
+      ],
+      [
+        1795395600000,
+        "forming ETF week"
+      ],
+      [
+        1795482000000,
+        "forming ETF week"
+      ],
+      [
+        1795568400000,
+        "forming ETF week"
+      ],
+      [
+        1795654800000,
+        "forming ETF week"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v1.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v2.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v3.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer week": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer prior close": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four peer weeks": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Four chart bars": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Excess return": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Peer trend": {
+            "compared": 229,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 1603,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

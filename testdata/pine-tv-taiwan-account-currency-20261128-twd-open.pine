@@ -1,0 +1,62 @@
+//@version=6
+strategy("TW v6 cancel TWD open", overlay = false, precision = 12, currency = currency.TWD, initial_capital = 1000000, pyramiding = 3, process_orders_on_close = false, calc_on_order_fills = false, use_bar_magnifier = false, calc_bars_count = 300)
+phase = bar_index % 16
+if phase == 0
+    strategy.entry("discard", strategy.long, qty = 7)
+    strategy.cancel("discard")
+    strategy.order("survivor", strategy.long, qty = 2)
+    strategy.cancel("no such ID")
+if phase == 1
+    strategy.cancel("survivor")
+if phase == 2
+    strategy.close("survivor", comment = "timed exit")
+if phase == 4
+    strategy.order("limit", strategy.long, qty = 9, limit = close * 1.5)
+    strategy.order("stop", strategy.short, qty = 8, stop = close * 1.5)
+    strategy.cancel_all()
+    strategy.order("after", strategy.short, qty = 3)
+if phase == 5
+    strategy.order("resting", strategy.long, qty = 11, limit = close * 0.25)
+if phase == 6
+    strategy.cancel("resting")
+    strategy.order("resting", strategy.long, qty = 3)
+if phase == 8
+    strategy.entry("bracketed", strategy.long, qty = 4)
+if phase == 9
+    strategy.exit("bracket", from_entry = "bracketed", stop = low * 0.5, limit = close * 0.75)
+    strategy.cancel("bracket")
+if phase == 10
+    strategy.close("bracketed", comment = "released exit")
+if phase == 12
+    strategy.order("reused", strategy.short, qty = 5, limit = close * 3)
+    strategy.cancel("reused")
+    strategy.order("reused", strategy.long, qty = 1)
+if phase == 14
+    strategy.close_all(comment = "end cycle")
+last = strategy.closedtrades - 1
+value = phase % 4 == 0 ? na : phase % 4 == 1 ? -close : phase % 4 == 2 ? 0.0 : high - low
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(strategy.account_currency == syminfo.currency ? 1 : 0, "Same currency")
+plot(strategy.account_currency == "TWD" ? 1 : 0, "TWD account")
+plot(strategy.account_currency == "USD" ? 1 : 0, "USD account")
+plot(strategy.convert_to_account(1), "One to account")
+plot(strategy.convert_to_symbol(1), "One to symbol")
+plot(strategy.convert_to_account(value), "Amount to account")
+plot(strategy.convert_to_symbol(value), "Amount to symbol")
+plot(request.currency_rate(syminfo.currency, strategy.account_currency), "Daily to account")
+plot(request.currency_rate(strategy.account_currency, syminfo.currency), "Daily to symbol")
+plot(strategy.position_size, "Position")
+plot(strategy.position_avg_price, "Average entry")
+plot(strategy.opentrades, "Open trades")
+plot(strategy.closedtrades, "Closed trades")
+plot(strategy.closedtrades.first_index, "First closed index")
+plot(strategy.closedtrades.entry_bar_index(last), "Last entry bar")
+plot(strategy.closedtrades.exit_bar_index(last), "Last exit bar")
+plot(strategy.closedtrades.size(last), "Last size")
+plot(strategy.closedtrades.entry_price(last), "Last entry")
+plot(strategy.closedtrades.exit_price(last), "Last exit")
+plot(strategy.openprofit, "Open profit")
+plot(strategy.netprofit, "Net profit")
+plot(strategy.closedtrades.profit(last), "Last profit")

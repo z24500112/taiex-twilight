@@ -1,0 +1,57 @@
+//@version=5
+indicator("Pine Taiwan Map References 5", precision=10)
+type QuotePack
+    float price
+    array<float> ticks
+m = map.new<string, float>()
+m.put("B", close)
+map.put(m, "A", open)
+m.put("X", na)
+m.put("B", high)
+wasMissing = m.contains("X")
+quotedMissing = m.get("X")
+beforeOrder = array.join(m.keys(), "~")
+beforeValues = array.join(m.values(), "~")
+c = m.copy()
+m.remove("A")
+m.put("A", low)
+source = map.new<string, float>()
+source.put("X", (close + open) / 2.0)
+source.put("C", volume / 1e6)
+map.put_all(m, source)
+rowKeys = m.keys()
+rowValues = m.values()
+rowKeys.set(0, "CHANGED")
+rowValues.set(0, 197.0)
+asAlias = m
+last = asAlias.remove("C")
+m.put("C", last)
+float total = 0.0
+string ordered = ""
+for [key, value] in m
+    total += nz(value)
+    ordered += key
+oldMap = m[1]
+old = na(oldMap) ? na : oldMap.get("B")
+q = QuotePack.new(close, array.from(open, high))
+qm = map.new<string, QuotePack>()
+qm.put("first", q)
+qm.put("second", q)
+qmCopy = qm.copy()
+byRef = qmCopy.get("first")
+byRef.price += 0.25
+byRef.ticks.set(0, close + 0.5)
+qmCopy.put("first", QuotePack.new(low, array.from(close)))
+same = qm.get("second")
+sameAlias = qmCopy.get("second")
+qmMatrix = matrix.new<QuotePack>(1, 2, same)
+qmCopyMatrix = qmMatrix.copy()
+fromRow = qmCopyMatrix.row(0)
+rowReference = fromRow.get(1)
+rowReference.price += 0.5
+qmCopyMatrix.set(0, 1, QuotePack.new(open, array.from(low)))
+source.clear()
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1793667600000 and time <= 1795482000000
+    log.info("TWMW|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(m.size()) + "|" + n(old) + "|" + n(wasMissing ? 1 : 0) + "|" + n(quotedMissing) + "|" + n(m.contains("never") ? 1 : 0) + "|" + n(m.remove("never")) + "|" + n(c.get("B")) + "|" + n(c.get("A")) + "|" + n(m.get("A")) + "|" + n(m.get("X")) + "|" + n(last) + "|" + n(m.get("B")) + "|" + n(rowValues.get(0)) + "|" + n(total) + "|" + n(c.size()) + "|" + n(source.size()) + "|" + n(same.price) + "|" + n(sameAlias.price) + "|" + n(same.ticks.get(0)) + "|" + n(qmCopy.get("first").price) + "|" + n(qmMatrix.get(0, 1).price) + "|" + n(qmCopyMatrix.get(0, 0).price) + "|" + n(qmCopyMatrix.get(0, 1).price) + "|" + (beforeOrder) + "|" + (beforeValues) + "|" + (ordered) + "|" + (array.join(m.keys(), "~")) + "|" + (array.join(rowKeys, "~")))
+plot(time >= 1793667600000 and time <= 1795482000000 ? (m.size()) : na, "CM_size")

@@ -1,0 +1,599 @@
+{
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "cutoff": "2026-11-26",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "observed": "2026-11-27",
+  "captures": [
+    {
+      "kind": "positions",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v6.pine",
+      "source_sha256": "1c85e5c47242acfd2f61186e40ade3b2b4b404f40dc8f763832a5a1652ad715d",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (195).csv",
+      "packed_sha256": "18daade53fc9fa8ef0a77e750794a69d559d43cf22c6081617e15eb93ae20f92",
+      "csv_sha256": "bc2c8ad36478bcc477fd4acd6a320138c47816d0b9e8e896a742fdf092df75b7",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v6-trades.csv.gz",
+        "original": "TW_position_peaks_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "positions",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v5.pine",
+      "source_sha256": "5e9a91d0bd50e07ce4a1669a27ab7a0904ef4db6196c496dc4ae41f548ee1af1",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (196).csv",
+      "packed_sha256": "18daade53fc9fa8ef0a77e750794a69d559d43cf22c6081617e15eb93ae20f92",
+      "csv_sha256": "bc2c8ad36478bcc477fd4acd6a320138c47816d0b9e8e896a742fdf092df75b7",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v5-trades.csv.gz",
+        "original": "TW_position_peaks_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "positions",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v4.pine",
+      "source_sha256": "8814d12032c4cd829fd1e01e93debce3bae12954dc71c25635ce36911199a48d",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (197).csv",
+      "packed_sha256": "18daade53fc9fa8ef0a77e750794a69d559d43cf22c6081617e15eb93ae20f92",
+      "csv_sha256": "bc2c8ad36478bcc477fd4acd6a320138c47816d0b9e8e896a742fdf092df75b7",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v4-trades.csv.gz",
+        "original": "TW_position_peaks_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "positions",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v3.pine",
+      "source_sha256": "f8cb57764276171e0fb168b13e624a6e2492c5e4f4b11cfc6d5a76f383842024",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (198).csv",
+      "packed_sha256": "643a351295bce8ed3449b908173b31cede159e6de8709789050953fd5bdacaf0",
+      "csv_sha256": "aacf1a16cba54698c793bd5022b5c587306d577af0d180df34e30272ddb3fb57",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v3-trades.csv.gz",
+        "original": "TW_position_peaks_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "positions",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v2.pine",
+      "source_sha256": "e92d8b0214190c3744dc96a119ff3291203304beed72c38a39eac807151b02f2",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (199).csv",
+      "packed_sha256": "643a351295bce8ed3449b908173b31cede159e6de8709789050953fd5bdacaf0",
+      "csv_sha256": "aacf1a16cba54698c793bd5022b5c587306d577af0d180df34e30272ddb3fb57",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v2-trades.csv.gz",
+        "original": "TW_position_peaks_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "positions",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-v1.pine",
+      "source_sha256": "e59ea1bcaacfe23addd8f8dcec444942f34ab4e67d1183e5e1cbf349a666c0e9",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (200).csv",
+      "packed_sha256": "643a351295bce8ed3449b908173b31cede159e6de8709789050953fd5bdacaf0",
+      "csv_sha256": "aacf1a16cba54698c793bd5022b5c587306d577af0d180df34e30272ddb3fb57",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-v1-trades.csv.gz",
+        "original": "TW_position_peaks_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v6.pine",
+      "source_sha256": "320f30cf50913504dd9b74f93ca390be4bb12b9038e1a686bf063ffaf2fcc0fe",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (324).csv",
+      "packed_sha256": "569fa6d3d6b2ef0804b65699a5c503d82abcb05d628b23cf83e008e9e8efadbf",
+      "csv_sha256": "185353b2cd8eec5fe6da4cee8339a3ac031e8f6d0d9af456ada0817f7fc16dd2",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5",
+        "PrevA",
+        "PrevB",
+        "PrevS",
+        "PrevT",
+        "PrevC",
+        "PrevEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v6-trades.csv.gz",
+        "original": "TW_position_history_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v5.pine",
+      "source_sha256": "2841899374c79f8b771a9ea9bda0eae55e65827b994c17d4227d5433e65c472e",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (325).csv",
+      "packed_sha256": "569fa6d3d6b2ef0804b65699a5c503d82abcb05d628b23cf83e008e9e8efadbf",
+      "csv_sha256": "185353b2cd8eec5fe6da4cee8339a3ac031e8f6d0d9af456ada0817f7fc16dd2",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5",
+        "PrevA",
+        "PrevB",
+        "PrevS",
+        "PrevT",
+        "PrevC",
+        "PrevEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v5-trades.csv.gz",
+        "original": "TW_position_history_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v4.pine",
+      "source_sha256": "5c0fe634735acbef813837fb51e2702fac64ff1d396b1465687d82b962932f74",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (326).csv",
+      "packed_sha256": "569fa6d3d6b2ef0804b65699a5c503d82abcb05d628b23cf83e008e9e8efadbf",
+      "csv_sha256": "185353b2cd8eec5fe6da4cee8339a3ac031e8f6d0d9af456ada0817f7fc16dd2",
+      "leadingPlots": 2,
+      "columns": [
+        "End",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5",
+        "PrevA",
+        "PrevB",
+        "PrevS",
+        "PrevT",
+        "PrevC",
+        "PrevEmpty"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v4-trades.csv.gz",
+        "original": "TW_position_history_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v3.pine",
+      "source_sha256": "9eb585a1a6857f112f33974ec00f820d910ec622098f2f135379a1d09f8b5cd3",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (327).csv",
+      "packed_sha256": "7711af4b76dcf90ff6df733b87d5c19ef2aad0d23778c98109b618eef6b0819c",
+      "csv_sha256": "19bd59a7dbb4509a867a129c11b33b2ef92c98127e131f1df3b764ff4a299038",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v3-trades.csv.gz",
+        "original": "TW_numeric_history_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v2.pine",
+      "source_sha256": "9aa10003d3ed16131c4c37fb49e1497c8f993274476040093f1584fea5bfb9ae",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (328).csv",
+      "packed_sha256": "7711af4b76dcf90ff6df733b87d5c19ef2aad0d23778c98109b618eef6b0819c",
+      "csv_sha256": "19bd59a7dbb4509a867a129c11b33b2ef92c98127e131f1df3b764ff4a299038",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v2-trades.csv.gz",
+        "original": "TW_numeric_history_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    },
+    {
+      "kind": "history",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-numeric-v1.pine",
+      "source_sha256": "b4e38c9b45edf03c11b538e3fccfcd8c71742926a16c3a11a428236cc0403608",
+      "file": "pine-tv-taiwan-strategy-positions-20261127-history-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (329).csv",
+      "packed_sha256": "7711af4b76dcf90ff6df733b87d5c19ef2aad0d23778c98109b618eef6b0819c",
+      "csv_sha256": "19bd59a7dbb4509a867a129c11b33b2ef92c98127e131f1df3b764ff4a299038",
+      "leadingPlots": 2,
+      "columns": [
+        "Start",
+        "Shares",
+        "Size",
+        "OpenTrades",
+        "ClosedTrades",
+        "PeakLong",
+        "PeakShort",
+        "PeakAll",
+        "NameA",
+        "NameB",
+        "NameS",
+        "NameT",
+        "NameC",
+        "NameEmpty",
+        "PrevLong",
+        "Short2",
+        "All5"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-positions-20261127-history-v1-trades.csv.gz",
+        "original": "TW_numeric_history_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "0bc5a97c0a1c1ae4fb6b46a1c01d5c1f640d8f644c58473c5c6b0ac1f7295136",
+        "csv_sha256": "0608063313ce4d9d6dac3a6e4d920584031cfa5474bfad69b613d4e977456b0c"
+      }
+    }
+  ],
+  "field_diagnostics": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v3.pine",
+      "source_sha256": "43a635b1ab7d92bb306b317a319ffade224d4c10d4fb525ec973c4ac562aeee6",
+      "firstOnly": true,
+      "errors": [
+        {
+          "line": 28,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series;"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v2.pine",
+      "source_sha256": "6c0d1ae8524afe11eb49610be608eeb54d5ce3feccc985c4c0e409d8d6e02c0e",
+      "firstOnly": true,
+      "errors": [
+        {
+          "line": 28,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-history-v1.pine",
+      "source_sha256": "cae77d0bc6f91baa0d12419d5c3ca6c704518b39ccd5983d2dbd44550f550025",
+      "firstOnly": true,
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color;"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v3.pine",
+      "source_sha256": "268bdbf1ee08e6fcc83d1b29554a668bcb9c652d77056d026371db1458129117",
+      "errors": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, literal integer); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v3.pine",
+      "source_sha256": "fb325479b3e5a358145ecebc3f800bfde6d3b6fe74f6a8f938c84a9f17f9cb5f",
+      "errors": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, series[integer]); available overloads: SQBR(series[na], integer) => series[na]; SQBR(series[integer], integer) => series[integer]; SQBR(series[color], integer) => series[color]; SQBR(series[bool], integer) => series[bool]; SQBR(series, integer) => series; SQBR(series[na], series) => series[na]; SQBR(series[integer], series) => series[integer]; SQBR(series[color], series) => series[color]; SQBR(series[bool], series) => series[bool]; SQBR(series, series) => series"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v2.pine",
+      "source_sha256": "83626eadc171e1448764634fcc3e9f7281d1326c93d610dcc4ef1049a9666fd8",
+      "errors": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v2.pine",
+      "source_sha256": "db8649c1593273526bb42b4fe1ec7a750ce17b34c74608c06ef82b24a27f723e",
+      "errors": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "Cannot call `operator SQBR` with arguments (string, series__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-literal-v1.pine",
+      "source_sha256": "c04c4357d90718989aa727f9e6b62ba4f7094ad5de41a30fa900e6c1dc85fa40",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Cannot call `operator SQBR` with arguments (string, literal__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-positions-20261127-index-dynamic-v1.pine",
+      "source_sha256": "5121f1db4754836d1dfa87f9454bf2204406629957b0af42ee3d2feb5eeb3228",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Error: Cannot call `operator SQBR` with arguments (string, series__integer); available overloads: SQBR(series, integer) => series; SQBR(series, series) => series; SQBR(series__color, integer) => series__color; SQBR(series__color, series) => series__color"
+        }
+      ]
+    }
+  ]
+}

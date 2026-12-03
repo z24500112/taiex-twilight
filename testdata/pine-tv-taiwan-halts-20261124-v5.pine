@@ -1,0 +1,24 @@
+//@version=5
+indicator("Pine Taiwan Halt Comparison 5", precision=10)
+peer = syminfo.ticker == "00662" ? "TWSE_DLY:2330" : "TWSE_DLY:00662"
+n(x) => str.tostring(x, "#.##########")
+[XDSOT, XDSOE, XDSOC, XDSOS] = request.security(peer, "D", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+[XDSCT, XDSCE, XDSCC, XDSCS] = request.security(peer, "D", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+[XDDOT, XDDOE, XDDOC, XDDOS] = request.security(peer, "D", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[XDDCT, XDDCE, XDDCC, XDDCS] = request.security(peer, "D", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[XWSOT, XWSOE, XWSOC, XWSOS] = request.security(peer, "W", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+[XWSCT, XWSCE, XWSCC, XWSCS] = request.security(peer, "W", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+[XWDOT, XWDOE, XWDOC, XWDOS] = request.security(peer, "W", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[XWDCT, XWDCE, XWDCC, XWDCS] = request.security(peer, "W", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[XMSOT, XMSOE, XMSOC, XMSOS] = request.security(peer, "M", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+[XMSCT, XMSCE, XMSCC, XMSCS] = request.security(peer, "M", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+[XMDOT, XMDOE, XMDOC, XMDOS] = request.security(peer, "M", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[XMDCT, XMDCE, XMDCC, XMDCS] = request.security(peer, "M", [time, time_close, close, ta.sma(close, 3)], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[lt, le, lo, lh, ll, lc, lv, lp, ls] = request.security_lower_tf(peer, "60", [time, time_close, open, high, low, close, volume, close[1], ta.sma(close, 3)], ignore_invalid_timeframe=true)
+if barstate.isconfirmed and bar_index >= last_bar_index - 1599
+    log.info("TWHP|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + n(XDSOT) + "," + n(XDSOE) + "," + n(XDSOC) + "," + n(XDSOS) + "," + n(XDSCT) + "," + n(XDSCE) + "," + n(XDSCC) + "," + n(XDSCS) + "," + n(XDDOT) + "," + n(XDDOE) + "," + n(XDDOC) + "," + n(XDDOS) + "," + n(XDDCT) + "," + n(XDDCE) + "," + n(XDDCC) + "," + n(XDDCS) + "," + n(XWSOT) + "," + n(XWSOE) + "," + n(XWSOC) + "," + n(XWSOS) + "," + n(XWSCT) + "," + n(XWSCE) + "," + n(XWSCC) + "," + n(XWSCS) + "," + n(XWDOT) + "," + n(XWDOE) + "," + n(XWDOC) + "," + n(XWDOS) + "," + n(XWDCT) + "," + n(XWDCE) + "," + n(XWDCC) + "," + n(XWDCS) + "," + n(XMSOT) + "," + n(XMSOE) + "," + n(XMSOC) + "," + n(XMSOS) + "," + n(XMSCT) + "," + n(XMSCE) + "," + n(XMSCC) + "," + n(XMSCS) + "," + n(XMDOT) + "," + n(XMDOE) + "," + n(XMDOC) + "," + n(XMDOS) + "," + n(XMDCT) + "," + n(XMDCE) + "," + n(XMDCC) + "," + n(XMDCS))
+    if time >= timestamp("Asia/Taipei", 2026, 11, 2, 0, 0) and time <= timestamp("Asia/Taipei", 2026, 11, 24, 23, 59)
+        log.info("TWHL|" + n(time) + "|" + (na(lt) ? "NA" : array.join(lt, ",") + "/" + array.join(le, ",") + "/" + array.join(lo, ",") + "/" + array.join(lh, ",") + "/" + array.join(ll, ",") + "/" + array.join(lc, ",") + "/" + array.join(lv, ",") + "/" + array.join(lp, ",") + "/" + array.join(ls, ",")))
+if barstate.islast
+    log.info("TWHMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + n(syminfo.mintick) + "|" + peer + "|" + syminfo.description)
+    log.info("TWHLAST|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + (barstate.isconfirmed ? "1" : "0"))

@@ -1,0 +1,38 @@
+//@version=6
+strategy("TW Margin Size Precision v6", overlay=false, precision=12, initial_capital=12345678901, currency=currency.TWD, pyramiding=1, margin_long=25, margin_short=25, commission_type=strategy.commission.percent, commission_value=0.123456789, process_orders_on_close=true, calc_on_order_fills=false, use_bar_magnifier=false, calc_bars_count=300)
+phase = bar_index % 18
+if phase == 2 or phase == 10
+    qty = math.floor(strategy.equity * 3.85 / close)
+    if qty > 0
+        strategy.entry(phase == 2 ? "L" : "S", phase == 2 ? strategy.long : strategy.short, qty=qty)
+if phase == 8 or phase == 16
+    strategy.close_all(comment="Scheduled")
+last = strategy.closedtrades - 1
+plot(time_close, "Chart end")
+plot(bar_index, "Bar ordinal")
+plot(volume, "Share volume")
+plot(strategy.position_size, "Position")
+plot(strategy.position_avg_price, "Average entry")
+plot(strategy.margin_liquidation_price, "Liquidation price")
+plot(strategy.equity, "Equity")
+plot(strategy.netprofit, "Net profit")
+plot(strategy.openprofit, "Open profit")
+plot(strategy.grossprofit, "Gross profit")
+plot(strategy.grossloss, "Gross loss")
+plot(strategy.max_drawdown, "Account drawdown")
+plot(strategy.max_drawdown_percent, "Account drawdown percent")
+plot(strategy.max_runup, "Account runup")
+plot(strategy.max_runup_percent, "Account runup percent")
+plot(strategy.opentrades, "Open trades")
+plot(strategy.closedtrades, "Closed trades")
+plot(strategy.closedtrades.size(last), "Last size")
+plot(strategy.closedtrades.entry_price(last), "Last entry")
+plot(strategy.closedtrades.exit_price(last), "Last exit")
+plot(strategy.closedtrades.max_drawdown(last), "Last drawdown")
+plot(strategy.closedtrades.max_runup(last), "Last runup")
+plot(strategy.closedtrades.commission(last), "Last fee")
+plot(strategy.opentrades.size(0), "Open size")
+plot(strategy.opentrades.max_drawdown(0), "Open drawdown")
+plot(strategy.opentrades.max_runup(0), "Open runup")
+plot(strategy.closedtrades.profit(last), "Last profit")
+plot(strategy.opentrades.commission(0), "Open fee")

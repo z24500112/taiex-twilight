@@ -1,0 +1,19 @@
+[
+  {
+    "symbol": "7848",
+    "name": "騏億鑫",
+    "market": "tpex",
+    "section": "股票",
+    "listed_on": "2026/11/16",
+    "cfi": "ESVUFR",
+    "kind": "stock",
+    "local": {
+      "symbol": "7848",
+      "name": "騏億鑫",
+      "market": "emerging",
+      "kind": "stock",
+      "listed_on": "2025-07-29",
+      "delisted_on": null
+    }
+  }
+]

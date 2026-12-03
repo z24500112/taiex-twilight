@@ -1,0 +1,25 @@
+//@version=6
+indicator("TW v6 closed request windows", precision=12, calc_bars_count=4500)
+n(float value) => str.tostring(value, "#.################")
+host() => n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+window() =>
+    var int first = time
+    var int count = 0
+    count += 1
+    fields = n(first) + "," + n(count) + "," + n(time) + "," + n(time_close) + "," + n(close)
+    [fields, ta.sma(close, 20)]
+pair(string fields, float mean) => fields + "," + n(mean)
+raw = ticker.new("TWSE", "3321", session.regular, adjustment.none)
+adj = ticker.new("TWSE", "3321", session.regular, adjustment.splits)
+[rd, rdMean] = request.security(raw, "1D", window())
+[rw, rwMean] = request.security(raw, "1W", window())
+[aw, awMean] = request.security(adj, "1W", window())
+[tw, twMean] = request.security("TWSE:2330", "1W", window())
+[ahead, aheadMean] = request.security(raw, "1W", window(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[start, startMean] = request.security(raw, "1W", window(), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+[finish, finishMean] = request.security(raw, "1W", window(), gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+if time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and (time_close < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0) or barstate.islast)
+    log.info("CE6|" + syminfo.tickerid + "|" + timeframe.period + "|" + host() + "|" + n(last_bar_time) + "," + str.tostring(barstate.isconfirmed) + "|" + pair(rd, rdMean) + "|" + pair(rw, rwMean) + "|" + pair(aw, awMean) + "|" + pair(tw, twMean) + "|" + pair(ahead, aheadMean) + "|" + pair(start, startMean) + "|" + pair(finish, finishMean))
+plot(twMean, "TSMC 20 weeks")
+plot(startMean, "United first weekly mean")
+plot(finishMean, "United final weekly mean")

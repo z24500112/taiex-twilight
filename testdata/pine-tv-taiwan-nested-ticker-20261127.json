@@ -1,0 +1,121 @@
+{
+  "captured": "2026-11-27",
+  "chart": "Pine 相容性驗證",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "history": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6"
+  },
+  "recent": {
+    "file": "pine-site-taiwan-issuer-profiles-20261127.json",
+    "sha256": "de4abdbfc1692132e2075a5344d927fc8276ba830d2abe31f4e1ce17db01a82d"
+  },
+  "source": {
+    "program": "pine-tv-taiwan-nested-ticker-20261127-v6.pine",
+    "source_sha256": "c9c2bcaa8cb633e23fcdf1626006f710b53c03725fa21927efa632543346bf21"
+  },
+  "captures": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "original": "TWSE_DLY_2330, 1D (520).csv",
+      "file": "pine-tv-taiwan-nested-ticker-20261127-2330.csv.gz",
+      "packed_sha256": "e364a79d9c2bf4fa44b57283cccbc5e49d85cc51fc5acedb375c446f9ee4662a",
+      "csv_sha256": "3d9934710997466b0f93cf46cf3bc31bfce7b4647d66098bd17f3a6251a4ebe5",
+      "columns": [
+        "Plot",
+        "Chart ticker",
+        "Requested ticker",
+        "Main ticker inside request",
+        "Nested main close",
+        "Nested local close",
+        "Peer open",
+        "Peer high",
+        "Peer low",
+        "Peer close",
+        "Peer shares",
+        "Peer start",
+        "Peer end",
+        "Chart end",
+        "Chart shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "symbol": "TPEX:6488",
+      "original": "TPEX_6488, 1D.csv",
+      "file": "pine-tv-taiwan-nested-ticker-20261127-6488.csv.gz",
+      "packed_sha256": "aca24adaa9f887e4863ae36c55591cba7cf1177f03b534d47f8934369d9a5937",
+      "csv_sha256": "8b4a4eb0807b59c3451f4a3563daa75fe6138481832e0a5da294b20028c529cf",
+      "columns": [
+        "Plot",
+        "Chart ticker",
+        "Requested ticker",
+        "Main ticker inside request",
+        "Nested main close",
+        "Nested local close",
+        "Peer open",
+        "Peer high",
+        "Peer low",
+        "Peer close",
+        "Peer shares",
+        "Peer start",
+        "Peer end",
+        "Chart end",
+        "Chart shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-nested-ticker-20261127-v1.pine",
+      "source_sha256": "2d63f7ce7e7f5190125a4be4626633829672b26bcdfe8fdba9f2fc15d111df9d",
+      "line": 1,
+      "column": 1,
+      "message": "Error: Undeclared identifier `syminfo.main_tickerid`"
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-nested-ticker-20261127-v2.pine",
+      "source_sha256": "397c2bf9bd02d0fdf8b8229165350ce768b763aa631e7898e871f2f0e9bcdd5e",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `syminfo.main_tickerid`"
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-nested-ticker-20261127-v3.pine",
+      "source_sha256": "c31f08bbcaacd734fd21146645a159e1386241624a212ccdd3e35a4d27f451b4",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier `syminfo.main_tickerid`"
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-nested-ticker-20261127-v4.pine",
+      "source_sha256": "1dcffade972740913264132909ac58c22a184a88686425bffa1d853dd2e36384",
+      "line": 3,
+      "column": 1,
+      "message": "Undeclared identifier 'syminfo.main_tickerid'"
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-nested-ticker-20261127-v5.pine",
+      "source_sha256": "97a3c8988c9e2989b161360446edd3fea3b35245557c09e3bdcd2cbc71b2107b",
+      "line": 3,
+      "column": 6,
+      "message": "Undeclared identifier 'syminfo'"
+    }
+  ]
+}

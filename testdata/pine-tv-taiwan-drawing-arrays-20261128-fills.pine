@@ -1,0 +1,43 @@
+//@version=6
+indicator("TW v6 channel fill lifecycle", overlay = true, precision = 12, calc_bars_count = 300)
+var edges = array.new_line(3)
+var bands = array.new_linefill(4)
+phase = bar_index % 6
+if phase == 0
+    edges.set(0, line.new(bar_index, high, bar_index + 1, high))
+    edges.set(1, line.new(bar_index, low, bar_index + 1, low))
+    edges.set(2, line.new(bar_index, close, bar_index + 1, open))
+    bands.set(0, linefill.new(edges.get(0), edges.get(1), color.aqua))
+    bands.set(1, linefill.new(edges.get(0), edges.get(2), color.orange))
+if phase == 1
+    line.set_x1(edges.get(0), bar_index)
+    line.set_x2(edges.get(1), bar_index + 2)
+    line.set_y1(edges.get(0), high)
+    linefill.set_color(bands.get(0), color.blue)
+    bands.set(2, linefill.new(edges.get(1), edges.get(0), color.yellow))
+if phase == 2
+    bands.set(3, linefill.new(edges.get(0), edges.get(1), color.purple))
+if phase == 3
+    linefill.delete(bands.get(0))
+    linefill.delete(bands.get(1))
+if phase == 4
+    line.delete(edges.get(1))
+if phase == 5
+    line.delete(edges.get(0))
+    line.delete(edges.get(2))
+live = array.size(linefill.all)
+oldest = live > 0 ? array.first(linefill.all) : na
+newest = live > 0 ? array.last(linefill.all) : na
+plot(time_close, "Chart end", display = display.data_window)
+plot(volume, "Share volume", display = display.data_window)
+plot(bar_index, "Bar ordinal", display = display.data_window)
+plot(array.size(line.all), "Active lines", display = display.data_window)
+plot(live, "Active fills", display = display.data_window)
+plot(na(oldest) ? na : line.get_x1(linefill.get_line1(oldest)), "oldest line1 x1", display = display.data_window)
+plot(na(oldest) ? na : line.get_y1(linefill.get_line1(oldest)), "oldest line1 y1", display = display.data_window)
+plot(na(oldest) ? na : line.get_x2(linefill.get_line2(oldest)), "oldest line2 x2", display = display.data_window)
+plot(na(oldest) ? na : line.get_y1(linefill.get_line2(oldest)), "oldest line2 y1", display = display.data_window)
+plot(na(newest) ? na : line.get_x1(linefill.get_line1(newest)), "newest line1 x1", display = display.data_window)
+plot(na(newest) ? na : line.get_y1(linefill.get_line1(newest)), "newest line1 y1", display = display.data_window)
+plot(na(newest) ? na : line.get_x2(linefill.get_line2(newest)), "newest line2 x2", display = display.data_window)
+plot(na(newest) ? na : line.get_y1(linefill.get_line2(newest)), "newest line2 y1", display = display.data_window)

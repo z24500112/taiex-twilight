@@ -1,0 +1,167 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773",
+  "fixture": "pine-tv-taiwan-display-20261128.json",
+  "fixture_sha256": "29b38986dfa9c84b6a4d847ae6bbc3d55d1740226eb6ca231237c212acdbe021",
+  "cutoff": "2026-11-27",
+  "cases": [
+    {
+      "id": "singles",
+      "source_sha256": "819f39a573e0613bf0e9a2d544d2dce139fc7ec130b7f8cbe09c97bbc407e3df",
+      "csv_sha256": "97f0427a1a15a366c31aab26dda4d2ec454eec071c495ead0f6955dba59b073e",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "75.00",
+        "105.00"
+      ],
+      "dataWindow": "TW v6 display singles (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS data_window 85.00 DS all 105.00",
+      "ink": {
+        "pane": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "scale": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "unions-low",
+      "source_sha256": "2b6d84cd879fc883572246e8ea8df313c44b26157f04b993d9765f469bb44d61",
+      "csv_sha256": "253fb9131a2a78eb9cdb0ddbd4e3244c8deaeeccec80bea8d083cd83bff8b514",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "85.00",
+        "95.00",
+        "105.00",
+        "115.00",
+        "165.00",
+        "175.00",
+        "185.00",
+        "195.00"
+      ],
+      "dataWindow": "TW v6 display unions-low (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M08 125.00 DS M09 135.00 DS M10 145.00 DS M11 155.00 DS M12 165.00 DS M13 175.00 DS M14 185.00 DS M15 195.00"
+    },
+    {
+      "id": "unions-high",
+      "source_sha256": "30e03d0b3017d89710ea2072d18a9c77aaf05814341ff51baaaf4fbaeb87d79f",
+      "csv_sha256": "403e505b746a0b2ce26295e61f99acc46a157831719bc56998da9b37a33ec3bc",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "85.00",
+        "95.00",
+        "105.00",
+        "115.00",
+        "165.00",
+        "175.00",
+        "185.00",
+        "195.00"
+      ],
+      "dataWindow": "TW v6 display unions-high (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M24 125.00 DS M25 135.00 DS M26 145.00 DS M27 155.00 DS M28 165.00 DS M29 175.00 DS M30 185.00 DS M31 195.00"
+    },
+    {
+      "id": "minus-low",
+      "source_sha256": "1b20f59425bcf38100ce933e8242a420a764952c1a7330419a1d28803a89a379",
+      "csv_sha256": "15781e0b8d2184670524e9fefa807947b2194c55d0e9150b948765332e978806",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "85.00",
+        "95.00",
+        "105.00",
+        "115.00",
+        "165.00",
+        "175.00",
+        "185.00",
+        "195.00"
+      ],
+      "dataWindow": "TW v6 display minus-low (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M08 125.00 DS M09 135.00 DS M10 145.00 DS M11 155.00 DS M12 165.00 DS M13 175.00 DS M14 185.00 DS M15 195.00"
+    },
+    {
+      "id": "minus-high",
+      "source_sha256": "113220da1047b184dbaec3df50b66131d653790ff2f5caba9aee6d3a5b18d453",
+      "csv_sha256": "403e505b746a0b2ce26295e61f99acc46a157831719bc56998da9b37a33ec3bc",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "85.00",
+        "95.00",
+        "105.00",
+        "115.00",
+        "165.00",
+        "175.00",
+        "185.00",
+        "195.00"
+      ],
+      "dataWindow": "TW v6 display minus-high (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS M24 125.00 DS M25 135.00 DS M26 145.00 DS M27 155.00 DS M28 165.00 DS M29 175.00 DS M30 185.00 DS M31 195.00"
+    },
+    {
+      "id": "aliases",
+      "source_sha256": "740acf25ba4c95e2001de63e86ef7e8301c923692f0f97d9c5627bf8df7f12d4",
+      "csv_sha256": "67ee30c7d8027646f58e0a59d062f6ec55ecaf2beb737349a8f0ad26ceb70bdd",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "45.00",
+        "55.00",
+        "75.00",
+        "95.00",
+        "115.00",
+        "125.00",
+        "145.00",
+        "155.00",
+        "175.00"
+      ],
+      "dataWindow": "TW v6 display aliases (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS restore 75.00 DS minusNone 85.00 DS switch 95.00 DS screenOff 115.00 DS intersection 135.00 DS aliased 145.00 DS conditional 155.00"
+    },
+    {
+      "id": "aliases-off",
+      "source_sha256": "cdc74cca0b8c1f9b5cc880ecfc2d04e8bb5ebb3a2a3697226f11235b4c0deb93",
+      "csv_sha256": "67ee30c7d8027646f58e0a59d062f6ec55ecaf2beb737349a8f0ad26ceb70bdd",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "45.00",
+        "55.00",
+        "75.00",
+        "95.00",
+        "115.00",
+        "125.00",
+        "145.00",
+        "175.00"
+      ],
+      "dataWindow": "TW v6 display aliases-off (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS restore 75.00 DS minusNone 85.00 DS switch 95.00 DS screenOff 115.00 DS intersection 135.00 DS aliased 145.00"
+    },
+    {
+      "id": "equality",
+      "source_sha256": "41b0a8658881677c921ca7dd37e034a1f5bb373498fdf16f3ad136a6a5b24ef6",
+      "csv_sha256": "9820713509106c5e300d250bbbce018251e31c4855dc773d15bcdd8e789fe8c2",
+      "time": 1795741200000,
+      "legend": [
+        "35.00",
+        "1.00",
+        "1.00",
+        "1.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "1.00"
+      ],
+      "dataWindow": "TW v6 display equality (55) DS ordinal 54.00 DS time 1,795,741,200,000.00 DS close time 1,795,757,100,000.00 DS volume 39,065,491.00 DS eq identical 1.00 DS eq distinct 1.00 DS eq set 1.00 DS eq allFive 0.00 DS eq noScreen 0.00 DS eq onlyScreen 0.00 DS eq zero 1.00"
+    }
+  ]
+}

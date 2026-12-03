@@ -1,0 +1,18 @@
+//@version=6
+indicator("TW v6 replay request bounds", precision=12, calc_bars_count=4500)
+number(float value) => str.tostring(value, "#")
+bounds() =>
+    var int firstTime = time
+    var int count = 0
+    count += 1
+    number(firstTime) + "," + number(time) + "," + number(count)
+raw = ticker.new("TWSE", "3321", session.regular, adjustment.none)
+adjusted = ticker.new("TWSE", "3321", session.regular, adjustment.splits)
+rawDay = request.security(raw, "1D", bounds())
+adjustedDay = request.security(adjusted, "1D", bounds())
+rawWeek = request.security(raw, "1W", bounds())
+adjustedWeek = request.security(adjusted, "1W", bounds())
+tsmcWeek = request.security("TWSE:2330", "1W", bounds())
+if bar_index >= last_bar_index - 2
+    log.info("WB6|" + syminfo.tickerid + "|" + timeframe.period + "|" + number(time) + "," + number(time_close) + "," + number(last_bar_time) + "," + str.tostring(barstate.isconfirmed) + "|" + rawDay + "|" + adjustedDay + "|" + rawWeek + "|" + adjustedWeek + "|" + tsmcWeek)
+plot(close, "Host close")

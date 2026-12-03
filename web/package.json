@@ -1,0 +1,32 @@
+{
+  "name": "twstock-afterhours",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@luxalgo/vela": "0.10.14",
+    "@luxalgo/vela-pinets": "0.3.4",
+    "echarts": "6.1.0",
+    "ml-matrix": "6.12.1",
+    "openpinescript": "0.2.0",
+    "pinets": "0.13.1",
+    "qrcode": "1.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "5.0.2",
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "typescript": "5.9.2",
+    "vite": "7.3.7"
+  }
+}

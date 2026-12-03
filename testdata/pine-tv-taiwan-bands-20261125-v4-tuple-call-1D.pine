@@ -1,0 +1,9 @@
+//@version=4
+study("Pine Taiwan tuple-call 4", overlay=false, precision=12)
+[b, u, l] = if close > open
+    bb(close, 5, 2.0)
+else
+    bb(close, 7, 1.5)
+plot(b, title="TCB_BRANCH_BASIS")
+plot(u, title="TCB_BRANCH_UP")
+plot(l, title="TCB_BRANCH_DOWN")

@@ -1,0 +1,629 @@
+{
+  "chart": "TradingView Supercharts",
+  "layout": "Pine 相容性驗證",
+  "method": "Pine Editor and chart data CSV using UTC UNIX timestamps",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "splits, dividends off",
+  "precision": 10,
+  "inputRange": [
+    "2025-01-06",
+    "2026-11-20"
+  ],
+  "halts": {
+    "file": "pine-tv-taiwan-halts-20261124.json",
+    "sha256": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d"
+  },
+  "site": {
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "sources": {
+    "v6-week-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.pine",
+      "sha256": "cccddc7a0889a5811cfcf8ccafbd60b781503bcbc038379700443624259d8b01",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v6-week-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-off.pine",
+      "sha256": "31a6284f9673580fcf760185be3fd858fcc2daa560e55aef15b3484b8cb8f4b6",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-week-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-week-on.pine",
+      "sha256": "c67d7a6f73e0b4e2ab34abd091a12cdf948e19025231ac2dc03b940594a53d22",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-week-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-week-off.pine",
+      "sha256": "2b6a6919d3dda5422cca14cdcdd9d1c7fd9291a199bfb759a4a6c5aefad788b7",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-week-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-week-on.pine",
+      "sha256": "6f8f5562c52783bce4d6a5b677f31bfe2c462cf8d6e2d6cc273eba3fff3fbf90",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-week-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-week-off.pine",
+      "sha256": "9bde9ed6b773125b8f093b35826ba069a5d233c4f97788e789fd3869a7a67f39",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-week-default": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-week-default.pine",
+      "sha256": "a828cb69489cac9b5a88277a39a9343cd8eb1209a543ecfd22cdebc9d11d59f0",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-week-default": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-week-default.pine",
+      "sha256": "8b458bc6ba07c334181973ed3db2ebdb89762f4dcf3f407e98656f85021d2d36",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v6-week-default": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-default.pine",
+      "sha256": "5d90eb782484b4ed42e16a4a5cf0bbe19c4dbd93c3e0619563389a675ae21ea0",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v6-day-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.pine",
+      "sha256": "bfa24e919e780bf88e9ec56d178ea1d54cd480e1e0f43429b4e35517a9628034",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v6-day-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-off.pine",
+      "sha256": "4b6907741521aca78d3056d5e30286b6bdcc67eecba89e1dbc05049759f87cd6",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-day-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-day-on.pine",
+      "sha256": "959a8c531e8178253678b9778e87a4e7a96e8f29f5e8e40a724544d7098d54a7",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-day-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-day-off.pine",
+      "sha256": "78c2189767bff08c738eca6355b5adc303ba8c9ab591353136c7e0d550d57b23",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-day-on": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-day-on.pine",
+      "sha256": "9982331842d405a51672af79c0285b3342e0501d3e321f123642c11baaec0d06",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-day-off": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-day-off.pine",
+      "sha256": "b4e7bef7260e3a98e008d7272cf765f78801131e4248ca3ddf50f7b39bcdccfc",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v6-gaps-only": {
+      "file": "pine-tv-taiwan-declaration-20261126-v6-gaps-only.pine",
+      "sha256": "592dcedbef0f5498285fb697336213c97d04d4c54e42630730b548585192198c",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v4-gaps-only": {
+      "file": "pine-tv-taiwan-declaration-20261126-v4-gaps-only.pine",
+      "sha256": "82b5555831dc493d0cfe2dd5e58967a7cae10549b3a9144d31538b55d886db2e",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    },
+    "v5-gaps-only": {
+      "file": "pine-tv-taiwan-declaration-20261126-v5-gaps-only.pine",
+      "sha256": "ba5b034456b21e42fc18660fafbe45f7b857935d9523a315c74abf7439ac7db2",
+      "columns": [
+        "DTTime",
+        "DTCloseTime",
+        "DTOpen",
+        "DTHigh",
+        "DTLow",
+        "DTClose",
+        "DTVolume",
+        "DTPrevious",
+        "DTSma",
+        "DTFrame",
+        "DTForward",
+        "DTBackward"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "id": "v6-week-on",
+      "version": 6,
+      "declared": "W",
+      "gaps": true,
+      "chart": "1D",
+      "editorFNV": "e075697d",
+      "observedAt": "2026-11-25T17:00:01.908Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (16).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v6-week-off",
+      "version": 6,
+      "declared": "W",
+      "gaps": false,
+      "chart": "1D",
+      "editorFNV": "fd52c05a",
+      "observedAt": "2026-11-25T17:00:52.812Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-off.csv.gz",
+      "sha256": "ad0676835b751bbb9fd8b5a70c5ea144ba918981c0e3fa748e7c35c95be90423",
+      "csv_sha256": "a3db6094500acae15d19857cc9aeb4b91ef4e890d28588b5d18be241af565f3c",
+      "exportName": "TWSE_DLY_2330, 1D (17).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v5-week-on",
+      "version": 5,
+      "declared": "W",
+      "gaps": true,
+      "chart": "1D",
+      "editorFNV": "1741dd11",
+      "observedAt": "2026-11-25T17:01:23.832Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (18).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v5-week-off",
+      "version": 5,
+      "declared": "W",
+      "gaps": false,
+      "chart": "1D",
+      "editorFNV": "55512046",
+      "observedAt": "2026-11-25T17:01:44.161Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-off.csv.gz",
+      "sha256": "ad0676835b751bbb9fd8b5a70c5ea144ba918981c0e3fa748e7c35c95be90423",
+      "csv_sha256": "a3db6094500acae15d19857cc9aeb4b91ef4e890d28588b5d18be241af565f3c",
+      "exportName": "TWSE_DLY_2330, 1D (19).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v4-week-on",
+      "version": 4,
+      "declared": "W",
+      "gaps": true,
+      "chart": "1D",
+      "editorFNV": "da1fe6c8",
+      "observedAt": "2026-11-25T17:02:13.443Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (20).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v4-week-off",
+      "version": 4,
+      "declared": "W",
+      "gaps": false,
+      "chart": "1D",
+      "editorFNV": "ef69bee5",
+      "observedAt": "2026-11-25T17:02:40.055Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-off.csv.gz",
+      "sha256": "ad0676835b751bbb9fd8b5a70c5ea144ba918981c0e3fa748e7c35c95be90423",
+      "csv_sha256": "a3db6094500acae15d19857cc9aeb4b91ef4e890d28588b5d18be241af565f3c",
+      "exportName": "TWSE_DLY_2330, 1D (21).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v4-week-default",
+      "version": 4,
+      "declared": "W",
+      "gaps": "default",
+      "chart": "1D",
+      "editorFNV": "0fccffe5",
+      "observedAt": "2026-11-25T17:02:56.072Z",
+      "settings": {
+        "indicatorTimeframe": "1 week",
+        "gapsInputPresent": false
+      },
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (22).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v5-week-default",
+      "version": 5,
+      "declared": "W",
+      "gaps": "default",
+      "chart": "1D",
+      "editorFNV": "38b81346",
+      "observedAt": "2026-11-25T17:04:36.056Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (23).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v6-week-default",
+      "version": 6,
+      "declared": "W",
+      "gaps": "default",
+      "chart": "1D",
+      "editorFNV": "8f3b8a9a",
+      "observedAt": "2026-11-25T17:04:59.972Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-week-on.csv.gz",
+      "sha256": "deda6ef821ff6e18901c402728bdc067becc89a7ca2e11e0648dcf698f1eb5f4",
+      "csv_sha256": "4b5c3a747741376a41259b95dbaa98d377a17c0b47b115e3cb56ba71be321322",
+      "exportName": "TWSE_DLY_2330, 1D (24).csv",
+      "rows": 300,
+      "first": 1756429200000,
+      "last": 1795568400000
+    },
+    {
+      "id": "v6-day-on",
+      "version": 6,
+      "declared": "D",
+      "gaps": true,
+      "chart": "1W",
+      "editorFNV": "e4b1d72d",
+      "observedAt": "2026-11-25T17:06:03.697Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W.csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v6-day-off",
+      "version": 6,
+      "declared": "D",
+      "gaps": false,
+      "chart": "1W",
+      "editorFNV": "12c1e118",
+      "observedAt": "2026-11-25T17:06:24.276Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W (1).csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v5-day-on",
+      "version": 5,
+      "declared": "D",
+      "gaps": true,
+      "chart": "1W",
+      "editorFNV": "eb381d51",
+      "observedAt": "2026-11-25T17:06:43.192Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W (2).csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v5-day-off",
+      "version": 5,
+      "declared": "D",
+      "gaps": false,
+      "chart": "1W",
+      "editorFNV": "bef59584",
+      "observedAt": "2026-11-25T17:06:59.110Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W (3).csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v4-day-on",
+      "version": 4,
+      "declared": "D",
+      "gaps": true,
+      "chart": "1W",
+      "editorFNV": "104339a6",
+      "observedAt": "2026-11-25T17:07:20.755Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W (4).csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v4-day-off",
+      "version": 4,
+      "declared": "D",
+      "gaps": false,
+      "chart": "1W",
+      "editorFNV": "580bee79",
+      "observedAt": "2026-11-25T17:07:36.330Z",
+      "file": "pine-tv-taiwan-declaration-20261126-v6-day-on.csv.gz",
+      "sha256": "b5fb4d170d141c3697fa4d3d2dd2272bfb1511910019ff6f522cbc7b3e64cae3",
+      "csv_sha256": "95b6829979a6e172a7bd788c4cf1b3bb4fd3c61a130447c3b89444b93fbab2d4",
+      "exportName": "TWSE_DLY_2330, 1W (5).csv",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-gaps-only",
+      "version": 6,
+      "chart": "1D",
+      "phase": "compile",
+      "editorFNV": "83e39f4d",
+      "observedAt": "2026-11-25T17:08:22.777Z",
+      "line": 2,
+      "column": 79,
+      "message": "\"timeframe_gaps\" has no effect because the \"indicator()\" call has no \"timeframe\" argument (CE10063)"
+    },
+    {
+      "id": "v4-gaps-only",
+      "version": 4,
+      "chart": "1D",
+      "phase": "compile",
+      "editorFNV": "c666fa82",
+      "observedAt": "2026-11-25T17:08:47.171Z",
+      "line": 3,
+      "column": 1,
+      "message": "'resolution_gaps' has no effect because the 'study()' call has no 'resolution' argument."
+    },
+    {
+      "id": "v5-gaps-only",
+      "version": 5,
+      "chart": "1D",
+      "phase": "compile",
+      "editorFNV": "aad787d9",
+      "observedAt": "2026-11-25T17:09:16.137Z",
+      "line": 2,
+      "column": 79,
+      "message": "'timeframe_gaps' has no effect because the 'indicator()' call has no 'timeframe' argument"
+    }
+  ]
+}

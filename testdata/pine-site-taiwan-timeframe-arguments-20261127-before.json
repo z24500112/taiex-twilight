@@ -1,0 +1,865 @@
+{
+  "fixture": "pine-tv-taiwan-timeframe-arguments-20261127.json",
+  "fixture_sha256": "04758202fd17fdcce4d39087ae21e7b158e2b1ed6214892debaf8ca49f520900",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "kind": "mixed",
+      "version": 5,
+      "source_sha256": "2415318b7f6b5284f7fdc0bf380dc02493b82b3448e089bc44d960d93c4f1adf",
+      "csv_sha256": "a7979161be21924351fb5c52d1d7484112c5f2e2c2631f01f0de10bffb31b1d7",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Phase": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing string": {
+            "compared": 11,
+            "differences": 2,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 1,
+            "first": {
+              "time": 1794963600000,
+              "expected": 0,
+              "actual": 1,
+              "present": true
+            }
+          },
+          "Empty string": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One second": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One minute": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One day": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 88,
+          "missing": 2,
+          "differences": 2
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Phase": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing string": {
+            "compared": 11,
+            "differences": 2,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 1,
+            "first": {
+              "time": 1794963600000,
+              "expected": 0,
+              "actual": 1,
+              "present": true
+            }
+          },
+          "Empty string": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One second": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One minute": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One day": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 88,
+          "missing": 2,
+          "differences": 2
+        }
+      }
+    },
+    {
+      "kind": "periods",
+      "version": 5,
+      "source_sha256": "2dbb726c0bbbb58f5eecb6d8dfbcbd61114a3ebdcc824d44ac37859e512524d3",
+      "csv_sha256": "13104d7bd9182496900752437f294ad71ea4864784e087aa21f980a364670c41",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            86400,
+            86400,
+            86400,
+            45,
+            null,
+            5256006,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Omitted": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Empty": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "45 seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "1 tick": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "2 months": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 77,
+          "missing": 11,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Omitted": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Empty": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "45 seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "1 tick": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "2 months": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 77,
+          "missing": 11,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "kind": "mixed",
+      "version": 6,
+      "source_sha256": "63bb41dcbc29df21f5264418929fff036eaeb598389f0efa713ee6014728084c",
+      "csv_sha256": "a7979161be21924351fb5c52d1d7484112c5f2e2c2631f01f0de10bffb31b1d7",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Phase": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing string": {
+            "compared": 11,
+            "differences": 2,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 1,
+            "first": {
+              "time": 1794963600000,
+              "expected": 0,
+              "actual": 1,
+              "present": true
+            }
+          },
+          "Empty string": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One second": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One minute": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One day": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 88,
+          "missing": 2,
+          "differences": 2
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Phase": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Input seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing string": {
+            "compared": 11,
+            "differences": 2,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 1,
+            "first": {
+              "time": 1794963600000,
+              "expected": 0,
+              "actual": 1,
+              "present": true
+            }
+          },
+          "Empty string": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One second": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One minute": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One day": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 88,
+          "missing": 2,
+          "differences": 2
+        }
+      }
+    },
+    {
+      "kind": "periods",
+      "version": 6,
+      "source_sha256": "882a8077e1d6a6f296ec32a72b7fba2a240c9648193aae9c31e60644b4233de1",
+      "csv_sha256": "13104d7bd9182496900752437f294ad71ea4864784e087aa21f980a364670c41",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            86400,
+            86400,
+            86400,
+            45,
+            null,
+            5256006,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Omitted": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Empty": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "45 seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "1 tick": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "2 months": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 77,
+          "missing": 11,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Omitted": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Empty": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Missing": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "45 seconds": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "1 tick": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "2 months": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 11,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1794445200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 77,
+          "missing": 11,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "kind": "wide",
+      "version": 5,
+      "source_sha256": "8a28b75b9f6bc172cc175ae946ca195e374e6511f164f7e61608f54f961f3fab",
+      "csv_sha256": "c0820654002edc8d6e2b36e10084e859b5ad4d2e1a992de2edc8bde66152fa6a",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            1,
+            86460,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "diagnostic",
+        "message": "Invalid value of the 'period' argument ('1441') in the 'timeframe.in_seconds()' function."
+      },
+      "site": {
+        "status": "diagnostic",
+        "message": "Invalid value of the 'period' argument ('1441') in the 'timeframe.in_seconds()' function."
+      }
+    },
+    {
+      "kind": "wide",
+      "version": 6,
+      "source_sha256": "a47b986606594dc40c21042dddf5e25ebc265f9ef8472c9471a5694cbb62fb70",
+      "csv_sha256": "c0820654002edc8d6e2b36e10084e859b5ad4d2e1a992de2edc8bde66152fa6a",
+      "first": 1794445200000,
+      "last": 1795654800000,
+      "bars": 11,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2180,
+            "low": 2135,
+            "close": 2180
+          },
+          "values": [
+            1,
+            86460,
+            39065491
+          ]
+        }
+      ],
+      "native": {
+        "status": "diagnostic",
+        "message": "Invalid value of the 'period' argument ('1441') in the 'timeframe.in_seconds()' function."
+      },
+      "site": {
+        "status": "diagnostic",
+        "message": "Invalid value of the 'period' argument ('1441') in the 'timeframe.in_seconds()' function."
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 5,
+      "kind": "invalid",
+      "source_sha256": "048e351a85477bd5dcc9d9207e50ee4808ee4a366817472a673c35081fe93dd5",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 2: Invalid value of the 'period' argument ('1H') in the 'timeframe.in_seconds()' function. at #main():4",
+      "time": 1794790800000,
+      "precedingStatus": "model",
+      "actual": "model",
+      "matched": false
+    },
+    {
+      "version": 5,
+      "kind": "missing",
+      "source_sha256": "821fba154b57c388751455b84110bee4cc158ee03896f83a32419e361454ff10",
+      "title": "User-defined error: RE10142",
+      "body": "Error on bar 2: period=[0D], length=2 at #main():6",
+      "time": 1794790800000,
+      "precedingStatus": "model",
+      "actual": "period=[NaN], length=0",
+      "matched": false
+    },
+    {
+      "version": 6,
+      "kind": "invalid",
+      "source_sha256": "b535ee75338f2b35a3d72b5e784446583e10249ba33f12241f6d80ea23fe9dc5",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 2: Invalid value of the 'period' argument ('1H') in the 'timeframe.in_seconds()' function. at #main():4",
+      "time": 1794790800000,
+      "precedingStatus": "model",
+      "actual": "model",
+      "matched": false
+    },
+    {
+      "version": 6,
+      "kind": "missing",
+      "source_sha256": "73aca5a3f69fefed75b016e5cd02c97602218bfccdb300bd2434cb2f76469bbc",
+      "title": "User-defined error: RE10142",
+      "body": "Error on bar 2: period=[0D], length=2 at #main():6",
+      "time": 1794790800000,
+      "precedingStatus": "model",
+      "actual": "period=[NaN], length=0",
+      "matched": false
+    },
+    {
+      "version": 6,
+      "kind": "syntax",
+      "source_sha256": "6d94c397906a32853da977056ab2891e05e5580c86f81008d16520f02ac1f3c3",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 5: Invalid value of the 'period' argument ('d') in the 'timeframe.in_seconds()' function. at #main():5",
+      "time": 1795050000000,
+      "precedingStatus": "diagnostic",
+      "actual": "Invalid value of the 'period' argument ('1441') in the 'timeframe.in_seconds()' function.",
+      "matched": false
+    },
+    {
+      "version": 6,
+      "kind": "zero",
+      "source_sha256": "95d0dc814386fcd2db4b9d9fa593e0cdf9add5eebff8afc15e1dd28f5a525917",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 0: Invalid value of the 'period' argument ('0D') in the 'timeframe.in_seconds()' function. at #main():7",
+      "time": 1794445200000,
+      "precedingStatus": null,
+      "actual": "Invalid value of the 'period' argument ('0D') in the 'timeframe.in_seconds()' function.",
+      "matched": false
+    }
+  ],
+  "compileDiagnostics": [
+    {
+      "version": 5,
+      "source_sha256": "8df386daa0065c256a941618106cb4341cb8313f0ab1322ccc6a443bf8d04ffc",
+      "actual": "default=[NaN]",
+      "prepared": true,
+      "matched": false
+    },
+    {
+      "version": 6,
+      "source_sha256": "2ea0f1f7d4529a0962a88c13da9cf202e3a7400393044fd55a9e7785c7332179",
+      "actual": "default=[NaN]",
+      "prepared": true,
+      "matched": false
+    }
+  ],
+  "runtime_sha256": "716fc682035440662f66cafb56819d21ade23752741a5bdd54344bd9200e4c4d",
+  "passed": false
+}

@@ -1,0 +1,21 @@
+//@version=6
+indicator("TW v6 sparse function history", overlay=false, calc_bars_count=24)
+n(float x) =>
+    na(x) ? "na" : str.tostring(x, "#.############")
+probe(float x, int clock) =>
+    var int count = 0
+    count += 1
+    float y = x + 0.5
+    float avg = ta.sma(x, 3)
+    n(x) + "," + n(x[1]) + "," + n(x[2]) + "," + n(x[3]) + "," + n(y[1]) + "," + n(y[2]) + "," + n(y[3]) + "," + n(clock[1]) + "," + n(clock[2]) + "," + n(clock[3]) + "," + n(high[1]) + "," + n(avg) + "," + n(count) + "," + n(count[1])
+relay(float x, int stamp) =>
+    probe(x, stamp)
+var int step = 0
+step += 1
+bool run = step % 6 == 0 or step % 6 == 1 or step % 6 == 4
+string allBars = probe(low, step)
+string localBars = run ? probe(close + 1, step) : "skip"
+string nestedBars = run ? relay(close + 1, step) : "skip"
+if barstate.isconfirmed
+    log.info("FSH|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(step) + "|" + allBars + "|" + localBars + "|" + nestedBars)
+plot(close, "Host close")

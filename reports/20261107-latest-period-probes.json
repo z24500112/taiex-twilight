@@ -1,0 +1,30 @@
+[
+  {
+    "query": {
+      "dataset": "TaiwanStockFinancialStatements",
+      "data_id": "2330",
+      "start_date": "2026-09-30",
+      "end_date": "2026-11-06"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=2330&start_date=2026-09-30&end_date=2026-11-06",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockMonthRevenue",
+      "data_id": "2330",
+      "start_date": "2026-11-01",
+      "end_date": "2026-11-06"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=2330&start_date=2026-11-01&end_date=2026-11-06",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  }
+]

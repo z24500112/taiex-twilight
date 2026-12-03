@@ -1,0 +1,126 @@
+{
+  "dailyOrder": {
+    "priceBottom": 1000.984375,
+    "navTop": 1035.484375,
+    "navBottom": 1065.984375,
+    "volumeTop": 1127.984375
+  },
+  "daily": {
+    "before": {
+      "from": "2026-05-20",
+      "to": "2026-11-11",
+      "count": 126
+    },
+    "after": {
+      "from": "2026-08-17",
+      "to": "2026-09-14",
+      "count": 21
+    },
+    "zoomed": {
+      "from": "2026-08-20",
+      "to": "2026-09-08",
+      "count": 14
+    },
+    "fixed": "2026-05-26",
+    "chipRequests": 2,
+    "tiny": {
+      "from": "2026-05-26",
+      "to": "2026-05-26",
+      "count": 1
+    }
+  },
+  "minute1": {
+    "from": "2026-11-11T11:22:00+08:00",
+    "to": "2026-11-11T11:44:00+08:00"
+  },
+  "minute5": {
+    "from": "2026-11-11T11:15:00+08:00",
+    "to": "2026-11-11T12:00:00+08:00"
+  },
+  "minute10": {
+    "from": "2026-11-11T11:00:00+08:00",
+    "to": "2026-11-11T12:30:00+08:00"
+  },
+  "minute15": {
+    "from": "2026-11-11T10:45:00+08:00",
+    "to": "2026-11-11T13:00:00+08:00"
+  },
+  "minute30": {
+    "from": "2026-11-11T09:00:00+08:00",
+    "to": "2026-11-11T13:30:00+08:00"
+  },
+  "minute60": {
+    "from": "2026-11-10T10:00:00+08:00",
+    "to": "2026-11-11T13:00:00+08:00"
+  },
+  "mobile": {
+    "document": 390,
+    "width": 390,
+    "center": 390,
+    "scroll": 390,
+    "columns": "181px 181px"
+  },
+  "minuteMobile": [
+    {
+      "interval": 1,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    },
+    {
+      "interval": 5,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    },
+    {
+      "interval": 10,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    },
+    {
+      "interval": 15,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    },
+    {
+      "interval": 30,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    },
+    {
+      "interval": 60,
+      "width": 370,
+      "scroll": 370,
+      "navLeft": 12,
+      "navRight": 305,
+      "navBottom": 350,
+      "volumeTop": 366
+    }
+  ],
+  "touch": {
+    "old": "2026-05-20",
+    "moved": "2026-07-17",
+    "scrollBefore": 765,
+    "scrollAfter": 929
+  },
+  "errors": []
+}

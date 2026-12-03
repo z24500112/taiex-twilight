@@ -1,0 +1,297 @@
+{
+  "source": "TradingView Pine Logs, recorded from the browser Pine Editor",
+  "chart": {
+    "BINANCE:BTCUSDT": {
+      "ticker": "BTCUSDT",
+      "prefix": "BINANCE",
+      "type": "crypto",
+      "currency": "USDT",
+      "timezone": "Etc/UTC",
+      "session": "24x7",
+      "mintick": 0.01,
+      "minmove": 1,
+      "pricescale": 100
+    },
+    "TWSE_DLY:2330": {
+      "ticker": "2330",
+      "prefix": "TWSE_DLY",
+      "type": "stock",
+      "currency": "TWD",
+      "timezone": "Asia/Taipei",
+      "session": "0900-1330",
+      "mintick": 5,
+      "minmove": 5,
+      "pricescale": 1
+    },
+    "FX_IDC:TWDUSD": {
+      "ticker": "TWDUSD",
+      "prefix": "FX_IDC",
+      "type": "forex",
+      "currency": "USD",
+      "basecurrency": "TWD",
+      "timezone": "Etc/UTC",
+      "session": "24x7",
+      "mintick": 0.00001,
+      "minmove": 1,
+      "pricescale": 100000
+    }
+  },
+  "families": [
+    [
+      "d",
+      "TWSE_DLY:2330",
+      "1D"
+    ],
+    [
+      "w",
+      "TWSE_DLY:2330",
+      "1W"
+    ],
+    [
+      "m",
+      "TWSE_DLY:2330",
+      "1M"
+    ],
+    [
+      "f",
+      "FX_IDC:TWDUSD",
+      "1D"
+    ]
+  ],
+  "options": [
+    [
+      "off",
+      "off"
+    ],
+    [
+      "off",
+      "on"
+    ],
+    [
+      "on",
+      "off"
+    ],
+    [
+      "on",
+      "on"
+    ]
+  ],
+  "constants": [
+    "INR",
+    "MYR",
+    "USDT",
+    "ZAR"
+  ],
+  "captures": [
+    {
+      "id": "daily-v5",
+      "version": 5,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "capturedAt": "2026-11-23T18:43:03.146Z",
+      "file": "pine-tv-calendar-merge-20261124-daily-v5.csv",
+      "sha256": "e0075890194a7c56aec115dfafee9a08cf84017f774aeb89a000e1c716ec6eae",
+      "rows": 49,
+      "source_sha256": "1de2bb391e9c54c02d66550305aea3475e23312e4c21d30167ff23a6642448fb",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine calendar merge daily v5\", overlay=true)",
+        "if barstate.isfirst",
+        "    log.info(\"MERGE_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period)",
+        "start = timestamp(\"UTC\", 2026, 10, 7, 0, 0)",
+        "end = timestamp(\"UTC\", 2026, 11, 24, 0, 0)",
+        "[d0Open, d0End, d0Value, d0Prev, d0Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[d1Open, d1End, d1Value, d1Prev, d1Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[d2Open, d2End, d2Value, d2Prev, d2Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[d3Open, d3End, d3Value, d3Prev, d3Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[dRawOpen, dRawEnd, dRawO, dRawH, dRawL, dRawC, dRawV] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w0Open, w0End, w0Value, w0Prev, w0Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[w1Open, w1End, w1Value, w1Prev, w1Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w2Open, w2End, w2Value, w2Prev, w2Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[w3Open, w3End, w3Value, w3Prev, w3Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[wRawOpen, wRawEnd, wRawO, wRawH, wRawL, wRawC, wRawV] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m0Open, m0End, m0Value, m0Prev, m0Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[m1Open, m1End, m1Value, m1Prev, m1Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m2Open, m2End, m2Value, m2Prev, m2Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[m3Open, m3End, m3Value, m3Prev, m3Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[mRawOpen, mRawEnd, mRawO, mRawH, mRawL, mRawC, mRawV] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f0Open, f0End, f0Value, f0Prev, f0Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[f1Open, f1End, f1Value, f1Prev, f1Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f2Open, f2End, f2Value, f2Prev, f2Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[f3Open, f3End, f3Value, f3Prev, f3Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[fRawOpen, fRawEnd, fRawO, fRawH, fRawL, fRawC, fRawV] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "if time >= start and time < end and barstate.ishistory",
+        "    log.info(\"MERGE|\" + str.tostring(time) + \",\" + str.tostring(time_close) + \",\" + str.tostring(open) + \",\" + str.tostring(high) + \",\" + str.tostring(low) + \",\" + str.tostring(close) + \",\" + str.tostring(volume) + \"|\" + str.tostring(d0Open) + \",\" + str.tostring(d0End) + \",\" + str.tostring(d0Value) + \",\" + str.tostring(d0Prev) + \",\" + str.tostring(d0Even) + \"|\" + str.tostring(d1Open) + \",\" + str.tostring(d1End) + \",\" + str.tostring(d1Value) + \",\" + str.tostring(d1Prev) + \",\" + str.tostring(d1Even) + \"|\" + str.tostring(d2Open) + \",\" + str.tostring(d2End) + \",\" + str.tostring(d2Value) + \",\" + str.tostring(d2Prev) + \",\" + str.tostring(d2Even) + \"|\" + str.tostring(d3Open) + \",\" + str.tostring(d3End) + \",\" + str.tostring(d3Value) + \",\" + str.tostring(d3Prev) + \",\" + str.tostring(d3Even) + \"|\" + str.tostring(dRawOpen) + \",\" + str.tostring(dRawEnd) + \",\" + str.tostring(dRawO) + \",\" + str.tostring(dRawH) + \",\" + str.tostring(dRawL) + \",\" + str.tostring(dRawC) + \",\" + str.tostring(dRawV) + \"|\" + str.tostring(w0Open) + \",\" + str.tostring(w0End) + \",\" + str.tostring(w0Value) + \",\" + str.tostring(w0Prev) + \",\" + str.tostring(w0Even) + \"|\" + str.tostring(w1Open) + \",\" + str.tostring(w1End) + \",\" + str.tostring(w1Value) + \",\" + str.tostring(w1Prev) + \",\" + str.tostring(w1Even) + \"|\" + str.tostring(w2Open) + \",\" + str.tostring(w2End) + \",\" + str.tostring(w2Value) + \",\" + str.tostring(w2Prev) + \",\" + str.tostring(w2Even) + \"|\" + str.tostring(w3Open) + \",\" + str.tostring(w3End) + \",\" + str.tostring(w3Value) + \",\" + str.tostring(w3Prev) + \",\" + str.tostring(w3Even) + \"|\" + str.tostring(wRawOpen) + \",\" + str.tostring(wRawEnd) + \",\" + str.tostring(wRawO) + \",\" + str.tostring(wRawH) + \",\" + str.tostring(wRawL) + \",\" + str.tostring(wRawC) + \",\" + str.tostring(wRawV) + \"|\" + str.tostring(m0Open) + \",\" + str.tostring(m0End) + \",\" + str.tostring(m0Value) + \",\" + str.tostring(m0Prev) + \",\" + str.tostring(m0Even) + \"|\" + str.tostring(m1Open) + \",\" + str.tostring(m1End) + \",\" + str.tostring(m1Value) + \",\" + str.tostring(m1Prev) + \",\" + str.tostring(m1Even) + \"|\" + str.tostring(m2Open) + \",\" + str.tostring(m2End) + \",\" + str.tostring(m2Value) + \",\" + str.tostring(m2Prev) + \",\" + str.tostring(m2Even) + \"|\" + str.tostring(m3Open) + \",\" + str.tostring(m3End) + \",\" + str.tostring(m3Value) + \",\" + str.tostring(m3Prev) + \",\" + str.tostring(m3Even) + \"|\" + str.tostring(mRawOpen) + \",\" + str.tostring(mRawEnd) + \",\" + str.tostring(mRawO) + \",\" + str.tostring(mRawH) + \",\" + str.tostring(mRawL) + \",\" + str.tostring(mRawC) + \",\" + str.tostring(mRawV) + \"|\" + str.tostring(f0Open) + \",\" + str.tostring(f0End) + \",\" + str.tostring(f0Value) + \",\" + str.tostring(f0Prev) + \",\" + str.tostring(f0Even) + \"|\" + str.tostring(f1Open) + \",\" + str.tostring(f1End) + \",\" + str.tostring(f1Value) + \",\" + str.tostring(f1Prev) + \",\" + str.tostring(f1Even) + \"|\" + str.tostring(f2Open) + \",\" + str.tostring(f2End) + \",\" + str.tostring(f2Value) + \",\" + str.tostring(f2Prev) + \",\" + str.tostring(f2Even) + \"|\" + str.tostring(f3Open) + \",\" + str.tostring(f3End) + \",\" + str.tostring(f3Value) + \",\" + str.tostring(f3Prev) + \",\" + str.tostring(f3Even) + \"|\" + str.tostring(fRawOpen) + \",\" + str.tostring(fRawEnd) + \",\" + str.tostring(fRawO) + \",\" + str.tostring(fRawH) + \",\" + str.tostring(fRawL) + \",\" + str.tostring(fRawC) + \",\" + str.tostring(fRawV))",
+        "plot(d0Value, \"TWSE daily confirmed\", display=display.data_window)"
+      ]
+    },
+    {
+      "id": "daily-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "capturedAt": "2026-11-23T18:42:43.810Z",
+      "file": "pine-tv-calendar-merge-20261124-daily-v6.csv",
+      "sha256": "4c8aaeb8651c0435224656cb511f5013bc1ab4fac37d21877c085cb9e8e4f99d",
+      "rows": 49,
+      "source_sha256": "48a4adfe505e5271b43372966f13a1d56803bcabcf2e9574104be55c4fa5a70e",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine calendar merge daily v6\", overlay=true)",
+        "if barstate.isfirst",
+        "    log.info(\"MERGE_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period)",
+        "start = timestamp(\"UTC\", 2026, 10, 7, 0, 0)",
+        "end = timestamp(\"UTC\", 2026, 11, 24, 0, 0)",
+        "[d0Open, d0End, d0Value, d0Prev, d0Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[d1Open, d1End, d1Value, d1Prev, d1Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[d2Open, d2End, d2Value, d2Prev, d2Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[d3Open, d3End, d3Value, d3Prev, d3Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[dRawOpen, dRawEnd, dRawO, dRawH, dRawL, dRawC, dRawV] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w0Open, w0End, w0Value, w0Prev, w0Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[w1Open, w1End, w1Value, w1Prev, w1Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w2Open, w2End, w2Value, w2Prev, w2Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[w3Open, w3End, w3Value, w3Prev, w3Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[wRawOpen, wRawEnd, wRawO, wRawH, wRawL, wRawC, wRawV] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m0Open, m0End, m0Value, m0Prev, m0Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[m1Open, m1End, m1Value, m1Prev, m1Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m2Open, m2End, m2Value, m2Prev, m2Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[m3Open, m3End, m3Value, m3Prev, m3Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[mRawOpen, mRawEnd, mRawO, mRawH, mRawL, mRawC, mRawV] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f0Open, f0End, f0Value, f0Prev, f0Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[f1Open, f1End, f1Value, f1Prev, f1Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f2Open, f2End, f2Value, f2Prev, f2Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[f3Open, f3End, f3Value, f3Prev, f3Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[fRawOpen, fRawEnd, fRawO, fRawH, fRawL, fRawC, fRawV] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "if time >= start and time < end and barstate.ishistory",
+        "    log.info(\"MERGE|\" + str.tostring(time) + \",\" + str.tostring(time_close) + \",\" + str.tostring(open) + \",\" + str.tostring(high) + \",\" + str.tostring(low) + \",\" + str.tostring(close) + \",\" + str.tostring(volume) + \"|\" + str.tostring(d0Open) + \",\" + str.tostring(d0End) + \",\" + str.tostring(d0Value) + \",\" + str.tostring(d0Prev) + \",\" + str.tostring(d0Even) + \"|\" + str.tostring(d1Open) + \",\" + str.tostring(d1End) + \",\" + str.tostring(d1Value) + \",\" + str.tostring(d1Prev) + \",\" + str.tostring(d1Even) + \"|\" + str.tostring(d2Open) + \",\" + str.tostring(d2End) + \",\" + str.tostring(d2Value) + \",\" + str.tostring(d2Prev) + \",\" + str.tostring(d2Even) + \"|\" + str.tostring(d3Open) + \",\" + str.tostring(d3End) + \",\" + str.tostring(d3Value) + \",\" + str.tostring(d3Prev) + \",\" + str.tostring(d3Even) + \"|\" + str.tostring(dRawOpen) + \",\" + str.tostring(dRawEnd) + \",\" + str.tostring(dRawO) + \",\" + str.tostring(dRawH) + \",\" + str.tostring(dRawL) + \",\" + str.tostring(dRawC) + \",\" + str.tostring(dRawV) + \"|\" + str.tostring(w0Open) + \",\" + str.tostring(w0End) + \",\" + str.tostring(w0Value) + \",\" + str.tostring(w0Prev) + \",\" + str.tostring(w0Even) + \"|\" + str.tostring(w1Open) + \",\" + str.tostring(w1End) + \",\" + str.tostring(w1Value) + \",\" + str.tostring(w1Prev) + \",\" + str.tostring(w1Even) + \"|\" + str.tostring(w2Open) + \",\" + str.tostring(w2End) + \",\" + str.tostring(w2Value) + \",\" + str.tostring(w2Prev) + \",\" + str.tostring(w2Even) + \"|\" + str.tostring(w3Open) + \",\" + str.tostring(w3End) + \",\" + str.tostring(w3Value) + \",\" + str.tostring(w3Prev) + \",\" + str.tostring(w3Even) + \"|\" + str.tostring(wRawOpen) + \",\" + str.tostring(wRawEnd) + \",\" + str.tostring(wRawO) + \",\" + str.tostring(wRawH) + \",\" + str.tostring(wRawL) + \",\" + str.tostring(wRawC) + \",\" + str.tostring(wRawV) + \"|\" + str.tostring(m0Open) + \",\" + str.tostring(m0End) + \",\" + str.tostring(m0Value) + \",\" + str.tostring(m0Prev) + \",\" + str.tostring(m0Even) + \"|\" + str.tostring(m1Open) + \",\" + str.tostring(m1End) + \",\" + str.tostring(m1Value) + \",\" + str.tostring(m1Prev) + \",\" + str.tostring(m1Even) + \"|\" + str.tostring(m2Open) + \",\" + str.tostring(m2End) + \",\" + str.tostring(m2Value) + \",\" + str.tostring(m2Prev) + \",\" + str.tostring(m2Even) + \"|\" + str.tostring(m3Open) + \",\" + str.tostring(m3End) + \",\" + str.tostring(m3Value) + \",\" + str.tostring(m3Prev) + \",\" + str.tostring(m3Even) + \"|\" + str.tostring(mRawOpen) + \",\" + str.tostring(mRawEnd) + \",\" + str.tostring(mRawO) + \",\" + str.tostring(mRawH) + \",\" + str.tostring(mRawL) + \",\" + str.tostring(mRawC) + \",\" + str.tostring(mRawV) + \"|\" + str.tostring(f0Open) + \",\" + str.tostring(f0End) + \",\" + str.tostring(f0Value) + \",\" + str.tostring(f0Prev) + \",\" + str.tostring(f0Even) + \"|\" + str.tostring(f1Open) + \",\" + str.tostring(f1End) + \",\" + str.tostring(f1Value) + \",\" + str.tostring(f1Prev) + \",\" + str.tostring(f1Even) + \"|\" + str.tostring(f2Open) + \",\" + str.tostring(f2End) + \",\" + str.tostring(f2Value) + \",\" + str.tostring(f2Prev) + \",\" + str.tostring(f2Even) + \"|\" + str.tostring(f3Open) + \",\" + str.tostring(f3End) + \",\" + str.tostring(f3Value) + \",\" + str.tostring(f3Prev) + \",\" + str.tostring(f3Even) + \"|\" + str.tostring(fRawOpen) + \",\" + str.tostring(fRawEnd) + \",\" + str.tostring(fRawO) + \",\" + str.tostring(fRawH) + \",\" + str.tostring(fRawL) + \",\" + str.tostring(fRawC) + \",\" + str.tostring(fRawV))",
+        "plot(d0Value, \"TWSE daily confirmed\", display=display.data_window)"
+      ]
+    },
+    {
+      "id": "hourly-v5",
+      "version": 5,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "capturedAt": "2026-11-23T18:43:54.028Z",
+      "file": "pine-tv-calendar-merge-20261124-hourly-v5.csv",
+      "sha256": "27662619a5f80421e92d2ef51f531d0ef75727b9ae6e584db60a307bcca744e0",
+      "rows": 217,
+      "source_sha256": "ae59c8c55c06feeeda98ae8802a324bac51aec97cf47c660d0cf77c5c1996a33",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine calendar merge hourly v5\", overlay=true)",
+        "if barstate.isfirst",
+        "    log.info(\"MERGE_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period)",
+        "start = timestamp(\"UTC\", 2026, 10, 22, 0, 0)",
+        "end = timestamp(\"UTC\", 2026, 10, 31, 0, 0)",
+        "[d0Open, d0End, d0Value, d0Prev, d0Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[d1Open, d1End, d1Value, d1Prev, d1Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[d2Open, d2End, d2Value, d2Prev, d2Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[d3Open, d3End, d3Value, d3Prev, d3Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[dRawOpen, dRawEnd, dRawO, dRawH, dRawL, dRawC, dRawV] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w0Open, w0End, w0Value, w0Prev, w0Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[w1Open, w1End, w1Value, w1Prev, w1Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w2Open, w2End, w2Value, w2Prev, w2Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[w3Open, w3End, w3Value, w3Prev, w3Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[wRawOpen, wRawEnd, wRawO, wRawH, wRawL, wRawC, wRawV] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m0Open, m0End, m0Value, m0Prev, m0Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[m1Open, m1End, m1Value, m1Prev, m1Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m2Open, m2End, m2Value, m2Prev, m2Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[m3Open, m3End, m3Value, m3Prev, m3Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[mRawOpen, mRawEnd, mRawO, mRawH, mRawL, mRawC, mRawV] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f0Open, f0End, f0Value, f0Prev, f0Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[f1Open, f1End, f1Value, f1Prev, f1Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f2Open, f2End, f2Value, f2Prev, f2Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[f3Open, f3End, f3Value, f3Prev, f3Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[fRawOpen, fRawEnd, fRawO, fRawH, fRawL, fRawC, fRawV] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "if time >= start and time < end and barstate.ishistory",
+        "    log.info(\"MERGE|\" + str.tostring(time) + \",\" + str.tostring(time_close) + \",\" + str.tostring(open) + \",\" + str.tostring(high) + \",\" + str.tostring(low) + \",\" + str.tostring(close) + \",\" + str.tostring(volume) + \"|\" + str.tostring(d0Open) + \",\" + str.tostring(d0End) + \",\" + str.tostring(d0Value) + \",\" + str.tostring(d0Prev) + \",\" + str.tostring(d0Even) + \"|\" + str.tostring(d1Open) + \",\" + str.tostring(d1End) + \",\" + str.tostring(d1Value) + \",\" + str.tostring(d1Prev) + \",\" + str.tostring(d1Even) + \"|\" + str.tostring(d2Open) + \",\" + str.tostring(d2End) + \",\" + str.tostring(d2Value) + \",\" + str.tostring(d2Prev) + \",\" + str.tostring(d2Even) + \"|\" + str.tostring(d3Open) + \",\" + str.tostring(d3End) + \",\" + str.tostring(d3Value) + \",\" + str.tostring(d3Prev) + \",\" + str.tostring(d3Even) + \"|\" + str.tostring(dRawOpen) + \",\" + str.tostring(dRawEnd) + \",\" + str.tostring(dRawO) + \",\" + str.tostring(dRawH) + \",\" + str.tostring(dRawL) + \",\" + str.tostring(dRawC) + \",\" + str.tostring(dRawV) + \"|\" + str.tostring(w0Open) + \",\" + str.tostring(w0End) + \",\" + str.tostring(w0Value) + \",\" + str.tostring(w0Prev) + \",\" + str.tostring(w0Even) + \"|\" + str.tostring(w1Open) + \",\" + str.tostring(w1End) + \",\" + str.tostring(w1Value) + \",\" + str.tostring(w1Prev) + \",\" + str.tostring(w1Even) + \"|\" + str.tostring(w2Open) + \",\" + str.tostring(w2End) + \",\" + str.tostring(w2Value) + \",\" + str.tostring(w2Prev) + \",\" + str.tostring(w2Even) + \"|\" + str.tostring(w3Open) + \",\" + str.tostring(w3End) + \",\" + str.tostring(w3Value) + \",\" + str.tostring(w3Prev) + \",\" + str.tostring(w3Even) + \"|\" + str.tostring(wRawOpen) + \",\" + str.tostring(wRawEnd) + \",\" + str.tostring(wRawO) + \",\" + str.tostring(wRawH) + \",\" + str.tostring(wRawL) + \",\" + str.tostring(wRawC) + \",\" + str.tostring(wRawV) + \"|\" + str.tostring(m0Open) + \",\" + str.tostring(m0End) + \",\" + str.tostring(m0Value) + \",\" + str.tostring(m0Prev) + \",\" + str.tostring(m0Even) + \"|\" + str.tostring(m1Open) + \",\" + str.tostring(m1End) + \",\" + str.tostring(m1Value) + \",\" + str.tostring(m1Prev) + \",\" + str.tostring(m1Even) + \"|\" + str.tostring(m2Open) + \",\" + str.tostring(m2End) + \",\" + str.tostring(m2Value) + \",\" + str.tostring(m2Prev) + \",\" + str.tostring(m2Even) + \"|\" + str.tostring(m3Open) + \",\" + str.tostring(m3End) + \",\" + str.tostring(m3Value) + \",\" + str.tostring(m3Prev) + \",\" + str.tostring(m3Even) + \"|\" + str.tostring(mRawOpen) + \",\" + str.tostring(mRawEnd) + \",\" + str.tostring(mRawO) + \",\" + str.tostring(mRawH) + \",\" + str.tostring(mRawL) + \",\" + str.tostring(mRawC) + \",\" + str.tostring(mRawV) + \"|\" + str.tostring(f0Open) + \",\" + str.tostring(f0End) + \",\" + str.tostring(f0Value) + \",\" + str.tostring(f0Prev) + \",\" + str.tostring(f0Even) + \"|\" + str.tostring(f1Open) + \",\" + str.tostring(f1End) + \",\" + str.tostring(f1Value) + \",\" + str.tostring(f1Prev) + \",\" + str.tostring(f1Even) + \"|\" + str.tostring(f2Open) + \",\" + str.tostring(f2End) + \",\" + str.tostring(f2Value) + \",\" + str.tostring(f2Prev) + \",\" + str.tostring(f2Even) + \"|\" + str.tostring(f3Open) + \",\" + str.tostring(f3End) + \",\" + str.tostring(f3Value) + \",\" + str.tostring(f3Prev) + \",\" + str.tostring(f3Even) + \"|\" + str.tostring(fRawOpen) + \",\" + str.tostring(fRawEnd) + \",\" + str.tostring(fRawO) + \",\" + str.tostring(fRawH) + \",\" + str.tostring(fRawL) + \",\" + str.tostring(fRawC) + \",\" + str.tostring(fRawV))",
+        "plot(d0Value, \"TWSE daily confirmed\", display=display.data_window)"
+      ]
+    },
+    {
+      "id": "hourly-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "capturedAt": "2026-11-23T18:43:31.502Z",
+      "file": "pine-tv-calendar-merge-20261124-hourly-v6.csv",
+      "sha256": "27662619a5f80421e92d2ef51f531d0ef75727b9ae6e584db60a307bcca744e0",
+      "rows": 217,
+      "source_sha256": "b5d36e8e182263662ea92a127641d053d2431aebd95cce96fc6f5b73f3cd2341",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine calendar merge hourly v6\", overlay=true)",
+        "if barstate.isfirst",
+        "    log.info(\"MERGE_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period)",
+        "start = timestamp(\"UTC\", 2026, 10, 22, 0, 0)",
+        "end = timestamp(\"UTC\", 2026, 10, 31, 0, 0)",
+        "[d0Open, d0End, d0Value, d0Prev, d0Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[d1Open, d1End, d1Value, d1Prev, d1Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[d2Open, d2End, d2Value, d2Prev, d2Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[d3Open, d3End, d3Value, d3Prev, d3Even] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[dRawOpen, dRawEnd, dRawO, dRawH, dRawL, dRawC, dRawV] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w0Open, w0End, w0Value, w0Prev, w0Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[w1Open, w1End, w1Value, w1Prev, w1Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[w2Open, w2End, w2Value, w2Prev, w2Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[w3Open, w3End, w3Value, w3Prev, w3Even] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[wRawOpen, wRawEnd, wRawO, wRawH, wRawL, wRawC, wRawV] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m0Open, m0End, m0Value, m0Prev, m0Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[m1Open, m1End, m1Value, m1Prev, m1Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[m2Open, m2End, m2Value, m2Prev, m2Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[m3Open, m3End, m3Value, m3Prev, m3Even] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[mRawOpen, mRawEnd, mRawO, mRawH, mRawL, mRawC, mRawV] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f0Open, f0End, f0Value, f0Prev, f0Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[f1Open, f1End, f1Value, f1Prev, f1Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[f2Open, f2End, f2Value, f2Prev, f2Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[f3Open, f3End, f3Value, f3Prev, f3Even] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, close, close[1], dayofmonth % 2 == 0 ? na : close], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+        "[fRawOpen, fRawEnd, fRawO, fRawH, fRawL, fRawC, fRawV] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "if time >= start and time < end and barstate.ishistory",
+        "    log.info(\"MERGE|\" + str.tostring(time) + \",\" + str.tostring(time_close) + \",\" + str.tostring(open) + \",\" + str.tostring(high) + \",\" + str.tostring(low) + \",\" + str.tostring(close) + \",\" + str.tostring(volume) + \"|\" + str.tostring(d0Open) + \",\" + str.tostring(d0End) + \",\" + str.tostring(d0Value) + \",\" + str.tostring(d0Prev) + \",\" + str.tostring(d0Even) + \"|\" + str.tostring(d1Open) + \",\" + str.tostring(d1End) + \",\" + str.tostring(d1Value) + \",\" + str.tostring(d1Prev) + \",\" + str.tostring(d1Even) + \"|\" + str.tostring(d2Open) + \",\" + str.tostring(d2End) + \",\" + str.tostring(d2Value) + \",\" + str.tostring(d2Prev) + \",\" + str.tostring(d2Even) + \"|\" + str.tostring(d3Open) + \",\" + str.tostring(d3End) + \",\" + str.tostring(d3Value) + \",\" + str.tostring(d3Prev) + \",\" + str.tostring(d3Even) + \"|\" + str.tostring(dRawOpen) + \",\" + str.tostring(dRawEnd) + \",\" + str.tostring(dRawO) + \",\" + str.tostring(dRawH) + \",\" + str.tostring(dRawL) + \",\" + str.tostring(dRawC) + \",\" + str.tostring(dRawV) + \"|\" + str.tostring(w0Open) + \",\" + str.tostring(w0End) + \",\" + str.tostring(w0Value) + \",\" + str.tostring(w0Prev) + \",\" + str.tostring(w0Even) + \"|\" + str.tostring(w1Open) + \",\" + str.tostring(w1End) + \",\" + str.tostring(w1Value) + \",\" + str.tostring(w1Prev) + \",\" + str.tostring(w1Even) + \"|\" + str.tostring(w2Open) + \",\" + str.tostring(w2End) + \",\" + str.tostring(w2Value) + \",\" + str.tostring(w2Prev) + \",\" + str.tostring(w2Even) + \"|\" + str.tostring(w3Open) + \",\" + str.tostring(w3End) + \",\" + str.tostring(w3Value) + \",\" + str.tostring(w3Prev) + \",\" + str.tostring(w3Even) + \"|\" + str.tostring(wRawOpen) + \",\" + str.tostring(wRawEnd) + \",\" + str.tostring(wRawO) + \",\" + str.tostring(wRawH) + \",\" + str.tostring(wRawL) + \",\" + str.tostring(wRawC) + \",\" + str.tostring(wRawV) + \"|\" + str.tostring(m0Open) + \",\" + str.tostring(m0End) + \",\" + str.tostring(m0Value) + \",\" + str.tostring(m0Prev) + \",\" + str.tostring(m0Even) + \"|\" + str.tostring(m1Open) + \",\" + str.tostring(m1End) + \",\" + str.tostring(m1Value) + \",\" + str.tostring(m1Prev) + \",\" + str.tostring(m1Even) + \"|\" + str.tostring(m2Open) + \",\" + str.tostring(m2End) + \",\" + str.tostring(m2Value) + \",\" + str.tostring(m2Prev) + \",\" + str.tostring(m2Even) + \"|\" + str.tostring(m3Open) + \",\" + str.tostring(m3End) + \",\" + str.tostring(m3Value) + \",\" + str.tostring(m3Prev) + \",\" + str.tostring(m3Even) + \"|\" + str.tostring(mRawOpen) + \",\" + str.tostring(mRawEnd) + \",\" + str.tostring(mRawO) + \",\" + str.tostring(mRawH) + \",\" + str.tostring(mRawL) + \",\" + str.tostring(mRawC) + \",\" + str.tostring(mRawV) + \"|\" + str.tostring(f0Open) + \",\" + str.tostring(f0End) + \",\" + str.tostring(f0Value) + \",\" + str.tostring(f0Prev) + \",\" + str.tostring(f0Even) + \"|\" + str.tostring(f1Open) + \",\" + str.tostring(f1End) + \",\" + str.tostring(f1Value) + \",\" + str.tostring(f1Prev) + \",\" + str.tostring(f1Even) + \"|\" + str.tostring(f2Open) + \",\" + str.tostring(f2End) + \",\" + str.tostring(f2Value) + \",\" + str.tostring(f2Prev) + \",\" + str.tostring(f2Even) + \"|\" + str.tostring(f3Open) + \",\" + str.tostring(f3End) + \",\" + str.tostring(f3Value) + \",\" + str.tostring(f3Prev) + \",\" + str.tostring(f3Even) + \"|\" + str.tostring(fRawOpen) + \",\" + str.tostring(fRawEnd) + \",\" + str.tostring(fRawO) + \",\" + str.tostring(fRawH) + \",\" + str.tostring(fRawL) + \",\" + str.tostring(fRawC) + \",\" + str.tostring(fRawV))",
+        "plot(d0Value, \"TWSE daily confirmed\", display=display.data_window)"
+      ]
+    },
+    {
+      "id": "input-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "capturedAt": "2026-11-23T18:44:15.160Z",
+      "file": "pine-tv-calendar-merge-20261124-input-v6.csv",
+      "sha256": "1da1320655bcc977d58336bfa29f400aeab9f4fdef3c636f5b94a99c4e8dc016",
+      "rows": 25,
+      "source_sha256": "1781fac571297ddb7ec5ae32de39d0eabadc9ffe3f68cfc73725b274deb26130",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine calendar merge input v6\", overlay=true)",
+        "start = timestamp(\"UTC\", 2026, 9, 14, 0, 0)",
+        "end = timestamp(\"UTC\", 2026, 10, 9, 0, 0)",
+        "[dOpen, dEnd, dO, dH, dL, dC, dV] = request.security(\"TWSE_DLY:2330\", \"1D\", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)",
+        "[wOpen, wEnd, wO, wH, wL, wC, wV] = request.security(\"TWSE_DLY:2330\", \"1W\", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)",
+        "[mOpen, mEnd, mO, mH, mL, mC, mV] = request.security(\"TWSE_DLY:2330\", \"1M\", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)",
+        "[fOpen, fEnd, fO, fH, fL, fC, fV] = request.security(\"FX_IDC:TWDUSD\", \"1D\", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)",
+        "if barstate.ishistory and time >= start and time < end",
+        "    log.info(\"MERGE_INPUT|\" + str.tostring(time) + \",\" + str.tostring(time_close) + \",\" + str.tostring(open) + \",\" + str.tostring(high) + \",\" + str.tostring(low) + \",\" + str.tostring(close) + \",\" + str.tostring(volume) + \"|\" + str.tostring(dOpen) + \",\" + str.tostring(dEnd) + \",\" + str.tostring(dO) + \",\" + str.tostring(dH) + \",\" + str.tostring(dL) + \",\" + str.tostring(dC) + \",\" + str.tostring(dV) + \"|\" + str.tostring(wOpen) + \",\" + str.tostring(wEnd) + \",\" + str.tostring(wO) + \",\" + str.tostring(wH) + \",\" + str.tostring(wL) + \",\" + str.tostring(wC) + \",\" + str.tostring(wV) + \"|\" + str.tostring(mOpen) + \",\" + str.tostring(mEnd) + \",\" + str.tostring(mO) + \",\" + str.tostring(mH) + \",\" + str.tostring(mL) + \",\" + str.tostring(mC) + \",\" + str.tostring(mV) + \"|\" + str.tostring(fOpen) + \",\" + str.tostring(fEnd) + \",\" + str.tostring(fO) + \",\" + str.tostring(fH) + \",\" + str.tostring(fL) + \",\" + str.tostring(fC) + \",\" + str.tostring(fV))",
+        "plot(dC, display=display.data_window)"
+      ]
+    },
+    {
+      "id": "currency-v5",
+      "version": 5,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "capturedAt": "2026-11-23T18:44:48.518Z",
+      "file": "pine-tv-calendar-merge-20261124-currency-v5.csv",
+      "sha256": "92677de590a3a7f8290190a0e3993a7c05091c5276c42a66df44829738653b4e",
+      "rows": 1,
+      "source_sha256": "c7aa8ed878154ce47846bf15554bf25c0854f6a1a30dbe1cebb3f51eb2bc3efc",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine calendar merge currency v5\", overlay=true)",
+        "if barstate.isfirst",
+        "    log.info(\"MERGE_CURRENCY|\" + currency.INR + \"|\" + currency.MYR + \"|\" + currency.USDT + \"|\" + currency.ZAR)",
+        "plot(close, display=display.data_window)"
+      ]
+    }
+  ]
+}

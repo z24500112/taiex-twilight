@@ -1,0 +1,2680 @@
+{
+  "fixture": "pine-tv-taiwan-pivot-levels-20261126.json",
+  "fixture_sha256": "d9b910c2b2ac1c6bbbd09a6a2fbf5d058d9566c1ba1c044bd63f593da9b595a5",
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-1.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_3": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_4": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_5": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_6": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_7": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_8": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_9": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalFixed_10": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "traditionalLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_9": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_10": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_3": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_4": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_5": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_6": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_7": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_8": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "classicFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 1504,
+        "missing": 488,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-1.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1793581200000,
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_3": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_4": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_5": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_6": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_7": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_8": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_9": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalFixed_10": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "traditionalLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_9": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "traditionalLive_10": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_3": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_4": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_5": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_6": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_7": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_8": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "classicFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "classicLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "classicLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 1504,
+        "missing": 388,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-2.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1793581200000,
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_3": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_4": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_5": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_6": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "fibonacciFixed_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "camarillaFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_3": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_4": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_5": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_6": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_7": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_8": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_9": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaFixed_10": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "camarillaLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_9": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_10": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        }
+      },
+      "totals": {
+        "compared": 1504,
+        "missing": 490,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-2.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_3": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_4": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_5": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_6": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "fibonacciFixed_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "fibonacciLive_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "fibonacciLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "camarillaFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_3": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_4": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_5": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_6": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_7": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_8": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_9": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaFixed_10": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "camarillaLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_3": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_4": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_5": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_6": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_7": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_8": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_9": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "camarillaLive_10": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        }
+      },
+      "totals": {
+        "compared": 1504,
+        "missing": 580,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-3.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1793581200000,
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "dmFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "dmFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "dmFixed_3": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_4": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_5": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_6": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_3": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_4": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_5": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_6": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "woodieFixed_0": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_1": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_2": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_3": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_4": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_5": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_6": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_7": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_8": {
+          "compared": 32,
+          "missing": 13,
+          "differences": 0,
+          "firstValid": 1793581200000
+        },
+        "woodieFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "woodieFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 1152,
+        "missing": 732,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-3.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "anchors": [
+        1794186000000,
+        1794445200000,
+        1794531600000,
+        1794790800000,
+        1795395600000
+      ],
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Anchor": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "dmFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "dmFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "dmFixed_3": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_4": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_5": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_6": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_0": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_1": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_2": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "dmLive_3": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_4": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_5": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_6": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_7": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_8": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "dmLive_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "woodieFixed_0": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_1": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_2": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_3": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_4": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_5": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_6": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_7": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_8": {
+          "compared": 32,
+          "missing": 18,
+          "differences": 0,
+          "firstValid": 1794186000000
+        },
+        "woodieFixed_9": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        },
+        "woodieFixed_10": {
+          "compared": 32,
+          "missing": 32,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 1152,
+        "missing": 792,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-clock.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Always": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late and": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late branch": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Tue Fri": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Other days": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late month": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Other call": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        }
+      },
+      "totals": {
+        "compared": 288,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-clock.pine",
+      "status": "model",
+      "pairedBars": 32,
+      "checks": {
+        "End time": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Volume shares": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Always": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late and": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late branch": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Tue Fri": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Other days": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Late month": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        },
+        "Other call": {
+          "compared": 32,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1791766800000
+        }
+      },
+      "totals": {
+        "compared": 288,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "peerCases": [
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-peer.pine",
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00981A"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "1W"
+        ]
+      ],
+      "closedWeeks": 21,
+      "firstWeek": 1782694800000,
+      "lastWeek": 1794790800000,
+      "unpairedWeeks": [
+        1795395600000
+      ],
+      "eligibleDays": 70,
+      "firstDay": 1786323600000,
+      "lastDay": 1795136400000,
+      "beforeWarmup": 86,
+      "afterPairedWeeks": 4,
+      "checks": {
+        "End time": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "Volume shares": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_start": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_end": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_o": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_h": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_l": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_c": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_v": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_anchor": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f0": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f1": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f2": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f3": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f4": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f5": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f6": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d0": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d1": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d2": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d3": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d4": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d5": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d6": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_start": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_end": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_o": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_h": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_l": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_c": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_v": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_anchor": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f0": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f1": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f2": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f3": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f4": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f5": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f6": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d0": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d1": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d2": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d3": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d4": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d5": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d6": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 4340,
+        "missing": 2670,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-peer.pine",
+      "status": "model",
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00981A"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "1W"
+        ]
+      ],
+      "closedWeeks": 21,
+      "firstWeek": 1782694800000,
+      "lastWeek": 1794790800000,
+      "unpairedWeeks": [
+        1795395600000
+      ],
+      "eligibleDays": 70,
+      "firstDay": 1786323600000,
+      "lastDay": 1795136400000,
+      "beforeWarmup": 86,
+      "afterPairedWeeks": 4,
+      "checks": {
+        "End time": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "Volume shares": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_start": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_end": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_o": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_h": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_l": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_c": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_v": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_anchor": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f0": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f1": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f2": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f3": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f4": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f5": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f6": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_f7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_f10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d0": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d1": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d2": {
+          "compared": 70,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "closed_d3": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d4": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d5": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d6": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "closed_d10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_start": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_end": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_o": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_h": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_l": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_c": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_v": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_anchor": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f0": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f1": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f2": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f3": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f4": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f5": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f6": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_f7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_f10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d0": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d1": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d2": {
+          "compared": 70,
+          "missing": 55,
+          "differences": 0,
+          "firstValid": 1786323600000
+        },
+        "gapped_d3": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d4": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d5": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d6": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d7": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d8": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d9": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        },
+        "gapped_d10": {
+          "compared": 70,
+          "missing": 70,
+          "differences": 0,
+          "firstValid": null
+        }
+      },
+      "totals": {
+        "compared": 4340,
+        "missing": 2670,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-developing.pine",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10128 · Error on bar 0: The `developing` parameter of the `ta.pivot_point_levels()` cannot be `true` when `type` is \"Woodie\".（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-developing.pine",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10128 · Error on bar 0: The `developing` parameter of the `ta.pivot_point_levels()` cannot be `true` when `type` is \"Woodie\".（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v6-invalid.pine",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10005 · Error on bar 0: Invalid argument 'Unlisted' for 'type' in the 'ta.pivot_point_levels' function. Possible values: ['Camarilla', 'Traditional', 'DM', 'Classic', 'Fibonacci', 'Woodie']（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v5-invalid.pine",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10005 · Error on bar 0: Invalid argument 'Unlisted' for 'type' in the 'ta.pivot_point_levels' function. Possible values: ['Camarilla', 'Traditional', 'DM', 'Classic', 'Fibonacci', 'Woodie']（第 3 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-pivot-levels-20261126-v4-unavailable.pine",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Could not find function or function reference 'pivot_point_levels'.",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

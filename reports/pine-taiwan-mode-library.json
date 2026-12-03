@@ -1,0 +1,402 @@
+{
+  "fixture": "pine-tv-taiwan-calculation-modes-20261128-library.json",
+  "fixture_sha256": "720d8ce8737bfb250ba880e10ff241905554fcfcd96ebf1872dde63205f4ff41",
+  "source_sha256": "7390e06e1fbbc509a9c6a24f96ee5b11106c72e165047f809c11f5d5cedf8b22",
+  "localConsumer": {
+    "author": "fixture",
+    "name": "TW_Calculation_Mode_Probe",
+    "version": 1,
+    "source": "//@version=6\nimport fixture/TW_Calculation_Mode_Probe/1 as M\nindicator(\"Site mode library consumer\")\nplot(time_close, \"bar_close_time\")\nplot(volume, \"volume_shares\")\nplot(M.inChart() ? close : na, \"Library chart close\")\nplot(M.matches(runtime.calculation.mode.alert) ? close : na, \"Library alert close\")\nplot(M.matches(runtime.calculation.mode.chart) ? 1 : 0, \"Library matches chart\")\n"
+  },
+  "cases": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "csv_sha256": "a73ccf597dda75d1ac7ee3963e83b9d5e14ccadc1eda50ac4a8bc6d3880ab1f8",
+      "bars": 300,
+      "matchingInputs": 300,
+      "native": {
+        "status": "model",
+        "reads": [],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c48274049305fbe2ab91f3243bc58ffa83579eea7cf9cc7b19a3fef16421cef3"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c48274049305fbe2ab91f3243bc58ffa83579eea7cf9cc7b19a3fef16421cef3"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      },
+      "siteImport": {
+        "status": "model",
+        "reads": [
+          [
+            "library",
+            "fixture",
+            "TW_Calculation_Mode_Probe",
+            1
+          ],
+          [
+            "library",
+            "fixture",
+            "TW_Calculation_Mode_Probe",
+            1
+          ]
+        ],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c48274049305fbe2ab91f3243bc58ffa83579eea7cf9cc7b19a3fef16421cef3"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "csv_sha256": "1b01eac12cc7873d5776d90b215b65155ea7fe8ed2ebeed2cf42eb17a321acfa",
+      "bars": 300,
+      "matchingInputs": 300,
+      "native": {
+        "status": "model",
+        "reads": [],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c6106af821e55ecaabb63c44089fe8b603c62fd31f1b8b9c7ad1fda709c62b5a"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "24152c251a1d255d0861c67f7538c6a9f404a2e0b25cbf7cd1f799c1f94a4ee2"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c6106af821e55ecaabb63c44089fe8b603c62fd31f1b8b9c7ad1fda709c62b5a"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "24152c251a1d255d0861c67f7538c6a9f404a2e0b25cbf7cd1f799c1f94a4ee2"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      },
+      "siteImport": {
+        "status": "model",
+        "reads": [
+          [
+            "library",
+            "fixture",
+            "TW_Calculation_Mode_Probe",
+            1
+          ],
+          [
+            "library",
+            "fixture",
+            "TW_Calculation_Mode_Probe",
+            1
+          ]
+        ],
+        "titles": [
+          "bar_close_time",
+          "volume_shares",
+          "Library chart close",
+          "Library alert close",
+          "Library matches chart"
+        ],
+        "outputs": {
+          "bar_close_time": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+          },
+          "volume_shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "c6106af821e55ecaabb63c44089fe8b603c62fd31f1b8b9c7ad1fda709c62b5a"
+          },
+          "Library chart close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "24152c251a1d255d0861c67f7538c6a9f404a2e0b25cbf7cd1f799c1f94a4ee2"
+          },
+          "Library alert close": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 300,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0,
+            "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+          },
+          "Library matches chart": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795741200000,
+            "maxError": 0,
+            "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+          }
+        }
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032"
+}

@@ -1,0 +1,14 @@
+//@version=6
+indicator("TW True Range 6 Cut", overlay=false, calc_bars_count=32)
+r = ta.tr
+t = ta.tr(true)
+f = ta.tr(false)
+plot(r, "TR6C_value")
+plot(r[1], "TR6C_prior")
+plot(t, "TR6C_allow")
+plot(f, "TR6C_strict")
+plot(t[1], "TR6C_allow_prior")
+plot(f[1], "TR6C_strict_prior")
+plot(close[1], "TR6C_previous_close")
+plot(volume, "TR6C_volume")
+plot(time_close, "TR6C_end")

@@ -1,0 +1,99 @@
+{
+  "archive_sha256": "744b6ed78a9a0623063b5cfc727cdadbbf5ff486c51e31cd8ba8763f58ba3442",
+  "history_from": {
+    "TPEX:8084": "2021-08-02",
+    "TWSE:3321": "2021-08-02"
+  },
+  "history_archives": {
+    "TWSE:3321": "bc1190388039fcf15c81373eec8706de287f366dfb9d6a6e4a386195b4ed1191"
+  },
+  "historical_actions": {
+    "TWSE:3321": [
+      {
+        "date": "2023-08-31",
+        "kind": "exchange"
+      },
+      {
+        "date": "2023-11-28",
+        "kind": "rights"
+      }
+    ]
+  },
+  "cancelled": [
+    {
+      "symbol": "TPEX:8084",
+      "date": "2026-08-26",
+      "announced_at": "2026-09-24T20:53:23+08:00",
+      "source": "https://mops.twse.com.tw/mops/#/web/t05st01"
+    }
+  ],
+  "payouts": [
+    {
+      "symbol": "TWSE:1529",
+      "scheduled": "2022-09-07",
+      "date": "2022-09-07",
+      "published": "2022-09-07",
+      "gross": 0.20000000298023224,
+      "components": [
+        0.2
+      ],
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1529&T1=20220907&response=json",
+      "split_numerator": 107,
+      "split_denominator": 100
+    },
+    {
+      "symbol": "TWSE:1529",
+      "scheduled": "2023-07-27",
+      "date": "2023-07-27",
+      "published": "2023-07-27",
+      "gross": 0.25,
+      "components": [
+        0.25
+      ],
+      "source": "https://wwwc.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1529&T1=20230727&response=json",
+      "split_numerator": 517,
+      "split_denominator": 500
+    },
+    {
+      "symbol": "TWSE:1529",
+      "scheduled": "2024-07-25",
+      "date": "2024-07-26",
+      "published": "2024-07-02",
+      "gross": 0.30000001192092896,
+      "components": [
+        0.3,
+        0
+      ],
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1529&T1=20240725&response=json",
+      "split_numerator": 1029,
+      "split_denominator": 1000,
+      "deferred_source": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6906d4d340190e4a4ef640174.pdf"
+    },
+    {
+      "symbol": "TWSE:1529",
+      "scheduled": "2025-08-26",
+      "date": "2025-08-26",
+      "published": "2025-08-11",
+      "gross": 0.20000000670552254,
+      "components": [
+        0.05,
+        0.15
+      ],
+      "source": "https://wwwc.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1529&T1=20250826&response=json"
+    },
+    {
+      "symbol": "TWSE:1529",
+      "scheduled": "2026-07-21",
+      "date": "2026-07-21",
+      "published": "2026-07-14",
+      "gross": 0.5000000149011612,
+      "components": [
+        0.3,
+        0.2
+      ],
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1529&T1=20260721&response=json",
+      "split_numerator": 1097,
+      "split_denominator": 1000
+    }
+  ]
+}

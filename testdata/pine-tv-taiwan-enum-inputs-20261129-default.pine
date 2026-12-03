@@ -1,0 +1,7 @@
+//@version=6
+indicator("TW v6 excluded default price")
+enum PriceField
+    opening = "Opening price"
+    closing = "Closing price"
+PriceField basis = input.enum(PriceField.closing, "Field", options=[PriceField.opening])
+plot(basis == PriceField.opening ? open : close)

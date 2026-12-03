@@ -1,0 +1,3 @@
+//@version=6
+strategy("TW equity polyline limit v6", max_polylines_count=0)
+plot(close)

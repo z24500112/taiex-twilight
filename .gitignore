@@ -1,0 +1,13 @@
+/.env
+/.local/
+/data/
+/backups/
+**/node_modules/
+**/dist/
+/bin/
+*.log
+**/*.tsbuildinfo
+
+/.codegraph/
+/tmp/
+/.claude/settings.local.json

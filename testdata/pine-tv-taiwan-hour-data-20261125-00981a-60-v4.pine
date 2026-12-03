@@ -1,0 +1,21 @@
+//@version=4
+study("Pine Taiwan Hour Data 4 00981A")
+i = cum(time >= 1793840400000 ? 1 : 0) - 1
+x = i < 0 or i % 5 == 2 ? na : close
+plot(i, "TWH_idx")
+plot(open, "TWH_open")
+plot(high, "TWH_high")
+plot(low, "TWH_low")
+plot(close, "TWH_close")
+plot(volume, "TWH_volume")
+plot(close[1], "TWH_previous")
+plot(volume[1], "TWH_volume_prev")
+plot(close-open, "TWH_delta")
+plot(sma(close, 3), "TWH_close_sma")
+plot(wma(x, 3), "TWH_masked_wma")
+plot(sum(x, 3), "TWH_masked_sum")
+plot(highestbars(3), "TWH_last_highest")
+plot(lowestbars(3), "TWH_last_lowest")
+plot(vwma(x, 3), "TWH_scaled_vwma")
+plot(correlation(close, open, 3), "TWH_corr")
+plot(linreg(x, 3, 0), "TWH_lin")

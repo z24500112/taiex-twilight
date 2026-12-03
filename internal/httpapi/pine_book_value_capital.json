@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "2330",
+    "period": "2025-03-31",
+    "published_at": "2025-05-15T06:09:20-04:00",
+    "capital_difference_twd": -1177000,
+    "component": "ordinary shares awaiting retirement",
+    "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000059/tsmc2025q1consolidatdfinan.htm",
+    "note": "19. Equity: capital stock"
+  },
+  {
+    "symbol": "2330",
+    "period": "2026-03-31",
+    "published_at": "2026-05-15T07:54:38-04:00",
+    "capital_difference_twd": -1544000,
+    "component": "ordinary shares awaiting retirement",
+    "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm",
+    "note": "19. Equity: capital stock"
+  },
+  {
+    "symbol": "2317",
+    "period": "2024-09-30",
+    "published_at": "2024-11-14T17:37:44+08:00",
+    "capital_difference_twd": 277387000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202403_2317_AI1.pdf",
+    "document_sha256": "5e65fc52ba248ff2deabbab90d06933d000d7eabaa625c46ab0aa2091983cca3",
+    "page": 71
+  },
+  {
+    "symbol": "2317",
+    "period": "2024-12-31",
+    "published_at": "2025-03-17T18:54:55+08:00",
+    "capital_difference_twd": 9726000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202404_2317_AI1.pdf",
+    "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+    "page": 72
+  },
+  {
+    "symbol": "2317",
+    "period": "2025-06-30",
+    "published_at": "2025-08-14T16:32:48+08:00",
+    "capital_difference_twd": 389000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202502_2317_AI1.pdf",
+    "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+    "page": 71
+  },
+  {
+    "symbol": "2317",
+    "period": "2025-12-31",
+    "published_at": "2026-03-16T18:37:49+08:00",
+    "capital_difference_twd": 391809000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202504_2317_AI1.pdf",
+    "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+    "page": 72
+  },
+  {
+    "symbol": "2317",
+    "period": "2026-03-31",
+    "published_at": "2026-05-15T17:36:43+08:00",
+    "capital_difference_twd": 252454000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202601_2317_AI1.pdf",
+    "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+    "page": 66
+  },
+  {
+    "symbol": "2317",
+    "period": "2026-06-30",
+    "published_at": "2026-08-14T17:47:54+08:00",
+    "capital_difference_twd": 447753000,
+    "component": "unregistered ordinary shares from bond conversions",
+    "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+    "document": "202602_2317_AI1.pdf",
+    "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+    "page": 71
+  }
+]

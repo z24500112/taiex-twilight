@@ -1,0 +1,23 @@
+{
+    "datasets": [
+        {
+            "dataset": "TaiwanStockHoldingSharesPer",
+            "symbols": 13,
+            "recovered": 9,
+            "target_periods": 433
+        },
+        {
+            "dataset": "TaiwanStockMonthPrice",
+            "symbols": 36,
+            "recovered": 0,
+            "target_periods": 140
+        },
+        {
+            "dataset": "TaiwanStockWeekPrice",
+            "symbols": 58,
+            "recovered": 0,
+            "target_periods": 654
+        }
+    ],
+    "generated_at": "2026-11-07T18:55:58.343579+08:00"
+}

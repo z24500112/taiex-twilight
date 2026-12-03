@@ -1,0 +1,12 @@
+//@version=6
+indicator("TW ZigZag 30m feed audit", precision=10)
+[t, e, o, h, l, c, v] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, open, high, low, close, volume])
+row(int stamp, int finish, float op, float hi, float lo, float cl, float vol) =>
+    str.tostring(stamp) + "|" + str.tostring(finish) + "|" + str.tostring(op) + "|" + str.tostring(hi) + "|" + str.tostring(lo) + "|" + str.tostring(cl) + "|" + str.tostring(vol)
+if time >= 1795141800000 and time <= 1795496400000
+    log.info("ZZ3BAR|" + row(time, time_close, open, high, low, close, volume) + "|" + str.tostring(array.size(t)))
+    for [i, stamp] in t
+        log.info("ZZ3MIN|" + row(stamp, e.get(i), o.get(i), h.get(i), l.get(i), c.get(i), v.get(i)) + "|" + str.tostring(time))
+plot(volume, "ZZ3 Volume")
+plot(time_close, "ZZ3 End")
+plot(array.sum(v), "ZZ3 Minute Volume")

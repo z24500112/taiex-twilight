@@ -1,0 +1,53 @@
+//@version=4
+study("Pine Taiwan Direction 4 Factor Scope", precision=12)
+factor = 1.0 + 0.5 * (dayofmonth % 5)
+run = time >= timestamp(2026, 8, 1, 0, 0) and (dayofmonth + hour + minute) % 7 < 4
+float evalFactor = na
+float a = na
+float ad = na
+float b = na
+float bd = na
+float c = na
+float cd = na
+float d = na
+float dd = na
+float p3 = na
+float pd3 = na
+float p6 = na
+float pd6 = na
+if run
+    localFactor = 1.0 + 0.5 * (dayofmonth % 5)
+    evalFactor := localFactor
+    [t1, s1] = supertrend(1.0 + 0.5 * (dayofmonth % 5), 5)
+    [t2, s2] = supertrend(localFactor, 5)
+    [t3, s3] = supertrend(factor, 5)
+    [t4, s4] = supertrend(1.0, 5)
+    [t5, s5] = supertrend(1.0, 3)
+    [t6, s6] = supertrend(1.0, 6)
+    a := t1
+    ad := s1
+    b := t2
+    bd := s2
+    c := t3
+    cd := s3
+    d := t4
+    dd := s4
+    p3 := t5
+    pd3 := s5
+    p6 := t6
+    pd6 := s6
+plot(factor, "TTD_FACTOR_GLOBAL")
+plot(evalFactor, "TTD_FACTOR_LOCAL")
+plot(a, "TTD_ST_INLINE")
+plot(ad, "TTD_ST_INLINE_DIR")
+plot(b, "TTD_ST_LOCALVAR")
+plot(bd, "TTD_ST_LOCALVAR_DIR")
+plot(c, "TTD_ST_GLOBALVAR")
+plot(cd, "TTD_ST_GLOBALVAR_DIR")
+plot(d, "TTD_ST_LITERAL")
+plot(dd, "TTD_ST_LITERAL_DIR")
+plot(p3, "TTD_ST_LENGTH_THREE")
+plot(pd3, "TTD_ST_LENGTH_THREE_DIR")
+plot(p6, "TTD_ST_LENGTH_SIX")
+plot(pd6, "TTD_ST_LENGTH_SIX_DIR")
+plot(time_close, "TTD_END")

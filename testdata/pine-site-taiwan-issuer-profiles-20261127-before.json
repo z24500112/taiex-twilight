@@ -1,0 +1,745 @@
+{
+  "sourceReport": "pine-taiwan-symbols.json",
+  "sourceReport_sha256": "6217c6a3648bcb131790c6404bb5c03f48a9062f604182add6ef34d113d0cb5f",
+  "runtime_sha256": "3db0f0833cb70e5fe7a090dbd65279c7a9af6d8eb156f7e5a8b95c520a033cfc",
+  "cutoff": "2026-11-24",
+  "cases": [
+    {
+      "id": "symbols-2330-1D-v6",
+      "totals": {
+        "compared": 2075,
+        "missing": 0,
+        "differences": 226
+      },
+      "failed": {
+        "description": {
+          "compared": 122,
+          "missing": 0,
+          "differences": 122,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/etf",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "GlobalWafers Co., Ltd.",
+              "actual": "環球晶",
+              "present": true
+            }
+          ]
+        },
+        "sector": {
+          "compared": 122,
+          "missing": 0,
+          "differences": 52,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Producer Manufacturing",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            }
+          ]
+        },
+        "industry": {
+          "compared": 122,
+          "missing": 0,
+          "differences": 52,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Industrial Machinery",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "symbols-2330-1D-v5",
+      "totals": {
+        "compared": 1569,
+        "missing": 0,
+        "differences": 216
+      },
+      "failed": {
+        "description": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 112,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1794358800000/etf",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "GlobalWafers Co., Ltd.",
+              "actual": "環球晶",
+              "present": true
+            }
+          ]
+        },
+        "sector": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 52,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Producer Manufacturing",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            }
+          ]
+        },
+        "industry": {
+          "compared": 112,
+          "missing": 0,
+          "differences": 52,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Industrial Machinery",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "symbols-2330-1W-v6",
+      "totals": {
+        "compared": 1888,
+        "missing": 0,
+        "differences": 207
+      },
+      "failed": {
+        "description": {
+          "compared": 111,
+          "missing": 0,
+          "differences": 111,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "778726800000/twseWeek",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1789952400000/chart",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1789952400000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1789952400000/etf",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            }
+          ]
+        },
+        "sector": {
+          "compared": 111,
+          "missing": 0,
+          "differences": 48,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twseWeek",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/chart",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/tpex",
+              "expected": "Producer Manufacturing",
+              "actual": "",
+              "present": true
+            }
+          ]
+        },
+        "industry": {
+          "compared": 111,
+          "missing": 0,
+          "differences": 48,
+          "firstValid": "778726800000/chart",
+          "examples": [
+            {
+              "time": "778726800000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "778726800000/twseWeek",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/chart",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1789952400000/tpex",
+              "expected": "Industrial Machinery",
+              "actual": "",
+              "present": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "symbols-0050-1D-v6",
+      "totals": {
+        "compared": 2126,
+        "missing": 0,
+        "differences": 209
+      },
+      "failed": {
+        "description": {
+          "compared": 125,
+          "missing": 0,
+          "differences": 125,
+          "firstValid": "1120093200000/chart",
+          "examples": [
+            {
+              "time": "1120093200000/chart",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            },
+            {
+              "time": "1120093200000/twse",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1120093200000/etf",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            },
+            {
+              "time": "1120093200000/twseWeek",
+              "expected": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+              "actual": "台積電",
+              "present": true
+            },
+            {
+              "time": "1120093200000/real",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            },
+            {
+              "time": "1794358800000/chart",
+              "expected": "Yuanta/P-shares Taiwan Top 50 ETF",
+              "actual": "元大台灣50",
+              "present": true
+            }
+          ]
+        },
+        "sector": {
+          "compared": 125,
+          "missing": 0,
+          "differences": 42,
+          "firstValid": "1120093200000/chart",
+          "examples": [
+            {
+              "time": "1120093200000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1120093200000/twseWeek",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Producer Manufacturing",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Electronic Technology",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpexWeek",
+              "expected": "Producer Manufacturing",
+              "actual": "",
+              "present": true
+            }
+          ]
+        },
+        "industry": {
+          "compared": 125,
+          "missing": 0,
+          "differences": 42,
+          "firstValid": "1120093200000/chart",
+          "examples": [
+            {
+              "time": "1120093200000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1120093200000/twseWeek",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twse",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpex",
+              "expected": "Industrial Machinery",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/twseWeek",
+              "expected": "Semiconductors",
+              "actual": "",
+              "present": true
+            },
+            {
+              "time": "1794358800000/tpexWeek",
+              "expected": "Industrial Machinery",
+              "actual": "",
+              "present": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "symbols-2330-1D-v1",
+      "totals": {
+        "compared": 2400,
+        "missing": 0,
+        "differences": 0
+      },
+      "failed": {}
+    },
+    {
+      "id": "symbols-2330-1D-v2",
+      "totals": {
+        "compared": 2400,
+        "missing": 0,
+        "differences": 0
+      },
+      "failed": {}
+    },
+    {
+      "id": "symbols-2330-1D-v3",
+      "totals": {
+        "compared": 2400,
+        "missing": 0,
+        "differences": 0
+      },
+      "failed": {}
+    },
+    {
+      "id": "symbols-2330-1D-v4",
+      "totals": {
+        "compared": 9600,
+        "missing": 0,
+        "differences": 900
+      },
+      "failed": {
+        "SM4_a_description": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 300,
+          "firstValid": 1756342800000,
+          "examples": [
+            {
+              "time": 1756342800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756429200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756688400000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756774800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756861200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756947600000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            }
+          ]
+        },
+        "SM4_b_description": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 300,
+          "firstValid": 1756342800000,
+          "examples": [
+            {
+              "time": 1756342800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756429200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756688400000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756774800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756861200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756947600000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            }
+          ]
+        },
+        "SM4_c_description": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 300,
+          "firstValid": 1756342800000,
+          "examples": [
+            {
+              "time": 1756342800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756429200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756688400000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756774800000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756861200000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            },
+            {
+              "time": 1756947600000,
+              "expected": 1,
+              "actual": 0,
+              "present": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

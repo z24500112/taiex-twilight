@@ -1,0 +1,542 @@
+{
+  "version": 6,
+  "through": "2026-11-27",
+  "captured": "2026-11-29",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "market": {
+    "file": "pine-site-taiwan-profile-capital-20261129-market.json.gz",
+    "sha256": "db1f59b75d317512c4300725aae499df8095e2d51ae5afe2caebe26c7b9d2ad8"
+  },
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-strokes-20261129-v6.pine",
+    "sha256": "43fcc067bef6ed90473de81733b6c30102228e9fd3efb879ed42def1f830688f",
+    "editorFNV1a": "a101ca8a"
+  },
+  "titles": [
+    "ST index",
+    "ST time",
+    "ST end",
+    "ST shares",
+    "ST plot 1 solid",
+    "ST plot 1 dashed",
+    "ST plot 1 dotted",
+    "ST plot 2 solid",
+    "ST plot 2 dashed",
+    "ST plot 2 dotted",
+    "ST plot 3 solid",
+    "ST plot 3 dashed",
+    "ST plot 3 dotted",
+    "ST plot 5 solid",
+    "ST plot 5 dashed",
+    "ST plot 5 dotted",
+    "ST direction",
+    "ST gaps",
+    "ST plot default"
+  ],
+  "strokes": [
+    {
+      "family": "plot",
+      "value": 24.0,
+      "title": "ST plot 1 solid",
+      "color": "#1543BF",
+      "width": 1,
+      "style": "solid"
+    },
+    {
+      "family": "plot",
+      "value": 23.0,
+      "title": "ST plot 1 dashed",
+      "color": "#C12562",
+      "width": 1,
+      "style": "dashed"
+    },
+    {
+      "family": "plot",
+      "value": 22.0,
+      "title": "ST plot 1 dotted",
+      "color": "#00745E",
+      "width": 1,
+      "style": "dotted"
+    },
+    {
+      "family": "plot",
+      "value": 21.0,
+      "title": "ST plot 2 solid",
+      "color": "#842F9F",
+      "width": 2,
+      "style": "solid"
+    },
+    {
+      "family": "plot",
+      "value": 20.0,
+      "title": "ST plot 2 dashed",
+      "color": "#A84709",
+      "width": 2,
+      "style": "dashed"
+    },
+    {
+      "family": "plot",
+      "value": 19.0,
+      "title": "ST plot 2 dotted",
+      "color": "#216F94",
+      "width": 2,
+      "style": "dotted"
+    },
+    {
+      "family": "plot",
+      "value": 18.0,
+      "title": "ST plot 3 solid",
+      "color": "#5631AF",
+      "width": 3,
+      "style": "solid"
+    },
+    {
+      "family": "plot",
+      "value": 17.0,
+      "title": "ST plot 3 dashed",
+      "color": "#9A3531",
+      "width": 3,
+      "style": "dashed"
+    },
+    {
+      "family": "plot",
+      "value": 16.0,
+      "title": "ST plot 3 dotted",
+      "color": "#16834B",
+      "width": 3,
+      "style": "dotted"
+    },
+    {
+      "family": "plot",
+      "value": 15.0,
+      "title": "ST plot 5 solid",
+      "color": "#873D6D",
+      "width": 5,
+      "style": "solid"
+    },
+    {
+      "family": "plot",
+      "value": 14.0,
+      "title": "ST plot 5 dashed",
+      "color": "#7C5809",
+      "width": 5,
+      "style": "dashed"
+    },
+    {
+      "family": "plot",
+      "value": 13.0,
+      "title": "ST plot 5 dotted",
+      "color": "#0B7382",
+      "width": 5,
+      "style": "dotted"
+    },
+    {
+      "family": "hline",
+      "value": 12.0,
+      "title": "ST hline 1 solid",
+      "color": "#713CA6",
+      "width": 1,
+      "style": "solid"
+    },
+    {
+      "family": "hline",
+      "value": 11.0,
+      "title": "ST hline 1 dashed",
+      "color": "#BA4824",
+      "width": 1,
+      "style": "dashed"
+    },
+    {
+      "family": "hline",
+      "value": 10.0,
+      "title": "ST hline 1 dotted",
+      "color": "#237A61",
+      "width": 1,
+      "style": "dotted"
+    },
+    {
+      "family": "hline",
+      "value": 9.0,
+      "title": "ST hline 2 solid",
+      "color": "#2A5EAD",
+      "width": 2,
+      "style": "solid"
+    },
+    {
+      "family": "hline",
+      "value": 8.0,
+      "title": "ST hline 2 dashed",
+      "color": "#B42F77",
+      "width": 2,
+      "style": "dashed"
+    },
+    {
+      "family": "hline",
+      "value": 7.0,
+      "title": "ST hline 2 dotted",
+      "color": "#597B0C",
+      "width": 2,
+      "style": "dotted"
+    },
+    {
+      "family": "hline",
+      "value": 6.0,
+      "title": "ST hline 3 solid",
+      "color": "#4D3FBD",
+      "width": 3,
+      "style": "solid"
+    },
+    {
+      "family": "hline",
+      "value": 5.0,
+      "title": "ST hline 3 dashed",
+      "color": "#9B5722",
+      "width": 3,
+      "style": "dashed"
+    },
+    {
+      "family": "hline",
+      "value": 4.0,
+      "title": "ST hline 3 dotted",
+      "color": "#00826F",
+      "width": 3,
+      "style": "dotted"
+    },
+    {
+      "family": "hline",
+      "value": 3.0,
+      "title": "ST hline 5 solid",
+      "color": "#9B4182",
+      "width": 5,
+      "style": "solid"
+    },
+    {
+      "family": "hline",
+      "value": 2.0,
+      "title": "ST hline 5 dashed",
+      "color": "#346AAF",
+      "width": 5,
+      "style": "dashed"
+    },
+    {
+      "family": "hline",
+      "value": 1.0,
+      "title": "ST hline 5 dotted",
+      "color": "#486E1C",
+      "width": 5,
+      "style": "dotted"
+    },
+    {
+      "family": "plot",
+      "value": 0.0,
+      "title": "ST plot default",
+      "color": "#6652A3",
+      "width": 1,
+      "style": "default"
+    },
+    {
+      "family": "hline",
+      "value": -1.0,
+      "title": "ST hline default",
+      "color": "#537D4C",
+      "width": 1,
+      "style": "default"
+    }
+  ],
+  "captures": [
+    {
+      "id": "2330-1D",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-1D.csv.gz",
+      "packed_sha256": "908368368e403034677e5a50aece61b914bbb0a1c3a74d7dc9c67282bb94eda6",
+      "csv_sha256": "91e0c8a4b47cbb76453204420ae61c3f2f107ad26d139dbe12a02c9915dd1f55",
+      "downloadName": "TWSE_DLY_2330, 1D (876).csv",
+      "downloaded_at": "2026-11-28T20:52:05.319Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1785718800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "2330-1W",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-1W.csv.gz",
+      "packed_sha256": "cc4f1d4af82003a6fae5a7f349630e337a1ff80efa18547dd4f51cab8e0d23e4",
+      "csv_sha256": "9816caac5213f13a068a587a5ce4053f59a1fa64faa7f944e9fe2d32715e31d3",
+      "downloadName": "TWSE_DLY_2330, 1W (86).csv",
+      "downloaded_at": "2026-11-28T20:52:34.455Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1747011600000,
+      "last": 1795395600000
+    },
+    {
+      "id": "2330-1M",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-1M.csv.gz",
+      "packed_sha256": "ee6d72029bed500581f16dda0f725d7fdea36656b0558e7ae79e5e3c8c8b0503",
+      "csv_sha256": "b0b88abf076e5fac1b351702ef3e2cfadcc2807ffe77624d9cf67b1c98dc9565",
+      "downloadName": "TWSE_DLY_2330, 1M (85).csv",
+      "downloaded_at": "2026-11-28T20:52:36.447Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1585702800000,
+      "last": 1793581200000
+    },
+    {
+      "id": "2330-1",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-1.csv.gz",
+      "packed_sha256": "47fb80271223496484a62f51f48fada80fa9207906add3cfb9dc7b3a7efd02d7",
+      "csv_sha256": "234ed237ccf9ee3e37312c9093de937d73f84c0cc29eaa111dbe9c1de45b1f3d",
+      "downloadName": "TWSE_DLY_2330, 1 (142).csv",
+      "downloaded_at": "2026-11-28T20:52:38.534Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1795752180000,
+      "last": 1795757040000
+    },
+    {
+      "id": "2330-5",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-5.csv.gz",
+      "packed_sha256": "2d279948bf5e7c25929e894adf86ba64926753e2b59c8137ac3ca1c367304c8c",
+      "csv_sha256": "a5e112583fe80435c1a016531f2963da623fa51acaced9a6e8c38f3053df144b",
+      "downloadName": "TWSE_DLY_2330, 5 (64).csv",
+      "downloaded_at": "2026-11-28T20:52:40.504Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1795662600000,
+      "last": 1795756800000
+    },
+    {
+      "id": "2330-10",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-10.csv.gz",
+      "packed_sha256": "2a196c52d569e62cd2295ff9d7b2038d90716b7d3a9d74b689a6dcb97768d10e",
+      "csv_sha256": "cd02669a2b88708ba40e59989d6e9d8a5c0d423f3870b807de28d7ab827ae436",
+      "downloadName": "TWSE_DLY_2330, 10 (59).csv",
+      "downloaded_at": "2026-11-28T20:52:42.432Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1795569000000,
+      "last": 1795756800000
+    },
+    {
+      "id": "2330-15",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-15.csv.gz",
+      "packed_sha256": "4536336badb80d673fc206b73f45aa3509c4c4b8c769c7ccabd74b4da626b938",
+      "csv_sha256": "0d65bbec2dc60839b421df359fdde34e56101d382659040908b5b425c2e7852e",
+      "downloadName": "TWSE_DLY_2330, 15 (57).csv",
+      "downloaded_at": "2026-11-28T20:52:45.006Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1795404600000,
+      "last": 1795756500000
+    },
+    {
+      "id": "2330-30",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-30.csv.gz",
+      "packed_sha256": "c096ef2a133af9c52c2540bc6001970390457bad3637861a77209f68d3ce2893",
+      "csv_sha256": "faea765bf5aff94a8ae224d85fd9fe03c8d0d466ab54f4387214ec6ff3add3fc",
+      "downloadName": "TWSE_DLY_2330, 30 (62).csv",
+      "downloaded_at": "2026-11-28T20:52:46.896Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1794879000000,
+      "last": 1795755600000
+    },
+    {
+      "id": "2330-60",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-60.csv.gz",
+      "packed_sha256": "6c59b272266db9a1805634f08859387b2daefd8ee95add887bcf48ed2e2fa5a3",
+      "csv_sha256": "8ecf14b8797c9c69f768fa44861ea468c45318bd8ba5a37e489d375cf989caa0",
+      "downloadName": "TWSE_DLY_2330, 60 (140).csv",
+      "downloaded_at": "2026-11-28T20:52:48.844Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1793926800000,
+      "last": 1795755600000
+    },
+    {
+      "id": "2330-1D-repeat",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strokes-20261129-2330-1D-repeat.csv.gz",
+      "packed_sha256": "908368368e403034677e5a50aece61b914bbb0a1c3a74d7dc9c67282bb94eda6",
+      "csv_sha256": "91e0c8a4b47cbb76453204420ae61c3f2f107ad26d139dbe12a02c9915dd1f55",
+      "downloadName": "TWSE_DLY_2330, 1D (877).csv",
+      "downloaded_at": "2026-11-28T20:52:50.826Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1785718800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "2317-1D",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strokes-20261129-2317-1D.csv.gz",
+      "packed_sha256": "dea34862d750492305fdc1ea780d1c7f65dd6a86b3f37b62e082cd51bff7f2aa",
+      "csv_sha256": "80d9e1c8ec8eb9e14aa5db5332c7a0d200f925011bf1b8268ace685fc4e70e9b",
+      "downloadName": "TWSE_DLY_2317, 1D (15).csv",
+      "downloaded_at": "2026-11-28T20:53:11.489Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1785718800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "5425-1D",
+      "symbol": "TPEX:5425",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strokes-20261129-5425-1D.csv.gz",
+      "packed_sha256": "d94f9d49d39f37de426e674347a5465b4922ec2054b58c89e264a1c1271e6ff4",
+      "csv_sha256": "dd300d9f1d616e45382d19b188e0bb7287b99691c5c93352781a95d932d3d5aa",
+      "downloadName": "TPEX_5425, 1D (4).csv",
+      "downloaded_at": "2026-11-28T20:53:13.264Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1785718800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "0050-1D",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strokes-20261129-0050-1D.csv.gz",
+      "packed_sha256": "8c8f7e84b0b81d30ca8cf9a79ffe9f37f351689f418b985b41e3a6c7598e84be",
+      "csv_sha256": "c3140014d18110a723be597e63aa27ec62fb3715ecc7484c0019f4f876db114f",
+      "downloadName": "TWSE_DLY_0050, 1D (4).csv",
+      "downloaded_at": "2026-11-28T20:53:15.528Z",
+      "exported": 300,
+      "activeRows": 80,
+      "firstOrdinal": 0,
+      "lastOrdinal": 79,
+      "first": 1785718800000,
+      "last": 1795741200000
+    }
+  ],
+  "images": [
+    {
+      "id": "day-wide",
+      "capture": "2330-1D",
+      "file": "pine-tv-taiwan-strokes-20261129-day-wide.png",
+      "sha256": "80206cd574ac1e9ea0071212ce3c7b8c3e11eece877a6e8ea28a08f28414e387",
+      "downloadName": "2330_2026-11-29_04-52-03.png",
+      "downloaded_at": "2026-11-28T20:52:04.100Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    },
+    {
+      "id": "day-medium",
+      "capture": "2330-1D",
+      "file": "pine-tv-taiwan-strokes-20261129-day-medium.png",
+      "sha256": "406f281d8d8de172b233b3d53c412e9736ef73a93cc8132a9fd62b1a61f25dca",
+      "downloadName": "2330_2026-11-29_04-52-19.png",
+      "downloaded_at": "2026-11-28T20:52:19.281Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    },
+    {
+      "id": "day-narrow",
+      "capture": "2330-1D",
+      "file": "pine-tv-taiwan-strokes-20261129-day-narrow.png",
+      "sha256": "3a33db1fdfee5713dc312c526ce98730f5fb4b6fc5eb12587713ab62de375198",
+      "downloadName": "2330_2026-11-29_04-52-20.png",
+      "downloaded_at": "2026-11-28T20:52:20.985Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    },
+    {
+      "id": "ten-minute-narrow",
+      "capture": "2330-10",
+      "file": "pine-tv-taiwan-strokes-20261129-ten-minute-narrow.png",
+      "sha256": "0ebbcdface0c9e100ba147b69069ddd28670108f23882ee1c12ec4c717922d03",
+      "downloadName": "2330_2026-11-29_04-52-42.png",
+      "downloaded_at": "2026-11-28T20:52:42.859Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    },
+    {
+      "id": "day-narrow-repeat",
+      "capture": "2330-1D-repeat",
+      "file": "pine-tv-taiwan-strokes-20261129-day-narrow-repeat.png",
+      "sha256": "5c8a0bb32954d41fe984507f8c5f0c51774e779850d28c0f725e800b5e2b768e",
+      "downloadName": "2330_2026-11-29_04-53-09.png",
+      "downloaded_at": "2026-11-28T20:53:09.487Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    },
+    {
+      "id": "otc-day",
+      "capture": "5425-1D",
+      "file": "pine-tv-taiwan-strokes-20261129-otc-day.png",
+      "sha256": "6dab311539dcf4f7395d0c1e9468c8b22fdc36a6328beaaf4af6987b1ed68bed",
+      "downloadName": "5425_2026-11-29_04-53-13.png",
+      "downloaded_at": "2026-11-28T20:53:13.692Z",
+      "width": 807,
+      "height": 1106,
+      "view": "maximized indicator pane"
+    }
+  ],
+  "repeat": {
+    "first": "2330-1D",
+    "second": "2330-1D-repeat",
+    "byteIdentical": true
+  }
+}

@@ -1,0 +1,1000 @@
+{
+  "source": "TradingView Pine Editor, Data window and Strategy Report, authenticated ChatGPT in-app browser",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "adjustment": "none",
+  "chart": "Candles",
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "captures": [
+    {
+      "id": "legacy-v4",
+      "kind": "legacy",
+      "version": 4,
+      "title": "Pine Taiwan Risk legacy 4",
+      "timeframe": "1D",
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "format": "chart-csv",
+      "captured": "2026-11-25T09:37:25.198Z",
+      "rows": 300,
+      "bars": 16,
+      "columns": [
+        "TWRKO_at",
+        "TWRKO_size",
+        "TWRKO_avg",
+        "TWRKO_open",
+        "TWRKO_closed",
+        "TWRKO_net",
+        "TWRKO_equity"
+      ],
+      "original_sha256": "da88dc40b4dc4087f35e0d5ace97aef6d44b3c03f5f0867511c2dd6c351bf91a",
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v4.csv.gz",
+      "sha256": "ec1c99b3965fd249b8be07480456ac2d6523828fd8c5c49ef17fb58c8ea6607f",
+      "csv_sha256": "d749769490624452ac7a1a96c4b88dcffc2dede8d9635a35bc7eed3f5b3af38e"
+    }
+  ],
+  "sources": {
+    "legacy-v1": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v1.pine",
+      "sha256": "92584464c50b776054e8169f03134a139b695e9264112f9502deb2b85bede4c8",
+      "fingerprint": "b34dfc94",
+      "title": "Pine Taiwan Risk legacy 1",
+      "version": 1
+    },
+    "legacy-v2": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v2.pine",
+      "sha256": "bd3dc30dc4ac40c16bc6ebb7995785788180a8da97aef74380143e56a4363fd4",
+      "fingerprint": "f60bc9a8",
+      "title": "Pine Taiwan Risk legacy 2",
+      "version": 2
+    },
+    "legacy-v3": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v3.pine",
+      "sha256": "e7c2fee0837b76a2ecdbcc094093e44949869560b612631027c23000ab4c90a7",
+      "fingerprint": "6d018770",
+      "title": "Pine Taiwan Risk legacy 3",
+      "version": 3
+    },
+    "legacy-v4": {
+      "file": "pine-tv-taiwan-risk-20261125-legacy-v4.pine",
+      "sha256": "df9d207a4a44310aadd6ba33772c82306d55edc8846f67f916e128d31dc66388",
+      "fingerprint": "dda75564",
+      "title": "Pine Taiwan Risk legacy 4",
+      "version": 4
+    },
+    "cap-v1": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-cap-v1.pine",
+      "title": "Pine Taiwan Risk Cap Legacy 1",
+      "version": 1,
+      "sha256": "80271a829edc6f0b8d18cf46452734d5727e55f7d6a1b9879c4a97bdaa6f99ac"
+    },
+    "cap-v2": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-cap-v2.pine",
+      "title": "Pine Taiwan Risk Cap Legacy 2",
+      "version": 2,
+      "sha256": "928960069ad91985d6ae8c94f7741538ec989dcdad9d3eaa3d24101bfebf97f2"
+    },
+    "cap-v3": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-cap-v3.pine",
+      "title": "Pine Taiwan Risk Cap Legacy 3",
+      "version": 3,
+      "sha256": "17a318e293ebfdae26237b106f47909430f9c2c14b6b330e1bfc21a732c97be7"
+    },
+    "cap-v4": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-cap-v4.pine",
+      "title": "Pine Taiwan Risk Cap Legacy 4",
+      "version": 4,
+      "sha256": "6de1f588e4188e0665c17d98d1df43156241f414d3e7c1654fa9c001b61454b8"
+    },
+    "draw-v1": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-draw-v1.pine",
+      "title": "Pine Taiwan Risk Draw Legacy 1",
+      "version": 1,
+      "sha256": "16b6de51987b308a2f243b25d0e204ef501a89913d3b6a0610689c56a894abe4"
+    },
+    "draw-v2": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-draw-v2.pine",
+      "title": "Pine Taiwan Risk Draw Legacy 2",
+      "version": 2,
+      "sha256": "2b66518f322ec69e962e7161bd2a227c176fabe5971e41ab68da33fea906dfd7"
+    },
+    "draw-v3": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-draw-v3.pine",
+      "title": "Pine Taiwan Risk Draw Legacy 3",
+      "version": 3,
+      "sha256": "e343053bdd33777789b7ea9617f15267a14c2146d816acf95d082ccad5fb3b9c"
+    },
+    "draw-v4": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-draw-v4.pine",
+      "title": "Pine Taiwan Risk Draw Legacy 4",
+      "version": 4,
+      "sha256": "5a0908556df16cbe15b0687eeca683bc879851c533e8adac05acb61aeaace4c6"
+    },
+    "loss-v1": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-loss-v1.pine",
+      "title": "Pine Taiwan Risk Loss Legacy 1",
+      "version": 1,
+      "sha256": "b526a479507cd74edd21380cf4698ee84f9b88fd640e9892a716128e753d5c29"
+    },
+    "loss-v2": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-loss-v2.pine",
+      "title": "Pine Taiwan Risk Loss Legacy 2",
+      "version": 2,
+      "sha256": "440a487229bed0cc73fc45926db75dcc1259a58858885b424ef73c737c0eb225"
+    },
+    "loss-v3": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-loss-v3.pine",
+      "title": "Pine Taiwan Risk Loss Legacy 3",
+      "version": 3,
+      "sha256": "3899e625dfe63cbaaca7dcbf4704ec38956726f9197367603f505f2e0f43b3ec"
+    },
+    "loss-v4": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-loss-v4.pine",
+      "title": "Pine Taiwan Risk Loss Legacy 4",
+      "version": 4,
+      "sha256": "2046b6d7ae5a4d5918848214e7703f2b6d0b395e0dcde986e5c0200bbcf55802"
+    },
+    "streak-v1": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-streak-v1.pine",
+      "title": "Pine Taiwan Risk Streak Legacy 1",
+      "version": 1,
+      "sha256": "f3a5301ac5ce8acf1e8c2b517933a0ee976cdc0e2ae14c18046e9184ea140fe8"
+    },
+    "streak-v2": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-streak-v2.pine",
+      "title": "Pine Taiwan Risk Streak Legacy 2",
+      "version": 2,
+      "sha256": "2be8e2144d0a0328a46f676b5102da07ffde155bb8e9eaf7cf398ac1aea92514"
+    },
+    "streak-v3": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-streak-v3.pine",
+      "title": "Pine Taiwan Risk Streak Legacy 3",
+      "version": 3,
+      "sha256": "b35c7451204c4252d2609c82356ebf355c426d3f254277e143bc57d2723a7d36"
+    },
+    "streak-v4": {
+      "file": "pine-tv-taiwan-legacy-risk-20261125-streak-v4.pine",
+      "title": "Pine Taiwan Risk Streak Legacy 4",
+      "version": 4,
+      "sha256": "9545d7c1b99966c68b244c501b3c4d253f91fb539d880884d82ac84d36d0bde6"
+    }
+  },
+  "trades": {
+    "headers": [
+      "Trade number",
+      "",
+      "Type",
+      "Date and time",
+      "Signal",
+      "Price",
+      "Size",
+      "Net PnL",
+      "Return",
+      "Commission",
+      "Duration (bars)"
+    ],
+    "entries": [
+      [
+        "5Long",
+        "",
+        "Exit\nEntry",
+        "Nov 20, 2026\nNov 19, 2026",
+        "Denied add\nAgain",
+        "2,035\nTWD\n2,165\nTWD",
+        "5\n10.82 KTWD",
+        "−650.00\nTWD",
+        "−6.00%",
+        "0.00\nTWD",
+        "1"
+      ],
+      [
+        "4Long",
+        "",
+        "Exit\nEntry",
+        "Nov 18, 2026\nNov 13, 2026",
+        "Close position order\nReverse",
+        "2,200\nTWD\n2,375\nTWD",
+        "5\n11.88 KTWD",
+        "−875.00\nTWD",
+        "−7.37%",
+        "0.00\nTWD",
+        "3"
+      ],
+      [
+        "3Short",
+        "",
+        "Exit\nEntry",
+        "Nov 13, 2026\nNov 12, 2026",
+        "Reverse\nBypass",
+        "2,375\nTWD\n2,385\nTWD",
+        "6\n14.31 KTWD",
+        "+60.00\nTWD",
+        "+0.42%",
+        "0.00\nTWD",
+        "1"
+      ],
+      [
+        "2Long",
+        "",
+        "Exit\nEntry",
+        "Nov 11, 2026\nNov 6, 2026",
+        "Risk close\nPart B",
+        "2,330\nTWD\n2,020\nTWD",
+        "2\n4.04 KTWD",
+        "+620.00\nTWD",
+        "+15.35%",
+        "0.00\nTWD",
+        "3"
+      ],
+      [
+        "1Long",
+        "",
+        "Exit\nEntry",
+        "Nov 11, 2026\nNov 5, 2026",
+        "Risk close\nPart A",
+        "2,330\nTWD\n2,250\nTWD",
+        "3\n6.75 KTWD",
+        "+240.00\nTWD",
+        "+3.56%",
+        "0.00\nTWD",
+        "4"
+      ]
+    ]
+  },
+  "rows": [
+    [
+      "- generic: Tue 03 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,300 High 2,335 Low 2,280 Close 2,295 Change −35 (−1.50%) Vol 44.83 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 0.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 100,000\":"
+    ],
+    [
+      "- generic: Wed 04 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,320 High 2,320 Low 2,235 Close 2,260 Change −35 (−1.53%) Vol 53.55 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 1.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 100,000\":"
+    ],
+    [
+      "- generic: Thu 05 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,250 High 2,285 Low 2,235 Close 2,240 Change −20 (−0.88%) Vol 41.59 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 2.00 TWRKO_size 3.00 TWRKO_avg 2,250 TWRKO_open 1.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 99,970\":"
+    ],
+    [
+      "- generic: Fri 06 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,020 High 2,195 Low 2,020 Close 2,135 Change −105 (−4.69%) Vol 108.89 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 3.00 TWRKO_size 5.00 TWRKO_avg 2,158 TWRKO_open 2.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 99,885\":"
+    ],
+    [
+      "- generic: Mon 09 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,210 High 2,290 Low 2,190 Close 2,235 Change +100 (+4.68%) Vol 44.73 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 4.00 TWRKO_size 5.00 TWRKO_avg 2,158 TWRKO_open 2.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 100,385\":"
+    ],
+    [
+      "- generic: Tue 10 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,265 High 2,285 Low 2,230 Close 2,285 Change +50 (+2.24%) Vol 36.42 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 5.00 TWRKO_size 5.00 TWRKO_avg 2,158 TWRKO_open 2.00 TWRKO_closed 0.00 TWRKO_net 0.00 TWRKO_equity 100,635\":"
+    ],
+    [
+      "- generic: Wed 11 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,330 High 2,395 Low 2,305 Close 2,395 Change +110 (+4.81%) Vol 33.04 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 6.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 2.00 TWRKO_net 860 TWRKO_equity 100,860\":"
+    ],
+    [
+      "- generic: Thu 12 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,385 High 2,395 Low 2,330 Close 2,340 Change −55 (−2.30%) Vol 31.22 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 7.00 TWRKO_size −6.00 TWRKO_avg 2,385 TWRKO_open 1.00 TWRKO_closed 2.00 TWRKO_net 860 TWRKO_equity 101,130\":"
+    ],
+    [
+      "- generic: Fri 13 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,375 High 2,390 Low 2,340 Close 2,350 Change +10 (+0.43%) Vol 30.12 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 8.00 TWRKO_size 5.00 TWRKO_avg 2,375 TWRKO_open 1.00 TWRKO_closed 3.00 TWRKO_net 920 TWRKO_equity 100,795\":"
+    ],
+    [
+      "- generic: Mon 16 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,340 High 2,350 Low 2,215 Close 2,215 Change −135 (−5.74%) Vol 50.21 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 9.00 TWRKO_size 5.00 TWRKO_avg 2,375 TWRKO_open 1.00 TWRKO_closed 3.00 TWRKO_net 920 TWRKO_equity 100,120\":"
+    ],
+    [
+      "- generic: Tue 17 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,195 High 2,270 Low 2,155 Close 2,170 Change −45 (−2.03%) Vol 59.96 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 10.00 TWRKO_size 5.00 TWRKO_avg 2,375 TWRKO_open 1.00 TWRKO_closed 3.00 TWRKO_net 920 TWRKO_equity 99,895\":"
+    ],
+    [
+      "- generic: Wed 18 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,200 High 2,210 Low 2,150 Close 2,175 Change +5 (+0.23%) Vol 45.3 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 11.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 4.00 TWRKO_net 45.00 TWRKO_equity 100,045\":"
+    ],
+    [
+      "- generic: Thu 19 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,165 High 2,190 Low 2,085 Close 2,100 Change −75 (−3.45%) Vol 52.87 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 12.00 TWRKO_size 5.00 TWRKO_avg 2,165 TWRKO_open 1.00 TWRKO_closed 4.00 TWRKO_net 45.00 TWRKO_equity 99,720\":"
+    ],
+    [
+      "- generic: Fri 20 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,035 High 2,060 Low 1,970 Close 2,000 Change −100 (−4.76%) Vol 87.55 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 13.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 5.00 TWRKO_net −605 TWRKO_equity 99,395\":"
+    ],
+    [
+      "- generic: Mon 23 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 1,990 High 2,050 Low 1,970 Close 2,030 Change +30 (+1.50%) Vol 69 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 14.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 5.00 TWRKO_net −605 TWRKO_equity 99,395\":"
+    ],
+    [
+      "- generic: Tue 24 Nov '26",
+      "- row \"2330 · 1D · TWSE Open 2,230 High 2,230 Low 2,230 Close 2,230 Change +200 (+9.85%) Vol 11.5 M Last day change −80 (−3.59%)\":",
+      "- row \"Pine Taiwan Risk legacy 1 TWRKO_at 15.00 TWRKO_size 0.00 TWRKO_avg ∅ TWRKO_open 0.00 TWRKO_closed 5.00 TWRKO_net −605 TWRKO_equity 99,395\":"
+    ]
+  ],
+  "properties": [
+    "- list",
+    "- log:",
+    "- list",
+    "- log:",
+    "- list",
+    "- dialog \"Pine Taiwan Risk legacy 1\":",
+    "- generic: Pine Taiwan Risk legacy 1",
+    "- button \"Dock to right\":",
+    "- generic: Dock to right",
+    "- button \"Close menu\":",
+    "- generic: Close menu",
+    "- tablist:",
+    "- tab \"Properties\" [selected]",
+    "- tab \"Style\"",
+    "- tab \"Visibility\"",
+    "- generic: General",
+    "- generic \"Click here to learn more\":",
+    "- generic: Initial capital",
+    "- textbox: 100,000",
+    "- combobox:",
+    "- generic: TWD",
+    "- generic: Default order size",
+    "- textbox: \"8\"",
+    "- combobox:",
+    "- generic: Quantity",
+    "- generic: Pyramiding",
+    "- textbox: \"8\"",
+    "- generic: Detalization and execution",
+    "- generic \"Click here to learn more\":",
+    "- generic: Bar detalization",
+    "- combobox:",
+    "- generic: Default (4 ticks per bar)",
+    "- generic: Script execution",
+    "- combobox:",
+    "- generic: On bar close",
+    "- generic: Broker emulator",
+    "- generic \"Click here to learn more\":",
+    "- generic: Commission",
+    "- textbox: \"0\"",
+    "- combobox:",
+    "- generic: Percent",
+    "- generic: Long leverage",
+    "- generic \"Upgrade to the latest Pine Script version to access this feature\":",
+    "- textbox [disabled]: 1x",
+    "- generic: Short leverage",
+    "- generic \"Upgrade to the latest Pine Script version to access this feature\":",
+    "- textbox [disabled]: 1x",
+    "- generic: Slippage",
+    "- textbox: \"0\"",
+    "- generic: ticks",
+    "- generic: Limit order execution",
+    "- combobox:",
+    "- generic: Requested price",
+    "- generic: Order execution delay",
+    "- combobox:",
+    "- generic: None",
+    "- button \"Defaults\":",
+    "- generic: Defaults",
+    "- button \"Cancel\":",
+    "- generic: Cancel",
+    "- button \"Ok\":",
+    "- generic: Ok",
+    "- alert",
+    "- alert"
+  ],
+  "v4Properties": [
+    "- list",
+    "- log:",
+    "- list",
+    "- log:",
+    "- list",
+    "- dialog \"Pine Taiwan Risk legacy 4\":",
+    "- generic: Pine Taiwan Risk legacy 4",
+    "- button \"Dock to right\":",
+    "- generic: Dock to right",
+    "- button \"Close menu\":",
+    "- generic: Close menu",
+    "- tablist:",
+    "- tab \"Properties\" [selected]",
+    "- tab \"Style\"",
+    "- tab \"Visibility\"",
+    "- generic: General",
+    "- generic \"Click here to learn more\":",
+    "- generic: Initial capital",
+    "- textbox: 100,000",
+    "- combobox:",
+    "- generic: TWD",
+    "- generic: Default order size",
+    "- textbox: \"8\"",
+    "- combobox:",
+    "- generic: Quantity",
+    "- generic: Pyramiding",
+    "- textbox: \"8\"",
+    "- generic: Detalization and execution",
+    "- generic \"Click here to learn more\":",
+    "- generic: Bar detalization",
+    "- combobox:",
+    "- generic: Default (4 ticks per bar)",
+    "- generic: Script execution",
+    "- combobox:",
+    "- generic: On bar close",
+    "- generic: Broker emulator",
+    "- generic \"Click here to learn more\":",
+    "- generic: Commission",
+    "- textbox: \"0\"",
+    "- combobox:",
+    "- generic: Percent",
+    "- generic: Long leverage",
+    "- textbox: \"Infinity\"",
+    "- generic: Short leverage",
+    "- textbox: \"Infinity\"",
+    "- generic: Slippage",
+    "- textbox: \"0\"",
+    "- generic: ticks",
+    "- generic: Limit order execution",
+    "- combobox:",
+    "- generic: Requested price",
+    "- generic: Order execution delay",
+    "- combobox:",
+    "- generic: One tick",
+    "- button \"Defaults\":",
+    "- generic: Defaults",
+    "- button \"Cancel\":",
+    "- generic: Cancel",
+    "- button \"Ok\":",
+    "- generic: Ok",
+    "- alert",
+    "- alert"
+  ],
+  "runs": [
+    {
+      "version": 1,
+      "plotCaptured": "2026-11-25T10:13:09.228Z",
+      "tradeCaptured": "2026-11-25T10:16:05.731Z",
+      "propsCaptured": "2026-11-25T10:13:27.747Z",
+      "dataHash": "cca4f998",
+      "tradeHash": "882f6f55",
+      "propertiesHash": "5bcc0fcc",
+      "sourceHash": "b34dfc94",
+      "id": "legacy-v1"
+    },
+    {
+      "version": 2,
+      "plotCaptured": "2026-11-25T10:14:18.287Z",
+      "tradeCaptured": "2026-11-25T10:16:08.915Z",
+      "propsCaptured": "2026-11-25T10:14:05.453Z",
+      "dataHash": "f304906e",
+      "tradeHash": "882f6f55",
+      "propertiesHash": "17b4477c",
+      "sourceHash": "f60bc9a8",
+      "id": "legacy-v2"
+    },
+    {
+      "version": 3,
+      "plotCaptured": "2026-11-25T10:14:29.619Z",
+      "tradeCaptured": "2026-11-25T10:16:12.031Z",
+      "propsCaptured": "2026-11-25T10:14:21.599Z",
+      "dataHash": "23c08c7c",
+      "tradeHash": "882f6f55",
+      "propertiesHash": "6e3d2470",
+      "sourceHash": "6d018770",
+      "id": "legacy-v3"
+    },
+    {
+      "version": 4,
+      "plotCaptured": "2026-11-25T10:14:40.700Z",
+      "tradeCaptured": "2026-11-25T10:15:56.996Z",
+      "propsCaptured": "2026-11-25T10:14:33.267Z",
+      "dataHash": "448b90b6",
+      "tradeHash": "882f6f55",
+      "propertiesHash": "71a592e5",
+      "sourceHash": "dda75564",
+      "id": "legacy-v4"
+    }
+  ],
+  "attempts": [
+    {
+      "kind": "chart",
+      "version": 1,
+      "captured": "2026-11-25T10:11:35.496Z",
+      "outcome": "No download event or saved file"
+    },
+    {
+      "kind": "trades",
+      "version": 1,
+      "captured": "2026-11-25T10:11:50.050Z",
+      "outcome": "No download event or saved file"
+    }
+  ],
+  "groups": [
+    {
+      "kind": "cap",
+      "rule": "strategy.risk.max_intraday_filled_orders",
+      "plots": [
+        "0.00|0.00|∅|0.00|0.00|0.00|100,000",
+        "1.00|0.00|∅|0.00|3.00|0.00|100,000",
+        "2.00|0.00|∅|0.00|3.00|0.00|100,000",
+        "3.00|2.00|2,020|1.00|3.00|0.00|100,230",
+        "4.00|2.00|2,020|1.00|3.00|0.00|100,430",
+        "5.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "6.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "7.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "8.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "9.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "10.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "11.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "12.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "13.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "14.00|0.00|∅|0.00|4.00|490.0|100,490",
+        "15.00|0.00|∅|0.00|4.00|490.0|100,490"
+      ],
+      "trades": [
+        [
+          "4Long",
+          "",
+          "Exit\nEntry",
+          "Nov 10, 2026\nNov 6, 2026",
+          "Close position order\nResume",
+          "2,265\nTWD\n2,020\nTWD",
+          "2\n4.04 KTWD",
+          "+490.00\nTWD",
+          "+12.13%",
+          "0.00\nTWD",
+          "2"
+        ],
+        [
+          "3Long",
+          "",
+          "Exit\nEntry",
+          "Nov 4, 2026\nNov 4, 2026",
+          "Close Position (Max number of filled orders in one day)\nOpen B",
+          "2,320\nTWD\n2,320\nTWD",
+          "1\n2.32 KTWD",
+          "0\nTWD",
+          "0.00%",
+          "0.00\nTWD",
+          "0"
+        ],
+        [
+          "2Long",
+          "",
+          "Exit\nEntry",
+          "Nov 4, 2026\nNov 4, 2026",
+          "Close Position (Max number of filled orders in one day)\nOpen A",
+          "2,320\nTWD\n2,320\nTWD",
+          "1\n2.32 KTWD",
+          "0\nTWD",
+          "0.00%",
+          "0.00\nTWD",
+          "0"
+        ],
+        [
+          "1Long",
+          "",
+          "Exit\nEntry",
+          "Nov 4, 2026\nNov 4, 2026",
+          "Waiting\nOpen A",
+          "2,320\nTWD\n2,320\nTWD",
+          "1\n2.32 KTWD",
+          "0\nTWD",
+          "0.00%",
+          "0.00\nTWD",
+          "0"
+        ]
+      ],
+      "runs": [
+        {
+          "version": 1,
+          "sourceHash": "551063bd",
+          "tradeCaptured": "2026-11-25T10:20:16.222Z",
+          "propsHash": "5f8e0a2c",
+          "propsCaptured": "2026-11-25T10:20:16.610Z",
+          "plotCaptured": "2026-11-25T10:20:33.093Z",
+          "plotHash": "f810f369",
+          "tradeHash": "aef36614",
+          "id": "cap-v1"
+        },
+        {
+          "version": 2,
+          "sourceHash": "4585b815",
+          "tradeCaptured": "2026-11-25T10:20:37.133Z",
+          "propsHash": "cc122ce8",
+          "propsCaptured": "2026-11-25T10:20:37.535Z",
+          "plotCaptured": "2026-11-25T10:20:40.596Z",
+          "plotHash": "3fa12d95",
+          "tradeHash": "aef36614",
+          "id": "cap-v2"
+        },
+        {
+          "version": 3,
+          "sourceHash": "445dffad",
+          "tradeCaptured": "2026-11-25T10:20:44.334Z",
+          "propsHash": "e4532894",
+          "propsCaptured": "2026-11-25T10:20:44.734Z",
+          "plotCaptured": "2026-11-25T10:20:47.703Z",
+          "plotHash": "6146996d",
+          "tradeHash": "aef36614",
+          "id": "cap-v3"
+        },
+        {
+          "version": 4,
+          "sourceHash": "ed4cb31d",
+          "tradeCaptured": "2026-11-25T10:20:51.235Z",
+          "propsHash": "b9dfbc45",
+          "propsCaptured": "2026-11-25T10:20:51.627Z",
+          "plotCaptured": "2026-11-25T10:21:11.184Z",
+          "plotHash": "366b30d9",
+          "tradeHash": "aef36614",
+          "id": "cap-v4"
+        }
+      ]
+    },
+    {
+      "kind": "draw",
+      "rule": "strategy.risk.max_drawdown",
+      "plots": [
+        "0.00|0.00|∅|0.00|0.00|0.00|100,000",
+        "1.00|10.00|2,320|1.00|0.00|0.00|99,400",
+        "2.00|0.00|∅|0.00|2.00|−700|99,300",
+        "3.00|0.00|∅|0.00|2.00|−700|99,300",
+        "4.00|0.00|∅|0.00|2.00|−700|99,300",
+        "5.00|0.00|∅|0.00|2.00|−700|99,300",
+        "6.00|0.00|∅|0.00|2.00|−700|99,300",
+        "7.00|0.00|∅|0.00|2.00|−700|99,300",
+        "8.00|0.00|∅|0.00|2.00|−700|99,300",
+        "9.00|0.00|∅|0.00|2.00|−700|99,300",
+        "10.00|0.00|∅|0.00|2.00|−700|99,300",
+        "11.00|0.00|∅|0.00|2.00|−700|99,300",
+        "12.00|0.00|∅|0.00|2.00|−700|99,300",
+        "13.00|1.00|1,980|1.00|2.00|−700|99,320",
+        "14.00|1.00|1,980|1.00|2.00|−700|99,350",
+        "15.00|1.00|1,980|1.00|2.00|−700|99,550"
+      ],
+      "trades": [
+        [
+          "3Long",
+          "",
+          "Exit\nEntry",
+          "Open\nNov 20, 2026",
+          "Open\nWaiting",
+          "—\n1,980\nTWD",
+          "1\n1.98 KTWD",
+          "+170.00\nTWD",
+          "—",
+          "0.00\nTWD",
+          "3"
+        ],
+        [
+          "2Long",
+          "",
+          "Exit\nEntry",
+          "Nov 5, 2026\nNov 4, 2026",
+          "Close Position (Max Drawdown)\nStart",
+          "2,250\nTWD\n2,320\nTWD",
+          "6\n13.92 KTWD",
+          "−420.00\nTWD",
+          "−3.02%",
+          "0.00\nTWD",
+          "1"
+        ],
+        [
+          "1Long",
+          "",
+          "Exit\nEntry",
+          "Nov 5, 2026\nNov 4, 2026",
+          "Realize\nStart",
+          "2,250\nTWD\n2,320\nTWD",
+          "4\n9.28 KTWD",
+          "−280.00\nTWD",
+          "−3.02%",
+          "0.00\nTWD",
+          "1"
+        ]
+      ],
+      "runs": [
+        {
+          "version": 1,
+          "sourceHash": "fd6ac26a",
+          "tradeCaptured": "2026-11-25T10:21:18.334Z",
+          "propsHash": "5dba5732",
+          "propsCaptured": "2026-11-25T10:21:18.730Z",
+          "plotCaptured": "2026-11-25T10:21:22.313Z",
+          "plotHash": "acad6e9d",
+          "tradeHash": "81ce2e72",
+          "id": "draw-v1"
+        },
+        {
+          "version": 2,
+          "sourceHash": "8ef50408",
+          "tradeCaptured": "2026-11-25T10:21:26.408Z",
+          "propsHash": "94f46218",
+          "propsCaptured": "2026-11-25T10:21:26.782Z",
+          "plotCaptured": "2026-11-25T10:21:30.492Z",
+          "plotHash": "fcd4e7c5",
+          "tradeHash": "81ce2e72",
+          "id": "draw-v2"
+        },
+        {
+          "version": 3,
+          "sourceHash": "4717ce5a",
+          "tradeCaptured": "2026-11-25T10:21:34.758Z",
+          "propsHash": "51b6761e",
+          "propsCaptured": "2026-11-25T10:21:35.155Z",
+          "plotCaptured": "2026-11-25T10:21:38.677Z",
+          "plotHash": "86b7f17d",
+          "tradeHash": "81ce2e72",
+          "id": "draw-v3"
+        },
+        {
+          "version": 4,
+          "sourceHash": "928b586c",
+          "tradeCaptured": "2026-11-25T10:21:42.704Z",
+          "propsHash": "0b97b13d",
+          "propsCaptured": "2026-11-25T10:21:43.087Z",
+          "plotCaptured": "2026-11-25T10:21:57.273Z",
+          "plotHash": "ef255395",
+          "tradeHash": "81ce2e72",
+          "id": "draw-v4"
+        }
+      ]
+    },
+    {
+      "kind": "loss",
+      "rule": "strategy.risk.max_intraday_loss",
+      "plots": [
+        "0.00|0.00|∅|0.00|0.00|0.00|100,000",
+        "1.00|0.00|∅|0.00|1.00|−850|99,150",
+        "2.00|0.00|∅|0.00|1.00|−850|99,150",
+        "3.00|11.00|2,020|2.00|1.00|−850|100,415",
+        "4.00|11.00|2,020|2.00|1.00|−850|101,515",
+        "5.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "6.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "7.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "8.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "9.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "10.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "11.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "12.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "13.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "14.00|0.00|∅|0.00|3.00|1,460|101,460",
+        "15.00|0.00|∅|0.00|3.00|1,460|101,460"
+      ],
+      "trades": [
+        [
+          "3Long",
+          "",
+          "Exit\nEntry",
+          "Nov 10, 2026\nNov 6, 2026",
+          "Close Position (Max intraday Loss)\nWaiting",
+          "2,230\nTWD\n2,020\nTWD",
+          "1\n2.02 KTWD",
+          "+210.00\nTWD",
+          "+10.40%",
+          "0.00\nTWD",
+          "2"
+        ],
+        [
+          "2Long",
+          "",
+          "Exit\nEntry",
+          "Nov 10, 2026\nNov 6, 2026",
+          "Close Position (Max intraday Loss)\nResume",
+          "2,230\nTWD\n2,020\nTWD",
+          "10\n20.2 KTWD",
+          "+2,100.00\nTWD",
+          "+10.40%",
+          "0.00\nTWD",
+          "2"
+        ],
+        [
+          "1Long",
+          "",
+          "Exit\nEntry",
+          "Nov 4, 2026\nNov 4, 2026",
+          "Close Position (Max intraday Loss)\nStart",
+          "2,235\nTWD\n2,320\nTWD",
+          "10\n23.2 KTWD",
+          "−850.00\nTWD",
+          "−3.66%",
+          "0.00\nTWD",
+          "0"
+        ]
+      ],
+      "runs": [
+        {
+          "version": 1,
+          "sourceHash": "6bfaa662",
+          "tradeCaptured": "2026-11-25T10:22:00.860Z",
+          "propsHash": "6e5bbd18",
+          "propsCaptured": "2026-11-25T10:22:01.252Z",
+          "plotCaptured": "2026-11-25T10:22:05.101Z",
+          "plotHash": "e5bc8902",
+          "tradeHash": "bcc702d7",
+          "id": "loss-v1"
+        },
+        {
+          "version": 2,
+          "sourceHash": "0d04a504",
+          "tradeCaptured": "2026-11-25T10:22:08.624Z",
+          "propsHash": "33264c9a",
+          "propsCaptured": "2026-11-25T10:22:09.027Z",
+          "plotCaptured": "2026-11-25T10:22:12.943Z",
+          "plotHash": "4d02913e",
+          "tradeHash": "bcc702d7",
+          "id": "loss-v2"
+        },
+        {
+          "version": 3,
+          "sourceHash": "10234396",
+          "tradeCaptured": "2026-11-25T10:22:27.223Z",
+          "propsHash": "6545b4c4",
+          "propsCaptured": "2026-11-25T10:22:27.615Z",
+          "plotCaptured": "2026-11-25T10:22:31.458Z",
+          "plotHash": "7fb6cf6a",
+          "tradeHash": "bcc702d7",
+          "id": "loss-v3"
+        },
+        {
+          "version": 4,
+          "sourceHash": "ae3e5dbc",
+          "tradeCaptured": "2026-11-25T10:22:35.677Z",
+          "propsHash": "ee00dd43",
+          "propsCaptured": "2026-11-25T10:22:36.075Z",
+          "plotCaptured": "2026-11-25T10:22:39.645Z",
+          "plotHash": "5a9f3c96",
+          "tradeHash": "bcc702d7",
+          "id": "loss-v4"
+        }
+      ]
+    },
+    {
+      "kind": "streak",
+      "rule": "strategy.risk.max_cons_loss_days",
+      "plots": [
+        "0.00|0.00|∅|0.00|0.00|0.00|100,000",
+        "1.00|20.00|2,320|1.00|0.00|0.00|98,800",
+        "2.00|15.00|2,320|1.00|1.00|−350.0|98,450",
+        "3.00|−5.00|2,020|1.00|3.00|−4,850|94,575",
+        "4.00|−5.00|2,020|1.00|3.00|−4,850|94,075",
+        "5.00|−5.00|2,020|1.00|3.00|−4,850|93,825",
+        "6.00|−5.00|2,020|1.00|3.00|−4,850|93,275",
+        "7.00|−5.00|2,020|1.00|3.00|−4,850|93,550",
+        "8.00|−5.00|2,020|1.00|3.00|−4,850|93,500",
+        "9.00|−5.00|2,020|1.00|3.00|−4,850|94,175",
+        "10.00|−5.00|2,020|1.00|3.00|−4,850|94,400",
+        "11.00|−5.00|2,020|1.00|3.00|−4,850|94,375",
+        "12.00|−5.00|2,020|1.00|3.00|−4,850|94,750",
+        "13.00|−3.00|2,020|1.00|4.00|−4,770|95,290",
+        "14.00|−3.00|2,020|1.00|4.00|−4,770|95,200",
+        "15.00|−3.00|2,020|1.00|4.00|−4,770|94,600"
+      ],
+      "trades": [
+        [
+          "5Short",
+          "",
+          "Exit\nEntry",
+          "Open\nNov 6, 2026",
+          "Open\nClose Position (Max consecutive loss days)",
+          "—\n2,020\nTWD",
+          "3\n6.06 KTWD",
+          "−390.00\nTWD",
+          "—",
+          "0.00\nTWD",
+          "13"
+        ],
+        [
+          "4Short",
+          "",
+          "Exit\nEntry",
+          "Nov 20, 2026\nNov 6, 2026",
+          "Waiting\nClose Position (Max consecutive loss days)",
+          "1,980\nTWD\n2,020\nTWD",
+          "2\n4.04 KTWD",
+          "+80.00\nTWD",
+          "+1.98%",
+          "0.00\nTWD",
+          "10"
+        ],
+        [
+          "3Long",
+          "",
+          "Exit\nEntry",
+          "Nov 6, 2026\nNov 4, 2026",
+          "Close Position (Max consecutive loss days)\nStart",
+          "2,020\nTWD\n2,320\nTWD",
+          "10\n23.2 KTWD",
+          "−3,000.00\nTWD",
+          "−12.93%",
+          "0.00\nTWD",
+          "2"
+        ],
+        [
+          "2Long",
+          "",
+          "Exit\nEntry",
+          "Nov 6, 2026\nNov 4, 2026",
+          "Loss 2\nStart",
+          "2,020\nTWD\n2,320\nTWD",
+          "5\n11.6 KTWD",
+          "−1,500.00\nTWD",
+          "−12.93%",
+          "0.00\nTWD",
+          "2"
+        ],
+        [
+          "1Long",
+          "",
+          "Exit\nEntry",
+          "Nov 5, 2026\nNov 4, 2026",
+          "Loss 1\nStart",
+          "2,250\nTWD\n2,320\nTWD",
+          "5\n11.6 KTWD",
+          "−350.00\nTWD",
+          "−3.02%",
+          "0.00\nTWD",
+          "1"
+        ]
+      ],
+      "runs": [
+        {
+          "version": 1,
+          "sourceHash": "3eb943db",
+          "tradeCaptured": "2026-11-25T10:22:43.785Z",
+          "propsHash": "78c822fe",
+          "propsCaptured": "2026-11-25T10:22:44.180Z",
+          "plotCaptured": "2026-11-25T10:22:48.102Z",
+          "plotHash": "f81c98ae",
+          "tradeHash": "8a0179f9",
+          "id": "streak-v1"
+        },
+        {
+          "version": 2,
+          "sourceHash": "852ee525",
+          "tradeCaptured": "2026-11-25T10:22:51.886Z",
+          "propsHash": "16c0aac4",
+          "propsCaptured": "2026-11-25T10:22:52.281Z",
+          "plotCaptured": "2026-11-25T10:22:55.869Z",
+          "plotHash": "de7bc2f0",
+          "tradeHash": "8a0179f9",
+          "id": "streak-v2"
+        },
+        {
+          "version": 3,
+          "sourceHash": "8e9849f7",
+          "tradeCaptured": "2026-11-25T10:23:15.665Z",
+          "propsHash": "77a69646",
+          "propsCaptured": "2026-11-25T10:23:16.079Z",
+          "plotCaptured": "2026-11-25T10:23:19.743Z",
+          "plotHash": "7c6608d2",
+          "tradeHash": "8a0179f9",
+          "id": "streak-v3"
+        },
+        {
+          "version": 4,
+          "sourceHash": "e3797875",
+          "tradeCaptured": "2026-11-25T10:23:23.501Z",
+          "propsHash": "d54cdefd",
+          "propsCaptured": "2026-11-25T10:23:23.906Z",
+          "plotCaptured": "2026-11-25T10:23:27.376Z",
+          "plotHash": "cb848420",
+          "tradeHash": "8a0179f9",
+          "id": "streak-v4"
+        }
+      ]
+    }
+  ]
+}

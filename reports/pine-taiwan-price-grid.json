@@ -1,0 +1,5362 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "cutoff": "2026-11-24",
+  "manifest": "pine-tv-taiwan-price-grid-20261124.json",
+  "manifest_sha256": "f7e81bde935493b043786ca47240cad03e3fd764860033d39dbeeff3a9c254b4",
+  "site": "pine-site-taiwan-price-grid-20261124.json.gz",
+  "site_sha256": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",
+  "calendar": "pine-site-calendar-multiples-20261124.json",
+  "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+  "metadata": {
+    "checks": {
+      "mintick": {
+        "compared": 27,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": "TWSE_DLY:2330"
+      },
+      "minmove": {
+        "compared": 27,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": "TWSE_DLY:2330"
+      },
+      "pricescale": {
+        "compared": 27,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": "TWSE_DLY:2330"
+      },
+      "pointvalue": {
+        "compared": 27,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": "TWSE_DLY:2330"
+      },
+      "mincontract": {
+        "compared": 27,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": "TWSE_DLY:2330"
+      }
+    },
+    "crossings": {
+      "TWSE_DLY:2882": {
+        "symbol": "2882",
+        "name": "國泰金",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 95,
+        "priorDate": "2026-11-23",
+        "officialReference": 95,
+        "open": 104,
+        "close": 104.5,
+        "nativeTick": 0.1,
+        "siteTick": 0.1
+      },
+      "TWSE_DLY:5876": {
+        "symbol": "5876",
+        "name": "上海商銀",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 48.85,
+        "priorDate": "2026-11-23",
+        "officialReference": 48.85,
+        "open": 50.5,
+        "close": 52.7,
+        "nativeTick": 0.05,
+        "siteTick": 0.05
+      },
+      "TWSE_DLY:3049": {
+        "symbol": "3049",
+        "name": "精金",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 9.97,
+        "priorDate": "2026-11-23",
+        "officialReference": 9.97,
+        "open": 10.8,
+        "close": 10.95,
+        "nativeTick": 0.01,
+        "siteTick": 0.01
+      },
+      "TWSE_DLY:3711": {
+        "symbol": "3711",
+        "name": "日月光投控",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 482,
+        "priorDate": "2026-11-23",
+        "officialReference": 482,
+        "open": 530,
+        "close": 530,
+        "nativeTick": 0.5,
+        "siteTick": 0.5
+      },
+      "TWSE_DLY:2308": {
+        "symbol": "2308",
+        "name": "台達電",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 990,
+        "priorDate": "2026-11-23",
+        "officialReference": 990,
+        "open": 1085,
+        "close": 1085,
+        "nativeTick": 1,
+        "siteTick": 1
+      },
+      "TWSE_DLY:00733": {
+        "symbol": "00733",
+        "name": "富邦臺灣中小",
+        "market": "twse",
+        "kind": "etf",
+        "date": "2026-11-24",
+        "priorClose": 47.82,
+        "priorDate": "2026-11-23",
+        "officialReference": 47.82,
+        "open": 52.5,
+        "close": 52.6,
+        "nativeTick": 0.01,
+        "siteTick": 0.01
+      },
+      "TWSE_DLY:1449": {
+        "symbol": "1449",
+        "name": "佳和",
+        "market": "twse",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 9.6,
+        "priorDate": "2026-11-23",
+        "officialReference": 9.6,
+        "open": 9.87,
+        "close": 10.3,
+        "nativeTick": 0.01,
+        "siteTick": 0.01
+      },
+      "TPEX:6148": {
+        "symbol": "6148",
+        "name": "驊宏資",
+        "market": "tpex",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 49,
+        "priorDate": "2026-11-23",
+        "officialReference": 49,
+        "open": 52.5,
+        "close": 50.9,
+        "nativeTick": 0.05,
+        "siteTick": 0.05
+      },
+      "TPEX:6488": {
+        "symbol": "6488",
+        "name": "環球晶",
+        "market": "tpex",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 460.5,
+        "priorDate": "2026-11-23",
+        "officialReference": 460.5,
+        "open": 506,
+        "close": 506,
+        "nativeTick": 0.5,
+        "siteTick": 0.5
+      },
+      "TPEX:3479": {
+        "symbol": "3479",
+        "name": "安勤",
+        "market": "tpex",
+        "kind": "stock",
+        "date": "2026-11-24",
+        "priorClose": 91.2,
+        "priorDate": "2026-11-23",
+        "officialReference": 91.2,
+        "open": 100,
+        "close": 100,
+        "nativeTick": 0.1,
+        "siteTick": 0.1
+      }
+    },
+    "totals": {
+      "compared": 135,
+      "missing": 0,
+      "differences": 0
+    },
+    "splitSessionReference": {
+      "symbol": "00662",
+      "name": "富邦NASDAQ",
+      "market": "twse",
+      "kind": "etf",
+      "date": "2026-11-17",
+      "priorClose": 117.8,
+      "priorDate": "2026-11-10",
+      "officialReference": 23.56
+    }
+  },
+  "unadjusted0050": {
+    "manifest": "pine-tv-taiwan-ticker-context-20261124.json",
+    "manifest_sha256": "9e86fa024cec86662a66383c0fbe4ef3e44b1a6592912ba7e5ff2a1026e49b4c",
+    "file": "pine-tv-taiwan-ticker-context-20261124-0050-day-v6.csv.gz",
+    "csv_sha256": "53a47b8ea450bdd7120b8cdddd46fc08eb26233fd7c751396af0655829779d2c",
+    "distinctPriceDates": [
+      "2024-06-03",
+      "2024-06-04",
+      "2024-06-05",
+      "2024-06-06",
+      "2024-06-07",
+      "2024-06-11",
+      "2024-06-12",
+      "2024-06-13",
+      "2024-06-19",
+      "2024-06-21"
+    ],
+    "checks": {
+      "time": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "closeTime": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "open": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 5,
+        "firstValid": 1717376400000,
+        "examples": [
+          {
+            "time": 1717376400000,
+            "expected": 168.64999,
+            "actual": 168.65,
+            "present": true
+          },
+          {
+            "time": 1717549200000,
+            "expected": 167.39999,
+            "actual": 167.4,
+            "present": true
+          },
+          {
+            "time": 1718067600000,
+            "expected": 173.14999,
+            "actual": 173.15,
+            "present": true
+          },
+          {
+            "time": 1718240400000,
+            "expected": 178.89999,
+            "actual": 178.9,
+            "present": true
+          },
+          {
+            "time": 1718931600000,
+            "expected": 187.10001,
+            "actual": 187.1,
+            "present": true
+          }
+        ]
+      },
+      "high": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 3,
+        "firstValid": 1717376400000,
+        "examples": [
+          {
+            "time": 1717635600000,
+            "expected": 174.60001,
+            "actual": 174.6,
+            "present": true
+          },
+          {
+            "time": 1717722000000,
+            "expected": 173.39999,
+            "actual": 173.4,
+            "present": true
+          },
+          {
+            "time": 1718758800000,
+            "expected": 188.89999,
+            "actual": 188.9,
+            "present": true
+          }
+        ]
+      },
+      "low": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 4,
+        "firstValid": 1717376400000,
+        "examples": [
+          {
+            "time": 1717549200000,
+            "expected": 166.14999,
+            "actual": 166.15,
+            "present": true
+          },
+          {
+            "time": 1717635600000,
+            "expected": 172.64999,
+            "actual": 172.65,
+            "present": true
+          },
+          {
+            "time": 1717722000000,
+            "expected": 172.39999,
+            "actual": 172.4,
+            "present": true
+          },
+          {
+            "time": 1718067600000,
+            "expected": 172.89999,
+            "actual": 172.9,
+            "present": true
+          }
+        ]
+      },
+      "close": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 4,
+        "firstValid": 1717376400000,
+        "examples": [
+          {
+            "time": 1717462800000,
+            "expected": 166.85001,
+            "actual": 166.85,
+            "present": true
+          },
+          {
+            "time": 1717722000000,
+            "expected": 172.85001,
+            "actual": 172.85,
+            "present": true
+          },
+          {
+            "time": 1718154000000,
+            "expected": 176.39999,
+            "actual": 176.4,
+            "present": true
+          },
+          {
+            "time": 1718931600000,
+            "expected": 188.60001,
+            "actual": 188.6,
+            "present": true
+          }
+        ]
+      },
+      "volume": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 1,
+        "firstValid": 1717376400000,
+        "examples": [
+          {
+            "time": 1795482000000,
+            "expected": 55100953,
+            "actual": null,
+            "present": true
+          }
+        ]
+      }
+    },
+    "splitChecks": {
+      "time": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "closeTime": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "open": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "high": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "low": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "close": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      },
+      "volume": {
+        "compared": 26,
+        "missing": 0,
+        "differences": 0,
+        "firstValid": 1717376400000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "grid-2330-1D-v1",
+      "timeframe": "1D",
+      "version": 1,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG1_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_ETF": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG1_TP": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1020,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG1_TIME": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_VOL": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_TICK": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG1_ETF": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG1_TP": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1015,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1D-v2",
+      "timeframe": "1D",
+      "version": 2,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG2_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_ETF": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG2_TP": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1020,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG2_TIME": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_VOL": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_TICK": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG2_ETF": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG2_TP": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1015,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1D-v3",
+      "timeframe": "1D",
+      "version": 3,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG3_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_POINT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_ETF": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG3_TP": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1320,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 480,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG3_TIME": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_VOL": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_TICK": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_POINT": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG3_ETF": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG3_TP": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 1314,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1D-v4",
+      "timeframe": "1D",
+      "version": 4,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 720,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG4_TIME": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_VOL": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_TICK": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_POINT": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_PLUS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_MINUS": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_PLUSNEAR": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_MINUSNEAR": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_ETF": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG4_TP": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG4_ETFR": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 2580,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 720,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "TG4_TIME": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_VOL": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_TICK": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_POINT": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_PLUS": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_MINUS": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_PLUSNEAR": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_MINUSNEAR": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "TG4_ETF": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG4_TP": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          },
+          "TG4_ETFR": {
+            "compared": 59,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787706000000
+          }
+        },
+        "totals": {
+          "compared": 2569,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1D-v5",
+      "timeframe": "1D",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 1159,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "time": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "closeTime": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "open": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "high": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "low": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "close": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "volume": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mintick": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "minmove": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricescale": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pointvalue": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricePlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "priceMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "abovePlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          }
+        },
+        "totals": {
+          "compared": 25058,
+          "missing": 21,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 38,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 4
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "time": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "closeTime": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "open": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "high": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "low": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "close": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "volume": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "mintick": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "minmove": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricescale": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pointvalue": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricePlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "priceMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "abovePlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "aboveMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          }
+        },
+        "totals": {
+          "compared": 24575,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1D-v6",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 1159,
+            "missing": 21,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "time": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "closeTime": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "open": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "high": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "low": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "close": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "volume": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mintick": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "minmove": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricescale": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pointvalue": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mincontract": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricePlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "priceMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "abovePlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatPlus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatMinus": {
+            "compared": 1138,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          }
+        },
+        "totals": {
+          "compared": 26196,
+          "missing": 21,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 38,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 4
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "time": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "closeTime": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "open": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "high": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "low": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "close": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "volume": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "mintick": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "minmove": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricescale": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pointvalue": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "mincontract": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricePlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "priceMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "abovePlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "aboveMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatPlus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatMinus": {
+            "compared": 1117,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          }
+        },
+        "totals": {
+          "compared": 25692,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-1W-v6",
+      "timeframe": "1W",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794790800000
+          },
+          "requestedSymbol": {
+            "compared": 1140,
+            "missing": 18,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "time": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "closeTime": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "open": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "high": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "low": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "close": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "volume": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mintick": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "minmove": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricescale": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pointvalue": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mincontract": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricePlus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "priceMinus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfPlus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfMinus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowPlus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowMinus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "abovePlus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatPlus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatMinus": {
+            "compared": 1122,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          }
+        },
+        "totals": {
+          "compared": 25825,
+          "missing": 18,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 19,
+          "secondaryInputs": 10,
+          "noSecondaryPayload": 1
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795395600000
+          },
+          "requestedSymbol": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "time": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "closeTime": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "open": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "high": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "low": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "close": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "volume": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "mintick": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "minmove": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "pricescale": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "pointvalue": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "mincontract": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "pricePlus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "priceMinus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "halfPlus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "halfMinus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "belowPlus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "belowMinus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "abovePlus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "aboveMinus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "formatPlus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          },
+          "formatMinus": {
+            "compared": 1110,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1759194000000/self"
+          }
+        },
+        "totals": {
+          "compared": 25531,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-2330-60-v6",
+      "timeframe": "60",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795496400000
+          },
+          "requestedSymbol": {
+            "compared": 1159,
+            "missing": 67,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "time": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "closeTime": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "open": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "high": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "low": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "close": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "volume": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mintick": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "minmove": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricescale": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pointvalue": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "mincontract": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "pricePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "priceMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "halfMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "belowMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "abovePlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "aboveMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatPlus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          },
+          "formatMinus": {
+            "compared": 1092,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1514854800000/self"
+          }
+        },
+        "totals": {
+          "compared": 25184,
+          "missing": 67,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:1314",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1314"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2610",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2610"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:6456",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:6456"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2412",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2412"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2379",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2379"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:0050",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:0050"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00662",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00662"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00981A",
+            "60"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00981A"
+          ],
+          [
+            "bars",
+            "TPEX:4157",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:4157"
+          ],
+          [
+            "bars",
+            "TPEX:8415",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:8415"
+          ],
+          [
+            "bars",
+            "TPEX:5904",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:5904"
+          ],
+          [
+            "bars",
+            "TPEX:8069",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:8069"
+          ],
+          [
+            "bars",
+            "TPEX:3293",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:3293"
+          ],
+          [
+            "bars",
+            "TPEX:3529",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:3529"
+          ],
+          [
+            "bars",
+            "TPEX:00791B",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:00791B"
+          ],
+          [
+            "bars",
+            "TPEX:00937B",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:00937B"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "60"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grid-crossings-v6",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 671,
+            "missing": 10,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "time": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "closeTime": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "open": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "high": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "low": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "close": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "volume": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mintick": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "minmove": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricescale": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pointvalue": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "mincontract": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "pricePlus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "priceMinus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfPlus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "halfMinus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowPlus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "belowMinus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "abovePlus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "aboveMinus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatPlus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          },
+          "formatMinus": {
+            "compared": 661,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "778726800000/self"
+          }
+        },
+        "totals": {
+          "compared": 15214,
+          "missing": 10,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2882",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2882"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:5876",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:5876"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:3049",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:3049"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:3711",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:3711"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2308",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2308"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00733",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00733"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:1449",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1449"
+          ],
+          [
+            "bars",
+            "TPEX:6148",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6148"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ],
+          [
+            "bars",
+            "TPEX:3479",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3479"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 22,
+          "secondaryInputs": 30,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "requestedSymbol": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "time": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "closeTime": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "open": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "high": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "low": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "close": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "volume": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "mintick": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "minmove": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricescale": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pointvalue": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "mincontract": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "pricePlus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "priceMinus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfPlus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "halfMinus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowPlus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "belowMinus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "abovePlus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "aboveMinus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatPlus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          },
+          "formatMinus": {
+            "compared": 619,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": "1787706000000/self"
+          }
+        },
+        "totals": {
+          "compared": 14238,
+          "missing": 0,
+          "differences": 0
+        },
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2882",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2882"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:5876",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:5876"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:3049",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:3049"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:3711",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:3711"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:2308",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:2308"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:00733",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:00733"
+          ],
+          [
+            "bars",
+            "TWSE_DLY:1449",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE_DLY:1449"
+          ],
+          [
+            "bars",
+            "TPEX:6148",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6148"
+          ],
+          [
+            "bars",
+            "TPEX:6488",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:6488"
+          ],
+          [
+            "bars",
+            "TPEX:3479",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TPEX:3479"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "slippage-2330-1D-v5",
+      "timeframe": "1D",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 26,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 599,
+          "missing": 32,
+          "differences": 0
+        },
+        "trades": 6,
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 25,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 576,
+          "missing": 31,
+          "differences": 0
+        },
+        "trades": 6,
+        "inputDifferences": [
+          {
+            "time": 1795482000000,
+            "fields": {
+              "volume": {
+                "native": 11501344,
+                "site": null
+              }
+            }
+          }
+        ],
+        "fullStrategyInputs": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "slippage-2330-1D-v6",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 26,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 599,
+          "missing": 32,
+          "differences": 0
+        },
+        "trades": 6,
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 25,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 576,
+          "missing": 31,
+          "differences": 0
+        },
+        "trades": 6,
+        "inputDifferences": [
+          {
+            "time": 1795482000000,
+            "fields": {
+              "volume": {
+                "native": 11501344,
+                "site": null
+              }
+            }
+          }
+        ],
+        "fullStrategyInputs": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "slippage-0050-1D-v6",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 26,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 599,
+          "missing": 32,
+          "differences": 0
+        },
+        "trades": 6,
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 11,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "closeTime": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "open": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "high": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "low": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "close": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "volume": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "counter": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "mintick": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "minmove": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "pricescale": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "position": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "average": {
+            "compared": 15,
+            "missing": 7,
+            "differences": 0,
+            "firstValid": 1718586000000
+          },
+          "openTrades": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "closedTrades": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "netProfit": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 15,
+            "firstValid": 1718326800000,
+            "examples": [
+              {
+                "time": 1718326800000,
+                "expected": -4,
+                "actual": -4.2,
+                "present": true
+              },
+              {
+                "time": 1718586000000,
+                "expected": -4,
+                "actual": -4.2,
+                "present": true
+              },
+              {
+                "time": 1718672400000,
+                "expected": -4,
+                "actual": -4.2,
+                "present": true
+              },
+              {
+                "time": 1718845200000,
+                "expected": -1.6,
+                "actual": -1.8,
+                "present": true
+              },
+              {
+                "time": 1794186000000,
+                "expected": -1.6,
+                "actual": -1.8,
+                "present": true
+              },
+              {
+                "time": 1794272400000,
+                "expected": -1.6,
+                "actual": -1.8,
+                "present": true
+              }
+            ]
+          },
+          "openProfit": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "entry_time": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "exit_time": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "entry_price": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "exit_price": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 3,
+            "firstValid": 1718326800000,
+            "examples": [
+              {
+                "time": 1718326800000,
+                "expected": 44.8,
+                "actual": 44.85,
+                "present": true
+              },
+              {
+                "time": 1718586000000,
+                "expected": 44.8,
+                "actual": 44.85,
+                "present": true
+              },
+              {
+                "time": 1718672400000,
+                "expected": 44.8,
+                "actual": 44.85,
+                "present": true
+              }
+            ]
+          },
+          "size": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1718326800000
+          },
+          "profit": {
+            "compared": 15,
+            "missing": 0,
+            "differences": 3,
+            "firstValid": 1718326800000,
+            "examples": [
+              {
+                "time": 1718326800000,
+                "expected": -6.4,
+                "actual": -6.6,
+                "present": true
+              },
+              {
+                "time": 1718586000000,
+                "expected": -6.4,
+                "actual": -6.6,
+                "present": true
+              },
+              {
+                "time": 1718672400000,
+                "expected": -6.4,
+                "actual": -6.6,
+                "present": true
+              }
+            ]
+          }
+        },
+        "totals": {
+          "compared": 346,
+          "missing": 7,
+          "differences": 21
+        },
+        "trades": 6,
+        "inputDifferences": [
+          {
+            "time": 1717376400000,
+            "fields": {
+              "open": {
+                "native": 42.1624975,
+                "site": 42.1625
+              }
+            }
+          },
+          {
+            "time": 1717462800000,
+            "fields": {
+              "close": {
+                "native": 41.7125025,
+                "site": 41.7125
+              }
+            }
+          },
+          {
+            "time": 1717549200000,
+            "fields": {
+              "open": {
+                "native": 41.8499975,
+                "site": 41.85
+              },
+              "low": {
+                "native": 41.5374975,
+                "site": 41.5375
+              }
+            }
+          },
+          {
+            "time": 1717635600000,
+            "fields": {
+              "high": {
+                "native": 43.6500025,
+                "site": 43.65
+              },
+              "low": {
+                "native": 43.1624975,
+                "site": 43.1625
+              }
+            }
+          },
+          {
+            "time": 1717722000000,
+            "fields": {
+              "high": {
+                "native": 43.3499975,
+                "site": 43.35
+              },
+              "low": {
+                "native": 43.0999975,
+                "site": 43.1
+              },
+              "close": {
+                "native": 43.2125025,
+                "site": 43.2125
+              }
+            }
+          },
+          {
+            "time": 1718067600000,
+            "fields": {
+              "open": {
+                "native": 43.2874975,
+                "site": 43.2875
+              },
+              "low": {
+                "native": 43.2249975,
+                "site": 43.225
+              }
+            }
+          },
+          {
+            "time": 1718154000000,
+            "fields": {
+              "close": {
+                "native": 44.0999975,
+                "site": 44.1
+              }
+            }
+          },
+          {
+            "time": 1718240400000,
+            "fields": {
+              "open": {
+                "native": 44.7249975,
+                "site": 44.725
+              }
+            }
+          },
+          {
+            "time": 1718758800000,
+            "fields": {
+              "high": {
+                "native": 47.2249975,
+                "site": 47.225
+              }
+            }
+          },
+          {
+            "time": 1718931600000,
+            "fields": {
+              "open": {
+                "native": 46.7750025,
+                "site": 46.775
+              },
+              "close": {
+                "native": 47.1500025,
+                "site": 47.15
+              }
+            }
+          },
+          {
+            "time": 1795482000000,
+            "fields": {
+              "volume": {
+                "native": 55100953,
+                "site": null
+              }
+            }
+          }
+        ],
+        "fullStrategyInputs": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "slippage-6488-1D-v6",
+      "timeframe": "1D",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 0,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 26,
+            "missing": 14,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 26,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 26,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 599,
+          "missing": 32,
+          "differences": 0
+        },
+        "trades": 6,
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "omitted": {
+          "chartInputs": 1,
+          "secondaryInputs": 0,
+          "noSecondaryPayload": 0
+        },
+        "checks": {
+          "chartMetadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "time": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closeTime": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "open": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "high": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "low": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "close": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "volume": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "counter": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "mintick": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "minmove": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "pricescale": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "position": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "average": {
+            "compared": 25,
+            "missing": 13,
+            "differences": 0,
+            "firstValid": 1717462800000
+          },
+          "openTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "closedTrades": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "netProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "openProfit": {
+            "compared": 25,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1717376400000
+          },
+          "entry_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_time": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "entry_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "exit_price": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "size": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          },
+          "profit": {
+            "compared": 25,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1717635600000
+          }
+        },
+        "totals": {
+          "compared": 576,
+          "missing": 31,
+          "differences": 0
+        },
+        "trades": 6,
+        "inputDifferences": [
+          {
+            "time": 1795482000000,
+            "fields": {
+              "volume": {
+                "native": 446957,
+                "site": null
+              }
+            }
+          }
+        ],
+        "fullStrategyInputs": false,
+        "reads": []
+      }
+    }
+  ],
+  "summary": {
+    "captures": 13,
+    "symbols": 27,
+    "models": 13,
+    "independentModels": 12,
+    "native": {
+      "compared": 125813,
+      "missing": 265,
+      "differences": 0
+    },
+    "independent": {
+      "compared": 98023,
+      "missing": 100,
+      "differences": 21
+    }
+  }
+}

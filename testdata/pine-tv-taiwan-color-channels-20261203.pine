@@ -1,0 +1,14 @@
+//@version=6
+indicator("TW v6 color channels", overlay=true)
+n(float x) => str.tostring(x, "#.################")
+rgba(color c) => n(color.r(c)) + "," + n(color.g(c)) + "," + n(color.b(c)) + "," + n(color.t(c))
+var string palette = rgba(color.aqua) + ";" + rgba(color.black) + ";" + rgba(color.blue) + ";" + rgba(color.fuchsia) + ";" + rgba(color.gray) + ";" + rgba(color.green) + ";" + rgba(color.lime) + ";" + rgba(color.maroon) + ";" + rgba(color.navy) + ";" + rgba(color.olive) + ";" + rgba(color.orange) + ";" + rgba(color.purple) + ";" + rgba(color.red) + ";" + rgba(color.silver) + ";" + rgba(color.teal) + ";" + rgba(color.white) + ";" + rgba(color.yellow)
+color absent = na
+color mixed = color.rgb(close >= open ? 255 : 0, volume % 256, 127, 37.5)
+color faded = color.new(close >= open ? color.red : color.teal, 62.5)
+color gradient = color.from_gradient(close, low, high, color.orange, color.blue)
+float start = timeframe.isintraday ? timestamp("Asia/Taipei", 2026, 11, 3, 0, 0) : timestamp("Asia/Taipei", 2021, 1, 1, 0, 0)
+if time >= start and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    host = n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+    log.info("PC6|" + syminfo.tickerid + "|" + timeframe.period + "|" + host + "|" + str.tostring(barstate.isconfirmed) + "|" + palette + "|" + rgba(absent) + ";" + rgba(mixed) + ";" + rgba(faded) + ";" + rgba(gradient))
+plot(close, "Close by range", color=gradient)

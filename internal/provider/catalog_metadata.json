@@ -1,0 +1,282 @@
+{
+  "TaiwanStockInfo": {
+    "columns": "industry_category (str), stock_id (str), stock_name (str), type (str), date (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockDelisting": {
+    "columns": "date (str), stock_id (str), stock_name (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2001-01-01"
+  },
+  "TaiwanStockTotalReturnIndex": {
+    "columns": "price (float64), stock_id (str), date (str)",
+    "update_schedule": "Mon-Fri 16:50",
+    "since": "2003-01-01"
+  },
+  "TaiwanStockTotalMarginPurchaseShortSale": {
+    "columns": "TodayBalance, YesBalance, buy, date, name, Return, sell",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2001-01-01"
+  },
+  "TaiwanStockTotalInstitutionalInvestors": {
+    "columns": "buy, date, name, sell",
+    "update_schedule": "Mon-Fri 15:00",
+    "since": "2004-04-01"
+  },
+  "TaiwanTotalExchangeMarginMaintenance": {
+    "columns": "date, TotalExchangeMarginMaintenance",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2001-01-05"
+  },
+  "TaiwanStockStatisticsOfOrderBookAndTrade": {
+    "columns": "Time (str), TotalBuyOrder (str), TotalBuyVolume (int64), TotalSellOrder (int64), TotalSellVolume (int64), TotalDealOrder (int64), TotalDealVolume (int64), TotalDealMoney (int64), date (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2005-01-01"
+  },
+  "TaiwanVariousIndicators5Seconds": {
+    "columns": "date (str), TAIEX (float64)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2005-01-01"
+  },
+  "TaiwanStockEvery5SecondsIndex": {
+    "columns": "date (str), time (str), stock_id (str), price (float), kind (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2005-01-03"
+  },
+  "TaiwanStockPrice": {
+    "columns": "date (str), stock_id (str), Trading_Volume (int64), Trading_money (int64), open (float64), max (float64), min (float64), close (float64), spread (float64), Trading_turnover (float32)",
+    "update_schedule": "Mon-Fri 17:30",
+    "since": "1994-10-01"
+  },
+  "TaiwanStockPriceAdj": {
+    "columns": "date (str), stock_id (str), Trading_Volume (int64), Trading_money (int64), open (float64), max (float64), min (float64), close (float64), spread (float64), Trading_turnover (float32)",
+    "update_schedule": "Mon-Fri 17:30",
+    "since": "1994-10-01"
+  },
+  "TaiwanStockWeekPrice": {
+    "columns": "stock_id (str), yweek (str), max (float64), min (float64), trading_volume (int64), trading_money (int64), trading_turnover (float32), date (str), close (float64), open (float64), spread (float64)",
+    "update_schedule": "Mon-Fri 17:30",
+    "since": "2000-01-01"
+  },
+  "TaiwanStockMonthPrice": {
+    "columns": "stock_id (str), ymonth (str), max (float64), min (float64), trading_volume (int64), trading_money (int64), trading_turnover (float32), date (str), close (float64), open (float64), spread (float64)",
+    "update_schedule": "Mon-Fri 17:30",
+    "since": "2000-01-01"
+  },
+  "TaiwanStockPER": {
+    "columns": "date (str), stock_id (str), dividend_yield (float64), PER (float64), PBR (float64)",
+    "update_schedule": "Mon-Fri 18:00",
+    "since": "2005-10-01"
+  },
+  "TaiwanStockMarketValue": {
+    "columns": "date (str), stock_id (str), market_value (int64)",
+    "update_schedule": "Mon-Fri 23:30",
+    "since": "2004-01-01"
+  },
+  "TaiwanStockMarketValueWeight": {
+    "columns": "rank (int64), stock_id (str), stock_name (str), weight_per (float32), date (str), type (str: twse/tpex)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2024-10-30"
+  },
+  "TaiwanStock10Year": {
+    "columns": "date (str), stock_id (str), close (float64)",
+    "update_schedule": "Mon-Fri 20:00",
+    "since": "2011-01-24"
+  },
+  "TaiwanStockPriceLimit": {
+    "columns": "date (str), stock_id (str), reference_price (float64), limit_up (float64), limit_down (float64)",
+    "update_schedule": "Mon-Fri 18:00",
+    "since": "2000-01-01"
+  },
+  "TaiwanStockDayTrading": {
+    "columns": "stock_id (str), date (str), BuyAfterSale (str), Volume (int64), BuyAmount (int64), SellAmount (int64)",
+    "update_schedule": "target list & BuyAfterSale marker available pre-market same day; volume/value (Volume/BuyAmount/SellAmount) updated after close ~21:30",
+    "since": "2014-01-01"
+  },
+  "TaiwanStockAfterHoursFixedPriceTrading": {
+    "columns": "date (str), stock_id (str), market (str: twse=listed, tpex=OTC), price (float64, fixed trading price in TWD), volume (int64, lots), trading_turnover (int64, number of transactions), trading_money (int64, TWD), unfilled_buy_volume (int64, lots), unfilled_sell_volume (int64, lots)",
+    "update_schedule": "Mon-Fri 15:00",
+    "since": "2004-12-24"
+  },
+  "TaiwanStockInstitutionalInvestorsBuySell": {
+    "columns": "date, stock_id, buy, name, sell",
+    "update_schedule": "Mon-Fri 20:00",
+    "since": "2005-01-01"
+  },
+  "TaiwanStockShareholding": {
+    "columns": "date, stock_id, stock_name, InternationalCode, ForeignInvestmentRemainingShares, ForeignInvestmentShares, ForeignInvestmentRemainRatio, ForeignInvestmentSharesRatio, ForeignInvestmentUpperLimitRatio, ChineseInvestmentUpperLimitRatio, NumberOfSharesIssued, RecentlyDeclareDate, note",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2004-02-01"
+  },
+  "TaiwanStockBrokerDailyConcentration": {
+    "columns": "date, stock_id, top_k (currently fixed at 15), top_buy_volume (total net buy volume of the top_k net-buying brokers, shares), top_sell_volume (total net sell volume of the top_k net-selling brokers, shares, positive value)",
+    "update_schedule": "Mon-Fri after market close",
+    "since": "2021-06-30"
+  },
+  "TaiwanStockMarginPurchaseShortSale": {
+    "columns": "date, stock_id, MarginPurchaseBuy, MarginPurchaseCashRepayment, MarginPurchaseLimit, MarginPurchaseSell, MarginPurchaseTodayBalance, MarginPurchaseYesterdayBalance, Note, OffsetLoanAndShort, ShortSaleBuy, ShortSaleCashRepayment, ShortSaleLimit, ShortSaleSell, ShortSaleTodayBalance, ShortSaleYesterdayBalance",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2001-01-01"
+  },
+  "TaiwanStockMarginMaintenance": {
+    "columns": "date, stock_id, margin_balance (margin purchase balance in lots), margin_cost (margin cost line, estimated moving weighted average cost of the margin position), margin_ratio (margin purchase ratio applied, 0.6 / 0.5), margin_maintenance (margin maintenance ratio in %, e.g. 156.1)",
+    "update_schedule": "Mon-Sat 22:30",
+    "since": "2001-01-05"
+  },
+  "TaiwanStockHoldingSharesPer": {
+    "columns": "date, stock_id, HoldingSharesLevel, people, percent, unit",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2010-01-29"
+  },
+  "TaiwanStockSecuritiesLending": {
+    "columns": "date, stock_id, transaction_type, volume, fee_rate, close, original_return_date, original_lending_period",
+    "update_schedule": "Mon-Fri 15:00",
+    "since": "2001-05-01"
+  },
+  "TaiwanDailyShortSaleBalances": {
+    "columns": "stock_id, MarginShortSalesPreviousDayBalance, MarginShortSalesShortSales, MarginShortSalesShortCovering, MarginShortSalesStockRedemption, MarginShortSalesCurrentDayBalance, MarginShortSalesQuota, SBLShortSalesPreviousDayBalance, SBLShortSalesShortSales, SBLShortSalesReturns, SBLShortSalesAdjustments, SBLShortSalesCurrentDayBalance, SBLShortSalesQuota, SBLShortSalesShortCovering, date",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2005-07-01"
+  },
+  "TaiwanStockGovernmentBankBuySell": {
+    "columns": "date, stock_id, buy_amount, sell_amount, buy, sell, bank_name",
+    "update_schedule": "Mon-Fri 18:30",
+    "since": "2021-06-30"
+  },
+  "TaiwanStockLoanCollateralBalance": {
+    "columns": "date, stock_id, market, MarginPreviousDayBalance, MarginBuy, MarginSell, MarginCashRedemption, MarginCurrentDayBalance, MarginNextDayQuota, SecuritiesFirmLoanPreviousDayBalance, SecuritiesFirmLoanBuy, SecuritiesFirmLoanSell, SecuritiesFirmLoanCashRedemption, SecuritiesFirmLoanReplacement, SecuritiesFirmLoanCurrentDayBalance, SecuritiesFirmLoanNextDayQuota, UnrestrictedLoanPreviousDayBalance, UnrestrictedLoanBuy, UnrestrictedLoanSell, UnrestrictedLoanCashRedemption, UnrestrictedLoanReplacement, UnrestrictedLoanCurrentDayBalance, UnrestrictedLoanNextDayQuota, SecuritiesFinanceSecuredLoanPreviousDayBalance, SecuritiesFinanceSecuredLoanBuy, SecuritiesFinanceSecuredLoanSell, SecuritiesFinanceSecuredLoanCashRedemption, SecuritiesFinanceSecuredLoanReplacement, SecuritiesFinanceSecuredLoanCurrentDayBalance, SecuritiesFinanceSecuredLoanNextDayQuota, SettlementMarginPreviousDayBalance, SettlementMarginBuy, SettlementMarginSell, SettlementMarginCashRedemption, SettlementMarginReplacement, SettlementMarginCurrentDayBalance, SettlementMarginNextDayQuota",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2006-10-02"
+  },
+  "TaiwanSecuritiesTraderInfo": {
+    "columns": "securities_trader_id, securities_trader, date, address, phone",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockTradingDailyReport": {
+    "columns": "securities_trader, price, buy, sell, securities_trader_id, stock_id, date",
+    "update_schedule": "Mon-Fri 18:00",
+    "since": "2021-06-30"
+  },
+  "TaiwanStockTradingDailyReportSecIdAgg": {
+    "columns": "securities_trader, securities_trader_id, stock_id, date, buy_volume, sell_volume, buy_price, sell_price",
+    "update_schedule": "Mon-Fri 18:30",
+    "since": "2021-06-30"
+  },
+  "TaiwanStockBlockTrade": {
+    "columns": "date, stock_id, trade_type, price, volume, trading_money",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2005-04-04"
+  },
+  "TaiwanStockBlockTradingDailyReport": {
+    "columns": "securities_trader, price, buy, sell, trade_type, securities_trader_id, stock_id, date",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2026-04-28"
+  },
+  "TaiwanStockMonthRevenue": {
+    "columns": "date (str), stock_id (str), country (str), revenue (int64), revenue_month (int64), revenue_year (int64), create_time (str, 建立時間 YYYY-MM-DD; empty for older historical rows)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2002-02-01"
+  },
+  "TaiwanStockFinancialStatements": {
+    "columns": "date (str), stock_id (str), type (str), value (float64), origin_name (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "1990-03-01"
+  },
+  "TaiwanStockBalanceSheet": {
+    "columns": "date (str), stock_id (str), type (str), value (float64), origin_name (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2011-12-01"
+  },
+  "TaiwanStockCashFlowsStatement": {
+    "columns": "date (str), stock_id (str), type (str), value (float64), origin_name (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2008-06-01"
+  },
+  "TaiwanStockDividend": {
+    "columns": "date (str), stock_id (str), year (str), StockEarningsDistribution (float64), StockStatutorySurplus (float64), StockExDividendTradingDate (str), TotalEmployeeStockDividend (float64), TotalEmployeeStockDividendAmount (float64), RatioOfEmployeeStockDividendOfTotal (float64), RatioOfEmployeeStockDividend (float64), CashEarningsDistribution (float64), CashStatutorySurplus (float64), CashExDividendTradingDate (str), CashDividendPaymentDate (str), TotalEmployeeCashDividend (float64), TotalNumberOfCashCapitalIncrease (float64), CashIncreaseSubscriptionRate (float64), CashIncreaseSubscriptionpRrice (float64), RemunerationOfDirectorsAndSupervisors (float64), ParticipateDistributionOfTotalShares (float64), AnnouncementDate (str), AnnouncementTime (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2005-05-01"
+  },
+  "TaiwanStockDividendResult": {
+    "columns": "date (str), stock_id (str), before_price (float32), after_price (float32), stock_and_cache_dividend (float32), stock_or_cache_dividend (str), max_price (float32), min_price (float32), open_price (float32), reference_price (float32)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2003-05-01"
+  },
+  "TaiwanStockCapitalReductionReferencePrice": {
+    "columns": "date (str), stock_id (str), ClosingPriceonTheLastTradingDay (float), PostReductionReferencePrice (float), LimitUp (float), LimitDown (float), OpeningReferencePrice (float), ExrightReferencePrice (float), ReasonforCapitalReduction (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2011-01-01"
+  },
+  "TaiwanStockSplitPrice": {
+    "columns": "date (str), stock_id (str), type (str: 分割/反分割), before_price (float), after_price (float), max_price (float), min_price (float), open_price (float)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockParValueChange": {
+    "columns": "date (str), stock_id (str), stock_name (str), before_close (float64), after_ref_close (float64), after_ref_max (float64), after_ref_min (float64), after_ref_open (float64)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2020-01-01"
+  },
+  "TaiwanStockSuspended": {
+    "columns": "stock_id (str), date (str), suspension_time (str), resumption_date (str), resumption_time (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2011-10-06"
+  },
+  "TaiwanStockDispositionSecuritiesPeriod": {
+    "columns": "date, stock_id, stock_name, disposition_cnt, condition, measure, period_start, period_end",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2001-01-01"
+  },
+  "TaiwanStockDayTradingSuspension": {
+    "columns": "stock_id (str), date (str), end_date (str), reason (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2014-06-01"
+  },
+  "TaiwanStockMarginShortSaleSuspension": {
+    "columns": "stock_id, date, end_date, reason",
+    "update_schedule": "Mon-Fri 21:00",
+    "since": "2015-01-01"
+  },
+  "TaiwanStockActiveETFInfo": {
+    "columns": "date (str), stock_id (str), stock_name (str), category (str), type (str)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockActiveETFHolding": {
+    "columns": "date, stock_id (ETF id), component_stock_id (constituent), component_stock_name, asset_type, shares, weight, market_value, currency",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2025-05-05"
+  },
+  "TaiwanStockActiveETFHoldingChange": {
+    "columns": "date, stock_id (ETF id), component_stock_id (constituent), component_stock_name, buy (integer shares bought that day; increase in constituent shares, 0 if none), sell (integer shares sold that day; decrease in constituent shares as a positive value, 0 if none); exactly one of buy/sell is non-zero per row",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "2025-05-05"
+  },
+  "TaiwanStockIndustryChain": {
+    "columns": "stock_id, industry, sub_industry, date",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockIndustryChainMoneyFlow": {
+    "columns": "date, industry (industry chain), sub_industry (empty string = industry-chain total row), stock_count, trading_volume, trading_money, trading_money_pct (% of whole-market individual-stock trading money; ETF/ETN/beneficiary certificates/TDR excluded from the denominator)",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": "1992-01-04"
+  },
+  "TaiwanStockNews": {
+    "columns": "date, stock_id, description, link, source, title",
+    "update_schedule": "依官方發布／公告後更新",
+    "since": ""
+  },
+  "TaiwanStockKBar": {
+    "columns": "date (str), minute (str), stock_id (str), open (float64), high (float64), low (float64), close (float64), volume (float32)",
+    "update_schedule": "Mon-Fri 15:50",
+    "since": "2018-12-07"
+  },
+  "TaiwanStockPriceTick": {
+    "columns": "date (str), stock_id (str), deal_price (float64), volume (int64), Time (str), TickType (str: 0=unknown, 1=buyer-initiated (trade at ask), 2=seller-initiated (trade at bid))",
+    "update_schedule": "Mon-Fri 15:30",
+    "since": "2018-12-07"
+  }
+}

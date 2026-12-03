@@ -1,0 +1,5 @@
+//@version=6
+indicator("Pine Taiwan RSI Type Guard 6", overlay=false, precision=12)
+ready = year >= 2020
+badLength = (dayofmonth % 5) + 3
+plot(ta.rsi(close, badLength), title="TRS_DYNAMIC")

@@ -1,0 +1,20 @@
+//@version=3
+study("TW weekly merge inputs v3", precision=8)
+reverse = input(false, title="Reverse modes")
+g0 = reverse ? barmerge.gaps_on : barmerge.gaps_off
+g1 = reverse ? barmerge.gaps_off : barmerge.gaps_on
+l0 = reverse ? barmerge.lookahead_on : barmerge.lookahead_off
+l1 = reverse ? barmerge.lookahead_off : barmerge.lookahead_on
+plot(volume, title="Shares")
+plot(g0 ? 1 : 0, title="g0 flag")
+plot(g1 ? 1 : 0, title="g1 flag")
+plot(l0 ? 1 : 0, title="l0 flag")
+plot(l1 ? 1 : 0, title="l1 flag")
+plot(security("TWSE_DLY:00981A", "W", time, gaps=g0, lookahead=l0), title="g0 l0 time")
+plot(security("TWSE_DLY:00981A", "W", close[1], gaps=g0, lookahead=l0), title="g0 l0 prior close")
+plot(security("TWSE_DLY:00981A", "W", time, gaps=g0, lookahead=l1), title="g0 l1 time")
+plot(security("TWSE_DLY:00981A", "W", close[1], gaps=g0, lookahead=l1), title="g0 l1 prior close")
+plot(security("TWSE_DLY:00981A", "W", time, gaps=g1, lookahead=l0), title="g1 l0 time")
+plot(security("TWSE_DLY:00981A", "W", close[1], gaps=g1, lookahead=l0), title="g1 l0 prior close")
+plot(security("TWSE_DLY:00981A", "W", time, gaps=g1, lookahead=l1), title="g1 l1 time")
+plot(security("TWSE_DLY:00981A", "W", close[1], gaps=g1, lookahead=l1), title="g1 l1 prior close")

@@ -1,0 +1,107 @@
+{
+  "source": "TradingView Supercharts Pine Editor and Download Pine Logs",
+  "issuer": "TWSE_DLY:2330",
+  "version": 6,
+  "captures": [
+    {
+      "id": "continuous",
+      "downloaded_at": "2026-11-23T17:01:05Z",
+      "chart": {
+        "symbol": "BINANCE:BTCUSDT",
+        "timeframe": "1D",
+        "timezone": "Etc/UTC",
+        "session": "24x7"
+      },
+      "timeframes": [
+        5,
+        15
+      ],
+      "file": "pine-tv-tsmc-earnings-clock-20261124-continuous.csv",
+      "sha256": "01fb94746a952ff88cdd6f455f19e5ec1b9ad4ba61588360b69a056b7dc5c4be",
+      "rows": 31,
+      "source_sha256": "920f4f90adaa54de70fb900218735e791c9276c209a08f23fac8712b141a88a7",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine TSMC continuous EPS clock\", precision=10)",
+        "const string issuer = \"TWSE_DLY:2330\"",
+        "float epsOn = request.earnings(issuer, earnings.actual, barmerge.gaps_on, barmerge.lookahead_on)",
+        "float epsOff = request.earnings(issuer, earnings.actual, barmerge.gaps_on, barmerge.lookahead_off)",
+        "[t5, z5, o5, h5, l5, c5, v5, a5, b5] = request.security_lower_tf(syminfo.tickerid, \"5\", [time, time_close, open, high, low, close, volume, epsOn, epsOff], calc_bars_count=100000)",
+        "[t15, z15, o15, h15, l15, c15, v15, a15, b15] = request.security_lower_tf(syminfo.tickerid, \"15\", [time, time_close, open, high, low, close, volume, epsOn, epsOff], calc_bars_count=100000)",
+        "f(float x) => na(x) ? \"na\" : str.tostring(x, \"0.##########\")",
+        "emit(int width, array<int> ts, array<int> te, array<float> op, array<float> hi, array<float> lo, array<float> cl, array<float> vo, array<float> a, array<float> b) =>",
+        "    if array.size(ts) > 0 and (not na(array.max(a)) or not na(array.max(b)))",
+        "        for i = 0 to array.size(ts) - 1",
+        "            if not na(array.get(a, i)) or not na(array.get(b, i))",
+        "                log.info(\"EPSCONT|\" + f(width) + \"|\" + f(time) + \"|\" + f(array.get(ts, i)) + \"|\" + f(array.get(te, i)) + \"|\" + f(array.get(op, i)) + \"|\" + f(array.get(hi, i)) + \"|\" + f(array.get(lo, i)) + \"|\" + f(array.get(cl, i)) + \"|\" + f(array.get(vo, i)) + \"|\" + f(array.get(a, i)) + \"|\" + f(array.get(b, i)))",
+        "var bool started5 = false",
+        "var bool started15 = false",
+        "if barstate.ishistory",
+        "    if not started5 and array.size(t5) > 0",
+        "        log.info(\"EPSBOUND|5|\" + f(time) + \"|\" + f(array.first(t5)) + \"|\" + f(array.size(t5)))",
+        "        started5 := true",
+        "    if not started15 and array.size(t15) > 0",
+        "        log.info(\"EPSBOUND|15|\" + f(time) + \"|\" + f(array.first(t15)) + \"|\" + f(array.size(t15)))",
+        "        started15 := true",
+        "    if time >= timestamp(\"Etc/UTC\", 2024, 4, 1, 0, 0)",
+        "        if not na(epsOn) or not na(epsOff) or not na(array.max(a5)) or not na(array.max(b5)) or not na(array.max(a15)) or not na(array.max(b15))",
+        "            log.info(\"EPSDAY|\" + f(time) + \"|\" + f(time_close) + \"|\" + f(open) + \"|\" + f(high) + \"|\" + f(low) + \"|\" + f(close) + \"|\" + f(volume) + \"|\" + f(epsOn) + \"|\" + f(epsOff) + \"|\" + f(array.size(t5)) + \"|\" + f(array.size(t15)))",
+        "            emit(5, t5, z5, o5, h5, l5, c5, v5, a5, b5)",
+        "            emit(15, t15, z15, o15, h15, l15, c15, v15, a15, b15)",
+        "if barstate.islastconfirmedhistory",
+        "    log.info(\"EPSCONTMETA|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + syminfo.timezone + \"|\" + issuer)",
+        "plot(epsOn, \"on\")",
+        "plot(epsOff, \"off\")"
+      ]
+    },
+    {
+      "id": "exchange",
+      "downloaded_at": "2026-11-23T17:04:42Z",
+      "chart": {
+        "symbol": "TWSE_DLY:2330",
+        "timeframe": "1D",
+        "timezone": "Asia/Taipei",
+        "session": "regular"
+      },
+      "timeframes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15,
+        30,
+        60
+      ],
+      "file": "pine-tv-tsmc-earnings-clock-20261124-exchange.csv",
+      "sha256": "dc910a69251eb08ca1ffadd9927f89d9e7c26c0b4402d577bbbf89d185af818f",
+      "rows": 121,
+      "source_sha256": "cc76a2f3501b73691da5ad90715ac301ba9c4a933af63d3f71bf2f1245720c68",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine TSMC exchange EPS clock\", precision=10)",
+        "float epsOn = request.earnings(syminfo.tickerid, earnings.actual, barmerge.gaps_on, barmerge.lookahead_on)",
+        "float epsOff = request.earnings(syminfo.tickerid, earnings.actual, barmerge.gaps_on, barmerge.lookahead_off)",
+        "var array<int> widths = array.from(1, 2, 3, 5, 10, 15, 30, 60)",
+        "var array<bool> started = array.new_bool(8, false)",
+        "f(float x) => na(x) ? \"na\" : str.tostring(x, \"0.##########\")",
+        "for [i, width] in widths",
+        "    [ts, te, flagsOn, flagsOff] = request.security_lower_tf(syminfo.tickerid, str.tostring(width), [time, time_close, epsOn, epsOff], calc_bars_count=100000)",
+        "    if barstate.ishistory and array.size(ts) > 0",
+        "        if not array.get(started, i)",
+        "            log.info(\"EPSTWBOUND|\" + f(width) + \"|\" + f(time) + \"|\" + f(array.first(ts)) + \"|\" + f(array.size(ts)))",
+        "            array.set(started, i, true)",
+        "        if time >= timestamp(\"Asia/Taipei\", 2024, 4, 17, 0, 0) and (not na(array.max(flagsOn)) or not na(array.max(flagsOff)))",
+        "            for j = 0 to array.size(ts) - 1",
+        "                if not na(array.get(flagsOn, j)) or not na(array.get(flagsOff, j))",
+        "                    log.info(\"EPSTW|\" + f(width) + \"|\" + f(time) + \"|\" + f(array.get(ts, j)) + \"|\" + f(array.get(te, j)) + \"|\" + f(array.get(flagsOn, j)) + \"|\" + f(array.get(flagsOff, j)))",
+        "if barstate.ishistory and time >= timestamp(\"Asia/Taipei\", 2024, 4, 17, 0, 0) and (not na(epsOn) or not na(epsOff))",
+        "    log.info(\"EPSTWDAY|\" + f(time) + \"|\" + f(time_close) + \"|\" + f(epsOn) + \"|\" + f(epsOff))",
+        "if barstate.islastconfirmedhistory",
+        "    log.info(\"EPSTWMETA|\" + syminfo.tickerid + \"|\" + timeframe.period + \"|\" + syminfo.timezone)",
+        "plot(epsOn, \"on\")",
+        "plot(epsOff, \"off\")"
+      ]
+    }
+  ]
+}

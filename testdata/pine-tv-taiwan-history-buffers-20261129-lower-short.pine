@@ -1,0 +1,19 @@
+//@version=6
+indicator("TW v6 short intrabar history buffers", precision=8, calc_bars_count=12, dynamic_requests=true)
+num(float v) => na(v) ? "~" : str.tostring(v, "#.########")
+intrabar() =>
+    float body = close - open
+    max_bars_back(body, 41)
+    max_bars_back(close, 41)
+    int offset = bar_index % 3
+    [time, time_close, open, high, low, close, volume, bar_index, offset, body[offset], close[offset]]
+[ts, ends, os, hs, ls, cs, vs, indices, offsets, bodies, prices] = request.security_lower_tf("TWSE_DLY:2317", "1", intrabar(), calc_bars_count=12)
+int n = array.size(ts)
+string detail = ""
+if n > 0
+    for i = 0 to n - 1
+        detail += (i == 0 ? "" : ";") + num(ts.get(i)) + ":" + num(ends.get(i)) + ":" + num(os.get(i)) + ":" + num(hs.get(i)) + ":" + num(ls.get(i)) + ":" + num(cs.get(i)) + ":" + num(vs.get(i)) + ":" + str.tostring(indices.get(i)) + ":" + str.tostring(offsets.get(i)) + ":" + num(bodies.get(i)) + ":" + num(prices.get(i))
+string host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+log.info("HBL|" + host + "|" + str.tostring(n) + "|" + detail)
+plot(n, "Intrabars")
+plot(n == 0 ? na : bodies.last(), "Last intrabar body history")

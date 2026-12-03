@@ -1,0 +1,38 @@
+//@version=6
+indicator("TW v6 color alpha bytes", overlay=true)
+n(float x) => str.tostring(x, "#.################")
+var array<color> refs = array.new<color>()
+if barstate.isfirst
+    refs := array.from(#7f808100, #7f808101, #7f808102, #7f808103, #7f808104, #7f808105, #7f808106, #7f808107, #7f808108, #7f808109, #7f80810a, #7f80810b, #7f80810c, #7f80810d, #7f80810e, #7f80810f)
+    array.concat(refs, array.from(#7f808110, #7f808111, #7f808112, #7f808113, #7f808114, #7f808115, #7f808116, #7f808117, #7f808118, #7f808119, #7f80811a, #7f80811b, #7f80811c, #7f80811d, #7f80811e, #7f80811f))
+    array.concat(refs, array.from(#7f808120, #7f808121, #7f808122, #7f808123, #7f808124, #7f808125, #7f808126, #7f808127, #7f808128, #7f808129, #7f80812a, #7f80812b, #7f80812c, #7f80812d, #7f80812e, #7f80812f))
+    array.concat(refs, array.from(#7f808130, #7f808131, #7f808132, #7f808133, #7f808134, #7f808135, #7f808136, #7f808137, #7f808138, #7f808139, #7f80813a, #7f80813b, #7f80813c, #7f80813d, #7f80813e, #7f80813f))
+    array.concat(refs, array.from(#7f808140, #7f808141, #7f808142, #7f808143, #7f808144, #7f808145, #7f808146, #7f808147, #7f808148, #7f808149, #7f80814a, #7f80814b, #7f80814c, #7f80814d, #7f80814e, #7f80814f))
+    array.concat(refs, array.from(#7f808150, #7f808151, #7f808152, #7f808153, #7f808154, #7f808155, #7f808156, #7f808157, #7f808158, #7f808159, #7f80815a, #7f80815b, #7f80815c, #7f80815d, #7f80815e, #7f80815f))
+    array.concat(refs, array.from(#7f808160, #7f808161, #7f808162, #7f808163, #7f808164, #7f808165, #7f808166, #7f808167, #7f808168, #7f808169, #7f80816a, #7f80816b, #7f80816c, #7f80816d, #7f80816e, #7f80816f))
+    array.concat(refs, array.from(#7f808170, #7f808171, #7f808172, #7f808173, #7f808174, #7f808175, #7f808176, #7f808177, #7f808178, #7f808179, #7f80817a, #7f80817b, #7f80817c, #7f80817d, #7f80817e, #7f80817f))
+    array.concat(refs, array.from(#7f808180, #7f808181, #7f808182, #7f808183, #7f808184, #7f808185, #7f808186, #7f808187, #7f808188, #7f808189, #7f80818a, #7f80818b, #7f80818c, #7f80818d, #7f80818e, #7f80818f))
+    array.concat(refs, array.from(#7f808190, #7f808191, #7f808192, #7f808193, #7f808194, #7f808195, #7f808196, #7f808197, #7f808198, #7f808199, #7f80819a, #7f80819b, #7f80819c, #7f80819d, #7f80819e, #7f80819f))
+    array.concat(refs, array.from(#7f8081a0, #7f8081a1, #7f8081a2, #7f8081a3, #7f8081a4, #7f8081a5, #7f8081a6, #7f8081a7, #7f8081a8, #7f8081a9, #7f8081aa, #7f8081ab, #7f8081ac, #7f8081ad, #7f8081ae, #7f8081af))
+    array.concat(refs, array.from(#7f8081b0, #7f8081b1, #7f8081b2, #7f8081b3, #7f8081b4, #7f8081b5, #7f8081b6, #7f8081b7, #7f8081b8, #7f8081b9, #7f8081ba, #7f8081bb, #7f8081bc, #7f8081bd, #7f8081be, #7f8081bf))
+    array.concat(refs, array.from(#7f8081c0, #7f8081c1, #7f8081c2, #7f8081c3, #7f8081c4, #7f8081c5, #7f8081c6, #7f8081c7, #7f8081c8, #7f8081c9, #7f8081ca, #7f8081cb, #7f8081cc, #7f8081cd, #7f8081ce, #7f8081cf))
+    array.concat(refs, array.from(#7f8081d0, #7f8081d1, #7f8081d2, #7f8081d3, #7f8081d4, #7f8081d5, #7f8081d6, #7f8081d7, #7f8081d8, #7f8081d9, #7f8081da, #7f8081db, #7f8081dc, #7f8081dd, #7f8081de, #7f8081df))
+    array.concat(refs, array.from(#7f8081e0, #7f8081e1, #7f8081e2, #7f8081e3, #7f8081e4, #7f8081e5, #7f8081e6, #7f8081e7, #7f8081e8, #7f8081e9, #7f8081ea, #7f8081eb, #7f8081ec, #7f8081ed, #7f8081ee, #7f8081ef))
+    array.concat(refs, array.from(#7f8081f0, #7f8081f1, #7f8081f2, #7f8081f3, #7f8081f4, #7f8081f5, #7f8081f6, #7f8081f7, #7f8081f8, #7f8081f9, #7f8081fa, #7f8081fb, #7f8081fc, #7f8081fd, #7f8081fe, #7f8081ff))
+emit(string header, int slot, float t) =>
+    a = color.rgb(127, 128, 129, t)
+    b = color.new(#7f808100, t)
+    log.info(header + n(slot) + "|" + n(t) + "|" + n(refs.indexof(a)) + "," + n(refs.indexof(b)) + "," + n(color.t(a)) + "," + n(color.t(b)))
+if barstate.islast and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    head = "PA6|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|"
+    for i = 0 to 400
+        emit(head + "quarter|", i, i / 4.0)
+    for i = 0 to 254
+        mid = 100.0 * (i + 0.5) / 255.0
+        emit(head + "below|", i, mid - 0.000001)
+        emit(head + "at|", i, mid)
+        emit(head + "above|", i, mid + 0.000001)
+    for i = 0 to 255
+        lit = refs.get(i)
+        log.info(head + "literal|" + n(i) + "|" + n(color.t(lit)) + "|" + n(color.r(lit)) + "," + n(color.g(lit)) + "," + n(color.b(lit)))
+plot(close)

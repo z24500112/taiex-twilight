@@ -1,0 +1,25 @@
+//@version=5
+strategy("Pine Taiwan Tick Slippage 5", initial_capital=1000000, slippage=2, margin_long=0, margin_short=0, precision=10)
+n(x) => str.tostring(x, "#.##########")
+old = time >= timestamp("Asia/Taipei", 2024, 6, 3, 0, 0) and time <= timestamp("Asia/Taipei", 2024, 6, 21, 23, 59)
+recent = time >= timestamp("Asia/Taipei", 2026, 11, 9, 0, 0) and time <= timestamp("Asia/Taipei", 2026, 11, 24, 23, 59)
+active = old or recent
+var int counter = 0
+counter := active ? counter + 1 : 0
+if counter == 1
+    strategy.entry("L", strategy.long, qty=3)
+if counter == 3
+    strategy.close("L")
+if counter == 5
+    strategy.entry("S", strategy.short, qty=4)
+if counter == 7
+    strategy.close("S")
+if counter == 9
+    strategy.entry("L", strategy.long, qty=2)
+if counter == 11
+    strategy.close("L")
+if barstate.isconfirmed and active
+    i = strategy.closedtrades - 1
+    log.info("TWTS|" + n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume) + "|" + n(counter) + "," + n(syminfo.mintick) + "," + n(syminfo.minmove) + "," + n(syminfo.pricescale) + "," + n(strategy.position_size) + "," + n(strategy.position_avg_price) + "," + n(strategy.opentrades) + "," + n(strategy.closedtrades) + "," + n(strategy.netprofit) + "," + n(strategy.openprofit) + "," + n(i >= 0 ? strategy.closedtrades.entry_time(i) : na) + "," + n(i >= 0 ? strategy.closedtrades.exit_time(i) : na) + "," + n(i >= 0 ? strategy.closedtrades.entry_price(i) : na) + "," + n(i >= 0 ? strategy.closedtrades.exit_price(i) : na) + "," + n(i >= 0 ? strategy.closedtrades.size(i) : na) + "," + n(i >= 0 ? strategy.closedtrades.profit(i) : na))
+if barstate.islast
+    log.info("TWTSMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency)

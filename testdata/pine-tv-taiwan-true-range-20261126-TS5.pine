@@ -1,0 +1,14 @@
+//@version=5
+indicator("TW Conditional TR 5", overlay=false)
+up = close > open
+down = close < open
+s = up ? ta.tr(handle_na=false) : na
+a = down ? ta.tr(handle_na=true) : na
+p = up ? ta.tr : na
+plot(s, "TS5_s")
+plot(a, "TS5_a")
+plot(p, "TS5_p")
+plot(s[1], "TS5_s1")
+plot(a[1], "TS5_a1")
+plot(p[1], "TS5_p1")
+plot(volume, "TS5_volume")

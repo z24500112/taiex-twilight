@@ -1,0 +1,12 @@
+//@version=6
+indicator("TW v6 quarterly source window", precision=16, calc_bars_count=24)
+n(float x) => str.tostring(x, "0.################")
+depth = input.int(19, "Source bars", minval=1, maxval=100)
+read(string id, string tf) =>
+    [t, e, c, p, avg, ix, first] = request.security(id, tf, [time, time_close, close, close[1], ta.sma(close, 2), bar_index, ta.valuewhen(barstate.isfirst, time, 0)], ignore_invalid_symbol=true, calc_bars_count=depth)
+    log.info("QW|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + id + "|" + tf + "|" + n(depth) + "|" + n(t) + "|" + n(e) + "|" + n(c) + "|" + n(p) + "|" + n(avg) + "|" + n(ix) + "|" + n(first))
+read("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "1D")
+read("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "1W")
+read("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "1M")
+read("FUND:TPEX;6488;TOTAL_EQUITY_FQ", "1D")
+plot(close, "Host close")

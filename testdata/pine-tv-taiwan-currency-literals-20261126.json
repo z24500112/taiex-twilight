@@ -1,0 +1,831 @@
+{
+  "source": "TradingView Pine Editor and Download chart data in the ChatGPT in-app browser",
+  "layout": "Pine 相容性驗證",
+  "observed_on": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "cutoff": "2026-11-24",
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "codes": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "EUR",
+    "GBP",
+    "HKD",
+    "JPY",
+    "NOK",
+    "NONE",
+    "NZD",
+    "RUB",
+    "SEK",
+    "SGD",
+    "TRY",
+    "USD",
+    "ZAR"
+  ],
+  "programs": [
+    {
+      "id": "literals-v1",
+      "version": 1,
+      "kind": "literals",
+      "columns": [
+        "CC1_AUD",
+        "CC1_CAD",
+        "CC1_CHF",
+        "CC1_EUR",
+        "CC1_GBP",
+        "CC1_HKD",
+        "CC1_JPY",
+        "CC1_NOK",
+        "CC1_NONE",
+        "CC1_NZD",
+        "CC1_RUB",
+        "CC1_SEK",
+        "CC1_SGD",
+        "CC1_TRY",
+        "CC1_USD",
+        "CC1_ZAR",
+        "CC1_lowercase",
+        "CC1_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.pine",
+        "sha256": "b927cf4ef817e6ccd1e758c01767112a8c3e60a10f894d243905061128315876",
+        "editor_fingerprint": "814e5b94"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (27).csv",
+        "csv_sha256": "4d6fd20b78421f00fe12cbd7cc01bef11d79b4abadc44fbda0e6d79b1cb1e690",
+        "packed_sha256": "88f01312df162e90f685c2b68e935b358a4af35416d0314e00af5acffe76bbf5",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "literals-v2",
+      "version": 2,
+      "kind": "literals",
+      "columns": [
+        "CC2_AUD",
+        "CC2_CAD",
+        "CC2_CHF",
+        "CC2_EUR",
+        "CC2_GBP",
+        "CC2_HKD",
+        "CC2_JPY",
+        "CC2_NOK",
+        "CC2_NONE",
+        "CC2_NZD",
+        "CC2_RUB",
+        "CC2_SEK",
+        "CC2_SGD",
+        "CC2_TRY",
+        "CC2_USD",
+        "CC2_ZAR",
+        "CC2_lowercase",
+        "CC2_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.pine",
+        "sha256": "af624c961640923a5e223e61734279befef075068426341d87902c088c3d2939",
+        "editor_fingerprint": "f8e6c834"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (28).csv",
+        "csv_sha256": "40ddb73fb709d591745f6f033c8e9e6a55f78e9baa230fa78406f403ff34a4dd",
+        "packed_sha256": "a540a212425b815eab65bb909dccc0f5bbb7672223f1409e0c00a74c1646de2b",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "literals-v3",
+      "version": 3,
+      "kind": "literals",
+      "columns": [
+        "CC3_AUD",
+        "CC3_CAD",
+        "CC3_CHF",
+        "CC3_EUR",
+        "CC3_GBP",
+        "CC3_HKD",
+        "CC3_JPY",
+        "CC3_NOK",
+        "CC3_NONE",
+        "CC3_NZD",
+        "CC3_RUB",
+        "CC3_SEK",
+        "CC3_SGD",
+        "CC3_TRY",
+        "CC3_USD",
+        "CC3_ZAR",
+        "CC3_lowercase",
+        "CC3_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v3.pine",
+        "sha256": "5e049fbce301b066d88df80ce487b9108c968f69b1f6de38ab3007b3fc492aa9",
+        "editor_fingerprint": "01a8171c"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v3.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (21).csv",
+        "csv_sha256": "c351a4cd227362df9b200f8c3146afcc42d1c76e4d7838c6504d5477a1d9b413",
+        "packed_sha256": "8427218aace1e94f75ace91156b206dba4997d0eb8fb73d793275762becd0f7f",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "literals-v4",
+      "version": 4,
+      "kind": "literals",
+      "columns": [
+        "CC4_AUD",
+        "CC4_CAD",
+        "CC4_CHF",
+        "CC4_EUR",
+        "CC4_GBP",
+        "CC4_HKD",
+        "CC4_JPY",
+        "CC4_NOK",
+        "CC4_NONE",
+        "CC4_NZD",
+        "CC4_RUB",
+        "CC4_SEK",
+        "CC4_SGD",
+        "CC4_TRY",
+        "CC4_USD",
+        "CC4_ZAR",
+        "CC4_lowercase",
+        "CC4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v4.pine",
+        "sha256": "faf88a1a3c16f01af9478d329fe953b2196ac55cfc2a0d90791c6c8bcd9b9071",
+        "editor_fingerprint": "44f7dcbc"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-literals-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (22).csv",
+        "csv_sha256": "6f739be1aaf0b7ae5d5ba61929ca881b40d2f9691588f4b68b829d8e4c7f99f3",
+        "packed_sha256": "cda7970d8d7b90813b351215443e716766125509374a88354466b407f731781e",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "names-v1",
+      "version": 1,
+      "kind": "names",
+      "columns": [
+        "AUD",
+        "CAD",
+        "CHF",
+        "EUR",
+        "GBP",
+        "HKD",
+        "JPY",
+        "NOK",
+        "NONE",
+        "NZD",
+        "RUB",
+        "SEK",
+        "SGD",
+        "TRY",
+        "USD",
+        "ZAR",
+        "CN1_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.pine",
+        "sha256": "2ed986520492a9fa0b22324587ffb0b68c4fb8d0642fb6fc7832d8987289373d",
+        "editor_fingerprint": "87f97891"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (29).csv",
+        "csv_sha256": "b45fd9db0b16d631d7a9787fa35fb8dc5b181f7fe141a346a64ef44b85f35f89",
+        "packed_sha256": "fd8d2979a2048e56316133f073546a492a5e8dfa02951c9dffb20e3949cc6b48",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "names-v2",
+      "version": 2,
+      "kind": "names",
+      "columns": [
+        "AUD",
+        "CAD",
+        "CHF",
+        "EUR",
+        "GBP",
+        "HKD",
+        "JPY",
+        "NOK",
+        "NONE",
+        "NZD",
+        "RUB",
+        "SEK",
+        "SGD",
+        "TRY",
+        "USD",
+        "ZAR",
+        "CN2_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.pine",
+        "sha256": "1944588b16b36a6288edd97327a3d9e336e3525ced73beb5c738ed1850342d9d",
+        "editor_fingerprint": "265b6090"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (30).csv",
+        "csv_sha256": "aab756baee4d0ea41814b0f891691166ab6bf8b4e6761d6016a7b908e89b896e",
+        "packed_sha256": "f8fdf77bd885ac83415037597e2876583c8b33a009c7eefb8eb10f4d63d93348",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "names-v3",
+      "version": 3,
+      "kind": "names",
+      "columns": [
+        "AUD",
+        "CAD",
+        "CHF",
+        "EUR",
+        "GBP",
+        "HKD",
+        "JPY",
+        "NOK",
+        "NONE",
+        "NZD",
+        "RUB",
+        "SEK",
+        "SGD",
+        "TRY",
+        "USD",
+        "ZAR",
+        "CN3_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v3.pine",
+        "sha256": "05275c09a029691b1622c5916dadd260e629e9fcc1f1d2a43f5c15b7925de4c1",
+        "editor_fingerprint": "c8fb73e7"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v3.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (23).csv",
+        "csv_sha256": "de866133ab232aa161381781bda638ccf59bd3da3ed0a1837bbc81ae77dee714",
+        "packed_sha256": "4ba99a85efcd4e6dfa05b7ff1205ada4284067fbfab6b084807373b397eccc60",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "names-v4",
+      "version": 4,
+      "kind": "names",
+      "columns": [
+        "AUD",
+        "CAD",
+        "CHF",
+        "EUR",
+        "GBP",
+        "HKD",
+        "JPY",
+        "NOK",
+        "NONE",
+        "NZD",
+        "RUB",
+        "SEK",
+        "SGD",
+        "TRY",
+        "USD",
+        "ZAR",
+        "CN4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.pine",
+        "sha256": "24a9380aaf5912d23f7109e2154843ff03a33fc5d75e074662939da1f0edf18e",
+        "editor_fingerprint": "0f94658e"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (31).csv",
+        "csv_sha256": "a01d5ebf8b8fe5bc62cac09b44e42d487c583f023bd5bd5bdb81f2067e0a82e1",
+        "packed_sha256": "b7fb76012ae7d7ee44dae625e4e3157b77e377f5ce31c6b5b01cd25676a9de2a",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "equality-v1",
+      "version": 1,
+      "kind": "equality",
+      "columns": [
+        "CS1_0",
+        "CS1_1",
+        "CS1_2",
+        "CS1_3",
+        "CS1_4",
+        "CS1_5",
+        "CS1_6",
+        "CS1_7",
+        "CS1_8",
+        "CS1_9",
+        "CS1_10",
+        "CS1_11",
+        "CS1_12",
+        "CS1_13",
+        "CS1_14",
+        "CS1_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.pine",
+        "sha256": "51d7a35479b336b5549aa5d6eb0cccf941bbdba0ec4fa22428bfa9aa8ae525cb",
+        "editor_fingerprint": "5a9924fe"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (26).csv",
+        "csv_sha256": "f0db7cba04a10a43cd1a71bfb9778af91a57a7864b1d5d1f2b65508ae76fcd5d",
+        "packed_sha256": "b49957c59d841eafe169395b244c6494d3cbe43b1186e73ad7f9de2bffb9c28a",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "equality-v2",
+      "version": 2,
+      "kind": "equality",
+      "columns": [
+        "CS2_0",
+        "CS2_1",
+        "CS2_2",
+        "CS2_3",
+        "CS2_4",
+        "CS2_5",
+        "CS2_6",
+        "CS2_7",
+        "CS2_8",
+        "CS2_9",
+        "CS2_10",
+        "CS2_11",
+        "CS2_12",
+        "CS2_13",
+        "CS2_14",
+        "CS2_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v2.pine",
+        "sha256": "033f60041d2763170adaa92acf27a188880443b91f91bee3eb4ec4a093b36b89",
+        "editor_fingerprint": "d7d10848"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v2.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (25).csv",
+        "csv_sha256": "fc60b069d25a5b48116df2739f46bab38e3e83dc15922a767aadc1699a3ec15f",
+        "packed_sha256": "a9410e2a4ef64eac761fa07324ec1572d28088f39ebfee6df7f6a8d905b225a2",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "equality-v3",
+      "version": 3,
+      "kind": "equality",
+      "columns": [
+        "CS3_0",
+        "CS3_1",
+        "CS3_2",
+        "CS3_3",
+        "CS3_4",
+        "CS3_5",
+        "CS3_6",
+        "CS3_7",
+        "CS3_8",
+        "CS3_9",
+        "CS3_10",
+        "CS3_11",
+        "CS3_12",
+        "CS3_13",
+        "CS3_14",
+        "CS3_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v3.pine",
+        "sha256": "1d555a471b0e9a3e312533b26ea341c03beb40211c84b4689bc034762e5a9934",
+        "editor_fingerprint": "0705eb0e"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v3.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (24).csv",
+        "csv_sha256": "3f95ee3f996c0b1d71c626b64acaf9ed1b4df52e6756a4aa57d95c5a5752b03d",
+        "packed_sha256": "4fd9e044521f31d08b364e94c753bbfa5227343abe261822eb7ba1d131f64b4b",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "equality-v4",
+      "version": 4,
+      "kind": "equality",
+      "columns": [
+        "CS4_0",
+        "CS4_1",
+        "CS4_2",
+        "CS4_3",
+        "CS4_4",
+        "CS4_5",
+        "CS4_6",
+        "CS4_7",
+        "CS4_8",
+        "CS4_9",
+        "CS4_10",
+        "CS4_11",
+        "CS4_12",
+        "CS4_13",
+        "CS4_14",
+        "CS4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v4.pine",
+        "sha256": "a192f01a67118c0f0f34723a58932f791eddfb3cc145a7316719d99d31ed1f82",
+        "editor_fingerprint": "b9ce4c94"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-equality-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (32).csv",
+        "csv_sha256": "74852427dea993b094b180b19c472ec099fe3ee44ce724f882a4c6f66a9f789d",
+        "packed_sha256": "d21464f4ed8d5dc959390c2d179cdd2383455b4ed1a8ae3aef4aad4bbcbf0dfd",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "composition-v1",
+      "version": 1,
+      "kind": "composition",
+      "columns": [
+        "CX1_0",
+        "CX1_1",
+        "CX1_2",
+        "CX1_3",
+        "CX1_4",
+        "CX1_5",
+        "CX1_6",
+        "CX1_7",
+        "CX1_8",
+        "CX1_9",
+        "CX1_10",
+        "CX1_11",
+        "CX1_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v1.pine",
+        "sha256": "3adb5769e6453f0a9a2174de62a080a4707ae5449605f4890c7a77c1e92bea42",
+        "editor_fingerprint": "a3986726"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v1.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (34).csv",
+        "csv_sha256": "51621890f9b6d7a010abb93280195d16ea549d1ecb46e04479e0a09072f1f792",
+        "packed_sha256": "94aed4a621a2639f40cd28428c3c2e1837aa3211a49d81e30302383da43decbc",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "composition-v2",
+      "version": 2,
+      "kind": "composition",
+      "columns": [
+        "CX2_0",
+        "CX2_1",
+        "CX2_2",
+        "CX2_3",
+        "CX2_4",
+        "CX2_5",
+        "CX2_6",
+        "CX2_7",
+        "CX2_8",
+        "CX2_9",
+        "CX2_10",
+        "CX2_11",
+        "CX2_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v2.pine",
+        "sha256": "7f6e9a00e10625a221ffed1b84cd8c45913df36c4f3085f106df377aedf42c7c",
+        "editor_fingerprint": "64519c27"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v2.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (35).csv",
+        "csv_sha256": "13ed8d3964144f28c86b70cea25f6127bd996a4302319b9c339ca66f8a821ca9",
+        "packed_sha256": "ba89ed0bb7230cdf34460cb9ea760250a06bb133b23140ca0d58b5bafaa90e03",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "composition-v3",
+      "version": 3,
+      "kind": "composition",
+      "columns": [
+        "CX3_0",
+        "CX3_1",
+        "CX3_2",
+        "CX3_3",
+        "CX3_4",
+        "CX3_5",
+        "CX3_6",
+        "CX3_7",
+        "CX3_8",
+        "CX3_9",
+        "CX3_10",
+        "CX3_11",
+        "CX3_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v3.pine",
+        "sha256": "568e6bd078cb5b1bb7c4573a2f2b86c45cc158864c6a92dca5e32b68f882033e",
+        "editor_fingerprint": "827d97f4"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v3.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (33).csv",
+        "csv_sha256": "1379362d8051f86175ea9583166c8717e1b0f1c7dd28bc1c54ccae335488d1a7",
+        "packed_sha256": "83ba75097cb1a6ef07bc9698fe7c43d1743cefeb155097256f6e5be876951fdd",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "composition-v4",
+      "version": 4,
+      "kind": "composition",
+      "columns": [
+        "CX4_0",
+        "CX4_1",
+        "CX4_2",
+        "CX4_3",
+        "CX4_4",
+        "CX4_5",
+        "CX4_6",
+        "CX4_7",
+        "CX4_8",
+        "CX4_9",
+        "CX4_10",
+        "CX4_11",
+        "CX4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.pine",
+        "sha256": "c3a0a3de4f23e16e868c4f42b65246adc076533ff083c237ea0f7f118358ae60",
+        "editor_fingerprint": "f9685e6d"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (36).csv",
+        "csv_sha256": "54072f4827f4ada4dff0b58b7c8968ed86254abe6e39ca09e9de5d54c30833dd",
+        "packed_sha256": "0062bb2c2110e0167ba284c4e3cef6abd9ef8752b8d9b81c3c88d8df18d97e31",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "bindings-v1",
+      "version": 1,
+      "kind": "bindings",
+      "columns": [
+        "CB1_0",
+        "CB1_1",
+        "CB1_2",
+        "CB1_3",
+        "CB1_4",
+        "CB1_5",
+        "CB1_6",
+        "CB1_7",
+        "CB1_8",
+        "CB1_9",
+        "CB1_10",
+        "CB1_11",
+        "CB1_12",
+        "CB1_13",
+        "CB1_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v1.pine",
+        "sha256": "fd78839d16bddc7d81b62739de9decab38819cd3d7d0e7f84e725dad266d0752",
+        "editor_fingerprint": "c2ad5bf5"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v1.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (38).csv",
+        "csv_sha256": "cded1174a3eba8ddcd3d12970091bc2c85f4173f836f28bb358522aab266b084",
+        "packed_sha256": "261cdfb47dc859a0933303bad154c50e12ada925515a645c88b18516a2b5ae59",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "bindings-v2",
+      "version": 2,
+      "kind": "bindings",
+      "columns": [
+        "CB2_0",
+        "CB2_1",
+        "CB2_2",
+        "CB2_3",
+        "CB2_4",
+        "CB2_5",
+        "CB2_6",
+        "CB2_7",
+        "CB2_8",
+        "CB2_9",
+        "CB2_10",
+        "CB2_11",
+        "CB2_12",
+        "CB2_13",
+        "CB2_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v2.pine",
+        "sha256": "b1001a156107db37d2beffc0ffe9242ab1cd6f6247c1cdaa48c6dd245ae93cb5",
+        "editor_fingerprint": "4b1743d8"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v2.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (39).csv",
+        "csv_sha256": "83b61af3fcf31967d436a0ac140f587eb10db583069f73c547a3b70b8d04c56f",
+        "packed_sha256": "1de972436fdaf29217d2600b7094a0f08169f93e4f8bd9277255145da220b7c4",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "bindings-v3",
+      "version": 3,
+      "kind": "bindings",
+      "columns": [
+        "CB3_0",
+        "CB3_1",
+        "CB3_2",
+        "CB3_3",
+        "CB3_4",
+        "CB3_5",
+        "CB3_6",
+        "CB3_7",
+        "CB3_8",
+        "CB3_9",
+        "CB3_10",
+        "CB3_11",
+        "CB3_12",
+        "CB3_13",
+        "CB3_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.pine",
+        "sha256": "25de733af769889e1235ebf4e1e4ca59cc5a3a7b58286bfc497296acf8f54c96",
+        "editor_fingerprint": "5899a2cb"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (37).csv",
+        "csv_sha256": "6c8acc91091721fac68d493bf3210265d4f5a54e0b1ff3a7c5245a6fed02e3e4",
+        "packed_sha256": "b41b1b01e6da4433877e3635ec955811a14e37857f516fbf89c3f74be486f609",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    },
+    {
+      "id": "bindings-v4",
+      "version": 4,
+      "kind": "bindings",
+      "columns": [
+        "CB4_0",
+        "CB4_1",
+        "CB4_2",
+        "CB4_3",
+        "CB4_4",
+        "CB4_5",
+        "CB4_6",
+        "CB4_7",
+        "CB4_8",
+        "CB4_9",
+        "CB4_10",
+        "CB4_11",
+        "CB4_12",
+        "CB4_13",
+        "CB4_volume"
+      ],
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v4.pine",
+        "sha256": "b4ac6ccdc36a3b6daf4eb258ead84b32071807470a9e7d992114120c8a40159b",
+        "editor_fingerprint": "6517077e"
+      },
+      "output": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v4.csv.gz",
+        "downloaded": "TWSE_DLY_2330, 1D (40).csv",
+        "csv_sha256": "365ea763556725d601251626ab764805181c56fe600ae0f09f6ab77e3b7b2ebc",
+        "packed_sha256": "87b74a4738cba2ee3075d3ca844193bb6dcaa93c268bc6645ba0f4038e6bf874",
+        "rows": 300,
+        "first": 1756688400000,
+        "last": 1795654800000
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "type-error",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-type-error.pine",
+        "sha256": "f57a3629dbfdb8a0ed0d17e4a1a434ff1fb3438378c639c252f59b7ca987bece",
+        "editor_fingerprint": "de55a024"
+      },
+      "phase": "compile",
+      "message": "Cannot call `operator ==` with arguments (const string, literal integer); available overloads: ==(string, string) => bool; ==(float, float) => bool; ==(bool, bool) => bool; ==(const string, const string) => const bool; ==(const float, const float) => const bool; ==(const bool, const bool) => const bool; ==(series[color], series[color]) => series[bool]; ==(series[bool], series[bool]) => series[bool]; ==(series[integer], series[integer]) => series[bool]; ==(series, series) => series[bool];"
+    },
+    {
+      "id": "unavailable-currency",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-unavailable-currency.pine",
+        "sha256": "8d408774fde87431992976ceb4a746b3fef9d5b7a518ce9773bc78d91afa9da6",
+        "editor_fingerprint": "c4b23281"
+      },
+      "phase": "compile",
+      "message": "Undeclared identifier `syminfo.currency`"
+    },
+    {
+      "id": "series-branch",
+      "version": 3,
+      "source": {
+        "file": "pine-tv-taiwan-currency-literals-20261126-series-branch.pine",
+        "sha256": "8da987a1e11bc9c03ef7190921595a77fb70e6f850e5fafb0590cbfb2ad45243",
+        "editor_fingerprint": "ca3d803d"
+      },
+      "phase": "compile",
+      "message": "Cannot call `operator ?:` with arguments (series[bool], const string, const string); available overloads: ?:(bool, bool, bool) => bool; ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, color, color) => color; ?:(bool, series, series) => series; ?:(bool, series[integer], series[integer]) => series[integer]; ?:(bool, series[color], series[color]) => series[color]; ?:(bool, string, string) => string; ?:(const bool, const bool, const bool) => const bool; ?:(const bool, const integer, const integer) => const integer; ?:(const bool, const float, const float) => const float; ?:(const bool, const string, const string) => const string; ?:(const bool, const color, const color) => const color; ?:(series[bool], bool, bool) => series[bool]; ?:(series[bool], integer, integer) => series[integer]; ?:(series[bool], float, float) => series; ?:(series[bool], color, color) => series[color]; ?:(series[bool], series[integer], series[integer]) => series[integer]; ?:(series[bool], series[color], series[color]) => series[color]; ?:(series[bool], series[bool], series[bool]) => series[bool]; ?:(series[bool], series, series) => series;"
+    }
+  ],
+  "clock": {
+    "source": {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.pine",
+      "sha256": "fedfedc13bc75892d0664b0161ea2a827e2b043e3c3aecb5a4648caf0c053293",
+      "editor_fingerprint": "b5642230"
+    },
+    "output": {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.csv.gz",
+      "downloaded": "TWSE_DLY_2330, 1D (41).csv",
+      "csv_sha256": "59aada34c810d5bc26c2a4170b00baf79e7c2ced1a9f43ad0e1f4e23b3493a14",
+      "packed_sha256": "bda8b391e785f4054c24776fe5dc59358ad6fbb29dd767c43f2c2fc7905593c2",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    "columns": [
+      "CLOSE_TIME",
+      "CC_CLOCK_VOLUME"
+    ]
+  }
+}

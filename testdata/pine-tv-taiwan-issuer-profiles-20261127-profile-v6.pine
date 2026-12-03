@@ -1,0 +1,15 @@
+//@version=6
+indicator("Taiwan listed and OTC issuer metadata", overlay = true)
+profile() =>
+    syminfo.tickerid + "|" + syminfo.isin + "|" + syminfo.description + "|" + syminfo.sector + "|" + syminfo.industry + "|" + syminfo.currency
+p0 = request.security("TWSE:2330", "1D", profile())
+p1 = request.security("TPEX:6488", "1D", profile())
+p2 = request.security("TWSE:0050", "1D", profile())
+p3 = request.security("TPEX:00791B", "1D", profile())
+p4 = request.security("TWSE:00981A", "1D", profile())
+p5 = request.security("TWSE:2317", "1D", profile())
+p6 = request.security("TWSE:2881", "1D", profile())
+p7 = request.security("TWSE:2412", "1D", profile())
+if time >= timestamp("Asia/Taipei", 2026, 11, 24, 0, 0) and barstate.isconfirmed
+    log.info("TWPROFILE~" + str.format_time(time, "yyyy-MM-dd", "Asia/Taipei") + "~" + p0 + "~" + p1 + "~" + p2 + "~" + p3 + "~" + p4 + "~" + p5 + "~" + p6 + "~" + p7)
+plot(close, "TW profile chart close", display = display.data_window)

@@ -1,0 +1,287 @@
+{
+  "source": "TradingView Supercharts, ChatGPT in-app browser Pine Editor",
+  "chart": {
+    "symbol": "TWSE_DLY:2330",
+    "timezone": "Asia/Taipei",
+    "session": "regular",
+    "currency": "TWD",
+    "mintick": 5,
+    "adjustment": "dividends off"
+  },
+  "fields": [
+    [
+      "EG",
+      "dividends",
+      "TWSE_DLY:0050",
+      "gross"
+    ],
+    [
+      "EN",
+      "dividends",
+      "TWSE_DLY:0050",
+      "net"
+    ],
+    [
+      "ESN",
+      "splits",
+      "TWSE_DLY:0050",
+      "numerator"
+    ],
+    [
+      "ESD",
+      "splits",
+      "TWSE_DLY:0050",
+      "denominator"
+    ],
+    [
+      "TG",
+      "dividends",
+      "TWSE_DLY:2330",
+      "gross"
+    ],
+    [
+      "TN",
+      "dividends",
+      "TWSE_DLY:2330",
+      "net"
+    ],
+    [
+      "FSN",
+      "splits",
+      "TWSE_DLY:00662",
+      "numerator"
+    ],
+    [
+      "FSD",
+      "splits",
+      "TWSE_DLY:00662",
+      "denominator"
+    ],
+    [
+      "MSN",
+      "splits",
+      "TWSE_DLY:0056",
+      "numerator"
+    ],
+    [
+      "MSD",
+      "splits",
+      "TWSE_DLY:0056",
+      "denominator"
+    ]
+  ],
+  "axes": [
+    [
+      "SO",
+      "on",
+      "on"
+    ],
+    [
+      "SC",
+      "on",
+      "off"
+    ],
+    [
+      "DO",
+      "off",
+      "on"
+    ],
+    [
+      "DC",
+      "off",
+      "off"
+    ]
+  ],
+  "sources": {
+    "4": {
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v4.pine",
+      "sha256": "000f3db73904775af13faf491f4c715df55f4aa4d78ef13c57d3d98c7e3037ff"
+    },
+    "5": {
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v5.pine",
+      "sha256": "0bdc53a60779f73d8749cb5be6cea8efefe1692fc4d262a90498cf64cc328899"
+    },
+    "6": {
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6.pine",
+      "sha256": "aebcf8c299b5afd4dd5c37b3d938875b1600a980936bba2667a00bce050f9157"
+    }
+  },
+  "captures": [
+    {
+      "id": "v4-1D",
+      "version": 4,
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v4-1D.csv.gz",
+      "sha256": "02149712e893fd77afd53e9e864c786743c3db2d72f654c27d10b464adb88d26",
+      "rows": 300,
+      "first": 1756342800000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v4-1W",
+      "version": 4,
+      "timeframe": "1W",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v4-1W.csv.gz",
+      "sha256": "913fbf4c46f4013b91b2934e15728358762a716c6eb3d703d0ce4824898a8bc4",
+      "rows": 300,
+      "first": 1611536400000,
+      "last": 1795395600000
+    },
+    {
+      "id": "v4-1M",
+      "version": 4,
+      "timeframe": "1M",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v4-1M.csv.gz",
+      "sha256": "79cc6e4e87b33e91bc81e37c67100ce5f73e6e2ea281799f377c3b1a8bd779bc",
+      "rows": 300,
+      "first": 1007341200000,
+      "last": 1793581200000
+    },
+    {
+      "id": "v4-5",
+      "version": 4,
+      "timeframe": "5",
+      "format": "chart-csv",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v4-5.csv.gz",
+      "sha256": "6c7be8209b831fabb322d390b3bf12bd5c0b5789a43f50912a40b4ffcd3af42d",
+      "rows": 300,
+      "first": 1794882600000,
+      "last": 1795497600000
+    },
+    {
+      "id": "v5-1D",
+      "version": 5,
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v5-1D.csv.gz",
+      "sha256": "ff60e58f245ed9ed4d6f5e179e765de0203b405b5f7dba078f48c84ebe7b528b",
+      "rows": 1291,
+      "first": 1627866000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v5-1W",
+      "version": 5,
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v5-1W.csv.gz",
+      "sha256": "e051616f72749901121e6fee74157247d762a0287e3a61c644d4cf5e8256fd48",
+      "rows": 273,
+      "first": 1627866000000,
+      "last": 1794790800000
+    },
+    {
+      "id": "v5-1M",
+      "version": 5,
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v5-1M.csv.gz",
+      "sha256": "06d913b37aa75b1651dce71f595668cbaedc65fe6d028882ea23fa26aaeb09b1",
+      "rows": 63,
+      "first": 1627866000000,
+      "last": 1790816400000
+    },
+    {
+      "id": "v6-1D",
+      "version": 6,
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-1D.csv.gz",
+      "sha256": "9ea6231532aca37cef0d8235ec025c12090257f7f0822a4cdc075fac7dec9395",
+      "rows": 1291,
+      "first": 1627866000000,
+      "last": 1795482000000
+    },
+    {
+      "id": "v6-1W",
+      "version": 6,
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-1W.csv.gz",
+      "sha256": "5bdc63e98694689074477530ed873d0d22d398e0bc01c4f92a1c7c5910398f76",
+      "rows": 273,
+      "first": 1627866000000,
+      "last": 1794790800000
+    },
+    {
+      "id": "v6-1M",
+      "version": 6,
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-1M.csv.gz",
+      "sha256": "b2a27d09ffd8b55159a88d481fb9033f80561f25c269ae3cbae3bd277c6f9412",
+      "rows": 63,
+      "first": 1627866000000,
+      "last": 1790816400000
+    },
+    {
+      "id": "v6-60",
+      "version": 6,
+      "timeframe": "60",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-60.csv.gz",
+      "sha256": "6958e6faf64166e16711d99667d26eb18bc2b4125e3c43439e056e6bf5124243",
+      "rows": 4800,
+      "first": 1669942800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "v6-5",
+      "version": 6,
+      "timeframe": "5",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-5.csv.gz",
+      "sha256": "221c1529899f7535dcdb8c6bc9c6bd124819c400a4761ceda7f15d4b5cb5e1cd",
+      "rows": 4800,
+      "first": 1783997700000,
+      "last": 1795497600000
+    },
+    {
+      "id": "v6-30",
+      "version": 6,
+      "timeframe": "30",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-30.csv.gz",
+      "sha256": "1fa8b8c1679a2eed77bff0f7c8457794c52cf5bd8540e6f0d4dc877eed0dfba3",
+      "rows": 4800,
+      "first": 1725940800000,
+      "last": 1795496400000
+    },
+    {
+      "id": "v6-15",
+      "version": 6,
+      "timeframe": "15",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-15.csv.gz",
+      "sha256": "5332c2dbbb63158fa37079211307b3685fd086a0cce76864e7c94dce6906d3d9",
+      "rows": 4800,
+      "first": 1760668200000,
+      "last": 1795497300000
+    },
+    {
+      "id": "v6-10",
+      "version": 6,
+      "timeframe": "10",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-10.csv.gz",
+      "sha256": "89eba213effe236b324867705c57015fa38aa9d5701d3a6a5a63d31389f156f7",
+      "rows": 4800,
+      "first": 1772762400000,
+      "last": 1795497600000
+    },
+    {
+      "id": "v6-1",
+      "version": 6,
+      "timeframe": "1",
+      "format": "pine-logs",
+      "file": "pine-tv-taiwan-corporate-calendar-20261124-v6-1.csv.gz",
+      "sha256": "741e9961c1f90dd7ef325d94515270ea754596e102e71ae86c77583a3b9ce0bc",
+      "rows": 4800,
+      "first": 1793248980000,
+      "last": 1795497840000
+    }
+  ]
+}

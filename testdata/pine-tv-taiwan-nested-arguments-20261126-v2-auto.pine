@@ -1,0 +1,23 @@
+//@version=2
+study("Pine Taiwan Nested Args 2 auto", precision=10)
+chooseSymbol() => period == "D" ? "TPEX:6488" : "TWSE_DLY:2330"
+chooseFrame() => period == "D" ? "M" : "D"
+getSymbol() => tickerid
+getFrame() => period
+fromPick() => security(chooseSymbol(), chooseFrame(), close)
+relay(s, t) => security(s, t, close)
+root = security(chooseSymbol(), chooseFrame(), close)
+plot(time, "AT")
+plot(open, "AO")
+plot(high, "AH")
+plot(low, "AL")
+plot(close, "AC")
+plot(security("TPEX:6488", "M", close), "AM")
+plot(root, "AR")
+plot(security("TPEX:6488", "M", security(chooseSymbol(), chooseFrame(), close)), "AI")
+plot(security("TPEX:6488", "M", fromPick()), "AF")
+plot(security("TPEX:6488", "M", relay(chooseSymbol(), chooseFrame())), "AP")
+plot(security("TPEX:6488", "M", root), "AB")
+plot(security("TPEX:6488", "M", root[1]), "AY")
+plot(security("TPEX:6488", "M", security("TWSE_DLY:2330", chooseFrame(), close[1])), "AW")
+plot(security("TPEX:6488", "M", security(getSymbol(), getFrame(), close)), "AX")

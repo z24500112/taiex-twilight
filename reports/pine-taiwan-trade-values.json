@@ -1,0 +1,6631 @@
+{
+  "manifest": "pine-tv-taiwan-trade-values-20261128.json",
+  "manifest_sha256": "b343ef3bc9e93822c4e1a559ca2fd522736882aad9d9195d8e1b90392aebecb3",
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "cases": [
+    {
+      "version": 5,
+      "kind": "gross",
+      "source_sha256": "8e0283d227413fe14367ddaafa428f19ffc266db7ec8665371eaad1f88ac270d",
+      "csv_sha256": "fd82105f16c2f43a46029a033cb9400412c6b01ec16cf07f074cab741f157fbd",
+      "trades_sha256": "f986650b90cdf8afba7b80733c49e429c616bc2f8919005430f6b21f37388963",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        0,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        2150,
+        1795654800000,
+        1,
+        0,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        2300,
+        1793667600000,
+        1,
+        0,
+        -90,
+        -3.91304347826087,
+        35,
+        1.5217391304347827,
+        280,
+        12.173913043478262,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        0,
+        195,
+        9.582309582309582,
+        195,
+        9.582309582309582,
+        65,
+        3.194103194103194,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -90,
+          "commission": 0,
+          "maxDrawdown": 280,
+          "maxRunup": 35
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -40,
+          "commission": 0,
+          "maxDrawdown": 560,
+          "maxRunup": 70
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 210,
+          "commission": 0,
+          "maxDrawdown": 460,
+          "maxRunup": 290
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 280,
+          "commission": 0,
+          "maxDrawdown": 20,
+          "maxRunup": 370
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 195,
+          "commission": 0,
+          "maxDrawdown": 65,
+          "maxRunup": 195
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 30,
+          "commission": 0,
+          "maxDrawdown": 30,
+          "maxRunup": 30
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "kind": "gross",
+      "source_sha256": "44efcda86bf99e58475165e0da50e8b44d3b106331b6ac3514f764b182c6baf2",
+      "csv_sha256": "fd82105f16c2f43a46029a033cb9400412c6b01ec16cf07f074cab741f157fbd",
+      "trades_sha256": "f986650b90cdf8afba7b80733c49e429c616bc2f8919005430f6b21f37388963",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        0,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        2150,
+        1795654800000,
+        1,
+        0,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        30,
+        1.3953488372093024,
+        2300,
+        1793667600000,
+        1,
+        0,
+        -90,
+        -3.91304347826087,
+        35,
+        1.5217391304347827,
+        280,
+        12.173913043478262,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        0,
+        195,
+        9.582309582309582,
+        195,
+        9.582309582309582,
+        65,
+        3.194103194103194,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -90,
+          "commission": 0,
+          "maxDrawdown": 280,
+          "maxRunup": 35
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -40,
+          "commission": 0,
+          "maxDrawdown": 560,
+          "maxRunup": 70
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 210,
+          "commission": 0,
+          "maxDrawdown": 460,
+          "maxRunup": 290
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 280,
+          "commission": 0,
+          "maxDrawdown": 20,
+          "maxRunup": 370
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 195,
+          "commission": 0,
+          "maxDrawdown": 65,
+          "maxRunup": 195
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 30,
+          "commission": 0,
+          "maxDrawdown": 30,
+          "maxRunup": 30
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "kind": "percent",
+      "source_sha256": "3b59319f37eb25452bfdf7cb7561a3a4a2b3ea50b20821dd7b8d50dbc8449633",
+      "csv_sha256": "924863810e0d6a8847bdec28933667c52fa36ac31093434389958ca5e5c8ce27",
+      "trades_sha256": "e9daef0fd3c8337a35162bf9fc7ee8f0313b42bbfeb0c52494e03c1a6557bb22",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 2.220446049250313e-16
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        4.3,
+        21.34,
+        0.9905769855637561,
+        25.7,
+        1.1929629113865292,
+        34.3,
+        1.5921645081929163,
+        2150,
+        1795654800000,
+        1,
+        4.3,
+        21.34,
+        0.9905769855637561,
+        25.7,
+        1.1929629113865292,
+        34.3,
+        1.5921645081929163,
+        2300,
+        1793667600000,
+        1,
+        9.02,
+        -99.02,
+        -4.296624143018311,
+        30.4,
+        1.3191009285776274,
+        284.6,
+        12.349214614249762,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        8.530000000000001,
+        186.47,
+        9.144855252639685,
+        190.93,
+        9.363582417474634,
+        69.07,
+        3.3873285370291355,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -99.02,
+          "commission": 9.02,
+          "maxDrawdown": 284.6,
+          "maxRunup": 30.4
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -58.32,
+          "commission": 18.32,
+          "maxDrawdown": 569.2,
+          "maxRunup": 60.8
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 191.58,
+          "commission": 18.42,
+          "maxDrawdown": 469,
+          "maxRunup": 281
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 261.84,
+          "commission": 18.16,
+          "maxDrawdown": 29.36,
+          "maxRunup": 360.64
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 186.47,
+          "commission": 8.530000000000001,
+          "maxDrawdown": 69.07,
+          "maxRunup": 190.93
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 21.34,
+          "commission": 4.3,
+          "maxDrawdown": 34.3,
+          "maxRunup": 25.7
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "kind": "percent",
+      "source_sha256": "b972c7cf788c6068f1293276616fc77461ba40aae7ad5dd6603bef37f16ad180",
+      "csv_sha256": "924863810e0d6a8847bdec28933667c52fa36ac31093434389958ca5e5c8ce27",
+      "trades_sha256": "e9daef0fd3c8337a35162bf9fc7ee8f0313b42bbfeb0c52494e03c1a6557bb22",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 4.440892098500626e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 2.220446049250313e-16
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        4.3,
+        21.34,
+        0.9905769855637561,
+        25.7,
+        1.1929629113865292,
+        34.3,
+        1.5921645081929163,
+        2150,
+        1795654800000,
+        1,
+        4.3,
+        21.34,
+        0.9905769855637561,
+        25.7,
+        1.1929629113865292,
+        34.3,
+        1.5921645081929163,
+        2300,
+        1793667600000,
+        1,
+        9.02,
+        -99.02,
+        -4.296624143018311,
+        30.4,
+        1.3191009285776274,
+        284.6,
+        12.349214614249762,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        8.530000000000001,
+        186.47,
+        9.144855252639685,
+        190.93,
+        9.363582417474634,
+        69.07,
+        3.3873285370291355,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -99.02,
+          "commission": 9.02,
+          "maxDrawdown": 284.6,
+          "maxRunup": 30.4
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -58.32,
+          "commission": 18.32,
+          "maxDrawdown": 569.2,
+          "maxRunup": 60.8
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 191.58,
+          "commission": 18.42,
+          "maxDrawdown": 469,
+          "maxRunup": 281
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 261.84,
+          "commission": 18.16,
+          "maxDrawdown": 29.36,
+          "maxRunup": 360.64
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 186.47,
+          "commission": 8.530000000000001,
+          "maxDrawdown": 69.07,
+          "maxRunup": 190.93
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 21.34,
+          "commission": 4.3,
+          "maxDrawdown": 34.3,
+          "maxRunup": 25.7
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "kind": "fixed",
+      "source_sha256": "a7c2a463ba9510cf14ec1cd3af372351f7dea4ae4580e8ac09a9bb19e803d002",
+      "csv_sha256": "0e3829f0c3b4a56f020bdb4c0246a1c8f9f6edc17b5740e1c05996961fe027d5",
+      "trades_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2300,
+        1793667600000,
+        1,
+        16.666666667,
+        -106.666666667,
+        -4.6292947558908315,
+        30.83333333,
+        1.3381555153560452,
+        284.1666667,
+        12.332730560591346,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        25,
+        170,
+        8.302808302808302,
+        182.5,
+        8.913308913308914,
+        77.5,
+        3.785103785103785,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -106.666666667,
+          "commission": 16.666666667,
+          "maxDrawdown": 284.1666667,
+          "maxRunup": 30.83333333
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -60.833333333,
+          "commission": 20.833333333,
+          "maxDrawdown": 568.3333333,
+          "maxRunup": 61.66666667
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 185,
+          "commission": 25,
+          "maxDrawdown": 472.5,
+          "maxRunup": 277.5
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 255,
+          "commission": 25,
+          "maxDrawdown": 32.5,
+          "maxRunup": 357.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 170,
+          "commission": 25,
+          "maxDrawdown": 77.5,
+          "maxRunup": 182.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 5,
+          "commission": 12.5,
+          "maxDrawdown": 42.5,
+          "maxRunup": 17.5
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "kind": "fixed",
+      "source_sha256": "80f152bd86f01cf94f456e82fb04a53f81d1398c9293861010bdbf336f6c9c35",
+      "csv_sha256": "0e3829f0c3b4a56f020bdb4c0246a1c8f9f6edc17b5740e1c05996961fe027d5",
+      "trades_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 16500,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2300,
+        1793667600000,
+        1,
+        16.666666667,
+        -106.666666667,
+        -4.6292947558908315,
+        30.83333333,
+        1.3381555153560452,
+        284.1666667,
+        12.332730560591346,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        25,
+        170,
+        8.302808302808302,
+        182.5,
+        8.913308913308914,
+        77.5,
+        3.785103785103785,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -106.666666667,
+          "commission": 16.666666667,
+          "maxDrawdown": 284.1666667,
+          "maxRunup": 30.83333333
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -60.833333333,
+          "commission": 20.833333333,
+          "maxDrawdown": 568.3333333,
+          "maxRunup": 61.66666667
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 185,
+          "commission": 25,
+          "maxDrawdown": 472.5,
+          "maxRunup": 277.5
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 255,
+          "commission": 25,
+          "maxDrawdown": 32.5,
+          "maxRunup": 357.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 170,
+          "commission": 25,
+          "maxDrawdown": 77.5,
+          "maxRunup": 182.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 5,
+          "commission": 12.5,
+          "maxDrawdown": 42.5,
+          "maxRunup": 17.5
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "kind": "precision",
+      "source_sha256": "fc28efb460b0e4b946ca65f793eb96d999e0f6f79eb92ede251639eb3e9bd2a8",
+      "csv_sha256": "bcc607d69f42c18577bed8e3f5991d4233ad2a1d0526641aa907726f97fc9643",
+      "trades_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 18900,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        -568333333300,
+        -284166666700,
+        -61666666670,
+        -30833333330,
+        -8333333333.000001,
+        -16666666667.000002,
+        150833333333,
+        106666666667
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2300,
+        1793667600000,
+        1,
+        16.666666667,
+        -106.666666667,
+        -4.6292947558908315,
+        30.83333333,
+        1.3381555153560452,
+        284.1666667,
+        12.332730560591346,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        25,
+        170,
+        8.302808302808302,
+        182.5,
+        8.913308913308914,
+        77.5,
+        3.785103785103785,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0,
+        -525833333300.00006,
+        0,
+        -44166666670,
+        0,
+        4166666666.9999995,
+        0,
+        155833333333,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -106.666666667,
+          "commission": 16.666666667,
+          "maxDrawdown": 284.1666667,
+          "maxRunup": 30.83333333
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -60.833333333,
+          "commission": 20.833333333,
+          "maxDrawdown": 568.3333333,
+          "maxRunup": 61.66666667
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 185,
+          "commission": 25,
+          "maxDrawdown": 472.5,
+          "maxRunup": 277.5
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 255,
+          "commission": 25,
+          "maxDrawdown": 32.5,
+          "maxRunup": 357.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 170,
+          "commission": 25,
+          "maxDrawdown": 77.5,
+          "maxRunup": 182.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 5,
+          "commission": 12.5,
+          "maxDrawdown": 42.5,
+          "maxRunup": 17.5
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "kind": "precision",
+      "source_sha256": "1cd0f94b9555a5fdece8d230df503321afdc5680b34aa6edeb1f123467ca2f18",
+      "csv_sha256": "bcc607d69f42c18577bed8e3f5991d4233ad2a1d0526641aa907726f97fc9643",
+      "trades_sha256": "494c1b00dfa5b4c053a585350e164c5e733e5c8f0ec60075440a4f8e8b54052d",
+      "matchedInputBars": 300,
+      "status": "model",
+      "checks": {
+        "Chart close time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart shares": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Chart index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Open count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Closed count": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Held capital": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "first open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last open entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 287,
+          "firstValid": 1793667600000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 8.881784197001252e-16
+        },
+        "last open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last open max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "first closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "first closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed entry_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed profit_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_runup_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed max_drawdown_percent": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 1.7763568394002505e-15
+        },
+        "last closed exit_price": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "last closed exit_time": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 285,
+          "firstValid": 1794186000000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "After closed loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Before closed return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed max_drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed max_runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed commission": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "Scaled closed profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 18900,
+        "missing": 3428,
+        "differences": 0
+      },
+      "ledger": {
+        "checks": {
+          "count": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795741200000
+          },
+          "side": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "open": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "qty": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryDate": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryId": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "entryPrice": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitDate": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitId": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "exitPrice": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "pnl": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "commission": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "duration": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxRunup": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          },
+          "maxDrawdown": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1
+          }
+        },
+        "totals": {
+          "compared": 82,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "first": [
+        1756790700000,
+        14504018,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        -568333333300,
+        -284166666700,
+        -61666666670,
+        -30833333330,
+        -8333333333.000001,
+        -16666666667.000002,
+        150833333333,
+        106666666667
+      ],
+      "last": [
+        1795757100000,
+        39065491,
+        299,
+        1,
+        5,
+        1,
+        2150,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2150,
+        1795654800000,
+        1,
+        12.5,
+        5,
+        0.23121387283236997,
+        17.5,
+        0.8092485549132947,
+        42.5,
+        1.9653179190751446,
+        2300,
+        1793667600000,
+        1,
+        16.666666667,
+        -106.666666667,
+        -4.6292947558908315,
+        30.83333333,
+        1.3381555153560452,
+        284.1666667,
+        12.332730560591346,
+        2210,
+        1794186000000,
+        2035,
+        1795136400000,
+        1,
+        25,
+        170,
+        8.302808302808302,
+        182.5,
+        8.913308913308914,
+        77.5,
+        3.785103785103785,
+        2230,
+        1795482000000,
+        0,
+        0,
+        0,
+        0,
+        -525833333300.00006,
+        0,
+        -44166666670,
+        0,
+        4166666666.9999995,
+        0,
+        155833333333,
+        0
+      ],
+      "fills": [
+        {
+          "id": "trade_2",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Close entry(s) order A",
+            "time": 1794186000000,
+            "price": 2210
+          },
+          "open": false,
+          "pnl": -106.666666667,
+          "commission": 16.666666667,
+          "maxDrawdown": 284.1666667,
+          "maxRunup": 30.83333333
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "A",
+            "time": 1793667600000,
+            "price": 2300,
+            "comment": "A"
+          },
+          "exit": {
+            "id": "Bracket",
+            "time": 1794272400000,
+            "price": 2280
+          },
+          "open": false,
+          "pnl": -60.833333333,
+          "commission": 20.833333333,
+          "maxDrawdown": 568.3333333,
+          "maxRunup": 61.66666667
+        },
+        {
+          "id": "trade_3",
+          "side": "long",
+          "qty": 2,
+          "entry": {
+            "id": "B",
+            "time": 1793840400000,
+            "price": 2250,
+            "comment": "B"
+          },
+          "exit": {
+            "id": "StopOut",
+            "time": 1794445200000,
+            "price": 2355
+          },
+          "open": false,
+          "pnl": 185,
+          "commission": 25,
+          "maxDrawdown": 472.5,
+          "maxRunup": 277.5
+        },
+        {
+          "id": "trade_4",
+          "side": "short",
+          "qty": 2,
+          "entry": {
+            "id": "S",
+            "time": 1794790800000,
+            "price": 2340,
+            "comment": "S"
+          },
+          "exit": {
+            "id": "Close position order",
+            "time": 1794963600000,
+            "price": 2200
+          },
+          "open": false,
+          "pnl": 255,
+          "commission": 25,
+          "maxDrawdown": 32.5,
+          "maxRunup": 357.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "C",
+            "time": 1795136400000,
+            "price": 2035,
+            "comment": "C"
+          },
+          "exit": {
+            "id": "Close entry(s) order C",
+            "time": 1795482000000,
+            "price": 2230
+          },
+          "open": false,
+          "pnl": 170,
+          "commission": 25,
+          "maxDrawdown": 77.5,
+          "maxRunup": 182.5
+        },
+        {
+          "id": "trade_5",
+          "side": "long",
+          "qty": 1,
+          "entry": {
+            "id": "Open",
+            "time": 1795654800000,
+            "price": 2150,
+            "comment": "Open"
+          },
+          "open": true,
+          "pnl": 5,
+          "commission": 12.5,
+          "maxDrawdown": 42.5,
+          "maxRunup": 17.5
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "field": "strategy.closedtrades.exit_price",
+      "source_sha256": "7794682614fd465da42685424bf5054c71a01358367a6122e967c88f3edebc17",
+      "expected": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "actual": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 1,
+      "field": "strategy.opentrades.entry_price",
+      "source_sha256": "bc9aebb2f7c6cb3989942218a1dc1334b7322847dd436942825e024d308d6b27",
+      "expected": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "actual": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 1,
+      "field": "strategy.opentrades.entry_time",
+      "source_sha256": "fd13624489287f02c91c7a83af29a8128dcdda4da0f1de196c811e1d62da1835",
+      "expected": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "actual": "第 1 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 2,
+      "field": "strategy.closedtrades.exit_price",
+      "source_sha256": "9e537b8f9dda8ecc5456827af7d3628293889f201410430f41acd5112cbf390c",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 2,
+      "field": "strategy.opentrades.entry_price",
+      "source_sha256": "c77ed81b7f139bbe301ae71f13ea8016e4e1a0db338bbf0aa9c6b6786c2272e7",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 2,
+      "field": "strategy.opentrades.entry_time",
+      "source_sha256": "0e314b50201f5144f7114d4d3e20e3e0e21c563c22c35cb2949ceb6057522b90",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 3,
+      "field": "strategy.closedtrades.exit_price",
+      "source_sha256": "0dd34653b0604d2cada8e0b112f85994dbf0029a5eff22703708deb1e86a1c2a",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 3,
+      "field": "strategy.opentrades.entry_price",
+      "source_sha256": "6ab61bcca26d7bd9c6064a0d04c68981f2e89b73ba60171bc2782ed2ccaa9011",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 3,
+      "field": "strategy.opentrades.entry_time",
+      "source_sha256": "107f43a41d474167b81cd8681641cf9afca67ff37c90d4c0d79781ffb285dcee",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 4,
+      "field": "strategy.closedtrades.exit_price",
+      "source_sha256": "b3ed32dcd1d0830f8500e5828595f8b36fde756c536ef6d1f61245962cf797b1",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.closedtrades.exit_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 4,
+      "field": "strategy.opentrades.entry_price",
+      "source_sha256": "532a3f31bd7a2e8f8d9192b0b352a579f1682a7e73e22b237c5dbe8259b7926f",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_price'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 4,
+      "field": "strategy.opentrades.entry_time",
+      "source_sha256": "cd7fdf1c9ba6655adf1892224a6296af7beb595dd71c29e7c71de5b1242caac5",
+      "expected": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "actual": "第 3 行，第 1 欄：Could not find function or function reference 'strategy.opentrades.entry_time'.",
+      "status": "diagnostic",
+      "prepared": false,
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

@@ -1,0 +1,3 @@
+//@version=6
+indicator("TW Window 6 percentile_linear_interpolation length")
+plot(ta.percentile_linear_interpolation(close, 0, 50), "Result")

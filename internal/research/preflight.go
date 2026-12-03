@@ -1,0 +1,184 @@
+package research
+
+import (
+	"context"
+	"fmt"
+	"time"
+	"twstock/internal/store"
+)
+
+type Missing struct {
+	Symbol       string `json:"symbol"`
+	Dataset      string `json:"dataset"`
+	Start        string `json:"start"`
+	End          string `json:"end"`
+	Count        int    `json:"count"`
+	Reason       string `json:"reason"`
+	Downloadable bool   `json:"downloadable"`
+}
+type Preflight struct {
+	Ready             bool      `json:"ready"`
+	Symbols           int       `json:"symbols"`
+	PriceRows         int       `json:"price_rows"`
+	MinuteDays        int       `json:"minute_days"`
+	EstimatedRequests int       `json:"estimated_requests"`
+	Missing           []Missing `json:"missing"`
+	Warnings          []string  `json:"warnings"`
+	Engine            string    `json:"engine_version"`
+}
+
+var FieldDataset = map[string]string{
+	"per": "TaiwanStockPER", "pbr": "TaiwanStockPER", "dividend_yield": "TaiwanStockPER", "market_value": "TaiwanStockMarketValue",
+	"margin_balance": "TaiwanStockMarginPurchaseShortSale", "margin_change": "TaiwanStockMarginPurchaseShortSale", "short_balance": "TaiwanStockMarginPurchaseShortSale", "short_change": "TaiwanStockMarginPurchaseShortSale",
+	"foreign_holding": "TaiwanStockShareholding", "large_holder": "TaiwanStockHoldingSharesPer", "lending": "TaiwanStockSecuritiesLending", "bank_net": "TaiwanStockGovernmentBankBuySell",
+	"revenue": "TaiwanStockMonthRevenue", "revenue_mom": "TaiwanStockMonthRevenue", "revenue_yoy": "TaiwanStockMonthRevenue", "eps": "TaiwanStockFinancialStatements", "gross_margin": "TaiwanStockFinancialStatements", "operating_margin": "TaiwanStockFinancialStatements", "net_margin": "TaiwanStockFinancialStatements", "roe": "TaiwanStockFinancialStatements", "roa": "TaiwanStockFinancialStatements", "debt_ratio": "TaiwanStockBalanceSheet", "operating_cashflow": "TaiwanStockCashFlowsStatement",
+	"disposition": "TaiwanStockDispositionSecuritiesPeriod", "ex_dividend": "TaiwanStockDividend", "daytrade_eligible": "TaiwanStockDayTrading",
+}
+
+func CheckRange(start, end string) error {
+	if !validDate(start) || !validDate(end) || start > end {
+		return fmt.Errorf("回測日期區間不正確")
+	}
+	a, _ := time.Parse("2006-01-02", start)
+	b, _ := time.Parse("2006-01-02", end)
+	if b.Sub(a).Hours()/24 > 3653 {
+		return fmt.Errorf("單次回測最多10年")
+	}
+	if end >= store.TaipeiNow().Format("2006-01-02") && store.TaipeiNow().Hour() < 22 {
+		return fmt.Errorf("請選已完成正式資料更新的日期")
+	}
+	if end > store.TaipeiNow().Format("2006-01-02") {
+		return fmt.Errorf("不得回測未來日期")
+	}
+	return nil
+}
+func Inspect(ctx context.Context, s *store.Store, d Definition, start, end string) (Preflight, error) {
+	return InspectVersion(ctx, s, d, start, end, EngineVersion)
+}
+func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, end, version string) (Preflight, error) {
+	out := Preflight{Ready: true, Missing: []Missing{}, Warnings: []string{"歷史內容依保存修訂重建；公告時間證據與內容版本分開記錄", "日線／分鐘模擬成交不保證實際委託排隊成交"}, Engine: version}
+	if e := d.Validate(); e != nil {
+		return out, e
+	}
+	if e := CheckRange(start, end); e != nil {
+		return out, e
+	}
+	inst, e := Universe(ctx, s, d, start, end)
+	if e != nil {
+		return out, e
+	}
+	out.Symbols = len(inst)
+	if len(inst) == 0 {
+		out.Ready = false
+		out.Missing = append(out.Missing, Missing{Reason: "範圍內沒有正式行情，請先於資料中心補抓"})
+		return out, nil
+	}
+	symbols := []string{}
+	for _, in := range inst {
+		symbols = append(symbols, in.Symbol)
+		if in.Kind == "etf" {
+			var known bool
+			if err := s.DB.QueryRow(ctx, `SELECT NOT EXISTS(SELECT 1 FROM prices p WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date AND NOT EXISTS(SELECT 1 FROM research_tax_classifications t WHERE t.symbol=p.symbol AND p.date BETWEEN t.from_date AND t.to_date))`, in.Symbol, start, end).Scan(&known); err != nil {
+				return out, err
+			}
+			if !known || start < "2017-01-01" || end > "2026-12-31" {
+				out.Missing = append(out.Missing, Missing{Symbol: in.Symbol, Reason: "ETF 缺已驗證生效期間的稅別／費率證據；不能猜測債券ETF免稅資格"})
+			}
+		}
+	}
+	for _, symbol := range d.Symbols {
+		found := false
+		for _, in := range inst {
+			if in.Symbol == symbol {
+				found = true
+				break
+			}
+		}
+		if !found {
+			out.Missing = append(out.Missing, Missing{Symbol: symbol, Reason: "指定股票在此期間缺正式行情或不符合市場／標的資格，不能自動略過"})
+		}
+	}
+	// Corporate actions must have been queried for the whole requested interval,
+	// including successful empty responses, before a price-only run is accepted.
+	for _, ds := range []string{"TaiwanStockDividend", "TaiwanStockSplitPrice", "TaiwanStockCapitalReductionReferencePrice"} {
+		global := ds != "TaiwanStockDividend"
+		rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM instruments i JOIN prices p ON p.symbol=i.symbol WHERE i.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND NOT EXISTS(SELECT 1 FROM coverage c WHERE (c.symbol=i.symbol OR ($5 AND c.symbol='')) AND c.dataset=$4 AND c.start_date<=p.date AND c.end_date>=p.date AND c.status IN ('fetched','no_data')) GROUP BY i.symbol`, symbols, start, end, ds, global)
+		if err != nil {
+			return out, err
+		}
+		for _, row := range rows {
+			out.Missing = append(out.Missing, Missing{text(row["symbol"]), ds, text(row["start"]), text(row["end"]), int(number(row["count"])), "尚未完成企業事件區間查詢，不能假設沒有股利或換股事件", true})
+			out.EstimatedRequests++
+		}
+	}
+	needed := NeededFields(d)
+	datasets := map[string]bool{"TaiwanStockPriceLimit": true}
+	for f := range needed {
+		if ds := FieldDataset[f]; ds != "" {
+			datasets[ds] = true
+		}
+		field, _ := FieldByID(f)
+		if field.Frequency == "published" {
+			var count int
+			e = s.DB.QueryRow(ctx, `SELECT count(*) FROM research_publications WHERE dataset=$1 AND symbol=ANY($2) AND available_at<=$3::date+interval '1 day'`, FieldDataset[f], symbols, end).Scan(&count)
+			if e != nil {
+				return out, e
+			}
+			if count == 0 {
+				out.Missing = append(out.Missing, Missing{Dataset: FieldDataset[f], Reason: field.Name + "缺可驗證公告證據，無法正式回測"})
+			}
+		}
+		if f == "industry" {
+			out.Missing = append(out.Missing, Missing{Reason: "產業條件缺歷史有效期間證據，不使用目前分類回填"})
+		}
+	}
+	if d.Type == "intraday" {
+		datasets["TaiwanStockDayTrading"] = true
+	}
+	e = s.DB.QueryRow(ctx, `SELECT count(*) FROM prices WHERE symbol=ANY($1) AND date BETWEEN $2::date AND $3::date`, symbols, start, end).Scan(&out.PriceRows)
+	if e != nil {
+		return out, e
+	}
+	for dataset := range datasets {
+		fieldPublished := false
+		for _, f := range Fields {
+			if FieldDataset[f.ID] == dataset && f.Frequency == "published" {
+				fieldPublished = true
+			}
+		}
+		if fieldPublished {
+			continue
+		}
+		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset=$4 AND r.date=p.date) GROUP BY p.symbol`, symbols, start, end, dataset)
+		if e != nil {
+			return out, e
+		}
+		for _, r := range rows {
+			n := int(number(r["count"]))
+			out.EstimatedRequests += n
+			out.Missing = append(out.Missing, Missing{text(r["symbol"]), dataset, text(r["start"]), text(r["end"]), n, "必要資料尚未下載或來源無資料", true})
+		}
+	}
+	if d.Type == "intraday" {
+		rows, e := s.JSON(ctx, `WITH candidates AS(SELECT p.symbol,p.date,row_number() OVER(PARTITION BY p.date ORDER BY prev.amount DESC NULLS LAST,p.symbol)rn FROM prices p LEFT JOIN LATERAL(SELECT amount FROM prices WHERE symbol=p.symbol AND date<p.date ORDER BY date DESC LIMIT 1)prev ON true WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0)
+ SELECT jsonb_build_object('symbol',c.symbol,'start',min(c.date),'end',max(c.date),'count',count(*)) FROM candidates c WHERE rn<=$4 AND NOT EXISTS(SELECT 1 FROM official_minute_days m WHERE m.symbol=c.symbol AND m.date=c.date AND row_count>0) GROUP BY c.symbol`, symbols, start, end, d.PoolSize)
+		if e != nil {
+			return out, e
+		}
+		for _, r := range rows {
+			n := int(number(r["count"]))
+			out.EstimatedRequests += n
+			out.Missing = append(out.Missing, Missing{text(r["symbol"]), "TaiwanStockKBar", text(r["start"]), text(r["end"]), n, "股票池缺官方分鐘資料", true})
+		}
+		s.DB.QueryRow(ctx, `SELECT count(*) FROM official_minute_days WHERE symbol=ANY($1) AND date BETWEEN $2::date AND $3::date AND row_count>0`, symbols, start, end).Scan(&out.MinuteDays)
+	}
+	if version != LegacyEngineVersion {
+		missing, err := inspectChipFields(ctx, s, d, inst, start, end)
+		if err != nil {
+			return out, err
+		}
+		out.Missing = append(out.Missing, missing...)
+	}
+	out.Ready = len(out.Missing) == 0
+	return out, nil
+}

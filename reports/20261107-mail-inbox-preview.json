@@ -1,0 +1,20 @@
+{
+  "issue": "iPhone 郵件收件匣摘要出現 Logo 替代文字 [金色 K 線]",
+  "root_cause": "Logo 位於 HTML 內文開頭，alt 為金色 K 線，先前沒有獨立收件匣摘要",
+  "template_version": "brand-2026-11-v3",
+  "changes": [
+    "裝飾 Logo 改為空白替代文字，保留旁邊的暮盤品牌文字與 CID 圖片",
+    "HTML 在品牌頁首之前放置隱藏用途摘要及補白",
+    "純文字版以同一用途摘要開頭，摘要不含驗證碼",
+    "註冊驗證、信箱變更、一般通知與模板預覽共用修正",
+    "保留先前確認正常的 iPhone 深藍金色配色"
+  ],
+  "verification": {
+    "go_test_internal_mailer": "passed, including MIME and local TLS SMTP tests",
+    "build": "passed",
+    "deployment": "API updated; background workers unchanged",
+    "preview_sent": "email_change template submitted once to the previously confirmed test recipient; SMTP accepted",
+    "iphone_inbox_rendering": "awaiting recipient observation; existing emails cannot be updated"
+  },
+  "reference": "https://www.litmus.com/blog/the-ultimate-guide-to-preview-text-support"
+}

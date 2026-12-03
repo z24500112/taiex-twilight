@@ -1,0 +1,12 @@
+//@version=1
+study(
+    "Pine Taiwan parenthesis 1",
+        overlay = false
+)
+delta = (
+    close - open
+)
+plot(
+delta,
+    title = "Delta"
+)

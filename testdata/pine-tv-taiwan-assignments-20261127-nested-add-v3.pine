@@ -1,0 +1,6 @@
+//@version=3
+study("TW nested assignment")
+x = close
+if close > open
+    x += high
+plot(x)

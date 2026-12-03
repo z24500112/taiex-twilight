@@ -1,0 +1,13 @@
+//@version=5
+indicator("TW True Range 5", overlay=false)
+r = ta.tr
+t = ta.tr(true)
+f = ta.tr(false)
+plot(r, "TR5_value")
+plot(r[1], "TR5_prior")
+plot(t, "TR5_allow")
+plot(f, "TR5_strict")
+plot(t[1], "TR5_allow_prior")
+plot(f[1], "TR5_strict_prior")
+plot(close[1], "TR5_previous_close")
+plot(volume, "TR5_volume")

@@ -1,0 +1,20 @@
+//@version=6
+indicator("Pine Taiwan Aggressor Hour 6", dynamic_requests=true)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+active = time >= timestamp("Asia/Taipei", 2026, 11, 13, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 20, 0, 0)
+regular = ticker.new("TWSE", "2330", session.regular, adjustment.none)
+int count = 0
+if active
+    [times, sides] = request.security_lower_tf(regular, "60", [time, aggressor_side])
+    count := sides.size()
+    int missing = 0
+    for flag in sides
+        if na(flag)
+            missing += 1
+    string sequence = ""
+    for stamp in times
+        sequence += "/" + n(stamp)
+    log.info("SLQ~" + quote(time, time_close, open, high, low, close, volume))
+    log.info("SLM~" + n(time) + "~|" + n(count) + "/" + n(missing) + sequence + "|")
+plot(count, "Hour count")

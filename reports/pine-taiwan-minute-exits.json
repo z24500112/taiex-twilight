@@ -1,0 +1,3744 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-minute-exits-20261125.json",
+  "inputs": {
+    "native": "8ba6faecf1d0677e6234b00ab35bef7aa878a017730d4d14a105b88ba0209eb1",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847"
+  },
+  "symbol": "TWSE_DLY:2330",
+  "summary": {
+    "compared": 4311,
+    "differences": 0,
+    "candleCounts": {
+      "1": 23,
+      "5": 29,
+      "10": 21,
+      "15": 21,
+      "30": 19,
+      "60": 16
+    },
+    "executed": 23,
+    "passed": 23,
+    "closed": 77,
+    "diagnostics": 1
+  },
+  "cases": [
+    {
+      "id": "v6-1m-1-fill",
+      "version": 6,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "6e18b462e72b0538546d8fdcfb33e7ed2070336b5504cf04026e15dd42d6104c",
+      "csv_sha256": "42dfbdd57f074a3d6adff9d88e38546a4c0f50e330c23bd9ace12aeae402fb2a",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 186,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v1-1m-0-bar",
+      "version": 1,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "ccdda6d1ec06a9dd88303144bbd9a4f753db6025f40260903b54700ec006bec1",
+      "csv_sha256": "96bb168334a8b9594ee9417e02e7157a328d37c5fb1a94b261c5a485ce22881a",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 199,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v2-1m-0-bar",
+      "version": 2,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "a021141d9975ab1af88db46381dc98c4d7899ddddc2631c1ab0493d9fa063a15",
+      "csv_sha256": "96bb168334a8b9594ee9417e02e7157a328d37c5fb1a94b261c5a485ce22881a",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 199,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v3-1m-0-bar",
+      "version": 3,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "b0be22ff8d2197022494063e8bae4fda9b8dd5c7d033971c2344d7fa6c4513ca",
+      "csv_sha256": "a97b7c1527ced0cfedfc99b46467a190ce2fe1c51bf646da58add31e99299b2d",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 199,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v4-1m-0-bar",
+      "version": 4,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "302e5579b66b78cc280cff83a3c97dfd1d9e0a666e7c3ac1adc2967c3e0f6657",
+      "csv_sha256": "a97b7c1527ced0cfedfc99b46467a190ce2fe1c51bf646da58add31e99299b2d",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 199,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v5-1m-0-bar",
+      "version": 5,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "f19fe4d25100b2824b316ab2dbd431bdf2e429db48113472f1d910e614391b0f",
+      "csv_sha256": "d384b61c21794e81f21cacf1f89bfc11eeb9aadf00dc4507abe02570b0db8f0e",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 222,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v6-1m-0-bar",
+      "version": 6,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "c3d6f1646100f26df83def648481f8bca65ff98d32fb9950c78a31366864cc1b",
+      "csv_sha256": "d384b61c21794e81f21cacf1f89bfc11eeb9aadf00dc4507abe02570b0db8f0e",
+      "trades_sha256": "fc5e900f5b34c43c4ef673f4f6232a708c02c55de502a31e8ef5ef8ffb4e94a0",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 222,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 21,
+          "firstValid": 1795407600000,
+          "lastValid": 1795408260000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v1-1m-1-fill",
+      "version": 1,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "6b20f31b04dd4b1cf92452ae282a323de9b1c7f9b35685ecebfcfff78f1aff61",
+      "csv_sha256": "9a3a6fd9e55292e16508e6091a2b54fb1ff480c04f265ffb8e57580b1085a0c1",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v2-1m-1-fill",
+      "version": 2,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "989f5284f6df6d8af5f56ca2335e6e83203ea5fc33dcc5747380ebcd6c8e9cd7",
+      "csv_sha256": "2746bf198219cee9860dd0c4c6ec7731697497e2bc0bb73dd66fc1e22d711ebb",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v3-1m-1-fill",
+      "version": 3,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "a9d979f744087568183a996dab900b8db2556268e0c4bd5f2a85555e90194eae",
+      "csv_sha256": "9a3a6fd9e55292e16508e6091a2b54fb1ff480c04f265ffb8e57580b1085a0c1",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v4-1m-1-fill",
+      "version": 4,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "e15c591ac8555becc31633fca78067e6963709e59b02a4be0a4425a035323409",
+      "csv_sha256": "fc5fcb02d5215eb2c4b13f2a05cf639b7bc822c5a7c3703a60386323e48e17a8",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v5-1m-1-fill",
+      "version": 5,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "ae2c5d7b54bc7c876edd6980d00eddbb4a8fc89d7214cb237f01973e9776c21c",
+      "csv_sha256": "29da7fb6255142f15a9523a1226010b8fe8c7de39cecd464313ae08b445b2ecf",
+      "trades_sha256": "c901a92bd2a4c5d26fac9e3be5e679be2837f0ed01301296d50d56f0569b0bf3",
+      "chartBars": 23,
+      "exportRows": 344,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 186,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v6-5m-close",
+      "version": 6,
+      "close": true,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "d825123e26f625e45f4dee8e6c310b05baac2170960b6e7a035a3a26680b26e7",
+      "csv_sha256": "2772999bfb56492db72afa1a7714921dbaa8acc5f3281d1798a9e45556901b35",
+      "trades_sha256": "1cfe33f9830f88a00d97162c6d86070822b2a5808ad5540aac7adad534312ac1",
+      "chartBars": 29,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 264,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 16,
+          "firstValid": 1794883500000,
+          "lastValid": 1794891000000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 29,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794883200000,
+          "lastValid": 1794891600000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794891600000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "5"
+    },
+    {
+      "id": "v6-10m-close",
+      "version": 6,
+      "close": true,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "ec060ae76072acafa97585139ce004ecce9f07823848cc81476036804c6d058a",
+      "csv_sha256": "26f8640c66f5860ba078756d9228e36d731d75047553c925384e247b728c6ee0",
+      "trades_sha256": "324cdc1da8693f6706bb7eed716f98b62ed438821f9599e7a36a04ec39a7f8c3",
+      "chartBars": 21,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 208,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 19,
+          "firstValid": 1794546600000,
+          "lastValid": 1794547200000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794546000000,
+          "lastValid": 1794801000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794801000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "10"
+    },
+    {
+      "id": "v6-15m-close",
+      "version": 6,
+      "close": true,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "d2b3f8acb1e62403163eec909f679ebb0536608f54739839f5e678576bc2b706",
+      "csv_sha256": "7761bd9c876074cbd7e2640b00b15adb0addf2843a68a9f107f8a3014addac33",
+      "trades_sha256": "23a1900c767b7c1e86732edff8ad36b321c3ac457792d360d80eeb7779bf4ab5",
+      "chartBars": 21,
+      "exportRows": 454,
+      "tradeRows": 8,
+      "status": "model",
+      "prepared": true,
+      "compared": 196,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 0,
+      "observedTrades": 4,
+      "checks": {
+        "TWMI Position": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 18,
+          "firstValid": 1794447900000,
+          "lastValid": 1794454200000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 21,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794447000000,
+          "lastValid": 1794535200000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794535200000
+        },
+        "trades.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "15"
+    },
+    {
+      "id": "v6-30m-close",
+      "version": 6,
+      "close": true,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "3c3d032803ef25ca19e909223dbd77253172bc888eae5f85f29a2b2a94118305",
+      "csv_sha256": "ddd976a14ad15d7b89b6cd90ad2aa114c3188386a7378c0b6da5f7462d900525",
+      "trades_sha256": "1b813d3ec97a6d83415d6f5f292a1376789462cc5101ef849526197c47b7c862",
+      "chartBars": 19,
+      "exportRows": 456,
+      "tradeRows": 8,
+      "status": "model",
+      "prepared": true,
+      "compared": 182,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 0,
+      "observedTrades": 4,
+      "checks": {
+        "TWMI Position": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 17,
+          "firstValid": 1794450600000,
+          "lastValid": 1794452400000,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 19,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794448800000,
+          "lastValid": 1794794400000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794794400000
+        },
+        "trades.side": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "30"
+    },
+    {
+      "id": "v6-60m-close",
+      "version": 6,
+      "close": true,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "97c0b4806235e5d86e96099fa691c8afb7e56510e105f7509f3c8be7fed0865f",
+      "csv_sha256": "b84caab432f1def5b2030b441c5f02af9c3486b19ed2da403a793d5f74a235a2",
+      "trades_sha256": "bccce66254c41498cb40cd4c1b1a680f518e58212c2f75b3e13c7a0581245486",
+      "chartBars": 16,
+      "exportRows": 456,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 173,
+      "differences": 0,
+      "expectedClosed": 5,
+      "expectedOpen": 0,
+      "observedTrades": 5,
+      "checks": {
+        "TWMI Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 16,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794452400000,
+          "lastValid": 1794884400000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794884400000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "60"
+    },
+    {
+      "id": "v1-1m-tie",
+      "version": 1,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "0daead25040fc1833577674104e2229a602539584e23e780183bc4f0ae64e29f",
+      "csv_sha256": "8805217d826bd2d77fffc900a1270f204a3275062da4087af1ae693a08679da6",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 351,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v2-1m-tie",
+      "version": 2,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "27b80921ae92004653c5c1c487038fc4a38b13d443718d340fddc3c7c2816a9a",
+      "csv_sha256": "643be1b7b3a7c7b8d2bad1bcc2c25b0dc06f94213dd04102f594213527e07f15",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 351,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v3-1m-tie",
+      "version": 3,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "db270569f66497733a466fa037c9afdf30edccca6ab96d8094a4c60dd2108e1c",
+      "csv_sha256": "d3f0126f6b92aa1d8bb88377a122dc99dd41458b5e1d10f7b425ff7fca51508b",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 351,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v4-1m-tie",
+      "version": 4,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "7c8ffa0e84ebef8f81966e42dd6297fb8db2da83108d14601dc9da312c71cbcc",
+      "csv_sha256": "3acd5a903a2a05068fe5b3664a42d507779f709f75d230953cbd1c1d28da55ce",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 352,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 163,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v5-1m-tie",
+      "version": 5,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "bc223c2f97bc7def1deec5c96d2ba70f97a576753c24b26c12fa5f52c2dd8ea3",
+      "csv_sha256": "f59d58c4e7ede0ee9b2be1edadfdb6baf00e2dde052b0b6ca4a7b139f20ec109",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 352,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 186,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    },
+    {
+      "id": "v6-1m-tie",
+      "version": 6,
+      "verify": 0,
+      "recalculate": false,
+      "source_sha256": "c9299a2a9043fa169232a0db38b3547a8970946937c869fd79be6fea7eaf599f",
+      "csv_sha256": "4d29f1d348e3076a3a1d5582ce70c3f350f73dc75b9fa25d465f9b3632a5e502",
+      "trades_sha256": "a3202bf81b3782f52ec4c37b6c80f2cb80bcd4613e3ee48e2c35f8f5bff844c3",
+      "chartBars": 23,
+      "exportRows": 352,
+      "tradeRows": 4,
+      "status": "model",
+      "prepared": true,
+      "compared": 186,
+      "differences": 0,
+      "expectedClosed": 2,
+      "expectedOpen": 0,
+      "observedTrades": 2,
+      "checks": {
+        "TWMI Position": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Average": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "TWMI Open": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Closed": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Net": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Equity": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "TWMI Close Time": {
+          "compared": 23,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795407480000,
+          "lastValid": 1795408800000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795408800000
+        },
+        "trades.side": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 2,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      },
+      "timeframe": "1"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v3-1m-time-close-diagnostic",
+      "expected": {
+        "id": "v3-1m-time-close-diagnostic",
+        "title": "Pine TW Minute 1 V3 L1 Fill",
+        "version": 3,
+        "verify": 1,
+        "recalculate": true,
+        "first": 1795407480000,
+        "last": 1795408800000,
+        "timeframe": "1",
+        "message": "Undeclared identifier `time_close`",
+        "position": "27:1"
+      },
+      "source_sha256": "73ca452baa1ac0a1ce096a832ec5f5f04bfb0358c731564d5810d7f760fdae5f",
+      "site": {
+        "status": "diagnostic",
+        "prepared": false,
+        "message": "第 27 行，第 15 欄：Pine Script v3 Error at @L27:C14: 'time_close' is not available in Pine Script v3. It was added in a later version."
+      },
+      "matched": true
+    }
+  ],
+  "held": [
+    {
+      "id": "v6-5m-close-prior-series",
+      "time": 1794882900000,
+      "differences": [
+        {
+          "field": "open",
+          "tradingView": 2200,
+          "site": 2195
+        },
+        {
+          "field": "volume",
+          "tradingView": 1063000,
+          "site": 1062000
+        }
+      ],
+      "reason": "第一個訊號讀取前一棒的策略狀態，前一棒未在相同行情區間內。"
+    },
+    {
+      "id": "v6-10m-close-prior-series",
+      "time": 1794545400000,
+      "differences": [
+        {
+          "field": "volume",
+          "tradingView": 805000,
+          "site": 804000
+        }
+      ],
+      "reason": "第一個訊號讀取前一棒的策略狀態，前一棒未在相同行情區間內。"
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "2bd4e55a0326fcc44f9bb5bbdcb655913999e31d8201d3167dd58e15bccc9a80",
+    "summary": {
+      "compared": 4311,
+      "differences": 235,
+      "candleCounts": {
+        "1": 23,
+        "5": 29,
+        "10": 21,
+        "15": 21,
+        "30": 19,
+        "60": 16
+      },
+      "executed": 23,
+      "passed": 12,
+      "closed": 77,
+      "diagnostics": 1
+    },
+    "cases": [
+      {
+        "id": "v6-1m-1-fill",
+        "status": "model",
+        "compared": 186,
+        "differences": 0
+      },
+      {
+        "id": "v1-1m-0-bar",
+        "status": "model",
+        "compared": 199,
+        "differences": 39
+      },
+      {
+        "id": "v2-1m-0-bar",
+        "status": "model",
+        "compared": 199,
+        "differences": 39
+      },
+      {
+        "id": "v3-1m-0-bar",
+        "status": "model",
+        "compared": 199,
+        "differences": 39
+      },
+      {
+        "id": "v4-1m-0-bar",
+        "status": "model",
+        "compared": 199,
+        "differences": 39
+      },
+      {
+        "id": "v5-1m-0-bar",
+        "status": "model",
+        "compared": 222,
+        "differences": 0
+      },
+      {
+        "id": "v6-1m-0-bar",
+        "status": "model",
+        "compared": 222,
+        "differences": 0
+      },
+      {
+        "id": "v1-1m-1-fill",
+        "status": "model",
+        "compared": 163,
+        "differences": 0
+      },
+      {
+        "id": "v2-1m-1-fill",
+        "status": "model",
+        "compared": 163,
+        "differences": 0
+      },
+      {
+        "id": "v3-1m-1-fill",
+        "status": "model",
+        "compared": 163,
+        "differences": 0
+      },
+      {
+        "id": "v4-1m-1-fill",
+        "status": "model",
+        "compared": 163,
+        "differences": 0
+      },
+      {
+        "id": "v5-1m-1-fill",
+        "status": "model",
+        "compared": 186,
+        "differences": 0
+      },
+      {
+        "id": "v6-5m-close",
+        "status": "model",
+        "compared": 264,
+        "differences": 0
+      },
+      {
+        "id": "v6-10m-close",
+        "status": "model",
+        "compared": 208,
+        "differences": 31
+      },
+      {
+        "id": "v6-15m-close",
+        "status": "model",
+        "compared": 196,
+        "differences": 0
+      },
+      {
+        "id": "v6-30m-close",
+        "status": "model",
+        "compared": 182,
+        "differences": 0
+      },
+      {
+        "id": "v6-60m-close",
+        "status": "model",
+        "compared": 173,
+        "differences": 0
+      },
+      {
+        "id": "v1-1m-tie",
+        "status": "model",
+        "compared": 163,
+        "differences": 8
+      },
+      {
+        "id": "v2-1m-tie",
+        "status": "model",
+        "compared": 163,
+        "differences": 8
+      },
+      {
+        "id": "v3-1m-tie",
+        "status": "model",
+        "compared": 163,
+        "differences": 8
+      },
+      {
+        "id": "v4-1m-tie",
+        "status": "model",
+        "compared": 163,
+        "differences": 8
+      },
+      {
+        "id": "v5-1m-tie",
+        "status": "model",
+        "compared": 186,
+        "differences": 8
+      },
+      {
+        "id": "v6-1m-tie",
+        "status": "model",
+        "compared": 186,
+        "differences": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-06",
+  "changes": [
+    "Only Taipei current-day trade/source dates in live quotes and heatmap",
+    "Industry dropdown from current local classifications",
+    "Intraday selected date survives reload; warmup-only history does not replace missing selected date"
+  ],
+  "validation": {
+    "frontend_tests_passed": 40,
+    "go_and_database_integration": "passed",
+    "production_build": "passed",
+    "openapi_local_refs": 53,
+    "live_ui": {
+      "quote_date": "2026-11-06",
+      "intraday_date_after_reload": "2026-11-06",
+      "sop_analysis_date": "2026-11-05",
+      "industry_categories": 43,
+      "industry_filter": "半導體業",
+      "industry_stocks_at_check": 127
+    }
+  },
+  "screenshot": "2026-11-06-realtime-heatmap.png",
+  "deployment": "api and realtime updated; existing worker, screening and backtest services kept running"
+}

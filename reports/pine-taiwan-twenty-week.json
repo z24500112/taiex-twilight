@@ -1,0 +1,2154 @@
+{
+  "fixture": "pine-tv-taiwan-twenty-week-20261127.json",
+  "fixture_sha256": "c8ebbd890c7d7f9ed26842fbbc9dd0dbeaf4759a6070c2c59f8d5ea02cb9f04a",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cutoff": "2026-11-26",
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "days": 300,
+  "weeks": 85,
+  "firstWeek": 1743987600000,
+  "forming": [
+    {
+      "atCutoff": {
+        "time": 1795395600000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2145,
+        "closeTime": 1795757100000,
+        "volume": 208887109,
+        "forming": true
+      },
+      "atCapture": {
+        "time": 1795395600000,
+        "closeTime": 1795757100000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2175,
+        "volume": 227796910,
+        "forming": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v1.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [
+        {
+          "day": 1795395600000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795482000000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795568400000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795654800000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        }
+      ],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            18864078,
+            1795395600000,
+            2175,
+            2365,
+            2365,
+            2336.83,
+            2317.37
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 295,
+            "missing": 88,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2065,
+          "missing": 88,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 295,
+            "missing": 88,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2065,
+          "missing": 88,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v1.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [
+        {
+          "day": 1795395600000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795482000000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795568400000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795654800000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        }
+      ],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 296,
+            "missing": 89,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 89,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 296,
+            "missing": 89,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 89,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v2.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [
+        {
+          "day": 1795395600000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795482000000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795568400000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795654800000,
+          "week": 1795395600000,
+          "nativeClose": 2175,
+          "atCutoff": 2145
+        }
+      ],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            18830616,
+            1795395600000,
+            2175,
+            2365,
+            2365,
+            2336.83,
+            2317.37
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 295,
+            "missing": 88,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2065,
+          "missing": 88,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 295,
+            "missing": 88,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 295,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2065,
+          "missing": 88,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v2.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [
+        {
+          "day": 1795395600000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795482000000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795568400000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        },
+        {
+          "day": 1795654800000,
+          "week": 1795395600000,
+          "nativeClose": 2170,
+          "atCutoff": 2145
+        }
+      ],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 296,
+            "missing": 89,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 89,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 296,
+            "missing": 89,
+            "differences": 0,
+            "firstValid": 1768179600000
+          },
+          "Weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 296,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2072,
+          "missing": 89,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v3.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            18818647,
+            1795395600000,
+            2170,
+            2364.75,
+            2364.75,
+            2336.36,
+            2316.99
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v3.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v4.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            18671101,
+            1795395600000,
+            2170,
+            2364.75,
+            2364.75,
+            2336.36,
+            2317
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v4.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v5.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            18640284,
+            1795395600000,
+            2170,
+            2364.75,
+            2364.75,
+            2336.36,
+            2317
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v5.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v6.pine",
+      "mode": "chart",
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "bars": 299,
+      "excluded": [],
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            18617668,
+            1795395600000,
+            2170,
+            2364.75,
+            2364.75,
+            2336.36,
+            2317
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Week open time": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Weekly close": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Twenty week SMA": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "SMA from September": {
+            "compared": 299,
+            "missing": 92,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          },
+          "Volume weighted price": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756774800000
+          }
+        },
+        "totals": {
+          "compared": 2093,
+          "missing": 92,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-twenty-week-20261127-v6.pine",
+      "mode": "replay",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "excluded": [],
+      "afterCutoff": [],
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1W"
+          ]
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Week open time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Weekly close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Twenty week SMA": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "SMA from September": {
+            "compared": 300,
+            "missing": 93,
+            "differences": 0,
+            "firstValid": 1768525200000
+          },
+          "Weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          },
+          "Volume weighted price": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756688400000
+          }
+        },
+        "totals": {
+          "compared": 2100,
+          "missing": 93,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "replayInputDifferences": [
+    {
+      "day": 1795395600000,
+      "replay": {
+        "time": 1795395600000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2165,
+        "volume": 228040245
+      },
+      "atCutoff": {
+        "time": 1795395600000,
+        "closeTime": 1795757100000,
+        "forming": true,
+        "missing": false,
+        "gapBefore": false,
+        "auctionCloseTime": 1795757639999,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2145,
+        "volume": 208887109
+      }
+    },
+    {
+      "day": 1795482000000,
+      "replay": {
+        "time": 1795395600000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2165,
+        "volume": 228040245
+      },
+      "atCutoff": {
+        "time": 1795395600000,
+        "closeTime": 1795757100000,
+        "forming": true,
+        "missing": false,
+        "gapBefore": false,
+        "auctionCloseTime": 1795757639999,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2145,
+        "volume": 208887109
+      }
+    },
+    {
+      "day": 1795568400000,
+      "replay": {
+        "time": 1795395600000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2165,
+        "volume": 228040245
+      },
+      "atCutoff": {
+        "time": 1795395600000,
+        "closeTime": 1795757100000,
+        "forming": true,
+        "missing": false,
+        "gapBefore": false,
+        "auctionCloseTime": 1795757639999,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2145,
+        "volume": 208887109
+      }
+    },
+    {
+      "day": 1795654800000,
+      "replay": {
+        "time": 1795395600000,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2165,
+        "volume": 228040245
+      },
+      "atCutoff": {
+        "time": 1795395600000,
+        "closeTime": 1795757100000,
+        "forming": true,
+        "missing": false,
+        "gapBefore": false,
+        "auctionCloseTime": 1795757639999,
+        "open": 1990,
+        "high": 2230,
+        "low": 1970,
+        "close": 2145,
+        "volume": 208887109
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

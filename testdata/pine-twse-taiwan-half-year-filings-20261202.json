@@ -1,0 +1,220 @@
+{
+  "source": "臺灣證券交易所公開資訊觀測站／財報書電子書",
+  "registry": "https://doc.twse.com.tw/server-java/t57sb01",
+  "registry_lookup": {
+    "step": 1,
+    "mtype": "A",
+    "co_id": "<stock code>",
+    "year": "<Gregorian financial reporting year minus 1911>"
+  },
+  "document_lookup": {
+    "step": 9,
+    "kind": "A",
+    "co_id": "<stock code>",
+    "filename": "<file>"
+  },
+  "unit": "thousands TWD",
+  "table": "合併資產負債表",
+  "filings": [
+    {
+      "ticker": "TWSE:2317",
+      "file": "200502_2317_A02.doc",
+      "bytes": 663552,
+      "sha256": "a8a68790b56353ffa7da24eb3c65378313b8cd0720ad99a406427ac80900e5ad",
+      "filed_at": "2005-09-12T19:08:46+08:00",
+      "observations": [
+        {
+          "fiscal_end": "2005-06-30",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 231776711,
+            "CurrentLiabilities": 150546333,
+            "Inventories": 63832585,
+            "TotalAssets": 324440346,
+            "Equity": 150770867,
+            "NoncontrollingInterests": 11441996
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TWSE:2317",
+      "file": "200504_2317_A02.pdf",
+      "bytes": 386151,
+      "sha256": "8b870b7d5c9884d2d6b0182266b0aa670832134067bab8d1d296a53c8d7e7663",
+      "filed_at": "2006-04-28T22:20:35+08:00",
+      "pdf_page": 6,
+      "observations": [
+        {
+          "fiscal_end": "2005-12-31",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 346164706,
+            "CurrentLiabilities": 245239013,
+            "Inventories": 83426364,
+            "TotalAssets": 458982917,
+            "Equity": 196089781,
+            "NoncontrollingInterests": 13946898
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TWSE:2317",
+      "file": "200602_2317_A02.doc",
+      "bytes": 634880,
+      "sha256": "c06ebf845b29587a5af7d42105fdf94c66528efe675caa1b194d4e0ca0c55e20",
+      "filed_at": "2006-09-13T14:24:36+08:00",
+      "observations": [
+        {
+          "fiscal_end": "2006-06-30",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 342534465,
+            "CurrentLiabilities": 238861013,
+            "Inventories": 106100607,
+            "TotalAssets": 466526901,
+            "Equity": 208928375,
+            "NoncontrollingInterests": 16328812
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TWSE:2317",
+      "file": "200604_2317_A02.pdf",
+      "bytes": 427359,
+      "sha256": "cc2c5a2103856696f8cd8f9486dff4c67b89e5bd36b27c976c61d05d6b53dc3a",
+      "filed_at": "2007-04-28T22:41:58+08:00",
+      "pdf_page": 7,
+      "observations": [
+        {
+          "fiscal_end": "2006-12-31",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 445069143,
+            "CurrentLiabilities": 303917102,
+            "Inventories": 126334573,
+            "TotalAssets": 626602149,
+            "Equity": 285416374,
+            "NoncontrollingInterests": 22256700
+          }
+        },
+        {
+          "fiscal_end": "2005-12-31",
+          "column": "comparative_restatement",
+          "amounts": {
+            "CurrentAssets": 360217719,
+            "CurrentLiabilities": 257087262,
+            "Inventories": 87518213,
+            "TotalAssets": 482291324,
+            "Equity": 207304628,
+            "NoncontrollingInterests": 14159286
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TWSE:2317",
+      "file": "200702_2317_A02.pdf",
+      "bytes": 393532,
+      "sha256": "d92642477be804e4fae617998d9a439d584a38d81ffcbf0324b1e6a2011f6937",
+      "filed_at": "2007-09-11T18:03:32+08:00",
+      "pdf_page": 6,
+      "observations": [
+        {
+          "fiscal_end": "2007-06-30",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 489873860,
+            "CurrentLiabilities": 356161801,
+            "Inventories": 142411020,
+            "TotalAssets": 726296593,
+            "Equity": 332779650,
+            "NoncontrollingInterests": 26835077
+          }
+        },
+        {
+          "fiscal_end": "2006-06-30",
+          "column": "comparative_restatement",
+          "amounts": {
+            "CurrentAssets": 356307698,
+            "CurrentLiabilities": 251801394,
+            "Inventories": 109925810,
+            "TotalAssets": 491101107,
+            "Equity": 220271163,
+            "NoncontrollingInterests": 16520067
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TWSE:2317",
+      "file": "200704_2317_A02.pdf",
+      "bytes": 448817,
+      "sha256": "fbdd142c6a6a8a660433f87d5663bf57aa7b440266f5249a196254ddde7af89a",
+      "filed_at": "2008-04-22T20:42:43+08:00",
+      "pdf_page": 7,
+      "observations": [
+        {
+          "fiscal_end": "2007-12-31",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 579890531,
+            "CurrentLiabilities": 443906118,
+            "Inventories": 158403052,
+            "TotalAssets": 867297055,
+            "Equity": 383504692,
+            "NoncontrollingInterests": 32814041
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TPEX:6488",
+      "file": "201402_6488_AI1.pdf",
+      "bytes": 382043,
+      "sha256": "5b3ad42e7a5dca5f2732fa427c12a07e62b1af195a0a4ece2dcdb59848f215b2",
+      "filed_at": "2014-10-08T17:20:04+08:00",
+      "pdf_page": 5,
+      "observations": [
+        {
+          "fiscal_end": "2014-06-30",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 8893149,
+            "CurrentLiabilities": 5880739,
+            "Inventories": 3306060,
+            "InventoryPurchasePrepayments": 334665,
+            "TotalAssets": 21102942,
+            "Equity": 12529848,
+            "NoncontrollingInterests": 0
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "TPEX:6488",
+      "file": "201404_6488_AI1.pdf",
+      "bytes": 649534,
+      "sha256": "e73607b220809cf669546b0b9ebcccb601f87ccb77b339ae4d63c699d95d6972",
+      "filed_at": "2015-04-24T16:25:45+08:00",
+      "pdf_page": 5,
+      "observations": [
+        {
+          "fiscal_end": "2014-12-31",
+          "column": "current",
+          "amounts": {
+            "CurrentAssets": 10083409,
+            "CurrentLiabilities": 5785495,
+            "Inventories": 2829156,
+            "InventoryPurchasePrepayments": 364235,
+            "TotalAssets": 21384763,
+            "Equity": 13200814,
+            "NoncontrollingInterests": 0
+          }
+        }
+      ]
+    }
+  ]
+}

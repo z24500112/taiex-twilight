@@ -1,0 +1,750 @@
+{
+  "source": "Read-only site PostgreSQL dataset_records",
+  "symbol": "6488",
+  "records": [
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "10",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "GrossProfit",
+        "value": 6010409000,
+        "stock_id": "6488",
+        "origin_name": "營業毛利（毛損）"
+      },
+      "revision": 1794040536242574
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "11",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "OperatingExpenses",
+        "value": 1346873000,
+        "stock_id": "6488",
+        "origin_name": "營業費用"
+      },
+      "revision": 1794040536242574
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "18",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "Depreciation",
+        "value": 4284681000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1794040549065618
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "22",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "AmortizationExpense",
+        "value": 157861000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1794040549065618
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "6",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "OperatingIncome",
+        "value": 4663536000,
+        "stock_id": "6488",
+        "origin_name": "營業利益（損失）"
+      },
+      "revision": 1794040536242574
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "8",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "CostOfGoodsSold",
+        "value": 9353440000,
+        "stock_id": "6488",
+        "origin_name": "營業成本"
+      },
+      "revision": 1794040536242574
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "record_key": "9",
+      "payload": {
+        "date": "2021-09-30",
+        "type": "Revenue",
+        "value": 15363849000,
+        "stock_id": "6488",
+        "origin_name": "營業收入"
+      },
+      "revision": 1794040536242574
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "10",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "GrossProfit",
+        "value": 6498100000,
+        "stock_id": "6488",
+        "origin_name": "營業毛利（毛損）"
+      },
+      "revision": 1794021420802185
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "11",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "OperatingExpenses",
+        "value": 1679161000,
+        "stock_id": "6488",
+        "origin_name": "營業費用"
+      },
+      "revision": 1794021420802185
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "17",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "Depreciation",
+        "value": 5686691000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1794021434951314
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "21",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "AmortizationExpense",
+        "value": 210393000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1794021434951314
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "6",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "OperatingIncome",
+        "value": 4818939000,
+        "stock_id": "6488",
+        "origin_name": "營業利益（損失）"
+      },
+      "revision": 1794021420802185
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "8",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "CostOfGoodsSold",
+        "value": 9254345000,
+        "stock_id": "6488",
+        "origin_name": "營業成本"
+      },
+      "revision": 1794021420802185
+    },
+    {
+      "dataset": "TaiwanStockFinancialStatements",
+      "symbol": "6488",
+      "date": "2021-12-31",
+      "record_key": "9",
+      "payload": {
+        "date": "2021-12-31",
+        "type": "Revenue",
+        "value": 15752445000,
+        "stock_id": "6488",
+        "origin_name": "營業收入"
+      },
+      "revision": 1794021420802185
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-03-31",
+      "record_key": "14",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "Depreciation",
+        "value": 1414911000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1794010630291029
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-03-31",
+      "record_key": "18",
+      "payload": {
+        "date": "2022-03-31",
+        "type": "AmortizationExpense",
+        "value": 49324000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1794010630291029
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-06-30",
+      "record_key": "20",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "AmortizationExpense",
+        "value": 98877000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793997970929562
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-06-30",
+      "record_key": "21",
+      "payload": {
+        "date": "2022-06-30",
+        "type": "Depreciation",
+        "value": 2870351000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793997970929562
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-09-30",
+      "record_key": "12",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "AmortizationExpense",
+        "value": 148178000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793970021801370
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-09-30",
+      "record_key": "2",
+      "payload": {
+        "date": "2022-09-30",
+        "type": "Depreciation",
+        "value": 4333355000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793970021801370
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-12-31",
+      "record_key": "12",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "AmortizationExpense",
+        "value": 197447000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793960311704042
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2022-12-31",
+      "record_key": "2",
+      "payload": {
+        "date": "2022-12-31",
+        "type": "Depreciation",
+        "value": 5883062000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793960311704042
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-03-31",
+      "record_key": "19",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "Depreciation",
+        "value": 1600981000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793946364570630
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-03-31",
+      "record_key": "22",
+      "payload": {
+        "date": "2023-03-31",
+        "type": "AmortizationExpense",
+        "value": 4165000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793946364570630
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-06-30",
+      "record_key": "20",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "Depreciation",
+        "value": 3230001000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793936495106708
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-06-30",
+      "record_key": "22",
+      "payload": {
+        "date": "2023-06-30",
+        "type": "AmortizationExpense",
+        "value": 9145000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793936495106708
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-09-30",
+      "record_key": "21",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "Depreciation",
+        "value": 4939471000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793926559250772
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-09-30",
+      "record_key": "23",
+      "payload": {
+        "date": "2023-09-30",
+        "type": "AmortizationExpense",
+        "value": 14293000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793926559250772
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-12-31",
+      "record_key": "20",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "Depreciation",
+        "value": 6713810000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793915905014702
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2023-12-31",
+      "record_key": "22",
+      "payload": {
+        "date": "2023-12-31",
+        "type": "AmortizationExpense",
+        "value": 19705000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793915905014702
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-03-31",
+      "record_key": "1",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "Depreciation",
+        "value": 1851575000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793906730885161
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-03-31",
+      "record_key": "12",
+      "payload": {
+        "date": "2024-03-31",
+        "type": "AmortizationExpense",
+        "value": 5367000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793906730885161
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-06-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "Depreciation",
+        "value": 3832095000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793897836473666
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-06-30",
+      "record_key": "14",
+      "payload": {
+        "date": "2024-06-30",
+        "type": "AmortizationExpense",
+        "value": 10812000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793897836473666
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-09-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "Depreciation",
+        "value": 5928619000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793880580586954
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-09-30",
+      "record_key": "14",
+      "payload": {
+        "date": "2024-09-30",
+        "type": "AmortizationExpense",
+        "value": 16334000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793880580586954
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-12-31",
+      "record_key": "13",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "Depreciation",
+        "value": 8047721000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793872700192960
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2024-12-31",
+      "record_key": "14",
+      "payload": {
+        "date": "2024-12-31",
+        "type": "AmortizationExpense",
+        "value": 21753000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793872700192960
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-03-31",
+      "record_key": "1",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "Depreciation",
+        "value": 2249944000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793865596937573
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-03-31",
+      "record_key": "12",
+      "payload": {
+        "date": "2025-03-31",
+        "type": "AmortizationExpense",
+        "value": 5357000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793865596937573
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-06-30",
+      "record_key": "12",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "Depreciation",
+        "value": 4689493000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793858337737657
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-06-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2025-06-30",
+        "type": "AmortizationExpense",
+        "value": 10785000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793858337737657
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-09-30",
+      "record_key": "12",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "Depreciation",
+        "value": 7046835000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1793851043449251
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-09-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2025-09-30",
+        "type": "AmortizationExpense",
+        "value": 16780000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1793851043449251
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-12-31",
+      "record_key": "12",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "Depreciation",
+        "value": 8926958000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1795532999058727
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2025-12-31",
+      "record_key": "13",
+      "payload": {
+        "date": "2025-12-31",
+        "type": "AmortizationExpense",
+        "value": 21652000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1795532999058727
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-03-31",
+      "record_key": "12",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "Depreciation",
+        "value": 2199157000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1795532991837174
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-03-31",
+      "record_key": "13",
+      "payload": {
+        "date": "2026-03-31",
+        "type": "AmortizationExpense",
+        "value": 5719000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1795532991837174
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-06-30",
+      "record_key": "12",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "Depreciation",
+        "value": 4607108000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1795532987647325
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-06-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2026-06-30",
+        "type": "AmortizationExpense",
+        "value": 11120000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1795532987647325
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-09-30",
+      "record_key": "12",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "Depreciation",
+        "value": 6904220000,
+        "stock_id": "6488",
+        "origin_name": "折舊費用"
+      },
+      "revision": 1795532992543268
+    },
+    {
+      "dataset": "TaiwanStockCashFlowsStatement",
+      "symbol": "6488",
+      "date": "2026-09-30",
+      "record_key": "13",
+      "payload": {
+        "date": "2026-09-30",
+        "type": "AmortizationExpense",
+        "value": 16524000,
+        "stock_id": "6488",
+        "origin_name": "攤銷費用"
+      },
+      "revision": 1795532992543268
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "6488",
+      "date": "2021-09-30",
+      "close": 795,
+      "volume": 1891258,
+      "market": "tpex"
+    },
+    {
+      "symbol": "6488",
+      "date": "2021-12-30",
+      "close": 888,
+      "volume": 2261025,
+      "market": "tpex"
+    }
+  ]
+}

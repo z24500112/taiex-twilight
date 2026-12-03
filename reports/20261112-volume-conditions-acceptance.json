@@ -1,0 +1,84 @@
+{
+  "feature": "快速選股與策略研究：圖表同口徑量能條件",
+  "engine_version": "research-v5-chart-volume",
+  "algorithm": "chart-volume-inclusive-v1",
+  "fields": {
+    "volume_sma5_pct": {
+      "name": "五期均量百分比（含當根）",
+      "api_unit": "decimal ratio",
+      "display_unit": "%",
+      "formula": "current volume / SMA5 including current"
+    },
+    "volume_sma5_lots": {
+      "name": "成交量均5（含當根，張）",
+      "unit": "lots",
+      "formula": "SMA5 including current / 1000"
+    },
+    "volume_sma20_lots": {
+      "name": "成交量均20（含當根，張）",
+      "unit": "lots",
+      "formula": "SMA20 including current / 1000"
+    }
+  },
+  "validation": {
+    "go_postgresql": "docker compose run --rm --no-deps -v <workspace>/internal:/src/internal:ro test go test ./... -count=1 passed",
+    "frontend": "77 tests passed; TypeScript and Vite production builds passed",
+    "browser": "1440px and 390px: nested AND/OR, percentage decimal persistence, template save, screening run, strategy copy and preview passed; no JS errors, mobile scrollWidth=390",
+    "minute_intervals": [
+      1,
+      5,
+      10,
+      15,
+      30,
+      60
+    ],
+    "shared_fixture": "testdata/research-volume-parity.json",
+    "edge_cases": [
+      "warmup",
+      "zero volume",
+      "zero denominator",
+      "missing volume",
+      "unknown gaps",
+      "documented suspensions",
+      "session separation",
+      "normal overnight",
+      "incomplete bars ineligible",
+      "source revisions",
+      "ETF",
+      "unknown NOT",
+      "OR missing branch evidence"
+    ],
+    "compatibility": "Prior-period volume_ratio and volume_ratio_pct unchanged; research-v1 through v4 still supported; persisted results are not rewritten"
+  },
+  "production_check": {
+    "symbol": "3324",
+    "date": "2026-11-11",
+    "volume_lots": 4738.496,
+    "mean5_lots": 4874.6112,
+    "mean20_lots": 4233.3014,
+    "percent": 97.20767063432669,
+    "verification": "read-only PostgreSQL query over 20 formal price rows",
+    "sites": {
+      "http://localhost:8080/": 200,
+      "https://stock.z24500112.tw/": 200
+    },
+    "asset": "/assets/index-DvICYynf.js",
+    "updated_services": [
+      "api",
+      "screening",
+      "backtest"
+    ],
+    "uninterrupted_services": [
+      "worker",
+      "analysis",
+      "minute",
+      "realtime",
+      "postgres",
+      "redis"
+    ],
+    "migration": false,
+    "upstream_downloads_started": false,
+    "runtime_backup": "backups/20261112-volume-conditions-runtime",
+    "isolated_browser_fixture": "stopped after acceptance"
+  }
+}

@@ -1,0 +1,12 @@
+//@version=5
+indicator("TW annual transitions v5", precision=0, calc_bars_count=300)
+plot(timeframe.change("1W") ? 1 : 0, "Week start")
+plot(timeframe.change("1M") ? 1 : 0, "Month start")
+plot(timeframe.change("3M") ? 1 : 0, "Quarter start")
+plot(timeframe.change("12M") ? 1 : 0, "Year start")
+[weekTime, weekClose, weekMonth, weekQuarter] = request.security(syminfo.tickerid, "1W", [time, close, timeframe.change("1M") ? 1 : 0, timeframe.change("3M") ? 1 : 0], lookahead=barmerge.lookahead_off, calc_bars_count=72)
+plot(weekTime, "Requested time")
+plot(weekClose, "Requested close")
+plot(weekMonth, "Requested month start")
+plot(weekQuarter, "Requested quarter start")
+plot(volume, "Input volume")

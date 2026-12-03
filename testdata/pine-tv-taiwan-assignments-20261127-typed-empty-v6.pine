@@ -1,0 +1,12 @@
+//@version=6
+indicator("TW empty text 6", precision=10)
+string key = "V"
+key := close == open ? na : "V"
+string blank = ""
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(na("") ? 1 : 0, "Literal NA")
+plot(na(blank) ? 1 : 0, "Blank NA")
+plot(na(key) ? 1 : 0, "Assigned NA")
+plot(key == blank ? 1 : 0, "Equal blank")
+plot(key + "!" == "!" ? 1 : 0, "Added text")

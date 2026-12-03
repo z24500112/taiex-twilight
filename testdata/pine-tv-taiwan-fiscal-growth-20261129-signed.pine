@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 signed EPS growth", precision=12, calc_bars_count=300)
+issuer = input.string("TWSE:2409", "Issuer")
+num(float n) => na(n) ? "~" : str.tostring(n, "#.############")
+basic = request.financial(issuer, "EARNINGS_PER_SHARE_BASIC", "FQ", gaps=barmerge.gaps_on)
+basicGrowth = request.financial(issuer, "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH", "FQ", gaps=barmerge.gaps_on)
+diluted = request.financial(issuer, "EARNINGS_PER_SHARE_DILUTED", "FQ", gaps=barmerge.gaps_on)
+dilutedGrowth = request.financial(issuer, "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH", "FQ", gaps=barmerge.gaps_on)
+log.info("BASE|" + issuer + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + num(basic) + "|" + num(basicGrowth) + "|" + num(diluted) + "|" + num(dilutedGrowth))
+plot(basicGrowth, "Basic EPS growth")
+plot(dilutedGrowth, "Diluted EPS growth")

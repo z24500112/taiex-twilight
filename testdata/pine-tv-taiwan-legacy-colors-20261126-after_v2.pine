@@ -1,0 +1,6 @@
+//@version=2
+study("Pine v2 color after_v2", precision=8)
+tone = red
+plot(close, "PCR_after_v2", color=tone)
+if close > open
+    tone := lime

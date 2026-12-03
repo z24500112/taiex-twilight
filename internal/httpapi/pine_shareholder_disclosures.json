@@ -1,0 +1,23 @@
+[
+  {
+    "symbol": "2317", "isin": "TW0002317005", "market": "twse", "name": "鴻海", "listed_on": "1991-06-18",
+    "observed_on": "2026-11-27", "record_date": "2024-04-02", "register_dates": ["2024-04-02"],
+    "issued_shares": 13862990609, "shareholders": 725412,
+    "document": "Hon Hai Precision Industry Co., Ltd., 2023 annual report, Distribution of Shares",
+    "source": "https://image.honhai.com/financy_by_year/IV_1716864989._Company_Shares_and_Fund_Raising"
+  },
+  {
+    "symbol": "5425", "isin": "TW0005425003", "market": "tpex", "name": "台半", "listed_on": "2000-02-21",
+    "observed_on": "2026-11-27", "record_date": "2024-04-21", "register_dates": ["2024-04-19", "2024-04-22"],
+    "issued_shares": 263485486, "shareholders": 64891,
+    "document": "Taiwan Semiconductor Co., Ltd., 2023 annual report, Status of Shareholders and Shareholding Distribution Status",
+    "source": "https://www.taiwansemi.com/en/wp-content/uploads/2024/06/Annual-Report_TSC_2023.pdf"
+  },
+  {
+    "symbol": "6488", "isin": "TW0006488000", "market": "tpex", "name": "環球晶", "listed_on": "2015-09-25",
+    "observed_on": "2026-11-27", "record_date": "2023-04-21", "register_dates": ["2023-04-21"],
+    "issued_shares": 435237000, "shareholders": 38244,
+    "document": "環球晶圓股份有限公司 111 年度年報，股東結構及股權分散情形",
+    "source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/2022-GlobalWafers-Annual-Report_CN.pdf"
+  }
+]

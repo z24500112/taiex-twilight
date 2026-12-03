@@ -1,0 +1,6 @@
+//@version=4
+study("TW price arrows v4", overlay=true)
+body = close - open
+plotarrow(body, title="body arrow", minheight=7, maxheight=35)
+plotarrow(body == 0 ? na : -body, title="reverse arrow", offset=1, minheight=6, maxheight=18)
+plot(body, title="raw body")

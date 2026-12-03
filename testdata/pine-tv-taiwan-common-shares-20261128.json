@@ -1,0 +1,159 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chart": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "calcBarsCount": 300,
+  "site": {
+    "file": "pine-site-taiwan-issuer-equity-20261128.json.gz",
+    "sha256": "30f547e2970f06b113525151c1d35f258d615a1a19ce14a3daf6b81466a2fd99"
+  },
+  "field": "TOTAL_SHARES_OUTSTANDING",
+  "filings": {
+    "file": "internal/httpapi/pine_tsmc_common_shares.json",
+    "sha256": "ffb2db4685d4675ae6fabd26914d405604c6787d01ccb9dc11dc20c3ceff9f60"
+  },
+  "captures": [
+    {
+      "id": "shares",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-common-shares-20261128-v6.pine",
+        "sha256": "0f4b62ffe13cc36ee1b046b82a7beba5beee94631d3ec6f36899727d3b72c072"
+      },
+      "download": "TWSE_DLY_2330, 1D (552).csv",
+      "file": "pine-tv-taiwan-common-shares-20261128-v6.csv.gz",
+      "sha256": "9cb1dfb4ac5af95f1c331c04083466a5f328510672697b29d9326f3da522c4dd",
+      "csv_sha256": "fea747b4f11deda8c5927e4370b187f318c6cd314b71ecac732458aba6661543",
+      "columns": [
+        "Chart end",
+        "Chart volume",
+        "Chart index",
+        "Profile shares",
+        "TSMC FQ",
+        "TSMC FQ gaps",
+        "TSMC FH",
+        "TSMC FH gaps",
+        "TSMC FY",
+        "TSMC FY gaps",
+        "TSMC FQ market cap",
+        "HonHai FQ",
+        "GWC FQ",
+        "ETF FQ"
+      ],
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "half-year",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-common-shares-20261128-half-year-v6.pine",
+        "sha256": "ab4892cad2ab1d47bfd8048894e8537c8c640393218876f23a044d207a421d42"
+      },
+      "download": "TWSE_DLY_2330, 1D (553).csv",
+      "file": "pine-tv-taiwan-common-shares-20261128-half-year-v6.csv.gz",
+      "sha256": "a71d1da72aa21ea264812525f77dfc26c75561eb3b5242b9c511b23ea90e4743",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "columns": [
+        "Chart end",
+        "Chart volume",
+        "Strict shares"
+      ],
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "etf",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-common-shares-20261128-etf-v6.pine",
+        "sha256": "7414de9b91ef2f7acce5c52da4426ca9d68ad74f83ae7d4c45407a9c364ca6d5"
+      },
+      "download": "TWSE_DLY_2330, 1D (554).csv",
+      "file": "pine-tv-taiwan-common-shares-20261128-etf-v6.csv.gz",
+      "sha256": "a71d1da72aa21ea264812525f77dfc26c75561eb3b5242b9c511b23ea90e4743",
+      "csv_sha256": "328a654155ba43d088b88082cce7d81576d82a9fed436c6c57a75e84eb7e4d27",
+      "columns": [
+        "Chart end",
+        "Chart volume",
+        "Strict shares"
+      ],
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "id": "precision",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-common-shares-20261128-precision-v6.pine",
+        "sha256": "6e7838654d9b1e32f77313dadde3264e19921ff89367813a91503607044ed0a3"
+      },
+      "download": "TWSE_DLY_2330, 1D (555).csv",
+      "file": "pine-tv-taiwan-common-shares-20261128-precision-v6.csv.gz",
+      "sha256": "f8c31a7c4cd80e43ea9a9b448743667ee7e0b8421f4d2d484d044ec513aac0cd",
+      "csv_sha256": "f507f36400efeec6c2ba7c66fc12afd7075780efde407382f2c43afda4821686",
+      "columns": [
+        "Chart end",
+        "Chart volume",
+        "TSMC FQ",
+        "TSMC integer delta",
+        "TSMC millions delta",
+        "HonHai FQ",
+        "HonHai integer delta",
+        "HonHai millions delta",
+        "GWC FQ",
+        "GWC integer delta",
+        "GWC millions delta"
+      ],
+      "bars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "before": {
+    "file": "pine-site-taiwan-common-shares-20261128-before.json",
+    "sha256": "5bd7b870035905a6fa21b9f0ba6c5fb94567238dfe88300788144b81fbc07f61"
+  },
+  "after": {
+    "file": "pine-site-taiwan-common-shares-20261128-after.json",
+    "sha256": "e7b44c0c391c1b4f6026747932bbe162b2c3aebf9fcd379fa652e5fa0ae5fd9b"
+  },
+  "mapped": {
+    "file": "pine-site-taiwan-common-shares-20261128-mapped.json",
+    "sha256": "dca4862f4990d9b5d73ead0f8931145d3be0c35901742ce7990d0185b53367ad"
+  },
+  "balances": {
+    "file": "pine-site-taiwan-common-shares-20261128-balances.json",
+    "sha256": "b59b0f32ab64efbbebe636df9a5287544f72a4c9e99d809a2830bc93a1014bd9"
+  },
+  "supportingSources": [
+    {
+      "file": "internal/httpapi/pine_events.go",
+      "sha256_lf": "78f47e4090cea91ed583f6e496ed6b426535025fa36a9c63239130931cb75234"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_financial_eps.go",
+      "sha256_lf": "d6885d6ff49ad8e0314687e8c9b27287d2249d6613620d7991e70164902ca590"
+    },
+    {
+      "file": "internal/httpapi/pine_tsmc_filings.json",
+      "sha256_lf": "0ea73aeba56d4bc2e60aa9d042b98b8a60208039b3dbeea981a7f0817037a137"
+    },
+    {
+      "file": "internal/httpapi/pine_issuer_share_basis.json",
+      "sha256_lf": "f4bad5943641072a643f31d88533e86372dfb380b6ced78384f9c0ed939b607f"
+    }
+  ]
+}

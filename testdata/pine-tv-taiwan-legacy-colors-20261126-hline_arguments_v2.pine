@@ -1,0 +1,7 @@
+//@version=2
+study("Pine v2 color hline_arguments_v2", precision=8)
+tone = red
+if close > open
+    tone := lime
+hline(title="TP", color=tone, price=2000.5, linewidth=2)
+plot(close, "PCR_hline_arguments_v2")

@@ -1,0 +1,4 @@
+//@version=5
+indicator("Pine Taiwan Runtime Location Method Named 5", precision=10)
+line sample = time == 1794963600000 ? line.new(time, open, time + 86400000, close, xloc=xloc.bar_time) : na
+plot(time == 1794963600000 ? sample.get_price(x=bar_index) : close, "RLErrorGate")

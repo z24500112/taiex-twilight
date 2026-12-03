@@ -1,0 +1,91 @@
+{
+  "source": "TradingView Supercharts Pine Logs download",
+  "sourceURL": "https://tw.tradingview.com/chart/",
+  "version": 5,
+  "chart": {
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "5",
+    "timezone": "Etc/UTC",
+    "displayTimezone": "Asia/Taipei",
+    "session": "24x7",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "timeframes": [
+    "2",
+    "3"
+  ],
+  "variants": [
+    "oo",
+    "oi",
+    "io",
+    "ii"
+  ],
+  "first": 1795446300000,
+  "begin": 1795446900000,
+  "end": 1795447500000,
+  "program": {
+    "sourceLines": [
+      "//@version=5",
+      "indicator(\"Pine v5 intrabar boundary 1515\", precision=10)",
+      "f(float a) => na(a) ? \"na\" : str.tostring(a, \"#.##########\")",
+      "int flags = (barstate.isnew ? 1 : 0) + (barstate.isconfirmed ? 2 : 0) + (barstate.isrealtime ? 4 : 0) + (barstate.islastconfirmedhistory ? 8 : 0)",
+      "[too2, eoo2, ooo2, hoo2, loo2, coo2, voo2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[toi2, eoi2, ooi2, hoi2, loi2, coi2, voi2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+      "[tio2, eio2, oio2, hio2, lio2, cio2, vio2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[tii2, eii2, oii2, hii2, lii2, cii2, vii2] = request.security(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+      "[t2, e2, o2, h2, l2, c2, v2] = request.security_lower_tf(syminfo.tickerid, \"2\", [time, time_close, open, high, low, close, volume])",
+      "[too3, eoo3, ooo3, hoo3, loo3, coo3, voo3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[toi3, eoi3, ooi3, hoi3, loi3, coi3, voi3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+      "[tio3, eio3, oio3, hio3, lio3, cio3, vio3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[tii3, eii3, oii3, hii3, lii3, cii3, vii3] = request.security(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)",
+      "[t3, e3, o3, h3, l3, c3, v3] = request.security_lower_tf(syminfo.tickerid, \"3\", [time, time_close, open, high, low, close, volume])",
+      "int q2 = array.size(t2)",
+      "int q3 = array.size(t3)",
+      "int bucket = int(math.floor(volume / 4))",
+      "varip int prevBucket = na",
+      "varip int prev2 = na",
+      "varip int prev3 = na",
+      "bool sample = barstate.isnew or barstate.isconfirmed or na(prevBucket) or bucket != prevBucket or q2 != prev2 or q3 != prev3",
+      "if (barstate.ishistory and time >= 1795446300000 and time < 1795447500000) or (barstate.isrealtime and time >= 1795446900000 and time < 1795447500000 and sample) or (barstate.isrealtime and time == 1795447500000 and barstate.isnew)",
+      "    string a2 = \"\"",
+      "    if q2 > 0",
+      "        for i = 0 to q2 - 1",
+      "            a2 += (i == 0 ? \"\" : \";\") + f(array.get(t2, i)) + \",\" + f(array.get(e2, i)) + \",\" + f(array.get(o2, i)) + \",\" + f(array.get(h2, i)) + \",\" + f(array.get(l2, i)) + \",\" + f(array.get(c2, i)) + \",\" + f(array.get(v2, i))",
+      "    string a3 = \"\"",
+      "    if q3 > 0",
+      "        for i = 0 to q3 - 1",
+      "            a3 += (i == 0 ? \"\" : \";\") + f(array.get(t3, i)) + \",\" + f(array.get(e3, i)) + \",\" + f(array.get(o3, i)) + \",\" + f(array.get(h3, i)) + \",\" + f(array.get(l3, i)) + \",\" + f(array.get(c3, i)) + \",\" + f(array.get(v3, i))",
+      "    log.info(\"LTFBOUND5|\" + f(timenow) + \",\" + f(flags) + \"|\" + f(time) + \",\" + f(time_close) + \",\" + f(open) + \",\" + f(high) + \",\" + f(low) + \",\" + f(close) + \",\" + f(volume) + \"|\" + f(too2) + \",\" + f(eoo2) + \",\" + f(ooo2) + \",\" + f(hoo2) + \",\" + f(loo2) + \",\" + f(coo2) + \",\" + f(voo2) + \"|\" + f(toi2) + \",\" + f(eoi2) + \",\" + f(ooi2) + \",\" + f(hoi2) + \",\" + f(loi2) + \",\" + f(coi2) + \",\" + f(voi2) + \"|\" + f(tio2) + \",\" + f(eio2) + \",\" + f(oio2) + \",\" + f(hio2) + \",\" + f(lio2) + \",\" + f(cio2) + \",\" + f(vio2) + \"|\" + f(tii2) + \",\" + f(eii2) + \",\" + f(oii2) + \",\" + f(hii2) + \",\" + f(lii2) + \",\" + f(cii2) + \",\" + f(vii2) + \"|\" + a2 + \"|\" + f(too3) + \",\" + f(eoo3) + \",\" + f(ooo3) + \",\" + f(hoo3) + \",\" + f(loo3) + \",\" + f(coo3) + \",\" + f(voo3) + \"|\" + f(toi3) + \",\" + f(eoi3) + \",\" + f(ooi3) + \",\" + f(hoi3) + \",\" + f(loi3) + \",\" + f(coi3) + \",\" + f(voi3) + \"|\" + f(tio3) + \",\" + f(eio3) + \",\" + f(oio3) + \",\" + f(hio3) + \",\" + f(lio3) + \",\" + f(cio3) + \",\" + f(vio3) + \"|\" + f(tii3) + \",\" + f(eii3) + \",\" + f(oii3) + \",\" + f(hii3) + \",\" + f(lii3) + \",\" + f(cii3) + \",\" + f(vii3) + \"|\" + a3)",
+      "prevBucket := bucket",
+      "prev2 := q2",
+      "prev3 := q3",
+      "plot(close, \"anchor\", display=display.none)"
+    ],
+    "source_sha256": "4695d341261307444b7020c28ac1274ddd92e265aa5e76ca09e7ee2b1697d977",
+    "source_fnv": 62937510
+  },
+  "live": {
+    "file": "pine-tv-btcusdt-intrabar-boundary-v5-20261123-live.csv",
+    "sha256": "56662c22845e51f31371a3c8baf51a49e0dd27f06de1c8c3ef9ce13e74e00245",
+    "downloadedAt": "2026-11-23T15:25:57.832Z",
+    "rows": 63,
+    "realtimeRows": 61
+  },
+  "reload": {
+    "file": "pine-tv-btcusdt-intrabar-boundary-v5-20261123-reload.csv",
+    "sha256": "9bb25f7e649892571acc88884743fe7c8a34b64ff2b3e297aeb8a5d80f6174df",
+    "downloadedAt": "2026-11-23T15:26:48.910Z",
+    "rows": 4,
+    "reloadedAt": "2026-11-23T15:26:12.236Z"
+  },
+  "inputs": {
+    "file": "pine-binance-btcusdt-intrabar-boundary-v5-20261123.json",
+    "sha256": "c0bb9410ab32f562e1b0eb2999ed38faf318aaf7b6360f91cccfb176f077eb7d",
+    "source": "Binance Spot public market data REST API",
+    "minutes": 27,
+    "aggregates": 21577,
+    "expandedGroups": 48,
+    "individualFills": 367
+  }
+}

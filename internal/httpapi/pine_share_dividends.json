@@ -1,0 +1,150 @@
+[
+  {
+    "symbol": "TPEX:5904",
+    "date": "2024-06-21",
+    "published": "2024-06-05",
+    "free_shares": 10,
+    "base_shares": 1000,
+    "cash": 21,
+    "source": "https://www.poya.com.tw/investor/50/8/",
+    "share_terms": "https://www.poya.com.tw/storage/files/bosbdMqf17I8QwuQ6Bt3lgECRm92HvORhWINVAOR.pdf"
+  },
+  {
+    "symbol": "TPEX:5904",
+    "date": "2025-07-15",
+    "published": "2025-06-30",
+    "free_shares": 10,
+    "base_shares": 1000,
+    "cash": 23,
+    "source": "https://www.poya.com.tw/investor/50/8/",
+    "share_terms": "https://www.tpex.org.tw/storage/eb_data/11507/11500046541.html"
+  },
+  {
+    "symbol": "TWSE:2881",
+    "date": "2024-09-09",
+    "published": "2024-08-23",
+    "free_shares": 50,
+    "base_shares": 1000,
+    "cash": 0,
+    "source": "https://www.fubon.com/financialholdings/governance/shareholders/2024_Annual_General_Meeting_Minutes_C_20240614.pdf"
+  },
+  {
+    "symbol": "TWSE:2881",
+    "date": "2025-09-25",
+    "published": "2025-09-09",
+    "free_shares": 25,
+    "base_shares": 1000,
+    "cash": 0,
+    "split_numerator": 128,
+    "split_denominator": 125,
+    "source": "https://www.twse.com.tw/zh/announcement/ex-right/twt49u-detail.html?2881,20250925",
+    "split_source": "testdata/pine-tv-taiwan-rights-terms-20261124.json"
+  },
+  {
+    "symbol": "TWSE:3311",
+    "date": "2025-06-19",
+    "published": "2025-06-19",
+    "paid_per_thousand": 376.47058824,
+    "issue_price": 29.5,
+    "before_close": 38,
+    "split_numerator": 1081,
+    "split_denominator": 1000,
+    "source": "https://www.twse.com.tw/zh/announcement/ex-right/twt49u-detail.html?3311,20250619",
+    "split_source": "testdata/pine-tv-taiwan-rights-terms-20261124.json"
+  },
+  {
+    "symbol": "TWSE:3321",
+    "date": "2020-11-24",
+    "published": "2020-11-24",
+    "paid_per_thousand": 190.25750759,
+    "issue_price": 11.5,
+    "before_close": 15.6,
+    "split_numerator": 1043,
+    "split_denominator": 1000,
+    "split_source": "testdata/pine-tv-taiwan-3321-capital-20261124.json",
+    "source": "https://www.twse.com.tw/zh/announcement/ex-right/twt49u-detail.html?3321,20201124"
+  },
+  {
+    "symbol": "TWSE:3321",
+    "date": "2023-08-31",
+    "observed": "2023-08-24",
+    "published": "2023-08-22",
+    "retained_per_thousand": 430.1121923,
+    "split_numerator": 43,
+    "split_denominator": 100,
+    "split_source": "testdata/pine-tv-taiwan-3321-capital-20261124.json",
+    "source": "https://www.twse.com.tw/zh/announcement/reduction/twtavu-detail.html?3321,20230822"
+  },
+  {
+    "symbol": "TWSE:3321",
+    "date": "2023-11-28",
+    "published": "2023-11-28",
+    "paid_per_thousand": 357.35667023,
+    "issue_price": 11,
+    "before_close": 16,
+    "split_numerator": 1089,
+    "split_denominator": 1000,
+    "split_source": "testdata/pine-tv-taiwan-3321-capital-20261124.json",
+    "source": "https://www.twse.com.tw/zh/announcement/ex-right/twt49u-detail.html?3321,20231128"
+  },
+  {
+    "symbol": "TWSE:3321",
+    "date": "2025-09-15",
+    "observed": "2025-09-08",
+    "published": "2025-09-05",
+    "retained_per_thousand": 546.6640815,
+    "split_numerator": 273,
+    "split_denominator": 500,
+    "source": "https://www.twse.com.tw/zh/announcement/reduction/twtavu-detail.html?3321,20250905",
+    "split_source": "testdata/pine-tv-taiwan-rights-terms-20261124.json"
+  },
+  {
+    "symbol": "TWSE:3321",
+    "date": "2025-12-05",
+    "published": "2025-12-05",
+    "paid_per_thousand": 497.04625555,
+    "issue_price": 12.5,
+    "before_close": 23,
+    "split_numerator": 589,
+    "split_denominator": 500,
+    "source": "https://www.twse.com.tw/zh/announcement/ex-right/twt49u-detail.html?3321,20251205",
+    "split_source": "testdata/pine-tv-taiwan-rights-terms-20261124.json"
+  },
+  {
+    "symbol": "TPEX:5468",
+    "date": "2025-08-28",
+    "published": "2025-08-28",
+    "paid_per_thousand": 483.62906541,
+    "issue_price": 13,
+    "before_close": 17.65,
+    "price_decimals": 5,
+    "split_numerator": 1093,
+    "split_denominator": 1000,
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2025%2F08%2F28&endDate=2025%2F08%2F28&response=json",
+    "split_source": "testdata/pine-tv-taiwan-rights-terms-20261124.json"
+  },
+  {
+    "symbol": "TPEX:5274",
+    "date": "2022-06-28",
+    "published": "2022-06-28",
+    "free_shares": 99.99999418,
+    "base_shares": 1000,
+    "cash": 35,
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2022%2F06%2F01&endDate=2022%2F06%2F30&code=5274&response=json",
+    "split_numerator": 11,
+    "split_denominator": 10,
+    "split_source": "testdata/pine-tv-taiwan-exchange-volume-20261127-splits-v6.csv.gz"
+  },
+  {
+    "symbol": "TPEX:5274",
+    "date": "2026-07-07",
+    "published": "2026-07-07",
+    "free_shares": 99.99998677,
+    "base_shares": 1000,
+    "cash": 0,
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F06%2F01&endDate=2026%2F11%2F24&response=json",
+    "split_numerator": 11,
+    "split_denominator": 10,
+    "split_source": "testdata/pine-tv-taiwan-exchange-volume-20261127-splits-v6.csv.gz"
+  }
+]

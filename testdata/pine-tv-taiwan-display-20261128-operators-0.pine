@@ -1,0 +1,24 @@
+//@version=6
+indicator("TW v6 display operators-0", overlay=false, calc_bars_count=64, precision=2)
+plot(bar_index, "DS ordinal", display=display.data_window)
+plot(time, "DS time", display=display.data_window)
+plot(time_close, "DS close time", display=display.data_window)
+plot(volume, "DS volume", display=display.data_window)
+float move = close - open
+plot(move, "DS control", display=display.status_line)
+extra = display.all - (display.pane + display.price_scale + display.status_line + display.data_window + display.pine_screener)
+encode(d) =>
+    (d + display.pane == d ? 1 : 0) + (d + display.price_scale == d ? 2 : 0) + (d + display.status_line == d ? 4 : 0) + (d + display.data_window == d ? 8 : 0) + (d + display.pine_screener == d ? 16 : 0) + (d + extra == d ? 32 : 0)
+choose(int n) =>
+    (int(math.floor(n / 1)) % 2 == 1 ? display.pane : display.none) + (int(math.floor(n / 2)) % 2 == 1 ? display.price_scale : display.none) + (int(math.floor(n / 4)) % 2 == 1 ? display.status_line : display.none) + (int(math.floor(n / 8)) % 2 == 1 ? display.data_window : display.none) + (int(math.floor(n / 16)) % 2 == 1 ? display.pine_screener : display.none) + (int(math.floor(n / 32)) % 2 == 1 ? extra : display.none)
+pack(x, y) =>
+    encode(x + y) + 64 * encode(x - y) + 4096 * encode(y - x) + (x == y ? 262144 : 0)
+left = choose(bar_index % 64)
+plot(pack(left, display.none), "DS result 0", display=display.data_window)
+plot(pack(left, display.pane), "DS result 1", display=display.data_window)
+plot(pack(left, display.price_scale), "DS result 2", display=display.data_window)
+plot(pack(left, display.pane + display.price_scale), "DS result 3", display=display.data_window)
+plot(pack(left, display.status_line), "DS result 4", display=display.data_window)
+plot(pack(left, display.pane + display.status_line), "DS result 5", display=display.data_window)
+plot(pack(left, display.price_scale + display.status_line), "DS result 6", display=display.data_window)
+plot(pack(left, display.pane + display.price_scale + display.status_line), "DS result 7", display=display.data_window)

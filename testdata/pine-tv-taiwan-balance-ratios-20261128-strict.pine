@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW v6 strict balance ratios", precision=16, calc_bars_count=300)
+issuer = input.string("TWSE:2330", "Issuer", options=["TWSE:2330", "TWSE:2317", "TPEX:6488", "TWSE:0050"])
+fiscal = input.string("FQ", "Fiscal period", options=["FQ", "FH", "FY", "TTM"])
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(request.financial(issuer, "CURRENT_RATIO", fiscal, gaps=barmerge.gaps_off), "CURRENT_RATIO off")
+plot(request.financial(issuer, "CURRENT_RATIO", fiscal, gaps=barmerge.gaps_on), "CURRENT_RATIO on")
+plot(request.financial(issuer, "QUICK_RATIO", fiscal, gaps=barmerge.gaps_off), "QUICK_RATIO off")
+plot(request.financial(issuer, "QUICK_RATIO", fiscal, gaps=barmerge.gaps_on), "QUICK_RATIO on")
+plot(request.financial(issuer, "EQUITY_TO_ASSET", fiscal, gaps=barmerge.gaps_off), "EQUITY_TO_ASSET off")
+plot(request.financial(issuer, "EQUITY_TO_ASSET", fiscal, gaps=barmerge.gaps_on), "EQUITY_TO_ASSET on")

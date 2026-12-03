@@ -1,0 +1,2905 @@
+{
+  "fixture": "pine-tv-taiwan-strategy-constants-20261127.json",
+  "fixture_sha256": "efdcd70503c4c2137d815d078dd3b45a93d4acd8e7dfe9020fe79222e0bc449f",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v1.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v1.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v2.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "earlierAfterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v2.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v3.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v3.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v4.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v4.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v5.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v5.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-constants-v6.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "constants",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all/all",
+          "strategy.direction.long/long",
+          "strategy.direction.short/short",
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS",
+          "strategy.oca.none/NONE",
+          "strategy.oca.reduce/REDUCE_SIZE",
+          "strategy.commission.cash_per_contract/cash_per_contract",
+          "strategy.commission.cash_per_order/cash_per_order",
+          "strategy.commission.percent/percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all/all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long/long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short/short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel/ONE_CANCEL_OTHERS": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none/NONE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce/REDUCE_SIZE": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract/cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order/cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent/percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-constants-20261127-comparisons-v6.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "mode": "comparisons",
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "strategy.direction.all",
+          "strategy.direction.long",
+          "strategy.direction.short",
+          "strategy.oca.cancel",
+          "strategy.oca.none",
+          "strategy.oca.reduce",
+          "strategy.commission.cash_per_contract",
+          "strategy.commission.cash_per_order",
+          "strategy.commission.percent"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.all": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.long": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.direction.short": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.cancel": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.oca.reduce": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_contract": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.cash_per_order": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "strategy.commission.percent": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3000,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    }
+  ],
+  "runtime_sha256": "3e7df9e12ebc2592c6de92bab4ea413375623a242989e5f17d24ac7347daf0db",
+  "passed": true
+}

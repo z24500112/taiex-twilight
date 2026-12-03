@@ -1,0 +1,2139 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-zigzag-inputs-20261126.json",
+  "method": "stock-intraday-zigzag-native-recaptures",
+  "inputs": {
+    "native": "c63d65f68ca4ea663d026ab1f42254d491117feaf54f428cfc5ddbe0cd5fa94b",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "recapture": "fe4a09c55d1e712f5f361584cad1c683566bc302b09f637008c6cf080b8d6989",
+    "library": "21f16843d632bc0642a959e6e703780596e7f0ca2ce70f8f9e739d5f6f7c0d92"
+  },
+  "summary": {
+    "parents": 24,
+    "minutes": {
+      "native": 694,
+      "site": 705
+    },
+    "nativeRevisions": 3,
+    "nativePlotChanges": 18,
+    "earlierSiteInputDifferences": 16,
+    "latestSiteInputDifferences": 15,
+    "minuteInputDifferences": 124,
+    "siteAggregationDifferences": 0,
+    "nativeAggregationDifferences": 2,
+    "matchedSiteRequestParents": 9,
+    "siteTrendValueDifferences": 28
+  },
+  "changedNativeInputs": [
+    {
+      "time": 1795397400000,
+      "field": "volume",
+      "before": 8497000,
+      "after": 8502000
+    },
+    {
+      "time": 1795401000000,
+      "field": "close",
+      "before": 1995,
+      "after": 2000
+    },
+    {
+      "time": 1795401000000,
+      "field": "volume",
+      "before": 2867000,
+      "after": 2962000
+    }
+  ],
+  "changedNativePlots": [
+    {
+      "time": 1795401000000,
+      "plot": "TWZZ Sum",
+      "before": 8497000,
+      "after": 8502000
+    },
+    {
+      "time": 1795402800000,
+      "plot": "TWZZ Sum",
+      "before": 13404000,
+      "after": 13409000
+    },
+    {
+      "time": 1795404600000,
+      "plot": "TWZZ Sum",
+      "before": 16271000,
+      "after": 16371000
+    },
+    {
+      "time": 1795406400000,
+      "plot": "TWZZ Volume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795408200000,
+      "plot": "TWZZ Volume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795408200000,
+      "plot": "TWZZ OtherVolume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795410000000,
+      "plot": "TWZZ Volume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795410000000,
+      "plot": "TWZZ OtherVolume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795482000000,
+      "plot": "TWZZ Volume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795482000000,
+      "plot": "TWZZ OtherVolume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795483800000,
+      "plot": "TWZZ OtherVolume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795485600000,
+      "plot": "TWZZ OtherVolume",
+      "before": 21939000,
+      "after": 22039000
+    },
+    {
+      "time": 1795487400000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    },
+    {
+      "time": 1795489200000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    },
+    {
+      "time": 1795491000000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    },
+    {
+      "time": 1795492800000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    },
+    {
+      "time": 1795494600000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    },
+    {
+      "time": 1795496400000,
+      "plot": "TWZZ OtherVolume",
+      "before": 38870000,
+      "after": 38970000
+    }
+  ],
+  "priorSiteInputs": [
+    {
+      "time": 1795141800000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2010
+    },
+    {
+      "time": 1795141800000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000
+    },
+    {
+      "time": 1795143600000,
+      "field": "open",
+      "tradingView": 2000,
+      "site": 1995
+    },
+    {
+      "time": 1795143600000,
+      "field": "volume",
+      "tradingView": 4652000,
+      "site": 4651000
+    },
+    {
+      "time": 1795397400000,
+      "field": "close",
+      "tradingView": 2020,
+      "site": 2015
+    },
+    {
+      "time": 1795397400000,
+      "field": "volume",
+      "tradingView": 8497000,
+      "site": 8611000
+    },
+    {
+      "time": 1795399200000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2020
+    },
+    {
+      "time": 1795399200000,
+      "field": "volume",
+      "tradingView": 4907000,
+      "site": 4902000
+    },
+    {
+      "time": 1795401000000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000
+    },
+    {
+      "time": 1795401000000,
+      "field": "volume",
+      "tradingView": 2867000,
+      "site": 3037000
+    },
+    {
+      "time": 1795404600000,
+      "field": "volume",
+      "tradingView": 2920000,
+      "site": 3050000
+    },
+    {
+      "time": 1795408200000,
+      "field": "close",
+      "tradingView": 2040,
+      "site": 2035
+    },
+    {
+      "time": 1795408200000,
+      "field": "volume",
+      "tradingView": 2001000,
+      "site": 2137000
+    },
+    {
+      "time": 1795483800000,
+      "field": "volume",
+      "tradingView": 1179000,
+      "site": 1180000
+    },
+    {
+      "time": 1795487400000,
+      "field": "volume",
+      "tradingView": 1163000,
+      "site": 1171000
+    },
+    {
+      "time": 1795491000000,
+      "field": "volume",
+      "tradingView": 120000,
+      "site": 125000
+    }
+  ],
+  "latestSiteInputs": [
+    {
+      "time": 1795141800000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2010
+    },
+    {
+      "time": 1795141800000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000
+    },
+    {
+      "time": 1795143600000,
+      "field": "open",
+      "tradingView": 2000,
+      "site": 1995
+    },
+    {
+      "time": 1795143600000,
+      "field": "volume",
+      "tradingView": 4652000,
+      "site": 4651000
+    },
+    {
+      "time": 1795397400000,
+      "field": "close",
+      "tradingView": 2020,
+      "site": 2015
+    },
+    {
+      "time": 1795397400000,
+      "field": "volume",
+      "tradingView": 8502000,
+      "site": 8611000
+    },
+    {
+      "time": 1795399200000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2020
+    },
+    {
+      "time": 1795399200000,
+      "field": "volume",
+      "tradingView": 4907000,
+      "site": 4902000
+    },
+    {
+      "time": 1795401000000,
+      "field": "volume",
+      "tradingView": 2962000,
+      "site": 3037000
+    },
+    {
+      "time": 1795404600000,
+      "field": "volume",
+      "tradingView": 2920000,
+      "site": 3050000
+    },
+    {
+      "time": 1795408200000,
+      "field": "close",
+      "tradingView": 2040,
+      "site": 2035
+    },
+    {
+      "time": 1795408200000,
+      "field": "volume",
+      "tradingView": 2001000,
+      "site": 2137000
+    },
+    {
+      "time": 1795483800000,
+      "field": "volume",
+      "tradingView": 1179000,
+      "site": 1180000
+    },
+    {
+      "time": 1795487400000,
+      "field": "volume",
+      "tradingView": 1163000,
+      "site": 1171000
+    },
+    {
+      "time": 1795491000000,
+      "field": "volume",
+      "tradingView": 120000,
+      "site": 125000
+    }
+  ],
+  "minuteInputs": [
+    {
+      "time": 1795141800000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2010,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141800000,
+      "field": "close",
+      "tradingView": 2005,
+      "site": 2010,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141860000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141860000,
+      "field": "volume",
+      "tradingView": 94000,
+      "site": 93000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141920000,
+      "field": "close",
+      "tradingView": 2005,
+      "site": 2010,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141920000,
+      "field": "volume",
+      "tradingView": 123000,
+      "site": 124000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141980000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795141980000,
+      "field": "close",
+      "tradingView": 2005,
+      "site": 2010,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142040000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142040000,
+      "field": "high",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142100000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142100000,
+      "field": "volume",
+      "tradingView": 85000,
+      "site": 84000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142160000,
+      "field": "close",
+      "tradingView": 2000,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142160000,
+      "field": "volume",
+      "tradingView": 197000,
+      "site": 198000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142220000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142280000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795142280000,
+      "field": "volume",
+      "tradingView": 232000,
+      "site": 231000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143240000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143240000,
+      "field": "volume",
+      "tradingView": 107000,
+      "site": 108000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143300000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143360000,
+      "field": "close",
+      "tradingView": 2000,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143420000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143420000,
+      "field": "close",
+      "tradingView": 2000,
+      "site": 2005,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143480000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143480000,
+      "field": "volume",
+      "tradingView": 112000,
+      "site": 113000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143540000,
+      "field": "open",
+      "tradingView": 2005,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143540000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143540000,
+      "field": "volume",
+      "tradingView": 197000,
+      "site": 196000,
+      "parent": 1795141800000
+    },
+    {
+      "time": 1795143600000,
+      "field": "open",
+      "tradingView": 2000,
+      "site": 1995,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795143660000,
+      "field": "volume",
+      "tradingView": 108000,
+      "site": 107000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144080000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144080000,
+      "field": "volume",
+      "tradingView": 68000,
+      "site": 69000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144140000,
+      "field": "open",
+      "tradingView": 2000,
+      "site": 1995,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144140000,
+      "field": "volume",
+      "tradingView": 71000,
+      "site": 70000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144200000,
+      "field": "volume",
+      "tradingView": 86000,
+      "site": 87000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144320000,
+      "field": "open",
+      "tradingView": 2000,
+      "site": 1995,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144380000,
+      "field": "volume",
+      "tradingView": 428000,
+      "site": 427000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144500000,
+      "field": "close",
+      "tradingView": 2005,
+      "site": 2010,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144500000,
+      "field": "volume",
+      "tradingView": 430000,
+      "site": 431000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144560000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144680000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2010,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144740000,
+      "field": "open",
+      "tradingView": 2020,
+      "site": 2015,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795144740000,
+      "field": "volume",
+      "tradingView": 116000,
+      "site": 115000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795145100000,
+      "field": "close",
+      "tradingView": 2005,
+      "site": 2010,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795145100000,
+      "field": "volume",
+      "tradingView": 101000,
+      "site": 107000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795145160000,
+      "field": "volume",
+      "tradingView": 204000,
+      "site": 198000,
+      "parent": 1795143600000
+    },
+    {
+      "time": 1795146120000,
+      "field": "volume",
+      "tradingView": 276000,
+      "site": 279000,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146180000,
+      "field": "volume",
+      "tradingView": 179000,
+      "site": 176000,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146240000,
+      "field": "close",
+      "tradingView": 2010,
+      "site": 2015,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146240000,
+      "field": "volume",
+      "tradingView": 197000,
+      "site": 203000,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146360000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146420000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2005,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795146420000,
+      "field": "volume",
+      "tradingView": 117000,
+      "site": 111000,
+      "parent": 1795145400000
+    },
+    {
+      "time": 1795149780000,
+      "field": "volume",
+      "tradingView": 288000,
+      "site": 303000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795149840000,
+      "field": "volume",
+      "tradingView": 223000,
+      "site": 209000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795149900000,
+      "field": "volume",
+      "tradingView": 162000,
+      "site": 161000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795149960000,
+      "field": "volume",
+      "tradingView": 237000,
+      "site": 238000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795150020000,
+      "field": "volume",
+      "tradingView": 204000,
+      "site": 203000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795150140000,
+      "field": "volume",
+      "tradingView": 236000,
+      "site": 241000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795150200000,
+      "field": "volume",
+      "tradingView": 279000,
+      "site": 274000,
+      "parent": 1795149000000
+    },
+    {
+      "time": 1795151040000,
+      "field": "volume",
+      "tradingView": 161000,
+      "site": 162000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151100000,
+      "field": "volume",
+      "tradingView": 341000,
+      "site": 340000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151220000,
+      "field": "volume",
+      "tradingView": 187000,
+      "site": 189000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151280000,
+      "field": "volume",
+      "tradingView": 191000,
+      "site": 189000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151640000,
+      "field": "volume",
+      "tradingView": 191000,
+      "site": 193000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151700000,
+      "field": "open",
+      "tradingView": 1980,
+      "site": 1985,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795151700000,
+      "field": "volume",
+      "tradingView": 211000,
+      "site": 209000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795152120000,
+      "field": "close",
+      "tradingView": 1980,
+      "site": 1985,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795152120000,
+      "field": "volume",
+      "tradingView": 916000,
+      "site": 917000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795152180000,
+      "field": "volume",
+      "tradingView": 550000,
+      "site": 549000,
+      "parent": 1795150800000
+    },
+    {
+      "time": 1795395600000,
+      "field": "volume",
+      "tradingView": 6809000,
+      "site": 6810000,
+      "parent": 1795395600000
+    },
+    {
+      "time": 1795395660000,
+      "field": "open",
+      "tradingView": 1985,
+      "site": 1980,
+      "parent": 1795395600000
+    },
+    {
+      "time": 1795395660000,
+      "field": "volume",
+      "tradingView": 1266000,
+      "site": 1265000,
+      "parent": 1795395600000
+    },
+    {
+      "time": 1795395900000,
+      "field": "volume",
+      "tradingView": 525000,
+      "site": 527000,
+      "parent": 1795395600000
+    },
+    {
+      "time": 1795395960000,
+      "field": "volume",
+      "tradingView": 1596000,
+      "site": 1594000,
+      "parent": 1795395600000
+    },
+    {
+      "time": 1795398780000,
+      "field": "close",
+      "tradingView": 2015,
+      "site": 2010,
+      "parent": 1795397400000
+    },
+    {
+      "time": 1795398780000,
+      "field": "volume",
+      "tradingView": 72000,
+      "site": 73000,
+      "parent": 1795397400000
+    },
+    {
+      "time": 1795398840000,
+      "field": "open",
+      "tradingView": 2010,
+      "site": 2015,
+      "parent": 1795397400000
+    },
+    {
+      "time": 1795398840000,
+      "field": "volume",
+      "tradingView": 213000,
+      "site": 212000,
+      "parent": 1795397400000
+    },
+    {
+      "time": 1795399080000,
+      "field": "volume",
+      "tradingView": 11000,
+      "site": 36000,
+      "parent": 1795397400000
+    },
+    {
+      "time": 1795399140000,
+      "parent": 1795397400000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795399140000,
+        "closeTime": 1795399200000,
+        "open": 2020,
+        "high": 2020,
+        "low": 2015,
+        "close": 2015,
+        "volume": 84000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795399200000,
+      "field": "open",
+      "tradingView": 2015,
+      "site": 2020,
+      "parent": 1795399200000
+    },
+    {
+      "time": 1795399200000,
+      "field": "volume",
+      "tradingView": 180000,
+      "site": 175000,
+      "parent": 1795399200000
+    },
+    {
+      "time": 1795400400000,
+      "field": "volume",
+      "tradingView": 285000,
+      "site": 286000,
+      "parent": 1795399200000
+    },
+    {
+      "time": 1795400460000,
+      "field": "volume",
+      "tradingView": 93000,
+      "site": 92000,
+      "parent": 1795399200000
+    },
+    {
+      "time": 1795401780000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 1990,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795401780000,
+      "field": "volume",
+      "tradingView": 317000,
+      "site": 318000,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795401840000,
+      "field": "open",
+      "tradingView": 1990,
+      "site": 1995,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795401840000,
+      "field": "volume",
+      "tradingView": 52000,
+      "site": 51000,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795402620000,
+      "field": "high",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795402620000,
+      "field": "low",
+      "tradingView": 1995,
+      "site": 1990,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795402620000,
+      "field": "close",
+      "tradingView": 1995,
+      "site": 2000,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795402620000,
+      "field": "volume",
+      "tradingView": 8000,
+      "site": 108000,
+      "parent": 1795401000000
+    },
+    {
+      "time": 1795402680000,
+      "parent": 1795401000000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795402680000,
+        "closeTime": 1795402740000,
+        "open": 2000,
+        "high": 2000,
+        "low": 1995,
+        "close": 2000,
+        "volume": 35000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795402740000,
+      "parent": 1795401000000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795402740000,
+        "closeTime": 1795402800000,
+        "open": 2000,
+        "high": 2000,
+        "low": 1995,
+        "close": 2000,
+        "volume": 35000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795406220000,
+      "field": "low",
+      "tradingView": 2035,
+      "site": 2030,
+      "parent": 1795404600000
+    },
+    {
+      "time": 1795406220000,
+      "field": "volume",
+      "tradingView": 3000,
+      "site": 37000,
+      "parent": 1795404600000
+    },
+    {
+      "time": 1795406280000,
+      "parent": 1795404600000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795406280000,
+        "closeTime": 1795406340000,
+        "open": 2035,
+        "high": 2035,
+        "low": 2030,
+        "close": 2035,
+        "volume": 49000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795406340000,
+      "parent": 1795404600000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795406340000,
+        "closeTime": 1795406400000,
+        "open": 2035,
+        "high": 2035,
+        "low": 2030,
+        "close": 2035,
+        "volume": 47000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795408860000,
+      "field": "close",
+      "tradingView": 2040,
+      "site": 2035,
+      "parent": 1795408200000
+    },
+    {
+      "time": 1795408860000,
+      "field": "volume",
+      "tradingView": 43000,
+      "site": 44000,
+      "parent": 1795408200000
+    },
+    {
+      "time": 1795408920000,
+      "field": "volume",
+      "tradingView": 31000,
+      "site": 30000,
+      "parent": 1795408200000
+    },
+    {
+      "time": 1795409820000,
+      "field": "close",
+      "tradingView": 2040,
+      "site": 2035,
+      "parent": 1795408200000
+    },
+    {
+      "time": 1795409820000,
+      "field": "volume",
+      "tradingView": 31000,
+      "site": 58000,
+      "parent": 1795408200000
+    },
+    {
+      "time": 1795409880000,
+      "parent": 1795408200000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795409880000,
+        "closeTime": 1795409940000,
+        "open": 2040,
+        "high": 2040,
+        "low": 2035,
+        "close": 2040,
+        "volume": 31000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795409940000,
+      "parent": 1795408200000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795409940000,
+        "closeTime": 1795410000000,
+        "open": 2040,
+        "high": 2040,
+        "low": 2035,
+        "close": 2035,
+        "volume": 78000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795410480000,
+      "field": "close",
+      "tradingView": 2035,
+      "site": 2030,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795410480000,
+      "field": "volume",
+      "tradingView": 393000,
+      "site": 394000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795410540000,
+      "field": "volume",
+      "tradingView": 178000,
+      "site": 177000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411020000,
+      "field": "close",
+      "tradingView": 2030,
+      "site": 2025,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411020000,
+      "field": "volume",
+      "tradingView": 86000,
+      "site": 87000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411080000,
+      "field": "open",
+      "tradingView": 2025,
+      "site": 2030,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411080000,
+      "field": "volume",
+      "tradingView": 84000,
+      "site": 85000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411140000,
+      "field": "open",
+      "tradingView": 2025,
+      "site": 2030,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411140000,
+      "field": "volume",
+      "tradingView": 122000,
+      "site": 121000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795411260000,
+      "field": "volume",
+      "tradingView": 153000,
+      "site": 152000,
+      "parent": 1795410000000
+    },
+    {
+      "time": 1795484400000,
+      "field": "volume",
+      "tradingView": 9000,
+      "site": 10000,
+      "parent": 1795483800000
+    },
+    {
+      "time": 1795484460000,
+      "field": "volume",
+      "tradingView": 21000,
+      "site": 20000,
+      "parent": 1795483800000
+    },
+    {
+      "time": 1795485540000,
+      "field": "volume",
+      "tradingView": 3000,
+      "site": 4000,
+      "parent": 1795483800000
+    },
+    {
+      "time": 1795489020000,
+      "field": "volume",
+      "tradingView": 1000,
+      "site": 4000,
+      "parent": 1795487400000
+    },
+    {
+      "time": 1795489080000,
+      "parent": 1795487400000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795489080000,
+        "closeTime": 1795489140000,
+        "open": 2230,
+        "high": 2230,
+        "low": 2230,
+        "close": 2230,
+        "volume": 3000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795489140000,
+      "parent": 1795487400000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795489140000,
+        "closeTime": 1795489200000,
+        "open": 2230,
+        "high": 2230,
+        "low": 2230,
+        "close": 2230,
+        "volume": 2000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795492680000,
+      "parent": 1795491000000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795492680000,
+        "closeTime": 1795492740000,
+        "open": 2230,
+        "high": 2230,
+        "low": 2230,
+        "close": 2230,
+        "volume": 2000,
+        "missing": false
+      }
+    },
+    {
+      "time": 1795492740000,
+      "parent": 1795491000000,
+      "field": "presence",
+      "tradingView": null,
+      "site": {
+        "time": 1795492740000,
+        "closeTime": 1795492800000,
+        "open": 2230,
+        "high": 2230,
+        "low": 2230,
+        "close": 2230,
+        "volume": 3000,
+        "missing": false
+      }
+    }
+  ],
+  "nativeAggregation": [
+    {
+      "time": 1795401000000,
+      "field": "close",
+      "parent": 2000,
+      "fromMinutes": 1995
+    },
+    {
+      "time": 1795401000000,
+      "field": "volume",
+      "parent": 2962000,
+      "fromMinutes": 2867000
+    }
+  ],
+  "siteAggregation": [],
+  "diagnostic": {
+    "earlierReplay": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1795399200000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        }
+      },
+      "compared": 360,
+      "differences": 0,
+      "drawings": {
+        "pivots": 6,
+        "lines": 6,
+        "labels": 6,
+        "differences": 0,
+        "failures": [],
+        "unobservedPivots": [
+          2
+        ]
+      }
+    },
+    "latestReplay": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1795399200000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        }
+      },
+      "compared": 360,
+      "differences": 0,
+      "drawings": {
+        "pivots": 6,
+        "lines": 6,
+        "labels": 6,
+        "differences": 0,
+        "failures": [],
+        "unobservedPivots": [
+          2
+        ]
+      },
+      "recordedDrawings": {
+        "lines": 6,
+        "labels": 6,
+        "geometry": {
+          "compared": 50,
+          "differences": []
+        },
+        "text": {
+          "compared": 6,
+          "differences": []
+        }
+      }
+    },
+    "siteReplay": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 18,
+          "differences": 12,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 266000,
+          "first": {
+            "time": 1795401000000,
+            "expected": 8502000,
+            "actual": 8611000,
+            "present": true
+          }
+        },
+        "TWZZ High": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 18,
+          "differences": 5,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 266000,
+          "first": {
+            "time": 1795406400000,
+            "expected": 22039000,
+            "actual": 22218000,
+            "present": true
+          }
+        },
+        "TWZZ Start": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1795399200000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 18,
+          "differences": 11,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 445000,
+          "first": {
+            "time": 1795408200000,
+            "expected": 22039000,
+            "actual": 22218000,
+            "present": true
+          }
+        }
+      },
+      "compared": 360,
+      "differences": 28,
+      "drawings": {
+        "pivots": 6,
+        "lines": 6,
+        "labels": 6,
+        "differences": 0,
+        "failures": [],
+        "unobservedPivots": [
+          2
+        ]
+      }
+    },
+    "objectReplay": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1795399200000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 18,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1795395600000,
+          "lastValid": 1795496400000,
+          "maxError": 0
+        }
+      },
+      "compared": 360,
+      "differences": 0,
+      "drawings": {
+        "pivots": 6,
+        "lines": 6,
+        "labels": 6,
+        "differences": 0,
+        "failures": [],
+        "unobservedPivots": [
+          2
+        ]
+      },
+      "recordedDrawings": {
+        "lines": 6,
+        "labels": 6,
+        "geometry": {
+          "compared": 50,
+          "differences": []
+        },
+        "text": {
+          "compared": 6,
+          "differences": []
+        }
+      }
+    },
+    "nativeRequest": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1"
+        ]
+      ],
+      "logs": {
+        "parents": 24,
+        "compared": 5054,
+        "differences": []
+      }
+    },
+    "siteRequest": {
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1"
+        ]
+      ],
+      "logs": {
+        "parents": 24,
+        "compared": 5131,
+        "differences": []
+      }
+    },
+    "matchedSiteRequest": {
+      "parents": 9,
+      "compared": 1931,
+      "differences": []
+    }
+  },
+  "siteTrendComparedOnIdenticalInputs": false,
+  "verifiedSubset": true,
+  "passed": false
+}

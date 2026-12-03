@@ -1,0 +1,264 @@
+package research
+
+import (
+	"context"
+	"fmt"
+	"sort"
+	"strings"
+	"time"
+	"twstock/internal/analysis"
+	"twstock/internal/store"
+)
+
+const LegacyEngineVersion = "research-v1"
+
+// Shared with every research field family to match the chart windows.
+var chipPeriods = []int{1, 5, 10, 20, 30}
+
+type chipField struct {
+	Participant string
+	Period      int
+	Capital     bool
+}
+
+func chipFieldByID(id string) (chipField, bool) {
+	for _, name := range []string{"foreign", "trust", "broker"} {
+		for _, n := range chipPeriods {
+			if id == fmt.Sprintf("%s_net_lots%d", name, n) {
+				return chipField{name, n, false}, true
+			}
+			if id == fmt.Sprintf("%s_capital%d", name, n) {
+				return chipField{name, n, true}, true
+			}
+		}
+	}
+	return chipField{}, false
+}
+
+func supportedEngine(version string) bool {
+	return usesChartVolume(version) || version == IntervalEngineVersion || version == HolderEngineVersion || version == ChipEngineVersion || version == LegacyEngineVersion
+}
+
+func usesChartVolume(version string) bool {
+	return usesWholeChips(version) || version == VolumeEngineVersion
+}
+
+func usesWholeChips(version string) bool {
+	return version == EngineVersion || version == LegacyHornEngineVersion || version == WholeChipEngineVersion
+}
+
+// Stored with results so a historical explanation retains its effective shares,
+// missing dates and source revisions, even after the underlying data changes.
+type ChipFieldInfo struct {
+	Rounding            string                   `json:"rounding,omitempty"`
+	SharesSource        *string                  `json:"shares_source,omitempty"`
+	Ranking             *analysis.BrokerInterval `json:"ranking,omitempty"`
+	StatDate            string                   `json:"stat_date,omitempty"`
+	PreviousStatDate    string                   `json:"previous_stat_date,omitempty"`
+	PublicationVerified *bool                    `json:"publication_verified,omitempty"`
+	Note                string                   `json:"note,omitempty"`
+	Date                string                   `json:"date"`
+	From                string                   `json:"from"`
+	Period              int                      `json:"period"`
+	Status              string                   `json:"status"`
+	Reason              string                   `json:"reason,omitempty"`
+	MissingDates        []string                 `json:"missing_dates"`
+	SharesDate          *string                  `json:"shares_date,omitempty"`
+	Issued              *float64                 `json:"issued_shares,omitempty"`
+	Sources             []string                 `json:"sources"`
+	Revision            int64                    `json:"revision"`
+	Algorithm           string                   `json:"algorithm"`
+}
+
+func chipDays(rows []map[string]any) []analysis.ChipDay {
+	ptr := func(v any) *float64 {
+		if n, ok := num(v); ok {
+			return &n
+		}
+		return nil
+	}
+	str := func(v any) *string {
+		if v == nil {
+			return nil
+		}
+		s := text(v)
+		return &s
+	}
+	days := make([]analysis.ChipDay, 0, len(rows))
+	for _, r := range rows {
+		days = append(days, analysis.ChipDay{Volume: ptr(r["volume"]), Date: text(r["date"]), HasPrice: r["has_price"] == true, Foreign: ptr(r["foreign_net"]), Trust: ptr(r["trust_net"]), Broker: ptr(r["broker_net"]), Issued: ptr(r["issued"]), SharesDate: str(r["shares_date"]), SharesSource: str(r["shares_source"]), InstitutionSource: str(r["institution_source"]), BrokerSource: str(r["broker_source"]), ConfirmedNoTrades: r["confirmed_zero"] == true, Revision: int64(number(r["revision"]))})
+		d := &days[len(days)-1]
+		d.ForeignBuy, d.ForeignSell = ptr(r["foreign_buy"]), ptr(r["foreign_sell"])
+		d.TrustBuy, d.TrustSell = ptr(r["trust_buy"]), ptr(r["trust_sell"])
+	}
+	return days
+}
+
+func chipReason(status string, dates []string) string {
+	switch status {
+	case "new_listing":
+		return "新掛牌，尚未累積完整交易日期間"
+	case "insufficient_history":
+		return "已載入交易日不足計算期間"
+	case "missing_data":
+		return "期間缺少正式行情或籌碼資料：" + strings.Join(dates, "、")
+	case "missing_shares":
+		return "截止日期缺少有效歷史發行股數"
+	case "not_applicable":
+		return "此標的不適用公司股本比例"
+	}
+	return ""
+}
+
+func applyChipFields(bars []Bar, days []analysis.ChipDay, inst Instrument) {
+	byDate := map[string]*Bar{}
+	for i := range bars {
+		byDate[bars[i].Date] = &bars[i]
+	}
+	for _, p := range analysis.DeriveChipHistoryPeriods(days, inst.Kind, inst.Listed, chipPeriods) {
+		b := byDate[p.Date]
+		if b == nil {
+			continue
+		}
+		b.FieldInfo = map[string]ChipFieldInfo{}
+		for _, actor := range []struct {
+			name    string
+			windows []analysis.ChipWindow
+		}{{"foreign", p.Foreign}, {"trust", p.Trust}, {"broker", p.Broker}} {
+			for _, w := range actor.windows {
+				for _, capital := range []bool{false, true} {
+					id := fmt.Sprintf("%s_net_lots%d", actor.name, w.Period)
+					value, status := w.NetShares, w.Status
+					if capital {
+						id = fmt.Sprintf("%s_capital%d", actor.name, w.Period)
+						value = w.Ratio
+						if inst.Kind != "stock" {
+							status = "not_applicable"
+						}
+					}
+					b.Values[id] = nil
+					if value != nil {
+						n := *value
+						if !capital {
+							n /= 1000
+							status = "complete"
+						}
+						b.Values[id] = n
+					}
+					info := ChipFieldInfo{Date: p.Date, From: w.From, Period: w.Period, Status: status, Reason: chipReason(status, w.MissingDates), MissingDates: w.MissingDates, Sources: w.Sources, Revision: w.Revision, Algorithm: analysis.ChipHistoryVersion}
+					if capital {
+						info.SharesDate = p.SharesDate
+						info.Issued = p.Issued
+						if p.SharesSource != nil {
+							info.Sources = append(append([]string{}, info.Sources...), *p.SharesSource)
+						}
+					}
+					b.FieldInfo[id] = info
+				}
+			}
+		}
+	}
+}
+
+func operandInfo(bars []Bar, i int, o Operand) *ChipFieldInfo {
+	i -= o.Lag
+	if i < 0 || i >= len(bars) {
+		return nil
+	}
+	if info, ok := bars[i].FieldInfo[o.Field]; ok {
+		return &info
+	}
+	return nil
+}
+
+func operandMissingReason(bars []Bar, i int, o Operand) string {
+	if o.Field == "" {
+		return ""
+	}
+	i -= o.Lag
+	if i < 0 || i >= len(bars) {
+		return "計算期間不足"
+	}
+	start := i
+	if o.Aggregate != "" {
+		start = i - max(1, o.Window) + 1
+	}
+	if start < 0 {
+		return "期間運算暖機資料不足"
+	}
+	for j := start; j <= i; j++ {
+		if info, ok := bars[j].FieldInfo[o.Field]; ok && info.Reason != "" {
+			return info.Reason
+		}
+	}
+	return "必要欄位缺漏或尚未公布"
+}
+
+// Check the same windows as chart/preview without downloading supplemental data.
+func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks []Instrument, start, end string) ([]Missing, error) {
+	fields := []string{}
+	for id := range NeededFields(d) {
+		_, _, interval := intervalField(id)
+		_, whole := wholeChipFieldByID(id)
+		if _, ok := chipFieldByID(id); ok || interval || whole {
+			fields = append(fields, id)
+		}
+	}
+	sort.Strings(fields)
+	out := []Missing{}
+	if len(fields) == 0 {
+		return out, nil
+	}
+	from, _ := time.Parse("2006-01-02", start)
+	for _, inst := range stocks {
+		queryInstrument := inst
+		queryInstrument.Listed = ""
+		rows, err := loadCoreRows(ctx, s, queryInstrument, from.AddDate(0, 0, -2000).Format("2006-01-02"), end)
+		if err != nil {
+			return nil, err
+		}
+		days := chipDays(rows)
+		bars := make([]Bar, len(days))
+		for i, day := range days {
+			bars[i] = Bar{Date: day.Date, Values: map[string]any{}}
+		}
+		applyChipFields(bars, days, inst)
+		if needsWholeChips(d, false) {
+			applyWholeInstitutionFields(bars, days, inst)
+		}
+		if needsInterval(d) {
+			if _, err = loadIntervalFieldsRounded(ctx, s, bars, days, inst, needsWholeChips(d, true)); err != nil {
+				return nil, err
+			}
+		}
+		for _, id := range fields {
+			f, _ := FieldByID(id)
+			miss := Missing{Symbol: inst.Symbol, Dataset: "每日籌碼指標"}
+			for i, b := range bars {
+				if b.Date < start || b.Date > end || (inst.Listed != "" && b.Date < inst.Listed) {
+					continue
+				}
+				j := i
+				if d.Type == "intraday" {
+					j--
+				}
+				if j >= 0 && bars[j].Values[id] != nil {
+					continue
+				}
+				if miss.Count == 0 {
+					miss.Start = b.Date
+					miss.Reason = f.Name + "：計算期間不足"
+					if j >= 0 {
+						miss.Reason = f.Name + "：" + bars[j].FieldInfo[id].Reason
+					}
+				}
+				miss.End = b.Date
+				miss.Count++
+			}
+			if miss.Count > 0 {
+				out = append(out, miss)
+			}
+		}
+	}
+	return out, nil
+}

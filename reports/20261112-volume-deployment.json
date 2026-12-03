@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-12T00:30:38.7722110+08:00",
+  "local_health": {
+    "cache": true,
+    "status": "ok"
+  },
+  "public_health": {
+    "cache": true,
+    "status": "ok"
+  },
+  "local_asset": "/assets/index-BUYL6pna.js",
+  "public_asset": "/assets/index-BUYL6pna.js",
+  "formula_tests": 76,
+  "browser_viewports": [
+    1440,
+    390
+  ],
+  "chart_periods": [
+    "day",
+    1,
+    5,
+    10,
+    15,
+    30,
+    60
+  ],
+  "rollback_image": "twstock-local:before-volume-overlay-20261112",
+  "volume_3324": {
+    "mean5_lots": 4874.6112,
+    "date": "2026-11-11",
+    "tone": "green",
+    "volume_lots": 4738.496,
+    "previous_volume_lots": 6637.379,
+    "mean20_lots": 4233.3014,
+    "percent": 97.20767063432669
+  }
+}

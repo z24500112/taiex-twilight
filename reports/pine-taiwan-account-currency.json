@@ -1,0 +1,3831 @@
+{
+  "fixture": "pine-tv-taiwan-account-currency-20261128.json",
+  "fixture_sha256": "f666339f16f58af23c7af976289eeb6ca710f89f9cf7c2e31f1b50b52b9d9248",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "siteRates": {
+    "file": "pine-site-taiwan-account-currency-20261128.json",
+    "sha256": "9d3470f92dffbf9989d4d47c18e756b5d27d557f336bdc030dfecee38e1261a4"
+  },
+  "rateReference": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+  "extendedRateReference": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+  "cases": [
+    {
+      "id": "twd-open",
+      "lane": "site",
+      "source_sha256": "674cc83c7878197eaf7e11216a9e03e7537a8c80caa4ae4657edce7357e086b3",
+      "csv_sha256": "2de970b05e301b33c1b074a88106a16ed0e6f39dea1cf4bcf62573549d7db80c",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "eb15559ffc2059d2e05854416aca7e832e64b0ad35d60b7dc2a6868f7997f7bd"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a3728e0b70677e94cda489868453cb65424f8fdbfa79aa4354e52a50cb5d48f2"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a794753af59b5f20eeef434b0a302b855aa04bd657e1aee062e4ea3f9e8bd501"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "04331f70adc82d060a86ce46a346571ed3b3a6322352aa017c932c1fc9bcc279"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2daffbde83d86628210328f4147b19ce3c8063ec834fb6330a8bdcd923e23ae6"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "624a2e15e10f851b868e23a5d82beeda56811eeebfb2c1472dd34c00a54abb5b"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "40187fa50b8259262cd6228a00072564e358766999818e0f4828bcb406eb47ac"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "usd-open",
+      "lane": "native-rates",
+      "source_sha256": "a680a7642ffd0d33593fa7814edd1a91dcc1efe7297d66a2b7e000576b90e96a",
+      "csv_sha256": "f6e407c623b428cea57186fa559b96f2f2d9596294b72e6283a0abfa23d2a771",
+      "status": "model",
+      "rate_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c73d8c7a3c3f29bceb3eeb12f9c070603889025dbbee5d0812314a66c7af2871"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c6f8dc3f9d96783c5dfeee4e8b9e6b5326ea160ef53b6d60e15cfbf372b5f2cb"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 86,
+          "firstValid": 1756947600000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "6fae5fcac6423af5de2834706134d062c51fb76cde0ff722d89caabc4ac52d0d"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 92,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9510608542e6773d8328665389b30f85d28376c6f2fc792e813971194926eb20"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c73d8c7a3c3f29bceb3eeb12f9c070603889025dbbee5d0812314a66c7af2871"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "8e454959342797ed8747949b345ec7f10a8b59f6242b14a360fbd7a87fe4187c"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "eb15559ffc2059d2e05854416aca7e832e64b0ad35d60b7dc2a6868f7997f7bd"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a3728e0b70677e94cda489868453cb65424f8fdbfa79aa4354e52a50cb5d48f2"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a794753af59b5f20eeef434b0a302b855aa04bd657e1aee062e4ea3f9e8bd501"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "04331f70adc82d060a86ce46a346571ed3b3a6322352aa017c932c1fc9bcc279"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "fa9c8d786d8a5cf3f25e47bb9f5bfebeb852ef726459fd379489749283eb38ac"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c407922b939737d31b87e04791e12589fcb3565ece0cdd0ac4b6c0c6c10c2343"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ac95bc7271c6ff06231ae9df33c5b27cae5b4eace92517557d08f8ae7146b5da"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-open",
+      "lane": "common-history",
+      "source_sha256": "a680a7642ffd0d33593fa7814edd1a91dcc1efe7297d66a2b7e000576b90e96a",
+      "csv_sha256": "f6e407c623b428cea57186fa559b96f2f2d9596294b72e6283a0abfa23d2a771",
+      "status": "model",
+      "rate_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 0.03261,
+            "present": true
+          },
+          "replay_sha256": "1895da5dca672ee8b55d773585d8829725766b837494a160b7e7e55561876dc5"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30.665440049064703,
+            "present": true
+          },
+          "replay_sha256": "e0e535ae25ac4fcb81eab921609aa8f7225381e201cc8b25d8c4347567b67639"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 11,
+          "missing": 86,
+          "firstValid": 1756947600000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756861200000,
+            "expected": null,
+            "actual": -37.66984,
+            "present": true
+          },
+          "replay_sha256": "103c92b6af35ed653feeade304fcf85c0d05449d48705a5325bf30efa7c64a8d"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 17,
+          "missing": 92,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756861200000,
+            "expected": null,
+            "actual": -35720.88439982755,
+            "present": true
+          },
+          "replay_sha256": "460e85ae85d38a3cc0ed547a9ecbc535c2ea0679a75bd2b1b4c8874cf137f734"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 0.03261,
+            "present": true
+          },
+          "replay_sha256": "1895da5dca672ee8b55d773585d8829725766b837494a160b7e7e55561876dc5"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30.612,
+            "present": true
+          },
+          "replay_sha256": "2def80c1fff6de800f8fc557683e6352cf538a8061c51fe24552e0fa98c8da96"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "eb15559ffc2059d2e05854416aca7e832e64b0ad35d60b7dc2a6868f7997f7bd"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a3728e0b70677e94cda489868453cb65424f8fdbfa79aa4354e52a50cb5d48f2"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a794753af59b5f20eeef434b0a302b855aa04bd657e1aee062e4ea3f9e8bd501"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "04331f70adc82d060a86ce46a346571ed3b3a6322352aa017c932c1fc9bcc279"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 11,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 116.06592,
+          "first": {
+            "time": 1756861200000,
+            "expected": 10,
+            "actual": 0.32474000000000003,
+            "present": true
+          },
+          "replay_sha256": "26a5dfa94462ae2a2c50877bc2acf1ccd208a5dab3bdf0fa8fca649e6ba87985"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 297,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 135.35512,
+          "first": {
+            "time": 1757034000000,
+            "expected": 40,
+            "actual": 1.30088,
+            "present": true
+          },
+          "replay_sha256": "b1daf8a65042817556b29137c9a77da0a7c58dd550cc60b02c63652dcc93c5a1"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 20,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 174.05424,
+          "first": {
+            "time": 1757034000000,
+            "expected": 40,
+            "actual": 1.30088,
+            "present": true
+          },
+          "replay_sha256": "1e26ea95a0e78c10d42225bf65612845c6c730a6e0709ece57abbd531b77c371"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 5,
+            "first": {
+              "trade": 1,
+              "expected": 40,
+              "actual": 1.3
+            }
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 6,
+            "first": {
+              "trade": 1,
+              "expected": 40,
+              "actual": 1.3
+            }
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 6,
+            "first": {
+              "trade": 1,
+              "expected": 20,
+              "actual": 0.65
+            }
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-open",
+      "lane": "site",
+      "source_sha256": "a680a7642ffd0d33593fa7814edd1a91dcc1efe7297d66a2b7e000576b90e96a",
+      "csv_sha256": "f6e407c623b428cea57186fa559b96f2f2d9596294b72e6283a0abfa23d2a771",
+      "status": "diagnostic",
+      "diagnostic": "本站尚無對應的總經或匯率資料集",
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "twd-close",
+      "lane": "site",
+      "source_sha256": "058bd4f652cfc2552f6d2bc502d5f861db095ebe2f334443309ea1f48b20a8f7",
+      "csv_sha256": "929ef36eed5483d95ccb9b000f0bac68db479c01285c7be25213845ef03ba207",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "6406be0a147626ce9e3d4c7fa85edd54e3359a7023b533a934b190eed349de9c"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "615bc7faf98a95c7bce571408074cee0bb13d966360bf7e6eaa38b7c8e7f158f"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "422c10efc3bc8ec42ee4db4aa3fab292da484a0501b66ad20dbdc116704348e5"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "03bcbb0ac55bd47b33988d345d834baa6d30b31e8e99b85ca8dc4c2adfa2898d"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "98988c74aea54b3bde3cf15b8553321a0556374e8bc3ab528e720185e9077ba9"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "7e3369e93ba629b03243da240c1c6c1c1e52d8f7dc87bca0928268ad11e84406"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "cc10296601626eb8bb6daf1fd5ee998a851ef421479c3912dca5f5d755929bad"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "11c259b93814608f49280a5b904dea6d24208ef3ff6e173e8c029b7184f46c88"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "default-direct",
+      "lane": "site",
+      "source_sha256": "14678e4c706bf7ca5ef4ada1eb821bfc9e4498b4deff7f45e9b4e83d3337af22",
+      "csv_sha256": "bc4a544963d839b90550fde8ad5b7797a21feec93af9f58ff854d1105e56541f",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "6406be0a147626ce9e3d4c7fa85edd54e3359a7023b533a934b190eed349de9c"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "615bc7faf98a95c7bce571408074cee0bb13d966360bf7e6eaa38b7c8e7f158f"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "422c10efc3bc8ec42ee4db4aa3fab292da484a0501b66ad20dbdc116704348e5"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "03bcbb0ac55bd47b33988d345d834baa6d30b31e8e99b85ca8dc4c2adfa2898d"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "98988c74aea54b3bde3cf15b8553321a0556374e8bc3ab528e720185e9077ba9"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "7e3369e93ba629b03243da240c1c6c1c1e52d8f7dc87bca0928268ad11e84406"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "cc10296601626eb8bb6daf1fd5ee998a851ef421479c3912dca5f5d755929bad"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "11c259b93814608f49280a5b904dea6d24208ef3ff6e173e8c029b7184f46c88"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "none-direct",
+      "lane": "site",
+      "source_sha256": "c2a5190bda26d57f7d64c62f5e6c33320dd72e07691c1db51f1bd2127312b4b0",
+      "csv_sha256": "bc4a544963d839b90550fde8ad5b7797a21feec93af9f58ff854d1105e56541f",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "6406be0a147626ce9e3d4c7fa85edd54e3359a7023b533a934b190eed349de9c"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "615bc7faf98a95c7bce571408074cee0bb13d966360bf7e6eaa38b7c8e7f158f"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "422c10efc3bc8ec42ee4db4aa3fab292da484a0501b66ad20dbdc116704348e5"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "03bcbb0ac55bd47b33988d345d834baa6d30b31e8e99b85ca8dc4c2adfa2898d"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "98988c74aea54b3bde3cf15b8553321a0556374e8bc3ab528e720185e9077ba9"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "7e3369e93ba629b03243da240c1c6c1c1e52d8f7dc87bca0928268ad11e84406"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "cc10296601626eb8bb6daf1fd5ee998a851ef421479c3912dca5f5d755929bad"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "11c259b93814608f49280a5b904dea6d24208ef3ff6e173e8c029b7184f46c88"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "usd-close",
+      "lane": "native-rates",
+      "source_sha256": "ad7a96978e745d8724b8eed21802373babb41380051ce85da7cca81451cc5489",
+      "csv_sha256": "547a3b9baf94bdd5b7f9e8804ca0af08473df1920c572d6d79cd6ab59456efa5",
+      "status": "model",
+      "rate_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c73d8c7a3c3f29bceb3eeb12f9c070603889025dbbee5d0812314a66c7af2871"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c6f8dc3f9d96783c5dfeee4e8b9e6b5326ea160ef53b6d60e15cfbf372b5f2cb"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 86,
+          "firstValid": 1756947600000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "6fae5fcac6423af5de2834706134d062c51fb76cde0ff722d89caabc4ac52d0d"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 92,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9510608542e6773d8328665389b30f85d28376c6f2fc792e813971194926eb20"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c73d8c7a3c3f29bceb3eeb12f9c070603889025dbbee5d0812314a66c7af2871"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "8e454959342797ed8747949b345ec7f10a8b59f6242b14a360fbd7a87fe4187c"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "6406be0a147626ce9e3d4c7fa85edd54e3359a7023b533a934b190eed349de9c"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "615bc7faf98a95c7bce571408074cee0bb13d966360bf7e6eaa38b7c8e7f158f"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "422c10efc3bc8ec42ee4db4aa3fab292da484a0501b66ad20dbdc116704348e5"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "03bcbb0ac55bd47b33988d345d834baa6d30b31e8e99b85ca8dc4c2adfa2898d"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "98988c74aea54b3bde3cf15b8553321a0556374e8bc3ab528e720185e9077ba9"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "50ed66b2c04756c47e6c78a70f21fd1556fa3d791c1fcd5e8daf0864c0dc1f1a"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "aec2f1f03c4c578749cb696976d84702ba4ccec91dad4aa17d4562bdb1a02c8c"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "57b0b265145cf6bc55761301f44198ab4c38d63efdb63569086197905df81545"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-close",
+      "lane": "common-history",
+      "source_sha256": "ad7a96978e745d8724b8eed21802373babb41380051ce85da7cca81451cc5489",
+      "csv_sha256": "547a3b9baf94bdd5b7f9e8804ca0af08473df1920c572d6d79cd6ab59456efa5",
+      "status": "model",
+      "rate_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 0.03261,
+            "present": true
+          },
+          "replay_sha256": "1895da5dca672ee8b55d773585d8829725766b837494a160b7e7e55561876dc5"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30.665440049064703,
+            "present": true
+          },
+          "replay_sha256": "e0e535ae25ac4fcb81eab921609aa8f7225381e201cc8b25d8c4347567b67639"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 11,
+          "missing": 86,
+          "firstValid": 1756947600000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756861200000,
+            "expected": null,
+            "actual": -37.66984,
+            "present": true
+          },
+          "replay_sha256": "103c92b6af35ed653feeade304fcf85c0d05449d48705a5325bf30efa7c64a8d"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 17,
+          "missing": 92,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756861200000,
+            "expected": null,
+            "actual": -35720.88439982755,
+            "present": true
+          },
+          "replay_sha256": "460e85ae85d38a3cc0ed547a9ecbc535c2ea0679a75bd2b1b4c8874cf137f734"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 0.03261,
+            "present": true
+          },
+          "replay_sha256": "1895da5dca672ee8b55d773585d8829725766b837494a160b7e7e55561876dc5"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30.612,
+            "present": true
+          },
+          "replay_sha256": "2def80c1fff6de800f8fc557683e6352cf538a8061c51fe24552e0fa98c8da96"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "6406be0a147626ce9e3d4c7fa85edd54e3359a7023b533a934b190eed349de9c"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "615bc7faf98a95c7bce571408074cee0bb13d966360bf7e6eaa38b7c8e7f158f"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "422c10efc3bc8ec42ee4db4aa3fab292da484a0501b66ad20dbdc116704348e5"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "03bcbb0ac55bd47b33988d345d834baa6d30b31e8e99b85ca8dc4c2adfa2898d"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "98988c74aea54b3bde3cf15b8553321a0556374e8bc3ab528e720185e9077ba9"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 10,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 217.6236,
+          "first": {
+            "time": 1757379600000,
+            "expected": -60,
+            "actual": -1.9734599999999998,
+            "present": true
+          },
+          "replay_sha256": "c1feed751f12afcf6a5666be91a790cc04398fbc052a3c9a535d2e13d066f153"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 293,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 338.5424450000002,
+          "first": {
+            "time": 1757552400000,
+            "expected": -135,
+            "actual": -4.440825,
+            "present": true
+          },
+          "replay_sha256": "f88469566e6e2c46a9aee0c20ee4ea9ab3ef2c9c092b216ca4af09c154b4cafb"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 20,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 217.6236,
+          "first": {
+            "time": 1757552400000,
+            "expected": -135,
+            "actual": -4.440825,
+            "present": true
+          },
+          "replay_sha256": "e6f88038b93e209e5401c435b4db6809411e2c211fba84cc3ab3a17a6dda1b1b"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 5,
+            "first": {
+              "trade": 2,
+              "expected": -135,
+              "actual": -4.44
+            }
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 3,
+            "first": {
+              "trade": 1,
+              "expected": 30,
+              "actual": 0.98
+            }
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 6,
+            "first": {
+              "trade": 1,
+              "expected": 30,
+              "actual": 0.97
+            }
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-close",
+      "lane": "site",
+      "source_sha256": "ad7a96978e745d8724b8eed21802373babb41380051ce85da7cca81451cc5489",
+      "csv_sha256": "547a3b9baf94bdd5b7f9e8804ca0af08473df1920c572d6d79cd6ab59456efa5",
+      "status": "diagnostic",
+      "diagnostic": "本站尚無對應的總經或匯率資料集",
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "twd-open-repeat",
+      "lane": "site",
+      "source_sha256": "674cc83c7878197eaf7e11216a9e03e7537a8c80caa4ae4657edce7357e086b3",
+      "csv_sha256": "2de970b05e301b33c1b074a88106a16ed0e6f39dea1cf4bcf62573549d7db80c",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Same currency": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "TWD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "USD account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "One to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "One to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Amount to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Amount to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 75,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "e3555374c59bf85631caf8fb014f3d5cee0f6ab030acd508f13bf3e6c8799305"
+        },
+        "Daily to account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Daily to symbol": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Open trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "dacb3c40d81263569067ad8db38605fca98689f20a34e617d878c7d4c067543e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "First closed index": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2e5c5f08a8afb3523e343e46597aea524bcbdf013fa438b874af076d590e93e1"
+        },
+        "Last entry bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "eb15559ffc2059d2e05854416aca7e832e64b0ad35d60b7dc2a6868f7997f7bd"
+        },
+        "Last exit bar": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a3728e0b70677e94cda489868453cb65424f8fdbfa79aa4354e52a50cb5d48f2"
+        },
+        "Last size": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "145f1228deda2e72a6daa4a08cb05cbb2996465b90e6e0426c520ae2c78f8ad8"
+        },
+        "Last entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "a794753af59b5f20eeef434b0a302b855aa04bd657e1aee062e4ea3f9e8bd501"
+        },
+        "Last exit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 3,
+          "firstValid": 1757034000000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "04331f70adc82d060a86ce46a346571ed3b3a6322352aa017c932c1fc9bcc279"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2daffbde83d86628210328f4147b19ce3c8063ec834fb6330a8bdcd923e23ae6"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "624a2e15e10f851b868e23a5d82beeda56811eeebfb2c1472dd34c00a54abb5b"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "40187fa50b8259262cd6228a00072564e358766999818e0f4828bcb406eb47ac"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "fx-reference",
+      "lane": "native-rates",
+      "source_sha256": "c97ff73eea0520945f64844dfcb50e9c2b9891160009864f0698244232df5e26",
+      "csv_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "status": "model",
+      "rate_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "TWD to USD": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "c73d8c7a3c3f29bceb3eeb12f9c070603889025dbbee5d0812314a66c7af2871"
+        },
+        "USD to TWD": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "8e454959342797ed8747949b345ec7f10a8b59f6242b14a360fbd7a87fe4187c"
+        },
+        "Scaled TWD to USD": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "8a1a92e1317e728b8476c9350ae5db728e6f48da6724ef4dc63123525120fb2e"
+        },
+        "Scaled USD to TWD": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "d3152af860d03e1f52f9d786ad86cedd9963fded579e162d08662350103b33b5"
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "fx-reference",
+      "lane": "common-history",
+      "source_sha256": "c97ff73eea0520945f64844dfcb50e9c2b9891160009864f0698244232df5e26",
+      "csv_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "status": "model",
+      "rate_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "TWD to USD": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 0.03261,
+            "present": true
+          },
+          "replay_sha256": "1895da5dca672ee8b55d773585d8829725766b837494a160b7e7e55561876dc5"
+        },
+        "USD to TWD": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30.612,
+            "present": true
+          },
+          "replay_sha256": "2def80c1fff6de800f8fc557683e6352cf538a8061c51fe24552e0fa98c8da96"
+        },
+        "Scaled TWD to USD": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 32610000000000,
+            "present": true
+          },
+          "replay_sha256": "dfcc1890b17eda6b0ee02c239e8d7112cb39c42e76bf1fc682620adb572db41d"
+        },
+        "Scaled USD to TWD": {
+          "compared": 300,
+          "differences": 23,
+          "missing": 23,
+          "firstValid": 1759798800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "first": {
+            "time": 1756774800000,
+            "expected": null,
+            "actual": 30612000000000,
+            "present": true
+          },
+          "replay_sha256": "205a614acd5935920b710ab4de9cf906a3678d1fcb84e3cfdadaf8db3afcf92e"
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "fx-reference",
+      "lane": "site",
+      "source_sha256": "c97ff73eea0520945f64844dfcb50e9c2b9891160009864f0698244232df5e26",
+      "csv_sha256": "b4420dd6d1f3d36c496c709ca61892336236e9e7f642dc4438961b7e0940cde9",
+      "status": "diagnostic",
+      "diagnostic": "本站尚無對應的總經或匯率資料集",
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ],
+        [
+          "events",
+          "currency_rate",
+          "USD"
+        ]
+      ]
+    },
+    {
+      "id": "expressions",
+      "lane": "site",
+      "source_sha256": "b7a5092b345c2002227e75be658d70ff49e31cadbcc14fdddb7e97c0002a9720",
+      "csv_sha256": "133916bec7963d2b70f6e574be68f8a8504b6d684b027eb20c20d1593c56fa5b",
+      "status": "model",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Chart account": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Direct": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "Alias": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Derived": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Reverse": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "Selected": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        },
+        "Literal NONE": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 300,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0,
+          "replay_sha256": "bd1f1b1150328d6e8a94528d242ee71b7c1854bd82556e2c1870d7cf54609e83"
+        },
+        "Literal TWD": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "47a699b53e206b1e46503d642018887b3fa952c554c9d0e83ae6c2f861f318d7"
+        }
+      },
+      "trades": {
+        "expected": 1,
+        "actual": 1,
+        "checks": {
+          "side": {
+            "compared": 1,
+            "differences": 0
+          },
+          "open": {
+            "compared": 1,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 1,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 1,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 1,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 1,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 1,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 1,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 1,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 1,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 1,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 1,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 1,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 1,
+            "differences": 0
+          }
+        }
+      },
+      "reads": []
+    },
+    {
+      "id": "usd-percent",
+      "lane": "native-rates",
+      "source_sha256": "09abc92307e303e341fdca8973e1c3a3854aab7fc4622ae5a2e94af63408df36",
+      "csv_sha256": "27ef8d4c15ec9b6970e6dd74a3a41b525b6ce0dafc75b7b0ff75e3ce298f2845",
+      "status": "model",
+      "rate_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Equity": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "0f777fe32080537df373ceb8e9ef0af8a90eb0b79416ae6dbb27baa8b74e650c"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "125c76dabe80d0541b9d7fa978c0afc7f42e227f0fa73d0413a1e0d84f52401e"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "26a5dfa94462ae2a2c50877bc2acf1ccd208a5dab3bdf0fa8fca649e6ba87985"
+        },
+        "Gross profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "1aeed828af1747ef634d9c60808b45123483773458c0f883a3889a9f856c4c24"
+        },
+        "Gross loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "90bae9b5cb3298c69b944c1571e33f9dfbe3d81ad1b9103e629f6b79e43599de"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "27363441ce913438762e3bd7f6a857e5551d2e8b03589365520c0dfe979a7062"
+        },
+        "Last return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "2c873e5ddb9f93ef4d8d63294a3de6e837eff9e27008fbedbbcef5c83ed18c5f"
+        },
+        "Last fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "ad9d3cd0972d65c95ec81c7c7e67a0ad4cae403ac50caa7a2a5790fa5f876be4"
+        },
+        "Last runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "801b1b908927836d587c2b8e40af54480c20e2f97d58f079ebc74d6033102bd9"
+        },
+        "Last drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "880c96d1f5e0d8c1752c59581a0258c6b80abc727c658b23cb23647660b0961c"
+        },
+        "Open trade profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "d0694d9d8cf12fa4de5894223e8475ca4b1a3e70c2df16d2917d2a9d1af0aaf5"
+        },
+        "Open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "5a060cdf1565ea27e76b9c0cde7f72ffdc1f86f6ab5c14e2957fb136ae658038"
+        },
+        "Open runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "b8a26a3cdc9b58762a982080cc0f0664c85261a2f7e4ea05bb17c93cab27cafe"
+        },
+        "Open drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "4180ddcd879f9bd01994cbb0fa79cdb96784832e5d5496ae77e912e6bbdde481"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-percent",
+      "lane": "site",
+      "source_sha256": "09abc92307e303e341fdca8973e1c3a3854aab7fc4622ae5a2e94af63408df36",
+      "csv_sha256": "27ef8d4c15ec9b6970e6dd74a3a41b525b6ce0dafc75b7b0ff75e3ce298f2845",
+      "status": "diagnostic",
+      "diagnostic": "本站尚無對應的總經或匯率資料集",
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-contract",
+      "lane": "native-rates",
+      "source_sha256": "240e5a189d1d16b802ea257ecf3a1955c96e6b602e1138f384efe218dd5ee2d2",
+      "csv_sha256": "662d1fc062955a699fd559efd4610b496575e537ecd80a916709b4e5bfdc1fa0",
+      "status": "model",
+      "rate_sha256": "6ed8f1cc98f6e81c718d5ce285d62b806279a80732390f3123104baefeffd03e",
+      "outputs": {
+        "Chart end": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "007570261cb9e875f5f82a1926fef50d26ea37cd2e03f09ada423201162b4d5c"
+        },
+        "Share volume": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f44d8545d4ed22435f2ca0e9a2139ea8148101dc87f922b16010230067c57de5"
+        },
+        "Bar ordinal": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "3178267893066c2015274596a8f77437e6a669c100971a564dde27a15ed2c8fd"
+        },
+        "Position": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f8cc9d60b35924e597c228afebb11f559e35f28a7c80fffc368a4cc7b768389"
+        },
+        "Average entry": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 150,
+          "firstValid": 1756861200000,
+          "lastValid": 1795654800000,
+          "maxError": 0,
+          "replay_sha256": "f3b80fb463684a47d44b040477464fd37b09b5838b0db07257f475bd1c7fbd41"
+        },
+        "Equity": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "7467bd74db74338305ec86d661e67a8af2a9d487aec1253403c33eb9874de1c8"
+        },
+        "Net profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "f116d23caf870568f8b41d136cdefe3c8b1b5fecc673af6eec4406ddd538e7ec"
+        },
+        "Open profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "26a5dfa94462ae2a2c50877bc2acf1ccd208a5dab3bdf0fa8fca649e6ba87985"
+        },
+        "Gross profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "b37bb9c57cc95b8ed325192dd821d5098bf5a0ac917763c0905752c1adfe3232"
+        },
+        "Gross loss": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "16e202a2f4c2fc2d7b90cfb4f40db073dba6f0b83ea1dd87d2bb6ab2c4502b7e"
+        },
+        "Closed trades": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "498b3afc2709da68650da4eb1ca07458b06e2c0a50473271954a46c8bc381aba"
+        },
+        "Last profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "9f112a4a6661373aee0bfdfbed677ddf26220acdf34531d7ffaf31fb9f79a6b5"
+        },
+        "Last return": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "cc1a95b91d46a9759e52a498da6affdb3d6bc1ce34123be9b0288b9c05467646"
+        },
+        "Last fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "88f072a0942067ccc40e7c65c5b41629bc2d5af5ed3dfb7f6f0e2be65e36849d"
+        },
+        "Last runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "d1edeece11f406e3358c42ef1238fbdc33520d86df9044fb030e35757890e448"
+        },
+        "Last drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "88a6f4becea13cb5958b00f460539bf3a446a882fb41ed185901d9233e44d77d"
+        },
+        "Open trade profit": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "14fe45f310a3f4e202c9fdd31404eb8860079b43ae86e5e51eff2cb2b03e321b"
+        },
+        "Open fee": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "acfb9df5c5bfa9135f648c3ce528af4b071effc2a49903cda01117e8f81f7433"
+        },
+        "Open runup": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "88e68a463e52b0513c1f3ab93d8d458c095c1dc520134d89eda789d1b12f688d"
+        },
+        "Open drawdown": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0,
+          "replay_sha256": "004953b7eb8bf553777fc99254dd73ca7fe52625d54fa3b530d870b7119db046"
+        }
+      },
+      "trades": {
+        "expected": 75,
+        "actual": 75,
+        "checks": {
+          "side": {
+            "compared": 75,
+            "differences": 0
+          },
+          "open": {
+            "compared": 75,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitDate": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitId": {
+            "compared": 75,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 75,
+            "differences": 0
+          },
+          "pnl": {
+            "compared": 75,
+            "differences": 0
+          },
+          "commission": {
+            "compared": 75,
+            "differences": 0
+          },
+          "duration": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxRunup": {
+            "compared": 75,
+            "differences": 0
+          },
+          "maxDrawdown": {
+            "compared": 75,
+            "differences": 0
+          }
+        }
+      },
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ]
+      ]
+    },
+    {
+      "id": "usd-contract",
+      "lane": "site",
+      "source_sha256": "240e5a189d1d16b802ea257ecf3a1955c96e6b602e1138f384efe218dd5ee2d2",
+      "csv_sha256": "662d1fc062955a699fd559efd4610b496575e537ecd80a916709b4e5bfdc1fa0",
+      "status": "diagnostic",
+      "diagnostic": "本站尚無對應的總經或匯率資料集",
+      "reads": [
+        [
+          "events",
+          "currency_rate",
+          "TWD"
+        ]
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "none-close-strict",
+      "source_sha256": "14a327c6738cb90b38f9b7e2b62d29c60280f71d1675369aeb4ab8103c9c2508",
+      "expected": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}",
+      "status": "diagnostic",
+      "actual": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}",
+      "matched": true
+    },
+    {
+      "id": "default-close-strict",
+      "source_sha256": "430d31598761f6cd673e264d0911ac06e2ce9d76080f405c06914080ce1adc82",
+      "expected": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}",
+      "status": "diagnostic",
+      "actual": "Symbol resolve error: ={\"base-currency-id\":\"TWD\",\"currency-id\":\"NONE\"}",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032"
+}

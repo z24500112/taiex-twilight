@@ -1,0 +1,499 @@
+{
+  "source": "TradingView Supercharts, Pine Editor and Pine Logs in the ChatGPT in-app browser",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustment": "splits, dividends off",
+  "comparisonRange": [
+    "2026-11-09",
+    "2026-11-24"
+  ],
+  "cutoff": "2026-11-24",
+  "split": {
+    "symbol": "TWSE:00662",
+    "date": "2026-11-17",
+    "numerator": 5,
+    "denominator": 1
+  },
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "captures": [
+    {
+      "id": "named-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-named-v5.pine",
+        "version": 5,
+        "sha256": "f02623f6d57da792aea4a710bff5ebfff6b8837b11150c16397d0b5828af335f",
+        "editor_fingerprint": "33385238",
+        "ids": [
+          "inheritPos",
+          "inheritMixed",
+          "inheritNamed",
+          "haPos",
+          "haNamed",
+          "standardPos",
+          "standardNamed",
+          "standardDefault"
+        ],
+        "probes": [
+          [
+            "mixedDay",
+            "1D"
+          ],
+          [
+            "namedWeek",
+            "1W"
+          ],
+          [
+            "haNamedDay",
+            "1D"
+          ],
+          [
+            "standardNamedWeek",
+            "1W"
+          ],
+          [
+            "standardDefaultDay",
+            "1D"
+          ]
+        ]
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-named-v5.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Named Arguments 5.csv",
+      "csv_sha256": "d79e6af65f4816146f6ac564fbf65708789e453ef4aba29b4110863c18ed432a",
+      "packed_sha256": "abd0c9b2b2a93c4fe6f3f287281052bb64ac28cbb98638a0f4006e9c0c67a402",
+      "rows": 95,
+      "identicalDuplicateRows": 15
+    },
+    {
+      "id": "ids-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-ids-v5.pine",
+        "version": 5,
+        "sha256": "16c7f723f298df6a2f2169375ee63ca73739ff53634ac24a710690b1f3d87686",
+        "editor_fingerprint": "05466172",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": []
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-ids-v5.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Embedded Settings 5.csv",
+      "csv_sha256": "56ce17b2ec938aa2555b48fd0003b84c13eb576fe416084e574a376706dce943",
+      "packed_sha256": "4e9942a9fac3cb2a51be45aff6c6ef2984005718b6742dfb668532a0ee58032b",
+      "rows": 27,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "pass-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-pass-v5.pine",
+        "version": 5,
+        "sha256": "67a182ab9cd76b40a50f08cbf9216a3d6f9207341d8f4fedfaf1b17fda15a3e5",
+        "editor_fingerprint": "c238578b",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized",
+          "bareToExtended"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "bareRawWeek",
+            "1W"
+          ],
+          [
+            "bareHaDay",
+            "1D"
+          ],
+          [
+            "bareHaWeek",
+            "1W"
+          ],
+          [
+            "standardized",
+            "1W"
+          ]
+        ]
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-pass-v5.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Forwarded Settings 5.csv",
+      "csv_sha256": "f2b55463618d17687ea9659b596d51d32cecc2595c2c1d5ac3fe1146b59350ae",
+      "packed_sha256": "5b02e753c8a5820cde58cfc4a56501ab96cbd1ed550b61d71afdb49fdfe71498",
+      "rows": 137,
+      "identicalDuplicateRows": 25
+    },
+    {
+      "id": "guards-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-guards-v5.pine",
+        "version": 5,
+        "sha256": "571ddf9c2da9f302698bdf7d866277c5a7dc5c53f33a9efebcdcb00c4e15faed",
+        "editor_fingerprint": "104a2ce3",
+        "ids": [
+          "haBare",
+          "haTarget",
+          "lbTarget",
+          "haToBare",
+          "haToRaw",
+          "haToHa",
+          "haToLine",
+          "invalid",
+          "guard"
+        ],
+        "probes": []
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-guards-v5.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Inherited Symbol Resolution 5.csv",
+      "csv_sha256": "95c1c946d4dcf54d4c9605f4ac580b7251f387e56839e957bcd5f4e6ba290bd1",
+      "packed_sha256": "f073e0b298ad1a9c5692967aec0a97d8ec61e67014a1d7d5be12303e1c4911a1",
+      "rows": 21,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "named-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-named-v6.pine",
+        "version": 6,
+        "sha256": "82ee57e2fcf4773b32c0922a15a5d8a1a4e87d6ebcaff7343beb85f0b2460002",
+        "editor_fingerprint": "e262a2fc",
+        "ids": [
+          "inheritPos",
+          "inheritMixed",
+          "inheritNamed",
+          "haPos",
+          "haNamed",
+          "standardPos",
+          "standardNamed",
+          "standardDefault"
+        ],
+        "probes": [
+          [
+            "mixedDay",
+            "1D"
+          ],
+          [
+            "namedWeek",
+            "1W"
+          ],
+          [
+            "haNamedDay",
+            "1D"
+          ],
+          [
+            "standardNamedWeek",
+            "1W"
+          ],
+          [
+            "standardDefaultDay",
+            "1D"
+          ]
+        ]
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-named-v6.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Named Arguments 6.csv",
+      "csv_sha256": "52e5233bbb56b0277ed3ecd8f3109fbedb1fc2dfd957ee87c3ea9187ab0c917e",
+      "packed_sha256": "d5790c7445df2ed906c9445a30933e711f91ff5b5a47e475022d5ee56bd3c6ca",
+      "rows": 80,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "ids-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-ids-v6.pine",
+        "version": 6,
+        "sha256": "86c4164d76d90d1568e1d5a149195c0bb07a3f5ad52c43ee3049e8b9a71bf543",
+        "editor_fingerprint": "991a9c52",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": []
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-ids-v6.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Embedded Settings 6.csv",
+      "csv_sha256": "56ce17b2ec938aa2555b48fd0003b84c13eb576fe416084e574a376706dce943",
+      "packed_sha256": "4e9942a9fac3cb2a51be45aff6c6ef2984005718b6742dfb668532a0ee58032b",
+      "rows": 27,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "pass-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-pass-v6.pine",
+        "version": 6,
+        "sha256": "8775cf8d2e2a66d1e0d3bca66f2df22630774619a22b7b298f8b95e06e4731b9",
+        "editor_fingerprint": "4560f685",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized",
+          "bareToExtended"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "bareRawWeek",
+            "1W"
+          ],
+          [
+            "bareHaDay",
+            "1D"
+          ],
+          [
+            "bareHaWeek",
+            "1W"
+          ],
+          [
+            "standardized",
+            "1W"
+          ]
+        ]
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-pass-v6.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Forwarded Settings 6.csv",
+      "csv_sha256": "efd10398c00ede6c51e231e19e98b4bbb4bb8401c0f8e5b493d3370c17ae8ba5",
+      "packed_sha256": "0f06706df05be997b14855714c3c564b856fbb9ee1f7df61a1c39dab1fe42ab4",
+      "rows": 112,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "guards-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-guards-v6.pine",
+        "version": 6,
+        "sha256": "be78089284436e96ecb62be537df082adbf954ad4206720fda878566b5737b4e",
+        "editor_fingerprint": "a727b0af",
+        "ids": [
+          "haBare",
+          "haTarget",
+          "lbTarget",
+          "haToBare",
+          "haToRaw",
+          "haToHa",
+          "haToLine",
+          "invalid",
+          "guard"
+        ],
+        "probes": []
+      },
+      "file": "pine-tv-taiwan-ticker-inherit-20261126-guards-v6.csv.gz",
+      "nativeFile": "pine-logs-Pine TW Ticker Inherited Symbol Resolution 6.csv",
+      "csv_sha256": "95c1c946d4dcf54d4c9605f4ac580b7251f387e56839e957bcd5f4e6ba290bd1",
+      "packed_sha256": "f073e0b298ad1a9c5692967aec0a97d8ec61e67014a1d7d5be12303e1c4911a1",
+      "rows": 21,
+      "identicalDuplicateRows": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "merge-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-merge-v5.pine",
+        "version": 5,
+        "sha256": "1a9b058254350d1faf46f288c373633c386e47398db0dc63914458bfcec815db",
+        "editor_fingerprint": "c8966ae4",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "rawToSplit",
+            "1W"
+          ],
+          [
+            "splitToRaw",
+            "1D"
+          ],
+          [
+            "rawToHa",
+            "1D"
+          ],
+          [
+            "haToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+    },
+    {
+      "id": "merge-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-merge-v6.pine",
+        "version": 6,
+        "sha256": "593ebaeccd318baf8178818e9d9d840d13e7b27e4bab77658e4873672acf00e0",
+        "editor_fingerprint": "10f914d4",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "rawToSplit",
+            "1W"
+          ],
+          [
+            "splitToRaw",
+            "1D"
+          ],
+          [
+            "rawToHa",
+            "1D"
+          ],
+          [
+            "haToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "phase": "runtime",
+      "attempts": 2,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again.",
+      "pending": "TradingView displayed the same generic indicator error after removing and adding the exact source again"
+    }
+  ]
+}

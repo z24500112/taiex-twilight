@@ -1,0 +1,36 @@
+{
+  "versions": {
+    "5": {
+      "table": "https://www.tradingview.com/pine-script-docs/v5/concepts/colors/#constant-colors",
+      "literal": "https://www.tradingview.com/pine-script-docs/v5/language/type-system/#color",
+      "blueReference": "https://www.tradingview.com/pine-script-reference/v5/#const_color.blue",
+      "red": "FF5252",
+      "teal": "00897B",
+      "yellow": "FFEB3B"
+    },
+    "6": {
+      "table": "https://www.tradingview.com/pine-script-docs/visuals/colors/#constant-colors",
+      "literal": "https://www.tradingview.com/pine-script-docs/language/type-system/#color",
+      "blueReference": "https://www.tradingview.com/pine-script-reference/v6/#const_color.blue",
+      "red": "F23645",
+      "teal": "089981",
+      "yellow": "FDD835"
+    }
+  },
+  "shared": {
+    "aqua": "00BCD4",
+    "black": "363A45",
+    "blue": "2962FF",
+    "fuchsia": "E040FB",
+    "gray": "787B86",
+    "green": "4CAF50",
+    "lime": "00E676",
+    "maroon": "880E4F",
+    "navy": "311B92",
+    "olive": "808000",
+    "orange": "FF9800",
+    "purple": "9C27B0",
+    "silver": "B2B5BE",
+    "white": "FFFFFF"
+  }
+}

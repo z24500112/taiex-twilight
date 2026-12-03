@@ -1,0 +1,2877 @@
+{
+  "fixture": "pine-tv-taiwan-currency-literals-20261126.json",
+  "fixture_sha256": "de5d24e9f74169b6d913fe1b24d613630cb4c9bd0b9a753b7389f194e4166fab",
+  "site_sha256": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "cutoff": "2026-11-24",
+  "cases": [
+    {
+      "id": "literals-v1",
+      "version": 1,
+      "kind": "literals",
+      "source_sha256": "b927cf4ef817e6ccd1e758c01767112a8c3e60a10f894d243905061128315876",
+      "csv_sha256": "4d6fd20b78421f00fe12cbd7cc01bef11d79b4abadc44fbda0e6d79b1cb1e690",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CC1_AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_lowercase": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC1_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "literals-v2",
+      "version": 2,
+      "kind": "literals",
+      "source_sha256": "af624c961640923a5e223e61734279befef075068426341d87902c088c3d2939",
+      "csv_sha256": "40ddb73fb709d591745f6f033c8e9e6a55f78e9baa230fa78406f403ff34a4dd",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CC2_AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_lowercase": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC2_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "literals-v3",
+      "version": 3,
+      "kind": "literals",
+      "source_sha256": "5e049fbce301b066d88df80ce487b9108c968f69b1f6de38ab3007b3fc492aa9",
+      "csv_sha256": "c351a4cd227362df9b200f8c3146afcc42d1c76e4d7838c6504d5477a1d9b413",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CC3_AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_lowercase": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC3_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "literals-v4",
+      "version": 4,
+      "kind": "literals",
+      "source_sha256": "faf88a1a3c16f01af9478d329fe953b2196ac55cfc2a0d90791c6c8bcd9b9071",
+      "csv_sha256": "6f739be1aaf0b7ae5d5ba61929ca881b40d2f9691588f4b68b829d8e4c7f99f3",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CC4_AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_lowercase": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CC4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "names-v1",
+      "version": 1,
+      "kind": "names",
+      "source_sha256": "2ed986520492a9fa0b22324587ffb0b68c4fb8d0642fb6fc7832d8987289373d",
+      "csv_sha256": "b45fd9db0b16d631d7a9787fa35fb8dc5b181f7fe141a346a64ef44b85f35f89",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CN1_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "names-v2",
+      "version": 2,
+      "kind": "names",
+      "source_sha256": "1944588b16b36a6288edd97327a3d9e336e3525ced73beb5c738ed1850342d9d",
+      "csv_sha256": "aab756baee4d0ea41814b0f891691166ab6bf8b4e6761d6016a7b908e89b896e",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CN2_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "names-v3",
+      "version": 3,
+      "kind": "names",
+      "source_sha256": "05275c09a029691b1622c5916dadd260e629e9fcc1f1d2a43f5c15b7925de4c1",
+      "csv_sha256": "de866133ab232aa161381781bda638ccf59bd3da3ed0a1837bbc81ae77dee714",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CN3_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "names-v4",
+      "version": 4,
+      "kind": "names",
+      "source_sha256": "24a9380aaf5912d23f7109e2154843ff03a33fc5d75e074662939da1f0edf18e",
+      "csv_sha256": "a01d5ebf8b8fe5bc62cac09b44e42d487c583f023bd5bd5bdb81f2067e0a82e1",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "AUD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CAD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CHF": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "EUR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "GBP": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "HKD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "JPY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NOK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NONE": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "NZD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "RUB": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SEK": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "SGD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "TRY": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "USD": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ZAR": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CN4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 5049,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "equality-v1",
+      "version": 1,
+      "kind": "equality",
+      "source_sha256": "51d7a35479b336b5549aa5d6eb0cccf941bbdba0ec4fa22428bfa9aa8ae525cb",
+      "csv_sha256": "f0db7cba04a10a43cd1a71bfb9778af91a57a7864b1d5d1f2b65508ae76fcd5d",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CS1_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_14": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS1_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4752,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "equality-v2",
+      "version": 2,
+      "kind": "equality",
+      "source_sha256": "033f60041d2763170adaa92acf27a188880443b91f91bee3eb4ec4a093b36b89",
+      "csv_sha256": "fc60b069d25a5b48116df2739f46bab38e3e83dc15922a767aadc1699a3ec15f",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CS2_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_14": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS2_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4752,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "equality-v3",
+      "version": 3,
+      "kind": "equality",
+      "source_sha256": "1d555a471b0e9a3e312533b26ea341c03beb40211c84b4689bc034762e5a9934",
+      "csv_sha256": "3f95ee3f996c0b1d71c626b64acaf9ed1b4df52e6756a4aa57d95c5a5752b03d",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CS3_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_14": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS3_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4752,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "equality-v4",
+      "version": 4,
+      "kind": "equality",
+      "source_sha256": "a192f01a67118c0f0f34723a58932f791eddfb3cc145a7316719d99d31ed1f82",
+      "csv_sha256": "74852427dea993b094b180b19c472ec099fe3ee44ce724f882a4c6f66a9f789d",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CS4_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_14": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CS4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4752,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "composition-v1",
+      "version": 1,
+      "kind": "composition",
+      "source_sha256": "3adb5769e6453f0a9a2174de62a080a4707ae5449605f4890c7a77c1e92bea42",
+      "csv_sha256": "51621890f9b6d7a010abb93280195d16ea549d1ecb46e04479e0a09072f1f792",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CX1_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX1_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "composition-v2",
+      "version": 2,
+      "kind": "composition",
+      "source_sha256": "7f6e9a00e10625a221ffed1b84cd8c45913df36c4f3085f106df377aedf42c7c",
+      "csv_sha256": "13ed8d3964144f28c86b70cea25f6127bd996a4302319b9c339ca66f8a821ca9",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CX2_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX2_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "composition-v3",
+      "version": 3,
+      "kind": "composition",
+      "source_sha256": "568e6bd078cb5b1bb7c4573a2f2b86c45cc158864c6a92dca5e32b68f882033e",
+      "csv_sha256": "1379362d8051f86175ea9583166c8717e1b0f1c7dd28bc1c54ccae335488d1a7",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CX3_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX3_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "composition-v4",
+      "version": 4,
+      "kind": "composition",
+      "source_sha256": "c3a0a3de4f23e16e868c4f42b65246adc076533ff083c237ea0f7f118358ae60",
+      "csv_sha256": "54072f4827f4ada4dff0b58b7c8968ed86254abe6e39ca09e9de5d54c30833dd",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CX4_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CX4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 3861,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bindings-v1",
+      "version": 1,
+      "kind": "bindings",
+      "source_sha256": "fd78839d16bddc7d81b62739de9decab38819cd3d7d0e7f84e725dad266d0752",
+      "csv_sha256": "cded1174a3eba8ddcd3d12970091bc2c85f4173f836f28bb358522aab266b084",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CB1_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB1_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4455,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bindings-v2",
+      "version": 2,
+      "kind": "bindings",
+      "source_sha256": "b1001a156107db37d2beffc0ffe9242ab1cd6f6247c1cdaa48c6dd245ae93cb5",
+      "csv_sha256": "83b61af3fcf31967d436a0ac140f587eb10db583069f73c547a3b70b8d04c56f",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CB2_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB2_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4455,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bindings-v3",
+      "version": 3,
+      "kind": "bindings",
+      "source_sha256": "25de733af769889e1235ebf4e1e4ca59cc5a3a7b58286bfc497296acf8f54c96",
+      "csv_sha256": "6c8acc91091721fac68d493bf3210265d4f5a54e0b1ff3a7c5245a6fed02e3e4",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CB3_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB3_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4455,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "bindings-v4",
+      "version": 4,
+      "kind": "bindings",
+      "source_sha256": "b4ac6ccdc36a3b6daf4eb258ead84b32071807470a9e7d992114120c8a40159b",
+      "csv_sha256": "365ea763556725d601251626ab764805181c56fe600ae0f09f6ab77e3b7b2ebc",
+      "status": "model",
+      "bars": 297,
+      "excluded": {
+        "different site OHLCV or session bounds": 1,
+        "outside site history": 2
+      },
+      "checks": {
+        "CB4_0": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_1": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_2": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_3": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_4": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_5": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_6": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_7": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_8": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_9": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_10": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_11": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_12": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_13": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "CB4_volume": {
+          "compared": 297,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 4455,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "type-error",
+      "source_sha256": "f57a3629dbfdb8a0ed0d17e4a1a434ff1fb3438378c639c252f59b7ca987bece",
+      "status": "diagnostic",
+      "prepared": false,
+      "phase": "compile",
+      "actual": "Cannot call `operator ==` with arguments (const string, literal integer); available overloads: ==(string, string) => bool; ==(float, float) => bool; ==(bool, bool) => bool; ==(const string, const string) => const bool; ==(const float, const float) => const bool; ==(const bool, const bool) => const bool; ==(series[color], series[color]) => series[bool]; ==(series[bool], series[bool]) => series[bool]; ==(series[integer], series[integer]) => series[bool]; ==(series, series) => series[bool];",
+      "matched": true
+    },
+    {
+      "id": "unavailable-currency",
+      "source_sha256": "8d408774fde87431992976ceb4a746b3fef9d5b7a518ce9773bc78d91afa9da6",
+      "status": "diagnostic",
+      "prepared": false,
+      "phase": "compile",
+      "actual": "Undeclared identifier `syminfo.currency`",
+      "matched": true
+    },
+    {
+      "id": "series-branch",
+      "source_sha256": "8da987a1e11bc9c03ef7190921595a77fb70e6f850e5fafb0590cbfb2ad45243",
+      "status": "diagnostic",
+      "prepared": false,
+      "phase": "compile",
+      "actual": "Cannot call `operator ?:` with arguments (series[bool], const string, const string); available overloads: ?:(bool, bool, bool) => bool; ?:(bool, integer, integer) => integer; ?:(bool, float, float) => float; ?:(bool, color, color) => color; ?:(bool, series, series) => series; ?:(bool, series[integer], series[integer]) => series[integer]; ?:(bool, series[color], series[color]) => series[color]; ?:(bool, string, string) => string; ?:(const bool, const bool, const bool) => const bool; ?:(const bool, const integer, const integer) => const integer; ?:(const bool, const float, const float) => const float; ?:(const bool, const string, const string) => const string; ?:(const bool, const color, const color) => const color; ?:(series[bool], bool, bool) => series[bool]; ?:(series[bool], integer, integer) => series[integer]; ?:(series[bool], float, float) => series; ?:(series[bool], color, color) => series[color]; ?:(series[bool], series[integer], series[integer]) => series[integer]; ?:(series[bool], series[color], series[color]) => series[color]; ?:(series[bool], series[bool], series[bool]) => series[bool]; ?:(series[bool], series, series) => series;",
+      "matched": true
+    }
+  ],
+  "repeated": [
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.csv.gz",
+      "program": "bindings-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.csv.gz",
+      "program": "bindings-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-clock.csv.gz",
+      "program": "bindings-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+      "program": "equality-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v1.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "literals-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "equality-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-literals-v2.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "literals-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "literals-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "equality-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v1.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "literals-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "literals-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "names-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "equality-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v2.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v3.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "literals-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "literals-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "names-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "names-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "equality-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-names-v4.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.csv.gz",
+      "program": "equality-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v1.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v2.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v2.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v2.csv.gz",
+      "program": "equality-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v3.csv.gz",
+      "program": "literals-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5400,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-equality-v3.csv.gz",
+      "program": "names-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 5100,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v1.csv.gz",
+      "program": "equality-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v1.csv.gz",
+      "program": "composition-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v2.csv.gz",
+      "program": "equality-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v2.csv.gz",
+      "program": "composition-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v2.csv.gz",
+      "program": "composition-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v3.csv.gz",
+      "program": "equality-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.csv.gz",
+      "program": "equality-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.csv.gz",
+      "program": "composition-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.csv.gz",
+      "program": "composition-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-composition-v4.csv.gz",
+      "program": "composition-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v2.csv.gz",
+      "program": "bindings-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+      "program": "equality-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4800,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+      "program": "composition-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+      "program": "composition-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+      "program": "composition-v3",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v3.csv.gz",
+      "program": "composition-v4",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 3900,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v4.csv.gz",
+      "program": "bindings-v1",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    },
+    {
+      "file": "pine-tv-taiwan-currency-literals-20261126-bindings-v4.csv.gz",
+      "program": "bindings-v2",
+      "overlap": 300,
+      "changedInputs": 0,
+      "compared": 4500,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "summary": {
+    "models": 20,
+    "compared": 93852,
+    "missing": 0,
+    "differences": 0,
+    "diagnosticsMatched": 3,
+    "diagnostics": 3
+  }
+}

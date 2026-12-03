@@ -1,0 +1,28 @@
+//@version=6
+strategy("Pine Taiwan Short OCA 6 V1", initial_capital=1000000, pyramiding=10, process_orders_on_close=true, calc_on_order_fills=false, backtest_fill_limits_assumption=1, margin_long=0, margin_short=0, slippage=0, commission_value=0)
+int from = timestamp("Asia/Taipei", 2026, 11, 3, 0, 0)
+int untilTime = timestamp("Asia/Taipei", 2026, 11, 25, 0, 0)
+if year == 2026 and month == 11 and dayofmonth == 9
+    strategy.order("c.rest", strategy.short, qty=3, limit=2345, oca_name="C", oca_type=strategy.oca.cancel)
+    strategy.order("r.rest", strategy.short, qty=6, limit=2350, oca_name="R", oca_type=strategy.oca.reduce)
+    strategy.order("n.rest", strategy.short, qty=1, limit=2340, oca_name="C", oca_type=strategy.oca.none)
+    strategy.order("o.rest", strategy.short, qty=1, limit=2355, oca_name="O", oca_type=strategy.oca.cancel)
+if year == 2026 and month == 11 and dayofmonth == 10
+    strategy.order("c.market", strategy.short, qty=2, oca_name="C", oca_type=strategy.oca.cancel)
+    strategy.order("c.equal", strategy.short, qty=2, limit=close, oca_name="C", oca_type=strategy.oca.cancel)
+    strategy.order("c.cross", strategy.short, qty=1, limit=close - syminfo.mintick, oca_name="C", oca_type=strategy.oca.cancel)
+    strategy.order("r.market", strategy.short, qty=1, oca_name="R", oca_type=strategy.oca.reduce)
+    strategy.order("r.equal", strategy.short, qty=2, limit=close, oca_name="R", oca_type=strategy.oca.reduce)
+    strategy.order("r.cross", strategy.short, qty=1, limit=close - syminfo.mintick, oca_name="R", oca_type=strategy.oca.reduce)
+if year == 2026 and month == 11 and dayofmonth == 19
+    strategy.close_all(comment="finish", immediately=true)
+if time >= from and time < untilTime
+    log.info("TWOCA~{0}~{1}~{2}~{3}~{4}~{5}~{6}~{7}~{8}~{9}~{10}~{11}~{12}~{13}~{14}", str.tostring(time), str.tostring(time_close), str.tostring(open), str.tostring(high), str.tostring(low), str.tostring(close), str.tostring(volume), str.tostring(syminfo.mintick), str.tostring(strategy.position_size), str.tostring(strategy.position_avg_price), str.tostring(strategy.opentrades), str.tostring(strategy.closedtrades), str.tostring(strategy.netprofit), str.tostring(strategy.equity), str.tostring(barstate.isconfirmed))
+    if strategy.opentrades > 0
+        for i = 0 to strategy.opentrades - 1
+            log.info("TWENTRY~{0}~{1}~{2}~{3}~{4}~{5}", str.tostring(time), str.tostring(i), strategy.opentrades.entry_id(i), str.tostring(strategy.opentrades.entry_time(i)), str.tostring(strategy.opentrades.entry_price(i)), str.tostring(strategy.opentrades.size(i)))
+    if strategy.closedtrades > nz(strategy.closedtrades[1])
+        for i = nz(strategy.closedtrades[1]) to strategy.closedtrades - 1
+            log.info("TWEXIT~{0}~{1}~{2}~{3}~{4}~{5}~{6}~{7}~{8}~{9}", str.tostring(time), str.tostring(i), strategy.closedtrades.entry_id(i), strategy.closedtrades.exit_id(i), str.tostring(strategy.closedtrades.entry_time(i)), str.tostring(strategy.closedtrades.exit_time(i)), str.tostring(strategy.closedtrades.entry_price(i)), str.tostring(strategy.closedtrades.exit_price(i)), str.tostring(strategy.closedtrades.size(i)), str.tostring(strategy.closedtrades.profit(i)))
+plot(strategy.position_size, "Position")
+plot(strategy.netprofit, "Net profit")

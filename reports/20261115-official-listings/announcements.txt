@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-E0ELZQBGMY"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		
+		gtag('config', 'G-E0ELZQBGMY');
+	</script>
+    <title>
+	市況報導>市場公告
+</title><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="證券櫃檯買賣中心市況報導網站揭示興櫃股票、開放式基金、黃金現貨的即時統計、個股行情、類股行情、行情排行及市場公告資訊" /><link rel="icon" type="image/ico" href="favicon.ico" /><link rel="SHORTCUT ICON" href="favicon.ico" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/bootstrap.min.css" /><link rel="stylesheet" type="text/css" href="/css/gtsm.css?t=20260321" />	
+	<script src="/js/jquery-3.6.0.min.js"></script>
+	<script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+	<script src="/js/jquery.floatThead.min.js"></script>
+	<script src="/js/tpex_mis.js?t=20260321"></script>
+</head>
+<body>
+	<form name="aspnetForm" method="post" action="ib150news.aspx" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJMzQ0MDYwMjIyZGT0eJ8raofKngEQifc5F/ZO29JKlw==" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BD5549F1" />
+	<nav class="navbar navbar-expand-lg">
+		<div class="container-fluid">
+				<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#tpex-navbar-collapse" aria-label="行動版選單">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<a class="navbar-brand" href="ib110ttl.aspx"><img src="/images/gtsm/tpex_logo.svg" class="tpex-logo">&nbsp;市況報導</a>
+			<div class="collapse navbar-collapse" id="tpex-navbar-collapse">
+				<ul class="nav navbar-nav">
+					<li id="menu_ib120"><a href="IB120STK.aspx">個股行情</a></li>                
+					<li id="menu_ib130"><a href="IB130SRT1.aspx">類股行情</a></li>
+					<li id="menu_ib170"><a href="IB170SRT1.aspx">海外企業</a></li>
+					<li id="menu_ib140"><a href="IB140SRT2.aspx">行情排行</a></li>
+					<li id="menu_ib110"><a href="IB110TTL.aspx">大盤資訊</a></li>
+					<li id="menu_ib180"><a href="IB180GLD.aspx">櫃買黃金指數系列</a></li>
+					<li id="menu_ib150"><a href="IB150News.aspx">市場公告</a></li>
+					<li id="menu_ib160"><a href="IB160Brkr.aspx">股票推薦券商</a></li>
+					<li><a href="https://mis.twse.com.tw/stock/group.jsp?ind=OIDX&ex=otc&currPage=0&type=fixed&lang=zh_tw" target="_blank">上櫃股票基本市況報導</a></li>					
+					<li><a href="https://www.tpex.org.tw/web/?l=zh-tw" target="_self">回櫃買中心首頁</a></li> 
+				</ul>            
+			</div>
+		</div>
+	</nav>
+	<div id="announcement"></div>
+	
+	
+
+	<script language="javascript" type="text/javascript">
+		function OpenWin(){ 
+			window.open("QueryID.aspx","A","width=650,height=500,scrollbars=yes");
+		}
+		
+		$(function(){	
+			$("#menu_ib150").addClass("active");
+		});
+	
+	</script> 
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-4">
+				<div class="page-title">市場公告</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-striped table-rwd">
+					<thead>
+						<tr>
+							<th class="text-center bg-tpex">日期</th>
+							<th class="text-center bg-tpex">序號</th>
+							<th class="text-center bg-tpex">類別</th>
+							<th class="text-center bg-tpex">公告內容</th>
+						</tr>
+					</thead>                   
+					<tbody>
+						<span><tr><td data-th='日期' class='text-center'>115/11/13</td><td data-th='序號' class='text-center'>18</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.16 統一證券(585T)辭任推薦興櫃公司聖州(7764)          </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/13</td><td data-th='序號' class='text-center'>17</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.20 興櫃新掛牌股票：凱智科技(7961)                    </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/13</td><td data-th='序號' class='text-center'>16</td><td data-th='類別' class='text-left' style='color:saddlebrown'>終止交易</td><td data-th='公告內容' class='text-left' style='color:saddlebrown'>115.11.16 興櫃公司騏億鑫(7848)轉上櫃掛牌                    </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/12</td><td data-th='序號' class='text-center'>15</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.13 康和證券(845T)及凱基證券(920T)辭任推薦興櫃公司利百景(7578)                                                    </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/10</td><td data-th='序號' class='text-center'>14</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.11 德信證券(691T)辭任推薦興櫃公司物聯(6565)          </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/10</td><td data-th='序號' class='text-center'>13</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.11 德信證券(691T)辭任推薦興櫃公司東盟開發(1480)      </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/10</td><td data-th='序號' class='text-center'>12</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.17 興櫃新掛牌股票：璦司柏(7966)                      </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/09</td><td data-th='序號' class='text-center'>11</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.16 興櫃新掛牌股票：名超(4548)                        </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/06</td><td data-th='序號' class='text-center'>10</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.13 興櫃新掛牌股票：圓達科(7968)                      </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/06</td><td data-th='序號' class='text-center'>9</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.13 興櫃新掛牌股票：聚達(7969)                        </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/05</td><td data-th='序號' class='text-center'>8</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.06 元大證券(980T)辭任推薦興櫃公司擷發科(7796)        </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/05</td><td data-th='序號' class='text-center'>7</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.06 華南永昌證券(930T)辭任推薦興櫃公司瑞宇(6842)      </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/05</td><td data-th='序號' class='text-center'>6</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.06 大展證券(505T)辭任推薦興櫃公司宏偉(4565)          </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/05</td><td data-th='序號' class='text-center'>5</td><td data-th='類別' class='text-left'>推薦券商異動</td><td data-th='公告內容' class='text-left'>115.11.06 中國信託證券(616T)辭任推薦興櫃公司耐特(8058)      </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/04</td><td data-th='序號' class='text-center'>4</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.12 興櫃新掛牌股票：富宸材料(7959)                    </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/04</td><td data-th='序號' class='text-center'>3</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.13 興櫃新掛牌股票：旭電馳*(7967)                     </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/03</td><td data-th='序號' class='text-center'>2</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.10 興櫃新掛牌股票：視博網訊(7971)                    </td></tr></span><span><tr><td data-th='日期' class='text-center'>115/11/02</td><td data-th='序號' class='text-center'>1</td><td data-th='類別' class='text-left'>開始交易</td><td data-th='公告內容' class='text-left'>115.11.10 興櫃新掛牌股票：峻佳裝修(7953)                    </td></tr></span>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>    
+	
+	
+	</form>	
+	<footer>
+        <div class="d-none d-sm-block">
+            <p class="text-center bg-tpex">證券櫃檯買賣中心 版權所有&copy;   10084台北市中正區羅斯福路二段100號15樓 (02)2369-9555  投資人服務專線 : (02)2796-3788</p>
+        </div>
+		<div class="d-block d-sm-none">
+            <p class="text-center bg-tpex">證券櫃檯買賣中心 版權所有&copy;<br>10084台北市中正區羅斯福路二段100號15樓<br>(02)2369-9555<br>投資人服務專線:(02)2796-3788</p>
+        </div>
+    </footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5ad3cbcce064827',t:'MTc5NDczNTAyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5ad3cbcce064827',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,2351 @@
+{
+  "runtime_sha256": "90a6a6c0e5fadc11a2ad7b07bc821de8e532471c6f8157309d3c4f94aaad35dc",
+  "inputs": {
+    "native": "1875b02961cf76d409feb0f11ade7f964237e6b8e7da2c46e62139ccef694d08",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847"
+  },
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "first": 1793667600000,
+  "last": 1795482000000,
+  "summary": {
+    "compared": 2559,
+    "differences": 0,
+    "chartBars": 16,
+    "executed": 15,
+    "passed": 15,
+    "closed": 82,
+    "open": 20,
+    "correctRejections": 3
+  },
+  "cases": [
+    {
+      "id": "v1-open-0",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "source_sha256": "c1c8c7b3761ccec64e3bfd4ecb00adade716fb65241845633b3248bc8a79d166",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 12,
+      "status": "model",
+      "prepared": true,
+      "compared": 157,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 2,
+      "observedTrades": 6,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v1-open-1",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "source_sha256": "7a92397904b1c958b1e62ca71c4286c605c7896186cb4a9fabd5aee84f6212ca",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "default-open-1",
+      "version": 1,
+      "omitted": true,
+      "close": false,
+      "verify": 1,
+      "source_sha256": "55c9072d8860b20f0a1ac5a442a7b788ac22fc3ad6aeea2d913f62ab4ecd9a0b",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v2-open-0",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "source_sha256": "c2c09a0e69a288120773dd536aabbf8709942c96968e9309a29d6c24fed0e8e7",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 12,
+      "status": "model",
+      "prepared": true,
+      "compared": 157,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 2,
+      "observedTrades": 6,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v2-open-1",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "source_sha256": "a6afa1d03bd5da0ba5e3202393bc5d6745559d3041d8ada48ded658e82a22ff7",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v3-open-0",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "source_sha256": "2ecec2f573010ab1fc7c7690891414a9b50bda96e52f6bed1b2c4af50deb1171",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 12,
+      "status": "model",
+      "prepared": true,
+      "compared": 157,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 2,
+      "observedTrades": 6,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v3-open-1",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "source_sha256": "1de13afd2b5410304f77b53893fd3bc952b44baec7e95aa2c2b79f12d890f1ba",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v4-open-0",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 0,
+      "source_sha256": "75fbb78dff65a165d4a6dac6997b25d8b1b2c3f47b807729b3773e4a951bb14b",
+      "csv_sha256": "b43aa336cf4fd710f57512cabd2dad68c59f4c225b1f77fe57fe3a11492841fa",
+      "trades_sha256": "065747cefc26b65936a81cbc852656a5b8c9da9cbc4c1202d13451a2b1c35e27",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 12,
+      "status": "model",
+      "prepared": true,
+      "compared": 157,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 2,
+      "observedTrades": 6,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v4-open-1",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "source_sha256": "ccb2eb9299caf1c6e2efac9b538ea9adb5b64295da738f6aa85f1d544b5b8bfc",
+      "csv_sha256": "d0f53e7cc74f199a218cfc1f3252e2c2278a30953f29143666e041ccaa987aea",
+      "trades_sha256": "36cad59f1f78d8086c261b27382abb779b995a8a58a9bc136a18bafc49ad9123",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 9,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v4-close-0",
+      "version": 4,
+      "omitted": false,
+      "close": true,
+      "verify": 0,
+      "source_sha256": "cab12ac05fc11ac987320ae7b42ec213f27d1d03914fd525ad69be96f97593e5",
+      "csv_sha256": "b2543481762dc13c8b7cce7642c3853eb8580403b65ee05a0f0f37a5a252c068",
+      "trades_sha256": "1e505d6a0df8b2d9dabdfaeaf3d35dae629624c1e1f8d0023d5647fff2ee77db",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 34,
+      "status": "model",
+      "prepared": true,
+      "compared": 289,
+      "differences": 0,
+      "expectedClosed": 15,
+      "expectedOpen": 2,
+      "observedTrades": 17,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 8,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 17,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v4-close-1",
+      "version": 4,
+      "omitted": false,
+      "close": true,
+      "verify": 1,
+      "source_sha256": "0733fb6a740b1d3824c7daa6eef6c9c0e7d6adda7c3c3641f7ae7ee2efba2f22",
+      "csv_sha256": "7777963d305f4698b62c4247fe67f04dd4c0db7b6f948000f76c77cffd4bad10",
+      "trades_sha256": "2311884589cdfd25461bd6fd94e02864a62c132543ca3508e85a244169656c50",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 32,
+      "status": "model",
+      "prepared": true,
+      "compared": 283,
+      "differences": 0,
+      "expectedClosed": 15,
+      "expectedOpen": 1,
+      "observedTrades": 16,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 8,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v1-fill-1",
+      "version": 1,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "ecbf3ae6b77d58863a9be218846306db3a7b8fa797622d579365b74f4242c84e",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 10,
+          "firstValid": 1794531600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v4-fill-1",
+      "version": 4,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "23a3d47830667b9c5c1c6655cade0a50fc31e1bddabcbbc911916b3f18c64306",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 10,
+          "firstValid": 1794531600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v2-fill-1",
+      "version": 2,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "cdb44b4acbd28c1898615339c70d71154598ae89bf1aeb2be9e953a9a2f083bc",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 10,
+          "firstValid": 1794531600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    },
+    {
+      "id": "v3-fill-1",
+      "version": 3,
+      "omitted": false,
+      "close": false,
+      "verify": 1,
+      "recalculate": true,
+      "source_sha256": "7cf84d0a1f4db4243e591640d69719dd5ed1adb78f5a1880eeab42db7f9ab27a",
+      "csv_sha256": "5419c2d378ba1dcf25b434cf0449137c69997c0563b9cc16dbffd3716531aca8",
+      "trades_sha256": "96146aa67bfe6cf6ab165f8c628a4d7fd715000b4dfa32e14baf8ea1d15aab9f",
+      "chartBars": 16,
+      "exportRows": 316,
+      "tradeRows": 10,
+      "status": "model",
+      "prepared": true,
+      "compared": 151,
+      "differences": 0,
+      "expectedClosed": 4,
+      "expectedOpen": 1,
+      "observedTrades": 5,
+      "checks": {
+        "TWLS Position": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Average": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 10,
+          "firstValid": 1794531600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Open": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Closed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Net": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWLS Equity": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "trades.count": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795482000000
+        },
+        "trades.side": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.open": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.qty": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryDate": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryId": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.entryPrice": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitDate": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitId": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.exitPrice": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.pnl": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.commission": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        },
+        "trades.duration": {
+          "compared": 4,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-close-unsupported",
+      "version": 1,
+      "source_sha256": "cc08cdfb3ade883e72706f3557ab79d05082b716e2fade92c174f8411c91e17a",
+      "expected": {
+        "id": "v1-close-unsupported",
+        "version": 1,
+        "location": [
+          1,
+          1
+        ],
+        "messages": [
+          "Error: Cannot call `strategy` with arguments (literal__string, literal__integer, literal__integer, literal__bool, literal__integer); available overloads: strategy(literal__string, literal__string, literal__bool, literal__integer, integer, literal__integer, literal__bool, literal__bool, integer, literal__integer, literal__string, float, float, literal__string, literal__bool, literal__bool, literal__string, literal__integer, literal__string, literal__float, literal__string, literal__string, string) => void",
+          "Error: Unknown argument `process_orders_on_close`;"
+        ],
+        "stage": "compile"
+      },
+      "status": "diagnostic",
+      "stage": "compile",
+      "location": [
+        2,
+        1
+      ],
+      "accepted": true,
+      "locationMatched": false,
+      "messageMatched": true,
+      "message": "第 2 行，第 1 欄：Pine Script v1 Error at @L2:C0: Unknown argument `process_orders_on_close`;"
+    },
+    {
+      "id": "v2-close-unsupported",
+      "version": 2,
+      "source_sha256": "10106f9949e8ba1c9deb5a70c9b99fd31237e31a6d7826cdff0f75ed04fe02e6",
+      "expected": {
+        "id": "v2-close-unsupported",
+        "version": 2,
+        "location": [
+          2,
+          1
+        ],
+        "messages": [
+          "Cannot call `strategy` with arguments (literal__string, literal__integer, literal__integer, literal__bool, literal__integer); available overloads: strategy(literal__string, literal__string, literal__bool, literal__integer, integer, literal__integer, literal__bool, literal__bool, integer, literal__integer, literal__string, float, float, literal__string, literal__bool, literal__bool, literal__string, literal__integer, literal__string, literal__float, literal__string, literal__string, string) => void",
+          "Unknown argument `process_orders_on_close`;"
+        ],
+        "stage": "compile"
+      },
+      "status": "diagnostic",
+      "stage": "compile",
+      "location": [
+        2,
+        1
+      ],
+      "accepted": true,
+      "locationMatched": true,
+      "messageMatched": true,
+      "message": "第 2 行，第 1 欄：Pine Script v2 Error at @L2:C0: Unknown argument `process_orders_on_close`;"
+    },
+    {
+      "id": "v3-close-unsupported",
+      "version": 3,
+      "source_sha256": "9c900f2d4d000fca823ef03f4f19b5434177208479f6cfa64afc9976aa836086",
+      "expected": {
+        "id": "v3-close-unsupported",
+        "version": 3,
+        "location": [
+          2,
+          1
+        ],
+        "messages": [
+          "Cannot call `strategy` with arguments (literal string, initial_capital=literal integer, pyramiding=literal integer, process_orders_on_close=literal bool, backtest_fill_limits_assumption=literal integer); available overloads: strategy(const string, const string, const bool, const integer, const integer, const integer, const bool, const bool, const integer, const integer, const string, const float, const float, const string, const bool, const bool, const string, const integer, const string, const float, const string, const string, const string) => void"
+        ],
+        "stage": "compile"
+      },
+      "status": "diagnostic",
+      "stage": "compile",
+      "location": [
+        2,
+        1
+      ],
+      "accepted": true,
+      "locationMatched": true,
+      "messageMatched": false,
+      "message": "第 2 行，第 1 欄：Pine Script v3 Error at @L2:C0: Unknown argument `process_orders_on_close`;"
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "83575ab668a1f4a062776194b7861dce1784bb7624925ba590f6a29f6b1cae5c",
+    "summary": {
+      "compared": 2559,
+      "differences": 1931,
+      "chartBars": 16,
+      "executed": 15,
+      "passed": 0,
+      "closed": 82,
+      "open": 20,
+      "correctRejections": 0
+    }
+  }
+}

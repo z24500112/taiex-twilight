@@ -1,0 +1,50 @@
+[
+    {
+        "date": "2021-09-30",
+        "rows": 146447,
+        "dataset": "TaiwanStockBalanceSheet",
+        "symbols": 1824
+    },
+    {
+        "date": "2021-09-30",
+        "rows": 46672,
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "symbols": 1823
+    },
+    {
+        "date": "2021-09-30",
+        "rows": 27281,
+        "dataset": "TaiwanStockFinancialStatements",
+        "symbols": 1784
+    },
+    {
+        "date": "2026-11-06",
+        "rows": 47498,
+        "dataset": "TaiwanStockHoldingSharesPer",
+        "symbols": 2794
+    },
+    {
+        "date": "2021-10-01",
+        "rows": 2225,
+        "dataset": "TaiwanStockMonthPrice",
+        "symbols": 2225
+    },
+    {
+        "date": "2021-11-01",
+        "rows": 2233,
+        "dataset": "TaiwanStockMonthPrice",
+        "symbols": 2233
+    },
+    {
+        "date": "2021-10-01",
+        "rows": 1976,
+        "dataset": "TaiwanStockMonthRevenue",
+        "symbols": 1976
+    },
+    {
+        "date": "2021-11-01",
+        "rows": 1982,
+        "dataset": "TaiwanStockMonthRevenue",
+        "symbols": 1982
+    }
+]

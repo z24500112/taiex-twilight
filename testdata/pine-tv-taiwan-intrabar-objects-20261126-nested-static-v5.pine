@@ -1,0 +1,41 @@
+//@version=5
+indicator("Pine TW nested intrabar objects static v5", precision=10)
+const int start = timestamp("16 Nov 2026 10:30 +0800")
+const int stop = timestamp("17 Nov 2026 10:30 +0800")
+type QuoteSample
+    int opened
+    int closed
+    array<float> prices
+    float quantity
+type Block
+    int opened
+    int closed
+    array<QuoteSample> samples
+capture() =>
+    QuoteSample.new(time, time_close, array.from(open, high, low, close), volume)
+pack() =>
+    array<QuoteSample> samples = request.security_lower_tf("", "5", capture(), calc_bars_count=2000)
+    Block.new(time, time_close, samples)
+fields(int t, int e, float o, float h, float l, float c, float v) =>
+    str.tostring(t) + "~" + str.tostring(e) + "~" + str.tostring(o) + "~" + str.tostring(h) + "~" + str.tostring(l) + "~" + str.tostring(c) + "~" + str.tostring(v)
+values(QuoteSample q) =>
+    fields(q.opened, q.closed, array.get(q.prices, 0), array.get(q.prices, 1), array.get(q.prices, 2), array.get(q.prices, 3), q.quantity)
+writeBlock(Block block) =>
+    string prefix = str.tostring(time) + "~"
+    if na(block)
+        log.info("BINN~" + prefix + "na")
+    else
+        log.info("BINN~" + prefix + str.tostring(block.opened) + "~" + str.tostring(block.closed) + "~" + str.tostring(array.size(block.samples)))
+        for item in block.samples
+            log.info("BINV~" + prefix + values(item) + "~" + str.tostring(array.size(item.prices)) + "~" + str.tostring(array.avg(item.prices)))
+[t, e, o, h, l, c, v] = request.security("", "30", [time, time_close, open, high, low, close, volume], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, calc_bars_count=500)
+Block block = request.security("", "30", pack(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, calc_bars_count=500)
+int count = na(block) ? na : array.size(block.samples)
+if time >= start and time < stop and barstate.isconfirmed
+    log.info("BINB~" + timeframe.period + "~" + syminfo.tickerid + "~" + syminfo.timezone + "~" + syminfo.session + "~" + fields(time, time_close, open, high, low, close, volume))
+    log.info("BINR~" + str.tostring(time) + "~" + fields(t, e, o, h, l, c, v))
+    writeBlock(block)
+    if time > start
+        Block previous = block[1]
+        log.info("BINP~" + str.tostring(time) + "~" + (na(previous) ? "na" : str.tostring(previous.opened) + "~" + str.tostring(array.size(previous.samples))))
+plot(count, "BIN Count")

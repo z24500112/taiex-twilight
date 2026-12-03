@@ -1,0 +1,63 @@
+//@version=5
+indicator("Pine Taiwan Boolean 5", calc_bars_count=72)
+enc(bool b) => na(b) ? -1 : b ? 1 : 0
+record(array<int> ns, int slot, bool value) =>
+    array.set(ns, slot, array.get(ns, slot) + 1)
+    value
+type SampleBool
+    bool active
+var SampleBool obj = SampleBool.new()
+var array<int> calls = array.new_int(4, 0)
+bool flag = close >= open
+float numberGap = time > 0 ? na : close
+bool gap = time > 0 ? bool(na) : flag
+bool flagWithGap = time < 1786323600000 ? bool(na) : flag
+bool ifResult = if flag
+    true
+bool switchResult = switch
+    flag => true
+bool sparse = if flag
+    close != open
+bool andSignal = flag and record(calls, 0, close > high[1])
+bool orSignal = flag or record(calls, 1, close < low[1])
+bool nested = flag and (record(calls, 2, close > close[1]) or record(calls, 3, close != open))
+bool averageAnd = flag and ta.sma(close, 4) > close
+bool averageOr = flag or ta.sma(close, 5) > close
+plot(enc(flag), "TB_flag")
+plot(enc(flagWithGap[1]), "TB_history")
+plot(enc(gap), "TB_missing")
+plot(enc(not gap), "TB_not")
+plot(enc(gap and true), "TB_and_a")
+plot(enc(true and gap), "TB_and_b")
+plot(enc(gap and false), "TB_and_c")
+plot(enc(false and gap), "TB_and_d")
+plot(enc(gap and gap), "TB_and_m")
+plot(enc(gap or false), "TB_or_a")
+plot(enc(false or gap), "TB_or_b")
+plot(enc(gap or true), "TB_or_c")
+plot(enc(true or gap), "TB_or_d")
+plot(enc(gap or gap), "TB_or_m")
+plot(enc(gap == false), "TB_eq")
+plot(enc(gap != false), "TB_ne")
+plot(enc(numberGap > 0), "TB_cmp")
+plot(enc(numberGap != 0), "TB_cmp_ne")
+plot(enc(numberGap == 0), "TB_cmp_eq")
+plot(enc(ifResult), "TB_if")
+plot(enc(switchResult), "TB_switch")
+plot(enc(obj.active), "TB_field")
+plot(enc(bool(numberGap)), "TB_cast_gap")
+plot(enc(bool(close-open)), "TB_cast_zero")
+plot(enc(bool(-1)), "TB_cast_negative")
+plot(enc(andSignal), "TB_and_signal")
+plot(enc(orSignal), "TB_or_signal")
+plot(enc(nested), "TB_nested_signal")
+plot(array.get(calls, 0), "TB_and_hits")
+plot(array.get(calls, 1), "TB_or_hits")
+plot(array.get(calls, 2), "TB_inner_or_left")
+plot(array.get(calls, 3), "TB_inner_or_right")
+plot(enc(averageAnd), "TB_and_sma")
+plot(enc(averageOr), "TB_or_sma")
+plot(enc(nz(gap)), "TB_nz")
+plot(enc(nz(gap, true)), "TB_nz_true")
+plot(enc(fixnan(sparse)), "TB_fixnan")
+plot(bar_index, "TB_index")

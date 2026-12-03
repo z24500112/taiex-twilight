@@ -1,0 +1,15 @@
+//@version=6
+indicator("TW Percent Rank Precision 6", precision=12)
+src = close - open
+plot(ta.percentrank(src, 3), "Rank3")
+plot(ta.percentrank(src, 6), "Rank6")
+plot(ta.percentrank(src, 7), "Rank7")
+plot(ta.percentrank(src, 9), "Rank9")
+plot(ta.percentrank(src, 11), "Rank11")
+plot(ta.percentrank(src, 13), "Rank13")
+plot(ta.percentrank(src, 17), "Rank17")
+plot(ta.percentrank(src, 19), "Rank19")
+plot(ta.percentrank(src, 21), "Rank21")
+plot(ta.percentrank(src, 23), "Rank23")
+plot(ta.percentrank(src, 27), "Rank27")
+plot(ta.percentrank(src, 29), "Rank29")

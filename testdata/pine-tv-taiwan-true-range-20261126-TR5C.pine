@@ -1,0 +1,13 @@
+//@version=5
+indicator("TW True Range 5 Cut", overlay=false, calc_bars_count=32)
+r = ta.tr
+t = ta.tr(true)
+f = ta.tr(false)
+plot(r, "TR5C_value")
+plot(r[1], "TR5C_prior")
+plot(t, "TR5C_allow")
+plot(f, "TR5C_strict")
+plot(t[1], "TR5C_allow_prior")
+plot(f[1], "TR5C_strict_prior")
+plot(close[1], "TR5C_previous_close")
+plot(volume, "TR5C_volume")

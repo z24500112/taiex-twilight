@@ -1,0 +1,380 @@
+{
+  "source": "TradingView Pine Editor in ChatGPT internal browser, Pine Logs and Data Window with original source",
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "requestedSymbol": "TPEX:6488",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "adjustment": "none",
+  "chart": "Candles",
+  "closedThrough": "2026-11-24",
+  "history": {
+    "file": "pine-tv-taiwan-weekly-monthly-20261124.json",
+    "sha256": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
+  },
+  "site": {
+    "file": "pine-site-taiwan-volume-periods-20261125.json.gz",
+    "sha256": "1d38204c405f66584e5f47e5a303df352c5503669f8ff565504e39bcf4dcdff6",
+    "raw_sha256": "615640800574ebf251d13a0ed05241a1aaeff2d53aae02ee310d3ffb0d8c1cbc",
+    "files": {
+      "calendar.csv": "ac2c1d8407cdf17e5efe5d0134330c436b3aeb5050737cb168226b93abecb50c",
+      "2330-days.csv": "3d7d3ec30f504f6a25d894b6dd80c0c455e50f360bb266be8fd4968a2eadab6a",
+      "6488-days.csv": "f7ce661fababd4952c897e8bfa231bf937663c78e72f0c2b2d8187f451ffff1c"
+    }
+  },
+  "captures": [
+    {
+      "id": "weekly-v5",
+      "program": "modern-v5",
+      "version": 5,
+      "timeframe": "1W",
+      "format": "pine-logs-viewport",
+      "fields": [
+        "len",
+        "fixed",
+        "changing",
+        "sparse",
+        "normal",
+        "plain",
+        "quarter",
+        "upper",
+        "lower",
+        "flow",
+        "ob",
+        "ad",
+        "pv",
+        "wv",
+        "ii",
+        "wa",
+        "nv",
+        "pi",
+        "mt",
+        "mc"
+      ],
+      "requested": [
+        "xt",
+        "xe",
+        "xo",
+        "xh",
+        "xl",
+        "xc",
+        "xv",
+        "xavg",
+        "xma",
+        "xob",
+        "xii"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-weekly.txt.gz",
+      "raw_sha256": "ba65a06950319121c01a1dc3e57932f51ba5d357fd1af36cb41c1ecb01231401",
+      "sha256": "e62bad52d39dc6929cffd7fb0c8dfbb8431af7136bdd878ec4cd359d55729d49",
+      "browserFNV": "212eef64",
+      "rows": 12
+    },
+    {
+      "id": "weekly-v6",
+      "program": "modern-v6",
+      "version": 6,
+      "timeframe": "1W",
+      "format": "pine-logs-viewport",
+      "fields": [
+        "len",
+        "fixed",
+        "changing",
+        "sparse",
+        "normal",
+        "plain",
+        "quarter",
+        "upper",
+        "lower",
+        "flow",
+        "ob",
+        "ad",
+        "pv",
+        "wv",
+        "ii",
+        "wa",
+        "nv",
+        "pi",
+        "mt",
+        "mc"
+      ],
+      "requested": [
+        "xt",
+        "xe",
+        "xo",
+        "xh",
+        "xl",
+        "xc",
+        "xv",
+        "xavg",
+        "xma",
+        "xob",
+        "xii"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-weekly.txt.gz",
+      "raw_sha256": "ba65a06950319121c01a1dc3e57932f51ba5d357fd1af36cb41c1ecb01231401",
+      "sha256": "e62bad52d39dc6929cffd7fb0c8dfbb8431af7136bdd878ec4cd359d55729d49",
+      "browserFNV": "212eef64",
+      "rows": 12
+    },
+    {
+      "id": "monthly-v5",
+      "program": "modern-v5",
+      "version": 5,
+      "timeframe": "1M",
+      "format": "pine-logs-viewport",
+      "fields": [
+        "len",
+        "fixed",
+        "changing",
+        "sparse",
+        "normal",
+        "plain",
+        "quarter",
+        "upper",
+        "lower",
+        "flow",
+        "ob",
+        "ad",
+        "pv",
+        "wv",
+        "ii",
+        "wa",
+        "nv",
+        "pi",
+        "mt",
+        "mc"
+      ],
+      "requested": [
+        "xt",
+        "xe",
+        "xo",
+        "xh",
+        "xl",
+        "xc",
+        "xv",
+        "xavg",
+        "xma",
+        "xob",
+        "xii"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-monthly.txt.gz",
+      "raw_sha256": "68b42f3cbc8789bce0c49df98b758de691d1c431f55ba6845aef13553b947e1b",
+      "sha256": "69278e09b29fb6bfe130b1bf0547a12250287c48c4dd9f26cbbb73310caf4940",
+      "browserFNV": "47b7bed3",
+      "rows": 11
+    },
+    {
+      "id": "monthly-v6",
+      "program": "modern-v6",
+      "version": 6,
+      "timeframe": "1M",
+      "format": "pine-logs-viewport",
+      "fields": [
+        "len",
+        "fixed",
+        "changing",
+        "sparse",
+        "normal",
+        "plain",
+        "quarter",
+        "upper",
+        "lower",
+        "flow",
+        "ob",
+        "ad",
+        "pv",
+        "wv",
+        "ii",
+        "wa",
+        "nv",
+        "pi",
+        "mt",
+        "mc"
+      ],
+      "requested": [
+        "xt",
+        "xe",
+        "xo",
+        "xh",
+        "xl",
+        "xc",
+        "xv",
+        "xavg",
+        "xma",
+        "xob",
+        "xii"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-monthly.txt.gz",
+      "raw_sha256": "68b42f3cbc8789bce0c49df98b758de691d1c431f55ba6845aef13553b947e1b",
+      "sha256": "69278e09b29fb6bfe130b1bf0547a12250287c48c4dd9f26cbbb73310caf4940",
+      "browserFNV": "47b7bed3",
+      "rows": 11
+    },
+    {
+      "id": "legacy-v1",
+      "program": "legacy-v1",
+      "version": 1,
+      "timeframe": "1M",
+      "format": "data-window",
+      "fields": [
+        "volume",
+        "fixed",
+        "changing",
+        "sparse",
+        "default",
+        "plain",
+        "accdist"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-fixed.txt.gz",
+      "raw_sha256": "0d5d91adcdcba1ff3e82b28208983a1b9b6934aa93778dca9df9612b07e1197d",
+      "sha256": "2cf968becc9c8eb367ad1612bbd9bce78640c2d55a2fe7bee27c31603be41411",
+      "browserFNV": "4769da7a",
+      "rows": 6
+    },
+    {
+      "id": "legacy-v2",
+      "program": "legacy-v2",
+      "version": 2,
+      "timeframe": "1M",
+      "format": "data-window",
+      "fields": [
+        "volume",
+        "fixed",
+        "changing",
+        "sparse",
+        "default",
+        "plain",
+        "accdist"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-fixed.txt.gz",
+      "raw_sha256": "0d5d91adcdcba1ff3e82b28208983a1b9b6934aa93778dca9df9612b07e1197d",
+      "sha256": "2cf968becc9c8eb367ad1612bbd9bce78640c2d55a2fe7bee27c31603be41411",
+      "browserFNV": "4769da7a",
+      "rows": 6
+    },
+    {
+      "id": "legacy-v3",
+      "program": "legacy-v3",
+      "version": 3,
+      "timeframe": "1M",
+      "format": "data-window",
+      "fields": [
+        "volume",
+        "fixed",
+        "changing",
+        "sparse",
+        "default",
+        "plain",
+        "accdist"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-fixed.txt.gz",
+      "raw_sha256": "0d5d91adcdcba1ff3e82b28208983a1b9b6934aa93778dca9df9612b07e1197d",
+      "sha256": "2cf968becc9c8eb367ad1612bbd9bce78640c2d55a2fe7bee27c31603be41411",
+      "browserFNV": "4769da7a",
+      "rows": 6
+    },
+    {
+      "id": "legacy-v4",
+      "program": "legacy-v4",
+      "version": 4,
+      "timeframe": "1M",
+      "format": "data-window",
+      "fields": [
+        "volume",
+        "fixed",
+        "changing",
+        "sparse",
+        "default",
+        "plain",
+        "accdist"
+      ],
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-variable.txt.gz",
+      "raw_sha256": "4eb835f2281505f1dfaaf7e4f3db82dce01e7cfdbd2ba9457034ed4073e4ea46",
+      "sha256": "befa2a56f8b5cddd802e4a35062701879ac36bbb2758212f2d2769559046bddd",
+      "browserFNV": "fb20bc5b",
+      "rows": 6
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "series-length-v1",
+      "version": 1,
+      "message": "Error: Cannot call `vwma` with arguments (series, series); available overloads: vwma(series, integer) => series;",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "id": "series-length-v2",
+      "version": 2,
+      "message": "Cannot call `vwma` with arguments (series, series); available overloads: vwma(series, integer) => series;",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "id": "series-length-v3",
+      "version": 3,
+      "message": "Cannot call `vwma` with arguments (series, series); available overloads: vwma(series, integer) => series;",
+      "line": 8,
+      "column": 1
+    }
+  ],
+  "sources": {
+    "modern-v5": {
+      "version": 5,
+      "file": "pine-tv-taiwan-volume-periods-20261125-modern-v5.pine",
+      "browserFNV": "fd02d716",
+      "sha256": "b19b3062d438c5190e34c2ab94b6156de0892315c00291003cdb51dde12a564f"
+    },
+    "modern-v6": {
+      "version": 6,
+      "file": "pine-tv-taiwan-volume-periods-20261125-modern-v6.pine",
+      "browserFNV": "996f19a4",
+      "sha256": "1a9f59c2ae371eaa6ad6386e2a28f02e7074ddeb6bca40e0647d586ef7b230d9"
+    },
+    "legacy-v1": {
+      "version": 1,
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-v1.pine",
+      "browserFNV": "30117116",
+      "sha256": "3d908bce757dff25491e0cefb1764a6651d84cd1249331c93bb2aea6fcec562e"
+    },
+    "legacy-v2": {
+      "version": 2,
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-v2.pine",
+      "browserFNV": "9a764ee0",
+      "sha256": "e65cda77a548301102b63f086f9c3a48db60eb0be888c5c702b64e59d97a742d"
+    },
+    "legacy-v3": {
+      "version": 3,
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-v3.pine",
+      "browserFNV": "17ccaf9a",
+      "sha256": "e93f682af37b8dcc2aef79f490b41b0128912d756c0250a98d1726276f7ba6d8"
+    },
+    "legacy-v4": {
+      "version": 4,
+      "file": "pine-tv-taiwan-volume-periods-20261125-legacy-v4.pine",
+      "browserFNV": "e5c74766",
+      "sha256": "890186e1eef17dfda521e3aef69e51acf3327e24fba019997f737fe2812bb2b1"
+    },
+    "series-length-v1": {
+      "version": 1,
+      "file": "pine-tv-taiwan-volume-periods-20261125-series-length-v1.pine",
+      "browserFNV": "e8e44454",
+      "sha256": "04554ca30f973bc299762333cc6757a2b9a6f283a9f2b5925795c1197b2bc4d8"
+    },
+    "series-length-v2": {
+      "version": 2,
+      "file": "pine-tv-taiwan-volume-periods-20261125-series-length-v2.pine",
+      "browserFNV": "8294ce0e",
+      "sha256": "ffb50cb9f8bf07a75c135337e425766e0b7e2ab431f71516db8250c9aec179e1"
+    },
+    "series-length-v3": {
+      "version": 3,
+      "file": "pine-tv-taiwan-volume-periods-20261125-series-length-v3.pine",
+      "browserFNV": "2d772718",
+      "sha256": "e47293acff69347e38331f82552080852d0fbb6c2958d8e3ba64bdb0cccd7d0d"
+    }
+  }
+}

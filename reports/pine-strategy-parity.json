@@ -1,0 +1,4424 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "tolerance": 0.000001,
+  "comparisons": 101223,
+  "differences": 0,
+  "captures": [
+    {
+      "file": "common/strategy_v4_trades_golden.test.ts",
+      "script": "v5/parity/harness_strategy_v4_long.pine",
+      "inputs": "v5/parity/harness_strategy_pyr3.BTCUSDT.1D.csv",
+      "source_sha256": "fb7a6ad1f55914cced884eee9b0d1a2c651b8834c587eadd56b91b4bd3982d38",
+      "reference_sha256": "ab9caeaeae11e2ff2939988c04df9bfca16e0ee8a746bca4e2900ea59f6bce4d",
+      "inputs_sha256": "ac543185c79d049d2032dc4a9f5972521266651362a3cfc3de41e3788d9904ee",
+      "version": 4,
+      "evidenceKind": "tv-list-of-trades",
+      "bars": 300,
+      "expectedTrades": 9,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "side": {
+          "compared": 9,
+          "differences": 0
+        },
+        "size": {
+          "compared": 9,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 9,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 9,
+          "differences": 0
+        },
+        "price_cents": {
+          "compared": 9,
+          "differences": 0
+        },
+        "close_cents": {
+          "compared": 9,
+          "differences": 0
+        },
+        "profit_cents": {
+          "compared": 9,
+          "differences": 0
+        }
+      },
+      "boolOrders": {
+        "true": [
+          {
+            "id": "Long",
+            "day": "2017-08-19",
+            "side": "long",
+            "matched": true
+          },
+          {
+            "id": "Long",
+            "day": "2017-10-18",
+            "side": "long",
+            "matched": true
+          },
+          {
+            "id": "Long",
+            "day": "2017-11-07",
+            "side": "long",
+            "matched": true
+          },
+          {
+            "id": "P",
+            "day": "2017-11-30",
+            "side": "long",
+            "matched": true
+          }
+        ],
+        "false": [
+          {
+            "id": "Short",
+            "day": "2017-08-23",
+            "side": "short",
+            "matched": true
+          },
+          {
+            "id": "Short",
+            "day": "2017-09-08",
+            "side": "short",
+            "matched": true
+          },
+          {
+            "id": "S2",
+            "day": "2017-09-28",
+            "side": "short",
+            "matched": true
+          },
+          {
+            "id": "S2",
+            "day": "2017-11-10",
+            "side": "short",
+            "matched": true
+          },
+          {
+            "id": "O",
+            "day": "2017-11-27",
+            "side": "short",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "script": "v5/parity/harness_release_notes_04.pine",
+      "file": "v5/parity/harness_release_notes_04.BTCUSDT.1D.csv",
+      "version": 5,
+      "properties": {},
+      "evidenceKind": "strategy-state-logs",
+      "source_sha256": "6013b41a448493f0e9ddcecebfe777c728603f94b6e462607b95e782a84c037f",
+      "reference_sha256": "b42647081646ec74bef199523dc58e9110a0dcc314940ecf996594cae47c9224",
+      "bars": 3368,
+      "status": "model",
+      "loggedBars": 3368,
+      "headerExact": true,
+      "checks": {
+        "time": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "open": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "high": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "low": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "close": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "bar_index": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "tag": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 3368,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "script": "v6/golden/harness_release_notes_04_v6.pine",
+      "file": "v6/golden/harness_release_notes_04_v6.BTCUSDT.1D.csv",
+      "version": 6,
+      "properties": {
+        "initial_capital": 100000
+      },
+      "evidenceKind": "strategy-state-logs",
+      "source_sha256": "254c75f4b96a5e95612eea81db86f28d67ea649878931a388c578b364c398ac9",
+      "reference_sha256": "fd78e78d84042aefdcd2fb128a8607ed559a68b228bf707062341e809d69c4b3",
+      "bars": 3368,
+      "status": "model",
+      "loggedBars": 3368,
+      "headerExact": true,
+      "checks": {
+        "time": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "open": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "high": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "low": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "close": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "bar_index": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "tag": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 3368,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 3368,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_exit_mix.BTCUSDT.1D.csv",
+      "script": "v5/parity/harness_strategy_exit_mix.pine",
+      "bars": 120,
+      "expectedTrades": 21,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "ocaCancel": {
+        "first": 100,
+        "last": 119,
+        "pairedBar": 106,
+        "columns": [
+          "bar_index",
+          "tag",
+          "position_size",
+          "avg_price",
+          "opentrades",
+          "closedtrades",
+          "netprofit",
+          "open_ids"
+        ],
+        "comparisons": 160,
+        "differences": 0,
+        "referenceTrades": [
+          [
+            "A",
+            "Q",
+            102,
+            106,
+            9642.18
+          ],
+          [
+            "B",
+            "Q",
+            103,
+            106,
+            9642.18
+          ],
+          [
+            "C",
+            "Q",
+            104,
+            106,
+            9642.18
+          ],
+          [
+            "Q",
+            "Close position order",
+            106,
+            113,
+            16552.9
+          ]
+        ],
+        "observed": [
+          [
+            "A",
+            "Q",
+            102,
+            106,
+            9642.18
+          ],
+          [
+            "B",
+            "Q",
+            103,
+            106,
+            9642.18
+          ],
+          [
+            "C",
+            "Q",
+            104,
+            106,
+            9642.18
+          ],
+          [
+            "Q",
+            "Close position order",
+            106,
+            113,
+            16552.9
+          ]
+        ],
+        "sameLedger": true,
+        "paths": {
+          "open": 9837,
+          "high": 10898,
+          "low": 9380
+        },
+        "extraSlot": {
+          "grouped": {
+            "status": "model",
+            "filled": false
+          },
+          "separate": {
+            "status": "model",
+            "filled": true,
+            "bar": 106,
+            "price": 9858.64
+          }
+        }
+      },
+      "source_sha256": "e70a9b0bc9e30a8b3dabe1b670a169d4012c246f9b6c1eb39f92be588f032457",
+      "reference_sha256": "33533b9a916f8cac7dbe6e7589242b91ba3eff36b6d05459545a4cbd2a8336c1",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 21,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 21,
+          "differences": 0
+        },
+        "price": {
+          "compared": 21,
+          "differences": 0
+        },
+        "close": {
+          "compared": 21,
+          "differences": 0
+        },
+        "size": {
+          "compared": 21,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 21,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 120,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 120,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 120,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 120,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 120,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_exit_order.AAPL.5.csv",
+      "script": "v5/parity/harness_strategy_exit_order.pine",
+      "bars": 211,
+      "expectedTrades": 15,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 15,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 15,
+          "differences": 0
+        },
+        "price": {
+          "compared": 15,
+          "differences": 0
+        },
+        "close": {
+          "compared": 15,
+          "differences": 0
+        },
+        "size": {
+          "compared": 15,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 15,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 211,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 211,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 211,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 211,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 211,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_pooc.BTCUSDT.1D.csv",
+      "script": "v5/parity/harness_strategy_pooc.pine",
+      "bars": 300,
+      "expectedTrades": 18,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 18,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "price": {
+          "compared": 18,
+          "differences": 0
+        },
+        "close": {
+          "compared": 18,
+          "differences": 0
+        },
+        "size": {
+          "compared": 18,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_pyr0.BTCUSDT.1D.csv",
+      "script": "v5/parity/harness_strategy_pyr0.pine",
+      "bars": 300,
+      "expectedTrades": 18,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "directions": {
+        "long": {
+          "entry": [
+            {
+              "bar": 22,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 29,
+              "expected": 3,
+              "actual": 3,
+              "match": true
+            }
+          ],
+          "order": [
+            {
+              "bar": 42,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 43,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 44,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            }
+          ],
+          "entries": [
+            {
+              "bar": 22,
+              "id": "L",
+              "matched": true
+            },
+            {
+              "bar": 29,
+              "id": "L",
+              "matched": true
+            }
+          ]
+        },
+        "short": {
+          "entry": [
+            {
+              "bar": 25,
+              "expected": -3,
+              "actual": -3,
+              "match": true
+            }
+          ],
+          "order": [
+            {
+              "bar": 47,
+              "expected": -1,
+              "actual": -1,
+              "match": true
+            }
+          ],
+          "entries": [
+            {
+              "bar": 25,
+              "id": "S",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "typeChecks": {
+        "booleanAssignment": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 5: bool 變數 不接受策略方向常數 (strategy_direction)"
+        },
+        "booleanOrder": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 5: strategy.order() 的 direction 需要 strategy.long 或 strategy.short"
+        },
+        "booleanEntry": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 5: strategy.entry() 的 direction 需要 strategy.long 或 strategy.short"
+        },
+        "namedWhen": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 5: when 不接受策略方向常數 (strategy_direction)"
+        },
+        "conditionalAlias": {
+          "status": "model",
+          "matched": true
+        },
+        "booleanWhen": {
+          "status": "model",
+          "matched": true
+        },
+        "positionalWhen": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 5: strategy.close() 的 when 不接受策略方向常數 (strategy_direction)"
+        }
+      },
+      "closeTiming": [
+        {
+          "entry": 142,
+          "signal": 146,
+          "exit": 147,
+          "entryPrice": 16960.39,
+          "exitPrice": 14940,
+          "immediate": false,
+          "matched": true
+        },
+        {
+          "entry": 162,
+          "signal": 166,
+          "exit": 166,
+          "entryPrice": 11184.7,
+          "exitPrice": 10237.51,
+          "immediate": true,
+          "matched": true
+        },
+        {
+          "entry": 182,
+          "signal": 186,
+          "exit": 187,
+          "entryPrice": 9449.98,
+          "exitPrice": 11147.11,
+          "immediate": false,
+          "matched": true
+        },
+        {
+          "entry": 202,
+          "signal": 206,
+          "exit": 206,
+          "entryPrice": 10716.48,
+          "exitPrice": 9533.57,
+          "immediate": true,
+          "matched": true
+        }
+      ],
+      "source_sha256": "737e592d649bffaec499cd8f0c725c6e99c4120701c2f3968dc49f33f17ed96c",
+      "reference_sha256": "c86e50c5672f24d698e8ba822876da4fa169b5d477411ff063027ba79494db34",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 18,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "price": {
+          "compared": 18,
+          "differences": 0
+        },
+        "close": {
+          "compared": 18,
+          "differences": 0
+        },
+        "size": {
+          "compared": 18,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_pyr3.BTCUSDT.1D.csv",
+      "script": "v5/parity/harness_strategy_pyr3.pine",
+      "bars": 300,
+      "expectedTrades": 26,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 26,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 26,
+          "differences": 0
+        },
+        "price": {
+          "compared": 26,
+          "differences": 0
+        },
+        "close": {
+          "compared": 26,
+          "differences": 0
+        },
+        "size": {
+          "compared": 26,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 26,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_reentry.BTCUSDT.1D.csv",
+      "script": "v5/parity/harness_strategy_reentry.pine",
+      "bars": 181,
+      "expectedTrades": 13,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 13,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 13,
+          "differences": 0
+        },
+        "price": {
+          "compared": 13,
+          "differences": 0
+        },
+        "close": {
+          "compared": 13,
+          "differences": 0
+        },
+        "size": {
+          "compared": 13,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 13,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 181,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 181,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 181,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 181,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 181,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "file": "v5/parity/harness_strategy_reentry.BTCUSDT.5.csv",
+      "script": "v5/parity/harness_strategy_reentry.pine",
+      "bars": 181,
+      "expectedTrades": 13,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 13,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 13,
+          "differences": 0
+        },
+        "price": {
+          "compared": 13,
+          "differences": 0
+        },
+        "close": {
+          "compared": 13,
+          "differences": 0
+        },
+        "size": {
+          "compared": 13,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 13,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 181,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 181,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 181,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 181,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 181,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "file": "v6/golden/harness_strategy_pooc_v6.BTCUSDT.1D.csv",
+      "script": "v6/golden/harness_strategy_pooc_v6.pine",
+      "bars": 300,
+      "expectedTrades": 18,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 18,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "price": {
+          "compared": 18,
+          "differences": 0
+        },
+        "close": {
+          "compared": 18,
+          "differences": 0
+        },
+        "size": {
+          "compared": 18,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "file": "v6/golden/harness_strategy_pyr0_v6.BTCUSDT.1D.csv",
+      "script": "v6/golden/harness_strategy_pyr0_v6.pine",
+      "bars": 300,
+      "expectedTrades": 18,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "directions": {
+        "long": {
+          "entry": [
+            {
+              "bar": 22,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 29,
+              "expected": 3,
+              "actual": 3,
+              "match": true
+            }
+          ],
+          "order": [
+            {
+              "bar": 42,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 43,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            },
+            {
+              "bar": 44,
+              "expected": 1,
+              "actual": 1,
+              "match": true
+            }
+          ],
+          "entries": [
+            {
+              "bar": 22,
+              "id": "L",
+              "matched": true
+            },
+            {
+              "bar": 29,
+              "id": "L",
+              "matched": true
+            }
+          ]
+        },
+        "short": {
+          "entry": [
+            {
+              "bar": 25,
+              "expected": -3,
+              "actual": -3,
+              "match": true
+            }
+          ],
+          "order": [
+            {
+              "bar": 47,
+              "expected": -1,
+              "actual": -1,
+              "match": true
+            }
+          ],
+          "entries": [
+            {
+              "bar": 25,
+              "id": "S",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "typeChecks": {
+        "booleanAssignment": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 6: bool 變數 不接受策略方向常數 (strategy_direction)"
+        },
+        "booleanOrder": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 6: strategy.order() 的 direction 需要 strategy.long 或 strategy.short"
+        },
+        "booleanEntry": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 6: strategy.entry() 的 direction 需要 strategy.long 或 strategy.short"
+        },
+        "namedWhen": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 6: Pine v6 的 strategy.entry() 不接受 when 參數"
+        },
+        "conditionalAlias": {
+          "status": "model",
+          "matched": true
+        },
+        "booleanWhen": {
+          "status": "diagnostic",
+          "matched": true,
+          "message": "Failed to transpile Pine Script version 6: Pine v6 的 strategy.entry() 不接受 when 參數"
+        }
+      },
+      "closeTiming": [
+        {
+          "entry": 142,
+          "signal": 146,
+          "exit": 147,
+          "entryPrice": 16960.39,
+          "exitPrice": 14940,
+          "immediate": false,
+          "matched": true
+        },
+        {
+          "entry": 162,
+          "signal": 166,
+          "exit": 166,
+          "entryPrice": 11184.7,
+          "exitPrice": 10237.51,
+          "immediate": true,
+          "matched": true
+        },
+        {
+          "entry": 182,
+          "signal": 186,
+          "exit": 187,
+          "entryPrice": 9449.98,
+          "exitPrice": 11147.11,
+          "immediate": false,
+          "matched": true
+        },
+        {
+          "entry": 202,
+          "signal": 206,
+          "exit": 206,
+          "entryPrice": 10716.48,
+          "exitPrice": 9533.57,
+          "immediate": true,
+          "matched": true
+        }
+      ],
+      "source_sha256": "0a4c4b1792352b5eee0cd1964b3605cf028238c97b75c1f36f0674f2c44bccbe",
+      "reference_sha256": "ab3725348eb6ca3167f6c1113882fd77873c5460f0d80acd83d652c610fc2cd2",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 18,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "price": {
+          "compared": 18,
+          "differences": 0
+        },
+        "close": {
+          "compared": 18,
+          "differences": 0
+        },
+        "size": {
+          "compared": 18,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 18,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "file": "v6/golden/harness_strategy_pyr3_v6.BTCUSDT.1D.csv",
+      "script": "v6/golden/harness_strategy_pyr3_v6.pine",
+      "bars": 300,
+      "expectedTrades": 26,
+      "prepared": true,
+      "rendered": true,
+      "warnings": 0,
+      "status": "model",
+      "plotRun": "model",
+      "checks": {
+        "closed_count": {
+          "compared": 1,
+          "differences": 0
+        },
+        "entry": {
+          "compared": 26,
+          "differences": 0
+        },
+        "exit": {
+          "compared": 26,
+          "differences": 0
+        },
+        "price": {
+          "compared": 26,
+          "differences": 0
+        },
+        "close": {
+          "compared": 26,
+          "differences": 0
+        },
+        "size": {
+          "compared": 26,
+          "differences": 0
+        },
+        "profit": {
+          "compared": 26,
+          "differences": 0
+        },
+        "position_size": {
+          "compared": 300,
+          "differences": 0
+        },
+        "avg_price": {
+          "compared": 300,
+          "differences": 0
+        },
+        "netprofit": {
+          "compared": 300,
+          "differences": 0
+        },
+        "opentrades": {
+          "compared": 300,
+          "differences": 0
+        },
+        "closedtrades": {
+          "compared": 300,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "nativeLiveBroker": {
+    "source": "TradingView 進階圖表 / Pine Editor / Pine Logs / 下載日誌",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei"
+    },
+    "fixture": "testdata/pine-tv-btcusdt-live-broker-20261123.json",
+    "fixture_sha256": "814117eae434e0aa0cc2ca65a81654259aababa0623faaf9dc6fd194013508f3",
+    "boundary": {
+      "file": "pine-tv-btcusdt-live-broker-20261123-boundary.csv",
+      "downloadedAt": "2026-11-23T12:06:09.479Z",
+      "time": 1795435440000,
+      "sourceLines": [
+        "//@version=6",
+        "strategy(\"Pine broker reload boundary\", overlay=false)",
+        "fmt(float n) => str.tostring(n, \"0.##########\")",
+        "if time == 1795435440000 and barstate.isconfirmed",
+        "    log.info(\"BOUNDARY|\" + fmt(time) + \",\" + fmt(time_close) + \",\" + fmt(open) + \",\" + fmt(high) + \",\" + fmt(low) + \",\" + fmt(close) + \",\" + fmt(volume))",
+        "plot(close)"
+      ],
+      "sha256": "35d383e6ddfa6be163858796880f56f0b82eac09b827804b94032bfb8781d6d2",
+      "source_sha256": "c93173ee27838570f97cd450a91bc81a78e2d62a9adb198d44225b0f62f57409"
+    },
+    "captures": [
+      {
+        "version": 5,
+        "begin": 1795435140000,
+        "end": 1795435380000,
+        "source_sha256": "1c39759e8d014aa0aba2257c66f52c8c487a3a21719ccb098cf0d6114285f473",
+        "live": {
+          "file": "pine-tv-btcusdt-live-broker-20261123-v5-live.csv",
+          "downloadedAt": "2026-11-23T12:04:02.686Z",
+          "closed": 2,
+          "net": -20.057682,
+          "sha256": "144e7fab25e2a5605c3396dccd618df8e98f98fb292cdce3134d42ccde3b174c"
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-live-broker-20261123-v5-reload.csv",
+          "reloadedAt": "2026-11-23T12:04:08.439Z",
+          "downloadedAt": "2026-11-23T12:04:34.791Z",
+          "closed": 2,
+          "net": -20.057682,
+          "sha256": "48999af67d9c8f30d74bb29aca6fa1953d3c95ecc1b880e2a2a7ec3225aed3fc"
+        },
+        "ticks": 5,
+        "liveRows": 5,
+        "closedBars": 5,
+        "historyRows": 5,
+        "openingInputs": 6,
+        "models": 14,
+        "expectedModels": 14,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "uncapturedOpens": {
+          "compared": 60,
+          "differences": 0
+        },
+        "livePlots": {
+          "state": {
+            "compared": 5,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 5,
+            "differences": 0
+          },
+          "action": {
+            "compared": 5,
+            "differences": 0
+          },
+          "position": {
+            "compared": 5,
+            "differences": 0
+          },
+          "average": {
+            "compared": 5,
+            "differences": 0
+          },
+          "open_trades": {
+            "compared": 5,
+            "differences": 0
+          },
+          "closed_trades": {
+            "compared": 5,
+            "differences": 0
+          },
+          "net": {
+            "compared": 5,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 5,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 5,
+            "differences": 0
+          }
+        },
+        "historyPlots": {
+          "state": {
+            "compared": 5,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 5,
+            "differences": 0
+          },
+          "action": {
+            "compared": 5,
+            "differences": 0
+          },
+          "position": {
+            "compared": 5,
+            "differences": 0
+          },
+          "average": {
+            "compared": 5,
+            "differences": 0
+          },
+          "open_trades": {
+            "compared": 5,
+            "differences": 0
+          },
+          "closed_trades": {
+            "compared": 5,
+            "differences": 0
+          },
+          "net": {
+            "compared": 5,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 5,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 5,
+            "differences": 0
+          }
+        },
+        "liveLogs": {
+          "compared": 151,
+          "differences": 0,
+          "batches": 8,
+          "emittedBatches": 8,
+          "orderExact": true
+        },
+        "historyLogs": {
+          "compared": 151,
+          "differences": 0,
+          "batches": 8,
+          "emittedBatches": 8,
+          "orderExact": true
+        },
+        "liveLedger": {
+          "compared": 15,
+          "differences": 0,
+          "trades": 2,
+          "net": -20.057682
+        },
+        "historyLedger": {
+          "compared": 15,
+          "differences": 0,
+          "trades": 2,
+          "net": -20.057682
+        }
+      },
+      {
+        "version": 6,
+        "begin": 1795434780000,
+        "end": 1795434900000,
+        "source_sha256": "f6c2681b09bacacdc9e04ed118f2218a4a89333112a770b78206a91dc6e66651",
+        "live": {
+          "file": "pine-tv-btcusdt-live-broker-20261123-v6-live.csv",
+          "downloadedAt": "2026-11-23T11:55:16.681Z",
+          "closed": 3,
+          "net": -7.16088775,
+          "sha256": "f26c390fd6b12e44ba33b63e84d7bf2198ee3cce7daea3264b2da8f318189bc6"
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-live-broker-20261123-v6-reload.csv",
+          "reloadedAt": "2026-11-23T11:56:01.695Z",
+          "sameSourceReappliedAt": "2026-11-23T11:56:18.345Z",
+          "downloadedAt": "2026-11-23T11:57:01.744Z",
+          "closed": 0,
+          "net": 0,
+          "sha256": "6f78d83b26d6cbf0ae654b55633384fdd75c756eb8b68beb999991324b8f44d2"
+        },
+        "ticks": 143,
+        "liveRows": 144,
+        "closedBars": 2,
+        "historyRows": 3,
+        "openingInputs": 0,
+        "models": 144,
+        "expectedModels": 144,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "uncapturedOpens": {
+          "compared": 0,
+          "differences": 0
+        },
+        "livePlots": {
+          "state": {
+            "compared": 144,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 144,
+            "differences": 0
+          },
+          "action": {
+            "compared": 144,
+            "differences": 0
+          },
+          "position": {
+            "compared": 144,
+            "differences": 0
+          },
+          "average": {
+            "compared": 144,
+            "differences": 0
+          },
+          "open_trades": {
+            "compared": 144,
+            "differences": 0
+          },
+          "closed_trades": {
+            "compared": 144,
+            "differences": 0
+          },
+          "net": {
+            "compared": 144,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 144,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 144,
+            "differences": 0
+          }
+        },
+        "historyPlots": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 3,
+            "differences": 0
+          },
+          "action": {
+            "compared": 3,
+            "differences": 0
+          },
+          "position": {
+            "compared": 3,
+            "differences": 0
+          },
+          "average": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_trades": {
+            "compared": 3,
+            "differences": 0
+          },
+          "closed_trades": {
+            "compared": 3,
+            "differences": 0
+          },
+          "net": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 3,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "liveLogs": {
+          "compared": 3765,
+          "differences": 0,
+          "batches": 29,
+          "emittedBatches": 29,
+          "orderExact": true
+        },
+        "historyLogs": {
+          "compared": 99,
+          "differences": 0,
+          "batches": 6,
+          "emittedBatches": 6,
+          "orderExact": true
+        },
+        "liveLedger": {
+          "compared": 22,
+          "differences": 0,
+          "trades": 3,
+          "net": -7.16088775
+        },
+        "historyLedger": {
+          "compared": 1,
+          "differences": 0,
+          "trades": 0,
+          "net": 0
+        }
+      }
+    ],
+    "comparisons": 5849,
+    "differences": 0
+  },
+  "nativeSecondaryBroker": {
+    "fixture": "testdata/pine-tv-btcusdt-secondary-broker-v6-20261124.json",
+    "fixture_sha256": "be9d0b8bc3bf05b17b207170a37f5169169d3a1d36dddb2385ef693d57f8e7f6",
+    "version": 6,
+    "source": "TradingView Supercharts Pine Logs download",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei",
+      "session": "24x7",
+      "currency": "USDT",
+      "mintick": 0.01
+    },
+    "source_sha256": "e72959ea65224d542fc70f6db66465c55efc2554fd28c3cef45a3cf1520f5975",
+    "inputs": {
+      "file": "pine-binance-btcusdt-secondary-broker-v6-20261124.json",
+      "sha256": "7e19ad85e0ad05b5e3eb41ca6ca97e9c0b5553dc4a10aa7605542dc5a071b629",
+      "source": "Binance Spot public market data REST API",
+      "minutes": 15,
+      "aggregates": 14074,
+      "expandedGroups": 124,
+      "individualFills": 1369
+    },
+    "captures": {
+      "live": {
+        "file": "pine-tv-btcusdt-secondary-broker-v6-20261124-live.csv",
+        "sha256": "8dabbe0d5baf41ac84575ba227b168bd0550299a61994334101d1f1c59944beb",
+        "rows": 346,
+        "downloadedAt": "2026-11-23T16:10:17.417Z",
+        "realtimeRows": 344
+      },
+      "reload": {
+        "file": "pine-tv-btcusdt-secondary-broker-v6-20261124-reload.csv",
+        "sha256": "f0e8d70ce8e9d8c84351961d74433a3f95f5d9d08bc68ebd44e449ae61428fc7",
+        "rows": 2,
+        "downloadedAt": "2026-11-23T16:11:42.756Z",
+        "reloadedAt": "2026-11-23T16:10:49.798Z"
+      }
+    },
+    "comparisons": 14242,
+    "differences": 0,
+    "live": {
+      "status": "model",
+      "rows": 344,
+      "logged": 344,
+      "models": 346,
+      "batches": 344,
+      "primed": 1,
+      "verifiedInputFields": 7224,
+      "orders": {
+        "submissions": [
+          {
+            "index": 0,
+            "seq": 0,
+            "action": 1,
+            "context": "primaryChanged",
+            "observedAt": 1795449900352
+          },
+          {
+            "index": 3,
+            "seq": 3,
+            "action": 2,
+            "context": "onlySecondary",
+            "observedAt": 1795449900632
+          },
+          {
+            "index": 4,
+            "seq": 4,
+            "action": 1,
+            "context": "primaryChanged",
+            "observedAt": 1795449900810
+          },
+          {
+            "index": 5,
+            "seq": 5,
+            "action": 2,
+            "context": "primaryChanged",
+            "observedAt": 1795449901069
+          },
+          {
+            "index": 8,
+            "seq": 8,
+            "action": 1,
+            "context": "onlySecondary",
+            "observedAt": 1795449901439
+          },
+          {
+            "index": 10,
+            "seq": 10,
+            "action": 2,
+            "context": "onlySecondary",
+            "observedAt": 1795449902217
+          },
+          {
+            "index": 11,
+            "seq": 11,
+            "action": 1,
+            "context": "primaryChanged",
+            "observedAt": 1795449902363
+          },
+          {
+            "index": 13,
+            "seq": 13,
+            "action": 2,
+            "context": "primaryChanged",
+            "observedAt": 1795449902828
+          },
+          {
+            "index": 15,
+            "seq": 15,
+            "action": 1,
+            "context": "onlySecondary",
+            "observedAt": 1795449903030
+          },
+          {
+            "index": 18,
+            "seq": 18,
+            "action": 2,
+            "context": "onlySecondary",
+            "observedAt": 1795449903599
+          },
+          {
+            "index": 20,
+            "seq": 20,
+            "action": 1,
+            "context": "primaryChanged",
+            "observedAt": 1795449903917
+          },
+          {
+            "index": 22,
+            "seq": 22,
+            "action": 2,
+            "context": "primaryChanged",
+            "observedAt": 1795449904514
+          },
+          {
+            "index": 26,
+            "seq": 26,
+            "action": 1,
+            "context": "onlySecondary",
+            "observedAt": 1795449905190
+          },
+          {
+            "index": 28,
+            "seq": 28,
+            "action": 2,
+            "context": "onlySecondary",
+            "observedAt": 1795449905422
+          },
+          {
+            "index": 30,
+            "seq": 30,
+            "action": 1,
+            "context": "primaryChanged",
+            "observedAt": 1795449906127
+          },
+          {
+            "index": 33,
+            "seq": 33,
+            "action": 2,
+            "context": "primaryChanged",
+            "observedAt": 1795449906911
+          }
+        ],
+        "fills": [
+          {
+            "index": 2,
+            "seq": 2,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449900548,
+            "submitted": 0,
+            "waiting": 1,
+            "price": 62559.39
+          },
+          {
+            "index": 4,
+            "seq": 4,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449900810,
+            "submitted": 3,
+            "waiting": 0,
+            "price": 62563.5
+          },
+          {
+            "index": 5,
+            "seq": 5,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449901069,
+            "submitted": 4,
+            "waiting": 0,
+            "price": 62564.54
+          },
+          {
+            "index": 7,
+            "seq": 7,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449901428,
+            "submitted": 5,
+            "waiting": 1,
+            "price": 62566.73
+          },
+          {
+            "index": 9,
+            "seq": 9,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449902121,
+            "submitted": 8,
+            "waiting": 0,
+            "price": 62558.39
+          },
+          {
+            "index": 11,
+            "seq": 11,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449902363,
+            "submitted": 10,
+            "waiting": 0,
+            "price": 62568.67
+          },
+          {
+            "index": 13,
+            "seq": 13,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449902828,
+            "submitted": 11,
+            "waiting": 1,
+            "price": 62568.97
+          },
+          {
+            "index": 14,
+            "seq": 14,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449902918,
+            "submitted": 13,
+            "waiting": 0,
+            "price": 62568.95
+          },
+          {
+            "index": 16,
+            "seq": 16,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449903125,
+            "submitted": 15,
+            "waiting": 0,
+            "price": 62572.58
+          },
+          {
+            "index": 20,
+            "seq": 20,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449903917,
+            "submitted": 18,
+            "waiting": 1,
+            "price": 62581.26
+          },
+          {
+            "index": 22,
+            "seq": 22,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449904514,
+            "submitted": 20,
+            "waiting": 1,
+            "price": 62581.28
+          },
+          {
+            "index": 25,
+            "seq": 25,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449904706,
+            "submitted": 22,
+            "waiting": 2,
+            "price": 62627.33
+          },
+          {
+            "index": 27,
+            "seq": 27,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449905280,
+            "submitted": 26,
+            "waiting": 0,
+            "price": 62597.63
+          },
+          {
+            "index": 30,
+            "seq": 30,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449906127,
+            "submitted": 28,
+            "waiting": 1,
+            "price": 62594.41
+          },
+          {
+            "index": 33,
+            "seq": 33,
+            "entering": true,
+            "context": "primaryChanged",
+            "observedAt": 1795449906911,
+            "submitted": 30,
+            "waiting": 2,
+            "price": 62597.43
+          },
+          {
+            "index": 36,
+            "seq": 36,
+            "entering": false,
+            "context": "primaryChanged",
+            "observedAt": 1795449907721,
+            "submitted": 33,
+            "waiting": 2,
+            "price": 62607.35
+          }
+        ]
+      },
+      "secondaryUpdates": 159,
+      "checks": {
+        "flags": {
+          "compared": 2064,
+          "differences": 0
+        },
+        "chart": {
+          "compared": 2408,
+          "differences": 0
+        },
+        "requested": {
+          "compared": 4816,
+          "differences": 0
+        },
+        "orderState": {
+          "compared": 2408,
+          "differences": 0
+        },
+        "amounts": {
+          "compared": 2064,
+          "differences": 0
+        },
+        "plot": {
+          "compared": 344,
+          "differences": 0
+        }
+      },
+      "ledger": {
+        "compared": 57,
+        "differences": 0,
+        "trades": 8,
+        "net": -5.22777046
+      },
+      "tradePriceDifferences": [
+        {
+          "index": 5,
+          "entering": true,
+          "chartClose": 62564.52,
+          "exchangePrice": 62564.53,
+          "nativeFill": 62564.54,
+          "priorTrade": 6902271615,
+          "lastTrade": 6902271656,
+          "witnesses": [
+            {
+              "id": 4129375834,
+              "time": 1795449900544,
+              "price": 62564.53,
+              "first": 6902271655,
+              "last": 6902271655
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "entering": false,
+          "chartClose": 62566.73,
+          "exchangePrice": 62566.74,
+          "nativeFill": 62566.73,
+          "priorTrade": 6902271656,
+          "lastTrade": 6902271685,
+          "witnesses": [
+            {
+              "id": 4129375841,
+              "time": 1795449900773,
+              "price": 62566.74,
+              "first": 6902271683,
+              "last": 6902271683
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "entering": true,
+          "chartClose": 62572.37,
+          "exchangePrice": 62572.57,
+          "nativeFill": 62572.58,
+          "priorTrade": 6902272151,
+          "lastTrade": 6902272251,
+          "witnesses": [
+            {
+              "id": 4129375938,
+              "time": 1795449902703,
+              "price": 62572.57,
+              "first": 6902272246,
+              "last": 6902272246
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "entering": false,
+          "chartClose": 62597.63,
+          "exchangePrice": 62627.34,
+          "nativeFill": 62627.33,
+          "priorTrade": 6902272472,
+          "lastTrade": 6902272731,
+          "witnesses": [
+            {
+              "id": 4129376201,
+              "time": 1795449904216,
+              "price": 62627.34,
+              "first": 6902272720,
+              "last": 6902272720
+            }
+          ]
+        }
+      ],
+      "nativePriceAmounts": {
+        "compared": 2064,
+        "differences": 0
+      },
+      "marketSnapshotAmounts": {
+        "compared": 2064,
+        "differences": 0
+      },
+      "marketSnapshotLedger": {
+        "compared": 57,
+        "differences": 0,
+        "trades": 8,
+        "net": -5.227770459999947
+      }
+    },
+    "reload": {
+      "status": "model",
+      "rows": 2,
+      "logged": 2,
+      "verifiedInputFields": 42,
+      "checks": {
+        "flags": {
+          "compared": 12,
+          "differences": 0
+        },
+        "chart": {
+          "compared": 14,
+          "differences": 0
+        },
+        "requested": {
+          "compared": 28,
+          "differences": 0
+        },
+        "orderState": {
+          "compared": 14,
+          "differences": 0
+        },
+        "amounts": {
+          "compared": 12,
+          "differences": 0
+        },
+        "plot": {
+          "compared": 0,
+          "differences": 0
+        }
+      },
+      "ledger": {
+        "compared": 1,
+        "differences": 0,
+        "trades": 0,
+        "net": 0
+      }
+    }
+  },
+  "nativeFillCallback": {
+    "fixture": "testdata/pine-tv-btcusdt-fill-callback-v6-20261124.json",
+    "fixture_sha256": "6e1654b4ad9435debdb575f666c5caa6b41d5d6a7533f17e6e28a1cdf1e5818c",
+    "source": "TradingView Supercharts Pine Logs download",
+    "version": 6,
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei",
+      "session": "24x7",
+      "currency": "USDT",
+      "mintick": 0.01
+    },
+    "windowStart": 1795451080000,
+    "windowEnd": 1795451182000,
+    "program": {
+      "file": "pine-tv-btcusdt-fill-callback-v6-20261124.pine",
+      "sha256": "3a94e63fe4e96c7f5e86d32c87f7fc5e73bae50475e6f4cc6aec81f4c240ee9d"
+    },
+    "live": {
+      "file": "pine-tv-btcusdt-fill-callback-v6-20261124-live.csv",
+      "sha256": "79a0843ae5d8f387f1e2e7b41b2fe3e12a004d8ef7a0e9c1df76696d7063951d",
+      "downloadedAt": "2026-11-23T16:26:42.318Z",
+      "rows": 194,
+      "realtimeRows": 192
+    },
+    "inputs": {
+      "file": "pine-binance-btcusdt-fill-callback-v6-20261124.json",
+      "sha256": "11b6a893115b4ce60375b92a2b714ff7a4a408be5c7605b88c6333ef3b5db429",
+      "source": "Binance Spot public market data REST API",
+      "minutes": 16,
+      "aggregates": 3293,
+      "expandedGroups": 54,
+      "individualFills": 747
+    },
+    "status": "model",
+    "verifiedInputFields": 4074,
+    "logs": {
+      "compared": 8340,
+      "differences": 0,
+      "expected": 194,
+      "observed": 194
+    },
+    "plot": {
+      "compared": 192,
+      "differences": 0
+    },
+    "ledger": {
+      "compared": 57,
+      "differences": 0,
+      "trades": 8,
+      "net": -5.7647146
+    },
+    "orderFills": 16,
+    "frames": 194,
+    "expectedFrames": 194,
+    "closePriceDifferences": [
+      {
+        "seq": 87,
+        "at": 1795451102085,
+        "priceFrom": "low",
+        "multipleExtremes": false,
+        "chartClose": 62758.35,
+        "nativeTick": 6275834,
+        "expectedTick": 6275834,
+        "closeTick": 6275835,
+        "prior": 6902386014,
+        "latest": 6902386019,
+        "trades": [
+          4129402290
+        ]
+      }
+    ],
+    "extremePriceDifferences": [],
+    "comparisons": 8589,
+    "differences": 0
+  },
+  "nativeConditionalOrders": {
+    "fixture": "testdata/pine-tv-btcusdt-conditional-orders-20261124.json",
+    "fixture_sha256": "41add33dd379757adf106c22246431b4e3f761adda8546b667f21218abfb97b3",
+    "source": "TradingView Supercharts Pine Logs download",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei",
+      "session": "24x7",
+      "currency": "USDT",
+      "mintick": 0.01
+    },
+    "window": {
+      "from": 1795420800000,
+      "to": 1795451700000
+    },
+    "inputs": {
+      "file": "pine-binance-btcusdt-conditional-orders-20261124.json",
+      "sha256": "68ed8ae9e5b24b88b249e99e0815882ceed0dccbcb145b08a658f91a87371510",
+      "source": "Binance Spot public market data REST API",
+      "mainBars": 103,
+      "lowerBars": 515
+    },
+    "cases": 16,
+    "captures": [
+      {
+        "version": 5,
+        "program": {
+          "file": "pine-tv-btcusdt-conditional-orders-20261124-v5.pine",
+          "sha256": "9e61b830137ea4083c128a7ad57c90e3bf0a88fbc803f91fae966e201782a6a0",
+          "fnv32": 2455834608
+        },
+        "capture": {
+          "file": "pine-tv-btcusdt-conditional-orders-20261124-v5.csv",
+          "rows": 103,
+          "sha256": "1c581f01fe157d9781b33c2db51e906f156dc832e06d3ae0aacbd9cfe7d216dd",
+          "downloadedAt": "2026-11-23T16:45:07.907Z"
+        },
+        "status": "model",
+        "logged": 103,
+        "verifiedInputs": 4326,
+        "checks": {
+          "chart": {
+            "compared": 721,
+            "differences": 0
+          },
+          "lower": {
+            "compared": 3708,
+            "differences": 0
+          },
+          "orders": {
+            "compared": 1648,
+            "differences": 0
+          },
+          "plots": {
+            "compared": 206,
+            "differences": 0
+          },
+          "ledger": {
+            "compared": 99,
+            "differences": 0,
+            "trades": 14,
+            "net": -13.06201982
+          }
+        },
+        "nativeCases": [
+          {
+            "id": 1,
+            "name": "CancelLong",
+            "signal": 1795421700000,
+            "probe": 1795422000000,
+            "end": 1795422600000,
+            "stop": 61265.52,
+            "limit": 61165.63,
+            "fill": null
+          },
+          {
+            "id": 2,
+            "name": "DelayedLong",
+            "signal": 1795423200000,
+            "probe": 1795423500000,
+            "end": 1795424100000,
+            "stop": 61559.82,
+            "limit": 61500.93,
+            "fill": {
+              "id": "DelayedLong",
+              "time": 1795423800000,
+              "price": 61500.93,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 3,
+            "name": "LimitGapLong",
+            "signal": 1795425300000,
+            "probe": 1795425600000,
+            "end": 1795426200000,
+            "limit": 61872.17,
+            "fill": {
+              "id": "LimitGapLong",
+              "time": 1795425600000,
+              "price": 61871.59,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 4,
+            "name": "CancelShort",
+            "signal": 1795426500000,
+            "probe": 1795426800000,
+            "end": 1795427400000,
+            "stop": 61532.33,
+            "limit": 61590.38,
+            "fill": null
+          },
+          {
+            "id": 5,
+            "name": "DelayedShort",
+            "signal": 1795427700000,
+            "probe": 1795428000000,
+            "end": 1795428600000,
+            "stop": 61402.12,
+            "limit": 61442.72,
+            "fill": {
+              "id": "DelayedShort",
+              "time": 1795428300000,
+              "price": 61442.72,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 6,
+            "name": "AfterStopLong",
+            "signal": 1795428900000,
+            "probe": 1795429200000,
+            "end": 1795429800000,
+            "stop": 61387.01,
+            "limit": 61362.49,
+            "fill": {
+              "id": "AfterStopLong",
+              "time": 1795429200000,
+              "price": 61362.49,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 7,
+            "name": "LimitGapShort",
+            "signal": 1795430100000,
+            "probe": 1795430400000,
+            "end": 1795431000000,
+            "limit": 61432,
+            "fill": {
+              "id": "LimitGapShort",
+              "time": 1795430400000,
+              "price": 61432.01,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 8,
+            "name": "AfterStopShort",
+            "signal": 1795431300000,
+            "probe": 1795431600000,
+            "end": 1795432200000,
+            "stop": 61415.45,
+            "limit": 61451.37,
+            "fill": {
+              "id": "AfterStopShort",
+              "time": 1795431600000,
+              "price": 61451.37,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 9,
+            "name": "ActivatedShort",
+            "signal": 1795433100000,
+            "probe": 1795433400000,
+            "end": 1795434000000,
+            "stop": 61416.63,
+            "limit": 61416.64,
+            "fill": {
+              "id": "ActivatedShort",
+              "time": 1795433400000,
+              "price": 61416.64,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 10,
+            "name": "OCAShort",
+            "signal": 1795435200000,
+            "probe": 1795435500000,
+            "end": 1795436100000,
+            "stop": 61348.6,
+            "limit": 61421.23,
+            "competing": 61397.49,
+            "fill": {
+              "id": "OCAShortAlt",
+              "time": 1795435500000,
+              "price": 61397.5,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 11,
+            "name": "OCALong",
+            "signal": 1795436400000,
+            "probe": 1795436700000,
+            "end": 1795437300000,
+            "stop": 61335.47,
+            "limit": 61281.55,
+            "competing": 61292.87,
+            "fill": {
+              "id": "OCALongAlt",
+              "time": 1795436700000,
+              "price": 61292.86,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 12,
+            "name": "ActivatedLong",
+            "signal": 1795438500000,
+            "probe": 1795438800000,
+            "end": 1795439400000,
+            "stop": 61328.67,
+            "limit": 61326.2,
+            "fill": {
+              "id": "ActivatedLong",
+              "time": 1795438800000,
+              "price": 61326.2,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 13,
+            "name": "StopLong",
+            "signal": 1795439700000,
+            "probe": 1795440000000,
+            "end": 1795440600000,
+            "stop": 61296.3,
+            "fill": {
+              "id": "StopLong",
+              "time": 1795440000000,
+              "price": 61296.31,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 14,
+            "name": "MarketableLong",
+            "signal": 1795440900000,
+            "probe": 1795441200000,
+            "end": 1795441800000,
+            "stop": 61296.33,
+            "limit": 61296.37,
+            "fill": {
+              "id": "MarketableLong",
+              "time": 1795441200000,
+              "price": 61296.33,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 15,
+            "name": "StopShort",
+            "signal": 1795442100000,
+            "probe": 1795442400000,
+            "end": 1795443000000,
+            "stop": 63532.64,
+            "fill": {
+              "id": "StopShort",
+              "time": 1795442400000,
+              "price": 63532.63,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 16,
+            "name": "MarketableShort",
+            "signal": 1795443300000,
+            "probe": 1795443600000,
+            "end": 1795444200000,
+            "stop": 63613.07,
+            "limit": 63613.03,
+            "fill": {
+              "id": "MarketableShort",
+              "time": 1795443600000,
+              "price": 63613.07,
+              "quantity": -0.01
+            }
+          }
+        ],
+        "orderDifferences": []
+      },
+      {
+        "version": 6,
+        "program": {
+          "file": "pine-tv-btcusdt-conditional-orders-20261124-v6.pine",
+          "sha256": "0b92687cb711234917269c56ecf8d1f9e10865cdd384fcda24d9a8497c39d75f",
+          "fnv32": 2298759511
+        },
+        "capture": {
+          "file": "pine-tv-btcusdt-conditional-orders-20261124-v6.csv",
+          "rows": 103,
+          "sha256": "3c7f9d3439974d58ecbd747dd00fd9c1fc0cad5c7ba811f81961bd446db59843",
+          "downloadedAt": "2026-11-23T16:44:18.797Z"
+        },
+        "status": "model",
+        "logged": 103,
+        "verifiedInputs": 4326,
+        "checks": {
+          "chart": {
+            "compared": 721,
+            "differences": 0
+          },
+          "lower": {
+            "compared": 3708,
+            "differences": 0
+          },
+          "orders": {
+            "compared": 1648,
+            "differences": 0
+          },
+          "plots": {
+            "compared": 206,
+            "differences": 0
+          },
+          "ledger": {
+            "compared": 99,
+            "differences": 0,
+            "trades": 14,
+            "net": -13.06201982
+          }
+        },
+        "nativeCases": [
+          {
+            "id": 1,
+            "name": "CancelLong",
+            "signal": 1795421700000,
+            "probe": 1795422000000,
+            "end": 1795422600000,
+            "stop": 61265.52,
+            "limit": 61165.63,
+            "fill": null
+          },
+          {
+            "id": 2,
+            "name": "DelayedLong",
+            "signal": 1795423200000,
+            "probe": 1795423500000,
+            "end": 1795424100000,
+            "stop": 61559.82,
+            "limit": 61500.93,
+            "fill": {
+              "id": "DelayedLong",
+              "time": 1795423800000,
+              "price": 61500.93,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 3,
+            "name": "LimitGapLong",
+            "signal": 1795425300000,
+            "probe": 1795425600000,
+            "end": 1795426200000,
+            "limit": 61872.17,
+            "fill": {
+              "id": "LimitGapLong",
+              "time": 1795425600000,
+              "price": 61871.59,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 4,
+            "name": "CancelShort",
+            "signal": 1795426500000,
+            "probe": 1795426800000,
+            "end": 1795427400000,
+            "stop": 61532.33,
+            "limit": 61590.38,
+            "fill": null
+          },
+          {
+            "id": 5,
+            "name": "DelayedShort",
+            "signal": 1795427700000,
+            "probe": 1795428000000,
+            "end": 1795428600000,
+            "stop": 61402.12,
+            "limit": 61442.72,
+            "fill": {
+              "id": "DelayedShort",
+              "time": 1795428300000,
+              "price": 61442.72,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 6,
+            "name": "AfterStopLong",
+            "signal": 1795428900000,
+            "probe": 1795429200000,
+            "end": 1795429800000,
+            "stop": 61387.01,
+            "limit": 61362.49,
+            "fill": {
+              "id": "AfterStopLong",
+              "time": 1795429200000,
+              "price": 61362.49,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 7,
+            "name": "LimitGapShort",
+            "signal": 1795430100000,
+            "probe": 1795430400000,
+            "end": 1795431000000,
+            "limit": 61432,
+            "fill": {
+              "id": "LimitGapShort",
+              "time": 1795430400000,
+              "price": 61432.01,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 8,
+            "name": "AfterStopShort",
+            "signal": 1795431300000,
+            "probe": 1795431600000,
+            "end": 1795432200000,
+            "stop": 61415.45,
+            "limit": 61451.37,
+            "fill": {
+              "id": "AfterStopShort",
+              "time": 1795431600000,
+              "price": 61451.37,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 9,
+            "name": "ActivatedShort",
+            "signal": 1795433100000,
+            "probe": 1795433400000,
+            "end": 1795434000000,
+            "stop": 61416.63,
+            "limit": 61416.64,
+            "fill": {
+              "id": "ActivatedShort",
+              "time": 1795433400000,
+              "price": 61416.64,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 10,
+            "name": "OCAShort",
+            "signal": 1795435200000,
+            "probe": 1795435500000,
+            "end": 1795436100000,
+            "stop": 61348.6,
+            "limit": 61421.23,
+            "competing": 61397.49,
+            "fill": {
+              "id": "OCAShortAlt",
+              "time": 1795435500000,
+              "price": 61397.5,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 11,
+            "name": "OCALong",
+            "signal": 1795436400000,
+            "probe": 1795436700000,
+            "end": 1795437300000,
+            "stop": 61335.47,
+            "limit": 61281.55,
+            "competing": 61292.87,
+            "fill": {
+              "id": "OCALongAlt",
+              "time": 1795436700000,
+              "price": 61292.86,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 12,
+            "name": "ActivatedLong",
+            "signal": 1795438500000,
+            "probe": 1795438800000,
+            "end": 1795439400000,
+            "stop": 61328.67,
+            "limit": 61326.2,
+            "fill": {
+              "id": "ActivatedLong",
+              "time": 1795438800000,
+              "price": 61326.2,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 13,
+            "name": "StopLong",
+            "signal": 1795439700000,
+            "probe": 1795440000000,
+            "end": 1795440600000,
+            "stop": 61296.3,
+            "fill": {
+              "id": "StopLong",
+              "time": 1795440000000,
+              "price": 61296.31,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 14,
+            "name": "MarketableLong",
+            "signal": 1795440900000,
+            "probe": 1795441200000,
+            "end": 1795441800000,
+            "stop": 61296.33,
+            "limit": 61296.37,
+            "fill": {
+              "id": "MarketableLong",
+              "time": 1795441200000,
+              "price": 61296.33,
+              "quantity": 0.01
+            }
+          },
+          {
+            "id": 15,
+            "name": "StopShort",
+            "signal": 1795442100000,
+            "probe": 1795442400000,
+            "end": 1795443000000,
+            "stop": 63532.64,
+            "fill": {
+              "id": "StopShort",
+              "time": 1795442400000,
+              "price": 63532.63,
+              "quantity": -0.01
+            }
+          },
+          {
+            "id": 16,
+            "name": "MarketableShort",
+            "signal": 1795443300000,
+            "probe": 1795443600000,
+            "end": 1795444200000,
+            "stop": 63613.07,
+            "limit": 63613.03,
+            "fill": {
+              "id": "MarketableShort",
+              "time": 1795443600000,
+              "price": 63613.07,
+              "quantity": -0.01
+            }
+          }
+        ],
+        "orderDifferences": []
+      }
+    ],
+    "magnifierRestriction": {
+      "version": 6,
+      "observedAt": "2026-11-23T16:45:35.918Z",
+      "program": {
+        "file": "pine-tv-btcusdt-conditional-orders-20261124-magnifier-v6.pine",
+        "sha256": "225e770b13e5e0ded8c55e83a63a722b8dd12e39b314b3825ef045b881f9a147",
+        "fnv32": 3669567010
+      },
+      "tier": "Plus",
+      "message": "升級至Premium方案，即可取得更高的K線精細度，並在計算中使用更多tick數據。"
+    },
+    "localMagnifier": {
+      "status": "diagnostic",
+      "message": "本站尚未實作 use_bar_magnifier=true 的低週期成交模擬"
+    },
+    "comparisons": 12764,
+    "differences": 0
+  },
+  "nativeFillRecalc": {
+    "source": "TradingView 進階圖表 / Pine Editor / Pine Logs / 下載日誌",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei"
+    },
+    "fixture": "testdata/pine-tv-btcusdt-fill-recalc-20261123.json",
+    "fixture_sha256": "0d2e85d88cf6157572c5cbc8973d69431037f23983c283ac421390677dc362b6",
+    "tape": {
+      "file": "pine-tv-btcusdt-fill-recalc-20261123-tape.csv",
+      "downloadedAt": "2026-11-23T12:28:15.138Z",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fill tape v5\", overlay=false)",
+        "fmt(float n) => str.tostring(n, \"0.##########\")",
+        "const int begin = 1795436700000",
+        "const int finish = 1795436820000",
+        "string candle = fmt(time) + \",\" + fmt(time_close) + \",\" + fmt(open) + \",\" + fmt(high) + \",\" + fmt(low) + \",\" + fmt(close) + \",\" + fmt(volume)",
+        "if (time == 1795436520000 and barstate.isconfirmed) or (time == finish + 60000 and barstate.isnew)",
+        "    log.info(\"BOUND5|\" + candle)",
+        "if time >= begin and time <= finish",
+        "    log.info(\"TAPE5|\" + candle + \",\" + fmt(barstate.isconfirmed ? 2 : 0))",
+        "plot(close, display=display.none)"
+      ],
+      "source_sha256": "7cde97b50a1f2da9fc0fb98ee4651f21a247ed8413b0308ddd8014b9b6e626a4",
+      "sha256": "df37fdb9d7af59e6cd24f1fb88569eba30b9a13cb485a1d1492b64bd9ffad1f9"
+    },
+    "captures": [
+      {
+        "version": 5,
+        "begin": 1795436340000,
+        "end": 1795436460000,
+        "source_sha256": "0c36ae513fbe6c4c4a547983b4c6bc8a872de0ae715e53ab0d5e3ca48e773971",
+        "live": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v5-close-live.csv",
+          "downloadedAt": "2026-11-23T12:22:04.860Z",
+          "sha256": "63af41776f16a80efadb71068ecce0eb4916a90fe9db5f97c5f35c877b14f4ee",
+          "trades": 1,
+          "net": -4.82880575
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v5-close-reload.csv",
+          "reloadedAt": "2026-11-23T12:22:06.441Z",
+          "reappliedAt": "2026-11-23T12:22:20.729Z",
+          "downloadedAt": "2026-11-23T12:22:31.891Z",
+          "sha256": "11b9b2b660024eec365a141e4d9b16b3e17fe49a4d8baef1295bbfa0a505b2cc",
+          "trades": 0,
+          "net": 0
+        },
+        "processOnClose": true,
+        "historyBoundary": 1795436520000,
+        "ticks": 3,
+        "closedTapeMatches": 0,
+        "models": 7,
+        "expectedModels": 7,
+        "openings": 3,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "liveLogs": {
+          "compared": 78,
+          "differences": 0,
+          "rows": 3,
+          "emitted": 3,
+          "sequenceExact": true
+        },
+        "historyLogs": {
+          "compared": 78,
+          "differences": 0,
+          "rows": 3,
+          "emitted": 3,
+          "sequenceExact": true
+        },
+        "livePlots": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "step": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 3,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 3,
+            "differences": 0
+          },
+          "action": {
+            "compared": 3,
+            "differences": 0
+          },
+          "position": {
+            "compared": 3,
+            "differences": 0
+          },
+          "average": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "net": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 3,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "historyPlots": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "step": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 3,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 3,
+            "differences": 0
+          },
+          "action": {
+            "compared": 3,
+            "differences": 0
+          },
+          "position": {
+            "compared": 3,
+            "differences": 0
+          },
+          "average": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "net": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 3,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "liveLedger": {
+          "compared": 8,
+          "differences": 0,
+          "trades": 1,
+          "net": -4.82880575
+        },
+        "historyLedger": {
+          "compared": 1,
+          "differences": 0,
+          "trades": 0,
+          "net": 0
+        },
+        "actions": [
+          [
+            1795436340000,
+            1,
+            27,
+            1,
+            0,
+            null,
+            0
+          ],
+          [
+            1795436400000,
+            1,
+            27,
+            2,
+            0.25,
+            61329.64,
+            0
+          ]
+        ]
+      },
+      {
+        "version": 5,
+        "begin": 1795436700000,
+        "end": 1795436820000,
+        "source_sha256": "f260e97998363981a058cc2c4561f36d97da2cef1e2c545298859d6fa54f46a2",
+        "live": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v5-next-live.csv",
+          "downloadedAt": "2026-11-23T12:28:04.544Z",
+          "sha256": "e5049be1295ba9523435e9832eeb1d6e19775de35ec39253819b378d2e409179",
+          "trades": 2,
+          "net": -5.4736675
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v5-next-reload.csv",
+          "reloadedAt": "2026-11-23T12:28:43.066Z",
+          "reappliedAt": "2026-11-23T12:28:51.861Z",
+          "downloadedAt": "2026-11-23T12:28:59.383Z",
+          "sha256": "3d6923193b71929368e7c4b065d74f5eb5c42d1f92e7672da32e1902d70c6a30",
+          "trades": 0,
+          "net": 0
+        },
+        "processOnClose": false,
+        "historyBoundary": 1795436880000,
+        "ticks": 6,
+        "closedTapeMatches": 3,
+        "models": 9,
+        "expectedModels": 9,
+        "openings": 2,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "liveLogs": {
+          "compared": 156,
+          "differences": 0,
+          "rows": 6,
+          "emitted": 6,
+          "sequenceExact": true
+        },
+        "historyLogs": {
+          "compared": 78,
+          "differences": 0,
+          "rows": 3,
+          "emitted": 3,
+          "sequenceExact": true
+        },
+        "livePlots": {
+          "state": {
+            "compared": 6,
+            "differences": 0
+          },
+          "step": {
+            "compared": 6,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 6,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 6,
+            "differences": 0
+          },
+          "action": {
+            "compared": 6,
+            "differences": 0
+          },
+          "position": {
+            "compared": 6,
+            "differences": 0
+          },
+          "average": {
+            "compared": 6,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 6,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 6,
+            "differences": 0
+          },
+          "net": {
+            "compared": 6,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 6,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 6,
+            "differences": 0
+          }
+        },
+        "historyPlots": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "step": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 3,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 3,
+            "differences": 0
+          },
+          "action": {
+            "compared": 3,
+            "differences": 0
+          },
+          "position": {
+            "compared": 3,
+            "differences": 0
+          },
+          "average": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "net": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 3,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "liveLedger": {
+          "compared": 15,
+          "differences": 0,
+          "trades": 2,
+          "net": -5.4736675
+        },
+        "historyLedger": {
+          "compared": 1,
+          "differences": 0,
+          "trades": 0,
+          "net": 0
+        },
+        "actions": [
+          [
+            1795436700000,
+            1,
+            27,
+            1,
+            0,
+            null,
+            0
+          ],
+          [
+            1795436760000,
+            1,
+            25,
+            2,
+            0.25,
+            61284.27,
+            0
+          ],
+          [
+            1795436760000,
+            2,
+            24,
+            3,
+            0,
+            null,
+            1
+          ],
+          [
+            1795436760000,
+            3,
+            24,
+            4,
+            -0.25,
+            61287.73,
+            1
+          ]
+        ]
+      },
+      {
+        "version": 6,
+        "begin": 1795436100000,
+        "end": 1795436220000,
+        "source_sha256": "d36dc949a0f7b6f0462f08a308dfcbb4df9113d98ad85b7b20579640fbff65e2",
+        "live": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v6-live.csv",
+          "downloadedAt": "2026-11-23T12:17:07.421Z",
+          "trades": 3,
+          "net": -9.13324225,
+          "sha256": "877a204e0744345330a31fe10d393bf2a32edae4e919f65623ef889cc1cbf932"
+        },
+        "reload": {
+          "file": "pine-tv-btcusdt-fill-recalc-20261123-v6-reload.csv",
+          "downloadedAt": "2026-11-23T12:17:57.950Z",
+          "reloadedAt": "2026-11-23T12:17:09.790Z",
+          "reappliedAt": "2026-11-23T12:17:24.300Z",
+          "trades": 0,
+          "net": 0,
+          "sha256": "25b31f3762b2f24ae7b753e350df688b47f84b982a512a48654354b00bffa702"
+        },
+        "processOnClose": true,
+        "ticks": 176,
+        "closedTapeMatches": 0,
+        "models": 177,
+        "expectedModels": 177,
+        "openings": 0,
+        "liveStatus": "model",
+        "historyStatus": "model",
+        "liveLogs": {
+          "compared": 4576,
+          "differences": 0,
+          "rows": 176,
+          "emitted": 176,
+          "sequenceExact": true
+        },
+        "historyLogs": {
+          "compared": 78,
+          "differences": 0,
+          "rows": 3,
+          "emitted": 3,
+          "sequenceExact": true
+        },
+        "livePlots": {
+          "state": {
+            "compared": 176,
+            "differences": 0
+          },
+          "step": {
+            "compared": 176,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 176,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 176,
+            "differences": 0
+          },
+          "action": {
+            "compared": 176,
+            "differences": 0
+          },
+          "position": {
+            "compared": 176,
+            "differences": 0
+          },
+          "average": {
+            "compared": 176,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 176,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 176,
+            "differences": 0
+          },
+          "net": {
+            "compared": 176,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 176,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 176,
+            "differences": 0
+          }
+        },
+        "historyPlots": {
+          "state": {
+            "compared": 3,
+            "differences": 0
+          },
+          "step": {
+            "compared": 3,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 3,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 3,
+            "differences": 0
+          },
+          "action": {
+            "compared": 3,
+            "differences": 0
+          },
+          "position": {
+            "compared": 3,
+            "differences": 0
+          },
+          "average": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "closed_count": {
+            "compared": 3,
+            "differences": 0
+          },
+          "net": {
+            "compared": 3,
+            "differences": 0
+          },
+          "open_pnl": {
+            "compared": 3,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 3,
+            "differences": 0
+          }
+        },
+        "liveLedger": {
+          "compared": 22,
+          "differences": 0,
+          "trades": 3,
+          "net": -9.13324225
+        },
+        "historyLedger": {
+          "compared": 1,
+          "differences": 0,
+          "trades": 0,
+          "net": 0
+        },
+        "actions": [
+          [
+            1795436100000,
+            2,
+            24,
+            1,
+            0,
+            null,
+            0
+          ],
+          [
+            1795436100000,
+            3,
+            24,
+            2,
+            0.25,
+            61345.02,
+            0
+          ],
+          [
+            1795436100000,
+            4,
+            24,
+            3,
+            0,
+            null,
+            1
+          ],
+          [
+            1795436100000,
+            5,
+            24,
+            4,
+            -0.25,
+            61344.98,
+            1
+          ],
+          [
+            1795436100000,
+            123,
+            26,
+            5,
+            0,
+            null,
+            2
+          ],
+          [
+            1795436160000,
+            1,
+            25,
+            6,
+            0.25,
+            61324.68,
+            2
+          ]
+        ]
+      }
+    ],
+    "comparisons": 7420,
+    "differences": 0
+  },
+  "nativeHistoricalFills": {
+    "source": "TradingView 進階圖表 / Pine Editor / Pine Logs / 下載日誌",
+    "fixture": "testdata/pine-tv-btcusdt-historical-fills-20261123.json",
+    "fixture_sha256": "71e92df328f904a6c30cecaab467501adfb0f800cba13105e4c0b5619992fc6f",
+    "chart": {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "timezone": "Etc/UTC",
+      "displayTimezone": "Asia/Taipei"
+    },
+    "boundary": {
+      "name": "Pine historical fills boundaries",
+      "file": "pine-tv-btcusdt-historical-fills-20261123-boundaries.csv",
+      "downloadedAt": "2026-11-23T12:42:43.308Z",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine historical fills boundaries\", overlay=false)",
+        "fmt(float n) => str.tostring(n, \"0.##########\")",
+        "if barstate.isconfirmed and (time == 1795432800000 or time == 1795432860000 or time == 1795437600000 or time == 1795437660000)",
+        "    log.info(\"BOUND|\" + fmt(time) + \",\" + fmt(time_close) + \",\" + fmt(open) + \",\" + fmt(high) + \",\" + fmt(low) + \",\" + fmt(close) + \",\" + fmt(volume))",
+        "plot(close, display=display.none)"
+      ],
+      "sha256": "0c0e20b454d973268b8f1109214709ec1bf3639ecf35d2fd3516dfdd8542f940",
+      "source_sha256": "a0cd417cd8d6bf4f0194bf5a8de54a4a6b920d3abc2f1db85ae839f96edf1343"
+    },
+    "captures": [
+      {
+        "version": 5,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-v5-close.csv",
+        "sha256": "53ed828d19dbf036259dd4ed10941a6a07eeeb0b26d0b67831942a022bb04645",
+        "source_sha256": "c16fe4bd19efe15f070abe1046bdfa691b0a31bf6c8115d7131d08e14419e611",
+        "onClose": true,
+        "bars": 79,
+        "logged": 79,
+        "observed": 79,
+        "first": 1795432860000,
+        "last": 1795437540000,
+        "status": "model",
+        "exactSequence": true,
+        "recalcBars": [],
+        "checks": {
+          "time": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "index": {
+            "compared": 79,
+            "differences": 0
+          },
+          "state": {
+            "compared": 79,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "open": {
+            "compared": 79,
+            "differences": 0
+          },
+          "high": {
+            "compared": 79,
+            "differences": 0
+          },
+          "low": {
+            "compared": 79,
+            "differences": 0
+          },
+          "close": {
+            "compared": 79,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hl2": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hlc3": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ohlc4": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hlcc4": {
+            "compared": 79,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "average": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openCount": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openEntry": {
+            "compared": 79,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openPnl": {
+            "compared": 79,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          },
+          "entryTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "exitTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 79,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 79,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 79,
+            "differences": 0
+          },
+          "tradeProfit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "fee": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "ledger": {
+          "compared": 8,
+          "differences": 0,
+          "trades": 1,
+          "net": -8.1617415
+        }
+      },
+      {
+        "version": 5,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-v5-next.csv",
+        "sha256": "6754b24f77ef4befd79323c20a1f0a99631027c62764f3c76478897447acb881",
+        "source_sha256": "0bb97d8cb130dc84add49d4b2127fe312dc25811e23d7d04a481c8702324f3c5",
+        "onClose": false,
+        "bars": 79,
+        "logged": 85,
+        "observed": 85,
+        "first": 1795432920000,
+        "last": 1795437600000,
+        "status": "model",
+        "exactSequence": true,
+        "recalcBars": [
+          [
+            1795436100000,
+            4
+          ],
+          [
+            1795436160000,
+            3
+          ],
+          [
+            1795436280000,
+            2
+          ]
+        ],
+        "checks": {
+          "time": {
+            "compared": 85,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "index": {
+            "compared": 85,
+            "differences": 0
+          },
+          "state": {
+            "compared": 85,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 85,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 85,
+            "differences": 0
+          },
+          "open": {
+            "compared": 85,
+            "differences": 0
+          },
+          "high": {
+            "compared": 85,
+            "differences": 0
+          },
+          "low": {
+            "compared": 85,
+            "differences": 0
+          },
+          "close": {
+            "compared": 85,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hl2": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hlc3": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ohlc4": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hlcc4": {
+            "compared": 85,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 85,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 85,
+            "differences": 0
+          },
+          "position": {
+            "compared": 85,
+            "differences": 0
+          },
+          "average": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openCount": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openEntry": {
+            "compared": 85,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 85,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openPnl": {
+            "compared": 85,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 85,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 85,
+            "differences": 0
+          },
+          "entryTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "exitTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 85,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 85,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 85,
+            "differences": 0
+          },
+          "tradeProfit": {
+            "compared": 85,
+            "differences": 0
+          },
+          "fee": {
+            "compared": 85,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "ledger": {
+          "compared": 29,
+          "differences": 0,
+          "trades": 4,
+          "net": -16.5434765
+        }
+      },
+      {
+        "version": 6,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-v6-next.csv",
+        "sha256": "eb42ad63490aa839c07a980f495042ba0a1aa023b19ce1aa15dbd09e2a58fcb2",
+        "source_sha256": "6ce286ad2a55b9ac0c44b3f96ca22e5e234cf04eec0a654ff09d27926d673165",
+        "onClose": false,
+        "bars": 79,
+        "logged": 85,
+        "observed": 85,
+        "first": 1795432860000,
+        "last": 1795437540000,
+        "status": "model",
+        "exactSequence": true,
+        "recalcBars": [
+          [
+            1795436100000,
+            4
+          ],
+          [
+            1795436160000,
+            3
+          ],
+          [
+            1795436280000,
+            2
+          ]
+        ],
+        "checks": {
+          "time": {
+            "compared": 85,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "index": {
+            "compared": 85,
+            "differences": 0
+          },
+          "state": {
+            "compared": 85,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 85,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 85,
+            "differences": 0
+          },
+          "open": {
+            "compared": 85,
+            "differences": 0
+          },
+          "high": {
+            "compared": 85,
+            "differences": 0
+          },
+          "low": {
+            "compared": 85,
+            "differences": 0
+          },
+          "close": {
+            "compared": 85,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hl2": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hlc3": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ohlc4": {
+            "compared": 85,
+            "differences": 0
+          },
+          "hlcc4": {
+            "compared": 85,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 85,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 85,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 85,
+            "differences": 0
+          },
+          "position": {
+            "compared": 85,
+            "differences": 0
+          },
+          "average": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openCount": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openEntry": {
+            "compared": 85,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 85,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 85,
+            "differences": 0
+          },
+          "openPnl": {
+            "compared": 85,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 85,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 85,
+            "differences": 0
+          },
+          "entryTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "exitTime": {
+            "compared": 85,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 85,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 85,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 85,
+            "differences": 0
+          },
+          "tradeProfit": {
+            "compared": 85,
+            "differences": 0
+          },
+          "fee": {
+            "compared": 85,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "ledger": {
+          "compared": 29,
+          "differences": 0,
+          "trades": 4,
+          "net": -16.5434765
+        }
+      },
+      {
+        "version": 6,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-v6-close.csv",
+        "sha256": "c12b9bf04c7fc4aa8671c262c959241cfe6b6036612e2df84c4556edc054b62f",
+        "source_sha256": "ada9e326df97de73dc4999e8e6e9f7428d5b566036c720130e12d73cc5e84df0",
+        "onClose": true,
+        "bars": 79,
+        "logged": 79,
+        "observed": 79,
+        "first": 1795432920000,
+        "last": 1795437600000,
+        "status": "model",
+        "exactSequence": true,
+        "recalcBars": [],
+        "checks": {
+          "time": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "index": {
+            "compared": 79,
+            "differences": 0
+          },
+          "state": {
+            "compared": 79,
+            "differences": 0
+          },
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "open": {
+            "compared": 79,
+            "differences": 0
+          },
+          "high": {
+            "compared": 79,
+            "differences": 0
+          },
+          "low": {
+            "compared": 79,
+            "differences": 0
+          },
+          "close": {
+            "compared": 79,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hl2": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hlc3": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ohlc4": {
+            "compared": 79,
+            "differences": 0
+          },
+          "hlcc4": {
+            "compared": 79,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "average": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openCount": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openEntry": {
+            "compared": 79,
+            "differences": 0
+          },
+          "phase": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "openPnl": {
+            "compared": 79,
+            "differences": 0
+          },
+          "equity": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          },
+          "entryTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "exitTime": {
+            "compared": 79,
+            "differences": 0
+          },
+          "entryPrice": {
+            "compared": 79,
+            "differences": 0
+          },
+          "exitPrice": {
+            "compared": 79,
+            "differences": 0
+          },
+          "qty": {
+            "compared": 79,
+            "differences": 0
+          },
+          "tradeProfit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "fee": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "tick": {
+            "compared": 79,
+            "differences": 0
+          },
+          "execs": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ordinary": {
+            "compared": 79,
+            "differences": 0
+          },
+          "ema": {
+            "compared": 79,
+            "differences": 0
+          },
+          "sma": {
+            "compared": 79,
+            "differences": 0
+          },
+          "position": {
+            "compared": 79,
+            "differences": 0
+          },
+          "profit": {
+            "compared": 79,
+            "differences": 0
+          },
+          "closed": {
+            "compared": 79,
+            "differences": 0
+          }
+        },
+        "ledger": {
+          "compared": 8,
+          "differences": 0,
+          "trades": 1,
+          "net": -8.1617415
+        }
+      }
+    ],
+    "windows": [
+      {
+        "version": 5,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-window-v5.csv",
+        "sha256": "e76dffe5ed4655310c0f6faf159ecf2dc14f93ac349936a4411b70c282777f88",
+        "source_sha256": "fae4f8993924ce88d5e87201cfeb7dd0b065a4d1748dbed423609e1481e0077f",
+        "limited": true,
+        "logged": 10,
+        "observed": 10,
+        "first": 1795437660000,
+        "seedTime": 1795437780000,
+        "seedState": 21,
+        "models": 8,
+        "expectedModels": 8,
+        "status": "model",
+        "checks": {
+          "time": {
+            "compared": 10,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 10,
+            "differences": 0
+          },
+          "index": {
+            "compared": 10,
+            "differences": 0
+          },
+          "state": {
+            "compared": 10,
+            "differences": 0
+          },
+          "open": {
+            "compared": 10,
+            "differences": 0
+          },
+          "high": {
+            "compared": 10,
+            "differences": 0
+          },
+          "low": {
+            "compared": 10,
+            "differences": 0
+          },
+          "close": {
+            "compared": 10,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 10,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 10,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "index": {
+            "compared": 10,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 10,
+            "differences": 0
+          }
+        }
+      },
+      {
+        "version": 6,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-window-v6.csv",
+        "sha256": "803a6f1d9295a4cb569367f4f1e8887abfa2231cfcba8bb33604ffe374aaf2e6",
+        "source_sha256": "6c092cd30c00aeab3befb6ebbdac29a5cda7bc150b1dd06b444803e633c351d8",
+        "limited": true,
+        "logged": 20,
+        "observed": 20,
+        "first": 1795437660000,
+        "seedTime": 1795437780000,
+        "seedState": 21,
+        "models": 18,
+        "expectedModels": 18,
+        "status": "model",
+        "checks": {
+          "time": {
+            "compared": 20,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 20,
+            "differences": 0
+          },
+          "index": {
+            "compared": 20,
+            "differences": 0
+          },
+          "state": {
+            "compared": 20,
+            "differences": 0
+          },
+          "open": {
+            "compared": 20,
+            "differences": 0
+          },
+          "high": {
+            "compared": 20,
+            "differences": 0
+          },
+          "low": {
+            "compared": 20,
+            "differences": 0
+          },
+          "close": {
+            "compared": 20,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 20,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 20,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "index": {
+            "compared": 20,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 20,
+            "differences": 0
+          }
+        }
+      },
+      {
+        "version": 6,
+        "file": "pine-tv-btcusdt-historical-fills-20261123-attach-v6.csv",
+        "sha256": "695f8eb47afe03d7f2b0d4c344af17f6c7fe54de35b7def79c0854e336817d7e",
+        "source_sha256": "eb603d78754c2508324848ed444cd420b32dd00288a21c7fa26a0b074054fe53",
+        "limited": false,
+        "logged": 7,
+        "observed": 7,
+        "first": 1795437780000,
+        "seedTime": 1795437840000,
+        "seedState": 21,
+        "models": 6,
+        "expectedModels": 6,
+        "status": "model",
+        "checks": {
+          "time": {
+            "compared": 7,
+            "differences": 0
+          },
+          "closeTime": {
+            "compared": 7,
+            "differences": 0
+          },
+          "state": {
+            "compared": 7,
+            "differences": 0
+          },
+          "open": {
+            "compared": 7,
+            "differences": 0
+          },
+          "high": {
+            "compared": 7,
+            "differences": 0
+          },
+          "low": {
+            "compared": 7,
+            "differences": 0
+          },
+          "close": {
+            "compared": 7,
+            "differences": 0
+          },
+          "volume": {
+            "compared": 7,
+            "differences": 0
+          },
+          "prior": {
+            "compared": 7,
+            "differences": 0
+          }
+        },
+        "plots": {
+          "prior": {
+            "compared": 7,
+            "differences": 0
+          }
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "version": 5,
+        "source_sha256": "bcb32c7d41cd639c833808ebeb903eb0a31be49e4e42e93af83731e8b58a8f17",
+        "referenceStage": "compile",
+        "reference": "The 'strategy' function does not have an argument with the name 'calc_on_every_history_tick'",
+        "status": "diagnostic",
+        "prepared": true,
+        "message": "Failed to transpile Pine Script version 5: The 'strategy' function does not have an argument with the name 'calc_on_every_history_tick'",
+        "matched": true
+      }
+    ],
+    "nativeRestriction": {
+      "version": 6,
+      "argument": "calc_on_every_history_tick=true",
+      "stage": "runtime",
+      "message": "每個歷史tick的策略計算功能僅適用於Premium和Ultimate方案。請升級您的方案以使用此功能。"
+    },
+    "localRestriction": {
+      "status": "diagnostic",
+      "prepared": true,
+      "rendered": false,
+      "message": "本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行"
+    },
+    "comparisons": 14512,
+    "differences": 0
+  }
+}

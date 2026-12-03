@@ -1,0 +1,1176 @@
+{
+  "source": "TradingView Supercharts, Pine Editor and Pine Logs in the ChatGPT in-app browser",
+  "observed_on": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "Candles",
+  "adjustment": "splits, dividends off",
+  "currency": "TWD",
+  "mintick": 5,
+  "cutoff": "2026-11-24",
+  "comparisonRange": [
+    "2024-01-01",
+    "2026-11-24"
+  ],
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "programs": {
+    "v5": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-v5.pine",
+      "version": 5,
+      "sha256": "1acb625e9c68c8cfe41c15602a19103be2ce7d555bb280bbcee8ee07dfdd4ee5",
+      "editor_fingerprint": "06e11620",
+      "tag": "CPQ",
+      "groups": [
+        [
+          "1D",
+          [
+            0
+          ]
+        ],
+        [
+          "2D",
+          [
+            0
+          ]
+        ],
+        [
+          "3D",
+          [
+            0
+          ]
+        ],
+        [
+          "1W",
+          [
+            0
+          ]
+        ],
+        [
+          "2W",
+          [
+            0
+          ]
+        ],
+        [
+          "3W",
+          [
+            0
+          ]
+        ],
+        [
+          "5W",
+          [
+            0
+          ]
+        ],
+        [
+          "1M",
+          [
+            0
+          ]
+        ],
+        [
+          "2M",
+          [
+            0
+          ]
+        ],
+        [
+          "3M",
+          [
+            0
+          ]
+        ],
+        [
+          "5M",
+          [
+            0
+          ]
+        ],
+        [
+          "6M",
+          [
+            0
+          ]
+        ],
+        [
+          "12M",
+          [
+            0
+          ]
+        ]
+      ]
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-v6.pine",
+      "version": 6,
+      "sha256": "a6fcb9ec98de50185f75d4c7b729bc7e8f8860f6ff22be6d4a5eb7cb146ecd9d",
+      "editor_fingerprint": "1f95d0d8",
+      "tag": "CPQ",
+      "groups": [
+        [
+          "1D",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "2D",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "3D",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "1W",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "2W",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "3W",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "5W",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "1M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "2M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "3M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "5M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "6M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        [
+          "12M",
+          [
+            0,
+            -1,
+            1
+          ]
+        ]
+      ]
+    },
+    "offsets-v6": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-offsets-v6.pine",
+      "version": 6,
+      "sha256": "b93c3db5257789675ac75052e2a6c723e58e730bde99de3e1004da578a7a644d",
+      "editor_fingerprint": "7eeeeed7",
+      "tag": "CPR",
+      "groups": [
+        [
+          "1D",
+          [
+            -22,
+            -23,
+            -24,
+            -25,
+            -26,
+            -29,
+            -30,
+            -49,
+            -50,
+            -51,
+            1
+          ]
+        ],
+        [
+          "1W",
+          [
+            -5,
+            -6,
+            -10,
+            -11,
+            -12,
+            -13,
+            -14,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "3D",
+          [
+            -2,
+            -1,
+            1,
+            2
+          ]
+        ],
+        [
+          "3W",
+          [
+            -2,
+            -1,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "5W",
+          [
+            -2,
+            -1,
+            1,
+            2
+          ]
+        ],
+        [
+          "5M",
+          [
+            -2,
+            -1,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "weekly-offsets-v6": {
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-weekly-offsets-v6.pine",
+      "version": 6,
+      "sha256": "efd1c4397aeaba11fdd59dab90e194c9cf142e884cc242803f54689e660682f8",
+      "editor_fingerprint": "d5028886",
+      "tag": "WOQ",
+      "metaTag": "WOM",
+      "groups": [
+        [
+          "1W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "2W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "3W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "4W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "5W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "6W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "7W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "8W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "9W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "10W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "11W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "12W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "13W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "14W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "15W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "16W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "17W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "18W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "19W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "20W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "21W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "22W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "23W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "24W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "25W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "26W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "27W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "28W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "29W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "30W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "31W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "32W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "33W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "34W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "35W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "36W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "37W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "38W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "39W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "40W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "41W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "42W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "43W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "44W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "45W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "46W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "47W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "48W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "49W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "50W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "51W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "52W",
+          [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      ]
+    }
+  },
+  "captures": [
+    {
+      "id": "hour-v5",
+      "program": "v5",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-hour-v5.csv.gz",
+      "csv_sha256": "496966ae818174712c112dc01f6a25e3c927d1925870b7112d943a1ea0af83bb",
+      "packed_sha256": "dbd9bf1b95cb464957d35ec1e95d63e79aad4e2690c71c25bf6df01b009ea2f3",
+      "rows": 1110,
+      "first": 1766365200000,
+      "last": 1795496400000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|60|regular|Asia/Taipei|1795669200000"
+    },
+    {
+      "id": "hour-v6",
+      "program": "v6",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-hour-v6.csv.gz",
+      "csv_sha256": "0b329853c94dfc33ed1ed60a523ff68e4c709a602628f0896c965a5e54b1cfb7",
+      "packed_sha256": "771c76fac8002465dbbce9c290a2233e94be5d73b969b600f6524313cb73b063",
+      "rows": 1110,
+      "first": 1766365200000,
+      "last": 1795496400000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|60|regular|Asia/Taipei|1795669200000"
+    },
+    {
+      "id": "day-v5",
+      "program": "v5",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-day-v5.csv.gz",
+      "csv_sha256": "9eaeea7fa839ccdf13a03a13d5fbfb569d6c2a01c9d1758027be6dc5b8510fb4",
+      "packed_sha256": "5fbf8ebe7c2ae27d65e2ea0ec05ba6a69d55522c691700139e5f4ea7421d4742",
+      "rows": 222,
+      "first": 1766365200000,
+      "last": 1795482000000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|D|regular|Asia/Taipei|1795654800000"
+    },
+    {
+      "id": "day-v6",
+      "program": "v6",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-day-v6.csv.gz",
+      "csv_sha256": "9287f956d4e2de4b70a81dc01dca7d9147f31dd1ff77ede5ab8d76c822baea72",
+      "packed_sha256": "ae07ab5652202875929acfde1165a77556adcda9ded92ec026e4a49a427f8887",
+      "rows": 222,
+      "first": 1766365200000,
+      "last": 1795482000000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|1D|regular|Asia/Taipei|1795654800000"
+    },
+    {
+      "id": "offsets-hour-v6",
+      "program": "offsets-v6",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-offsets-hour-v6.csv.gz",
+      "csv_sha256": "5a7097c2f1d366b6e871f76aab83e600bbb1c8bb021bb97930badb7577e97b41",
+      "packed_sha256": "010c17b727ea4f63f2b8fa1e284110c3da4b32423dd20e59f27e8ffd284c8921",
+      "rows": 43,
+      "first": 1766365200000,
+      "last": 1795482000000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|60|regular|Asia/Taipei|1795669200000",
+      "repeated": {
+        "count": 2,
+        "identicalCSV": true
+      }
+    },
+    {
+      "id": "offsets-day-v6",
+      "program": "offsets-v6",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-offsets-day-v6.csv.gz",
+      "csv_sha256": "6941bb57ee68b25750d9847abed5c04f4fe1bbd46d91c5307980bff6731ae5a2",
+      "packed_sha256": "ddb061eb65cac60f632f0626df8cea8aeb1ddc43b1894fd87f9d30fdc20a82bd",
+      "rows": 43,
+      "first": 1766365200000,
+      "last": 1795482000000,
+      "nativeMeta": "CPM~TWSE_DLY:2330|1D|regular|Asia/Taipei|1795654800000",
+      "repeated": {
+        "count": 2,
+        "identicalCSV": true
+      }
+    },
+    {
+      "id": "hour-v5-bar-replay",
+      "program": "v5",
+      "timeframe": "60",
+      "mode": "bar-replay",
+      "requestedStart": "2025-12-31",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-hour-v5-bar-replay.csv.gz",
+      "csv_sha256": "c5bf6c581d69b64fe9f23375901d87423f93d088fe7e37ba2f5a365f4818a35a",
+      "packed_sha256": "dcdc1550abf17e265209fa983c551b162e650d21b066474a223c5dc535c3d31d",
+      "original_csv_sha256": "1282ea04db07d8d661650d4041b8762b4c065d70ab08f81a4de18f21cbe53909",
+      "redaction": "The replay session identifier in syminfo.tickerid was replaced. The requested symbol and all clock and OHLCV values are original.",
+      "rows": 30,
+      "first": 1766365200000,
+      "last": 1767070800000,
+      "nativeMeta": "CPM~={\"replay\":\"[redacted]\",\"symbol\":\"TWSE_DLY:2330\"}|60|regular|Asia/Taipei|1767070800000"
+    },
+    {
+      "id": "weekly-offsets-1d-v6",
+      "program": "weekly-offsets-v6",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-weekly-offsets-1d-v6.csv.gz",
+      "csv_sha256": "9d75886661d4b77385f9c9a1a187faf948d24a85a2cb6473fd1c29c6c330071d",
+      "packed_sha256": "67cd50e3ee1ec561b2b6d8b44dbc748d8263231269105f75d992b1005aad6f7d",
+      "rows": 402,
+      "first": 1638320400000,
+      "last": 1795482000000,
+      "replayFrom": "2024-01-01",
+      "nativeMeta": "WOM~TWSE_DLY:2330|1D|regular|Asia/Taipei|1795654800000"
+    },
+    {
+      "id": "weekly-offsets-1w-v6",
+      "program": "weekly-offsets-v6",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-weekly-offsets-1w-v6.csv.gz",
+      "csv_sha256": "1238861ffa9929b0ed749fad989fa6233cd6b170d98a6ae1b64170382015a960",
+      "packed_sha256": "68064a82c6bcb58d817e466c0b598e0b96aa4db97d7107bca9591b29f53b7c59",
+      "rows": 87,
+      "first": 1638752400000,
+      "last": 1795395600000,
+      "replayFrom": "2024-01-01",
+      "nativeMeta": "WOM~TWSE_DLY:2330|1W|regular|Asia/Taipei|1795395600000"
+    },
+    {
+      "id": "weekly-offsets-1m-v6",
+      "program": "weekly-offsets-v6",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-clock-boundaries-20261126-weekly-offsets-1m-v6.csv.gz",
+      "csv_sha256": "ce795835cb73557ebef3d2ecc29d129cfdfb72a5be0d3b735f58f1a4a439d249",
+      "packed_sha256": "c54849ccb41ee619e9e0e41613cd243f6fee1e14ebd96116047122d3051aef4c",
+      "rows": 21,
+      "first": 1638320400000,
+      "last": 1793581200000,
+      "replayFrom": "2024-01-01",
+      "nativeMeta": "WOM~TWSE_DLY:2330|1M|regular|Asia/Taipei|1793581200000"
+    }
+  ]
+}

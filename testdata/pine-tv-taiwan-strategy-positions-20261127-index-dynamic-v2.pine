@@ -1,0 +1,4 @@
+//@version=2
+strategy("TW name index dynamic 2")
+lookback = close > open ? 2 : 1
+plot(strategy.position_entry_name[lookback] == "A" ? 1 : 0)

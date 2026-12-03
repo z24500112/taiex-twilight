@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine TW intrabar bare array v6")
+result = request.security_lower_tf("", "5", array.from(close))
+plot(array.size(result))

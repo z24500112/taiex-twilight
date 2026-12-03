@@ -1,0 +1,12 @@
+{
+  "datasets": 57,
+  "fields": 429,
+  "sampleDatasets": 44,
+  "sampleRows": 2329,
+  "sampleCells": 18271,
+  "unknown": {
+    "TaiwanStockMarginPurchaseShortSale:Note": [
+      "11     C"
+    ]
+  }
+}

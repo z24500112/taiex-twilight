@@ -1,0 +1,303 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2006&response=json",
+  "body": {
+    "date": "2006",
+    "endDate": "20260101",
+    "url": "/storage/emerging_register/EmergingNewListPrice.csv",
+    "tables": [
+      {
+        "title": "最近登錄興櫃公司",
+        "totalCount": 25,
+        "fields": [
+          "序號",
+          "股票代號",
+          "公司名稱",
+          "登錄日期",
+          "每股面額",
+          "公司概況資料",
+          "公司網址",
+          "公司名稱連結",
+          "公司網址連結"
+        ],
+        "data": [
+          [
+            1,
+            "3549",
+            "控創科技",
+            "95/12/29",
+            "",
+            "/storage/emerging_register/2006/12/1223965477_3920_CH_OTC網站興櫃個股基本資料--控創-1.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3549&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3549"
+          ],
+          [
+            2,
+            "9965",
+            "永儲股份有限公司",
+            "95/12/29",
+            "",
+            "/storage/emerging_register/2006/12/1223369856_3180_CH_OTC網站興櫃個股基本資料--永儲股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=9965&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=9965"
+          ],
+          [
+            3,
+            "3396",
+            "普樺科技",
+            "95/12/28",
+            "",
+            "/storage/emerging_register/2006/12/1223965417_3920_CH_OTC網站興櫃個股基本資料--普樺-1.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3396&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3396"
+          ],
+          [
+            4,
+            "1583",
+            "程泰機械",
+            "95/12/27",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1166576670_3212_CH_1583.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1583&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=1583"
+          ],
+          [
+            5,
+            "3546",
+            "宇峻奧汀科技",
+            "95/12/25",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1166403545_1036_CH_3546.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3546&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3546"
+          ],
+          [
+            6,
+            "3514",
+            "昱晶能源",
+            "95/12/22",
+            "",
+            "/storage/emerging_register/2006/12/1166403537_1036_CH_3514.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3514&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3514"
+          ],
+          [
+            7,
+            "3540",
+            "曜越科技",
+            "95/12/15",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1166403605_1036_CH_3540.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3540&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3540"
+          ],
+          [
+            8,
+            "1584",
+            "精剛精密",
+            "95/12/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165470240_2116_CH_1584.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1584&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=1584"
+          ],
+          [
+            9,
+            "2062",
+            "橋樁金屬",
+            "95/12/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165470214_2116_CH_2062.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=2062&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=2062"
+          ],
+          [
+            10,
+            "3531",
+            "先益電子",
+            "95/12/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165470276_2116_CH_3531.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3531&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3531"
+          ],
+          [
+            11,
+            "3535",
+            "晶彩科技",
+            "95/12/13",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165381868_3196_CH_3535.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3535&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3535"
+          ],
+          [
+            12,
+            "8201",
+            "無敵科技",
+            "95/12/12",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165290522_2900_CH_8201.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8201&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=8201"
+          ],
+          [
+            13,
+            "3542",
+            "芽莊科技",
+            "95/11/30",
+            "",
+            "/storage/emerging_register/2006/12/1164970516_2436_CH_3542.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3542&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3542"
+          ],
+          [
+            14,
+            "3543",
+            "州巧科技",
+            "95/11/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1223861342_972_CH_OTC網站興櫃個股基本資料-州巧科技.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3543&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3543"
+          ],
+          [
+            15,
+            "8131",
+            "福懋科技",
+            "95/11/28",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165288465_3492_CH_8131.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8131&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=8131"
+          ],
+          [
+            16,
+            "3532",
+            "小松電子",
+            "95/11/23",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165290790_2900_CH_3532.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3532&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3532"
+          ],
+          [
+            17,
+            "1580",
+            "新麥企業",
+            "95/11/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165290815_2900_CH_1580.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1580&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=1580"
+          ],
+          [
+            18,
+            "3533",
+            "嘉澤端子工業",
+            "95/11/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2006/12/1165290839_2900_CH_3533.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3533&date=2006",
+            "http://mops.tse.com.tw/server-java/t05st03?co_id=3533"
+          ],
+          [
+            19,
+            "1563",
+            "巧新科技工業股份有限公司",
+            "95/10/26",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223345738_3180_CH_1566巧新公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1563&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=1563"
+          ],
+          [
+            20,
+            "3524",
+            "正勛實業股份有限公司",
+            "95/10/13",
+            "",
+            "/storage/emerging_register/2008/10/1223537322_2364_CH_OTC網站興櫃個股基本資料--正勛實業股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3524&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3524"
+          ],
+          [
+            21,
+            "3505",
+            "聯合線上股份有限公司",
+            "95/09/06",
+            "",
+            "/storage/emerging_register/2008/10/1223429750_1360_CH_970909-OTC網站興櫃個股基本資料-3505聯合線上股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3505&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3505"
+          ],
+          [
+            22,
+            "3517",
+            "洲磊科技股份有限公司",
+            "95/07/06",
+            "",
+            "/storage/emerging_register/2008/10/1223349177_3180_CH_OTC網站興櫃個股基本資料--洲磊科技股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3517&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3517"
+          ],
+          [
+            23,
+            "8115",
+            "帝聞企業股份有限公司    ",
+            "95/05/30",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223352040_3180_CH_OTC網站興櫃個股基本資料--帝聞公司2.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8115&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=8115"
+          ],
+          [
+            24,
+            "3482",
+            "智成(原力華)電子股份有限公司  ",
+            "95/04/17",
+            "",
+            "/storage/emerging_register/2008/10/1223289958_3180_CH_OTC網站興櫃個股基本資料--智成公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3482&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3482"
+          ],
+          [
+            25,
+            "3507",
+            "力群電子股份有限公司",
+            "95/01/11",
+            "",
+            "/storage/emerging_register/2008/10/1223543837_2364_CH_OTC網站興櫃個股基本資料--力群電子.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3507&date=2006",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3507"
+          ]
+        ]
+      }
+    ],
+    "stat": "ok"
+  }
+}

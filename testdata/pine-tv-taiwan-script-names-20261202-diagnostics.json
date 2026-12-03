@@ -1,0 +1,514 @@
+[
+  {
+    "id": "variables",
+    "at": "2026-12-02T10:57:23.430Z",
+    "markers": [
+      {
+        "label": "plot(color_black, \"Name 1\"), Error at 3:6. ",
+        "text": "Undeclared identifier \"color_black\"(CE10272)"
+      },
+      {
+        "label": "plot(color_blue, \"Name 2\"), Error at 4:6. ",
+        "text": "Undeclared identifier \"color_blue\"(CE10272)"
+      },
+      {
+        "label": "plot(color_gray, \"Name 3\"), Error at 5:6. ",
+        "text": "Undeclared identifier \"color_gray\"(CE10272)"
+      },
+      {
+        "label": "plot(color_green, \"Name 4\"), Error at 6:6. ",
+        "text": "Undeclared identifier \"color_green\"(CE10272)"
+      },
+      {
+        "label": "plot(color_navy, \"Name 5\"), Error at 7:6. ",
+        "text": "Undeclared identifier \"color_navy\"(CE10272)"
+      },
+      {
+        "label": "plot(color_orange, \"Name 6\"), Error at 8:6. ",
+        "text": "Undeclared identifier \"color_orange\"(CE10272)"
+      },
+      {
+        "label": "plot(color_purple, \"Name 7\"), Error at 9:6. ",
+        "text": "Undeclared identifier \"color_purple\"(CE10272)"
+      },
+      {
+        "label": "plot(color_red, \"Name 8\"), Error at 10:6. ",
+        "text": "Undeclared identifier \"color_red\"(CE10272)"
+      },
+      {
+        "label": "plot(color_teal, \"Name 9\"), Error at 11:6. ",
+        "text": "Undeclared identifier \"color_teal\"(CE10272)"
+      },
+      {
+        "label": "plot(color_white, \"Name 10\"), Error at 12:6. ",
+        "text": "Undeclared identifier \"color_white\"(CE10272)"
+      },
+      {
+        "label": "plot(FLOAT_TOLERANCE, \"Name 11\"), Error at 13:6. ",
+        "text": "Undeclared identifier \"FLOAT_TOLERANCE\"(CE10272)"
+      },
+      {
+        "label": "plot(FORMAT_PREFIX, \"Name 12\"), Error at 14:6. ",
+        "text": "Undeclared identifier \"FORMAT_PREFIX\"(CE10272)"
+      },
+      {
+        "label": "plot(HEIKINASHI_PREFIX, \"Name 13\"), Error at 15:6. ",
+        "text": "Undeclared identifier \"HEIKINASHI_PREFIX\"(CE10272)"
+      },
+      {
+        "label": "plot(MATRIX_TAG, \"Name 14\"), Error at 16:6. ",
+        "text": "Undeclared identifier \"MATRIX_TAG\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "box-styles",
+    "at": "2026-12-02T10:57:37.423Z",
+    "markers": [
+      {
+        "label": "plot(str.length(box.style_dashed), \"dashed\"), Error at 3:17. ",
+        "text": "Undeclared identifier \"box.style_dashed\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(box.style_dashed), \"dashed\"), Error at 3:17. ",
+        "text": "Undeclared identifier \"box.style_dashed\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(box.style_dotted), \"dotted\"), Error at 4:17. ",
+        "text": "Undeclared identifier \"box.style_dotted\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(box.style_dotted), \"dotted\"), Error at 4:17. ",
+        "text": "Undeclared identifier \"box.style_dotted\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(box.style_solid), \"solid\"), Error at 5:17. ",
+        "text": "Undeclared identifier \"box.style_solid\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(box.style_solid), \"solid\"), Error at 5:17. ",
+        "text": "Undeclared identifier \"box.style_solid\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "safe_add",
+    "at": "2026-12-02T10:57:43.598Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_add(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_add'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_add(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_add'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_sub",
+    "at": "2026-12-02T10:57:50.351Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_sub(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_sub'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_sub(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_sub'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_eq",
+    "at": "2026-12-02T10:57:52.977Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_eq(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_eq'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_eq(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_eq'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_ge",
+    "at": "2026-12-02T10:57:55.537Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_ge(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_ge'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_ge(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_ge'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_gt",
+    "at": "2026-12-02T10:57:58.068Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_gt(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_gt'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_gt(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_gt'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_le",
+    "at": "2026-12-02T10:58:00.647Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_le(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_le'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_le(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_le'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_lt",
+    "at": "2026-12-02T10:58:03.175Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_lt(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_lt'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_lt(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_lt'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "safe_ne",
+    "at": "2026-12-02T10:58:05.577Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(safe_ne(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_ne'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(safe_ne(high, low)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'safe_ne'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "requestKey",
+    "at": "2026-12-02T10:58:08.365Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(requestKey(close)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'requestKey'(CE10271)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(requestKey(close)))), Error at 3:30. ",
+        "text": "Could not find function or function reference 'requestKey'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "strategy-method",
+    "at": "2026-12-02T10:58:11.135Z",
+    "markers": [
+      {
+        "label": "strategy.processPendingOrders(), Error at 3:1. ",
+        "text": "Could not find function or function reference 'strategy.processPendingOrders'(CE10271)"
+      },
+      {
+        "label": "strategy.processPendingOrders(), Error at 3:1. ",
+        "text": "Could not find function or function reference 'strategy.processPendingOrders'(CE10271)"
+      }
+    ]
+  },
+  {
+    "id": "dollar",
+    "at": "2026-12-02T10:58:13.597Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring($pick(close)))), Error at 3:30. ",
+        "text": "Mismatched input \"$pick\" expecting set \")\"(CE10013)"
+      },
+      {
+        "label": "plot(str.length(str.tostring($pick(close)))), Error at 3:30. ",
+        "text": "Mismatched input \"$pick\" expecting set \")\"(CE10013)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_black",
+    "at": "2026-12-02T10:58:29.614Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_black))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_black\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_black))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_black\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_blue",
+    "at": "2026-12-02T10:58:32.298Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_blue))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_blue\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_blue))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_blue\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_gray",
+    "at": "2026-12-02T10:58:34.885Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_gray))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_gray\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_gray))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_gray\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_green",
+    "at": "2026-12-02T10:58:37.592Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_green))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_green\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_green))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_green\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_navy",
+    "at": "2026-12-02T10:58:40.250Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_navy))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_navy\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_navy))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_navy\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_orange",
+    "at": "2026-12-02T10:58:42.921Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_orange))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_orange\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_orange))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_orange\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_purple",
+    "at": "2026-12-02T10:58:45.600Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_purple))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_purple\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_purple))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_purple\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_red",
+    "at": "2026-12-02T10:58:48.237Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_red))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_red\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_red))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_red\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_teal",
+    "at": "2026-12-02T10:58:50.944Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_teal))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_teal\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_teal))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_teal\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-color_white",
+    "at": "2026-12-02T10:58:53.283Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(color_white))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_white\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(color_white))), Error at 3:30. ",
+        "text": "Undeclared identifier \"color_white\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-FLOAT_TOLERANCE",
+    "at": "2026-12-02T10:58:55.802Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(FLOAT_TOLERANCE))), Error at 3:30. ",
+        "text": "Undeclared identifier \"FLOAT_TOLERANCE\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(FLOAT_TOLERANCE))), Error at 3:30. ",
+        "text": "Undeclared identifier \"FLOAT_TOLERANCE\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-FORMAT_PREFIX",
+    "at": "2026-12-02T10:58:58.303Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(FORMAT_PREFIX))), Error at 3:30. ",
+        "text": "Undeclared identifier \"FORMAT_PREFIX\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(FORMAT_PREFIX))), Error at 3:30. ",
+        "text": "Undeclared identifier \"FORMAT_PREFIX\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-HEIKINASHI_PREFIX",
+    "at": "2026-12-02T10:59:01.052Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(HEIKINASHI_PREFIX))), Error at 3:30. ",
+        "text": "Undeclared identifier \"HEIKINASHI_PREFIX\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(HEIKINASHI_PREFIX))), Error at 3:30. ",
+        "text": "Undeclared identifier \"HEIKINASHI_PREFIX\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-MATRIX_TAG",
+    "at": "2026-12-02T10:59:03.800Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(MATRIX_TAG))), Error at 3:30. ",
+        "text": "Undeclared identifier \"MATRIX_TAG\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(MATRIX_TAG))), Error at 3:30. ",
+        "text": "Undeclared identifier \"MATRIX_TAG\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-box.style_dashed",
+    "at": "2026-12-02T10:59:06.422Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(box.style_dashed))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_dashed\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(box.style_dashed))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_dashed\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-box.style_dotted",
+    "at": "2026-12-02T10:59:09.018Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(box.style_dotted))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_dotted\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(box.style_dotted))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_dotted\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "read-box.style_solid",
+    "at": "2026-12-02T10:59:11.438Z",
+    "markers": [
+      {
+        "label": "plot(str.length(str.tostring(box.style_solid))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_solid\"(CE10272)"
+      },
+      {
+        "label": "plot(str.length(str.tostring(box.style_solid))), Error at 3:30. ",
+        "text": "Undeclared identifier \"box.style_solid\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "outside-local",
+    "at": "2026-12-02T10:59:53.001Z",
+    "markers": [
+      {
+        "label": "plot(color_red + requestKey(close)), Error at 6:6. ",
+        "text": "Undeclared identifier \"color_red\"(CE10272)"
+      },
+      {
+        "label": "plot(color_red + requestKey(close)), Error at 6:6. ",
+        "text": "Undeclared identifier \"color_red\"(CE10272)"
+      }
+    ]
+  },
+  {
+    "id": "outside-block",
+    "at": "2026-12-02T10:59:55.102Z",
+    "markers": [
+      {
+        "label": "plot(FORMAT_PREFIX), Error at 6:6. ",
+        "text": "Undeclared identifier \"FORMAT_PREFIX\"(CE10272)"
+      },
+      {
+        "label": "plot(FORMAT_PREFIX), Error at 6:6. ",
+        "text": "Undeclared identifier \"FORMAT_PREFIX\"(CE10272)"
+      }
+    ]
+  }
+]

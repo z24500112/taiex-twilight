@@ -1,0 +1,31 @@
+//@version=6
+indicator("TW v6 user-declared names", overlay=true, precision=10, calc_bars_count=16)
+safe_add(float a, float b) => a - b
+safe_sub(float a, float b) => a + b
+safe_eq(float a, float b) => a != b
+safe_ge(float a, float b) => a < b
+safe_gt(float a, float b) => a <= b
+safe_le(float a, float b) => a > b
+safe_lt(float a, float b) => a >= b
+safe_ne(float a, float b) => a == b
+requestKey(float price) => price - open
+float color_black = open + 0
+float color_blue = high + 1
+float color_gray = low + 2
+float color_green = close + 3
+float color_navy = open + 4
+float color_orange = high + 5
+float color_purple = low + 6
+float color_red = close + 7
+float color_teal = open + 8
+float color_white = high + 9
+float FLOAT_TOLERANCE = low + 10
+float FORMAT_PREFIX = close + 11
+float HEIKINASHI_PREFIX = open + 12
+float MATRIX_TAG = high + 13
+values = array.from(float(time), float(time_close), open, high, low, close, volume, color_black, color_blue, color_gray, color_green, color_navy, color_orange, color_purple, color_red, color_teal, color_white, FLOAT_TOLERANCE, FORMAT_PREFIX, HEIKINASHI_PREFIX, MATRIX_TAG, safe_add(high, low), safe_sub(open, close), (safe_eq(open, close) ? 1.0 : 0.0), (safe_ge(open, close) ? 1.0 : 0.0), (safe_gt(open, close) ? 1.0 : 0.0), (safe_le(open, close) ? 1.0 : 0.0), (safe_lt(open, close) ? 1.0 : 0.0), (safe_ne(open, close) ? 1.0 : 0.0), requestKey(close), color_red[1])
+string packet = "ID|" + syminfo.tickerid + "|" + timeframe.period
+for value in values
+    packet += "|" + (na(value) ? "~" : str.tostring(value, "#.##########"))
+log.info(packet)
+plot(color_red, "User variable")

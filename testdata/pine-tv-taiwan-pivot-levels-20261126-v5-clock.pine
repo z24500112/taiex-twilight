@@ -1,0 +1,15 @@
+//@version=5
+indicator("TW Pivot clock 5", calc_bars_count=32)
+late = time >= timestamp("Asia/Taipei", 2026, 11, 2, 0, 0)
+selected = dayofweek == dayofweek.tuesday or dayofweek == dayofweek.friday
+weekChange() => timeframe.change("1W")
+mark(bool value) => value ? 1 : 0
+plot(time_close, "End time")
+plot(volume, "Volume shares")
+plot(mark(timeframe.change("1W")), "Always")
+plot(mark(late and timeframe.change("1W")), "Late and")
+plot(late ? mark(timeframe.change("1W")) : -1, "Late branch")
+plot(selected ? mark(weekChange()) : -1, "Tue Fri")
+plot(not selected ? mark(weekChange()) : -1, "Other days")
+plot(mark(late and timeframe.change("1M")), "Late month")
+plot(weekChange() ? 1 : 0, "Other call")

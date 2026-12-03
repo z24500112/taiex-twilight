@@ -1,0 +1,19 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag secondary 5", precision=10)
+active = time >= 1793667600000 and time <= 1795395600000
+sample() =>
+    var zz.ZigZag local = zz.newInstance(zz.Settings.new(devThreshold=0.65, depth=4, projectionPivots=false, draw=false))
+    bool changed = false
+    if active
+        changed := local.update()
+    zz.Pivot last = local.lastPivot()
+    [changed ? 1 : 0, local.pivots.size(), na(last) ? na : last.end.price, na(last) ? na : last.vol, time_close, close]
+[change, pivots, price, total, clock, otherClose] = request.security("TWSE:3321", "1D", sample())
+plot(active ? time_close : na, "TWZZ Clock")
+plot(active ? change : na, "TWZZ Changed")
+plot(active ? pivots : na, "TWZZ Count")
+plot(active ? price : na, "TWZZ Price")
+plot(active ? total : na, "TWZZ Volume")
+plot(active ? clock : na, "TWZZ OtherClock")
+plot(active ? otherClose : na, "TWZZ OtherClose")

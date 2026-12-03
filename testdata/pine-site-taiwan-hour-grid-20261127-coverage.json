@@ -1,0 +1,116 @@
+{
+  "source": "Local PostgreSQL, default_transaction_read_only=on",
+  "from": "2026-08-28",
+  "through": "2026-11-26",
+  "query": "WITH ids(symbol) AS (\n  VALUES ('1314'), ('2610'), ('6456'), ('2412'), ('2379'), ('2330'), ('0050'), ('00662'), ('00981A'), ('4157'), ('8415'), ('5904'), ('8069'), ('3293'), ('3529'), ('00791B'), ('00937B'), ('6488')\n), coverage AS (\n  SELECT symbol, date, 'official' AS source FROM official_minutes WHERE session = 'regular' AND close > 0\n  UNION ALL\n  SELECT symbol, date, 'sampled' FROM sampled_minutes WHERE session = 'regular' AND NOT missing AND close > 0\n  UNION ALL\n  SELECT symbol, trading_date AS date, 'archived_volume' FROM finmind_minute_ticks WHERE session = 'regular'\n)\nSELECT ids.symbol,\n  count(DISTINCT c.date) FILTER (WHERE c.source = 'official') AS official,\n  count(DISTINCT c.date) FILTER (WHERE c.source = 'sampled') AS sampled,\n  count(DISTINCT c.date) FILTER (WHERE c.source = 'archived_volume') AS archived_volume\nFROM ids LEFT JOIN coverage c ON c.symbol = ids.symbol AND c.date BETWEEN '2026-08-28' AND '2026-11-26'\nGROUP BY ids.symbol ORDER BY ids.symbol",
+  "days": [
+    {
+      "symbol": "0050",
+      "official": 1,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "00662",
+      "official": 0,
+      "sampled": 12,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "00791B",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "00937B",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "00981A",
+      "official": 0,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "1314",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "2330",
+      "official": 18,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "2379",
+      "official": 0,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "2412",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "2610",
+      "official": 0,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "3293",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "3529",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "4157",
+      "official": 0,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "5904",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "6456",
+      "official": 0,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "6488",
+      "official": 18,
+      "sampled": 16,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "8069",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    },
+    {
+      "symbol": "8415",
+      "official": 0,
+      "sampled": 15,
+      "archived_volume": 0
+    }
+  ]
+}

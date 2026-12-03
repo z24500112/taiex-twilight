@@ -1,0 +1,47 @@
+{
+  "issuer": "TWSE:2317",
+  "registry": "https://doc.twse.com.tw/server-java/t57sb01",
+  "lookup": {
+    "step": "9",
+    "kind": "A",
+    "co_id": "2317",
+    "filename": "file"
+  },
+  "unit": "thousands TWD",
+  "filings": [
+    {
+      "file": "200802_2317_A02.pdf",
+      "document_sha256": "a5d6e2c744061f41e6b5a0049ac4dd30402c67f7325ff015d8e44e9495c011ce",
+      "bytes": 288051,
+      "filed_at": "2008-08-29T20:36:53+08:00",
+      "pdf_page": 6,
+      "fiscal_end": "2007-06-30",
+      "column": "comparative",
+      "asset_line": "1XXX",
+      "assets": 726296593,
+      "equity_line": "3XXX",
+      "equity": 332779650,
+      "minority_line": "3610",
+      "minority": 26835077,
+      "capital_reserve_stock_options_line": "3272",
+      "capital_reserve_stock_options": 1195200
+    },
+    {
+      "file": "200804_2317_A02.pdf",
+      "document_sha256": "9f49c2f1a22997dcc6a9efabc176401eea5bec8d9d1a5fced9e810cbfa497322",
+      "bytes": 611138,
+      "filed_at": "2009-04-15T20:07:29+08:00",
+      "pdf_page": 7,
+      "fiscal_end": "2007-12-31",
+      "column": "comparative",
+      "asset_line": "1XXX",
+      "assets": 867297055,
+      "equity_line": "3XXX",
+      "equity": 383504692,
+      "minority_line": "3610",
+      "minority": 32814041,
+      "capital_reserve_stock_options_line": "3272",
+      "capital_reserve_stock_options": 1195200
+    }
+  ]
+}

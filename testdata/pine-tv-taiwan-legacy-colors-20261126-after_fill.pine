@@ -1,0 +1,9 @@
+//@version=4
+study("Pine v4 color after_fill", precision=8)
+tone = color.red
+p = plot(close, "PCR_fill_close")
+q = plot(open, "PCR_fill_open")
+fill(p, q, color=tone)
+plot(close, "PCR_after_fill")
+if close > open
+    tone := color.lime

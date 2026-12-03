@@ -1,0 +1,40 @@
+//@version=5
+indicator("Pine Taiwan Direction 5 Cross Stock", precision=12)
+weekly() =>
+    float pos = na
+    float neg = na
+    float adx = na
+    float st = na
+    float dir = na
+    float sarValue = na
+    float momentum = na
+    float money = na
+    if time >= timestamp(2026, 6, 1, 0, 0)
+        [p, m, a] = ta.dmi(5, 4)
+        [s, d] = ta.supertrend(2.0 + 0.5 * (dayofmonth % 4), 5)
+        pos := p
+        neg := m
+        adx := a
+        st := s
+        dir := d
+        sarValue := ta.sar(0.02, 0.02, 0.20)
+        momentum := ta.cmo(hlc3, 5)
+        money := ta.mfi(hlc3, 5)
+    [time, time_close, open, high, low, close, volume, pos, neg, adx, st, dir, sarValue, momentum, money]
+[wOpenTime, wCloseTime, wOpen, wHigh, wLow, wClose, wVolume, wUp, wDown, wAdx, wSt, wDir, wSar, wCmo, wMfi] = request.security("TWSE:3321", "1W", weekly(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+plot(wOpenTime, "TTD_WEEK_OPEN_TIME")
+plot(wCloseTime, "TTD_WEEK_CLOSE_TIME")
+plot(wOpen, "TTD_WEEK_OPEN")
+plot(wHigh, "TTD_WEEK_HIGH")
+plot(wLow, "TTD_WEEK_LOW")
+plot(wClose, "TTD_WEEK_CLOSE")
+plot(wVolume, "TTD_WEEK_VOLUME")
+plot(wUp, "TTD_WEEK_DMI_UP")
+plot(wDown, "TTD_WEEK_DMI_DOWN")
+plot(wAdx, "TTD_WEEK_DMI_ADX")
+plot(wSt, "TTD_WEEK_ST")
+plot(wDir, "TTD_WEEK_ST_DIR")
+plot(wSar, "TTD_WEEK_SAR")
+plot(wCmo, "TTD_WEEK_CMO")
+plot(wMfi, "TTD_WEEK_MFI")
+plot(time_close, "TTD_END")

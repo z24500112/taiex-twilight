@@ -1,0 +1,8 @@
+//@version=4
+study("Pine v4 color after_hline_target", precision=8)
+tone = color.red
+level = input(1800, "Line price")
+hline(level, color=tone)
+plot(close, "PCR_after_hline_target")
+if close > open
+    tone := color.lime

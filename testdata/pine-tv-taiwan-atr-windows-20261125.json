@@ -1,0 +1,146 @@
+{
+  "source": "TradingView Pine Editor, authenticated ChatGPT in-app browser",
+  "version": 6,
+  "chart": "Candles",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "lengths": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    11,
+    13,
+    14,
+    15,
+    21,
+    28
+  ],
+  "frames": [
+    [
+      "D",
+      "1D"
+    ],
+    [
+      "H",
+      "60"
+    ],
+    [
+      "W",
+      "1W"
+    ]
+  ],
+  "depths": [
+    1,
+    2,
+    7,
+    14,
+    21,
+    40,
+    100,
+    400
+  ],
+  "atrPrograms": {
+    "windows": {
+      "file": "pine-tv-taiwan-atr-windows-20261125-windows.pine",
+      "source_sha256": "4f2ae95f93326ab6c8d2d7413bd942741c1c0996dcb8ece639ff1be994cb8815",
+      "fingerprint": "c5dbce11"
+    },
+    "depth": {
+      "file": "pine-tv-taiwan-atr-windows-20261125-depth.pine",
+      "source_sha256": "23f2f7cde104cf1cf38aa559c3550f5c26faf19a00cd7475b59e680b9fcdf174",
+      "fingerprint": "2d43adaf"
+    }
+  },
+  "atrCaptures": [
+    {
+      "program": "windows",
+      "id": "windows-2330-d",
+      "host": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "captured": "2026-11-25T07:33:01.921Z",
+      "file": "pine-tv-taiwan-atr-windows-20261125-windows-2330-d.csv.gz",
+      "sha256": "cd186ab2cdc31c5f5075ad95b9a883056a6546909a4197102fa164844599b381",
+      "csv_sha256": "2611d9b0e07128c65759768ddb3341656c6765e2117af969c5422cb63b056424",
+      "tag": "AWIN",
+      "records": 2002,
+      "bars": 2000,
+      "first": 1535936400000,
+      "last": 1795568400000
+    },
+    {
+      "program": "windows",
+      "id": "windows-00981a-d",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T07:33:36.357Z",
+      "file": "pine-tv-taiwan-atr-windows-20261125-windows-00981a-d.csv.gz",
+      "sha256": "46bbf78dbae1a7c7d159c1269c5f14ac9826c9a94ba2bda86e560678d0db4c0e",
+      "csv_sha256": "fb8d79a79c0735addefe03353ea9ad3dd2bda72782b8aeb72524a34dc5b6bdd0",
+      "tag": "AWIN",
+      "records": 369,
+      "bars": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    },
+    {
+      "program": "windows",
+      "id": "windows-00981a-60",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "captured": "2026-11-25T07:34:05.656Z",
+      "file": "pine-tv-taiwan-atr-windows-20261125-windows-00981a-60.csv.gz",
+      "sha256": "da8756d4431ce180f667ce240c5161fc35a09492226115a11a45db2bd151df94",
+      "csv_sha256": "92462cc95388a9b2d98e2aff9b213a74f34401d7592d03ee08c33cacee54a1c0",
+      "tag": "AWIN",
+      "records": 1836,
+      "bars": 1835,
+      "first": 1748307600000,
+      "last": 1795582800000
+    },
+    {
+      "program": "depth",
+      "id": "depth-00981a-60",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "60",
+      "captured": "2026-11-25T07:35:24.968Z",
+      "file": "pine-tv-taiwan-atr-windows-20261125-depth-00981a-60.csv.gz",
+      "sha256": "2c882cc7b7e9f9f540d331afe61b948338814940ef8df5df3bd39296674e9382",
+      "csv_sha256": "a5ee2f6fd289ad0724bd1d210742e59ed2c04ceab28d207d407d1606752a64a7",
+      "tag": "ADEP",
+      "records": 1101,
+      "bars": 1100,
+      "first": 1766710800000,
+      "last": 1795582800000
+    },
+    {
+      "program": "depth",
+      "id": "depth-00981a-d",
+      "host": "TWSE_DLY:00981A",
+      "timeframe": "1D",
+      "captured": "2026-11-25T07:35:39.088Z",
+      "file": "pine-tv-taiwan-atr-windows-20261125-depth-00981a-d.csv.gz",
+      "sha256": "3a3cf4a345a3c4cc381b74c0857be9677adb4bb777b3b46ffc998a2a32b25865",
+      "csv_sha256": "77dfff259c4663db873c68745607def95ec2fa3609ab41c7bc6e6a584b0c06d0",
+      "tag": "ADEP",
+      "records": 369,
+      "bars": 367,
+      "first": 1748307600000,
+      "last": 1795568400000
+    }
+  ],
+  "initial": {
+    "file": "pine-tv-taiwan-atr-windows-20261125-depth-initial.pine",
+    "source_sha256": "d8d7564782b9d92aa05b851f914d1883aa99b4b6f27d79da13294238b41bebc9",
+    "fingerprint": "6987f4f7",
+    "title": "Pine Taiwan ATR Depth 6",
+    "host": "TWSE_DLY:00981A",
+    "timeframe": "60",
+    "observation": "Pine Logs showed No data; exact diagnostic was not observed."
+  },
+  "siteArchive": "pine-site-taiwan-price-grid-20261124.json.gz",
+  "calendar": "pine-site-calendar-multiples-20261124.json"
+}

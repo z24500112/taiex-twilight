@@ -1,0 +1,23 @@
+//@version=6
+indicator("Pine Taiwan Boolean Values 6", calc_bars_count=72)
+enc(bool b) => b ? 1 : 0
+readPrevious(bool b) => b[1]
+bool left = close > open
+bool right = close < open
+bool branch = if bar_index % 3 == 1
+    left
+switchValue = switch
+    bar_index % 3 == 2 => right
+bool assigned = false
+assigned := branch[1]
+bool bothHistory = left[1] == right[1]
+plot(enc(left[1] == false), "TVB_history_false")
+plot(enc(bothHistory), "TVB_both_history")
+plot(enc(left[1] != right[1]), "TVB_both_history_ne")
+plot(enc(branch == switchValue), "TVB_branches_eq")
+plot(enc(readPrevious(left) == readPrevious(right)), "TVB_functions_eq")
+plot(enc(assigned == switchValue[1]), "TVB_reassigned_eq")
+plot(str.tostring(left[1]) == "false" ? 1 : 0, "TVB_history_string")
+plot(str.tostring(branch) == "false" ? 1 : 0, "TVB_branch_string")
+plot(str.tostring(switchValue) == "false" ? 1 : 0, "TVB_switch_string")
+plot(bar_index, "TB_index")

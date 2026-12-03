@@ -1,0 +1,538 @@
+{
+  "source": "TradingView Pine Editor and native CSV exports",
+  "captured_at": "2026-11-26",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "chartType": "candles",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "adjustDividends": false,
+  "mintick": 5,
+  "window": [
+    "2026-11-03",
+    "2026-11-20"
+  ],
+  "inputs": {},
+  "sources": {
+    "v1": {
+      "file": "pine-tv-taiwan-strings-20261126-v1.pine",
+      "sha256": "1ad6cd6fb5b68d79e4799fb1dd42b7090daebd55fec079009acf2590eca2ebdd",
+      "editor_fnv32_lf": "a7705de5"
+    },
+    "v2": {
+      "file": "pine-tv-taiwan-strings-20261126-v2.pine",
+      "sha256": "ddd438248695131c95dbb27d461c8c45c64450d4fc4ffa6a00392aa71ba2bd8b",
+      "editor_fnv32_lf": "3c0eede7"
+    },
+    "v3": {
+      "file": "pine-tv-taiwan-strings-20261126-v3.pine",
+      "sha256": "f296dec3bcffc26b0ed3ffb9d541f2a49e5e6367d81696fe189d28c4c9987ebb",
+      "editor_fnv32_lf": "c8bf5b25"
+    },
+    "v4": {
+      "file": "pine-tv-taiwan-strings-20261126-v4.pine",
+      "sha256": "c1563a9bc034d4412e9f8f4bb4fad7c1b61229ed2f4d9eec86144a0f02727e95",
+      "editor_fnv32_lf": "e56d9e8f"
+    },
+    "v5": {
+      "file": "pine-tv-taiwan-strings-20261126-v5.pine",
+      "sha256": "1d20159bf11b10e53aa936d36d6035320465e4ac56875ae1aa72baba6e9870ac",
+      "editor_fnv32_lf": "188a8d28"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-strings-20261126-v6.pine",
+      "sha256": "177681c97224528a8bc3db2854657ed94a36be07a582d022ae69e53882369d5f",
+      "editor_fnv32_lf": "c7a7771e"
+    },
+    "named-v5": {
+      "file": "pine-tv-taiwan-strings-20261126-named-v5.pine",
+      "sha256": "81e5503f4e31791cdeb8e8f60d1c7688cbe8a9438fdaacd9dc8d974322235060",
+      "editor_fnv32_lf": "72bbe8cb"
+    },
+    "named-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-named-v6.pine",
+      "sha256": "dde06867663e3af3ec33aff7ea50eea34a501cb51ebf5a94242dc0ed65ad056f",
+      "editor_fnv32_lf": "2f1b6cb7"
+    },
+    "numeric-v4": {
+      "file": "pine-tv-taiwan-strings-20261126-numeric-v4.pine",
+      "sha256": "4d611ef3c524fa1fc5a149cfc6913fee37bcc1675b8252b91a639a61368f1f2b",
+      "editor_fnv32_lf": "d89f4412"
+    },
+    "boundaries-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-boundaries-v6.pine",
+      "sha256": "b3a8d7c2c364a916f0e42565bf9aa8df6214d7ac1312c24e0ec1d1fad13626b8",
+      "editor_fnv32_lf": "0a69138a"
+    },
+    "legacy-unknown-format-v4": {
+      "file": "pine-tv-taiwan-strings-20261126-legacy-unknown-format-v4.pine",
+      "sha256": "bc1c5da2e89aa3330425ba463402676feae476a4b3e98d1a76ce0b22dc2e90d5",
+      "editor_fnv32_lf": "cf8fc8a9"
+    },
+    "legacy-modern-named-v4": {
+      "file": "pine-tv-taiwan-strings-20261126-legacy-modern-named-v4.pine",
+      "sha256": "20be469f9155858e6e3cc8df178edd8685f3f6d6b6da69a9820e9c747161fc9b",
+      "editor_fnv32_lf": "34cc1230"
+    },
+    "substring-negative-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-substring-negative-v6.pine",
+      "sha256": "9927e3f04895bd945ea30d4adec7843c83aea351224240979425da2b5336df64",
+      "editor_fnv32_lf": "17e902be"
+    },
+    "substring-reversed-v5": {
+      "file": "pine-tv-taiwan-strings-20261126-substring-reversed-v5.pine",
+      "sha256": "dfc359abec739f58679b1eb2c89f174676e2f936f5a2bc128a21292a8bcbe701",
+      "editor_fnv32_lf": "b4e22181"
+    },
+    "substring-na-end-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-substring-na-end-v6.pine",
+      "sha256": "5ec3ecfdced4da6769ec6ec49048ededb81ac09d5c99c1e57c433c616d948437",
+      "editor_fnv32_lf": "ddb6014f"
+    },
+    "repeat-negative-const-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-repeat-negative-const-v6.pine",
+      "sha256": "0b5337af658e49222f4656234eea7493c35b4fb83b94ee0487b0dce6187f74b1",
+      "editor_fnv32_lf": "cb5a40ed"
+    },
+    "repeat-negative-series-v6": {
+      "file": "pine-tv-taiwan-strings-20261126-repeat-negative-series-v6.pine",
+      "sha256": "d5212f82a0c739e7d3ef6c238f9209b1340586129242e041bb8377640bfbeb83",
+      "editor_fnv32_lf": "13aee22f"
+    }
+  },
+  "captures": [
+    {
+      "id": "v1",
+      "version": 1,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (297).csv",
+      "original_csv_sha256": "cca6ab562a058e0988060b11f54322fdcc33566ae0cbcdcf3ad999416dbfb145",
+      "csv_sha256": "422c4f98a960f84e432e7d9ed79988ab1ae5ee79d1e5496b2656f03d86e2d42a",
+      "mode": "chart",
+      "exported": 300,
+      "plots": [
+        "PSTR Close",
+        "PSTR Price",
+        "PSTR Pattern",
+        "PSTR Missing",
+        "PSTR Percent",
+        "PSTR Negative"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (296).csv",
+      "original_csv_sha256": "cca6ab562a058e0988060b11f54322fdcc33566ae0cbcdcf3ad999416dbfb145",
+      "csv_sha256": "422c4f98a960f84e432e7d9ed79988ab1ae5ee79d1e5496b2656f03d86e2d42a",
+      "mode": "chart",
+      "exported": 300,
+      "plots": [
+        "PSTR Close",
+        "PSTR Price",
+        "PSTR Pattern",
+        "PSTR Missing",
+        "PSTR Percent",
+        "PSTR Negative"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (295).csv",
+      "original_csv_sha256": "cca6ab562a058e0988060b11f54322fdcc33566ae0cbcdcf3ad999416dbfb145",
+      "csv_sha256": "422c4f98a960f84e432e7d9ed79988ab1ae5ee79d1e5496b2656f03d86e2d42a",
+      "mode": "chart",
+      "exported": 300,
+      "plots": [
+        "PSTR Close",
+        "PSTR Price",
+        "PSTR Pattern",
+        "PSTR Missing",
+        "PSTR Percent",
+        "PSTR Negative"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v4",
+      "version": 4,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (294).csv",
+      "original_csv_sha256": "9f77e17026f4446254e4145b2680b9c8fd43aa1ee5c14dba584f83828a35493f",
+      "csv_sha256": "3a2d0e22de49112e1f0222d9b6cd8c3b621c18c3fa7cbc598e3cea257c98d2a2",
+      "mode": "chart",
+      "exported": 300,
+      "plots": [
+        "PSTR Close",
+        "PSTR Price",
+        "PSTR Pattern",
+        "PSTR Missing",
+        "PSTR Percent",
+        "PSTR Negative",
+        "PSTR Clock",
+        "PSTR Parsed Price",
+        "PSTR Parsed Spaces",
+        "PSTR Parsed Exponent",
+        "PSTR Parsed Plus",
+        "PSTR Decimal Format",
+        "PSTR Currency",
+        "PSTR Literal Replacement",
+        "PSTR Unicode Length",
+        "PSTR Split Size",
+        "PSTR Split Token"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v5",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v5.csv.gz",
+      "original": "pine-logs-Pine TW strings core v5.csv",
+      "original_csv_sha256": "c797bf4d6cd053c295aeb6f296262d22698f560639cdc99761303415f11e4a8e",
+      "csv_sha256": "c797bf4d6cd053c295aeb6f296262d22698f560639cdc99761303415f11e4a8e",
+      "mode": "logs",
+      "logs": 728,
+      "fields": [
+        "price_default",
+        "price_pattern",
+        "price_tick",
+        "volume",
+        "percent",
+        "parse_price",
+        "parse_plus",
+        "parse_spaces",
+        "parse_exp",
+        "parse_grouped",
+        "parse_fullwidth",
+        "format_price",
+        "format_array",
+        "format_quoted",
+        "format_currency",
+        "format_ci",
+        "format_half",
+        "date_default",
+        "date_local",
+        "date_utc",
+        "date_ny",
+        "date_na",
+        "lower",
+        "upper",
+        "trim_tabs",
+        "trim_spaces",
+        "repeat",
+        "repeat_zero",
+        "repeat_empty",
+        "replace_occurrence",
+        "replace_literal",
+        "replace_all_literal",
+        "replace_empty",
+        "replace_all_empty",
+        "contains",
+        "starts",
+        "ends",
+        "empty_target",
+        "pos_emoji",
+        "pos_missing",
+        "len_emoji",
+        "len_na",
+        "substring_unicode",
+        "substring_tail",
+        "substring_na",
+        "split_size",
+        "split_join",
+        "split_emoji_size",
+        "match_ticker",
+        "match_missing",
+        "match_literal"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "v6",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-v6.csv.gz",
+      "original": "pine-logs-Pine TW strings core v6.csv",
+      "original_csv_sha256": "c797bf4d6cd053c295aeb6f296262d22698f560639cdc99761303415f11e4a8e",
+      "csv_sha256": "c797bf4d6cd053c295aeb6f296262d22698f560639cdc99761303415f11e4a8e",
+      "mode": "logs",
+      "logs": 728,
+      "fields": [
+        "price_default",
+        "price_pattern",
+        "price_tick",
+        "volume",
+        "percent",
+        "parse_price",
+        "parse_plus",
+        "parse_spaces",
+        "parse_exp",
+        "parse_grouped",
+        "parse_fullwidth",
+        "format_price",
+        "format_array",
+        "format_quoted",
+        "format_currency",
+        "format_ci",
+        "format_half",
+        "date_default",
+        "date_local",
+        "date_utc",
+        "date_ny",
+        "date_na",
+        "lower",
+        "upper",
+        "trim_tabs",
+        "trim_spaces",
+        "repeat",
+        "repeat_zero",
+        "repeat_empty",
+        "replace_occurrence",
+        "replace_literal",
+        "replace_all_literal",
+        "replace_empty",
+        "replace_all_empty",
+        "contains",
+        "starts",
+        "ends",
+        "empty_target",
+        "pos_emoji",
+        "pos_missing",
+        "len_emoji",
+        "len_na",
+        "substring_unicode",
+        "substring_tail",
+        "substring_na",
+        "split_size",
+        "split_join",
+        "split_emoji_size",
+        "match_ticker",
+        "match_missing",
+        "match_literal"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "named-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-named-v5.csv.gz",
+      "original": "pine-logs-Pine TW strings named v5.csv",
+      "original_csv_sha256": "a779bb9b076cb6108f92963ae18293ee5bdf69c0c4579d9696c385e5a01e82d4",
+      "csv_sha256": "a779bb9b076cb6108f92963ae18293ee5bdf69c0c4579d9696c385e5a01e82d4",
+      "mode": "logs",
+      "logs": 238,
+      "fields": [
+        "named_tostring",
+        "named_tonumber",
+        "named_substring",
+        "named_length",
+        "named_pos",
+        "named_contains",
+        "named_startswith",
+        "named_endswith",
+        "named_replace",
+        "named_replace_all",
+        "named_trim",
+        "named_repeat",
+        "named_lower",
+        "named_upper",
+        "named_match",
+        "named_date"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "named-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-named-v6.csv.gz",
+      "original": "pine-logs-Pine TW strings named v6.csv",
+      "original_csv_sha256": "a779bb9b076cb6108f92963ae18293ee5bdf69c0c4579d9696c385e5a01e82d4",
+      "csv_sha256": "a779bb9b076cb6108f92963ae18293ee5bdf69c0c4579d9696c385e5a01e82d4",
+      "mode": "logs",
+      "logs": 238,
+      "fields": [
+        "named_tostring",
+        "named_tonumber",
+        "named_substring",
+        "named_length",
+        "named_pos",
+        "named_contains",
+        "named_startswith",
+        "named_endswith",
+        "named_replace",
+        "named_replace_all",
+        "named_trim",
+        "named_repeat",
+        "named_lower",
+        "named_upper",
+        "named_match",
+        "named_date"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "numeric-v4",
+      "version": 4,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-numeric-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (298).csv",
+      "original_csv_sha256": "edb98b537e38028321685b2a274a4aa5153faafcd299a960619208e988fa3701",
+      "csv_sha256": "3c23584179e058a72d98a69a404453c26732273fba2b94e7873d39c1c19c28a7",
+      "mode": "chart",
+      "exported": 300,
+      "plots": [
+        "PSTR Close",
+        "PSTR Clock",
+        "PSTR Named Price",
+        "PSTR Hex",
+        "PSTR Hex Float",
+        "PSTR Binary",
+        "PSTR Float Suffix",
+        "PSTR Fullwidth Space"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    },
+    {
+      "id": "boundaries-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-strings-20261126-boundaries-v6.csv.gz",
+      "original": "pine-logs-Pine TW strings valid boundaries v6.csv",
+      "original_csv_sha256": "ccff9f999bb25bc3539d977e78977f34da72bdb4b82de2ca10a42293981bb708",
+      "csv_sha256": "ccff9f999bb25bc3539d977e78977f34da72bdb4b82de2ca10a42293981bb708",
+      "mode": "logs",
+      "logs": 98,
+      "fields": [
+        "substring_equal",
+        "substring_at_end",
+        "substring_na_end",
+        "substring_overshoot_end",
+        "replace_empty_last",
+        "replace_empty_past"
+      ],
+      "bars": 14,
+      "first": 1793667600000,
+      "last": 1795136400000
+    }
+  ],
+  "siteReplayManifest": {
+    "file": "pine-tv-taiwan-zigzag-20261125.json",
+    "sha256": "c63d65f68ca4ea663d026ab1f42254d491117feaf54f428cfc5ddbe0cd5fa94b"
+  },
+  "diagnostics": [
+    {
+      "id": "legacy-unknown-format-v4",
+      "version": 4,
+      "phase": "compile",
+      "code": null,
+      "line": 6,
+      "column": 1,
+      "message": "Too much arguments"
+    },
+    {
+      "id": "legacy-modern-named-v4",
+      "version": 4,
+      "phase": "compile",
+      "code": null,
+      "line": 6,
+      "column": 1,
+      "message": "Too much arguments"
+    },
+    {
+      "id": "substring-negative-v6",
+      "version": 6,
+      "phase": "runtime",
+      "code": "RE10124",
+      "nativeBar": 7836,
+      "time": 1793667600000,
+      "line": 7,
+      "column": null,
+      "message": "Invalid value '-1' for 'begin_pos' parameter of the 'str.substring' function. It must be >= 0 or lower than the 'end_pos': (3)..",
+      "stack": [
+        "#main():7"
+      ]
+    },
+    {
+      "id": "substring-reversed-v5",
+      "version": 5,
+      "phase": "runtime",
+      "code": "RE10124",
+      "nativeBar": 7836,
+      "time": 1793667600000,
+      "line": 7,
+      "column": null,
+      "message": "Invalid value '3' for 'begin_pos' parameter of the 'str.substring' function. It must be >= 0 or lower than the 'end_pos': (1)..",
+      "stack": [
+        "#main():7"
+      ]
+    },
+    {
+      "id": "substring-na-end-v6",
+      "version": 6,
+      "phase": "runtime",
+      "code": "RE10124",
+      "nativeBar": 7836,
+      "time": 1793667600000,
+      "line": 9,
+      "column": null,
+      "message": "Invalid value '1' for 'begin_pos' parameter of the 'str.substring' function. It must be >= 0 or lower than the 'end_pos': (0)..",
+      "stack": [
+        "#main():9"
+      ]
+    },
+    {
+      "id": "repeat-negative-const-v6",
+      "version": 6,
+      "phase": "compile",
+      "code": "CE10039",
+      "line": null,
+      "column": null,
+      "message": "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call."
+    },
+    {
+      "id": "repeat-negative-series-v6",
+      "version": 6,
+      "phase": "runtime",
+      "code": "RE10126",
+      "nativeBar": 7836,
+      "time": 1793667600000,
+      "line": 7,
+      "column": null,
+      "message": "Invalid value of the 'repeat' parameter '-1' in the 'str.repeat' function. It must be >= 0.",
+      "stack": [
+        "#main():7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustDividends": false,
+  "currency": "TWD",
+  "mintick": 5,
+  "window": [
+    "2026-11-09",
+    "2026-11-25"
+  ],
+  "requestedAdjustment": "none",
+  "requestedFrames": [
+    "1",
+    "5",
+    "10",
+    "15",
+    "30",
+    "60"
+  ],
+  "requestedSymbols": [
+    "2330",
+    "3321"
+  ],
+  "sources": {
+    "v5": {
+      "file": "pine-tv-taiwan-period-intrabars-20261125-v5.pine",
+      "version": 5,
+      "sha256": "bd6491caf056ca76f85dbcbc4760e63b19fa79774949b7e9f4c5de84f4a9709c",
+      "editorFingerprint": "c2a42960"
+    },
+    "v6": {
+      "file": "pine-tv-taiwan-period-intrabars-20261125-v6.pine",
+      "version": 6,
+      "sha256": "cc856fd01049d91d8b45b489918a1f7034a9e55ee826f975e071e7bf9235642f",
+      "editorFingerprint": "83f3b466"
+    },
+    "tick-v5": {
+      "file": "pine-tv-taiwan-closing-executions-20261125-v5.pine",
+      "version": 5,
+      "sha256": "0b98ed276ab6b27c2a951d0949d6c26d401c7df5c4972f933f5c0d799170fd23",
+      "editorFingerprint": "828bd36c"
+    },
+    "tick-v6": {
+      "file": "pine-tv-taiwan-closing-executions-20261125-v6.pine",
+      "version": 6,
+      "sha256": "28545019a9c729428d6069d9f89f08c5812d22193048a4d942127e6c9ef1ff61",
+      "editorFingerprint": "1de90d86"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1W-v5",
+      "program": "v5",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-period-intrabars-20261125-2330-1W-v5.csv.gz",
+      "csv_sha256": "7df5ae519e5dbe6057a2a7a5b76ed513f33b30dbf970b9ccc2f614ad16414486",
+      "lines": 185,
+      "parents": [
+        {
+          "time": 1794186000000,
+          "status": "closed"
+        },
+        {
+          "time": 1794790800000,
+          "status": "closed"
+        },
+        {
+          "time": 1795395600000,
+          "status": "forming"
+        }
+      ],
+      "groups": 21,
+      "elements": 4580
+    },
+    {
+      "id": "2330-1W-v6",
+      "program": "v6",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-period-intrabars-20261125-2330-1W-v6.csv.gz",
+      "csv_sha256": "054aa14e9aa631e787d6515daca29f4ce794faf15e582138760cd6bf0c3f71ea",
+      "lines": 185,
+      "parents": [
+        {
+          "time": 1794186000000,
+          "status": "closed"
+        },
+        {
+          "time": 1794790800000,
+          "status": "closed"
+        },
+        {
+          "time": 1795395600000,
+          "status": "forming"
+        }
+      ],
+      "groups": 21,
+      "elements": 4580
+    },
+    {
+      "id": "2330-1M-v5",
+      "program": "v5",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-period-intrabars-20261125-2330-1M-v5.csv.gz",
+      "csv_sha256": "7126d7e4373ce4160e84de7d5b029d0a81a37f9097f43453d8dd6a22a103897d",
+      "lines": 163,
+      "parents": [
+        {
+          "time": 1793581200000,
+          "status": "forming"
+        }
+      ],
+      "groups": 7,
+      "elements": 4580
+    },
+    {
+      "id": "2330-1M-v6",
+      "program": "v6",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-period-intrabars-20261125-2330-1M-v6.csv.gz",
+      "csv_sha256": "d71be917419b37345f437fe9fd1b0f3e7c2d13c2e4b68cbeab69c963928d62dc",
+      "lines": 163,
+      "parents": [
+        {
+          "time": 1793581200000,
+          "status": "forming"
+        }
+      ],
+      "groups": 7,
+      "elements": 4580
+    }
+  ],
+  "tickDiagnostics": [
+    {
+      "program": "tick-v5",
+      "timeframe": "1D",
+      "phase": "runtime",
+      "code": "RE10065",
+      "scope": "#global()",
+      "line": 3,
+      "message": "This script uses ticks-based timeframes, which are only available to users with Expert and higher-tier plans."
+    },
+    {
+      "program": "tick-v6",
+      "timeframe": "1D",
+      "phase": "runtime",
+      "code": "RE10065",
+      "scope": "#global()",
+      "line": 3,
+      "message": "This script uses ticks-based timeframes, which are only available to users with Expert and higher-tier plans."
+    }
+  ]
+}

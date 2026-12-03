@@ -1,0 +1,87 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "through": "2026-12-02",
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustment": "none",
+  "timezone": "Asia/Taipei",
+  "period": "FH",
+  "calcBarsCount": 10000,
+  "ticker": "TWSE:2317",
+  "editorFNV": "350e1cea",
+  "fields": [
+    "TOTAL_EQUITY",
+    "SHRHLDRS_EQUITY",
+    "COMMON_EQUITY_TOTAL",
+    "MINORITY_INTEREST",
+    "COMMON_STOCK_PAR",
+    "ADDITIONAL_PAID_IN_CAPITAL",
+    "PAID_IN_CAPITAL",
+    "RETAINED_EARNINGS",
+    "OTHER_COMMON_EQUITY",
+    "TREASURY_STOCK_COMMON",
+    "PREFERRED_STOCK_CARRYING_VALUE",
+    "LONG_TERM_DEBT",
+    "OTHER_LIABILITIES_TOTAL",
+    "DEFERRED_TAX_LIABILITIES",
+    "TOTAL_NON_CURRENT_LIABILITIES",
+    "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE",
+    "TOTAL_LIABILITIES",
+    "TOTAL_ASSETS",
+    "EQUITY_TO_ASSET"
+  ],
+  "gaps": [
+    "off",
+    "on"
+  ],
+  "trigger": "TOTAL_EQUITY gaps_on",
+  "source": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.pine",
+    "sha256": "b019be7795e9e26e8cb05cfa07edc91deb728ba43787a4e9d5066b70d2cb41fc"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203-logs.json.gz",
+    "sha256": "3f7a0d84b2266f19821b73638087a9ece0b739a34ccafc731a79d2c3f3fd8f80"
+  },
+  "captures": [
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH equity accounts.csv",
+      "downloaded": "2026-12-02T16:52:24.969Z",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "events": 6,
+      "first": 1120093200000,
+      "last": 1199062800000
+    },
+    {
+      "timeframe": "1W",
+      "file": "pine-logs-TW v6 FH equity accounts (1).csv",
+      "downloaded": "2026-12-02T16:52:41.179Z",
+      "csv_sha256": "d6d2532e146300d2db37a5f6affc7d414a7675d40a893e8b3e3c8cb557989992",
+      "events": 6,
+      "first": 1119834000000,
+      "last": 1199062800000
+    },
+    {
+      "timeframe": "1M",
+      "file": "pine-logs-TW v6 FH equity accounts (2).csv",
+      "downloaded": "2026-12-02T16:52:45.847Z",
+      "csv_sha256": "0c547c4d4d357e038d9dcc5b2fa7e5ff3c830d107da499c672c577abbbaf8ac1",
+      "events": 6,
+      "first": 1117587600000,
+      "last": 1196643600000
+    },
+    {
+      "timeframe": "1D",
+      "file": "pine-logs-TW v6 FH equity accounts (3).csv",
+      "downloaded": "2026-12-02T16:52:50.966Z",
+      "csv_sha256": "1365921d757a049dcea2914421e81984d61b9f634d49dcdc19b9e3a0379e214d",
+      "events": 6,
+      "first": 1120093200000,
+      "last": 1199062800000,
+      "identicalTo": 0
+    }
+  ]
+}

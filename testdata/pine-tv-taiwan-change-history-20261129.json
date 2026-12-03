@@ -1,0 +1,109 @@
+{
+  "version": 6,
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "market": {
+    "file": "pine-site-taiwan-profile-capital-20261129-market.json.gz",
+    "sha256": "db1f59b75d317512c4300725aae499df8095e2d51ae5afe2caebe26c7b9d2ad8"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-change-history-20261129.pine",
+    "sha256": "aca19bfc7d58655709f7ad65293a03a5fc6733960e936c9086bdf9de0e0e0e3b"
+  },
+  "params": {
+    "Lookback": 3,
+    "calc_bars_count": 48
+  },
+  "titles": [
+    "CH index",
+    "CH time",
+    "CH end",
+    "CH shares",
+    "CH source",
+    "CH gate",
+    "CH full",
+    "CH full lag",
+    "CH branch",
+    "CH branch lag",
+    "CH selected",
+    "CH or",
+    "CH and"
+  ],
+  "captures": [
+    {
+      "id": "change-2330-10",
+      "source": "change",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-change-history-20261129-2330-10.csv.gz",
+      "packed_sha256": "5a6b107ff82888e065547866f49820284aedb3c007a38453eba09a7d243bf85e",
+      "csv_sha256": "a4c1bf5b181b52ab387ed7e43dd84fe7faa1b81a77803f3a281897f7a42be268",
+      "downloadName": "TWSE_DLY_2330, 10 (58).csv",
+      "downloaded_at": "2026-11-28T19:57:41.122Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1795658400000,
+      "last": 1795756800000
+    },
+    {
+      "id": "change-2330-1D",
+      "source": "change",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-change-history-20261129-2330-1D.csv.gz",
+      "packed_sha256": "06d2c763f11d493110c6dd8b25e74a0a5e35c553b00f17fbf0460552d18b9399",
+      "csv_sha256": "d546431f7c2fa453905451b016b3b576fd6340e73ac354db614e43e35556ad93",
+      "downloadName": "TWSE_DLY_2330, 1D (873).csv",
+      "downloaded_at": "2026-11-28T19:57:51.025Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000
+    },
+    {
+      "id": "change-2330-1W",
+      "source": "change",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-change-history-20261129-2330-1W.csv.gz",
+      "packed_sha256": "c32008a78e81e64eb2e86f53f97b178d5e6a158881a674607ed2bcf75cf9f43d",
+      "csv_sha256": "cb91683853b991cb6a441faa70705354f47b550677d9c35954616716e408298e",
+      "downloadName": "TWSE_DLY_2330, 1W (83).csv",
+      "downloaded_at": "2026-11-28T19:57:55.146Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1766365200000,
+      "last": 1795395600000
+    },
+    {
+      "id": "change-2330-1D-repeat",
+      "source": "change",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-change-history-20261129-2330-1D-repeat.csv.gz",
+      "packed_sha256": "06d2c763f11d493110c6dd8b25e74a0a5e35c553b00f17fbf0460552d18b9399",
+      "csv_sha256": "d546431f7c2fa453905451b016b3b576fd6340e73ac354db614e43e35556ad93",
+      "downloadName": "TWSE_DLY_2330, 1D (874).csv",
+      "downloaded_at": "2026-11-28T19:57:59.347Z",
+      "exported": 300,
+      "activeRows": 48,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "repeatOf": "change-2330-1D",
+      "byteIdentical": true
+    }
+  ]
+}

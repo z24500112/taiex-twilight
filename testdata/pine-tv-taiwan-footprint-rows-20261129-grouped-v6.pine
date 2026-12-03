@@ -1,0 +1,10 @@
+//@version=6
+indicator("TW v6 footprint grouped inputs", precision=6, calc_bars_count=36)
+footprint sample = request.footprint(3)
+string parts = ""
+if not na(sample)
+    for row in sample.rows()
+        parts += str.tostring(row.down_price(), "#.########") + "," + str.tostring(row.buy_volume(), "#.########") + "," + str.tostring(row.sell_volume(), "#.########") + ";"
+string candle = str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open, "#.########") + "|" + str.tostring(high, "#.########") + "|" + str.tostring(low, "#.########") + "|" + str.tostring(close, "#.########") + "|" + str.tostring(volume, "#.########")
+log.info("FPTAPE3|" + syminfo.tickerid + "|" + timeframe.period + "|" + candle + "|" + str.tostring(syminfo.mintick, "#.########") + "|" + parts)
+plot(close, "Footprint reference close")

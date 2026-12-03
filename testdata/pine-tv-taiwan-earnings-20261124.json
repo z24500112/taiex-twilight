@@ -1,0 +1,525 @@
+{
+  "source": "TradingView Supercharts in ChatGPT in-app browser, Pine Logs and UNIX chart data",
+  "adjustment": "unadjusted",
+  "issuers": [
+    [
+      "g",
+      "TPEX:6488"
+    ],
+    [
+      "h",
+      "TWSE_DLY:2317"
+    ],
+    [
+      "t",
+      "TWSE_DLY:2330"
+    ]
+  ],
+  "modes": [
+    [
+      "OE",
+      "off",
+      "on"
+    ],
+    [
+      "SE",
+      "on",
+      "on"
+    ],
+    [
+      "OC",
+      "off",
+      "off"
+    ],
+    [
+      "SC",
+      "on",
+      "off"
+    ]
+  ],
+  "columns": [
+    "gactualOE",
+    "gactualSE",
+    "gactualOC",
+    "gactualSC",
+    "hactualOE",
+    "hactualSE",
+    "hactualOC",
+    "hactualSC",
+    "tactualOE",
+    "tactualSE",
+    "tactualOC",
+    "tactualSC"
+  ],
+  "captures": [
+    {
+      "id": "tsmc-1w-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-tsmc-1w-v6.pine",
+        "sha256": "9ef2d8f42f28a5cba3511456f0d8817825025d7051741d071862ee230459bd18"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-tsmc-1w-v6.csv.gz",
+      "csv_sha256": "4325021a9ad9feadae5cc60cd9af7217499240126f57ddb00a522ebfb11878cd",
+      "bars": 140,
+      "first": 1709514000000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5
+    },
+    {
+      "id": "tsmc-1d-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-tsmc-1d-v6.pine",
+        "sha256": "a114beff4643e5d52fbeb487e0ffac6e7c47cc886787317a4924e8cf6d5dd02d"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-tsmc-1d-v6.csv.gz",
+      "csv_sha256": "fd12a79c693925653323343527956b3946ada55408195fb03975ee4e16f08de1",
+      "bars": 664,
+      "first": 1709254800000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 5
+    },
+    {
+      "id": "gwc-1d-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v6.pine",
+        "sha256": "96cf7ec0d1038882cd49c3a5ea829bd705674bc039ff3fc584f60c9ebe3a4b6f"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v6.csv.gz",
+      "csv_sha256": "6d8b025ae900c91c92157b251b85b6da501f024d021f436e5a228726ec7fa75a",
+      "bars": 664,
+      "first": 1709254800000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-1d-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v5.pine",
+        "sha256": "167851624b8dbad27a31c9f0ffc8cb0f6da5478b1038189a9b37dd11c6f2f2af"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v5.csv.gz",
+      "csv_sha256": "aff047ee4945bcfd72c31b7e947f26253ec6091bc2e609ddc3d692b9ee9bf17b",
+      "bars": 664,
+      "first": 1709254800000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-1d-v4",
+      "version": 4,
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "format": "chart-csv",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v4.pine",
+        "sha256": "7e5f89009b7ac9507e808fb1c148bfb01085ff44017ba5105ad27651bf0be8ae"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1d-v4.csv.gz",
+      "csv_sha256": "1bc2e2b9e22e415c81649545f2d21653482f243647843fd9379cb5811866556d",
+      "bars": 300,
+      "first": 1756342800000,
+      "last": 1795482000000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-1w-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1w-v6.pine",
+        "sha256": "b9b94cb23150cc06cf285e958a381889997598b97bc7684a269c3b73290709b9"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1w-v6.csv.gz",
+      "csv_sha256": "03480734caab14e697bd7cac83dfd1594e8f9b0c70088bce0b91ee0c00da0dc4",
+      "bars": 140,
+      "first": 1709514000000,
+      "last": 1794790800000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-1m-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1m-v6.pine",
+        "sha256": "53bb38e6df0ef76dcf683129546f383ff45b36124007d95257755e75f271bb88"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1m-v6.csv.gz",
+      "csv_sha256": "7f865f58a7932fae5fa8c5baa9bf0fb0aef33e415cd209b80e754eb0996ce3cd",
+      "bars": 32,
+      "first": 1709254800000,
+      "last": 1790816400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-60-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v6.pine",
+        "sha256": "8e3026a84457afb3ead62fe3ab42d956f805f5efe0d0d3cf6efc21f35eb5f7d0"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v6.csv.gz",
+      "csv_sha256": "1e800c9b55291eebc5cb9945a865449d04a036395ccbde46642379e7f6ffdbef",
+      "bars": 3325,
+      "first": 1709254800000,
+      "last": 1795496400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-60-v5",
+      "version": 5,
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v5.pine",
+        "sha256": "d99b2583e44874a98e8d6040e5caccbecfc1d81b5ad99ddea4952d0923e961a8"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-60-v5.csv.gz",
+      "csv_sha256": "1e800c9b55291eebc5cb9945a865449d04a036395ccbde46642379e7f6ffdbef",
+      "bars": 3325,
+      "first": 1709254800000,
+      "last": 1795496400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-5-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-5-v6.pine",
+        "sha256": "0d1b7a1bf83eed6ee14d00e4fecea7dd2d447f1cc1cbeb83cdc772f63e858cbe"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-5-v6.csv.gz",
+      "csv_sha256": "17c4ddcf47efcead56dbdf1a973d28b9607a5d33bb61f5060637c85bb5b98e2c",
+      "bars": 6000,
+      "first": 1779156300000,
+      "last": 1795497600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-1-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-1-v6.pine",
+        "sha256": "8ee82420fc39050f420c83d08c1a78d3ff3b7ce91efad28cd9f39ee9397cac96"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-1-v6.csv.gz",
+      "csv_sha256": "250a3eb14df9db62d122a1fc60300dc5ec9516da09ed9560816566dc6696e042",
+      "bars": 6000,
+      "first": 1792386480000,
+      "last": 1795497840000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "gwc-15-v6",
+      "version": 6,
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-gwc-15-v6.pine",
+        "sha256": "de98bdfc3f74b45db830d5ce582cd3321c48994ffdf095a240996b1e1380ba02"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-gwc-15-v6.csv.gz",
+      "csv_sha256": "c3454bf11ecd8080d82fe8de3008093e338084f58198825aba1b61d465837dd5",
+      "bars": 6000,
+      "first": 1751853600000,
+      "last": 1795497300000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "honhai-1d-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-1d-v6.pine",
+        "sha256": "b95d42aa1de0b93063b58b964bf9147a1c2aeb52bd47f972c7a7bbc01b7d3479"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-honhai-1d-v6.csv.gz",
+      "csv_sha256": "68530676378e68aed1029c5b24f2ed74f8f19d2b6961dcb53ee8198654193c7b",
+      "bars": 663,
+      "first": 1709254800000,
+      "last": 1795395600000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "honhai-60-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "60",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-60-v6.pine",
+        "sha256": "7f4e90437fed4a32e11c5cbda543a3c9637873177660b9e1b2056a02e1e54afd"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-honhai-60-v6.csv.gz",
+      "csv_sha256": "266b95a45f10caa61e7c5261f210671ab99c3dcc5512d52ff97731128a4235e1",
+      "bars": 3320,
+      "first": 1709254800000,
+      "last": 1795496400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    },
+    {
+      "id": "honhai-1m-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1M",
+      "format": "pine-logs",
+      "program": {
+        "file": "pine-tv-taiwan-earnings-20261124-honhai-1m-v6.pine",
+        "sha256": "a13ca15f19fa63762200c6013bd8f9ca777cdb60dfd6b213a49a74231dfebe39"
+      },
+      "file": "pine-tv-taiwan-earnings-20261124-honhai-1m-v6.csv.gz",
+      "csv_sha256": "38ef5e0d9bdc70a770133aaeb13657a458e55f83b7bf58007bdcce839f5279ef",
+      "bars": 32,
+      "first": 1709254800000,
+      "last": 1790816400000,
+      "timezone": "Asia/Taipei",
+      "session": "regular",
+      "currency": "TWD",
+      "mintick": 0.5
+    }
+  ],
+  "clocks": {
+    "id": "continuous-clocks",
+    "version": 6,
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "1D",
+    "format": "pine-logs",
+    "program": {
+      "file": "pine-tv-taiwan-earnings-20261124-continuous-clocks.pine",
+      "sha256": "8295276b0121dea4cf98b2947cb6a59040b09d797d1507671e07adf1d5ae5a89"
+    },
+    "file": "pine-tv-taiwan-earnings-20261124-continuous-clocks.csv.gz",
+    "csv_sha256": "932ed3ceb34180a34be6f1c54c4e9155e0524523448c21597b9bfdf1d4ca22bc",
+    "bars": 33,
+    "first": 1709187300000,
+    "last": 1794445200000,
+    "timezone": "Etc/UTC",
+    "session": "regular",
+    "currency": "USDT",
+    "mintick": 0.01
+  },
+  "disclosures": {
+    "source": "https://mops.twse.com.tw/mops/#/web/t05st01",
+    "announcements": [
+      {
+        "symbol": "2317",
+        "period": "2023-12-31",
+        "rocDate": "113/03/14",
+        "publishedAt": "2024-03-14T14:15:42+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2024-03-31",
+        "rocDate": "113/05/14",
+        "publishedAt": "2024-05-14T14:15:04+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2024-06-30",
+        "rocDate": "113/08/14",
+        "publishedAt": "2024-08-14T14:15:06+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2024-09-30",
+        "rocDate": "113/11/14",
+        "publishedAt": "2024-11-14T14:15:06+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2024-12-31",
+        "rocDate": "114/03/14",
+        "publishedAt": "2025-03-14T14:15:20+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2025-03-31",
+        "rocDate": "114/05/14",
+        "publishedAt": "2025-05-14T14:17:47+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2025-06-30",
+        "rocDate": "114/08/14",
+        "publishedAt": "2025-08-14T14:15:05+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2025-09-30",
+        "rocDate": "114/11/12",
+        "publishedAt": "2025-11-12T14:16:10+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2025-12-31",
+        "rocDate": "115/03/16",
+        "publishedAt": "2026-03-16T14:15:14+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2026-03-31",
+        "rocDate": "115/05/14",
+        "publishedAt": "2026-05-14T14:15:12+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2026-06-30",
+        "rocDate": "115/08/12",
+        "publishedAt": "2026-08-12T14:15:01+08:00"
+      },
+      {
+        "symbol": "2317",
+        "period": "2026-09-30",
+        "rocDate": "115/11/12",
+        "publishedAt": "2026-11-12T14:15:06+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2023-12-31",
+        "rocDate": "113/02/27",
+        "publishedAt": "2024-02-27T15:00:53+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2024-03-31",
+        "rocDate": "113/05/07",
+        "publishedAt": "2024-05-07T15:02:55+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2024-06-30",
+        "rocDate": "113/08/06",
+        "publishedAt": "2024-08-06T15:02:02+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2024-09-30",
+        "rocDate": "113/11/05",
+        "publishedAt": "2024-11-05T15:01:03+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2024-12-31",
+        "rocDate": "114/02/25",
+        "publishedAt": "2025-02-25T15:34:54+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2025-03-31",
+        "rocDate": "114/05/06",
+        "publishedAt": "2025-05-06T15:13:03+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2025-06-30",
+        "rocDate": "114/08/05",
+        "publishedAt": "2025-08-05T15:03:03+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2025-09-30",
+        "rocDate": "114/11/04",
+        "publishedAt": "2025-11-04T15:03:40+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2025-12-31",
+        "rocDate": "115/03/03",
+        "publishedAt": "2026-03-03T16:05:19+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2026-03-31",
+        "rocDate": "115/05/05",
+        "publishedAt": "2026-05-05T15:11:12+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2026-06-30",
+        "rocDate": "115/08/04",
+        "publishedAt": "2026-08-04T15:16:23+08:00"
+      },
+      {
+        "symbol": "6488",
+        "period": "2026-09-30",
+        "rocDate": "115/11/03",
+        "publishedAt": "2026-11-03T14:20:20+08:00"
+      }
+    ]
+  }
+}

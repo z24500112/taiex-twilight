@@ -1,0 +1,17 @@
+//@version=2
+study("TW stochastic KD 2", precision=10)
+period = input(9, title="Period", minval=1)
+ready = time >= 1756688400000
+c = ready ? close : na
+h = ready ? high : na
+l = ready ? low : na
+rsv = stoch(c, h, l, period)
+k = sma(rsv, 3)
+d = sma(k, 3)
+plot(volume, title="KD shares")
+plot(rsv, title="RSV")
+plot(k, title="K")
+plot(d, title="D")
+plot(crossover(k, d) ? 1 : 0, title="Bull cross")
+plot(crossunder(k, d) ? 1 : 0, title="Bear cross")
+plot(stoch(c, h, l, 1), title="Single-bar RSV")

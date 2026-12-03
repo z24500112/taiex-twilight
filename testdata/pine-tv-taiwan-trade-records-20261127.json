@@ -1,0 +1,254 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "tagNames": [
+    "",
+    "A",
+    "B",
+    "S",
+    "C",
+    "Open",
+    "Bracket",
+    "StopOut",
+    "Alpha",
+    "Trim",
+    "TP",
+    "SL",
+    "Flat",
+    "Hold",
+    "Base",
+    "Close entry(s) order A",
+    "Close entry(s) order C",
+    "Close position order",
+    "  "
+  ],
+  "columns": [
+    "Chart close",
+    "Chart shares",
+    "Chart index",
+    "Size",
+    "Open count",
+    "Closed count",
+    "First open entry_id",
+    "First open entry_comment",
+    "First open entry_bar_index",
+    "Last open entry_id",
+    "Last open entry_comment",
+    "Last open entry_bar_index",
+    "First closed entry_id",
+    "First closed entry_comment",
+    "First closed entry_bar_index",
+    "First closed exit_id",
+    "First closed exit_comment",
+    "First closed exit_bar_index",
+    "Last closed entry_id",
+    "Last closed entry_comment",
+    "Last closed entry_bar_index",
+    "Last closed exit_id",
+    "Last closed exit_comment",
+    "Last closed exit_bar_index",
+    "Outside open note",
+    "Outside closed note",
+    "Negative open bar",
+    "Negative closed bar"
+  ],
+  "captures": [
+    {
+      "kind": "standard",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v5.pine",
+        "sha256": "2521bf8ac33d778b051dd39e24bf1a4b5191da8385992d9660f7b5e211b19517",
+        "editor_fingerprint": "58d3e459"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-v5.csv.gz",
+      "sha256": "e9aa43c39c834d3a1a0a1a6aad5fc44d295db5892c6bca5e8818cad43f9d50ea",
+      "original": "TWSE_DLY_2330, 1D (536).csv",
+      "csv_sha256": "02b026dbc9e934db7d80d2c0d947ecc83ef461b49ebeb59375bdfa61955c64d0",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v5-trades.csv.gz",
+        "sha256": "ed2eabb375f6237adfa0038892a9f7d5f0c7aaf6114c70294d772bd0a9b39e04",
+        "original": "TW_trade_records_v5_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "6b7e16de8a8388257048b9490ea2a52372b6de32badfc8bbb6db698335feb8c3"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "kind": "standard",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v6.pine",
+        "sha256": "8182993ec8282f9fcb08ae042948b03e5893092303476832fbf1b0d5e8f5bca2",
+        "editor_fingerprint": "b589a929"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-v6.csv.gz",
+      "sha256": "e9aa43c39c834d3a1a0a1a6aad5fc44d295db5892c6bca5e8818cad43f9d50ea",
+      "original": "TWSE_DLY_2330, 1D (535).csv",
+      "csv_sha256": "02b026dbc9e934db7d80d2c0d947ecc83ef461b49ebeb59375bdfa61955c64d0",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v6-trades.csv.gz",
+        "sha256": "ed2eabb375f6237adfa0038892a9f7d5f0c7aaf6114c70294d772bd0a9b39e04",
+        "original": "TW_trade_records_v6_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "6b7e16de8a8388257048b9490ea2a52372b6de32badfc8bbb6db698335feb8c3"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "kind": "empty",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-empty-v5.pine",
+        "sha256": "06f188c043c48805ef72b5496cea83e43586cdc5d58f007a5be439e5c924c157",
+        "editor_fingerprint": "f1202a93"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-empty-v5.csv.gz",
+      "sha256": "41a9c71098b324b31ad18d8411190e75791fc2ed4bc75e04d84163a6d6f682bf",
+      "original": "TWSE_DLY_2330, 1D (538).csv",
+      "csv_sha256": "336c4722eb2e966b68d70ea318fb5ce1cd0359ffb9279c9becd559d7cd202307",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-empty-v5-trades.csv.gz",
+        "sha256": "71e88620cd1f69d11022ab5df2d550d55977fa52d6242f974c96e8d391002edf",
+        "original": "TW_empty_trade_notes_v5_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "9133d566f6ed5be3835a69bf369faaf6e78304a603bf878d0a1b9a8a5321c7e5"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "kind": "empty",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-empty-v6.pine",
+        "sha256": "8111cf82646f1f25d82b040aa10e3c150a478379170dbaa8aa0018809a112266",
+        "editor_fingerprint": "9cefdf0b"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-empty-v6.csv.gz",
+      "sha256": "41a9c71098b324b31ad18d8411190e75791fc2ed4bc75e04d84163a6d6f682bf",
+      "original": "TWSE_DLY_2330, 1D (537).csv",
+      "csv_sha256": "336c4722eb2e966b68d70ea318fb5ce1cd0359ffb9279c9becd559d7cd202307",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-empty-v6-trades.csv.gz",
+        "sha256": "71e88620cd1f69d11022ab5df2d550d55977fa52d6242f974c96e8d391002edf",
+        "original": "TW_empty_trade_notes_v6_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "9133d566f6ed5be3835a69bf369faaf6e78304a603bf878d0a1b9a8a5321c7e5"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "kind": "trailing",
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-trailing-v5.pine",
+        "sha256": "84de0a413848a92892905a0d087ea1dca80e5e57c519e4c0d893de8b067148a9",
+        "editor_fingerprint": "2db49ee4"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-trailing-v5.csv.gz",
+      "sha256": "a5b84040c49fe4ec530e45a9b4c0bc6b3563dd137f627b8e9e4a416c41fede61",
+      "original": "TWSE_DLY_2330, 1D (540).csv",
+      "csv_sha256": "42fb104f2eaa8ce74a1d262f26d8f90e531d5732d5d418a32f975eeb620438a0",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-trailing-v5-trades.csv.gz",
+        "sha256": "f7ace5d8c6b8834578268e1aaa029879aed7242cd3c12fd26ba65753478b2cc8",
+        "original": "TW_trailing_trade_notes_v5_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "e62a826de6af6f0f7a0c439aba142a4164c59bd10ec4d661c2eb71045346443d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "kind": "trailing",
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-trailing-v6.pine",
+        "sha256": "c311d79e4098df7a9d97cb3af9b1ccf1209192b6cfb4881c2926a329c16d7731",
+        "editor_fingerprint": "3557bef6"
+      },
+      "file": "pine-tv-taiwan-trade-records-20261127-trailing-v6.csv.gz",
+      "sha256": "a5b84040c49fe4ec530e45a9b4c0bc6b3563dd137f627b8e9e4a416c41fede61",
+      "original": "TWSE_DLY_2330, 1D (539).csv",
+      "csv_sha256": "42fb104f2eaa8ce74a1d262f26d8f90e531d5732d5d418a32f975eeb620438a0",
+      "trades": {
+        "file": "pine-tv-taiwan-trade-records-20261127-trailing-v6-trades.csv.gz",
+        "sha256": "f7ace5d8c6b8834578268e1aaa029879aed7242cd3c12fd26ba65753478b2cc8",
+        "original": "TW_trailing_trade_notes_v6_TWSE_2330_2026-11-27.csv",
+        "csv_sha256": "e62a826de6af6f0f7a0c439aba142a4164c59bd10ec4d661c2eb71045346443d"
+      },
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "field": "strategy.closedtrades.exit_comment",
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_comment'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v1-closedtrades-exit_comment.pine",
+        "sha256": "845ea787b56a68d2aff17bb3edd1075870ec8fe6fb6699acc4e7aef8d96a0d2a",
+        "editor_fingerprint": "5f780ff6"
+      }
+    },
+    {
+      "version": 2,
+      "field": "strategy.closedtrades.exit_comment",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_comment'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v2-closedtrades-exit_comment.pine",
+        "sha256": "935a7951d46340a4026bdb692ff231f2238e83bb40fe87cf7d0fd08d9595f49c",
+        "editor_fingerprint": "7d0ed03a"
+      }
+    },
+    {
+      "version": 3,
+      "field": "strategy.closedtrades.exit_comment",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_comment'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v3-closedtrades-exit_comment.pine",
+        "sha256": "0ffb08e846c71684a420cee8c7d9c5417022ffa3d0bd3ef94d7d49fd721583f9",
+        "editor_fingerprint": "29123d4a"
+      }
+    },
+    {
+      "version": 4,
+      "field": "strategy.closedtrades.exit_comment",
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'strategy.closedtrades.exit_comment'.",
+      "source": {
+        "file": "pine-tv-taiwan-trade-records-20261127-v4-closedtrades-exit_comment.pine",
+        "sha256": "734ab1d748dd4d005236474b4e90b311ed4efd29fa74e960e5725e4a3661020d",
+        "editor_fingerprint": "ff1cb80e"
+      }
+    }
+  ]
+}

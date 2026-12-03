@@ -1,0 +1,22 @@
+//@version=6
+indicator("Pine Taiwan Symbol Info 6")
+n(x) => str.tostring(x, "#.##########")
+b() => n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+m() => syminfo.ticker + "|" + syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.prefix + "|" + syminfo.root + "|" + syminfo.type + "|" + syminfo.currency + "|" + syminfo.basecurrency + "|" + syminfo.country + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.volumetype + "|" + syminfo.isin + "|" + syminfo.current_contract + "|" + syminfo.description + "|" + syminfo.sector + "|" + syminfo.industry
+row() => b() + "^" + m()
+self = row()
+twse = request.security("TWSE_DLY:2330", timeframe.period, row(), ignore_invalid_symbol=true)
+etf = request.security("TWSE_DLY:0050", timeframe.period, row(), ignore_invalid_symbol=true)
+tpex = request.security("TPEX:6488", timeframe.period, row(), ignore_invalid_symbol=true)
+bond = request.security("TPEX:00791B", timeframe.period, row(), ignore_invalid_symbol=true)
+active = request.security("TWSE_DLY:00981A", timeframe.period, row(), ignore_invalid_symbol=true)
+twseWeek = request.security("TWSE_DLY:2330", "W", row(), ignore_invalid_symbol=true)
+etfWeek = request.security("TWSE_DLY:0050", "W", row(), ignore_invalid_symbol=true)
+tpexWeek = request.security("TPEX:6488", "W", row(), ignore_invalid_symbol=true)
+real = request.security("TWSE:0050", timeframe.period, row(), ignore_invalid_symbol=true)
+modified = request.security(ticker.modify("TWSE_DLY:0050", session= session.extended, adjustment=adjustment.none), timeframe.period, row(), ignore_invalid_symbol=true)
+nested = request.security("TPEX:6488", "W", request.security("TWSE_DLY:0050", "D", row(), ignore_invalid_symbol=true), ignore_invalid_symbol=true)
+if barstate.isconfirmed and (bar_index >= last_bar_index - 9 or barstate.isfirst)
+    log.info("TWMD~" + n(time) + "~" + self + "~" + twse + "~" + etf + "~" + tpex + "~" + bond + "~" + active + "~" + twseWeek + "~" + etfWeek + "~" + tpexWeek + "~" + real + "~" + modified + "~" + nested)
+if barstate.islast
+    log.info("TWMETA~" + syminfo.tickerid + "~" + timeframe.period)

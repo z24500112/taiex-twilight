@@ -1,0 +1,224 @@
+{
+  "manifest": "pine-tv-taiwan-price-arrows-20261127.json",
+  "manifest_sha256": "d5c8f2e06445df9d93d50a22a47b7a5c031c14c3642ea811c5da9e6fa7057f14",
+  "cases": [
+    {
+      "version": 1,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    },
+    {
+      "version": 2,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    },
+    {
+      "version": 3,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    },
+    {
+      "version": 4,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    },
+    {
+      "version": 5,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    },
+    {
+      "version": 6,
+      "csv_sha256": "a79fa12e9bfb5ce61b8bd9fe233a59500fbb6cfd7b1cbbccb2e46d97a157a8c4",
+      "matchedInputBars": 300,
+      "checks": {
+        "body arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "reverse arrow": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 33,
+          "firstValid": 1756861200000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        },
+        "raw body": {
+          "compared": 300,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756774800000,
+          "lastValid": 1795741200000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 900,
+        "missing": 33,
+        "differences": 0
+      }
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

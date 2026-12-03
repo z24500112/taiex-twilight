@@ -1,0 +1,40 @@
+//@version=6
+indicator("TW v6 footprint price rows", precision=6, calc_bars_count=36)
+ticks = input.int(100, "Ticks per price row", minval=1)
+footprint fp = request.footprint(ticks, 70, 300)
+bool available = not na(fp)
+array<volume_row> levels = available ? footprint.rows(fp) : na
+int count = available ? array.size(levels) : 0
+volume_row bottom = count > 0 ? levels.first() : na
+volume_row top = count > 0 ? levels.last() : na
+volume_row poc = available ? fp.poc() : na
+volume_row atClose = available ? fp.get_row_by_price(close) : na
+volume_row atEdge = available ? fp.get_row_by_price(poc.up_price()) : na
+volume_row outside = available ? fp.get_row_by_price(top.up_price() + syminfo.mintick) : na
+plot(bar_index, "FP index")
+plot(time, "FP time")
+plot(time_close, "FP end")
+plot(volume, "FP volume")
+plot(syminfo.mintick, "FP tick")
+plot(available ? 1 : 0, "FP available")
+plot(count, "FP count")
+plot(available ? fp.total_volume() : na, "FP total")
+plot(available ? fp.buy_volume() : na, "FP buy")
+plot(available ? fp.sell_volume() : na, "FP sell")
+plot(available ? footprint.delta(fp) : na, "FP delta")
+plot(available ? bottom.down_price() : na, "FP first")
+plot(available ? top.up_price() : na, "FP last")
+plot(available ? poc.down_price() : na, "FP poc low")
+plot(available ? poc.up_price() : na, "FP poc high")
+plot(available ? fp.vah().up_price() : na, "FP VA high")
+plot(available ? fp.val().down_price() : na, "FP VA low")
+plot(na(atClose) ? na : volume_row.down_price(atClose), "FP close low")
+plot(na(atClose) ? na : atClose.up_price(), "FP close high")
+plot(na(atClose) ? na : atClose.buy_volume(), "FP close buy")
+plot(na(atClose) ? na : atClose.sell_volume(), "FP close sell")
+plot(na(atClose) ? na : atClose.total_volume(), "FP close total")
+plot(na(atClose) ? na : atClose.delta(), "FP close delta")
+plot(na(atClose) ? na : atClose.has_buy_imbalance() ? 1 : 0, "FP close buy imbalance")
+plot(na(atClose) ? na : atClose.has_sell_imbalance() ? 1 : 0, "FP close sell imbalance")
+plot(na(atEdge) ? na : atEdge.down_price(), "FP at boundary")
+plot(na(outside) ? 0 : 1, "FP outside")

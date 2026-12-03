@@ -1,0 +1,126 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "captured": "2026-11-27",
+  "firstClosedDay": "2026-11-24",
+  "lastClosedDay": "2026-11-26",
+  "symbols": [
+    "TWSE:2330",
+    "TPEX:6488",
+    "TWSE:0050",
+    "TPEX:00791B",
+    "TWSE:00981A",
+    "TWSE:2317",
+    "TWSE:2881",
+    "TWSE:2412"
+  ],
+  "captures": {
+    "profile": {
+      "program": "pine-tv-taiwan-issuer-profiles-20261127-profile-v6.pine",
+      "source_sha256": "d523de8dc8c6058cae819e9b32405d6294bd8cb2d1598a7d5520d37cb3ef4dfa",
+      "original": "pine-logs-Taiwan listed and OTC issuer metadata.csv",
+      "file": "pine-tv-taiwan-issuer-profiles-20261127-profile.csv.gz",
+      "format": "pine-logs",
+      "rows": 3,
+      "packed_sha256": "249fbda7d32d504da3aa1125f646d837f0f7ce9c482ba70c49db3c599b79dc25",
+      "csv_sha256": "9cbe93b807210d4623a62c89af6bcf43b6e13a97c958fa1473f848e420f039a2"
+    },
+    "candles": {
+      "program": "pine-tv-taiwan-issuer-profiles-20261127-candles-v6.pine",
+      "source_sha256": "eedc65ba5345aaecc9c9bf66639facfc689f667bd32327940158758d331e793b",
+      "original": "pine-logs-Taiwan issuer reference bars.csv",
+      "file": "pine-tv-taiwan-issuer-profiles-20261127-candles.csv.gz",
+      "format": "pine-logs",
+      "rows": 3,
+      "packed_sha256": "b4d7397671cc8d09bbf8e13f9f2cd40901ca12dcc1e70dfcd26a7a521a081416",
+      "csv_sha256": "34865ac756fc4131011e1765be15b8b577074e229adfe2e58410f411b057aaf7"
+    },
+    "chart": {
+      "program": "pine-tv-taiwan-issuer-profiles-20261127-profile-v6.pine",
+      "source_sha256": "d523de8dc8c6058cae819e9b32405d6294bd8cb2d1598a7d5520d37cb3ef4dfa",
+      "original": "TWSE_DLY_2330, 1D (462).csv",
+      "file": "pine-tv-taiwan-issuer-profiles-20261127-chart.csv.gz",
+      "format": "chart-csv",
+      "rows": 300,
+      "packed_sha256": "699154aa176b076749462fa7770ed96c925e2af194eb5275dc2745d6985b1022",
+      "csv_sha256": "512e269c931fe79f6976d8972614274409d67f8ef1a96cee7f1fdeed3e5915a4"
+    }
+  },
+  "listings": {
+    "asOf": "2026-11-24",
+    "sources": {
+      "twse": {
+        "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+        "sha256": "42ebde95b4588d0ab74ef20db48bab6b9cc0dcd85c5181db33b1f9bf016a57bc",
+        "bytes": 10424585,
+        "complete": true
+      },
+      "tpex": {
+        "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4",
+        "sha256": "6dd7430877b0d4e06150e3441cd0141165f99fa81088f51a49c8bb5245736b0e",
+        "bytes": 3336165,
+        "complete": false
+      }
+    },
+    "instruments": {
+      "2317": {
+        "name": "鴻海",
+        "market": "twse",
+        "listed_on": "1991-06-18",
+        "isin": "TW0002317005"
+      },
+      "2330": {
+        "name": "台積電",
+        "market": "twse",
+        "listed_on": "1994-09-05",
+        "isin": "TW0002330008"
+      },
+      "2412": {
+        "name": "中華電",
+        "market": "twse",
+        "listed_on": "2000-10-27",
+        "isin": "TW0002412004"
+      },
+      "2881": {
+        "name": "富邦金",
+        "market": "twse",
+        "listed_on": "2001-12-19",
+        "isin": "TW0002881000"
+      },
+      "6488": {
+        "name": "環球晶",
+        "market": "tpex",
+        "listed_on": "2015-09-25",
+        "isin": "TW0006488000"
+      },
+      "0050": {
+        "name": "元大台灣50",
+        "market": "twse",
+        "listed_on": "2003-06-30",
+        "isin": "TW0000050004"
+      },
+      "00981A": {
+        "name": "主動統一台股增長",
+        "market": "twse",
+        "listed_on": "2025-05-27",
+        "isin": "TW00000981A2"
+      },
+      "00791B": {
+        "name": "復華信用債1-5",
+        "market": "tpex",
+        "listed_on": "2019-03-20",
+        "isin": "TW00000791B3"
+      }
+    }
+  },
+  "site": {
+    "file": "pine-site-taiwan-issuer-profiles-20261127.json",
+    "sha256": "de4abdbfc1692132e2075a5344d927fc8276ba830d2abe31f4e1ce17db01a82d"
+  }
+}

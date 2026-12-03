@@ -1,0 +1,3 @@
+//@version=5
+indicator("Pine Taiwan CBC diag 5 security_lower_tf -2", overlay=true)
+plot(array.sum(request.security_lower_tf("TPEX:6488", "1D", close, calc_bars_count=-2)))

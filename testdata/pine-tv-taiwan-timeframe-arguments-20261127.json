@@ -1,0 +1,214 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "dailyReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 5,
+      "kind": "mixed",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-mixed-v5.pine",
+      "source_sha256": "2415318b7f6b5284f7fdc0bf380dc02493b82b3448e089bc44d960d93c4f1adf",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-mixed-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (494).csv",
+      "csv_sha256": "a7979161be21924351fb5c52d1d7484112c5f2e2c2631f01f0de10bffb31b1d7",
+      "packed_sha256": "591d37ea328f8456428ecea101837cc9e9fd2da73a8754337cbfcbfde2fd8aad",
+      "columns": [
+        "Phase",
+        "Input seconds",
+        "Missing string",
+        "Empty string",
+        "One second",
+        "One minute",
+        "One day",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "kind": "periods",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-periods-v5.pine",
+      "source_sha256": "2dbb726c0bbbb58f5eecb6d8dfbcbd61114a3ebdcc824d44ac37859e512524d3",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-periods-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (496).csv",
+      "csv_sha256": "13104d7bd9182496900752437f294ad71ea4864784e087aa21f980a364670c41",
+      "packed_sha256": "188b8e03255e8634c1b66c204c3d3baa68995c870a840497aa71c7ef242d89ad",
+      "columns": [
+        "Omitted",
+        "Empty",
+        "Missing",
+        "45 seconds",
+        "1 tick",
+        "2 months",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "mixed",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-mixed-v6.pine",
+      "source_sha256": "63bb41dcbc29df21f5264418929fff036eaeb598389f0efa713ee6014728084c",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-mixed-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (493).csv",
+      "csv_sha256": "a7979161be21924351fb5c52d1d7484112c5f2e2c2631f01f0de10bffb31b1d7",
+      "packed_sha256": "591d37ea328f8456428ecea101837cc9e9fd2da73a8754337cbfcbfde2fd8aad",
+      "columns": [
+        "Phase",
+        "Input seconds",
+        "Missing string",
+        "Empty string",
+        "One second",
+        "One minute",
+        "One day",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "periods",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-periods-v6.pine",
+      "source_sha256": "882a8077e1d6a6f296ec32a72b7fba2a240c9648193aae9c31e60644b4233de1",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-periods-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (495).csv",
+      "csv_sha256": "13104d7bd9182496900752437f294ad71ea4864784e087aa21f980a364670c41",
+      "packed_sha256": "188b8e03255e8634c1b66c204c3d3baa68995c870a840497aa71c7ef242d89ad",
+      "columns": [
+        "Omitted",
+        "Empty",
+        "Missing",
+        "45 seconds",
+        "1 tick",
+        "2 months",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "kind": "wide",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-wide-v5.pine",
+      "source_sha256": "8a28b75b9f6bc172cc175ae946ca195e374e6511f164f7e61608f54f961f3fab",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-wide-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (498).csv",
+      "csv_sha256": "c0820654002edc8d6e2b36e10084e859b5ad4d2e1a992de2edc8bde66152fa6a",
+      "packed_sha256": "f8dd82ccd4cb7e6c3c509d4b717c791d3fdbd5b6fb8d543d1fb53929b89129bc",
+      "columns": [
+        "Slot",
+        "Seconds",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "kind": "wide",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-wide-v6.pine",
+      "source_sha256": "a47b986606594dc40c21042dddf5e25ebc265f9ef8472c9471a5694cbb62fb70",
+      "file": "pine-tv-taiwan-timeframe-arguments-20261127-wide-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (497).csv",
+      "csv_sha256": "c0820654002edc8d6e2b36e10084e859b5ad4d2e1a992de2edc8bde66152fa6a",
+      "packed_sha256": "f8dd82ccd4cb7e6c3c509d4b717c791d3fdbd5b6fb8d543d1fb53929b89129bc",
+      "columns": [
+        "Slot",
+        "Seconds",
+        "Shares"
+      ],
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 5,
+      "kind": "invalid",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-invalid-v5.pine",
+      "source_sha256": "048e351a85477bd5dcc9d9207e50ee4808ee4a366817472a673c35081fe93dd5",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 2: Invalid value of the 'period' argument ('1H') in the 'timeframe.in_seconds()' function. at #main():4"
+    },
+    {
+      "version": 5,
+      "kind": "missing",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-missing-v5.pine",
+      "source_sha256": "821fba154b57c388751455b84110bee4cc158ee03896f83a32419e361454ff10",
+      "title": "User-defined error: RE10142",
+      "body": "Error on bar 2: period=[0D], length=2 at #main():6"
+    },
+    {
+      "version": 6,
+      "kind": "invalid",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-invalid-v6.pine",
+      "source_sha256": "b535ee75338f2b35a3d72b5e784446583e10249ba33f12241f6d80ea23fe9dc5",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 2: Invalid value of the 'period' argument ('1H') in the 'timeframe.in_seconds()' function. at #main():4"
+    },
+    {
+      "version": 6,
+      "kind": "missing",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-missing-v6.pine",
+      "source_sha256": "73aca5a3f69fefed75b016e5cd02c97602218bfccdb300bd2434cb2f76469bbc",
+      "title": "User-defined error: RE10142",
+      "body": "Error on bar 2: period=[0D], length=2 at #main():6"
+    },
+    {
+      "version": 6,
+      "kind": "syntax",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-syntax-v6.pine",
+      "source_sha256": "6d94c397906a32853da977056ab2891e05e5580c86f81008d16520f02ac1f3c3",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 5: Invalid value of the 'period' argument ('d') in the 'timeframe.in_seconds()' function. at #main():5"
+    },
+    {
+      "version": 6,
+      "kind": "zero",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-zero-v6.pine",
+      "source_sha256": "95d0dc814386fcd2db4b9d9fa593e0cdf9add5eebff8afc15e1dd28f5a525917",
+      "title": "Runtime error: RE10059",
+      "body": "Error on bar 0: Invalid value of the 'period' argument ('0D') in the 'timeframe.in_seconds()' function. at #main():7"
+    }
+  ],
+  "compileDiagnostics": [
+    {
+      "version": 5,
+      "kind": "omitted",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-omitted-v5.pine",
+      "source_sha256": "8df386daa0065c256a941618106cb4341cb8313f0ab1322ccc6a443bf8d04ffc",
+      "line": 3,
+      "column": 13,
+      "message": "No value assigned to the `seconds` parameter in timeframe.from_seconds()"
+    },
+    {
+      "version": 6,
+      "kind": "omitted",
+      "program": "pine-tv-taiwan-timeframe-arguments-20261127-omitted-v6.pine",
+      "source_sha256": "2ea0f1f7d4529a0962a88c13da9cf202e3a7400393044fd55a9e7785c7332179",
+      "line": 3,
+      "column": 13,
+      "message": "No value assigned to the \"seconds\" parameter in timeframe.from_seconds() (CE10165)"
+    }
+  ]
+}

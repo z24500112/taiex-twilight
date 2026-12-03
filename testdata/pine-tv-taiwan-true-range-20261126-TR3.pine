@@ -1,0 +1,13 @@
+//@version=3
+study("TW True Range 3", overlay=false)
+r = tr
+t = tr(true)
+f = tr(false)
+plot(r, "TR3_value")
+plot(r[1], "TR3_prior")
+plot(t, "TR3_allow")
+plot(f, "TR3_strict")
+plot(t[1], "TR3_allow_prior")
+plot(f[1], "TR3_strict_prior")
+plot(close[1], "TR3_previous_close")
+plot(volume, "TR3_volume")

@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW ETF First Month 6", overlay=true, precision=12, calc_bars_count=64)
+gross = request.dividends("TWSE_DLY:0050", dividends.gross, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+net = request.dividends("TWSE_DLY:0050", dividends.net, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+plot(gross, "FM6_gross")
+plot(net, "FM6_net")
+plot(bar_index, "FM6_index")
+plot(barstate.isfirst ? 1 : 0, "FM6_first")
+plot(time[1], "FM6_previous")
+plot(time_close, "FM6_close")
+plot(volume, "FM6_volume")

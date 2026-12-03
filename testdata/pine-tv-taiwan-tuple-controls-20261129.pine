@@ -1,0 +1,50 @@
+//@version=6
+indicator("TW v6 requested tuple controls", overlay=false, precision=6, calc_bars_count=48)
+sample() =>
+    var int count = 0
+    count += 1
+    float move = close - open
+    if timeframe.isticks
+        move := close - close[1]
+    [count, move]
+pair(string id, string period) =>
+    [n, d] = sample()
+    request.security(id, period, [n, d], calc_bars_count=12)
+reordered(string id) =>
+    [n, d] = sample()
+    request.security(id, "1D", [d, n], calc_bars_count=12)
+parameterized(float price) =>
+    [price[1], close]
+fromParam(string id) =>
+    [a, b] = parameterized(hl2)
+    request.security(id, "1D", [a, b], calc_bars_count=12)
+alsoLocal(string id) =>
+    [n, d] = sample()
+    [remote, delta] = request.security(id, "1D", [n, d], calc_bars_count=12)
+    [remote, delta, d]
+[host, hostMove] = pair(syminfo.tickerid, timeframe.period)
+[peer, peerMove] = pair("TWSE:2317", "1D")
+[revMove, revCount] = reordered("TWSE:2317")
+[priorMid, peerClose] = fromParam("TWSE:2317")
+[copyCount, copyMove, localMove] = alsoLocal("TWSE:2317")
+intermittent = if bar_index % 2 == 0
+    [n, d] = pair("TWSE:2317", "1D")
+    n
+else
+    na
+plot(bar_index, "QC index")
+plot(time, "QC time")
+plot(time_close, "QC end")
+plot(volume, "QC volume")
+plot(host, "QC host")
+plot(hostMove, "QC host move")
+plot(peer, "QC peer")
+plot(peerMove, "QC peer move")
+plot(revCount, "QC reversed count")
+plot(revMove, "QC reversed move")
+plot(priorMid, "QC prior midpoint")
+plot(peerClose, "QC peer close")
+plot(copyCount, "QC shared count")
+plot(copyMove, "QC shared move")
+plot(localMove, "QC local move")
+plot(intermittent, "QC alternating")

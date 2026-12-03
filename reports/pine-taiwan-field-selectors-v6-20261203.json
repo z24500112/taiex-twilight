@@ -1,0 +1,281 @@
+{
+  "fixture": "pine-tv-taiwan-field-selectors-20261127.json",
+  "fixture_sha256": "0de8664535753c8db6fe4c8c7b77789270fac9e4ef39820ee7afebb8b4cf91a1",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cases": [
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-field-selectors-20261127-v6.pine",
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "bars": 300,
+      "native": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "session.regular/regular",
+          "session.extended/extended",
+          "adjustment.none/none",
+          "adjustment.splits/splits",
+          "adjustment.dividends/dividends",
+          "dividends.gross/dividends_gross",
+          "dividends.net/dividends_net",
+          "earnings.actual/earnings_actual",
+          "earnings.estimate/earnings_estimate",
+          "splits.numerator/splits_numerator",
+          "splits.denominator/splits_denominator",
+          "earnings.standardized/earnings_standardized"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "session.regular/regular": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "session.extended/extended": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.none/none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.splits/splits": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.dividends/dividends": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "dividends.gross/dividends_gross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "dividends.net/dividends_net": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.actual/earnings_actual": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.estimate/earnings_estimate": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "splits.numerator/splits_numerator": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "splits.denominator/splits_denominator": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.standardized/earnings_standardized": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      },
+      "site": {
+        "status": "model",
+        "actualTitles": [
+          "Shares",
+          "session.regular/regular",
+          "session.extended/extended",
+          "adjustment.none/none",
+          "adjustment.splits/splits",
+          "adjustment.dividends/dividends",
+          "dividends.gross/dividends_gross",
+          "dividends.net/dividends_net",
+          "earnings.actual/earnings_actual",
+          "earnings.estimate/earnings_estimate",
+          "splits.numerator/splits_numerator",
+          "splits.denominator/splits_denominator",
+          "earnings.standardized/earnings_standardized"
+        ],
+        "checks": {
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "session.regular/regular": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "session.extended/extended": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.none/none": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.splits/splits": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "adjustment.dividends/dividends": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "dividends.gross/dividends_gross": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "dividends.net/dividends_net": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.actual/earnings_actual": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.estimate/earnings_estimate": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "splits.numerator/splits_numerator": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "splits.denominator/splits_denominator": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "earnings.standardized/earnings_standardized": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3900,
+          "missing": 0,
+          "differences": 0
+        },
+        "titlesMatch": true
+      }
+    }
+  ],
+  "version": 6,
+  "verificationStart": "2021-01-01",
+  "runtime_sha256": "3e7df9e12ebc2592c6de92bab4ea413375623a242989e5f17d24ac7347daf0db",
+  "passed": true
+}

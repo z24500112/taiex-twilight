@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-06",
+  "site": "http://localhost:8080",
+  "delivered": [
+    "日線與六種分鐘 K 的共同選取、固定、鍵盤、成交量與技術副圖數值",
+    "共用巢狀 AND／OR／NOT 編輯器與百分比輸入",
+    "快速選股範本、策略互通、保存結果與獨立 screening worker",
+    "008_screening migration 與 OpenAPI 合約"
+  ],
+  "backup": "backups/20261106-081014",
+  "checks": {
+    "frontend_tests": "38 passed",
+    "frontend_build": "TypeScript + Vite passed",
+    "go_tests": "all packages passed; isolated PostgreSQL integration passed",
+    "api_contract": "local JSON references and /api/v1 prefix passed",
+    "integration_cases": [
+      "CSRF",
+      "template ownership",
+      "run/result/job ownership",
+      "paused job no writes",
+      "resumed checkpoint preserves prior result",
+      "OR true with unknown branch retains missing reason",
+      "missing-date stock remains unknown",
+      "completed run immutable after source revision",
+      "finite and recursive indicator parity with strategy preview"
+    ],
+    "browser": [
+      "1440/1024/768/390 widths without editor horizontal overflow",
+      "AND to OR to AND retains all 3 conditions",
+      "NOT wraps original tree without truncation",
+      "1 percent saved as 0.01, reload displays 1 percent",
+      "strategy draft copied from screener and imported back",
+      "daily price/volume/foreign/broker/trust/KD shared date",
+      "daily keyboard and Escape, click pin",
+      "six real minute intervals preserve 11:22 selection in containing bucket",
+      "minute volume and technical panels shared readout and vertical coordinate",
+      "mobile template list no longer overlays form",
+      "job detail reopens saved screening result"
+    ]
+  },
+  "live_screening": {
+    "run_ids": [
+      1,
+      2
+    ],
+    "date": "2026-11-05",
+    "condition": "close > SMA20",
+    "universe": 1985,
+    "matched": 156,
+    "unmatched": 1682,
+    "unknown": 147,
+    "classification_changes_after_optimization": 0,
+    "run_1_seconds": 265.46,
+    "run_2_seconds": 14.29,
+    "templates": [
+      "收盤站上20日均線",
+      "均線與籌碼多條件"
+    ],
+    "draft_created": "均線與籌碼多條件（選股轉策略）; unpublished"
+  },
+  "continuity": {
+    "excel_rule": "id 1 Excel 公式 v1; original 6 parameters unchanged",
+    "history_job": 74,
+    "history_state": "running",
+    "progress_before": 61087,
+    "progress_at_083857": 61572,
+    "total": 101773,
+    "services": [
+      "api healthy",
+      "postgres healthy",
+      "redis healthy",
+      "worker running",
+      "realtime running",
+      "backtest running",
+      "screening running"
+    ]
+  },
+  "evidence": [
+    "2026-11-06-chart-sync.png",
+    "2026-11-06-quick-screening.png"
+  ],
+  "limits": [
+    "財報／營收缺少可驗證公告證據時仍為未知，不使用目前資料回填歷史。",
+    "industry、large_holder、disposition、ex_dividend 保留待介接標示。",
+    "桌面及窄視窗已實測，未以實體觸控裝置驗收。",
+    "開盤即時採樣服務運作狀態已確認；本次圖表驗收使用 2026-11-05 官方分鐘資料。",
+    "Postman 雲端 workspace 未初始化；驗證使用本機 OpenAPI 與 Go HTTP 整合測試。"
+  ]
+}

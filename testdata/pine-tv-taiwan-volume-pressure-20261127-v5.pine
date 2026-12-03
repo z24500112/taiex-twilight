@@ -1,0 +1,5 @@
+//@version=5
+indicator("Taiwan daily volume pressure v5", precision=10)
+plot(ta.iii, "IntradayIntensity")
+plot(ta.wvad, "WilliamsVariableAD")
+plot(volume, "Shares")

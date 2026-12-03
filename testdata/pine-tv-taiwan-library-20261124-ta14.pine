@@ -1,0 +1,21 @@
+//@version=6
+import TradingView/ta/14 as TVta
+indicator("Pine Taiwan Library 14", precision=12, calc_bars_count=54)
+lower = input.timeframe("1", "Lower timeframe")
+n(x) => str.tostring(x, "#.################")
+quoteLine(t,e,o,h,l,c,v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+emaA = TVta.ema2(close, bar_index % 2 == 0 ? 3 : 5)
+emaB = TVta.ema2(open, 4)
+[hi,lo,mid] = TVta.donchian(4)
+[rv,avg,ratio] = TVta.relativeVolume(3, "D", true, false)
+[step,stepAvg,stepRatio] = TVta.relativeVolume(3, "D", false, false)
+[up,down,delta] = TVta.requestUpAndDownVolume(lower)
+[cO,cH,cL,cC] = TVta.requestVolumeDelta(lower, "1D")
+[wO,wH,wL,wC] = TVta.requestVolumeDelta(lower, "1W")
+plot(emaA, "EMA dynamic", display=display.none)
+plot(mid, "Donchian midpoint", display=display.none)
+plot(cC, "Daily CVD", display=display.none)
+if barstate.isconfirmed
+    log.info("TWLIB~" + n(bar_index) + "~" + quoteLine(time,time_close,open,high,low,close,volume) + "~" + n(emaA) + "," + n(emaB) + "," + n(hi) + "," + n(lo) + "," + n(mid) + "," + n(rv) + "," + n(avg) + "," + n(ratio) + "," + n(step) + "," + n(stepAvg) + "," + n(stepRatio) + "," + n(up) + "," + n(down) + "," + n(delta) + "," + n(cO) + "," + n(cH) + "," + n(cL) + "," + n(cC) + "," + n(wO) + "," + n(wH) + "," + n(wL) + "," + n(wC))
+if barstate.islast
+    log.info("TWLIBMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.timezone + "~" + syminfo.session + "~" + lower + "~" + (chart.is_standard ? "true" : "false") + "~" + n(time))

@@ -1,0 +1,27 @@
+大戶持股比例（週）週增減標示驗收
+日期：2026-11-18
+
+已部署至 http://127.0.0.1:8080 。API 容器 healthy。
+400 張以上與 1,000 張以上兩條線，在相鄰有效統計週之間顯示百分點差。
+兩位小數；增加 +、減少 −、持平 0.00；紅增、綠減、灰色持平。
+標籤依選取週、最新週排序並避讓；缺漏、跨缺週、重複日延用資料不新增錯誤標籤。
+提示框保留前後統計日期與兩條線的週增減。
+
+驗證：
+- npm test：95 / 95 通過。
+- npm run build：通過 TypeScript 與 Vite 正式建置。
+- 台積電 2330 實際資料：6M 顯示 18 個標籤（增加 6、減少 10、持平 2）。
+- 1M 桌面顯示 8 個標籤；390 × 844 手機顯示 4 個標籤，保留完整提示讀值。
+- DOM 幾何核對：標籤互相重疊 0、超出圖框 0；手機頁面寬度 390，無整頁水平溢出。
+- 點選固定日期、左右鍵選日、副圖關閉後再開啟、重新整理：正常。
+- 手機測試完成後已還原桌面視窗及 6M 範圍。
+
+證據：
+20261118-holder-week-changes-tests.txt
+20261118-holder-week-changes-ui.json
+20261118-holder-week-changes-desktop.jpg
+20261118-holder-week-changes-mobile.jpg
+20261118-holder-week-changes-overview.jpg
+
+修改前備份：backups/holder-week-changes-20261118/source-before.tgz
+部署 image manifest：sha256:1c4ed14c705a9fd86af871755eee9be97dd452cb2343b010fe04412a384a9f13

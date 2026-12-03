@@ -1,0 +1,13 @@
+//@version=4
+study("Taiwan triple EMA 4", precision=10)
+bounded = time >= 1756688400000 ? close : na
+trix(src, n) => change(ema(ema(ema(log(src), n), n), n)) * 10000
+fast = trix(bounded, 5)
+slow = trix(bounded, 15)
+signal = ema(slow, 9)
+plot(volume, "Shares")
+plot(fast, "Fast TRIX")
+plot(slow, "Slow TRIX")
+plot(signal, "TRIX signal")
+plot(slow - signal, "Histogram")
+plot(cross(slow, signal) ? 1 : 0, "Cross")

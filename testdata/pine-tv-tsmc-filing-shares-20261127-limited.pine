@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW filing 300 bars", precision=4, calc_bars_count=300)
+plot(request.financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_on), title="diluted event")
+plot(request.financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_off), title="diluted carry")
+plot(time[1], title="prior time")
+plot(time_close[1], title="prior time_close")
+plot(open[1], title="prior open")
+plot(high[1], title="prior high")
+plot(low[1], title="prior low")
+plot(close[1], title="prior close")
+plot(volume[1], title="prior volume")
+plot(barstate.isfirst ? 1 : 0, title="first calculation")
+plot(bar_index, title="history index")

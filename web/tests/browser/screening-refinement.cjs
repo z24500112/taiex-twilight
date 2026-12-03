@@ -1,0 +1,159 @@
+const {chromium} = require('playwright')
+const assert = require('node:assert/strict')
+
+async function checkScreeningDetail(page, result, date) {
+  const rows = result.locator('tbody tr')
+  const first = rows.first().getByRole('button',{name:'逐條判斷'})
+  const dialog = page.getByRole('dialog',{name:/逐條判斷/})
+  const name = await rows.first().locator('.screening-stock button').innerText()
+  const symbol = name.split(' ')[0]
+  const url = '**/screening-runs/*/results/'+symbol+'?date='+date
+  let release
+  const held = new Promise(resolve=>{release=resolve})
+  await page.route(url,async route=>{
+    await held
+    await route.fulfill({status:503,json:{error:'測試暫時無法讀取'}})
+  },{times:1})
+  try {
+    await first.click()
+    await dialog.getByRole('status').waitFor()
+    assert.equal(await dialog.locator('time').innerText(),date)
+    assert.ok((await dialog.getByRole('heading').innerText()).includes(name))
+  } finally { release() }
+  await dialog.getByRole('alert').waitFor()
+  await dialog.getByRole('button',{name:'重新載入'}).click()
+  await dialog.locator('.condition-group').first().waitFor()
+  assert.match(await dialog.innerText(),/實際/)
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({state:'detached'})
+  assert.ok(await first.evaluate(el=>el===document.activeElement))
+
+  for(const width of [1440,1024,768,390,320]){
+    await page.setViewportSize({width,height:720})
+    const table=result.locator('.table-scroll')
+    assert.ok(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'result table overflows at '+width)
+    const row=rows.nth(1), trigger=row.getByRole('button',{name:'逐條判斷'})
+    assert.ok(await trigger.evaluate(el=>{
+      const button=el.getBoundingClientRect(),table=el.closest('.table-scroll').getBoundingClientRect()
+      return button.left>=table.left-1 && button.right<=table.right+1
+    }),'action outside the table at '+width)
+    await trigger.click()
+    await dialog.locator('.condition-group').first().waitFor()
+    assert.ok((await dialog.getByRole('heading').innerText()).includes(await row.locator('.screening-stock button').innerText()))
+    assert.ok(await dialog.evaluate(el=>{
+      const r=el.getBoundingClientRect(),body=el.querySelector('.screening-detail-body')
+      return r.x>=0 && r.right<=innerWidth && r.y>=0 && r.bottom<=innerHeight && body.scrollWidth<=body.clientWidth+1
+    }),'dialog outside viewport at '+width)
+    if(width===390) await page.mouse.click(2,2)
+    else await dialog.getByRole('button',{name:'關閉明細'}).click()
+    await dialog.waitFor({state:'detached'})
+    assert.ok(await trigger.evaluate(el=>el===document.activeElement))
+  }
+  await page.setViewportSize({width:1280,height:720})
+}
+
+// Runs against the isolated TestChartNavigationPreview fixture.
+async function main() {
+  const browser = await chromium.launch({headless:true, executablePath:process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
+  const page = await browser.newPage()
+  const base = 'http://127.0.0.1:8081'
+  try {
+    await page.goto(base + '/__qa/enter')
+    await page.goto(base + '/')
+    await page.getByRole('button',{name:'快速選股',exact:true}).click()
+    const editor = page.locator('.screener-editor')
+    const result = page.locator('.screening-result')
+    const button = (name) => page.getByRole('button',{name,exact:true})
+    const submit = async (label) => {
+      const pending = page.waitForResponse(r => r.url().endsWith('/screening-runs') && r.request().method()==='POST')
+      await button(label).click()
+      const response = await pending
+      assert.equal(response.status(),202)
+      return {run:await response.json(),body:response.request().postDataJSON()}
+    }
+    await editor.getByLabel('包含 ETF').check()
+    await editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    const threshold = editor.getByLabel('比較值',{exact:true})
+    await threshold.fill('10')
+    const first = await submit('開始選股')
+    const refine = button('從符合的 2 檔再篩選')
+    await refine.waitFor()
+    await threshold.fill('99')
+    await refine.click()
+    const date = editor.getByLabel('分析日期（沿用上一輪）')
+    assert.equal(await date.inputValue(),first.run.date)
+    assert.ok(await date.isDisabled())
+    assert.equal(await threshold.inputValue(),'10')
+    await button('取消二次篩選').click()
+    assert.equal(await threshold.inputValue(),'99')
+    await refine.click()
+    await editor.getByLabel('指定代號（逗號或空格分隔）').fill('0050')
+    await threshold.fill('1')
+    const child = await submit('執行二次篩選')
+    assert.equal(child.body.parent_run_id,first.run.id)
+    assert.equal(child.run.total,1)
+    await result.getByRole('button',{name:'從符合的 1 檔再篩選'}).waitFor()
+    await page.reload()
+    await result.getByRole('button',{name:'全部 · 1'}).click()
+    await result.getByLabel('結果排序',{exact:true}).selectOption('symbol')
+    await result.getByLabel('結果排序方向').selectOption('asc')
+    for(const [label,format] of [['Excel','xlsx'],['CSV','csv'],['JSON','json']]){
+      const response = page.waitForResponse(r => r.url().includes('/export?'))
+      const download = page.waitForEvent('download')
+      await button(label).click()
+      const url = new URL((await response).url())
+      assert.equal(url.searchParams.get('status'),'')
+      assert.equal(url.searchParams.get('sort'),'symbol')
+      assert.equal(url.searchParams.get('direction'),'asc')
+      const file = await download
+      assert.equal(file.suggestedFilename(),`screening-${first.run.date}-${child.run.id}-all.${format}`)
+      assert.equal(await file.failure(),null)
+    }
+    await button('返回上一輪 #'+first.run.id).click()
+    await result.getByRole('heading',{name:'選股結果 #'+first.run.id,exact:true}).waitFor()
+    await refine.click()
+    assert.equal(await threshold.inputValue(),'10')
+    await button('取消二次篩選').click()
+    assert.equal(await editor.getByLabel('日期模式').inputValue(),'latest')
+    await editor.getByLabel('指定代號（逗號或空格分隔）').fill('')
+    await editor.getByLabel('包含 ETF').check()
+    await editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await threshold.fill('10')
+    await editor.getByLabel('日期模式').selectOption('range')
+    const last=first.run.date
+    const start=new Date(Date.parse(last+'T00:00:00Z')-20*86400000).toISOString().slice(0,10)
+    await editor.getByLabel('選股起日').fill(start)
+    await editor.getByLabel('選股迄日').fill(last)
+    const range=await submit('開始選股')
+    assert.equal(range.body.start,start)
+    assert.equal(range.body.end,last)
+    const select=result.getByLabel('查看交易日')
+    await select.waitFor()
+    assert.equal(await select.inputValue(),last)
+    assert.equal(await select.locator('option').count(),15)
+    const firstDay=await select.locator('option').first().getAttribute('value')
+    await select.selectOption(firstDay)
+    await page.reload()
+    assert.equal(await select.inputValue(),firstDay)
+    await checkScreeningDetail(page,result,firstDay)
+    await result.getByLabel('匯出範圍').selectOption('range')
+    const whole=page.waitForResponse(r=>r.url().includes('/export?')&&r.url().includes('scope=range'))
+    await button('JSON').click()
+    const response=await whole
+    assert.equal(response.status(),200)
+    assert.ok(response.headers()['content-disposition'].includes(start+'_'+last))
+    const rows=(await response.json()).items
+    assert.equal(rows.length,30)
+    assert.deepEqual([...new Set(rows.map(row=>row.date))],await select.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value)))
+    await refine.click()
+    assert.equal(await date.inputValue(),firstDay)
+    const daily=await submit('執行二次篩選')
+    assert.equal(daily.run.date,firstDay)
+    assert.equal(daily.run.total,2)
+    console.log('PASS: daily refinement, 15-day selector, date restoration and downloads')
+  } finally {
+    await page.request.post(base+'/__qa/finish').catch(()=>{})
+    await browser.close()
+  }
+}
+main().catch(error => {console.error(error);process.exitCode=1})

@@ -1,0 +1,21 @@
+?   	twstock/cmd/mail-config	[no test files]
+?   	twstock/cmd/market-probe	[no test files]
+?   	twstock/cmd/twstock	[no test files]
+ok  	twstock/internal/analysis	0.513s
+ok  	twstock/internal/httpapi	33.331s
+ok  	twstock/internal/importer	0.847s
+ok  	twstock/internal/jobs	42.528s
+ok  	twstock/internal/mailer	1.915s
+ok  	twstock/internal/marketdata	8.858s
+ok  	twstock/internal/provider	1.321s
+ok  	twstock/internal/quality	0.692s
+ok  	twstock/internal/realtime	0.680s
+ok  	twstock/internal/research	0.897s
+ok  	twstock/internal/security	0.623s
+ok  	twstock/internal/store	2.401s
+?   	twstock/scripts/broker-audit	[no test files]
+?   	twstock/scripts/chip-bulk-probe	[no test files]
+?   	twstock/scripts/chip-history-backfill	[no test files]
+?   	twstock/scripts/chip-history-verify	[no test files]
+?   	twstock/tmp	[no test files]
+?   	twstock/tmp/manual	[no test files]

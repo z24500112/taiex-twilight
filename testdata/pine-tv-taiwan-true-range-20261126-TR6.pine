@@ -1,0 +1,14 @@
+//@version=6
+indicator("TW True Range 6", overlay=false)
+r = ta.tr
+t = ta.tr(true)
+f = ta.tr(false)
+plot(r, "TR6_value")
+plot(r[1], "TR6_prior")
+plot(t, "TR6_allow")
+plot(f, "TR6_strict")
+plot(t[1], "TR6_allow_prior")
+plot(f[1], "TR6_strict_prior")
+plot(close[1], "TR6_previous_close")
+plot(volume, "TR6_volume")
+plot(time_close, "TR6_end")

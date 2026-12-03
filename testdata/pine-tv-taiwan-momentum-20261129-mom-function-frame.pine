@@ -1,0 +1,11 @@
+//@version=6
+indicator("TW v6 momentum mom-function-frame", precision=10, calc_bars_count=12)
+num(float v) => na(v) ? "~" : str.tostring(v, "#.##########")
+float price = close - open
+int n = bar_index == 8 ? -1 : 2
+measure(float v, int length) =>
+    ta.mom(v, length)
+float output = measure(price, n)
+string quote = str.tostring(bar_index) + ":" + num(time) + ":" + num(time_close) + ":" + num(open) + ":" + num(high) + ":" + num(low) + ":" + num(close) + ":" + num(volume)
+log.info("MVC;mom-function-frame;" + quote + ";" + num(output))
+plot(output, "Value")

@@ -1,0 +1,650 @@
+[
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital1",
+    "Value": 0.005028752345296386,
+    "ChartValue": 0.005028752345296386,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital10",
+    "Value": -0.0025410680640775797,
+    "ChartValue": -0.0025410680640775797,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital20",
+    "Value": 0.0023168561760707343,
+    "ChartValue": 0.0023168561760707343,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital5",
+    "Value": 0.0021460280709226618,
+    "ChartValue": 0.0021460280709226618,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots1",
+    "Value": 471,
+    "ChartValue": 471,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots10",
+    "Value": -238,
+    "ChartValue": -238,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots20",
+    "Value": 217,
+    "ChartValue": 217,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots5",
+    "Value": 201,
+    "ChartValue": 201,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital1",
+    "Value": 0.003128289675524079,
+    "ChartValue": 0.003128289675524079,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital10",
+    "Value": 0.002113997801207398,
+    "ChartValue": 0.002113997801207398,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital20",
+    "Value": 0.012086088439226135,
+    "ChartValue": 0.012086088439226135,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital5",
+    "Value": 0.0008007567428815902,
+    "ChartValue": 0.0008007567428815902,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots1",
+    "Value": 293,
+    "ChartValue": 293,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots10",
+    "Value": 198,
+    "ChartValue": 198,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots20",
+    "Value": 1132,
+    "ChartValue": 1132,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots5",
+    "Value": 75,
+    "ChartValue": 75,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital1",
+    "Value": 0,
+    "ChartValue": 0,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital10",
+    "Value": 0.011285331696344544,
+    "ChartValue": 0.011285331696344544,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital20",
+    "Value": 0.012022027899795607,
+    "ChartValue": 0.012022027899795607,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital5",
+    "Value": 0.00574409503560394,
+    "ChartValue": 0.00574409503560394,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots1",
+    "Value": 0,
+    "ChartValue": 0,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots10",
+    "Value": 1057,
+    "ChartValue": 1057,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots20",
+    "Value": 1126,
+    "ChartValue": 1126,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "3324",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots5",
+    "Value": 538,
+    "ChartValue": 538,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital1",
+    "Value": 0.0002953837223597107,
+    "ChartValue": 0.0002953837223597107,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital10",
+    "Value": -0.0017602710389394351,
+    "ChartValue": -0.0017602710389394351,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital20",
+    "Value": -0.005185372553784326,
+    "ChartValue": -0.005185372553784326,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital5",
+    "Value": -0.0005670133490309642,
+    "ChartValue": -0.0005670133490309642,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots1",
+    "Value": 7660,
+    "ChartValue": 7660,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots10",
+    "Value": -45648,
+    "ChartValue": -45648,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots20",
+    "Value": -134469,
+    "ChartValue": -134469,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots5",
+    "Value": -14704,
+    "ChartValue": -14704,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital1",
+    "Value": 0.0002328749738029103,
+    "ChartValue": 0.0002328749738029103,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital10",
+    "Value": -0.0038929338020078164,
+    "ChartValue": -0.0038929338020078164,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital20",
+    "Value": -0.008959651562880807,
+    "ChartValue": -0.008959651562880807,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital5",
+    "Value": -0.001696643996916782,
+    "ChartValue": -0.001696643996916782,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots1",
+    "Value": 6039,
+    "ChartValue": 6039,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots10",
+    "Value": -100953,
+    "ChartValue": -100953,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots20",
+    "Value": -232345,
+    "ChartValue": -232345,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots5",
+    "Value": -43998,
+    "ChartValue": -43998,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital1",
+    "Value": 9.196999710547128E-05,
+    "ChartValue": 9.196999710547128E-05,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital10",
+    "Value": 0.0012068314588733035,
+    "ChartValue": 0.0012068314588733035,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital20",
+    "Value": 0.0019270124508824363,
+    "ChartValue": 0.0019270124508824363,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital5",
+    "Value": 0.0007425468613261866,
+    "ChartValue": 0.0007425468613261866,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots1",
+    "Value": 2385,
+    "ChartValue": 2385,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots10",
+    "Value": 31296,
+    "ChartValue": 31296,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots20",
+    "Value": 49972,
+    "ChartValue": 49972,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "2330",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots5",
+    "Value": 19256,
+    "ChartValue": 19256,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital1",
+    "Value": 0.002222985852365809,
+    "ChartValue": 0.002222985852365809,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital10",
+    "Value": -0.0014752115825341012,
+    "ChartValue": -0.0014752115825341012,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital20",
+    "Value": -0.020559099276419045,
+    "ChartValue": -0.020559099276419045,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_capital5",
+    "Value": 0.0009480150784895709,
+    "ChartValue": 0.0009480150784895709,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots1",
+    "Value": 1421,
+    "ChartValue": 1421,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots10",
+    "Value": -943,
+    "ChartValue": -943,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots20",
+    "Value": -13142,
+    "ChartValue": -13142,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "broker_interval_whole_lots5",
+    "Value": 606,
+    "ChartValue": 606,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital1",
+    "Value": 0.0014752115825341012,
+    "ChartValue": 0.0014752115825341012,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital10",
+    "Value": 0.02007414106795078,
+    "ChartValue": 0.02007414106795078,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital20",
+    "Value": 0.013689900910663754,
+    "ChartValue": 0.013689900910663754,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_capital5",
+    "Value": 0.007940799568338385,
+    "ChartValue": 0.007940799568338385,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots1",
+    "Value": 943,
+    "ChartValue": 943,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots10",
+    "Value": 12832,
+    "ChartValue": 12832,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots20",
+    "Value": 8751,
+    "ChartValue": 8751,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "foreign_whole_lots5",
+    "Value": 5076,
+    "ChartValue": 5076,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital1",
+    "Value": -6.257525270558224E-06,
+    "ChartValue": -6.257525270558224E-06,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital10",
+    "Value": 1.7208194494035113E-05,
+    "ChartValue": 1.7208194494035113E-05,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital20",
+    "Value": 0.0010856806344418518,
+    "ChartValue": 0.0010856806344418518,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_capital5",
+    "Value": 1.564381317639556E-06,
+    "ChartValue": 1.564381317639556E-06,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots1",
+    "Value": -4,
+    "ChartValue": -4,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots10",
+    "Value": 11,
+    "ChartValue": 11,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots20",
+    "Value": 694,
+    "ChartValue": 694,
+    "Equal": true,
+    "Status": "complete"
+  },
+  {
+    "Symbol": "6182",
+    "Date": "2026-11-11",
+    "Field": "trust_whole_lots5",
+    "Value": 1,
+    "ChartValue": 1,
+    "Equal": true,
+    "Status": "complete"
+  }
+]

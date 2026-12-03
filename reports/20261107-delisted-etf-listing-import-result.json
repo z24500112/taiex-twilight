@@ -1,0 +1,26 @@
+[
+    {
+        "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/ff8080817d22b9cb0180bcca88630b2d.pdf",
+        "date": "2022-05-17",
+        "symbol": "00906",
+        "evidence": {
+            "audit": "20261107",
+            "title": "大華銀投信募集發行之大華元宇宙科技50 ETF，將於5月17日掛牌上市",
+            "issuer": "臺灣證券交易所",
+            "listing_date": "2022-05-17",
+            "publication_date": "2022-05-13"
+        }
+    },
+    {
+        "url": "https://investoredu.twse.com.tw/FileSystem/FileUpload/7c6a1769-0b01-41bd-8014-db0fd561177e.pdf",
+        "date": "2023-04-18",
+        "symbol": "00925",
+        "evidence": {
+            "audit": "20261107",
+            "title": "新光投信募集發行之新光標普電動車ETF，將於4月18日掛牌上市",
+            "issuer": "臺灣證券交易所",
+            "listing_date": "2023-04-18",
+            "publication_date": "2023-04-14"
+        }
+    }
+]

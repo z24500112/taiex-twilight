@@ -1,0 +1,13 @@
+//@version=4
+study("TW session history 4", precision=0)
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(session.ismarket ? 1 : 0, "ismarket")
+plot(session.ismarket[1] ? 1 : 0, "ismarket prev")
+plot(na(session.ismarket[1]) ? 1 : 0, "ismarket prev na")
+plot(session.ispremarket ? 1 : 0, "ispremarket")
+plot(session.ispremarket[1] ? 1 : 0, "ispremarket prev")
+plot(na(session.ispremarket[1]) ? 1 : 0, "ispremarket prev na")
+plot(session.ispostmarket ? 1 : 0, "ispostmarket")
+plot(session.ispostmarket[1] ? 1 : 0, "ispostmarket prev")
+plot(na(session.ispostmarket[1]) ? 1 : 0, "ispostmarket prev na")

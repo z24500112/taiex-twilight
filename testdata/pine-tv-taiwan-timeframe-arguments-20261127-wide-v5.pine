@@ -1,0 +1,8 @@
+//@version=5
+indicator("TW duration multiples v5", precision=0, calc_bars_count=12)
+var periods = array.from("2S", "1441", "13M", "53W", "366D")
+int slot = bar_index % array.size(periods)
+string tf = array.get(periods, slot)
+plot(slot, "Slot")
+plot(timeframe.in_seconds(timeframe=tf), "Seconds")
+plot(volume, "Shares")

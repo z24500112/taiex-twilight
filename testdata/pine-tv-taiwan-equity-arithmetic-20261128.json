@@ -1,0 +1,126 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "captured": "2026-11-28",
+  "layoutName": "Pine 相容性驗證",
+  "version": 6,
+  "calcBarsCount": 300,
+  "initialCapital": 100000,
+  "currency": "TWD",
+  "chartNumber": 2,
+  "captures": [
+    {
+      "kind": "market",
+      "source": {
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-market-v6.pine",
+        "sha256": "799651eb3773437cdf377179d3794965ed6fde4a213a0f7a7996c2e6914a5ea6"
+      },
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (560).csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-market-v6.csv.gz",
+        "sha256": "29ed44473b66818a2b2d7268b3dda2de680bc23135d49f64923b10f8e2571f5b",
+        "csv_sha256": "d723ba764125f5e721f8e81c0cc329207b269ca4af1a272452071d0f17fd5228",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "trades": {
+        "download": "TW_equity_arithmetic_market_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-market-v6-trades.csv.gz",
+        "sha256": "50c19f0bb63599fda862fef966a995b0ea1edca5ed9c60f25933e75f9826c262",
+        "csv_sha256": "47a3ab38ca3b61b8508a39c5a733cda50c9a340950556e8f50c86c4b45f27216",
+        "rows": 82,
+        "trades": 41
+      }
+    },
+    {
+      "kind": "fees",
+      "source": {
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-fees-v6.pine",
+        "sha256": "4f132f748bbd6bfb3c75d1cd42d290dc94d85822f4bba3378aa6bd31c1ab3460"
+      },
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (561).csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-fees-v6.csv.gz",
+        "sha256": "21cac7b4b67ea7f3a65b9a070a0a348b78b39493f3ba8bc1c8c6091334cfdcc6",
+        "csv_sha256": "2769f23aa69077cbb7d2e62827de3ca6488f92733a567b6ccfcdd4452eb685b3",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "trades": {
+        "download": "TW_equity_arithmetic_fees_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-fees-v6-trades.csv.gz",
+        "sha256": "42de7428a0bf535b8538af66db5ef2136edd5a3464a5193cdeb68a11d1b2a896",
+        "csv_sha256": "bc6aa6c503332934c4a83f86496d582a1b2d1b24b8e7c9bbce65ef12ea428f2f",
+        "rows": 82,
+        "trades": 41
+      }
+    },
+    {
+      "kind": "brackets",
+      "source": {
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-brackets-v6.pine",
+        "sha256": "22ba5201c2e414dfba90a0cb5068d979c2f4e6a1496ed5c35791d18fc0bb59b9"
+      },
+      "chart": {
+        "download": "TWSE_DLY_2330, 1D (562).csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-brackets-v6.csv.gz",
+        "sha256": "499a3e2af0a2aad53d3ff3b57a6535e9b076321034b7a0cb7b686f9120fb43e1",
+        "csv_sha256": "2dafeb2a059d9f4b653e3d006af25a772fe43339c45862db6bd91fd69406fa0c",
+        "rows": 300,
+        "first": 1756774800000,
+        "last": 1795741200000
+      },
+      "trades": {
+        "download": "TW_equity_arithmetic_brackets_v6_TWSE_2330_2026-11-28.csv",
+        "file": "pine-tv-taiwan-equity-arithmetic-20261128-brackets-v6-trades.csv.gz",
+        "sha256": "96b93f3e1dd5a09c5d4ff35e3ca71211bfb49a8dfad573443b3d2d780fad390b",
+        "csv_sha256": "479ac7bb551c0a3d26e5fa5db7efb5f71d67b9f74f84cf7feef04b5e90c5eefb",
+        "rows": 114,
+        "trades": 57
+      }
+    }
+  ],
+  "columns": [
+    "Chart end",
+    "Chart volume",
+    "Chart index",
+    "Position",
+    "Entry basis",
+    "Open trades",
+    "Closed trades",
+    "Realized",
+    "Unrealized",
+    "Equity",
+    "Max drawdown",
+    "Max drawdown percent",
+    "Max runup",
+    "Max runup percent",
+    "PnL from basis",
+    "Open basis delta",
+    "Gross profit",
+    "Gross loss",
+    "Closed net",
+    "Open fees",
+    "Gross net delta",
+    "Ledger net delta",
+    "Runup divide first",
+    "Runup multiply first",
+    "Drawdown divide first",
+    "Drawdown multiply first"
+  ]
+}

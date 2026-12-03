@@ -1,0 +1,2 @@
+{"latest_formal_date" : "2026-11-11", "migration" : "020_broker_interval.sql", "jobs" : [{"id":4474,"state":"completed","done":20,"total":20,"failed":0,"started_at":"2026-11-11T23:51:57.839125+08:00","updated_at":"2026-11-11T23:52:12.298272+08:00"}, 
+ {"id":4475,"state":"running","done":809,"total":2105,"failed":0,"started_at":"2026-11-11T23:52:12.299046+08:00","updated_at":"2026-11-12T00:02:35.196167+08:00"}], "branch_days" : 824, "branch_stocks" : 106, "empty_or_failed" : 0}

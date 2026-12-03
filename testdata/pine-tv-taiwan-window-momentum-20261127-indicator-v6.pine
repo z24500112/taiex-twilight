@@ -1,0 +1,16 @@
+//@version=6
+indicator("TW window momentum 6", precision=10)
+src = time >= 1756688400000 ? close : na
+gapped = dayofmonth == 15 ? na : src
+zeroes = src * 0.0
+plot(volume, "Shares")
+plot(src, "InputPrice")
+plot(gapped, "InputGapped")
+plot(ta.cog(src, 1), "COGOne")
+plot(ta.cog(src, 5), "COGPrice")
+plot(ta.cog(gapped, 5), "COGGapped")
+plot(ta.cog(zeroes, 5), "COGZero")
+plot(ta.cmo(src, 1), "CMOOne")
+plot(ta.cmo(src, 5), "CMOPrice")
+plot(ta.cmo(gapped, 5), "CMOGapped")
+plot(ta.cmo(zeroes, 5), "CMOZero")

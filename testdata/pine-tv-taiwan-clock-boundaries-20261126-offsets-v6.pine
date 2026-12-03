@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine Taiwan Clock Offsets 6", overlay=true)
+stamp(float value) => str.tostring(value, "#.########")
+at(string tf, int offset) => stamp(time(tf, timeframe_bars_back=offset)) + "," + stamp(time_close(tf, timeframe_bars_back=offset))
+if barstate.islastconfirmedhistory
+    log.info("CPM~" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.session + "|" + syminfo.timezone + "|" + stamp(last_bar_time))
+if hour == 9 and (time >= timestamp("Asia/Taipei", 2025, 12, 22, 0, 0) and time < timestamp("Asia/Taipei", 2026, 3, 3, 0, 0) or time >= timestamp("Asia/Taipei", 2026, 11, 23, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 25, 0, 0))
+    log.info("CPR~" + stamp(time) + "," + stamp(time_close) + "," + stamp(open) + "," + stamp(high) + "," + stamp(low) + "," + stamp(close) + "," + stamp(volume) + "|" + at("1D", -22) + "|" + at("1D", -23) + "|" + at("1D", -24) + "|" + at("1D", -25) + "|" + at("1D", -26) + "|" + at("1D", -29) + "|" + at("1D", -30) + "|" + at("1D", -49) + "|" + at("1D", -50) + "|" + at("1D", -51) + "|" + at("1D", 1) + "|" + at("1W", -5) + "|" + at("1W", -6) + "|" + at("1W", -10) + "|" + at("1W", -11) + "|" + at("1W", -12) + "|" + at("1W", -13) + "|" + at("1W", -14) + "|" + at("1W", 1) + "|" + at("1W", 2) + "|" + at("1W", 3) + "|" + at("3D", -2) + "|" + at("3D", -1) + "|" + at("3D", 1) + "|" + at("3D", 2) + "|" + at("3W", -2) + "|" + at("3W", -1) + "|" + at("3W", 1) + "|" + at("3W", 2) + "|" + at("3W", 3) + "|" + at("5W", -2) + "|" + at("5W", -1) + "|" + at("5W", 1) + "|" + at("5W", 2) + "|" + at("5M", -2) + "|" + at("5M", -1) + "|" + at("5M", 1) + "|" + at("5M", 2))
+plot(na, display=display.none)

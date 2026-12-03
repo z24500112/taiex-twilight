@@ -1,0 +1,995 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-source-lines-20261126.json",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "inputs": {
+    "native": "9e848551212f1bd14c46bc966dc5dd5bf774640923959c1de97d7e1e2b6c2a37",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "reference": "eb60a51c53b6b450d6e2c0cab209d1d0d7c907a57d8c331233b4bdecb1893e6e",
+    "hourReference": "8bb3640edd9ec5dd37dccafc24c33a32a2e25b7bc8a8efd678ea98343316bdb7",
+    "hourQuotes": "a181008423a80f5b3f2352671a15452cbb8bf92cbc06ba54020ba92b4716319c"
+  },
+  "baseline": {
+    "sha256": "6746d012952e682339d09269dc9c9b2a418a90199949d14092b7f5c5351e054b",
+    "runtime_sha256": "2f31028c8e09f9d21a37490cc088569adbd1578e25d9d73464c26b28d97dc11d",
+    "summary": {
+      "bars": 38,
+      "secondaryBars": 3,
+      "hourlyBars": 25,
+      "diagnostics": 5,
+      "matches": 0,
+      "quotes": {
+        "compared": 266,
+        "missing": 0,
+        "differences": 77
+      },
+      "values": {
+        "compared": 156,
+        "missing": 22,
+        "differences": 55
+      },
+      "plots": {
+        "compared": 38,
+        "missing": 0,
+        "differences": 11
+      },
+      "order": {
+        "compared": 38,
+        "missing": 0,
+        "differences": 11
+      }
+    }
+  },
+  "summary": {
+    "bars": 38,
+    "secondaryBars": 3,
+    "hourlyBars": 25,
+    "diagnostics": 5,
+    "matches": 3,
+    "quotes": {
+      "compared": 266,
+      "missing": 0,
+      "differences": 0
+    },
+    "values": {
+      "compared": 156,
+      "missing": 22,
+      "differences": 0
+    },
+    "plots": {
+      "compared": 38,
+      "missing": 0,
+      "differences": 0
+    },
+    "order": {
+      "compared": 38,
+      "missing": 0,
+      "differences": 0
+    }
+  },
+  "secondary": [
+    {
+      "time": 1793581200000,
+      "closeTime": 1793942700000,
+      "open": 21,
+      "high": 22.9,
+      "low": 18,
+      "close": 18,
+      "volume": 7035662
+    },
+    {
+      "time": 1794186000000,
+      "closeTime": 1794547500000,
+      "open": 17.6,
+      "high": 18.3,
+      "low": 16.85,
+      "close": 16.85,
+      "volume": 3206802
+    },
+    {
+      "time": 1794790800000,
+      "closeTime": 1795152300000,
+      "open": 16.8,
+      "high": 17,
+      "low": 13.55,
+      "close": 13.55,
+      "volume": 2302466
+    }
+  ],
+  "hourly": [
+    {
+      "time": 1794531600000,
+      "closeTime": 1794535200000,
+      "open": 2375,
+      "high": 2390,
+      "low": 2365,
+      "close": 2380,
+      "volume": 10658000
+    },
+    {
+      "time": 1794535200000,
+      "closeTime": 1794538800000,
+      "open": 2380,
+      "high": 2390,
+      "low": 2365,
+      "close": 2370,
+      "volume": 3681000
+    },
+    {
+      "time": 1794538800000,
+      "closeTime": 1794542400000,
+      "open": 2365,
+      "high": 2375,
+      "low": 2340,
+      "close": 2355,
+      "volume": 3635000
+    },
+    {
+      "time": 1794542400000,
+      "closeTime": 1794546000000,
+      "open": 2355,
+      "high": 2370,
+      "low": 2345,
+      "close": 2360,
+      "volume": 4131000
+    },
+    {
+      "time": 1794546000000,
+      "closeTime": 1794547500000,
+      "open": 2360,
+      "high": 2370,
+      "low": 2355,
+      "close": 2360,
+      "volume": 2624000
+    },
+    {
+      "time": 1794790800000,
+      "closeTime": 1794794400000,
+      "open": 2340,
+      "high": 2350,
+      "low": 2290,
+      "close": 2295,
+      "volume": 12601000
+    },
+    {
+      "time": 1794794400000,
+      "closeTime": 1794798000000,
+      "open": 2300,
+      "high": 2310,
+      "low": 2270,
+      "close": 2280,
+      "volume": 5245000
+    },
+    {
+      "time": 1794798000000,
+      "closeTime": 1794801600000,
+      "open": 2280,
+      "high": 2285,
+      "low": 2255,
+      "close": 2260,
+      "volume": 5557000
+    },
+    {
+      "time": 1794801600000,
+      "closeTime": 1794805200000,
+      "open": 2255,
+      "high": 2275,
+      "low": 2245,
+      "close": 2250,
+      "volume": 7333000
+    },
+    {
+      "time": 1794805200000,
+      "closeTime": 1794806700000,
+      "open": 2255,
+      "high": 2255,
+      "low": 2225,
+      "close": 2225,
+      "volume": 4655000
+    },
+    {
+      "time": 1794877200000,
+      "closeTime": 1794880800000,
+      "open": 2195,
+      "high": 2270,
+      "low": 2180,
+      "close": 2210,
+      "volume": 23567000
+    },
+    {
+      "time": 1794880800000,
+      "closeTime": 1794884400000,
+      "open": 2215,
+      "high": 2220,
+      "low": 2195,
+      "close": 2200,
+      "volume": 6581000
+    },
+    {
+      "time": 1794884400000,
+      "closeTime": 1794888000000,
+      "open": 2200,
+      "high": 2220,
+      "low": 2195,
+      "close": 2205,
+      "volume": 4622000
+    },
+    {
+      "time": 1794888000000,
+      "closeTime": 1794891600000,
+      "open": 2205,
+      "high": 2205,
+      "low": 2170,
+      "close": 2185,
+      "volume": 6064000
+    },
+    {
+      "time": 1794891600000,
+      "closeTime": 1794893100000,
+      "open": 2185,
+      "high": 2185,
+      "low": 2155,
+      "close": 2175,
+      "volume": 7002000
+    },
+    {
+      "time": 1794963600000,
+      "closeTime": 1794967200000,
+      "open": 2200,
+      "high": 2210,
+      "low": 2160,
+      "close": 2165,
+      "volume": 14147000
+    },
+    {
+      "time": 1794967200000,
+      "closeTime": 1794970800000,
+      "open": 2160,
+      "high": 2195,
+      "low": 2150,
+      "close": 2180,
+      "volume": 7351000
+    },
+    {
+      "time": 1794970800000,
+      "closeTime": 1794974400000,
+      "open": 2180,
+      "high": 2195,
+      "low": 2175,
+      "close": 2180,
+      "volume": 4501000
+    },
+    {
+      "time": 1794974400000,
+      "closeTime": 1794978000000,
+      "open": 2185,
+      "high": 2195,
+      "low": 2160,
+      "close": 2160,
+      "volume": 5613000
+    },
+    {
+      "time": 1794978000000,
+      "closeTime": 1794979500000,
+      "open": 2160,
+      "high": 2175,
+      "low": 2155,
+      "close": 2170,
+      "volume": 5788000
+    },
+    {
+      "time": 1795050000000,
+      "closeTime": 1795053600000,
+      "open": 2165,
+      "high": 2190,
+      "low": 2135,
+      "close": 2155,
+      "volume": 14175000
+    },
+    {
+      "time": 1795053600000,
+      "closeTime": 1795057200000,
+      "open": 2155,
+      "high": 2155,
+      "low": 2120,
+      "close": 2120,
+      "volume": 7361000
+    },
+    {
+      "time": 1795057200000,
+      "closeTime": 1795060800000,
+      "open": 2125,
+      "high": 2160,
+      "low": 2085,
+      "close": 2150,
+      "volume": 9670000
+    },
+    {
+      "time": 1795060800000,
+      "closeTime": 1795064400000,
+      "open": 2150,
+      "high": 2155,
+      "low": 2115,
+      "close": 2120,
+      "volume": 5575000
+    },
+    {
+      "time": 1795064400000,
+      "closeTime": 1795065900000,
+      "open": 2115,
+      "high": 2120,
+      "low": 2095,
+      "close": 2100,
+      "volume": 5743000
+    }
+  ],
+  "cases": [
+    {
+      "id": "v5-wrapped",
+      "version": 5,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "bars": 11,
+      "warmup": 3,
+      "logs": 22,
+      "checks": {
+        "quotes": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "closeTime": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "open": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "high": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "low": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "close": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "volume": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "values": {
+          "change": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "previous": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "average": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "plots": {
+          "Delta": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "order": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        }
+      },
+      "totals": {
+        "quotes": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0
+        },
+        "values": {
+          "compared": 33,
+          "missing": 0,
+          "differences": 0
+        },
+        "plots": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        },
+        "order": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "source_sha256": "98238db9987752da3b5a61d753527bda4bee192e328acf938255a97290452d1b",
+      "csv_sha256": "3d73d970bfc3d6bf44ea70085f5ef28e5c610ff32912100e22fdb9fba211fb73"
+    },
+    {
+      "id": "v6-wrapped",
+      "version": 6,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "bars": 11,
+      "warmup": 3,
+      "logs": 22,
+      "checks": {
+        "quotes": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "closeTime": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "open": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "high": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "low": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "close": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "volume": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "values": {
+          "change": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "previous": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "average": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "plots": {
+          "Delta": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "order": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        }
+      },
+      "totals": {
+        "quotes": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0
+        },
+        "values": {
+          "compared": 33,
+          "missing": 0,
+          "differences": 0
+        },
+        "plots": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        },
+        "order": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "source_sha256": "dc1b9c1412d62014b164f64d47f1015bb555c48647a4ea3a15b48e0db104e061",
+      "csv_sha256": "3d73d970bfc3d6bf44ea70085f5ef28e5c610ff32912100e22fdb9fba211fb73"
+    },
+    {
+      "id": "v6-aggression",
+      "version": 6,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
+          "1W"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}"
+        ]
+      ],
+      "bars": 11,
+      "warmup": 0,
+      "logs": 22,
+      "checks": {
+        "quotes": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "closeTime": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "open": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "high": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "low": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "close": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "volume": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "values": {
+          "dailySide": {
+            "compared": 11,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": null
+          },
+          "weeklySide": {
+            "compared": 11,
+            "missing": 11,
+            "differences": 0,
+            "firstValid": null
+          },
+          "flag": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "buy": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          },
+          "sell": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "plots": {
+          "Aggressor": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        },
+        "order": {
+          "time": {
+            "compared": 11,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793926800000
+          }
+        }
+      },
+      "totals": {
+        "quotes": {
+          "compared": 77,
+          "missing": 0,
+          "differences": 0
+        },
+        "values": {
+          "compared": 55,
+          "missing": 22,
+          "differences": 0
+        },
+        "plots": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        },
+        "order": {
+          "compared": 11,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "source_sha256": "f732d657aca1fa538540a1af490bf383c482b1f7b32c0c42661f9cc71e39c611",
+      "csv_sha256": "817d72fe41454c94e8b0442d65bea1e1e2275a09d3efb5cc5ae0ab21c44b1b64"
+    },
+    {
+      "id": "v6-aggression-hour",
+      "version": 6,
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "reads": [
+        [
+          "bars",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE:2330\"}",
+          "60"
+        ],
+        [
+          "symbol",
+          "={\"adjustment\":\"none\",\"symbol\":\"TWSE:2330\"}"
+        ]
+      ],
+      "bars": 5,
+      "warmup": 0,
+      "logs": 10,
+      "checks": {
+        "quotes": {
+          "time": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "closeTime": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "high": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "low": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "close": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "volume": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          }
+        },
+        "values": {
+          "count": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "missingSides": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open1": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open2": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open3": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open4": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          },
+          "open5": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          }
+        },
+        "plots": {
+          "Hour count": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          }
+        },
+        "order": {
+          "time": {
+            "compared": 5,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794531600000
+          }
+        }
+      },
+      "totals": {
+        "quotes": {
+          "compared": 35,
+          "missing": 0,
+          "differences": 0
+        },
+        "values": {
+          "compared": 35,
+          "missing": 0,
+          "differences": 0
+        },
+        "plots": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0
+        },
+        "order": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "source_sha256": "132a90672c53872a4fc0f661958b77dfc21abd3e304d170784d99bf150c21ea2",
+      "csv_sha256": "4ad28e5bbf91331d96229b1787c19c8582fd78cf832ce441048005592c4e0f93"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v1-parentheses",
+      "status": "diagnostic",
+      "rejected": true,
+      "matched": false,
+      "native": {
+        "id": "v1-parentheses",
+        "source": "v1-parentheses",
+        "version": 1,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 1,
+            "column": 1,
+            "message": "Script could not be translated from: |E|"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 2,
+          "column": 6,
+          "message": "mismatched input 'end of line without line continuation' expecting ')': the line at column 0 (line 5) starts a new statement, so the call opened here is never closed. Indent a wrapped line by a number of spaces that is not a multiple of four."
+        }
+      ],
+      "source_sha256": "6c7e9dd08c4256301f123eb2ed6dc0d33241ab10582ee5d33bc65a61211ec706"
+    },
+    {
+      "id": "v4-parentheses",
+      "status": "diagnostic",
+      "rejected": true,
+      "matched": false,
+      "native": {
+        "id": "v4-parentheses",
+        "source": "v4-parentheses",
+        "version": 4,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 2,
+            "column": 1,
+            "message": "Syntax error at input 'end of line without line continuation'."
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 2,
+          "column": 6,
+          "message": "mismatched input 'end of line without line continuation' expecting ')': the line at column 0 (line 5) starts a new statement, so the call opened here is never closed. Indent a wrapped line by a number of spaces that is not a multiple of four."
+        }
+      ],
+      "source_sha256": "40e753d099c2ed67c4316a33f87254e553c1a4586a6dec22dad7ffec4be858d0"
+    },
+    {
+      "id": "v5-parentheses",
+      "status": "diagnostic",
+      "rejected": true,
+      "matched": true,
+      "native": {
+        "id": "v5-parentheses",
+        "source": "v5-parentheses",
+        "version": 5,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 2,
+            "column": 11,
+            "message": "Mismatched input 'end of line without line continuation' expecting ')'"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 2,
+          "column": 11,
+          "message": "Mismatched input 'end of line without line continuation' expecting ')'"
+        }
+      ],
+      "source_sha256": "1fce1f75ad41dcb6c64af26f921875706bb7daecba16d69fe4fb1182026a80d4"
+    },
+    {
+      "id": "v5-brackets",
+      "status": "diagnostic",
+      "rejected": true,
+      "matched": true,
+      "native": {
+        "id": "v5-brackets",
+        "source": "v5-brackets",
+        "version": 5,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 3,
+            "column": 14,
+            "message": "Syntax error at input 'end of line without line continuation'"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 3,
+          "column": 14,
+          "message": "Syntax error at input 'end of line without line continuation'"
+        }
+      ],
+      "source_sha256": "5583a1d55879f9f6aa469f3b63b76ff697111ddd0cbc268cfbc3ed6d6e49cdce"
+    },
+    {
+      "id": "v5-aggression",
+      "status": "diagnostic",
+      "rejected": true,
+      "matched": true,
+      "native": {
+        "id": "v5-aggression",
+        "source": "v5-aggression",
+        "version": 5,
+        "phase": "compile",
+        "entries": [
+          {
+            "line": 7,
+            "column": 12,
+            "message": "Undeclared identifier 'aggressor_side'"
+          }
+        ]
+      },
+      "actual": [
+        {
+          "line": 7,
+          "column": 12,
+          "message": "Undeclared identifier 'aggressor_side'"
+        }
+      ],
+      "source_sha256": "eb3226e441699292332c032b7fa687efe599c892527020a314a775fa1e69cebb"
+    }
+  ],
+  "verifiedSubset": true
+}

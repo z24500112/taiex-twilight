@@ -1,0 +1,3 @@
+//@version=2
+study("Pine Taiwan VWAP Named X 2")
+plot(vwap(x=close))

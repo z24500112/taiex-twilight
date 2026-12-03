@@ -1,0 +1,3789 @@
+{
+  "fixture": "pine-tv-tsmc-fiscal-periods-20261126.json",
+  "method": "stock-fiscal-period-api-and-chart-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "708289e88cdc9d25fd5b4fdeb1ce05943bde3bd871e9a2215ad30b6849d1541d",
+    "site": "20e03645a02d1c41e56d0b3f0072988420279019d349f176a378a0650e0dd1e0",
+    "filings": "0ea73aeba56d4bc2e60aa9d042b98b8a60208039b3dbeea981a7f0817037a137",
+    "eps": "2cc61356b2a487b1ab63e200d5e1b0cd21174031c97d7f2f58f05a0e47bbd944",
+    "history": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "cutoff": "2026-11-24",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "cases": [
+    {
+      "id": "1D-v4",
+      "version": 4,
+      "timeframe": "1D",
+      "source_sha256": "f77f2d9917938a263fdec4fa6546524ff4d844e15458de383020db4168cc94f2",
+      "bars": 298,
+      "inputBars": 1291,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-site-candle"
+        }
+      ],
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ]
+      ],
+      "checks": [
+        {
+          "column": "FP_rev_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_rev_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_rev_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 2281293979000,
+            "tradingView": 2236573126000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_gross_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1624353564000,
+            "tradingView": 1584289647000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 2141685294000,
+            "tradingView": 2096806496000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_gross_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1992488131000,
+            "tradingView": 1947816057000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 1936091677000,
+            "tradingView": 1935587975000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_oper_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1322053050000,
+            "tradingView": 1323253586000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 1796902177000,
+            "tradingView": 1797846028000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_oper_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1656983648000,
+            "tradingView": 1657347009000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_pretax_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_pretax_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_net_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_net_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 5103501560000,
+            "tradingView": 4741741414000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_retained_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 3917252023000,
+            "tradingView": 3642598478000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_retained_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_close_time",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_volume",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        }
+      ]
+    },
+    {
+      "id": "1D-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "source_sha256": "1d0387c6c33e0b9a78266282793fcc840ddfad665b71af60a9bfa08f0b12fad9",
+      "bars": 298,
+      "inputBars": 1291,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-site-candle"
+        }
+      ],
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ]
+      ],
+      "checks": [
+        {
+          "column": "FP_rev_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_rev_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_rev_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 2281293979000,
+            "tradingView": 2236573126000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_gross_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1624353564000,
+            "tradingView": 1584289647000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 2141685294000,
+            "tradingView": 2096806496000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_gross_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1992488131000,
+            "tradingView": 1947816057000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 1936091677000,
+            "tradingView": 1935587975000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_oper_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1322053050000,
+            "tradingView": 1323253586000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 1796902177000,
+            "tradingView": 1797846028000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_oper_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1656983648000,
+            "tradingView": 1657347009000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_pretax_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_pretax_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_net_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_net_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 5103501560000,
+            "tradingView": 4741741414000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_retained_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 3917252023000,
+            "tradingView": 3642598478000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_retained_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_close_time",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_volume",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        }
+      ]
+    },
+    {
+      "id": "1D-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "source_sha256": "044bb64e9253ce5606b79c0d3aa2238425cb6c7c71a9b35f1619c7a0ef0d3ecf",
+      "bars": 298,
+      "inputBars": 1291,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-site-candle"
+        }
+      ],
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ]
+      ],
+      "checks": [
+        {
+          "column": "FP_rev_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_rev_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_rev_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_rev_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 2281293979000,
+            "tradingView": 2236573126000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_gross_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1624353564000,
+            "tradingView": 1584289647000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 2141685294000,
+            "tradingView": 2096806496000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_gross_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1992488131000,
+            "tradingView": 1947816057000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_gross_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 1936091677000,
+            "tradingView": 1935587975000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_oper_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1322053050000,
+            "tradingView": 1323253586000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_TTM_on",
+          "matched": 293,
+          "differentAmount": 5,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1759194000000,
+            "site": 1796902177000,
+            "tradingView": 1797846028000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_oper_TTM_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 1656983648000,
+            "tradingView": 1657347009000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_oper_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_pretax_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_pretax_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_pretax_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FY_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_net_FY_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_TTM_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 293,
+          "replayDifferences": 0,
+          "firstValid": 1759194000000
+        },
+        {
+          "column": "FP_net_TTM_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_net_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FY_on",
+          "matched": 297,
+          "differentAmount": 1,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 297,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1767142800000,
+            "site": 5103501560000,
+            "tradingView": 4741741414000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1767142800000
+        },
+        {
+          "column": "FP_retained_FY_off",
+          "matched": 0,
+          "differentAmount": 298,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1756429200000,
+            "site": 3917252023000,
+            "tradingView": 3642598478000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_retained_FH_on",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FH_off",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 298,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_close_time",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        },
+        {
+          "column": "FP_volume",
+          "matched": 298,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1756429200000
+        }
+      ]
+    },
+    {
+      "id": "60-v6",
+      "version": 6,
+      "timeframe": "60",
+      "source_sha256": "044bb64e9253ce5606b79c0d3aa2238425cb6c7c71a9b35f1619c7a0ef0d3ecf",
+      "bars": 57,
+      "inputBars": 75,
+      "exclusions": [
+        {
+          "time": 1787792400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787796000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787799600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787803200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787806800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787878800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787882400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787886000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787889600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1787893200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788138000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788141600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788145200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788148800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788152400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788224400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788228000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788231600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788235200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788238800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788310800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788314400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788318000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788321600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788325200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788397200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788400800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788404400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788408000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788411600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788483600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788487200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788490800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788494400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788498000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788742800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788746400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788750000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788753600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788757200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788829200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788832800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788836400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788840000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788843600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788915600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788919200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788922800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788926400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1788930000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789002000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789005600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789009200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789012800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789016400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789088400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789092000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789095600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789099200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789102800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789347600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789351200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789354800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789358400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789362000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789434000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789437600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789441200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789444800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789448400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789520400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789524000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789527600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789531200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789534800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789606800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789610400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789614000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789617600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789621200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789693200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789696800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789700400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789704000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789707600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789952400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789956000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789959600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789963200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1789966800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790038800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790042400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790046000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790049600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790053200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790125200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790128800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790132400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790136000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790139600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790211600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790215200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790218800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790222400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790226000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790643600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790647200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790650800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790654400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790658000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790730000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790733600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790737200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790740800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790744400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790816400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790820000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790823600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790827200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790830800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790902800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790906400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790910000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790913600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1790917200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791162000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791165600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791169200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791172800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791176400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791248400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791252000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791255600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791259200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791262800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791334800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791338400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791342000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791345600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791349200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791421200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791424800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791428400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791432000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791435600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791766800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791770400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791774000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791777600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791781200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791853200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791856800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791860400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791864000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791867600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791939600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791943200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791946800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791950400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1791954000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792026000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792029600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792033200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792036800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792040400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792112400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792116000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792119600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792123200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792126800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792371600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792375200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792378800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792382400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792386000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792458000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792461600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792465200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792468800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792472400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792544400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792548000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792551600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792555200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792558800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792630800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792634400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792638000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792641600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1792645200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793062800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793066400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793070000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793073600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793077200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793149200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793152800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793156400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793160000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793163600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793235600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793239200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793242800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793246400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793250000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793322000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793325600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793329200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793332800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793336400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793581200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793584800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793588400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793592000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793595600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1793667600000,
+          "reason": "different-history-start"
+        },
+        {
+          "time": 1793757600000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1793840400000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1793844000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1793930400000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1793934000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1794272400000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1794279600000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1794358800000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1794362400000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1794445200000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795136400000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795140000000,
+          "reason": "different-candle",
+          "fields": [
+            "open",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "time": 1795143600000,
+          "reason": "different-candle",
+          "fields": [
+            "open",
+            "volume"
+          ]
+        },
+        {
+          "time": 1795395600000,
+          "reason": "different-candle",
+          "fields": [
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "time": 1795399200000,
+          "reason": "different-candle",
+          "fields": [
+            "open",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "time": 1795402800000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795406400000,
+          "reason": "different-candle",
+          "fields": [
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "time": 1795482000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795485600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795489200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795492800000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795496400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795572000000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795575600000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795579200000,
+          "reason": "missing-site-candle"
+        },
+        {
+          "time": 1795582800000,
+          "reason": "missing-site-candle"
+        }
+      ],
+      "status": "model",
+      "message": null,
+      "reads": [
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ],
+        [
+          "events",
+          "financial",
+          "TWSE_DLY:2330"
+        ]
+      ],
+      "checks": [
+        {
+          "column": "FP_rev_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_FY_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_rev_TTM_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_TTM_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_rev_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_rev_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FY_off",
+          "matched": 0,
+          "differentAmount": 57,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1793671200000,
+            "site": 2281293979000,
+            "tradingView": 2236573126000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_gross_TTM_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_TTM_off",
+          "matched": 0,
+          "differentAmount": 57,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1793671200000,
+            "site": 3255971602000,
+            "tradingView": 3203727488000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_gross_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_gross_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FY_off",
+          "matched": 0,
+          "differentAmount": 57,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1793671200000,
+            "site": 1936091677000,
+            "tradingView": 1935587975000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_oper_TTM_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_TTM_off",
+          "matched": 0,
+          "differentAmount": 57,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1793671200000,
+            "site": 2866916370000,
+            "tradingView": 2858265984000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_oper_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_oper_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FY_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_pretax_TTM_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_TTM_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_pretax_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_pretax_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FY_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_net_TTM_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_TTM_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_net_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_net_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FY_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FY_off",
+          "matched": 0,
+          "differentAmount": 57,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstSourceDifference": {
+            "time": 1793671200000,
+            "site": 5103501560000,
+            "tradingView": 4741741414000,
+            "reason": "differentAmount"
+          },
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_retained_FH_on",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_retained_FH_off",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 57,
+          "replayDifferences": 0
+        },
+        {
+          "column": "FP_close_time",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        },
+        {
+          "column": "FP_volume",
+          "matched": 57,
+          "differentAmount": 0,
+          "unavailable": 0,
+          "extraSiteValue": 0,
+          "missing": 0,
+          "replayDifferences": 0,
+          "firstValid": 1793671200000
+        }
+      ]
+    }
+  ],
+  "quarters": {
+    "manifest": "pine-tv-tsmc-fiscal-statements-20261124.json",
+    "manifest_sha256": "af91eedde026bd6a79a2dd5347b578b57e13a05566852125180cb7b86637ca74",
+    "file": "pine-tv-tsmc-fiscal-statements-20261124-hour-v6.csv",
+    "sha256": "a9ab3255390c42bbd4c427af4e190d76f651e021f25043407fb7614eb880679f",
+    "rows": [
+      {
+        "time": 1711684800000,
+        "site": 265665203000,
+        "tradingView": 265665202999.99997,
+        "matched": true
+      },
+      {
+        "time": 1719547200000,
+        "site": 305158350000,
+        "tradingView": 305158350000,
+        "matched": true
+      },
+      {
+        "time": 1727668800000,
+        "site": 382626119000,
+        "tradingView": 382626119000,
+        "matched": true
+      },
+      {
+        "time": 1735621200000,
+        "site": 447509596000,
+        "tradingView": 447509596000,
+        "matched": true
+      },
+      {
+        "time": 1743393600000,
+        "site": 429527105000,
+        "tradingView": 429527105000,
+        "matched": true
+      },
+      {
+        "time": 1751256000000,
+        "site": 491814256000,
+        "tradingView": 491814256000,
+        "matched": true
+      },
+      {
+        "time": 1759204800000,
+        "site": 523944285000,
+        "tradingView": 523944285000,
+        "matched": true
+      },
+      {
+        "time": 1767157200000,
+        "site": 590880600000,
+        "tradingView": 590880600000,
+        "matched": true
+      },
+      {
+        "time": 1774929600000,
+        "site": 686114783000,
+        "tradingView": 686114783000,
+        "matched": true
+      },
+      {
+        "time": 1782792000000,
+        "site": 860991615000,
+        "tradingView": 860991615000,
+        "matched": true
+      },
+      {
+        "time": 1790740800000,
+        "site": 909529135000,
+        "tradingView": 909529135000,
+        "matched": true
+      }
+    ]
+  },
+  "updates": {
+    "60": [
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1790740800000,
+        "event": 1790740800000,
+        "site": 4944817395000,
+        "tradingView": 4944817395000,
+        "sameAmount": true,
+        "sameChart": false
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1790740800000,
+        "event": 1790740800000,
+        "site": 3255971602000,
+        "tradingView": 3203727488000,
+        "sameAmount": false,
+        "sameChart": false
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1790740800000,
+        "event": 1790740800000,
+        "site": 2866916370000,
+        "tradingView": 2858265984000,
+        "sameAmount": false,
+        "sameChart": false
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1790740800000,
+        "event": 1790740800000,
+        "site": 3047516133000,
+        "tradingView": 3047516133000,
+        "sameAmount": true,
+        "sameChart": false
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1790740800000,
+        "event": 1790740800000,
+        "site": 2547850102000,
+        "tradingView": 2547850102000,
+        "sameAmount": true,
+        "sameChart": false
+      }
+    ],
+    "1D": [
+      {
+        "id": "TOTAL_REVENUE/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 3809054272000,
+        "tradingView": 3809054272000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1759194000000,
+        "event": 1759204800000,
+        "site": 3631425029000,
+        "tradingView": 3631425029000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 3809054272000,
+        "tradingView": 3809054272000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1774918800000,
+        "event": 1774929600000,
+        "site": 4103904048000,
+        "tradingView": 4103904048000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1782781200000,
+        "event": 1782792000000,
+        "site": 4440492429000,
+        "tradingView": 4440492429000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "TOTAL_REVENUE/TTM",
+        "bar": 1790730000000,
+        "event": 1790740800000,
+        "site": 4944817395000,
+        "tradingView": 4944817395000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 2281293979000,
+        "tradingView": 2236573126000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1759194000000,
+        "event": 1759204800000,
+        "site": 2141685294000,
+        "tradingView": 2096806496000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 2281293979000,
+        "tradingView": 2236573126000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1774918800000,
+        "event": 1774929600000,
+        "site": 2539194324000,
+        "tradingView": 2493737317000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1782781200000,
+        "event": 1782792000000,
+        "site": 2852135781000,
+        "tradingView": 2804249932000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "GROSS_PROFIT/TTM",
+        "bar": 1790730000000,
+        "event": 1790740800000,
+        "site": 3255971602000,
+        "tradingView": 3203727488000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 1936091677000,
+        "tradingView": 1935587975000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1759194000000,
+        "event": 1759204800000,
+        "site": 1796902177000,
+        "tradingView": 1797846028000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 1936091677000,
+        "tradingView": 1935587975000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1774918800000,
+        "event": 1774929600000,
+        "site": 2187977011000,
+        "tradingView": 2184653951000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1782781200000,
+        "event": 1782792000000,
+        "site": 2491156024000,
+        "tradingView": 2483105138000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "OPER_INCOME/TTM",
+        "bar": 1790730000000,
+        "event": 1790740800000,
+        "site": 2866916370000,
+        "tradingView": 2858265984000,
+        "sameAmount": false,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 2036166246000,
+        "tradingView": 2036166246000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1759194000000,
+        "event": 1759204800000,
+        "site": 1892795242000,
+        "tradingView": 1892795242000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 2036166246000,
+        "tradingView": 2036166246000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1774918800000,
+        "event": 1774929600000,
+        "site": 2292753924000,
+        "tradingView": 2292753924000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1782781200000,
+        "event": 1782792000000,
+        "site": 2661931283000,
+        "tradingView": 2661931283000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "PRETAX_INCOME/TTM",
+        "bar": 1790730000000,
+        "event": 1790740800000,
+        "site": 3047516133000,
+        "tradingView": 3047516133000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 1717882627000,
+        "tradingView": 1717882627000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1759194000000,
+        "event": 1759204800000,
+        "site": 1586818364000,
+        "tradingView": 1586818364000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 1717882627000,
+        "tradingView": 1717882627000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1774918800000,
+        "event": 1774929600000,
+        "site": 1928798251000,
+        "tradingView": 1928798251000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1782781200000,
+        "event": 1782792000000,
+        "site": 2237087087000,
+        "tradingView": 2237087087000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "NET_INCOME/TTM",
+        "bar": 1790730000000,
+        "event": 1790740800000,
+        "site": 2547850102000,
+        "tradingView": 2547850102000,
+        "sameAmount": true,
+        "sameChart": true
+      },
+      {
+        "id": "RETAINED_EARNINGS/FY",
+        "bar": 1767142800000,
+        "event": 1767157200000,
+        "site": 5103501560000,
+        "tradingView": 4741741414000,
+        "sameAmount": false,
+        "sameChart": true
+      }
+    ]
+  },
+  "totals": {
+    "matched": 29442,
+    "differentAmount": 4794,
+    "unavailable": 0,
+    "extraSiteValue": 0,
+    "missing": 21780,
+    "replayDifferences": 0
+  },
+  "verifiedSubset": true,
+  "firstBar": {
+    "id": "60-v6-first-bar",
+    "version": 6,
+    "timeframe": "60",
+    "source_sha256": "7a6cb3184e3e8f4f4925697336a372ab833e4b899672dda78360c29c5b9ad719",
+    "bars": 58,
+    "inputBars": 75,
+    "exclusions": [
+      {
+        "time": 1793757600000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1793840400000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1793844000000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1793930400000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1793934000000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1794272400000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1794279600000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1794358800000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1794362400000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1794445200000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1795136400000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1795140000000,
+        "reason": "different-candle",
+        "fields": [
+          "open",
+          "close",
+          "volume"
+        ]
+      },
+      {
+        "time": 1795143600000,
+        "reason": "different-candle",
+        "fields": [
+          "open",
+          "volume"
+        ]
+      },
+      {
+        "time": 1795395600000,
+        "reason": "different-candle",
+        "fields": [
+          "close",
+          "volume"
+        ]
+      },
+      {
+        "time": 1795399200000,
+        "reason": "different-candle",
+        "fields": [
+          "open",
+          "close",
+          "volume"
+        ]
+      },
+      {
+        "time": 1795402800000,
+        "reason": "different-candle",
+        "fields": [
+          "volume"
+        ]
+      },
+      {
+        "time": 1795406400000,
+        "reason": "different-candle",
+        "fields": [
+          "close",
+          "volume"
+        ]
+      },
+      {
+        "time": 1795482000000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795485600000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795489200000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795492800000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795496400000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795568400000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795572000000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795575600000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795579200000,
+        "reason": "missing-site-candle"
+      },
+      {
+        "time": 1795582800000,
+        "reason": "missing-site-candle"
+      }
+    ],
+    "status": "model",
+    "message": null,
+    "checks": [
+      {
+        "column": "FFB_rev_on",
+        "compared": 58,
+        "differences": 0,
+        "missing": 57,
+        "firstValid": 1793667600000,
+        "lastValid": 1793667600000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_rev_off",
+        "compared": 58,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1793667600000,
+        "lastValid": 1795410000000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_pretax_on",
+        "compared": 58,
+        "differences": 0,
+        "missing": 57,
+        "firstValid": 1793667600000,
+        "lastValid": 1793667600000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_pretax_off",
+        "compared": 58,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1793667600000,
+        "lastValid": 1795410000000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_index",
+        "compared": 58,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1793667600000,
+        "lastValid": 1795410000000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_first",
+        "compared": 58,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1793667600000,
+        "lastValid": 1795410000000,
+        "maxError": 0
+      },
+      {
+        "column": "FFB_close_time",
+        "compared": 58,
+        "differences": 0,
+        "missing": 0,
+        "firstValid": 1793667600000,
+        "lastValid": 1795410000000,
+        "maxError": 0
+      }
+    ],
+    "time": 1793667600000,
+    "first": {
+      "FFB_rev_on": 4944817395000,
+      "FFB_rev_off": 4944817395000,
+      "FFB_pretax_on": 2036166246000,
+      "FFB_pretax_off": 2036166246000,
+      "FFB_index": 0,
+      "FFB_first": 1,
+      "FFB_close_time": 1793671200000
+    },
+    "second": {
+      "FFB_rev_on": null,
+      "FFB_rev_off": 4944817395000,
+      "FFB_pretax_on": null,
+      "FFB_pretax_off": 2036166246000,
+      "FFB_index": 1,
+      "FFB_first": 0,
+      "FFB_close_time": 1793674800000
+    }
+  },
+  "matchedPeriods": [
+    "TOTAL_REVENUE/FY",
+    "TOTAL_REVENUE/TTM",
+    "PRETAX_INCOME/FY",
+    "PRETAX_INCOME/TTM",
+    "NET_INCOME/FY",
+    "NET_INCOME/TTM"
+  ],
+  "unresolvedAmounts": [
+    "GROSS_PROFIT/FY",
+    "GROSS_PROFIT/TTM",
+    "OPER_INCOME/FY",
+    "OPER_INCOME/TTM",
+    "RETAINED_EARNINGS/FY"
+  ],
+  "missingIntradayCandleAtUpdates": [
+    {
+      "id": "TOTAL_REVENUE/TTM",
+      "bar": 1790740800000
+    },
+    {
+      "id": "GROSS_PROFIT/TTM",
+      "bar": 1790740800000
+    },
+    {
+      "id": "OPER_INCOME/TTM",
+      "bar": 1790740800000
+    },
+    {
+      "id": "PRETAX_INCOME/TTM",
+      "bar": 1790740800000
+    },
+    {
+      "id": "NET_INCOME/TTM",
+      "bar": 1790740800000
+    }
+  ]
+}

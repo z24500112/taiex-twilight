@@ -1,0 +1,856 @@
+{
+    "job": {
+        "id": 74,
+        "done": 101773,
+        "kind": "datasets",
+        "state": "completed_with_errors",
+        "total": 101773,
+        "failed": 32,
+        "params": {
+            "end": "2026-11-03",
+            "start": "2021-11-04",
+            "market": "",
+            "profile": "",
+            "rule_id": 0,
+            "symbols": null,
+            "datasets": [
+                "TaiwanStockInfo",
+                "TaiwanStockDelisting",
+                "TaiwanStockTotalReturnIndex",
+                "TaiwanStockTotalMarginPurchaseShortSale",
+                "TaiwanStockTotalInstitutionalInvestors",
+                "TaiwanTotalExchangeMarginMaintenance",
+                "TaiwanStockPrice",
+                "TaiwanStockPriceAdj",
+                "TaiwanStockWeekPrice",
+                "TaiwanStockMonthPrice",
+                "TaiwanStockPER",
+                "TaiwanStockMarketValue",
+                "TaiwanStockMarketValueWeight",
+                "TaiwanStock10Year",
+                "TaiwanStockPriceLimit",
+                "TaiwanStockDayTrading",
+                "TaiwanStockAfterHoursFixedPriceTrading",
+                "TaiwanStockInstitutionalInvestorsBuySell",
+                "TaiwanStockShareholding",
+                "TaiwanStockBrokerDailyConcentration",
+                "TaiwanStockMarginPurchaseShortSale",
+                "TaiwanStockMarginMaintenance",
+                "TaiwanStockHoldingSharesPer",
+                "TaiwanStockSecuritiesLending",
+                "TaiwanDailyShortSaleBalances",
+                "TaiwanStockGovernmentBankBuySell",
+                "TaiwanStockLoanCollateralBalance",
+                "TaiwanStockDayTradingBorrowingFeeRate",
+                "TaiwanSecuritiesTraderInfo",
+                "TaiwanStockBlockTrade",
+                "TaiwanStockMonthRevenue",
+                "TaiwanStockFinancialStatements",
+                "TaiwanStockBalanceSheet",
+                "TaiwanStockCashFlowsStatement",
+                "TaiwanStockDividend",
+                "TaiwanStockDividendResult",
+                "TaiwanStockCapitalReductionReferencePrice",
+                "TaiwanStockSplitPrice",
+                "TaiwanStockParValueChange",
+                "TaiwanStockSuspended",
+                "TaiwanStockDispositionSecuritiesPeriod",
+                "TaiwanStockDayTradingSuspension",
+                "TaiwanStockMarginShortSaleSuspension",
+                "TaiwanStockActiveETFInfo",
+                "TaiwanStockActiveETFHolding",
+                "TaiwanStockActiveETFHoldingChange",
+                "TaiwanStockIndustryChain",
+                "TaiwanStockIndustryChainMoneyFlow"
+            ]
+        },
+        "report": [
+            {
+                "rows": 2421285,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanDailyShortSaleBalances"
+            },
+            {
+                "rows": 1044,
+                "items": 1,
+                "status": "fetched",
+                "dataset": "TaiwanSecuritiesTraderInfo"
+            },
+            {
+                "rows": 2128569,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStock10Year"
+            },
+            {
+                "rows": 435817,
+                "items": 367,
+                "status": "fetched",
+                "dataset": "TaiwanStockActiveETFHolding"
+            },
+            {
+                "rows": 42196,
+                "items": 355,
+                "status": "fetched",
+                "dataset": "TaiwanStockActiveETFHoldingChange"
+            },
+            {
+                "rows": 0,
+                "items": 12,
+                "status": "no_data",
+                "dataset": "TaiwanStockActiveETFHoldingChange"
+            },
+            {
+                "rows": 43,
+                "items": 1,
+                "status": "fetched",
+                "dataset": "TaiwanStockActiveETFInfo"
+            },
+            {
+                "rows": 29721899,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockAfterHoursFixedPriceTrading"
+            },
+            {
+                "rows": 3231751,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockBalanceSheet"
+            },
+            {
+                "rows": 54316,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockBlockTrade"
+            },
+            {
+                "rows": 3040487,
+                "items": 52649,
+                "status": "fetched",
+                "dataset": "TaiwanStockBrokerDailyConcentration"
+            },
+            {
+                "rows": 0,
+                "items": 12559,
+                "status": "no_data",
+                "dataset": "TaiwanStockBrokerDailyConcentration"
+            },
+            {
+                "rows": 198,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockCapitalReductionReferencePrice"
+            },
+            {
+                "rows": 1010729,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockCashFlowsStatement"
+            },
+            {
+                "rows": 2226694,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockDayTrading"
+            },
+            {
+                "rows": 62397,
+                "items": 1168,
+                "status": "fetched",
+                "dataset": "TaiwanStockDayTradingBorrowingFeeRate"
+            },
+            {
+                "rows": 0,
+                "items": 43,
+                "status": "no_data",
+                "dataset": "TaiwanStockDayTradingBorrowingFeeRate"
+            },
+            {
+                "rows": 18900,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockDayTradingSuspension"
+            },
+            {
+                "rows": 726,
+                "items": 1,
+                "status": "fetched",
+                "dataset": "TaiwanStockDelisting"
+            },
+            {
+                "rows": 3528949,
+                "items": 1826,
+                "status": "fetched",
+                "dataset": "TaiwanStockDispositionSecuritiesPeriod"
+            },
+            {
+                "rows": 12914,
+                "items": 1378,
+                "status": "fetched",
+                "dataset": "TaiwanStockDividend"
+            },
+            {
+                "rows": 0,
+                "items": 448,
+                "status": "no_data",
+                "dataset": "TaiwanStockDividend"
+            },
+            {
+                "rows": 11730,
+                "items": 1019,
+                "status": "fetched",
+                "dataset": "TaiwanStockDividendResult"
+            },
+            {
+                "rows": 0,
+                "items": 807,
+                "status": "no_data",
+                "dataset": "TaiwanStockDividendResult"
+            },
+            {
+                "rows": 646631,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockFinancialStatements"
+            },
+            {
+                "rows": 17447002,
+                "items": 1210,
+                "status": "fetched",
+                "dataset": "TaiwanStockGovernmentBankBuySell"
+            },
+            {
+                "rows": 0,
+                "items": 1,
+                "status": "no_data",
+                "dataset": "TaiwanStockGovernmentBankBuySell"
+            },
+            {
+                "rows": 14364738,
+                "items": 260,
+                "status": "fetched",
+                "dataset": "TaiwanStockHoldingSharesPer"
+            },
+            {
+                "rows": 0,
+                "items": 1566,
+                "status": "no_data",
+                "dataset": "TaiwanStockHoldingSharesPer"
+            },
+            {
+                "rows": 6950,
+                "items": 1,
+                "status": "fetched",
+                "dataset": "TaiwanStockIndustryChain"
+            },
+            {
+                "rows": 0,
+                "items": 9,
+                "status": "failed",
+                "dataset": "TaiwanStockIndustryChainMoneyFlow"
+            },
+            {
+                "rows": 666041,
+                "items": 1202,
+                "status": "fetched",
+                "dataset": "TaiwanStockIndustryChainMoneyFlow"
+            },
+            {
+                "rows": 4381,
+                "items": 1,
+                "status": "fetched",
+                "dataset": "TaiwanStockInfo"
+            },
+            {
+                "rows": 114603184,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+            },
+            {
+                "rows": 2384853,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockLoanCollateralBalance"
+            },
+            {
+                "rows": 2169045,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockMarginMaintenance"
+            },
+            {
+                "rows": 2386282,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockMarginPurchaseShortSale"
+            },
+            {
+                "rows": 0,
+                "items": 15,
+                "status": "failed",
+                "dataset": "TaiwanStockMarginShortSaleSuspension"
+            },
+            {
+                "rows": 18268397,
+                "items": 1811,
+                "status": "fetched",
+                "dataset": "TaiwanStockMarginShortSaleSuspension"
+            },
+            {
+                "rows": 2930143,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockMarketValue"
+            },
+            {
+                "rows": 175786,
+                "items": 177,
+                "status": "fetched",
+                "dataset": "TaiwanStockMarketValueWeight"
+            },
+            {
+                "rows": 0,
+                "items": 310,
+                "status": "no_data",
+                "dataset": "TaiwanStockMarketValueWeight"
+            },
+            {
+                "rows": 0,
+                "items": 1,
+                "status": "failed",
+                "dataset": "TaiwanStockMonthPrice"
+            },
+            {
+                "rows": 2684439,
+                "items": 58,
+                "status": "fetched",
+                "dataset": "TaiwanStockMonthPrice"
+            },
+            {
+                "rows": 0,
+                "items": 1,
+                "status": "no_data",
+                "dataset": "TaiwanStockMonthPrice"
+            },
+            {
+                "rows": 124851,
+                "items": 60,
+                "status": "fetched",
+                "dataset": "TaiwanStockMonthRevenue"
+            },
+            {
+                "rows": 0,
+                "items": 1766,
+                "status": "no_data",
+                "dataset": "TaiwanStockMonthRevenue"
+            },
+            {
+                "rows": 13,
+                "items": 8,
+                "status": "fetched",
+                "dataset": "TaiwanStockParValueChange"
+            },
+            {
+                "rows": 0,
+                "items": 12,
+                "status": "no_data",
+                "dataset": "TaiwanStockParValueChange"
+            },
+            {
+                "rows": 2228566,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockPER"
+            },
+            {
+                "rows": 51183479,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockPrice"
+            },
+            {
+                "rows": 3077244,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockPriceAdj"
+            },
+            {
+                "rows": 3085982,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockPriceLimit"
+            },
+            {
+                "rows": 848373,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockSecuritiesLending"
+            },
+            {
+                "rows": 2607264,
+                "items": 1211,
+                "status": "fetched",
+                "dataset": "TaiwanStockShareholding"
+            },
+            {
+                "rows": 32,
+                "items": 12,
+                "status": "fetched",
+                "dataset": "TaiwanStockSplitPrice"
+            },
+            {
+                "rows": 0,
+                "items": 8,
+                "status": "no_data",
+                "dataset": "TaiwanStockSplitPrice"
+            },
+            {
+                "rows": 4441,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockSuspended"
+            },
+            {
+                "rows": 7266,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockTotalInstitutionalInvestors"
+            },
+            {
+                "rows": 3633,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanStockTotalMarginPurchaseShortSale"
+            },
+            {
+                "rows": 2422,
+                "items": 40,
+                "status": "fetched",
+                "dataset": "TaiwanStockTotalReturnIndex"
+            },
+            {
+                "rows": 0,
+                "items": 7,
+                "status": "failed",
+                "dataset": "TaiwanStockWeekPrice"
+            },
+            {
+                "rows": 10251287,
+                "items": 957,
+                "status": "fetched",
+                "dataset": "TaiwanStockWeekPrice"
+            },
+            {
+                "rows": 0,
+                "items": 90,
+                "status": "no_data",
+                "dataset": "TaiwanStockWeekPrice"
+            },
+            {
+                "rows": 1211,
+                "items": 20,
+                "status": "fetched",
+                "dataset": "TaiwanTotalExchangeMarginMaintenance"
+            }
+        ],
+        "message": "匯入完成；請查看資料覆蓋與缺口報告",
+        "next_run": "2026-11-07T01:00:00.000568+08:00",
+        "checkpoint": {
+            "prepared": true
+        },
+        "created_at": "2026-11-04T19:53:20.35613+08:00",
+        "created_by": null,
+        "updated_at": "2026-11-07T15:10:51.778967+08:00",
+        "lease_until": null
+    },
+    "captured_at": "2026-11-07T16:18:22.754648+08:00",
+    "failed_items": [
+        {
+            "id": 1062273,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-03-20",
+            "row_count": 0,
+            "start_date": "2023-03-20"
+        },
+        {
+            "id": 1062274,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-03-13",
+            "row_count": 0,
+            "start_date": "2023-03-13"
+        },
+        {
+            "id": 1062275,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-03-06",
+            "row_count": 0,
+            "start_date": "2023-03-06"
+        },
+        {
+            "id": 1062276,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-27",
+            "row_count": 0,
+            "start_date": "2023-02-27"
+        },
+        {
+            "id": 1062277,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-20",
+            "row_count": 0,
+            "start_date": "2023-02-20"
+        },
+        {
+            "id": 1062278,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-13",
+            "row_count": 0,
+            "start_date": "2023-02-13"
+        },
+        {
+            "id": 1062279,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockWeekPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-06",
+            "row_count": 0,
+            "start_date": "2023-02-06"
+        },
+        {
+            "id": 1062389,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMonthPrice",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-03-01",
+            "row_count": 0,
+            "start_date": "2023-03-01"
+        },
+        {
+            "id": 1158119,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-20",
+            "row_count": 0,
+            "start_date": "2023-02-20"
+        },
+        {
+            "id": 1158120,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-19",
+            "row_count": 0,
+            "start_date": "2023-02-19"
+        },
+        {
+            "id": 1158121,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-18",
+            "row_count": 0,
+            "start_date": "2023-02-18"
+        },
+        {
+            "id": 1158122,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-17",
+            "row_count": 0,
+            "start_date": "2023-02-17"
+        },
+        {
+            "id": 1158123,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-16",
+            "row_count": 0,
+            "start_date": "2023-02-16"
+        },
+        {
+            "id": 1158124,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-15",
+            "row_count": 0,
+            "start_date": "2023-02-15"
+        },
+        {
+            "id": 1158125,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-14",
+            "row_count": 0,
+            "start_date": "2023-02-14"
+        },
+        {
+            "id": 1158126,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-13",
+            "row_count": 0,
+            "start_date": "2023-02-13"
+        },
+        {
+            "id": 1158127,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-12",
+            "row_count": 0,
+            "start_date": "2023-02-12"
+        },
+        {
+            "id": 1158128,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-11",
+            "row_count": 0,
+            "start_date": "2023-02-11"
+        },
+        {
+            "id": 1158129,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-10",
+            "row_count": 0,
+            "start_date": "2023-02-10"
+        },
+        {
+            "id": 1158130,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-09",
+            "row_count": 0,
+            "start_date": "2023-02-09"
+        },
+        {
+            "id": 1158131,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-08",
+            "row_count": 0,
+            "start_date": "2023-02-08"
+        },
+        {
+            "id": 1158132,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-07",
+            "row_count": 0,
+            "start_date": "2023-02-07"
+        },
+        {
+            "id": 1158133,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockMarginShortSaleSuspension",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-06",
+            "row_count": 0,
+            "start_date": "2023-02-06"
+        },
+        {
+            "id": 1160228,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-16",
+            "row_count": 0,
+            "start_date": "2023-02-16"
+        },
+        {
+            "id": 1160229,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-15",
+            "row_count": 0,
+            "start_date": "2023-02-15"
+        },
+        {
+            "id": 1160230,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-14",
+            "row_count": 0,
+            "start_date": "2023-02-14"
+        },
+        {
+            "id": 1160231,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-13",
+            "row_count": 0,
+            "start_date": "2023-02-13"
+        },
+        {
+            "id": 1160232,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-10",
+            "row_count": 0,
+            "start_date": "2023-02-10"
+        },
+        {
+            "id": 1160233,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-09",
+            "row_count": 0,
+            "start_date": "2023-02-09"
+        },
+        {
+            "id": 1160234,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-08",
+            "row_count": 0,
+            "start_date": "2023-02-08"
+        },
+        {
+            "id": 1160235,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-07",
+            "row_count": 0,
+            "start_date": "2023-02-07"
+        },
+        {
+            "id": 1160236,
+            "state": "failed",
+            "job_id": 74,
+            "symbol": "",
+            "dataset": "TaiwanStockIndustryChainMoneyFlow",
+            "message": "FinMind 回傳錯誤（500）",
+            "attempts": 3,
+            "end_date": "2023-02-06",
+            "row_count": 0,
+            "start_date": "2023-02-06"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+//@version=4
+study("Pine Taiwan Price Sources 4", overlay=true, precision=10)
+plot(hl2, "PS4_hl2")
+plot(hl2[1], "PS4_hl2_prev")
+plot(hlc3, "PS4_hlc3")
+plot(hlc3[1], "PS4_hlc3_prev")
+plot(ohlc4, "PS4_ohlc4")
+plot(ohlc4[1], "PS4_ohlc4_prev")

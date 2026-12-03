@@ -1,0 +1,1837 @@
+{
+  "fixture": "pine-tv-taiwan-legacy-colors-20261126.json",
+  "method": "stock-legacy-plot-color-compilation-and-chart-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "7b499030d07c1b8b064a8f6ffa8e4621949ef22dff41a8b405f50b34befa335e",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "market": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "first": 1756429200000,
+    "last": 1795395600000,
+    "history": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f"
+    }
+  },
+  "cases": [
+    {
+      "id": "before",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "af6c1d6e2b7594505facc5b8a774e1c08a3e0e28c7d832ce286688a9b2baaabc",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_before",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        {
+          "column": "PCR_before_state",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 596,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "constant",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6df38eed2240ba8799e08e464db1f17dd0f3663b6e2a32d53daab9829edc36ee",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_constant",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_number",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6c951464b9522ce0eb4c98b938b5c34e3241bf9f552acd0e7924c08813d5e123",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_number",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_v2",
+      "version": 2,
+      "declaration": "study",
+      "source_sha256": "e6350a6a19ad66e69b42abc6a4b6f74cd351b8322e2b75cc0bb126c93775ea34",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_v2",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_v5",
+      "version": 5,
+      "declaration": "indicator",
+      "source_sha256": "80840ca68fd876e365ced81654515bfcf99b8c43e24d94ecb39a72a96f4031ad",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_v5",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_v6",
+      "version": 6,
+      "declaration": "indicator",
+      "source_sha256": "6cbf3a0035e1b4ee13ffd83093edddae7fef506cf3bf7838c257128a6b330224",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_v6",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_series",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "ba1975557f9bb80429333f6182fd2a7a8d5ea1d69c5d680df6bd8ddff868969b",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_series",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        {
+          "column": "PCR_after_series_state",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 596,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_unused",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "dc5a2ad7b70aa5ce889d82a3ebe4537131ee75baf1034acd810d65cde0471759",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_unused",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "before_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "181234b70d28a081f86f8184b65597f4b744bd5b8929e12de8c06643d3fecadc",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_before_v3",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        },
+        {
+          "column": "PCR_before_v3_state",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 596,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_expr",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6e7982719e258dd772c0136398197a8fe556e392d7fd2cf506b22b6ace6337d4",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_expr",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_bg",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "c8927013685879928ab3ecfb112be028d77110291eaff684fc64ec867062addb",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_bg",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_bar",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "2306716e0b7d2cca04e1746dc3bda91b605f3a50dcaf58636512802c08c64c2d",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_bar",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_transform",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d71b4d7de079edebfa1db52284dbf3194cb20cad1645ea46323e3115e221cb48",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_transform",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_na",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "4fe1c4bdf54670abfecbe62f2c36fe68b41c991a55655e6e2345490fef31b78d",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_na",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_input",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d902532b8db14322aa96e818cc80495f9448312ca9e7c4ff9bad6d3727904821",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_input",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_computed",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "a9ae27ac4f80b20b37e07b2575a37386d58288eebdfc6d92a737e539a66018bb",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_computed",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "hline_static",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d7bba44d4c0c18dc03ab49e4376ab28becd040d7cca1e6208365ba1439e29815",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_hline_static",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_folded",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "daeb157dc08a554f59ae2374aeeb1efba377a227e0038068fc57eb6cd23b81f5",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_folded",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "after_shadow",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "874f42783ea34dd458b5be84b2c58a6d12338150d1f5df11f6617e80ab798139",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_after_shadow",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "hline_inputs",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "1daa20b55515b7b5a254384ac5033aedf4715642e7cbcdcb08cb16fdb073b156",
+      "status": "model",
+      "prepared": true,
+      "rendered": true,
+      "message": null,
+      "reads": [],
+      "bars": 298,
+      "exclusions": [
+        {
+          "time": 1795482000000,
+          "reason": "different-candle",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "time": 1795568400000,
+          "reason": "missing-candle"
+        }
+      ],
+      "checks": [
+        {
+          "column": "PCR_hline_inputs",
+          "compared": 298,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1756429200000,
+          "lastValid": 1795395600000,
+          "maxError": 0
+        }
+      ],
+      "totals": {
+        "compared": 298,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "after",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6d0075ead9f2ce79d845be1312ddc0a06bc9ed5be83fb4cfdedc9df6d0b16650",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_nl",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "9ccf760d8cb72241c528c047045acae99dcc46e65ef918007275718d1e8cfe98",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hex",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "2c148050a8568103b1d892840962ae18ddd880d6acd8d69acb44fabefc9040a0",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "29bd25b7e9f2392f5368976172554502edd9c623ad98ff7a52f63f560ca7ec08",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Assertion failed: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Assertion failed: Incorrect hex color",
+        "native_dialog": "Compilation error Assertion failed: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_global",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "089e3721a85330fb0f0244705411a6b06dabc909ecbf0a99d46267a84b5a5478",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_var",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "a36de3993c810b155a77266df3563d516e9f6f7a1b74f506dcc862d49e3bfcd1",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_copy",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "048d542481e4f295012a11417f3aa8b6e128f1c82c007167df0168dbe758d884",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_shape",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "429bab49c5173e9c55fc7730f3df4bdf989554e5df1f6f0d0894b981fed35c4e",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_char",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6b24141221ad3528bc2e67362fe431b91901a5f8537143890125fc495f604eae",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_plotbar",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "deedec711ff2a0598642e1221f3a168d936b95ce07ca3e0165723b9856d1f41c",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_candle",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "2d409ad1196fbd77cd0f4fda39490c3683ebd180ace16952d4e62a69d3355b38",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_fill",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6387f7e0ddec13a1bfcef650d1ec814bf901ed360b46c40539b2b542d265a0f2",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "25cba05cffe63772b3a01a30c95587b02c5205f7be86a9d53a2095802485de67",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_wick",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d9db3f2b3a3478e5489a903c67fcfeb127f0dd91ef3278191a496e0554819a7f",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_text",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "84d0c09ced9fa885d4ece0deb444181502f286cc94ced67efde97685f97b09e3",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_border",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "970468574a0263e703e5da87b755538b7d8e55d925cf1c3dba93b5d5d790c137",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_adjusted",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "654b7aa7cff51e73d90e991a3b316168e19bedc69f4ee427dec6c5eac154d7c0",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "alias_before",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "fef181d9dcb1f9776f9b5776c760f3ef78ca6fe67ce26b9021d85f81f46ca78d",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_false",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "1300edfd8ca17e58d00ddadb7440408966a8c08498e25e558fa749ef501c1169",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_pos",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "aa64736a1a1c2d1b85d974133707995d58c16e47b054336a04e38a0a057cf96c",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_arrow",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "6c43738d6558b239e46bfe169928c24c16aeb715bf26f17bcc17fec288dc5572",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_shape_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "b6b3f1ea9f0cf74ee599f35e9923e8803d3b4b2599f5b105770ac89d5bf7c627",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Assertion failed: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Assertion failed: Incorrect hex color",
+        "native_dialog": "Compilation error Assertion failed: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_before",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "44e993c7c89dfee14923edfbe583fbef12dcadc82e7f30578f9a983fb9ca24af",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_paren",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "df78a226cbda5e30aa0eea647ff2889beef12815da1cc7712155ffe6df3ceaf4",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "quota_global",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "cb0a071c2c8a1cc724e3e1abb42659dea9e10df6888f45de6593a0b01fe4a42d",
+      "status": "diagnostic",
+      "prepared": true,
+      "rendered": false,
+      "message": "RE10140 · The script creates too many plots (65). The limit is 64.",
+      "reads": [],
+      "phase": "runtime",
+      "native": {
+        "phase": "runtime",
+        "code": "RE10140",
+        "message": "The script creates too many plots (65). The limit is 64.",
+        "native_dialog": "Runtime error: RE10140 Click here to learn more The script creates too many plots (65). The limit is 64.",
+        "count": 65
+      },
+      "matched": true
+    },
+    {
+      "id": "original_typed",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "5fa29fe7f03d1ef778c17011566a71d9e514a494a5f18830a8adba8869db12e8",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "original_untyped",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "4b04a4e9b1b84f9a22fb95dc869879761039f3a8709564cc7bd9015410c2c0b7",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Syntax error: Incorrect hex color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Syntax error: Incorrect hex color",
+        "native_dialog": "Compilation error Syntax error: Incorrect hex color"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_first",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "58e6799f1eb3b4c645af9426f96e01964c598b5e8de9460fb64e3231afe43a4d",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_variable",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "44525695159599a9779cd3e70b4b730cda4dbc236c250b8b6e9274633ab61bdf",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_plot",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "8ab72a40fc58cfdbe8e97bd8cb4ad54e766fe854b79a896a43e248029649c7fd",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_input",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "5dfadfc244c36f50d5b9deb852b8c378feb65942cecaa4b2cab734564ef8210e",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_tone_input",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d722a83e458a86a621fe3019fe13a0e5b0e48ffd0a5a81c54faf3ec06108a51b",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "9a67a8fc7aaf1c0991af9c8d86a4d2f966897bedec15fa028c05cefd8e1e45d1",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_v2",
+      "version": 2,
+      "declaration": "study",
+      "source_sha256": "540fef59c7309b301d4bf3b94f8910184628533d8e79ee34a0dea70a536900b3",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_unrelated",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "a34f25f3607bdef3fa2ac1607f0d2b66119c50f86bf06c063a9bd45985c21d24",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_duplicate",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "4438d761abc4aa1ba4897a178255b756c5b5f965b5cc031ffddfd8120cf7bd6e",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_2 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_2 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_2 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_target",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "f986848a06e9945fa3129f59d4171194a79d2ac3a804b83d750c7de1a9537353",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_hybrid",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "e864f2e92824b96abd1dd8befb3b3a7b4b60f5e1b1b8225c93b8f1067a3b8547",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_direct_series",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "aa3a34262346d3b371312099de7e8f28d486043614ec928ad03cc98122e8f203",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'color'=series[color]. The argument should be of type: input color Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_before_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "1709d7b391c91daaec625b0d8795cd404d1d21eb6dd578afac3f1c3ac18c1189",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call `hline` with arguments (literal integer, color=series[color]); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal integer, color=series[color]); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal integer, color=series[color]); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_before_v2",
+      "version": 2,
+      "declaration": "study",
+      "source_sha256": "e114b4f48d971a95e4de5aac03fd1cdc016685203fefb3ee1f32b19cfd0435b7",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call `hline` with arguments (literal__integer, series__color); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal__integer, series__color); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal__integer, series__color); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_alias",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "2821d13636591f92eab1e6c888946fd659723d32b5eae3098a3492b665137ec6",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_width",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "b313b5d4f4869a7a6f425494c4edbab44ca7132bbf412c218acd6a920f63f7ae",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_mutable_price",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "f8286f4ccf737adcf08593951e4f6eadfa695d7b547ef53dbb7b5757cfd7843b",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_plot_prior",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "d447b3d888b4b68a3c1f196d34c7ed8030cca55384e5cacb5d0718252c46f167",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_series_price",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "1bf4cdc1a19d0242b2cbac73562d4b47beb9bd829c97a35a4890f968b5e3cb77",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call 'hline' with 'price'=series[float]. The argument should be of type: input float",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call 'hline' with 'price'=series[float]. The argument should be of type: input float",
+        "native_dialog": "Compilation error Cannot call 'hline' with 'price'=series[float]. The argument should be of type: input float Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_input_expr",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "28e7917b5387d1bf0629ff20c0525cb98a4b65d93e4e24db053ba45a5e22f352",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_1 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "after_hline_kw_order",
+      "version": 4,
+      "declaration": "study",
+      "source_sha256": "83a86972c39895a0aafe5d632c0b8cdbff530d3f90a2270d341f2e6a1902b887",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call",
+        "native_dialog": "Compilation error Output rm_0 depends on mutable variable. Enclose code with mutable vars in a function call"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_arguments_v3",
+      "version": 3,
+      "declaration": "study",
+      "source_sha256": "e785f475cf8f98d88ab653671714d7df065ad10812afd0109b1893d61ba987b1",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call `hline` with arguments (title=literal string, color=series[color], price=literal float, linewidth=literal integer); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (title=literal string, color=series[color], price=literal float, linewidth=literal integer); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (title=literal string, color=series[color], price=literal float, linewidth=literal integer); available overloads: hline(float, const string, color, integer, integer, const bool, string) => hline Open in editor"
+      },
+      "matched": true
+    },
+    {
+      "id": "hline_arguments_v2",
+      "version": 2,
+      "declaration": "study",
+      "source_sha256": "7b170ab16578378f711e83ae4ecd63f23d8449f026a8e03cd36fedc928ae8a19",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "Cannot call `hline` with arguments (literal__string, series__color, literal__float, literal__integer); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+      "reads": [],
+      "phase": "compile",
+      "native": {
+        "surface": "Supercharts indicator compilation error dialog",
+        "phase": "compile",
+        "message": "Cannot call `hline` with arguments (literal__string, series__color, literal__float, literal__integer); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline",
+        "native_dialog": "Compilation error Cannot call `hline` with arguments (literal__string, series__color, literal__float, literal__integer); available overloads: hline(float, literal__string, color, integer, integer, literal__bool, string) => hline Open in editor"
+      },
+      "matched": true
+    }
+  ],
+  "summary": {
+    "bars": 298,
+    "cases": 20,
+    "values": {
+      "compared": 6854,
+      "missing": 0,
+      "differences": 0
+    },
+    "diagnostics": 50,
+    "matched": 50,
+    "matchedPlotDiagnostics": 25
+  },
+  "verifiedSubset": true,
+  "passed": true
+}

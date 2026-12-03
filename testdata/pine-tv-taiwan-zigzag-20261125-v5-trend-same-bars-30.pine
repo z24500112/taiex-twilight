@@ -1,0 +1,38 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag trend 5 30m same bars", precision=10, max_lines_count=500, max_labels_count=500)
+active = time >= 1794457800000 and time <= 1795136400000
+depth = input.int(4, "Depth", minval=2)
+reversal = input.float(0.65, "Minimum reversal")
+var zz.Settings settings = zz.Settings.new(devThreshold=reversal, depth=depth, projectionPivots=false)
+var zz.ZigZag tracker = zz.newInstance(settings)
+var zz.ZigZag isolated = zz.newInstance(zz.Settings.new(devThreshold=2.0, depth=6, projectionPivots=false, draw=false))
+bool changed = false
+bool otherChanged = false
+if active
+    changed := tracker.update()
+    otherChanged := isolated.update()
+zz.Pivot last = tracker.lastPivot()
+zz.Pivot other = isolated.lastPivot()
+has = not na(last)
+hasOther = not na(other)
+plot(active ? (time_close) : na, "TWZZ Clock")
+plot(active ? (changed ? 1 : 0) : na, "TWZZ Changed")
+plot(active ? (tracker.pivots.size()) : na, "TWZZ Count")
+plot(active ? (tracker.sumVol) : na, "TWZZ Sum")
+plot(active ? (has ? (last.isHigh ? 1 : 0) : na) : na, "TWZZ High")
+plot(active ? (has ? last.vol : na) : na, "TWZZ Volume")
+plot(active ? (has ? last.start.time : na) : na, "TWZZ Start")
+plot(active ? (has ? last.end.time : na) : na, "TWZZ End")
+plot(active ? (has ? last.start.price : na) : na, "TWZZ Before")
+plot(active ? (has ? last.end.price : na) : na, "TWZZ Price")
+plot(active ? (has ? last.end.index - bar_index : na) : na, "TWZZ Index")
+plot(active ? (has ? last.ln.get_x1() : na) : na, "TWZZ LineStart")
+plot(active ? (has ? last.ln.get_x2() : na) : na, "TWZZ LineEnd")
+plot(active ? (has ? last.ln.get_y2() : na) : na, "TWZZ LinePrice")
+plot(active ? (has ? last.lb.get_x() : na) : na, "TWZZ LabelTime")
+plot(active ? (has ? last.lb.get_y() : na) : na, "TWZZ LabelPrice")
+plot(active ? (otherChanged ? 1 : 0) : na, "TWZZ OtherChanged")
+plot(active ? (isolated.pivots.size()) : na, "TWZZ OtherCount")
+plot(active ? (hasOther ? other.end.price : na) : na, "TWZZ OtherPrice")
+plot(active ? (hasOther ? other.vol : na) : na, "TWZZ OtherVolume")

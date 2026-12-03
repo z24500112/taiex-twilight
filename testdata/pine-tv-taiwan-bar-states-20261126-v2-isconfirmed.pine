@@ -1,0 +1,3 @@
+//@version=2
+study("Pine Taiwan Bar State 2 isconfirmed probe", precision=0)
+plot(barstate.isconfirmed ? 1 : 0, "SBProbe")

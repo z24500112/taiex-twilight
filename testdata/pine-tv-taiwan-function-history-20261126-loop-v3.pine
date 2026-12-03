@@ -1,0 +1,37 @@
+//@version=3
+study("Pine Taiwan Function Loop 3", precision=2)
+twPrior(src) => src[1]
+twOffset(src, back) => src[back]
+twRepeat(src, last) =>
+    total = 0.0
+    for step = 0 to last
+        previous = twPrior(src + step * 10.0)
+        total := total + nz(previous, -9999.0) * (step + 1)
+    total
+twGuarded(src, last) =>
+    total = 0.0
+    for step = 0 to last
+        previous = step != 1 ? twPrior(src + step * 10.0) : na
+        total := total + nz(previous, -9999.0) * (step + 1)
+    total
+twLocal(src, last) =>
+    total = 0.0
+    for step = 0 to last
+        current = src + step * 10.0
+        total := total + nz(current[1], -9999.0) * (step + 1)
+    total
+twShifted(src) =>
+    total = 0.0
+    for step = 0 to 2
+        previous = twOffset(src + step * 10.0, step)
+        total := total + nz(previous, -9999.0) * (step + 1)
+    total
+delta = close - open
+last = dayofmonth % 3
+pick = time >= 1756429200000 and last != 0
+plot(twRepeat(delta, 2), "HLFixed")
+plot(twRepeat(delta, last), "HLVariable")
+plot(pick ? twRepeat(delta, 2) : na, "HLBranch")
+plot(twGuarded(delta, last), "HLGuarded")
+plot(twLocal(delta, last), "HLLocal")
+plot(twShifted(delta), "HLDynamic")

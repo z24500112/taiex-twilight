@@ -1,0 +1,1078 @@
+{
+    "jobs": [
+        {
+            "id": 3425,
+            "done": 13,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 13,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "history-audit-probe-20261107",
+                "symbols": [
+                ]
+            },
+            "report": [
+                {
+                    "rows": 292,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBrokerDailyConcentration"
+                },
+                {
+                    "rows": 0,
+                    "items": 1,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockGovernmentBankBuySell"
+                },
+                {
+                    "rows": 523,
+                    "items": 3,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+                },
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarketValueWeight"
+                },
+                {
+                    "rows": 754,
+                    "items": 3,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockPrice"
+                },
+                {
+                    "rows": 4,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockShareholding"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:32:23.646585+08:00",
+            "updated_at": "2026-11-07T16:32:34.761286+08:00"
+        },
+        {
+            "id": 3426,
+            "done": 9,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 9,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-09-30",
+                "purpose": "history-period-boundary-20261107",
+                "symbols": [
+                ]
+            },
+            "report": [
+                {
+                    "rows": 146447,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBalanceSheet"
+                },
+                {
+                    "rows": 46672,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockCashFlowsStatement"
+                },
+                {
+                    "rows": 27822,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockFinancialStatements"
+                },
+                {
+                    "rows": 69955,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 70869,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMonthPrice"
+                },
+                {
+                    "rows": 3964,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMonthRevenue"
+                },
+                {
+                    "rows": 37560,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockWeekPrice"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:35:05.868884+08:00",
+            "updated_at": "2026-11-07T16:35:51.127111+08:00"
+        },
+        {
+            "id": 3427,
+            "done": 591,
+            "kind": "official",
+            "state": "completed",
+            "total": 591,
+            "failed": 0,
+            "params": {
+                "end": "2023-12-29",
+                "start": "2021-08-02",
+                "market": "psb",
+                "purpose": "history-psb-repair-20261107"
+            },
+            "report": [
+                {
+                    "rows": 2773,
+                    "items": 591,
+                    "status": "fetched",
+                    "dataset": "prices"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:41:38.798165+08:00",
+            "updated_at": "2026-11-07T17:07:36.169191+08:00"
+        },
+        {
+            "id": 3428,
+            "done": 5,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 5,
+            "failed": 0,
+            "params": {
+                "end": "2023-06-05",
+                "audit": "history-broker-probe-20261107",
+                "start": "2022-01-03",
+                "purpose": "main-window",
+                "symbols": [
+                    "1234",
+                    "00679B",
+                    "1440"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 2603,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockTradingDailyReport"
+                },
+                {
+                    "rows": 0,
+                    "items": 3,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockTradingDailyReport"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:42:28.987521+08:00",
+            "updated_at": "2026-11-07T16:42:34.415325+08:00"
+        },
+        {
+            "id": 3429,
+            "done": 2,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 2,
+            "failed": 0,
+            "params": {
+                "end": "2026-06-11",
+                "audit": "history-institution-probe-20261107",
+                "start": "2026-06-11",
+                "purpose": "main-window",
+                "symbols": [
+                    "006208",
+                    "00640L"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:45:42.860262+08:00",
+            "updated_at": "2026-11-07T16:45:44.55207+08:00"
+        },
+        {
+            "id": 3430,
+            "done": 3810,
+            "kind": "official",
+            "state": "completed",
+            "total": 3810,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "audit": "20261107",
+                "start": "2021-11-07",
+                "purpose": "history-gaps",
+                "share_warmup_days": 60,
+                "share_warmup_start": "2021-08-11"
+            },
+            "report": [
+                {
+                    "rows": 4,
+                    "items": 145,
+                    "status": "fetched",
+                    "dataset": "emerging_prices"
+                },
+                {
+                    "rows": 32,
+                    "items": 1212,
+                    "status": "fetched",
+                    "dataset": "institutions"
+                },
+                {
+                    "rows": 2,
+                    "items": 1181,
+                    "status": "fetched",
+                    "dataset": "prices"
+                },
+                {
+                    "rows": 409470,
+                    "items": 1272,
+                    "status": "fetched",
+                    "dataset": "shares"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T16:48:47.497139+08:00",
+            "updated_at": "2026-11-07T19:37:25.385506+08:00"
+        },
+        {
+            "id": 3431,
+            "done": 250,
+            "kind": "recalculate",
+            "state": "completed",
+            "total": 250,
+            "failed": 0,
+            "params": {
+                "end": "",
+                "start": "",
+                "market": "",
+                "profile": "finmind",
+                "purpose": "auto-analysis",
+                "rule_id": 0,
+                "symbols": null
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 250,
+                    "status": "fetched",
+                    "dataset": "analysis"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T17:20:38.0465+08:00",
+            "updated_at": "2026-11-07T17:20:46.742913+08:00"
+        },
+        {
+            "id": 3432,
+            "done": 181,
+            "kind": "recalculate",
+            "state": "completed",
+            "total": 181,
+            "failed": 0,
+            "params": {
+                "end": "",
+                "start": "",
+                "market": "",
+                "profile": "finmind",
+                "purpose": "auto-analysis",
+                "rule_id": 0,
+                "symbols": null
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 181,
+                    "status": "fetched",
+                    "dataset": "analysis"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T17:20:54.749931+08:00",
+            "updated_at": "2026-11-07T17:22:29.008763+08:00"
+        },
+        {
+            "id": 3433,
+            "done": 4,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 4,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "audit": "20261107-etf-patch",
+                "start": "2026-06-26",
+                "purpose": "main-window",
+                "symbols": [
+                    "00985D"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockActiveETFHolding"
+                },
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockActiveETFHoldingChange"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T17:23:17.733739+08:00",
+            "updated_at": "2026-11-07T17:23:20.157222+08:00"
+        },
+        {
+            "id": 3434,
+            "done": 3,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 3,
+            "failed": 0,
+            "params": {
+                "end": "2022-09-30",
+                "start": "2021-11-12",
+                "purpose": "history-period-probes",
+                "symbols": [
+                    "1563"
+                ],
+                "datasets": [
+                    "TaiwanStockHoldingSharesPer"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 17,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 2,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T17:55:51.204924+08:00",
+            "updated_at": "2026-11-07T17:55:54.645796+08:00"
+        },
+        {
+            "id": 3436,
+            "done": 217,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 217,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "financial-gap-audit-20261107"
+            },
+            "report": [
+                {
+                    "rows": 5578,
+                    "items": 21,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBalanceSheet"
+                },
+                {
+                    "rows": 0,
+                    "items": 39,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockBalanceSheet"
+                },
+                {
+                    "rows": 77,
+                    "items": 2,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockCashFlowsStatement"
+                },
+                {
+                    "rows": 0,
+                    "items": 42,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockCashFlowsStatement"
+                },
+                {
+                    "rows": 0,
+                    "items": 44,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockFinancialStatements"
+                },
+                {
+                    "rows": 0,
+                    "items": 69,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMonthRevenue"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:15:22.674348+08:00",
+            "updated_at": "2026-11-07T18:18:39.865901+08:00"
+        },
+        {
+            "id": 3437,
+            "done": 41,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 41,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "supplementary-gap-audit-20261107"
+            },
+            "report": [
+                {
+                    "rows": 480,
+                    "items": 14,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMarketValue"
+                },
+                {
+                    "rows": 0,
+                    "items": 19,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarketValue"
+                },
+                {
+                    "rows": 0,
+                    "items": 4,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockPER"
+                },
+                {
+                    "rows": 0,
+                    "items": 4,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockPriceAdj"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:20:10.882419+08:00",
+            "updated_at": "2026-11-07T18:20:43.490604+08:00"
+        },
+        {
+            "id": 3438,
+            "done": 783,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 783,
+            "failed": 0,
+            "params": {
+                "end": "2024-03-29",
+                "start": "2021-08-11",
+                "purpose": "missing-emerging-master-history-20261107"
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanDailyShortSaleBalances"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStock10Year"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockAfterHoursFixedPriceTrading"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockBalanceSheet"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockBlockTrade"
+                },
+                {
+                    "rows": 7257,
+                    "items": 27,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockBrokerDailyConcentration"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockCashFlowsStatement"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockDayTrading"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockDayTradingBorrowingFeeRate"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockDispositionSecuritiesPeriod"
+                },
+                {
+                    "rows": 9,
+                    "items": 4,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockDividend"
+                },
+                {
+                    "rows": 0,
+                    "items": 23,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockDividend"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockDividendResult"
+                },
+                {
+                    "rows": 1206,
+                    "items": 27,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockFinancialStatements"
+                },
+                {
+                    "rows": 8398,
+                    "items": 15,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 12,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 1299,
+                    "items": 20,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+                },
+                {
+                    "rows": 0,
+                    "items": 7,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockLoanCollateralBalance"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarginMaintenance"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarginPurchaseShortSale"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarginShortSaleSuspension"
+                },
+                {
+                    "rows": 2018,
+                    "items": 14,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMarketValue"
+                },
+                {
+                    "rows": 0,
+                    "items": 13,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMarketValue"
+                },
+                {
+                    "rows": 421,
+                    "items": 27,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockMonthPrice"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMonthRevenue"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockPER"
+                },
+                {
+                    "rows": 8179,
+                    "items": 27,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockPrice"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockPriceAdj"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockPriceLimit"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockSecuritiesLending"
+                },
+                {
+                    "rows": 0,
+                    "items": 27,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockShareholding"
+                },
+                {
+                    "rows": 1708,
+                    "items": 27,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockWeekPrice"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:36:31.711821+08:00",
+            "updated_at": "2026-11-07T18:47:13.251447+08:00"
+        },
+        {
+            "id": 3439,
+            "done": 103,
+            "kind": "official",
+            "state": "completed",
+            "total": 103,
+            "failed": 0,
+            "params": {
+                "end": "2024-03-29",
+                "audit": "20261107-recovered-master-shares",
+                "start": "2023-10-26",
+                "purpose": "history-gaps"
+            },
+            "report": [
+                {
+                    "rows": 148,
+                    "items": 103,
+                    "status": "fetched",
+                    "dataset": "shares"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:47:32.942364+08:00",
+            "updated_at": "2026-11-07T19:15:23.915316+08:00"
+        },
+        {
+            "id": 3440,
+            "done": 107,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 107,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "period-gap-probes-20261107"
+            },
+            "report": [
+                {
+                    "rows": 11041,
+                    "items": 6,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 7,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 36,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockMonthPrice"
+                },
+                {
+                    "rows": 585,
+                    "items": 11,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockWeekPrice"
+                },
+                {
+                    "rows": 0,
+                    "items": 47,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockWeekPrice"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:53:21.765652+08:00",
+            "updated_at": "2026-11-07T18:55:15.603548+08:00"
+        },
+        {
+            "id": 3441,
+            "done": 1371,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 1371,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "holding-gap-repair-20261107"
+            },
+            "report": [
+                {
+                    "rows": 108960,
+                    "items": 1039,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 332,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T18:56:55.524473+08:00",
+            "updated_at": "2026-11-07T20:02:09.285599+08:00"
+        },
+        {
+            "id": 3442,
+            "done": 250,
+            "kind": "recalculate",
+            "state": "completed",
+            "total": 250,
+            "failed": 0,
+            "params": {
+                "end": "",
+                "start": "",
+                "market": "",
+                "profile": "finmind",
+                "purpose": "auto-analysis",
+                "rule_id": 0,
+                "symbols": null
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 250,
+                    "status": "fetched",
+                    "dataset": "analysis"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T19:37:40.515242+08:00",
+            "updated_at": "2026-11-07T19:38:09.743659+08:00"
+        },
+        {
+            "id": 3443,
+            "done": 250,
+            "kind": "recalculate",
+            "state": "completed",
+            "total": 250,
+            "failed": 0,
+            "params": {
+                "end": "",
+                "start": "",
+                "market": "",
+                "profile": "finmind",
+                "purpose": "auto-analysis",
+                "rule_id": 0,
+                "symbols": null
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 250,
+                    "status": "fetched",
+                    "dataset": "analysis"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T19:38:13.565538+08:00",
+            "updated_at": "2026-11-07T19:39:07.512172+08:00"
+        },
+        {
+            "id": 3444,
+            "done": 150,
+            "kind": "recalculate",
+            "state": "completed",
+            "total": 150,
+            "failed": 0,
+            "params": {
+                "end": "",
+                "start": "",
+                "market": "",
+                "profile": "finmind",
+                "purpose": "auto-analysis",
+                "rule_id": 0,
+                "symbols": null
+            },
+            "report": [
+                {
+                    "rows": 0,
+                    "items": 150,
+                    "status": "fetched",
+                    "dataset": "analysis"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T19:39:09.127237+08:00",
+            "updated_at": "2026-11-07T19:43:14.506106+08:00"
+        },
+        {
+            "id": 3445,
+            "done": 6,
+            "kind": "datasets",
+            "state": "completed",
+            "total": 6,
+            "failed": 0,
+            "params": {
+                "end": "2026-11-06",
+                "start": "2021-11-07",
+                "purpose": "holding-week-boundaries-20261107",
+                "symbols": [
+                    "2025",
+                    "6864",
+                    "6865",
+                    "6873",
+                    "7578",
+                    "8492"
+                ]
+            },
+            "report": [
+                {
+                    "rows": 17,
+                    "items": 1,
+                    "status": "fetched",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                },
+                {
+                    "rows": 0,
+                    "items": 5,
+                    "status": "no_data",
+                    "dataset": "TaiwanStockHoldingSharesPer"
+                }
+            ],
+            "message": "匯入完成；請查看資料覆蓋與缺口報告",
+            "created_at": "2026-11-07T19:52:09.805869+08:00",
+            "updated_at": "2026-11-07T19:52:14.97127+08:00"
+        }
+    ],
+    "repairs": [
+        {
+            "note": "依官方初始登錄及終止公告補建；納入歷史股票池，避免只查現有名冊",
+            "rows": 27,
+            "label": "補建漏列的已終止興櫃股票"
+        },
+        {
+            "note": "包含暖機期間；逐股查詢正式歷史資料，不以終止後價格回填",
+            "rows": 8179,
+            "label": "補建歷史興櫃股票的日行情"
+        },
+        {
+            "note": "含週月行情、籌碼及財務科目；不代表每個欄位皆適用或完整",
+            "rows": 22418,
+            "label": "補建歷史興櫃股票的其他資料"
+        },
+        {
+            "note": "逐日官方原始價量；無成交日期保留空價格，不造 K 棒",
+            "rows": 2773,
+            "label": "戰略新板歷史行情"
+        },
+        {
+            "note": "僅新增有明確當日股數且未已有其他來源的日期",
+            "rows": 20,
+            "label": "戰略新板歷史發行股數"
+        },
+        {
+            "note": "使用當日官方發行股數表；含私募總發行股數，不以今日股數回填",
+            "rows": 409618,
+            "label": "興櫃歷史有效發行股數"
+        },
+        {
+            "note": "只補缺漏，保留既有其他來源",
+            "rows": 2,
+            "label": "上市櫃官方補回行情"
+        },
+        {
+            "note": "保留一股等零股成交；最後成交價不當開盤，無效價量仍缺漏",
+            "rows": 4,
+            "label": "興櫃官方補回行情"
+        },
+        {
+            "note": "必須有明確買進、賣出股數；未列入表內的股票不補零",
+            "rows": 32,
+            "label": "上市櫃官方補回法人"
+        },
+        {
+            "note": "推導視圖，未新增虛構分點資料；原始股數、金額及筆數均須為零",
+            "rows": 800,
+            "label": "官方明確零成交的主力推導紀錄"
+        },
+        {
+            "note": "補齊查詢起點的期別邊界；尚不等同公告時間證據",
+            "rows": 220414,
+            "label": "2021 年第三季財報科目"
+        },
+        {
+            "note": "期間起點按月份對齊",
+            "rows": 4512,
+            "label": "2021 年 10／11 月月行情"
+        },
+        {
+            "note": "來源以次月首日索引：2021/10/01、11/01；保留原營收年月",
+            "rows": 3958,
+            "label": "2021 年 9／10 月營收"
+        },
+        {
+            "note": "補齊最新已公布週資料",
+            "rows": 47498,
+            "label": "2026/11/06 股東持股分級"
+        },
+        {
+            "note": "包含已終止基金；已核對沒有掛牌前行情衝突，僅填原本空白的日期",
+            "rows": 366,
+            "label": "官方 ETF 掛牌日期"
+        },
+        {
+            "note": "依櫃買中心歷年登錄表核對；不把轉上市櫃日期誤作最初登錄日",
+            "rows": 167,
+            "label": "歷史初始興櫃登錄日期"
+        },
+        {
+            "note": "包含停復牌、減資、分割、面額變更與終止交易；相互重疊的公告分別保留，非缺日筆數。潤泰新 2023 年減資採經交叉核對的公告轉載，來源另行標明",
+            "rows": 354,
+            "label": "已確認交易事件證據"
+        }
+    ],
+    "sources": [
+        {
+            "url": "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
+            "label": "證交所：每日行情"
+        },
+        {
+            "url": "https://www.twse.com.tw/zh/trading/foreign/t86.html",
+            "label": "證交所：三大法人買賣股數"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/emerging/dss005?date=2021%2F11%2F08&response=json",
+            "label": "櫃買：興櫃歷史發行股數"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/emerging/des010?date=2024%2F05%2F29&response=json",
+            "label": "櫃買：興櫃每日價量"
+        },
+        {
+            "url": "https://www.tpex.org.tw/www/zh-tw/psb/stkQuote?date=2023%2F11%2F01&response=json",
+            "label": "櫃買：戰略新板歷史價量"
+        },
+        {
+            "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+            "label": "官方證券辨識碼與掛牌日期"
+        },
+        {
+            "url": "https://www.tpex.org.tw/zh-tw/esb/listed/ipo.html",
+            "label": "櫃買中心：歷年興櫃登錄公司"
+        },
+        {
+            "url": "https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html",
+            "label": "證交所：指數歷史交易日期，獨立核對五年日曆"
+        },
+        {
+            "url": "https://www.tpex.org.tw/storage/eb_data/11203/11200012791.html",
+            "label": "櫃買中心：乂迪生終止興櫃官方公告"
+        },
+        {
+            "url": "https://www.tpex.org.tw/storage/eb_data/11508/11500053401.html",
+            "label": "00793B 官方終止交易公告"
+        },
+        {
+            "url": "https://www.tpex.org.tw/storage/eb_data/11508/11500053691.html",
+            "label": "00847B 官方終止交易公告"
+        }
+    ],
+    "core_counts": {
+        "prices": 3103553,
+        "shares": 3107029,
+        "broker_daily": 3055808,
+        "institutional": 2590244
+    },
+    "generated_at": "2026-11-07T20:05:48.632034+08:00",
+    "quality_pending": 0,
+    "analysis_pending": 0,
+    "analysis_results": [
+        {
+            "max": "2026-11-06",
+            "min": "2021-08-02",
+            "rows": 67737,
+            "symbols": 431,
+            "version": "finmind-15-v2-confirmed-no-trades"
+        },
+        {
+            "max": "2026-11-06",
+            "min": "2021-08-11",
+            "rows": 558660,
+            "symbols": 650,
+            "version": "finmind-15-v3-official-no-trades"
+        }
+    ]
+}

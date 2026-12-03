@@ -1,0 +1,66 @@
+{
+  "source": "臺灣證券交易所公開資訊觀測站／財報書電子書",
+  "registry": "https://doc.twse.com.tw/server-java/t57sb01",
+  "document_lookup": {
+    "step": 9,
+    "kind": "A",
+    "co_id": "<stock code>",
+    "filename": "<file>"
+  },
+  "unit": "thousands TWD",
+  "ticker": "TWSE:2317",
+  "column": "本期",
+  "lines": {
+    "bonds_payable": "2410",
+    "long_term_bank_loans": "2420",
+    "long_term_debt": "24XX",
+    "capital_surplus_conversion_option": "3272",
+    "minority": "3610",
+    "total_equity": "3XXX"
+  },
+  "filings": [
+    {
+      "file": "200604_2317_A02.pdf",
+      "sha256": "cc2c5a2103856696f8cd8f9486dff4c67b89e5bd36b27c976c61d05d6b53dc3a",
+      "filed_at": "2007-04-28T22:41:58+08:00",
+      "fiscal_end": "2006-12-31",
+      "balance_sheet_page": 7,
+      "bonds_payable": 28361558,
+      "long_term_bank_loans": 99127,
+      "long_term_debt": 28460685,
+      "capital_surplus_conversion_option": 1195200,
+      "parent_equity": 263159674,
+      "minority": 22256700,
+      "total_equity": 285416374
+    },
+    {
+      "file": "200702_2317_A02.pdf",
+      "sha256": "d92642477be804e4fae617998d9a439d584a38d81ffcbf0324b1e6a2011f6937",
+      "filed_at": "2007-09-11T18:03:32+08:00",
+      "fiscal_end": "2007-06-30",
+      "balance_sheet_page": 6,
+      "bonds_payable": 28559121,
+      "long_term_bank_loans": 69107,
+      "long_term_debt": 28628228,
+      "capital_surplus_conversion_option": 1195200,
+      "parent_equity": 305944573,
+      "minority": 26835077,
+      "total_equity": 332779650
+    },
+    {
+      "file": "200704_2317_A02.pdf",
+      "sha256": "fbdd142c6a6a8a660433f87d5663bf57aa7b440266f5249a196254ddde7af89a",
+      "filed_at": "2008-04-22T20:42:43+08:00",
+      "fiscal_end": "2007-12-31",
+      "balance_sheet_page": 7,
+      "bonds_payable": 28759958,
+      "long_term_bank_loans": 32404,
+      "long_term_debt": 28792362,
+      "capital_surplus_conversion_option": 1195200,
+      "parent_equity": 350690651,
+      "minority": 32814041,
+      "total_equity": 383504692,
+      "bond_note_page": 30
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+name: twstock
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: twstock
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/start.ps1 first}
+      POSTGRES_DB: twstock
+      TZ: Asia/Taipei
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twstock -d twstock"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    image: twstock-local:latest
+    build:
+      context: .
+      target: runtime
+      args:
+        WEB_BUILD_MODE: ${WEB_BUILD_MODE:-production}
+    environment: &app_environment
+      DATABASE_URL: postgres://twstock:${POSTGRES_PASSWORD}@postgres:5432/twstock?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      AUTO_IMPORT: ${AUTO_IMPORT:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      ADDITIONAL_ORIGINS: ${ADDITIONAL_ORIGINS:-}
+      TZ: Asia/Taipei
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/twstock", "healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["worker"]
+    environment:
+      <<: *app_environment
+      DOWNLOAD_CONCURRENCY: ${DOWNLOAD_CONCURRENCY:-4}
+      DB_POOL_MAX: 24
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  analysis:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["analysis-worker"]
+    environment: *app_environment
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  minute:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["minute-worker"]
+    environment:
+      <<: *app_environment
+      DOWNLOAD_CONCURRENCY: 1
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  realtime:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["realtime"]
+    environment: *app_environment
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  market:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["market-worker"]
+    environment: *app_environment
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  backtest:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["backtest-worker"]
+    environment:
+      <<: *app_environment
+      GOMEMLIMIT: 768MiB
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  screening:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["screening-worker"]
+    environment:
+      <<: *app_environment
+      GOMEMLIMIT: 768MiB
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: tests
+    environment:
+      TEST_DATABASE_URL: postgres://twstock:${POSTGRES_PASSWORD}@postgres:5432/twstock?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  app_secrets:
+

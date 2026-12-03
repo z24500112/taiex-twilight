@@ -1,0 +1,35 @@
+//@version=6
+indicator("Pine TW Call Argument Values 6", precision=10)
+active = time >= 1793667600000 and time <= 1795482000000
+sample = active and dayofmonth % 3 != 1
+numeric(simple float x) => x[1]
+stringCode(series string x) => na(x[1]) ? -1 : x[1] == "A" ? 1 : 0
+constantString(simple string x) => na(x[1]) ? -1 : x[1] == "A" ? 1 : 0
+booleanCode(series bool x) => x[1] ? 1 : 0
+named(series float first, series float second=20) => first[1] + second[1]
+type Boxed
+    float value
+objectBefore(Boxed obj) =>
+    Boxed prior = obj[1]
+    na(prior) ? na : prior.value
+arrayBefore(array<float> obj) =>
+    array<float> prior = obj[1]
+    na(prior) ? na : prior.first()
+current = Boxed.new(close)
+collection = array.from(close)
+series string word = dayofmonth % 2 == 0 ? "A" : "BB"
+a = sample ? numeric(12) : na
+b = sample ? stringCode(word) : na
+c = sample ? constantString("A") : na
+d = sample ? booleanCode(close > open) : na
+e = sample ? named(first=close) : na
+f = sample ? objectBefore(current) : na
+g = sample ? arrayBefore(collection) : na
+plot(active ? time_close : na, "TWA Clock")
+plot(a, "TWA Number")
+plot(b, "TWA String")
+plot(c, "TWA SimpleString")
+plot(d, "TWA Bool")
+plot(e, "TWA NamedDefault")
+plot(f, "TWA Object")
+plot(g, "TWA Array")

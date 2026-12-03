@@ -1,0 +1,164 @@
+{
+  "watchdog_ms": 30000,
+  "cases": [
+    {
+      "fixture": "pine-tv-taiwan-signed-volume-20261128.json",
+      "fixture_sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd",
+      "id": "self-1",
+      "source_sha256": "2d3577fb00bcc06c6e56b127651185dbfa81b603ec1acc33d32347d7dcc61c74",
+      "csv_sha256": "cfde99186a94ad7681b65021e6b4ab0dcef93a3b5c2bfd8dfaacabedc0c36e2d",
+      "runtime_sha256": "acaca321f2faa92e75af424a94b07954c45fa76faaa75d72adf380ca06987d7f",
+      "lane": "native",
+      "attempts": [
+        {
+          "execution": "concurrent-browser-suites",
+          "result": {
+            "status": "timeout",
+            "reads": [
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ],
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "execution": "sequential-browser",
+          "started_at": "2026-11-28T16:46:16.725Z",
+          "duration_ms": 22333,
+          "result": {
+            "status": "model",
+            "compared": 8400,
+            "differences": 0
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "pine-tv-taiwan-nested-history-20261128.json",
+      "fixture_sha256": "e8f27620828d26e6dee6e66e76f768efd6f639b4b2fabb89428198232a7b2327",
+      "id": "signed-repeat",
+      "source_sha256": "2d3577fb00bcc06c6e56b127651185dbfa81b603ec1acc33d32347d7dcc61c74",
+      "csv_sha256": "cfde99186a94ad7681b65021e6b4ab0dcef93a3b5c2bfd8dfaacabedc0c36e2d",
+      "runtime_sha256": "acaca321f2faa92e75af424a94b07954c45fa76faaa75d72adf380ca06987d7f",
+      "lane": "native",
+      "attempts": [
+        {
+          "execution": "concurrent-browser-suites",
+          "result": {
+            "status": "timeout",
+            "reads": [
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ],
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "execution": "sequential-browser",
+          "started_at": "2026-11-28T16:46:39.098Z",
+          "duration_ms": 21637,
+          "result": {
+            "status": "model",
+            "compared": 8400,
+            "differences": 0
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "pine-tv-taiwan-signed-volume-repeat-20261129.json",
+      "fixture_sha256": "0f0226425c4fe1dd32251b64f60b33c62d3612a1c6b347be47aa9cdd47f1744f",
+      "id": "repeat-1",
+      "source_sha256": "0f3c8a803c5ea2f15111858150a361ce65371135b80d614a95f7f90dcb527440",
+      "csv_sha256": "c08ec022e59252981717dfb272a8c60118e251a65a34eec5be27cbbbd7c5ad25",
+      "runtime_sha256": "acaca321f2faa92e75af424a94b07954c45fa76faaa75d72adf380ca06987d7f",
+      "lane": "native",
+      "attempts": [
+        {
+          "execution": "concurrent-browser-suites",
+          "result": {
+            "status": "timeout",
+            "reads": [
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ],
+              [
+                "library",
+                "TradingView",
+                "ta",
+                14
+              ],
+              [
+                "library",
+                "TradingView",
+                "RelativeValue",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "execution": "sequential-browser",
+          "started_at": "2026-11-28T16:47:00.753Z",
+          "duration_ms": 20657,
+          "result": {
+            "status": "model",
+            "compared": 8400,
+            "differences": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine Taiwan Aggression 6", dynamic_requests=true)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+active = time >= timestamp("Asia/Taipei", 2026, 11, 6, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 21, 0, 0)
+peer = ticker.new("TWSE", "3321", session.regular, adjustment.none)
+int side = aggressor_side
+int week = request.security(peer, "1W", aggressor_side)
+int flag = side == aggressor.buy ? 1 : side == aggressor.sell ? -1 : 0
+if active
+    log.info("SLQ~" + quote(time, time_close, open, high, low, close, volume))
+    log.info("SLA~" + n(time) + "~|" + n(side) + "/" + n(week) + "/" + n(flag) + "/" + n(aggressor.buy) + "/" + n(aggressor.sell) + "|")
+plot(flag, "Aggressor")

@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine Taiwan Plot Offset 6 series", overlay=true, precision=6)
+shiftBars = input.int(3, "Shift bars", minval=1, maxval=30)
+src = close + dayofmonth / 100.0 + minute / 10000.0
+plot(src, "PTO_RAW", color=#424242)
+fwd = plot(src + 25.0, "PTO_FWD", color=#2962FF, linewidth=3, offset=shiftBars)
+bwd = plot(src - 30.0, "PTO_BACK", color=#F23645, linewidth=2, offset=-2)
+edge = plot(src + 50.0, "PTO_EDGE", color=#089981, offset=shiftBars)
+fill(fwd, edge, #089981)
+plotchar(dayofmonth % 2 == 0 ? src + 65.0 : na, "PTO_CHAR", char="X", location=location.absolute, color=#7B1FA2, offset=shiftBars)
+plot(time_close, "PTO_CLOSE_TIME", display=display.none)
+sh = 1 + dayofmonth % 4
+plot(src - 62.0, "PTO_SERIES", color=#FF6D00, offset=sh)

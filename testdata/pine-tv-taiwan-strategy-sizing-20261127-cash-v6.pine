@@ -1,0 +1,35 @@
+//@version=6
+strategy("TW size cash quote 6", initial_capital=100000, default_qty_type=strategy.cash, default_qty_value=25000, precision=10)
+if time == 1793581200000
+    strategy.entry("L", strategy.long)
+if time == 1793754000000
+    strategy.entry("R", strategy.short)
+if time == 1793926800000
+    strategy.close("R")
+if time == 1794272400000
+    strategy.order("Q", strategy.long)
+if time == 1794445200000
+    strategy.close("Q")
+if time == 1794877200000
+    strategy.entry("X", strategy.long, qty=2)
+if time == 1795050000000
+    strategy.close("X")
+if time == 1795395600000
+    strategy.entry("O", strategy.short)
+plot(time_close, "End")
+plot(volume, "Shares")
+plot(strategy.position_size, "S_position_size")
+plot(strategy.position_avg_price, "S_position_avg_price")
+plot(strategy.equity, "S_equity")
+plot(strategy.netprofit, "S_netprofit")
+plot(strategy.openprofit, "S_openprofit")
+plot(strategy.closedtrades, "S_closedtrades")
+plot(1, strategy.fixed)
+plot(2, strategy.cash)
+plot(3, strategy.percent_of_equity)
+plot(4, strategy.commission.cash_per_order)
+plot(5, strategy.commission.cash_per_contract)
+plot(6, strategy.commission.percent)
+plot(strategy.default_entry_qty(open), "AtOpen")
+plot(strategy.default_entry_qty(close), "AtClose")
+plot(strategy.default_entry_qty(2500), "At2500")

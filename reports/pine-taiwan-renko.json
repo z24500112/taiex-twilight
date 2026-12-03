@@ -1,0 +1,3601 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "manifest": "pine-tv-taiwan-renko-20261125.json",
+  "manifest_sha256": "2d0090250e563c22419eeccdf2987291e9e729de119a74fb61a377e729c87a93",
+  "siteArchive": "pine-site-taiwan-price-grid-20261124.json.gz",
+  "site_sha256": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",
+  "calendar": "pine-site-calendar-multiples-20261124.json",
+  "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+  "gridChecks": {
+    "sameScriptReexportBars": 367,
+    "hostResolutionAlignment": {
+      "compared": 56104,
+      "differences": 0
+    },
+    "grids": [
+      {
+        "timeframe": "1D",
+        "ordinaryBars": 367,
+        "lengths": [
+          {
+            "length": 1,
+            "observed": [
+              2
+            ],
+            "expectedAtr": 2.2,
+            "actualAtr": 2.1999999999999993,
+            "siteBox": 2.2,
+            "matches": false
+          },
+          {
+            "length": 2,
+            "observed": [
+              1.5
+            ],
+            "expectedAtr": 2.0514945007,
+            "actualAtr": 2.0514945006545786,
+            "siteBox": 2.05,
+            "matches": false
+          },
+          {
+            "length": 3,
+            "observed": [
+              1.5
+            ],
+            "expectedAtr": 1.9607528621,
+            "actualAtr": 1.960752862076337,
+            "siteBox": 1.96,
+            "matches": false
+          },
+          {
+            "length": 7,
+            "observed": [
+              1.5
+            ],
+            "expectedAtr": 1.7858829548,
+            "actualAtr": 1.7858829548408206,
+            "siteBox": 1.79,
+            "matches": false
+          },
+          {
+            "length": 14,
+            "observed": [
+              0.7
+            ],
+            "expectedAtr": 1.5728063834,
+            "actualAtr": 1.5728063833650807,
+            "siteBox": 1.57,
+            "matches": false
+          },
+          {
+            "length": 28,
+            "observed": [
+              1.5
+            ],
+            "expectedAtr": 1.3367017139,
+            "actualAtr": 1.3367017139408415,
+            "siteBox": 1.34,
+            "matches": false
+          },
+          {
+            "length": 50,
+            "observed": [
+              1
+            ],
+            "expectedAtr": 1.1889835419,
+            "actualAtr": 1.1889835419099384,
+            "siteBox": 1.19,
+            "matches": false
+          }
+        ]
+      },
+      {
+        "timeframe": "1W",
+        "ordinaryBars": 77,
+        "lengths": [
+          {
+            "length": 1,
+            "observed": [
+              6
+            ],
+            "expectedAtr": 6.15,
+            "actualAtr": 6.149999999999999,
+            "siteBox": 6.15,
+            "matches": false
+          },
+          {
+            "length": 2,
+            "observed": [
+              4
+            ],
+            "expectedAtr": 5.1638129635,
+            "actualAtr": 5.163812963492392,
+            "siteBox": 5.16,
+            "matches": false
+          },
+          {
+            "length": 3,
+            "observed": [
+              2
+            ],
+            "expectedAtr": 4.5142212398,
+            "actualAtr": 4.5142212398131205,
+            "siteBox": 4.51,
+            "matches": false
+          },
+          {
+            "length": 7,
+            "observed": [
+              3
+            ],
+            "expectedAtr": 3.376694384,
+            "actualAtr": 3.3766943840395918,
+            "siteBox": 3.38,
+            "matches": false
+          },
+          {
+            "length": 14,
+            "observed": [
+              2.5
+            ],
+            "expectedAtr": 2.8202003255,
+            "actualAtr": 2.8202003254644823,
+            "siteBox": 2.82,
+            "matches": false
+          },
+          {
+            "length": 28,
+            "observed": [
+              2
+            ],
+            "expectedAtr": 2.2518418289,
+            "actualAtr": 2.2518418288899973,
+            "siteBox": 2.25,
+            "matches": false
+          },
+          {
+            "length": 50,
+            "observed": [
+              2
+            ],
+            "expectedAtr": 1.791196069,
+            "actualAtr": 1.791196068960387,
+            "siteBox": 1.79,
+            "matches": false
+          }
+        ]
+      },
+      {
+        "timeframe": "60",
+        "ordinaryBars": 1835,
+        "lengths": [
+          {
+            "length": 1,
+            "observed": [
+              0.85
+            ],
+            "expectedAtr": 0.26,
+            "actualAtr": 0.259999999999998,
+            "siteBox": 0.26,
+            "matches": false
+          },
+          {
+            "length": 2,
+            "observed": [
+              1
+            ],
+            "expectedAtr": 0.4454027641,
+            "actualAtr": 0.44540276406288415,
+            "siteBox": 0.45,
+            "matches": false
+          },
+          {
+            "length": 3,
+            "observed": [
+              0.8
+            ],
+            "expectedAtr": 0.5142472708,
+            "actualAtr": 0.514247270761696,
+            "siteBox": 0.51,
+            "matches": false
+          },
+          {
+            "length": 7,
+            "observed": [
+              0.75
+            ],
+            "expectedAtr": 0.5676295742,
+            "actualAtr": 0.5676295742209942,
+            "siteBox": 0.57,
+            "matches": false
+          },
+          {
+            "length": 14,
+            "observed": [
+              0.65
+            ],
+            "expectedAtr": 0.5779666058,
+            "actualAtr": 0.5779666058124098,
+            "siteBox": 0.58,
+            "matches": false
+          },
+          {
+            "length": 28,
+            "observed": [
+              0.6
+            ],
+            "expectedAtr": 0.5752350068,
+            "actualAtr": 0.5752350068255073,
+            "siteBox": 0.58,
+            "matches": false
+          },
+          {
+            "length": 50,
+            "observed": [
+              0.55
+            ],
+            "expectedAtr": 0.5488814688,
+            "actualAtr": 0.5488814688144238,
+            "siteBox": 0.55,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "timeframe": "30",
+        "ordinaryBars": null,
+        "lengths": [
+          {
+            "length": 1,
+            "observed": [
+              0.35
+            ],
+            "expectedAtr": 0.26,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 2,
+            "observed": [
+              0.45
+            ],
+            "expectedAtr": 0.2945517196,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 3,
+            "observed": [
+              0.7
+            ],
+            "expectedAtr": 0.3347104451,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 7,
+            "observed": [
+              0.5
+            ],
+            "expectedAtr": 0.3885712235,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 14,
+            "observed": [
+              0.55
+            ],
+            "expectedAtr": 0.4045623826,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 28,
+            "observed": [
+              0.45
+            ],
+            "expectedAtr": 0.4117367545,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          },
+          {
+            "length": 50,
+            "observed": [
+              0.45
+            ],
+            "expectedAtr": 0.4087121654,
+            "actualAtr": null,
+            "siteBox": null,
+            "matches": null
+          }
+        ],
+        "reason": "Pine Logs contain only the lower timeframe bars selected by the host resolution"
+      }
+    ],
+    "sources": [
+      {
+        "symbol": "TWSE_DLY:00981A",
+        "periods": [
+          {
+            "timeframe": "1D",
+            "differentOrdinaryBars": 0,
+            "checks": [
+              {
+                "length": 7,
+                "ordinaryAtr": 1.7858829548,
+                "boxes": {
+                  "default": [
+                    1.5
+                  ],
+                  "close": [
+                    1.5
+                  ],
+                  "wicks": [
+                    1.5
+                  ],
+                  "ohlc": [
+                    1.5
+                  ],
+                  "explicit": [
+                    1.5
+                  ]
+                }
+              },
+              {
+                "length": 14,
+                "ordinaryAtr": 1.5728063834,
+                "boxes": {
+                  "default": [
+                    0.7
+                  ],
+                  "close": [
+                    0.7
+                  ],
+                  "wicks": [
+                    0.7
+                  ],
+                  "ohlc": [
+                    0.7
+                  ],
+                  "explicit": [
+                    0.7
+                  ]
+                }
+              },
+              {
+                "length": 28,
+                "ordinaryAtr": 1.3367017139,
+                "boxes": {
+                  "default": [
+                    1.5
+                  ],
+                  "close": [
+                    1.5
+                  ],
+                  "wicks": [
+                    1.5
+                  ],
+                  "ohlc": [
+                    1.5
+                  ],
+                  "explicit": [
+                    1.5
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "timeframe": "60",
+            "differentOrdinaryBars": 0,
+            "checks": [
+              {
+                "length": 7,
+                "ordinaryAtr": 0.5676295742,
+                "boxes": {
+                  "default": [
+                    0.75
+                  ],
+                  "close": [
+                    0.75
+                  ],
+                  "wicks": [
+                    0.75
+                  ],
+                  "ohlc": [
+                    0.75
+                  ],
+                  "explicit": [
+                    0.75
+                  ]
+                }
+              },
+              {
+                "length": 14,
+                "ordinaryAtr": 0.5779666058,
+                "boxes": {
+                  "default": [
+                    0.65
+                  ],
+                  "close": [
+                    0.65
+                  ],
+                  "wicks": [
+                    0.65
+                  ],
+                  "ohlc": [
+                    0.65
+                  ],
+                  "explicit": [
+                    0.65
+                  ]
+                }
+              },
+              {
+                "length": 28,
+                "ordinaryAtr": 0.5752350068,
+                "boxes": {
+                  "default": [
+                    0.6
+                  ],
+                  "close": [
+                    0.6
+                  ],
+                  "wicks": [
+                    0.6
+                  ],
+                  "ohlc": [
+                    0.6
+                  ],
+                  "explicit": [
+                    0.6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "symbol": "TWSE_DLY:2330",
+        "periods": [
+          {
+            "timeframe": "1D",
+            "differentOrdinaryBars": 0,
+            "checks": [
+              {
+                "length": 7,
+                "ordinaryAtr": 122.3597943506,
+                "boxes": {
+                  "default": [
+                    95
+                  ],
+                  "close": [
+                    95
+                  ],
+                  "wicks": [
+                    95
+                  ],
+                  "ohlc": [
+                    95
+                  ],
+                  "explicit": [
+                    95
+                  ]
+                }
+              },
+              {
+                "length": 14,
+                "ordinaryAtr": 96.4183529692,
+                "boxes": {
+                  "default": [
+                    45
+                  ],
+                  "close": [
+                    45
+                  ],
+                  "wicks": [
+                    45
+                  ],
+                  "ohlc": [
+                    45
+                  ],
+                  "explicit": [
+                    45
+                  ]
+                }
+              },
+              {
+                "length": 28,
+                "ordinaryAtr": 75.6890627757,
+                "boxes": {
+                  "default": [
+                    70
+                  ],
+                  "close": [
+                    70
+                  ],
+                  "wicks": [
+                    70
+                  ],
+                  "ohlc": [
+                    70
+                  ],
+                  "explicit": [
+                    70
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "timeframe": "60",
+            "differentOrdinaryBars": 0,
+            "checks": [
+              {
+                "length": 7,
+                "ordinaryAtr": 52.8860268947,
+                "boxes": {
+                  "default": [
+                    65
+                  ],
+                  "close": [
+                    65
+                  ],
+                  "wicks": [
+                    65
+                  ],
+                  "ohlc": [
+                    65
+                  ],
+                  "explicit": [
+                    65
+                  ]
+                }
+              },
+              {
+                "length": 14,
+                "ordinaryAtr": 49.1665157558,
+                "boxes": {
+                  "default": [
+                    55
+                  ],
+                  "close": [
+                    55
+                  ],
+                  "wicks": [
+                    55
+                  ],
+                  "ohlc": [
+                    55
+                  ],
+                  "explicit": [
+                    55
+                  ]
+                }
+              },
+              {
+                "length": 28,
+                "ordinaryAtr": 44.131504835,
+                "boxes": {
+                  "default": [
+                    35
+                  ],
+                  "close": [
+                    35
+                  ],
+                  "wicks": [
+                    35
+                  ],
+                  "ohlc": [
+                    35
+                  ],
+                  "explicit": [
+                    35
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "replayChecks": {
+    "observedWidth": 0.7,
+    "siteComparison": {
+      "checks": {
+        "time": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "closeTime": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "open": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "high": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "low": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "close": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1748307600000
+        },
+        "volume": {
+          "compared": 366,
+          "missing": 0,
+          "differences": 7,
+          "firstValid": 1748307600000,
+          "examples": [
+            {
+              "time": 1777510800000,
+              "expected": 403590810,
+              "actual": 403590807,
+              "present": true
+            },
+            {
+              "time": 1778202000000,
+              "expected": 535264190,
+              "actual": 535264194,
+              "present": true
+            },
+            {
+              "time": 1778806800000,
+              "expected": 462469870,
+              "actual": 462469869,
+              "present": true
+            },
+            {
+              "time": 1780621200000,
+              "expected": 342381980,
+              "actual": 342381984,
+              "present": true
+            },
+            {
+              "time": 1781226000000,
+              "expected": 279475640,
+              "actual": 279475644,
+              "present": true
+            },
+            {
+              "time": 1782435600000,
+              "expected": 360201050,
+              "actual": 360201055,
+              "present": true
+            }
+          ]
+        }
+      },
+      "totals": {
+        "compared": 2562,
+        "missing": 0,
+        "differences": 7
+      }
+    },
+    "nativeBricks": {
+      "nativeQuotes": {
+        "rows": 102,
+        "checks": {
+          "time": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "closeTime": {
+            "compared": 102,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "open": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "close": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          }
+        },
+        "totals": {
+          "compared": 408,
+          "missing": 1,
+          "differences": 0
+        }
+      },
+      "siteQuotes": {
+        "rows": 102,
+        "checks": {
+          "time": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "closeTime": {
+            "compared": 102,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "open": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          },
+          "close": {
+            "compared": 102,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1751504400000
+          }
+        },
+        "totals": {
+          "compared": 408,
+          "missing": 1,
+          "differences": 0
+        }
+      }
+    },
+    "replay": [
+      {
+        "id": "replay-current",
+        "cutoff": 1795568400000,
+        "atr": 1.5728063833650807,
+        "width": 0.7,
+        "localBox": 1.57,
+        "confirmedHistory": 1795482000000,
+        "sameInputPriceData": 367,
+        "withObservedWidth": {
+          "checks": {
+            "time": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1756429200000
+            },
+            "index": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1756429200000
+            },
+            "open": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1756429200000
+            },
+            "close": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1756429200000
+            }
+          },
+          "totals": {
+            "compared": 1200,
+            "missing": 0,
+            "differences": 0
+          }
+        },
+        "withSiteWidth": {
+          "checks": {
+            "time": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 300,
+              "firstValid": 1756429200000,
+              "examples": [
+                {
+                  "time": 1756429200000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756688400000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756774800000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756861200000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756947600000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1757034000000,
+                  "expected": 1754614800000,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "index": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 300,
+              "firstValid": 1756429200000,
+              "examples": [
+                {
+                  "time": 1756429200000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756688400000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756774800000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756861200000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756947600000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1757034000000,
+                  "expected": 2,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "open": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 300,
+              "firstValid": 1756429200000,
+              "examples": [
+                {
+                  "time": 1756429200000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756688400000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756774800000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756861200000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756947600000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1757034000000,
+                  "expected": 11.9,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "close": {
+              "compared": 300,
+              "missing": 0,
+              "differences": 300,
+              "firstValid": 1756429200000,
+              "examples": [
+                {
+                  "time": 1756429200000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756688400000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756774800000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756861200000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1756947600000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1757034000000,
+                  "expected": 12.6,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            }
+          },
+          "totals": {
+            "compared": 1200,
+            "missing": 0,
+            "differences": 1200
+          }
+        },
+        "changesFromFullHistory": []
+      },
+      {
+        "id": "replay-april",
+        "cutoff": 1775696400000,
+        "atr": 0.7858486730932819,
+        "width": 0.7,
+        "localBox": 0.79,
+        "confirmedHistory": 1775610000000,
+        "sameInputPriceData": 211,
+        "withObservedWidth": {
+          "checks": {
+            "time": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "index": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "open": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "close": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 0,
+              "firstValid": 1753923600000
+            }
+          },
+          "totals": {
+            "compared": 844,
+            "missing": 184,
+            "differences": 0
+          }
+        },
+        "withSiteWidth": {
+          "checks": {
+            "time": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 112,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1755478800000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                },
+                {
+                  "time": 1755565200000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                },
+                {
+                  "time": 1755651600000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                },
+                {
+                  "time": 1755738000000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                },
+                {
+                  "time": 1755824400000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                },
+                {
+                  "time": 1756083600000,
+                  "expected": 1754614800000,
+                  "actual": 1753923600000,
+                  "present": true
+                }
+              ]
+            },
+            "index": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 100,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1755478800000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                },
+                {
+                  "time": 1755565200000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                },
+                {
+                  "time": 1755651600000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                },
+                {
+                  "time": 1755738000000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                },
+                {
+                  "time": 1755824400000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                },
+                {
+                  "time": 1756083600000,
+                  "expected": 2,
+                  "actual": 1,
+                  "present": true
+                }
+              ]
+            },
+            "open": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 165,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 10.5,
+                  "actual": 10.27,
+                  "present": true
+                }
+              ]
+            },
+            "close": {
+              "compared": 211,
+              "missing": 46,
+              "differences": 165,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 11.2,
+                  "actual": 11.06,
+                  "present": true
+                }
+              ]
+            }
+          },
+          "totals": {
+            "compared": 844,
+            "missing": 184,
+            "differences": 542
+          }
+        },
+        "changesFromFullHistory": [
+          {
+            "time": 1775696400000,
+            "current": [
+              "1775696400000,1775712300000,22.4,22.79,22.26,22.58,222254859,0.7858486731",
+              "1775610000001,17,21,21.7",
+              "1775610000000,1775631600000,21.83,22.23,21.79,22.2,277320692,0.8009139556",
+              "1775610000001,17,21,21.7"
+            ],
+            "replay": [
+              "1775696400000,1775712300000,22.4,22.79,22.26,22.58,222254859,0.7858486731",
+              "1775696400000,18,21.7,22.4",
+              "1775610000000,1775631600000,21.83,22.23,21.79,22.2,277320692,0.8009139556",
+              "1775696400000,18,21.7,22.4"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "replay-august",
+        "cutoff": 1787101200000,
+        "atr": 1.0907567757702197,
+        "width": 0.7,
+        "localBox": 1.09,
+        "confirmedHistory": 1787014800000,
+        "sameInputPriceData": 302,
+        "withObservedWidth": {
+          "checks": {
+            "time": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "index": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "open": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 0,
+              "firstValid": 1753923600000
+            },
+            "close": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 0,
+              "firstValid": 1753923600000
+            }
+          },
+          "totals": {
+            "compared": 1200,
+            "missing": 176,
+            "differences": 0
+          }
+        },
+        "withSiteWidth": {
+          "checks": {
+            "time": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 231,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 1751504400000,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "index": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 256,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 0,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "open": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 256,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 10.5,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            },
+            "close": {
+              "compared": 300,
+              "missing": 44,
+              "differences": 256,
+              "firstValid": 1753923600000,
+              "examples": [
+                {
+                  "time": 1753923600000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754010000000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754269200000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754355600000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754442000000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                },
+                {
+                  "time": 1754528400000,
+                  "expected": 11.2,
+                  "actual": null,
+                  "present": true
+                }
+              ]
+            }
+          },
+          "totals": {
+            "compared": 1200,
+            "missing": 176,
+            "differences": 999
+          }
+        },
+        "changesFromFullHistory": [
+          {
+            "time": 1787101200000,
+            "current": [
+              "1787101200000,1787117100000,28.65,29.54,28.65,29.06,234849451,1.0907567758",
+              "1786582800000,64,28.7,29.4",
+              "1787014800000,1787036400000,30.48,30.5,29.5,29.61,217130318,1.1008149893",
+              "1786582800000,64,28.7,29.4"
+            ],
+            "replay": [
+              "1787101200000,1787117100000,28.65,29.54,28.65,29.06,234849451,1.0907567758",
+              "1786669200000,65,29.4,30.1",
+              "1787014800000,1787036400000,30.48,30.5,29.5,29.61,217130318,1.1008149893",
+              "1786669200000,65,29.4,30.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "pending: TradingView ATR grid selection"
+  },
+  "stringOrder": {
+    "nativeInputs": 75,
+    "captures": [
+      "ticker-v6",
+      "ticker-v6-repeat"
+    ],
+    "differences": [
+      {
+        "key": "renkoInherit",
+        "first": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+        "repeat": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+      },
+      {
+        "key": "renkoModify",
+        "first": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+        "repeat": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "ticker-v6",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795568400000,
+            "examples": [
+              {
+                "time": 1795568400000,
+                "expected": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "actual": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "present": true
+              }
+            ]
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795568400000,
+            "examples": [
+              {
+                "time": 1795568400000,
+                "expected": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "actual": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "present": true
+              }
+            ]
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 245,
+          "missing": 0,
+          "differences": 2
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [
+          "renkoInherit",
+          "renkoModify"
+        ],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795568400000,
+            "examples": [
+              {
+                "time": 1795568400000,
+                "expected": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "actual": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "present": true
+              }
+            ]
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795568400000,
+            "examples": [
+              {
+                "time": 1795568400000,
+                "expected": "={\"inputs\":{\"percentageLTP\":0.75,\"sources\":\"OHLC\",\"style\":\"PercentageLTP\",\"wicks\":true},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "actual": "={\"inputs\":{\"wicks\":true,\"style\":\"PercentageLTP\",\"sources\":\"OHLC\",\"percentageLTP\":0.75},\"symbol\":{\"adjustment\":\"none\",\"symbol\":\"TWSE_DLY:00981A\"},\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+                "present": true
+              }
+            ]
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 239,
+          "missing": 0,
+          "differences": 2
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 2
+        },
+        "orderDifferences": [
+          "renkoInherit",
+          "renkoModify"
+        ],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ticker-v6-repeat",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 245,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 239,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ticker-v5",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 75,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 244,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "renkoFixed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAtrDec": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoPct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreak": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigure": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigureAtr": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "pointFigurePct": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "kagiTraditional": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "raw": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoNamed": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoInherit": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoModify": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoStandard": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "heikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoOnHeikin": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "lineBreakOnRenko": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoReg": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "renkoAliases": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "brickTime": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickOpen": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          },
+          "brickClose": {
+            "compared": 73,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1785978000000
+          }
+        },
+        "totals": {
+          "compared": 238,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ],
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "modifier-v5",
+      "version": 5,
+      "native": {
+        "status": "model",
+        "checks": {
+          "fixedM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "fixedI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare0": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare1": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare2": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare3": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare4": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          }
+        },
+        "totals": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "fixedM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "fixedI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare0": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare1": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare2": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare3": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare4": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          }
+        },
+        "totals": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": []
+      }
+    },
+    {
+      "id": "modifier-v6",
+      "version": 6,
+      "native": {
+        "status": "model",
+        "checks": {
+          "fixedM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "fixedI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare0": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare1": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare2": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare3": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare4": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          }
+        },
+        "totals": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": []
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "fixedM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "fixedI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "atrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pctI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "pfAtrI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "lbI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgM": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "kgI": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare0": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare1": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare2": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare3": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          },
+          "bare4": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795482000000
+          }
+        },
+        "totals": {
+          "compared": 19,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": []
+      }
+    },
+    {
+      "id": "legacy-v1",
+      "version": 1,
+      "native": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1752,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 6,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "legacy-v2",
+      "version": 2,
+      "native": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1752,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 6,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ],
+          [
+            "symbol",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "legacy-v3",
+      "version": 3,
+      "native": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1752,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 6,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "legacy-v4",
+      "version": 4,
+      "native": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1800,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 0,
+          "cutoff": 0
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      },
+      "independent": {
+        "status": "model",
+        "checks": {
+          "Renko ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Line ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Point ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Kagi ID": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Symbol Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          },
+          "Renko Literal Close": {
+            "compared": 292,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756429200000
+          }
+        },
+        "totals": {
+          "compared": 1752,
+          "missing": 0,
+          "differences": 0
+        },
+        "omissions": {
+          "prices": 6,
+          "cutoff": 2
+        },
+        "orderDifferences": [],
+        "reads": [
+          [
+            "bars",
+            "={\"inputs\":{\"boxSize\":0.7,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:00981A\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+            "1D"
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 7972,
+      "missing": 0,
+      "differences": 2
+    },
+    "independent": {
+      "compared": 7762,
+      "missing": 0,
+      "differences": 2
+    }
+  }
+}

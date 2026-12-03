@@ -1,0 +1,13 @@
+//@version=6
+indicator("Pine Taiwan 3321 Split History 6", precision=12)
+n(x) => str.tostring(x, "#.################")
+stk = "TWSE:3321"
+a = request.splits(stk, splits.numerator, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+a0 = request.splits(stk, splits.numerator, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+e = request.splits(stk, splits.denominator, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on)
+e0 = request.splits(stk, splits.denominator, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+filled = request.splits(stk, splits.numerator, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+filled0 = request.splits(stk, splits.numerator, gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+if barstate.isfirst or barstate.islast or not na(a) or not na(a0)
+    log.info("TW3321HISTORY~" + syminfo.tickerid + "~" + timeframe.period + "~" + n(time) + "~" + n(time_close) + "~" + n(a) + "," + n(a0) + "," + n(e) + "," + n(e0) + "," + n(filled) + "," + n(filled0))
+plot(a, "Split numerator", display=display.none)

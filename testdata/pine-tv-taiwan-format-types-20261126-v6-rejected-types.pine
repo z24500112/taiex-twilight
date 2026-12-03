@@ -1,0 +1,12 @@
+//@version=6
+indicator("Pine Taiwan format rejected arguments 6")
+shade = input.color(#e6cf1920, "Tint")
+formatted = str.format("{0}", shade)
+literalFormat = str.tostring(value=#e6cf1920, format="0.00")
+array<color> palette = array.from(shade)
+arrayText = str.tostring(palette)
+matrix<float> values = matrix.new<float>(1, 2, close)
+log.warning("Price and tint {0} {1}", close, shade)
+log.error("Pair {0}", values)
+log.info(shade)
+plot(close)

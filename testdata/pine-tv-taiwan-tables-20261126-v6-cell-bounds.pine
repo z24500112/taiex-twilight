@@ -1,0 +1,7 @@
+//@version=6
+indicator("Pine Taiwan Table Cell Bounds 6", precision=10)
+active = time == 1795136400000
+var table panel = table.new(position.top_right, 3, 3)
+if active
+    table.cell(panel, 3, 0, "Out")
+plot(close, "TTErrorGate")

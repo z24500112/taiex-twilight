@@ -1,0 +1,12 @@
+//@version=4
+study("TW filing share bases v4", precision=4)
+plot(financial("TWSE_DLY:2330", "BASIC_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_on), title="basic event")
+plot(financial("TWSE_DLY:2330", "BASIC_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_off), title="basic carry")
+plot(financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_on), title="diluted event")
+plot(financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_off), title="diluted carry")
+plot(financial("TWSE_DLY:2330", "EARNINGS_PER_SHARE_DILUTED", "FQ", gaps=barmerge.gaps_on), title="EPS event")
+plot(financial("TWSE_DLY:2330", "EARNINGS_PER_SHARE_DILUTED", "FQ", gaps=barmerge.gaps_off), title="EPS carry")
+plot(financial("TWSE_DLY:2330", "DILUTED_SHARES_OUTSTANDING", "FY", gaps=barmerge.gaps_off), title="annual diluted")
+plot(financial("TWSE_DLY:2330", "NET_INCOME", "FQ", gaps=barmerge.gaps_off), title="quarter income")
+plot(volume, title="chart shares")
+plot(time_close, title="bar close")

@@ -1,0 +1,64 @@
+{
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "first": 1795141800000,
+  "end": 1795497900000,
+  "nativeFile": "pine-tv-taiwan-zigzag-revisions-20261126.json",
+  "logs": "pine-tv-taiwan-zigzag-revisions-20261126-minutes.csv.gz",
+  "logs_sha256": "9a6cf2c7080ae16180afbec1339402fee3e36dcd2fd022295516abd6f20e1507",
+  "sampleFile": "pine-site-taiwan-zigzag-sampled-20261126.json.gz",
+  "sample_sha256": "947d63ff069b31b7858fcb4241e3dae4456d608a4dc93897d2a5d23c843e74b2",
+  "days": [
+    {
+      "date": "2026-11-20",
+      "regularSamples": 271,
+      "samplesInWindow": 175,
+      "nativeMinutes": 175,
+      "nativeOnly": 0,
+      "sampleOnly": 0,
+      "jointIncomplete": 1,
+      "jointComplete": 174,
+      "mismatches": {
+        "open": 70,
+        "high": 39,
+        "low": 17,
+        "close": 64,
+        "volume": 168
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "regularSamples": 270,
+      "samplesInWindow": 264,
+      "nativeMinutes": 258,
+      "nativeOnly": 1,
+      "sampleOnly": 7,
+      "jointIncomplete": 1,
+      "jointComplete": 256,
+      "mismatches": {
+        "open": 93,
+        "high": 41,
+        "low": 73,
+        "close": 95,
+        "volume": 248
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "regularSamples": 0,
+      "samplesInWindow": 0,
+      "nativeMinutes": 260,
+      "nativeOnly": 260,
+      "sampleOnly": 0,
+      "jointIncomplete": 0,
+      "jointComplete": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0
+      }
+    }
+  ]
+}

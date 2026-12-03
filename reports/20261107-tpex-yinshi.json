@@ -1,0 +1,57 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/announcement?startDate=2021%2F01%2F01&endDate=2026%2F11%2F07&cate=all&txtKeyword=%E5%8D%B0%E9%89%90&response=json",
+  "body": {
+    "date": "20210101~20261107",
+    "tables": [
+      {
+        "subtitle": "查詢範圍: 110/01/01~115/11/07",
+        "fields": [
+          "項次",
+          "資料日期",
+          "發文字號",
+          "主旨",
+          "詳細資料"
+        ],
+        "data": [
+          [
+            1,
+            "113/12/27",
+            "證櫃監字第11300116991號",
+            "公告泰霖事業股份有限公司（股票代號：8080；原名印鉐事業股份有限公司）因更名全面換發新股，停止股東名簿記載之變更（即暫停股票過戶），暨新股...",
+            "./announce/detail.html?content_file=MTEzMDAxMTY5OTEuaHRtbA%3D%3D&docId=MTEzMDAxMTY5OTE%3D"
+          ],
+          [
+            2,
+            "113/05/07",
+            "證櫃監字第11300030901號",
+            "公告印鉐事業股份有限公司（股票代號：8080）股務事項自113年7月19日起，由原委託福邦證券股份有限公司代理，改為委託群益金鼎證券股份有限...",
+            "./announce/detail.html?content_file=MTEzMDAwMzA5MDEuaHRtbA%3D%3D&docId=MTEzMDAwMzA5MDE%3D"
+          ],
+          [
+            3,
+            "113/01/22",
+            "證櫃監字第11302001451號",
+            "印鉐事業股份有限公司(股票代號：8080，下稱印鉐公司)上櫃普通股股票10,663,808股(不含私募普通股股票12,500,013股)，自...",
+            "./announce/detail.html?content_file=MTEzMDIwMDE0NTEuaHRtbA%3D%3D&docId=MTEzMDIwMDE0NTE%3D"
+          ],
+          [
+            4,
+            "112/10/05",
+            "證櫃監字第11202026731號",
+            "公告印鉐事業股份有限公司（原名：永利聯合股份有限公司，股票代號：8080，下稱印鉐公司）上櫃之有價證券自112年10月11日起停止在證券商營...",
+            "./announce/detail.html?content_file=MTEyMDIwMjY3MzEuaHRtbA%3D%3D&docId=MTEyMDIwMjY3MzE%3D"
+          ],
+          [
+            5,
+            "112/08/17",
+            "證櫃監字第11200093311號",
+            "公告印鉐事業股份有限公司（股票代號：8080；原名永利聯合股份有限公司）因更名全面換發新股，停止股東名簿記載之變更（即暫停股票過戶），暨新股...",
+            "./announce/detail.html?content_file=MTEyMDAwOTMzMTEuaHRtbA%3D%3D&docId=MTEyMDAwOTMzMTE%3D"
+          ]
+        ],
+        "totalCount": 5
+      }
+    ],
+    "stat": "ok"
+  }
+}

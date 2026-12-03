@@ -1,0 +1,330 @@
+import type {Plugin} from 'vite'
+
+function pineSeriesRenderer(code:string) {
+  const install=(anchor:string,addition:string)=>{
+    if(code.split(anchor).length!==2)throw Error('Revalidate Vela plot renderer: '+anchor)
+    code=code.replace(anchor,()=>anchor+addition)
+  }
+  const visit='spec, i0, i1, off, i => coords.logicalToX(i), value => coords.priceToY(value,pane.scale,pane.bounds)'
+  const before='\n    if (!isLineLikeSeries(spec)) return;'
+  const anchor=(backend:string,target:string)=>'this.'+backend+'PlotCandles('+target+', spec, pane, coords, i0, i1, theme, off);\n      return;\n    }'+before
+  install(anchor('emit','b'),`
+    if (spec.style?.pinePlotStyle && paintPinePlot(${visit}, {
+      line(x0,y0,x1,y1,color,width) { b.dashedSeg(x0,y0,x1,y1,width,parseColor(color),DASH[spec.style.lineStyle] ?? null); },
+      path(vertices,color,width) {
+        const ink=parseColor(color);
+        const bounds={left:0,width:coords.width,top:pane.bounds.top,height:pane.bounds.height};
+        visitPineDashes(vertices,pineStrokePattern(spec.style.lineStyle,width),bounds,width/2+AA_PAD,
+          dash=>stockPineMeshStroke(b,dash,width,ink));
+      },
+      area(x0,y0,x1,y1,base,color) { b.quad(x0,y0,x1,y1,x1,base,x0,base,parseColor(color)); },
+      diamond(x,y,width,color) {
+        const [red,green,blue,alpha]=parseColor(color);
+        paintPineStepDiamond(width,(r,opacity)=>{
+          const tint=[red,green,blue,alpha*opacity];
+          let [px,py]=pineDiamondContour.at(-1);
+          for(const [nx,ny] of pineDiamondContour){
+            b.tri(x,y,tint,x+r*px,y+r*py,tint,x+r*nx,y+r*ny,tint);
+            px=nx; py=ny;
+          }
+        });
+      }
+    })) return;`)
+  install(anchor('draw','ctx'),`
+    if (spec.style?.pinePlotStyle) {
+      ctx.save();
+      setDash(ctx,spec.style.lineStyle);
+      const painted=paintPinePlot(${visit}, {
+        line(x0,y0,x1,y1,color,width) {
+          ctx.lineWidth=width; ctx.strokeStyle=color;
+          ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+        },
+        path(vertices,color,width) {
+          ctx.lineWidth=width; ctx.strokeStyle=color; ctx.lineJoin="round"; ctx.lineCap="round";
+          ctx.lineDashOffset=0; ctx.setLineDash(pineStrokePattern(spec.style.lineStyle,width) ?? []);
+          ctx.beginPath(); ctx.moveTo(...vertices[0]);
+          for(let i=1;i<vertices.length;i++)ctx.lineTo(...vertices[i]);
+          ctx.stroke();
+        },
+        area(x0,y0,x1,y1,base,color) {
+          ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+          ctx.lineTo(x1,base); ctx.lineTo(x0,base); ctx.closePath(); ctx.fill();
+        },
+        diamond(x,y,width,color) {
+          ctx.save(); ctx.fillStyle=color;
+          const alpha=ctx.globalAlpha;
+          paintPineStepDiamond(width,(r,opacity)=>{
+            ctx.globalAlpha=alpha*opacity; ctx.beginPath();
+            for(const [dx,dy] of pineDiamondContour)ctx.lineTo(x+r*dx,y+r*dy);
+            ctx.closePath(); ctx.fill();
+          });
+          ctx.restore();
+        }
+      });
+      ctx.restore();
+      if(painted)return;
+    }`)
+  const width='(s.kind === "columns" ? 0.7 : 0.8) * spacing'
+  if(code.split(width).length!==3)throw Error('Revalidate Vela histogram widths')
+  code=code.replaceAll(width,'s.style.pinePlotStyle === "histogram" && s.kind === "histogram" ? s.style.width : '+width)
+  const base='if (s.kind === "histogram" || s.kind === "columns") consider(s.style?.base ?? 0);\n    else if (s.style?.base != null) consider(s.style.base);'
+  if(code.split(base).length!==2)throw Error('Revalidate Vela plot autoscale')
+  code=code.replace(base,`if (s.kind === "histogram" || s.kind === "columns" || (s.kind === "area" && s.style?.pinePlotStyle === "area")) consider(s.style?.base ?? 0);
+    else if (!s.style?.pinePlotStyle && s.style?.base != null) consider(s.style.base);`)
+  install('  emitHline(b, pl, pane, coords, dataW, theme) {',`
+    if(pl.pineLevel) {
+      const {width,y,pattern}=stockPineLevel(pl,pane,coords);
+      if(y>=pane.bounds.top&&y<=pane.bounds.top+pane.bounds.height)
+        b.dashedSeg(0,y,dataW,y,width,parseColor(pl.color ?? theme.textColor),pattern);
+      return;
+    }`)
+  install('  drawHline(ctx, pl, pane, coords, dataW, theme) {',`
+    if(pl.pineLevel) {
+      const {width,y,pattern}=stockPineLevel(pl,pane,coords);
+      if(y>=pane.bounds.top&&y<=pane.bounds.top+pane.bounds.height) {
+        ctx.save(); ctx.strokeStyle=pl.color ?? theme.textColor; ctx.lineWidth=width;
+        ctx.lineCap="butt"; ctx.lineDashOffset=0; ctx.setLineDash(pattern ?? []); ctx.beginPath();
+        ctx.moveTo(0,y); ctx.lineTo(dataW,y); ctx.stroke(); ctx.restore();
+      }
+      return;
+    }`)
+  return `import {paintPinePlot,paintPineStepDiamond,pineDiamondContour,pineStrokePattern,visitPineDashes} from "/src/pine-plot-geometry.ts";
+function stockPineLevel(pl,pane,coords) {
+  const dpr=coords.dpr, pixels=Math.max(1,Math.floor((pl.width ?? 1)*dpr)), width=pixels/dpr;
+  const y=(Math.round(coords.priceToY(pl.price,pane.scale,pane.bounds)*dpr)+(pixels%2)/2)/dpr;
+  return {width,y,pattern:pineStrokePattern(pl.lineStyle,width)};
+}
+function stockPineMeshStroke(b,vertices,width,color) {
+  const radius=width/2, ext=radius+AA_PAD, steps=Math.max(4,Math.ceil(joinSegments(radius)/2));
+  // Only the outer semicircle is added to each butt-ended mesh segment.
+  function cap([x,y],angle) {
+    let px=x+ext*Math.cos(angle), py=y+ext*Math.sin(angle);
+    b.ensure(steps*3);
+    for(let i=1;i<=steps;i++) {
+      const a=angle+Math.PI*i/steps, nx=x+ext*Math.cos(a), ny=y+ext*Math.sin(a);
+      b.v(x,y,color,0,radius); b.v(px,py,color,ext,radius); b.v(nx,ny,color,ext,radius);
+      px=nx; py=ny;
+    }
+  }
+  let previousAngle;
+  for(let i=1;i<vertices.length;i++) {
+    const start=vertices[i-1],end=vertices[i],dx=end[0]-start[0],dy=end[1]-start[1];
+    if(dx===0&&dy===0)continue;
+    const angle=Math.atan2(dy,dx);
+    if(previousAngle===undefined)cap(start,angle+Math.PI/2);
+    else if(Math.abs(angle-previousAngle)>1e-8)b.circle(...start,radius,color,joinSegments(radius));
+    b.seg(...start,...end,width,color);
+    previousAngle=angle;
+  }
+  if(previousAngle!==undefined)cap(vertices.at(-1),previousAngle-Math.PI/2);
+}
+`+code
+}
+
+export function pineVelaCompatibility(): Plugin {
+  return {
+    name: 'stock-pine-vela',
+    enforce: 'pre',
+    // Apply the same changes to the prebuilt module in development and builds.
+    config: () => ({optimizeDeps: {exclude: ['@luxalgo/vela']}}),
+    transform(code, id) {
+      const file = id.split('?', 1)[0]
+      if (!/[\\/]@luxalgo[\\/]vela[\\/]dist[\\/]chunk-[^/\\]+\.js$/.test(file)) return
+      const tables = code.includes('function mergeRenderPlan(')
+      const labelRenderer=code.includes('  drawLabels(ctx, W, H, xOf, yOf) {')
+      const indicatorReadouts=code.includes('  readoutRowsFor(model, idx, pricePane, surface) {')
+      const seriesRenderer=code.includes('  drawSeries(ctx, spec, pane, coords, i0, i1, theme, off = 0) {')
+      if(seriesRenderer)code=pineSeriesRenderer(code)
+      if(indicatorReadouts){
+        const axes='this.drawMergedScaleColumns(ctx, scene, coords, dataW);'
+        if(code.split(axes).length!==2)throw Error('Revalidate the Vela Pine price labels')
+        code=code.replace(axes,axes+'\n    stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane);')
+        // A forward-shifted marker's closing legend shows its most recent
+        // calculation. Hover and the Data Window still follow the selected bar.
+        const readPoint='        value = s.points[idx - off]?.value;\n        color = s.points[idx - off]?.color ?? s.style.color;'
+        if(code.split(readPoint).length!==2)throw Error('Revalidate Vela marker legend point selection')
+        code=code.replace(readPoint,`        let point = s.points[idx - off];
+        if (surface === "legend" && this.hoverLogical == null && idx === this.bars.length - 1 &&
+            s.display?.pane === false && s.display?.priceScale === false && !s.style.pinePlotStyle) {
+          const latest = s.points.at(-1);
+          if (latest?.time > this.bars[idx]?.time) point = latest;
+        }
+        value = point?.value;
+        color = point?.color ?? s.style.color;`)
+        const missing='if (value == null || !Number.isFinite(value)) continue;\n      rows.push({ label: this.seriesTitle(s, model),'
+        if(code.split(missing).length!==2)throw Error('Revalidate Vela missing plot readouts')
+        code=code.replace(missing,`if (value == null || !Number.isFinite(value)) {
+        if (surface === "legend" && s.style?.pinePlotStyle && s.points?.[idx - off])
+          rows.push({ label: this.seriesTitle(s, model), value: "∅", color });
+        continue;
+      }
+      rows.push({ label: this.seriesTitle(s, model),`)
+        const format='this.dataWindowFmt(value, pane, surface === "legend" ? "legend" : "dataWindow")'
+        if(code.split(format).length!==2)throw Error('Revalidate the Vela indicator readout formatter')
+        code=code.replace(format,'stockIndicatorReadout(model, s, value, surface, this.scene.format) ?? '+format)
+        code=`import {formatPineVolume} from "/src/pine-volume-format.ts";
+function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane) {
+  if (!scene.showAxisLabels || !scene.showPriceLabel) return;
+  ctx.save();
+  ctx.textAlign = "left";
+  for (const model of scene.indicators.values()) {
+    const last = scene.bars.length - 1 - scene.offsetOf(model.id);
+    const ownPane = scene.panes.get(model.paneId) ?? pricePane;
+    for (const s of model.series) {
+      if (!s.style?.pinePlotStyle || !s.display?.priceScale) continue;
+      const point = s.points?.[last];
+      const value = point?.value, color = point?.color ?? s.style.color;
+      const pane = s.overlay ? pricePane : ownPane;
+      if (!pane || pane.collapsed || !Number.isFinite(value) || !color) continue;
+      const scale = s.overlay ? pane.scale : scene.scaleFor(model, pane);
+      const y = coords.priceToY(value, scale, pane.bounds);
+      if (y < pane.bounds.top + 8 || y > pane.bounds.top + pane.bounds.height - 8) continue;
+      const ownColumn = !s.overlay && model.ownScale ?
+        scene.ownScaleIndicatorsForPane(pane.id).findIndex(m => m.id === model.id) + 1 : 0;
+      const x = axisColumnX(dataW, ownColumn) + 1;
+      const percent = percentScaleFor(scene, pane);
+      const text = (!percent && stockIndicatorReadout(model, s, value, "priceAxis", scene.format)) ||
+        formatAxisValue(scale, pane.bounds.height, value, percent, scene.priceMintick, undefined, scene.format, "priceAxis");
+      ctx.fillStyle = color;
+      ctx.fillRect(x, Math.round(y)-8, ctx.measureText(text).width+8, 16);
+      ctx.fillStyle = tagTextColor(color, theme.background);
+      ctx.fillText(text, x+4, Math.round(y));
+    }
+  }
+  ctx.restore();
+}
+function stockIndicatorReadout(model, series, value, surface, format) {
+  const decimals = series.precision ?? model.precision;
+  const kind = series.format === "inherit" ? model.format : series.format ?? model.format;
+  if (kind === "volume") return formatPineVolume(value, decimals);
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 16 || !format ||
+      (kind && kind !== "inherit" && kind !== "price" && kind !== "percent")) return;
+  const suffix = kind === "percent" ? "%" : "";
+  if (value === 0) return (decimals < 10 ? (0).toFixed(decimals) : "0") + suffix;
+  const number = format.price(Math.abs(value), {decimals, grouping:true, mode:"price", surface});
+  return (value < 0 ? "−" : "") + number + suffix;
+}
+`+code
+      }
+      if(labelRenderer){
+        const site='if (!lb.noFill) this.drawLabelShape(ctx, lb.style, px, py, fontPx, color);'
+        if(code.split(site).length!==2)throw Error('Revalidate the Vela marker renderer for this package version')
+        code='import {drawPineShapeArrow} from "/src/pine-marker-geometry.ts";\n'+code.replace(site,`if (!lb.noFill) {
+          if (lb.pineShapeArrowSize !== undefined)
+            drawPineShapeArrow(ctx, px, py, xOf(1)-xOf(0), lb.style, lb.pineShapeArrowSize, color);
+          else this.drawLabelShape(ctx, lb.style, px, py, fontPx, color);
+        }`)
+      }
+      if (tables) {
+        const replaceTable = (original:string, replacement:string) => {
+          if (code.split(original).length !== 2) throw Error('Revalidate the Vela table renderer: '+original)
+          code = code.replace(original,()=>replacement)
+        }
+        // An origin covered by another merged range stays hidden.
+        const site = '  for (const key of span.keys()) omit.delete(key);\n'
+        replaceTable(site,'')
+        // Named table sizes and their numeric equivalents paint the same native pane.
+        const sizes = 'var SIZE_PX2 = {\n  auto: 13,\n  tiny: 10,\n  small: 11,\n  normal: 13,\n  large: 16,\n  huge: 20\n};'
+        replaceTable(sizes,'var SIZE_PX2 = { auto: 14, tiny: 8, small: 10, normal: 14, large: 20, huge: 36 };')
+        // The Windows native samples match the proportional and monospaced
+        // glyphs of these two families. Keep a fallback on other platforms.
+        replaceTable('const family = cell.fontFamily === "monospace" ? "monospace" : theme.fontFamily || "sans-serif";',
+          'const family = cell.fontFamily === "monospace" ? "Consolas, monospace" : \'"Trebuchet MS", \' + (theme.fontFamily || "sans-serif");')
+        // Both 100% rulers in the native captures end ten CSS pixels inside the pane.
+        replaceTable('var MARGIN = 6;\nvar LINE_HEIGHT = 1.2;', 'var MARGIN = 10;\nvar LINE_HEIGHT = 1;')
+        // Native one-, two- and three-line cells have one font size between
+        // baselines and a third of a font size above and below the text block.
+        // Each inner border adds its width to both sides of an auto-sized row.
+        replaceTable('let h2 = Math.ceil(lines.length * px * LINE_HEIGHT) + 2 * PAD_Y;',
+          `const pixelRatio = ctx.getTransform().d;
+    const textHeight = lines.length * px + 2 * (px / 3 + Math.max(0, t9.borderWidth || 0));
+    let h2 = (Math.floor(textHeight * pixelRatio) + 1) / pixelRatio;`)
+        replaceTable('if (cell.width) w2 = Math.max(w2, cell.width / 100 * args.plotWidth);',
+          'if (cell.width) w2 = cell.width / 100 * Math.max(0, args.plotWidth - 2 * MARGIN);')
+        replaceTable('if (cell.height) h2 = Math.max(h2, cell.height / 100 * args.paneHeight);',
+          'if (cell.height) h2 = cell.height / 100 * Math.max(0, args.paneHeight - 2 * MARGIN);')
+        // Clipping applies to the entire merged rectangle as well as an ordinary cell.
+        replaceTable('      const px = fontPxOf(cell.textSize);\n      ctx.font',`      ctx.save();
+      ctx.beginPath();
+      ctx.rect(rx, ry, rw, rh);
+      ctx.clip();
+      const px = fontPxOf(cell.textSize);
+      ctx.font`)
+        const drawText='lines.forEach((line, i) => ctx.fillText(line, tx, blockTop + (i + 0.5) * px * LINE_HEIGHT));'
+        replaceTable(drawText,drawText+'\n      ctx.restore();')
+        // Borders occupy the space between cells. A merged cell owns its internal gaps.
+        replaceTable('  const spanning = [];\n  for (const box of boxes)',`  const gap = t9.borderWidth > 0 ? t9.borderWidth : 0;
+  const spanning = [];
+  for (const box of boxes)`)
+        for(const span of ['cs','rs']) {
+          const start='if (box.'+span+' > 1) {\n      let sum2 = '
+          replaceTable(start+'0;',start+'(box.'+span+' - 1) * gap;')
+        }
+        replaceTable('return { colW, rowH, w, h, boxes };',
+          'return { colW, rowH, w: w + gap * (colW.length - 1), h: h + gap * (rowH.length - 1), boxes, gap };')
+        replaceTable('colX.push(colX[colX.length - 1] + w);','colX.push(colX[colX.length - 1] + w + layout.gap);')
+        replaceTable('rowY.push(rowY[rowY.length - 1] + h);','rowY.push(rowY[rowY.length - 1] + h + layout.gap);')
+        replaceTable('const rw = colX[box.c + box.cs] - colX[box.c];',
+          'const rw = colX[box.c + box.cs] - colX[box.c] - layout.gap;')
+        replaceTable('const rh = rowY[box.r + box.rs] - rowY[box.r];',
+          'const rh = rowY[box.r + box.rs] - rowY[box.r] - layout.gap;')
+        const edges=`      const l = Math.round(x0 + colX[box.c]);
+      const r = Math.round(x0 + colX[box.c + box.cs]);
+      const tp = Math.round(y0 + rowY[box.r]);
+      const bt = Math.round(y0 + rowY[box.r + box.rs]);
+      edge(l, tp, r, tp);
+      edge(l, bt, r, bt);
+      edge(l, tp, l, bt);
+      edge(r, tp, r, bt);`
+        replaceTable(edges,`      const cEnd = box.c + box.cs, rEnd = box.r + box.rs, half = layout.gap / 2;
+      const l = box.c ? x0 + colX[box.c] - half : x0;
+      const r = cEnd < t9.columns ? x0 + colX[cEnd] - half : x0 + layout.w;
+      const tp = box.r ? y0 + rowY[box.r] - half : y0;
+      const bt = rEnd < t9.rows ? y0 + rowY[rEnd] - half : y0 + layout.h;
+      if (box.r) edge(l, tp, r, tp);
+      if (rEnd < t9.rows) edge(l, bt, r, bt);
+      if (box.c) edge(l, tp, l, bt);
+      if (cEnd < t9.columns) edge(r, tp, r, bt);`)
+      }
+      if (!code.includes('className: "vela-ind-dialog"')) return tables||labelRenderer||indicatorReadouts||seriesRenderer ? code : undefined
+
+      const sites = [
+        ['    const gates = [];\n    const tabGates', '    const gates = [];\n    const pineFields = new Map();\n    const tabGates'],
+        ['this.buildTabBody(def.inputs, row2, gates)', 'this.buildTabBody(def.inputs, row2, gates, pineFields)'],
+        ['  buildTabBody(inputs, row2, gates) {', '  buildTabBody(inputs, row2, gates, pineFields) {'],
+        ['const el = this.buildInputRow(section, inputRow, row2);', `const el = this.buildInputRow(section, inputRow, row2);
+        if (inputRow.some(input => input.pineActiveId !== undefined)) {
+          const controls = inputRow.length > 1 ? Array.from(el.children) : [el];
+          inputRow.forEach((input, index) => {
+            if (input.pineActiveId !== undefined) pineFields.set(input.key, pineInputField(controls[index]));
+          });
+        }`],
+        ['      for (const g of tabGates) tabs.setHidden(g.id, !g.visible(bag));', `      for (const g of tabGates) tabs.setHidden(g.id, !g.visible(bag));
+      if (pineFields.size) for (const input of row2.inputs) pineFields.get(input.key)?.(input.pineActive !== false);`],
+        ['      existing.propValues = { ...opts.propValues ?? {} };', `      existing.propValues = { ...opts.propValues ?? {} };
+      if (this.inputsDialog.openId === id && inputs.some(input => input.pineActiveId !== undefined))
+        this.inputsDialog.refreshVisibility?.();`],
+        ['    bagOf(row2, decl)[decl.key] = value;', `    if (decl.pineActiveId !== undefined && row2.inputs.find(i => i.key === decl.key)?.pineActive === false) return;
+    bagOf(row2, decl)[decl.key] = value;`],
+        ['if (inp.options && inp.options.length > 0) {',
+          `if (inp.type === "timeframe") {
+      const allowed = inp.options?.length ? new Set(inp.options.map(pineInputTimeframe)) : null;
+      const menu = new Map(TIMEFRAME_OPTIONS.map(o => [pineInputTimeframe(o.value), this.t(o.label)]));
+      const selected = pineInputTimeframe(String(current));
+      const intervals = allowed ?? new Set([...menu.keys(), selected]);
+      const pairs = [...intervals].map(value => ({value, label:menu.get(value) ?? value}));
+      return this.selectPairs(id, pairs, selected, emit);
+    }
+    if (inp.options && inp.options.length > 0) {`],
+        ['    if (inp.type === "timeframe") return this.selectPairs(id, TIMEFRAME_OPTIONS.map((o) => ({ value: o.value, label: this.t(o.label) })), String(current), emit);\n',''],
+        ['    const parts = timeParts(current);', '    const parts = pineInputDateParts(current);'],
+        ['      const ms = Date.parse(`${date}T${time}:00`);', '      const ms = pineInputDateValue(date, time);'],
+      ]
+      for (const [site, replacement] of sites) {
+        if (code.split(site).length !== 2) throw Error('Revalidate Vela Pine input controls for this package version')
+        code = code.replace(site, () => replacement)
+      }
+      return 'import {pineInputTimeframe, pineInputDateParts, pineInputDateValue, pineInputField} from "/src/pine-input-settings.ts";\n' + code
+    },
+  }
+}

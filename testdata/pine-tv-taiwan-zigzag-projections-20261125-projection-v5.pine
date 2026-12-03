@@ -1,0 +1,27 @@
+//@version=5
+import TradingView/ZigZag/9 as zz
+indicator("Pine TW ZigZag projected 5", overlay=true, precision=10, max_lines_count=500, max_labels_count=500)
+active = time >= 1793667600000 and time <= 1795482000000
+var int origin = na
+var zz.ZigZag normal = zz.newInstance()
+var zz.ZigZag shortDepth = zz.newInstance(zz.Settings.new(depth=4, devThreshold=0.65))
+s(float x) => str.tostring(x, "#.##########")
+b(bool x) => x ? "1" : "0"
+pivot(string tag, string key, int index, zz.Pivot p) =>
+    log.info(tag + "~" + s(time) + "~" + key + "~" + s(index) + "~" + (na(p) ? "0" : "1~" + b(p.isHigh) + "~" + s(p.start.time) + "~" + s(p.start.index - bar_index) + "~" + s(p.start.price) + "~" + s(p.end.time) + "~" + s(p.end.index - bar_index) + "~" + s(p.end.price) + "~" + s(p.vol) + "~" + s(p.ln.get_x1()) + "~" + s(p.ln.get_y1()) + "~" + s(p.ln.get_x2()) + "~" + s(p.ln.get_y2()) + "~" + s(p.lb.get_x()) + "~" + s(p.lb.get_y())))
+track(string key, zz.ZigZag state, bool changed) =>
+    int n = state.pivots.size()
+    log.info("TWZT~" + s(time) + "~" + key + "~" + b(changed) + "~" + s(n) + "~" + s(state.sumVol) + "~" + b(not na(state.projection)) + "~" + b(state.settings.projectionPivots))
+    pivot("TWZP", key, n - 1, state.lastPivot())
+    if barstate.islast and n > 0
+        for i = 0 to n - 1
+            pivot("TWZF", key, i, state.pivots.get(i))
+if active
+    if na(origin)
+        origin := bar_index
+    bool normalChanged = normal.update()
+    bool shortChanged = shortDepth.update()
+    log.info("TWZB~" + s(time) + "~" + s(time_close) + "~" + s(open) + "~" + s(high) + "~" + s(low) + "~" + s(close) + "~" + s(volume) + "~" + s(bar_index - origin) + "~" + b(barstate.isfirst) + "~" + b(barstate.islast) + "~" + b(barstate.ishistory) + "~" + b(barstate.isrealtime) + "~" + b(barstate.isnew) + "~" + b(barstate.isconfirmed) + "~" + b(barstate.islastconfirmedhistory) + "~" + b(barstate.ishistory[1]) + "~" + s(line.all.size()) + "~" + s(label.all.size()))
+    track("default", normal, normalChanged)
+    track("short", shortDepth, shortChanged)
+plot(active ? shortDepth.pivots.size() : na, "TWZ count", display=display.data_window)

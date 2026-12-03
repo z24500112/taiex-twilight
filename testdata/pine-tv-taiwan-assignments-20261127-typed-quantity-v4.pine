@@ -1,0 +1,10 @@
+//@version=4
+study("TW typed quantity 4", precision=10)
+int qty = int(close - open) + 1
+int neg = -qty
+qty /= 2
+neg /= 2
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(qty, "Quantity")
+plot(neg, "Inverse")

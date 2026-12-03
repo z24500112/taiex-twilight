@@ -1,0 +1,13 @@
+//@version=5
+indicator("Taiwan string unicode ok 5", calc_bars_count=16)
+unit = input.string("台😀", "Chunk")
+doubled(seed, steps) =>
+    string buffer = seed
+    for i = 1 to steps
+        buffer += buffer
+    buffer
+first = doubled(unit, 10)
+string value = first
+length = str.length(value)
+log.info("TWSTR~" + str.tostring(time) + "~" + str.tostring(bar_index) + "~" + str.tostring(str.length(unit)) + "~" + str.tostring(length))
+plot(length, "String length")

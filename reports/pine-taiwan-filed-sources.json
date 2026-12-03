@@ -1,0 +1,485 @@
+{
+  "fixture": "pine-tv-taiwan-filed-source-context-20261203.json",
+  "fixture_sha256": "fc46358187ad43383cb7e7779afa6f47886d65c7ed9d438d837e803555ad6998",
+  "through": "2026-12-02",
+  "siteMarkets": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-markets.json.gz",
+    "sha256": "b4b312ac75ebfabe7b30dbdf4a91aae480ae7954e17f6aa9036d53035e02c171",
+    "response_sha256": "3dadbfdd356b56550d70c82c9f56332cd9a3f400619658cb8f478f94cf6c46b2"
+  },
+  "site": {
+    "file": "pine-site-taiwan-filed-source-20261203.json",
+    "sha256": "8ba4b0394e58ebf5f5ca368ca4acda958d25289ef3524ed1c45764a872888c80"
+  },
+  "siteFinancial": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-api.json.gz",
+    "sha256": "f05c0f50fd74cd5c505af38b0e04128faa49e88da2b3043fe0d57db3fd17a411",
+    "response_sha256": "936e3a21351c1d6bfdf89867042f347a1da4fc8de8b115080c651d902699b649"
+  },
+  "siteQuarter": {
+    "file": "pine-site-taiwan-filed-source-20261203-quarter.json.gz",
+    "sha256": "aae14a58aef8eac478d9702dcac6246a9d24da8a79e961f138fe2a286fd6859a",
+    "response_sha256": "985b5df3cdc299bf282dd66a68359d46fb843a3bd2721ea58646203e0f10e9cb"
+  },
+  "cases": [
+    {
+      "tag": "FDP",
+      "timeframe": "1D",
+      "csv_sha256": "5c6a6a63a90ec0ad413954052859e07e87bdf7b9859b3c3252669d9ba688e63f",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 48,
+      "checks": 624,
+      "missing": 140,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "1W",
+      "csv_sha256": "d399c8a39101423d55cf659a35cf71c5dcdd9ee8dc08070ddbbe62f7949e70a1",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 46,
+      "checks": 598,
+      "missing": 134,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "1M",
+      "csv_sha256": "faa25469dbf3adbf7a84091428f0d7dfc40e7d506c70dc5430cc63c138c32e46",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 46,
+      "checks": 598,
+      "missing": 134,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "1",
+      "csv_sha256": "b60084eacde17d784bf5edf5ca191cba417290f91f1a756dbe2079f7f0151708",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 32,
+      "checks": 416,
+      "missing": 384,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "5",
+      "csv_sha256": "9e6f3801a780b32c966225f2c4b4dde8b0baaff71b2e37ca624791b48db98269",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 40,
+      "checks": 520,
+      "missing": 480,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "10",
+      "csv_sha256": "3165aeb218e219b733d538181749bf66413af4f90a5aba22ed9c7bdfc76ed3db",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 44,
+      "checks": 572,
+      "missing": 528,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "15",
+      "csv_sha256": "ceb2d44b4794d96d215bd56a6b3e08d4a0f7c369ff7f73c1c28f38ebb3009400",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 44,
+      "checks": 572,
+      "missing": 528,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "30",
+      "csv_sha256": "6faede8f1a8a44ad689cf44bfd19c1d14c851db98442f2c019b1e68e5e4a58a8",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 38,
+      "checks": 494,
+      "missing": 456,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "60",
+      "csv_sha256": "38a1b8064cc41542a9c5fe2522149d8b77ff83d26bf0e55bde41c735c77d22e3",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 40,
+      "checks": 520,
+      "missing": 196,
+      "differences": []
+    },
+    {
+      "tag": "FDP",
+      "timeframe": "1D",
+      "csv_sha256": "5c6a6a63a90ec0ad413954052859e07e87bdf7b9859b3c3252669d9ba688e63f",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-window.pine",
+        "sha256": "62fd317608afa66741bb43d2abb4652193fa5428cd6a1400fc5dd64311a327e3",
+        "editorFNV": "40a9321b"
+      },
+      "status": "model",
+      "expectedRows": 48,
+      "actualRows": 48,
+      "eligibleRows": 48,
+      "checks": 624,
+      "missing": 140,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1D",
+      "csv_sha256": "8ef92e58d37da13f4870c52ce5a9cc67f5c48cf1ebca9cc7ab835f2d000af5fb",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 72,
+      "differences": [
+        {
+          "key": "1796173200000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1D",
+          "field": "bar_index",
+          "native": "23",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 24
+        }
+      ]
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1W",
+      "csv_sha256": "069cad3608d6c630f73cfa8160c9dbdf0a95abc0880aa7d158161a71a3615de0",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 42,
+      "differences": [
+        {
+          "key": "1795395600000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1D",
+          "field": "bar_index",
+          "native": "94",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 95
+        },
+        {
+          "key": "1795395600000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1W",
+          "field": "bar_index",
+          "native": "23",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 24
+        }
+      ]
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1M",
+      "csv_sha256": "4b59a4cbb224294b1365cc3d51fd97fbfffb7b3adb25e15583c99e1f1e9dd81c",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 42,
+      "differences": [
+        {
+          "key": "1793581200000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1D",
+          "field": "bar_index",
+          "native": "94",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 95
+        },
+        {
+          "key": "1793581200000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1W",
+          "field": "bar_index",
+          "native": "94",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 95
+        },
+        {
+          "key": "1793581200000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1M",
+          "field": "bar_index",
+          "native": "23",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 24
+        }
+      ]
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1",
+      "csv_sha256": "755d9fa4722783d264dcecd8ca3ab6a608df78f7eba078514eea23672656e3f6",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 132,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "5",
+      "csv_sha256": "d4a19fed0a3713b5f803b2ed8e0396295870a79306ca052fef51fd430894163d",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 132,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "10",
+      "csv_sha256": "d3119cbcd2e5e7b50e5baa5039c0c72b35e550da2abf5f90cbcf3e0fd5652d6a",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 132,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "15",
+      "csv_sha256": "486c1638e67e498f737c86ce67177b45c25358665224de9eb04d391efd338a28",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 132,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "30",
+      "csv_sha256": "228b812bfc0a9bec54eccb75b8d12fb04244630eda048e93160136b551ae1b57",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 132,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "60",
+      "csv_sha256": "72959f94f06489d1b5cf87909a31255a1e3541ea3afd6104884cb08a256fef10",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 108,
+      "differences": []
+    },
+    {
+      "tag": "FDI",
+      "timeframe": "1D",
+      "csv_sha256": "8ef92e58d37da13f4870c52ce5a9cc67f5c48cf1ebca9cc7ab835f2d000af5fb",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-details.pine",
+        "sha256": "cca408127cd7dc80c565a52add52e1e623889d17920ab4c2bd250152b266815b",
+        "editorFNV": "e93fb71b"
+      },
+      "status": "model",
+      "expectedRows": 12,
+      "actualRows": 12,
+      "eligibleRows": 12,
+      "checks": 132,
+      "missing": 72,
+      "differences": [
+        {
+          "key": "1796173200000|FUND:TWSE;2317;TOTAL_EQUITY_FQ|1D",
+          "field": "bar_index",
+          "native": "23",
+          "site": "18",
+          "reason": "requested history starts later at the site",
+          "sourceFrom": 1648699200000,
+          "siteObservations": 19,
+          "nativeObservations": 24
+        }
+      ]
+    },
+    {
+      "tag": "FDF",
+      "timeframe": "1D",
+      "csv_sha256": "19396f9980f51a1f1c6db6993d81fff23a6ea6a7f2892f45759d2cb1885987cf",
+      "source": {
+        "file": "pine-tv-taiwan-filed-source-20261203-fields.pine",
+        "sha256": "89549cea16f40b7a77764d579a07ed6eece3d74e1aa94045d514a93a11c62ebb",
+        "editorFNV": "99cbf1ad"
+      },
+      "status": "model",
+      "expectedRows": 33,
+      "actualRows": 33,
+      "eligibleRows": 33,
+      "checks": 363,
+      "missing": 33,
+      "differences": []
+    }
+  ],
+  "runtime_sha256": "9bc455738ca167ea7d522e67ae8c5c62863d9665c47bd4c5b75961195d7789d4",
+  "summary": {
+    "captures": 21,
+    "uniqueCaptures": 19,
+    "cases": {
+      "FDP": {
+        "models": 9,
+        "captures": 9,
+        "eligibleRows": 378,
+        "checks": 4914,
+        "differences": 0
+      },
+      "FDI": {
+        "models": 9,
+        "captures": 9,
+        "eligibleRows": 108,
+        "checks": 1188,
+        "differences": 6
+      },
+      "FDF": {
+        "models": 1,
+        "captures": 1,
+        "eligibleRows": 33,
+        "checks": 363,
+        "differences": 0
+      }
+    }
+  }
+}

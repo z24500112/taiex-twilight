@@ -1,0 +1,22 @@
+//@version=6
+indicator("TW v6 table borders and auto height", overlay=true, calc_bars_count=16)
+var anchors = array.from(position.top_left, position.top_center, position.top_right, position.middle_left, position.middle_center, position.middle_right, position.bottom_left, position.bottom_center, position.bottom_right)
+var columns = array.from(1, 2, 2, 2, 2, 2, 2, 2, 1)
+var frames = array.from(0, 0, 3, 0, 3, 0, 0, 3, 0)
+var borders = array.from(0, 0, 0, 2, 2, 1, 5, 5, 2)
+var heights = array.from(14, 17, 12)
+var grids = array.new<table>()
+if barstate.isfirst
+    for g = 0 to 8
+        grids.push(table.new(anchors.get(g), columns.get(g), 3, frame_width=frames.get(g), frame_color=#CC6F18, border_width=borders.get(g), border_color=#287388))
+for g = 0 to 8
+    for r = 0 to 2
+        for c = 0 to columns.get(g) - 1
+            string content = c == 0 ? (r == 0 ? "Symbol" : r == 1 ? "Closing price" : "Volume") : (r == 0 ? syminfo.ticker : r == 1 ? str.tostring(close, "0.00") : str.tostring(volume, "#"))
+            color fill = color.rgb(50 + 18 * g, 55 + 41 * r, 83 + 30 * c)
+            table.cell(grids.get(g), c, r, content, width=c == 0 ? 8.5 : 13.5, text_size=heights.get(r), text_font_family=c == 0 and r == 1 or c == 1 and r != 1 ? font.family_monospace : font.family_default, text_formatting=r == 0 and c == 0 ? text.format_bold : r == 1 and c == 0 ? text.format_italic : r == 1 ? text.format_bold + text.format_italic : text.format_none, bgcolor=fill, text_color=#FFF1CC)
+string packet = "BORDER|" + syminfo.tickerid + "|" + timeframe.period
+for v in array.from(float(time), float(time_close), open, high, low, close, volume)
+    packet += "|" + str.tostring(v, "#.##########")
+log.info(packet + "|" + str.tostring(close, "0.00"))
+plot(close, "Quote", display=display.data_window)

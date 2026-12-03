@@ -1,0 +1,6 @@
+//@version=3
+study("Pine Taiwan VWAP Context 3", precision=10)
+plot(vwap(x=close / 11.0), "Context VWAP named")
+plot(vwap[1], "Context VWAP previous")
+plot(security(tickerid, "D", vwap), "Context VWAP daily")
+plot(volume, "Context VWAP volume")

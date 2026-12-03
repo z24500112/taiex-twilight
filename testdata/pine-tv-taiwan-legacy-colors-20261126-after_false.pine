@@ -1,0 +1,6 @@
+//@version=4
+study("Pine v4 color after_false", precision=8)
+tone = color.red
+plot(close, "PCR_after_false", color=tone)
+if false
+    tone := color.lime

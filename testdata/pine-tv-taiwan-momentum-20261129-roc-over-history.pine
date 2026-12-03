@@ -1,0 +1,9 @@
+//@version=6
+indicator("TW v6 momentum roc-over-history", precision=10, calc_bars_count=12)
+num(float v) => na(v) ? "~" : str.tostring(v, "#.##########")
+float price = close - open
+int n = bar_index == 8 ? 5001 : 2
+float output = ta.roc(price, n)
+string quote = str.tostring(bar_index) + ":" + num(time) + ":" + num(time_close) + ":" + num(open) + ":" + num(high) + ":" + num(low) + ":" + num(close) + ":" + num(volume)
+log.info("MVC;roc-over-history;" + quote + ";" + num(output))
+plot(output, "Value")

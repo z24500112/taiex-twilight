@@ -1,0 +1,44 @@
+指數／期貨成交量修正 — 2026-11-18 09:28 台北時間
+
+已部署
+- api 與 market 服務更新；API 健康檢查通過。
+- migration 026: 獨立保存市場量額、恢復既有有效指數採樣。
+- migration 027: 合併初始回補與每日排程的重疊等待工作，保留稽核訊息。
+- 加權／櫃買顯示市場成交張數及億元；期貨維持單邊口數。
+- 所有週期量圖預設開啟，分時模式保留開關；價格與量額來源分別標示。
+- 價格更新不抹除量額，缺漏不補零；真實零量保留0。
+
+實際資料核對（09:26）
+- 加權與櫃買各2348根採樣記錄，2327根已知成交量，6根新保存成交金額。
+- 新版收集器持續取得股數與元；即時報價及圖表讀值一致。
+- 初始歷史量回補工作 #7673: 60個交易日、0失敗、等待背景額度。
+- 下一次排程 2026-11-18 10:00（本站預算恢復時間，非來源完成承諾）。
+- 目前尚未下載正式歷史量；不得把模擬測試當成真實來源回補完成。
+- 重複待執行量額日期0；未解決 completed_with_errors 工作0。
+
+驗證
+- go test ./... -count=1 通過，使用隔離PostgreSQL schema。
+- 最終排程去重變更後，marketdata/httpapi/store 回歸再次通過。
+- 前端90項測試通過，TypeScript/Vite建置通過。
+- Postman本機模擬測試通過：空回應、429、部分資料、完整資料、重送不重複加總。
+- 瀏覽器核對3個標的×8種週期；量圖開關、分時切換、重新整理正常。
+- 390×844手機驗收無水平溢出；手機及桌面截圖另存。
+- 缺少分鐘觀測的15/30/60分區間保留缺量，不顯示不完整加總。
+
+備份
+backups/market-volume-20261118/source-before.tgz
+backups/market-volume-20261118/database-before.dump
+
+證據
+reports/20261118-market-volume-full-go-tests.txt
+reports/20261118-market-volume-go-retest.txt
+reports/20261118-market-volume-dedupe-tests.txt
+reports/20261118-market-volume-web-tests.txt
+reports/20261118-market-volume-ui.json
+reports/20261118-market-volume-fixed.jpg
+reports/20261118-market-volume-mobile.jpg
+
+限制
+- 加權正式分鐘量只涵蓋一般交易，與日線全日市場成交量口徑不同。
+- 櫃買未曾採樣的歷史分鐘量沒有可用來源，持續顯示缺資料；不建立無效重試。
+- 歷史採樣未保存的金額不以價格乘量推算。

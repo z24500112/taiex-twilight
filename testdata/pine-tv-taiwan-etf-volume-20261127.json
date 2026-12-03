@@ -1,0 +1,165 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "chartType": "Candles",
+  "symbol": "TWSE_DLY:2330",
+  "peer": "TWSE_DLY:00981A",
+  "timeframe": "1D",
+  "peerTimeframes": [
+    "1D",
+    "1W"
+  ],
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "adjustForDividends": false,
+  "benchmark": {
+    "file": "pine-tv-taiwan-weekly-benchmark-20261127.json",
+    "sha256": "35273b35e59abc06a7fb1c239a14e6ad7cd105c191cda1bcd25e6f81c7736e41"
+  },
+  "official": {
+    "file": "pine-official-twse-00981a-volume-20261127.json.gz",
+    "sha256": "0aed879f607fcde543ce81ec2cb877f7ed9beabb73dbdce421ce4abf97eb66d3"
+  },
+  "siteAPI": {
+    "file": "pine-site-taiwan-etf-volume-20261127-api.json",
+    "sha256": "0276f1d9a19d3cc4716e1a1fb9afe38301076412029201c6e31be597f28eea88"
+  },
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v1.pine",
+      "source_sha256": "43cf8a7c812813c5eabf97eba5af275023f28aeeb794b08af21ce91c10677033",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v1.csv.gz",
+      "csv_sha256": "d1af0cbed0c6ab9d9f05d08406a60675161a0e9aa64a42c52ca8d33ff78625aa",
+      "packed_sha256": "a0de2d8c95e7c582cf8b210acb9948cf039ec406f88f2e65520aa3a5bde4b97f",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v2.pine",
+      "source_sha256": "a0e7a6ced1bcc73c4d0a7f8dc42806a7b798f67ee247060630690591924f1bef",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v2.csv.gz",
+      "csv_sha256": "d1af0cbed0c6ab9d9f05d08406a60675161a0e9aa64a42c52ca8d33ff78625aa",
+      "packed_sha256": "a0de2d8c95e7c582cf8b210acb9948cf039ec406f88f2e65520aa3a5bde4b97f",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v3.pine",
+      "source_sha256": "36578cb182e4e5094c6ad5b5c745442beb4788ecddc02f7638c7945b5fb96988",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v3.csv.gz",
+      "csv_sha256": "e0c84d25ccd7b49ea5cfb2bc5fd80596f20e3f254e4e0697aab3c85514dd23d8",
+      "packed_sha256": "c115e08528313eafeb53a6d60c0fae17b869d47853eea4113f82e229733c88f4",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close",
+        "Closed week time",
+        "Closed week shares"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v4.pine",
+      "source_sha256": "f6c87446b773390a57351249c9b8dc495ac6c6373aea40c8f4b7d03116b56555",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v4.csv.gz",
+      "csv_sha256": "e0c84d25ccd7b49ea5cfb2bc5fd80596f20e3f254e4e0697aab3c85514dd23d8",
+      "packed_sha256": "c115e08528313eafeb53a6d60c0fae17b869d47853eea4113f82e229733c88f4",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close",
+        "Closed week time",
+        "Closed week shares"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v5.pine",
+      "source_sha256": "35ae38ee189c33c86ffdd7e58834c41a472da56164cbcde83a2bc130899176a4",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v5.csv.gz",
+      "csv_sha256": "e0c84d25ccd7b49ea5cfb2bc5fd80596f20e3f254e4e0697aab3c85514dd23d8",
+      "packed_sha256": "c115e08528313eafeb53a6d60c0fae17b869d47853eea4113f82e229733c88f4",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close",
+        "Closed week time",
+        "Closed week shares"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-etf-volume-20261127-v6.pine",
+      "source_sha256": "18a839be466aa8f7d57d93727fa32bb68ee3a98338364f38add31c223c745359",
+      "file": "pine-tv-taiwan-etf-volume-20261127-v6.csv.gz",
+      "csv_sha256": "e0c84d25ccd7b49ea5cfb2bc5fd80596f20e3f254e4e0697aab3c85514dd23d8",
+      "packed_sha256": "c115e08528313eafeb53a6d60c0fae17b869d47853eea4113f82e229733c88f4",
+      "columns": [
+        "Chart shares",
+        "Day time",
+        "Day shares",
+        "Week time",
+        "Week shares",
+        "Prior week time",
+        "Prior week shares",
+        "Week close",
+        "Closed week time",
+        "Closed week shares"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    }
+  ]
+}

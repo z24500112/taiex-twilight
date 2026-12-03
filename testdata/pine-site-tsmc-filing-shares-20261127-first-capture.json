@@ -1,0 +1,169 @@
+{
+  "captured": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "through": "2026-11-27",
+  "site": {
+    "file": "pine-site-taiwan-exchange-volume-20261127.json.gz",
+    "sha256": "75fdb8688d26dc6c84ad35ae0d92f6305f35c8595fc366564feb415de250faab"
+  },
+  "symbols": [
+    "TWSE_DLY:2330"
+  ],
+  "statementInputs": {
+    "file": "pine-site-tsmc-fiscal-periods-20261126.json",
+    "sha256": "20e03645a02d1c41e56d0b3f0072988420279019d349f176a378a0650e0dd1e0"
+  },
+  "previousInputs": {
+    "file": "pine-site-tsmc-financial-components-20261125.json",
+    "sha256": "12e1f6e0b70aa1fed5dd4a0ec8c6d2d7fb23936744ea432ce2270af638c4ac85"
+  },
+  "previousNative": {
+    "file": "pine-tv-taiwan-financial-components-20261125.json",
+    "sha256": "d701eafca93a519300e8ba9df4067af9c6669302260abbc23a5cfcbbd99e869f"
+  },
+  "series": [
+    {
+      "column": "basic event",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "basic carry",
+      "field": "BASIC_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "diluted event",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "diluted carry",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "EPS event",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "on"
+    },
+    {
+      "column": "EPS carry",
+      "field": "EARNINGS_PER_SHARE_DILUTED",
+      "period": "FQ",
+      "gaps": "off"
+    },
+    {
+      "column": "annual diluted",
+      "field": "DILUTED_SHARES_OUTSTANDING",
+      "period": "FY",
+      "gaps": "off"
+    },
+    {
+      "column": "quarter income",
+      "field": "NET_INCOME",
+      "period": "FQ",
+      "gaps": "off"
+    }
+  ],
+  "columns": [
+    "basic event",
+    "basic carry",
+    "diluted event",
+    "diluted carry",
+    "EPS event",
+    "EPS carry",
+    "annual diluted",
+    "quarter income",
+    "chart shares",
+    "bar close"
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v1.pine",
+        "sha256": "f9e157dbffd7fd17f128afb2a4c28e213a7f23e303b53d5baa8447b808655fda"
+      },
+      "line": 1,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    },
+    {
+      "version": 2,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v2.pine",
+        "sha256": "d3326affb1fd9d6cb71aed999813ede3a2887c2c2c8cba256e9ba1faa580fa9e"
+      },
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    },
+    {
+      "version": 3,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v3.pine",
+        "sha256": "b6d6485c4f444ad166a7884fbc758a4c840cd1594d6e4277fd8016da10c19d6b"
+      },
+      "line": 3,
+      "column": 1,
+      "message": "Could not find function or function reference 'financial'."
+    }
+  ],
+  "captures": [
+    {
+      "version": 4,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v4.pine",
+        "sha256": "ebc0105d8dd6b0f147eec0c24fd07da51e8a0121395da282cb2d2cb89b41f0ec"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v4.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (530).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 5,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v5.pine",
+        "sha256": "46232737ca07e7e1d8199e8cae3a6e081fd24bc1b943e4a4d8caff0d76ebedaf"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v5.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (531).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "source": {
+        "file": "pine-tv-tsmc-filing-shares-20261127-v6.pine",
+        "sha256": "afbaa3171c83c94b89556d52c80ed6a4579db599316891bab0e197f0448aea48"
+      },
+      "file": "pine-tv-tsmc-filing-shares-20261127-v6.csv.gz",
+      "sha256": "8de4d19c058728e86ed862bda50c280361ee28abcde1ccdeb0c91c2142ea67c3",
+      "original": "TWSE_DLY_2330, 1D (532).csv",
+      "csv_sha256": "4f3952c63cb1a4cc695b54e630167b905b557312ae812fcf8afb2b297c7b72ec",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ]
+}

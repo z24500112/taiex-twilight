@@ -1,0 +1,3 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject Not")
+plot(not close ? 1 : 0)

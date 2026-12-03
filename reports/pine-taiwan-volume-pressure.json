@@ -1,0 +1,1062 @@
+{
+  "fixture": "pine-tv-taiwan-volume-pressure-20261127.json",
+  "fixture_sha256": "577b8e3ad32616ab733b7091e373ccb15ccbb16b6b2c7e040067466d08a246f0",
+  "inputs": {
+    "1": {
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "nativeBars": 300,
+      "siteBars": 307,
+      "matched": 279,
+      "nativeFlat": 2,
+      "matchedFlat": 1,
+      "siteOnly": [
+        1795582680000,
+        1795582740000,
+        1795661820000,
+        1795661880000,
+        1795661940000,
+        1795665480000,
+        1795665540000
+      ],
+      "exclusions": [
+        {
+          "time": 1795582620000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795582620000,
+            "open": 2145,
+            "high": 2145,
+            "low": 2140,
+            "close": 2140,
+            "closeTime": 1795582680000,
+            "volume": 65000
+          },
+          "site": {
+            "time": 1795582620000,
+            "closeTime": 1795582680000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2145,
+            "high": 2145,
+            "low": 2135,
+            "close": 2145,
+            "volume": 192000
+          }
+        },
+        {
+          "time": 1795657080000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657080000,
+            "open": 2135,
+            "high": 2145,
+            "low": 2130,
+            "close": 2135,
+            "closeTime": 1795657140000,
+            "volume": 331000
+          },
+          "site": {
+            "time": 1795657080000,
+            "closeTime": 1795657140000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2145,
+            "low": 2130,
+            "close": 2135,
+            "volume": 333000
+          }
+        },
+        {
+          "time": 1795657140000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657140000,
+            "open": 2135,
+            "high": 2140,
+            "low": 2135,
+            "close": 2140,
+            "closeTime": 1795657200000,
+            "volume": 86000
+          },
+          "site": {
+            "time": 1795657140000,
+            "closeTime": 1795657200000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2140,
+            "high": 2140,
+            "low": 2135,
+            "close": 2140,
+            "volume": 84000
+          }
+        },
+        {
+          "time": 1795657560000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657560000,
+            "open": 2135,
+            "high": 2135,
+            "low": 2130,
+            "close": 2130,
+            "closeTime": 1795657620000,
+            "volume": 223000
+          },
+          "site": {
+            "time": 1795657560000,
+            "closeTime": 1795657620000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2135,
+            "low": 2130,
+            "close": 2130,
+            "volume": 227000
+          }
+        },
+        {
+          "time": 1795657620000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657620000,
+            "open": 2130,
+            "high": 2135,
+            "low": 2130,
+            "close": 2135,
+            "closeTime": 1795657680000,
+            "volume": 52000
+          },
+          "site": {
+            "time": 1795657620000,
+            "closeTime": 1795657680000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2135,
+            "low": 2130,
+            "close": 2135,
+            "volume": 48000
+          }
+        },
+        {
+          "time": 1795657800000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657800000,
+            "open": 2140,
+            "high": 2140,
+            "low": 2130,
+            "close": 2135,
+            "closeTime": 1795657860000,
+            "volume": 258000
+          },
+          "site": {
+            "time": 1795657800000,
+            "closeTime": 1795657860000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2140,
+            "high": 2140,
+            "low": 2130,
+            "close": 2130,
+            "volume": 260000
+          }
+        },
+        {
+          "time": 1795657860000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795657860000,
+            "open": 2130,
+            "high": 2135,
+            "low": 2125,
+            "close": 2130,
+            "closeTime": 1795657920000,
+            "volume": 175000
+          },
+          "site": {
+            "time": 1795657860000,
+            "closeTime": 1795657920000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2130,
+            "high": 2135,
+            "low": 2125,
+            "close": 2130,
+            "volume": 173000
+          }
+        },
+        {
+          "time": 1795658160000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795658160000,
+            "open": 2135,
+            "high": 2140,
+            "low": 2130,
+            "close": 2140,
+            "closeTime": 1795658220000,
+            "volume": 154000
+          },
+          "site": {
+            "time": 1795658160000,
+            "closeTime": 1795658220000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2140,
+            "low": 2130,
+            "close": 2135,
+            "volume": 156000
+          }
+        },
+        {
+          "time": 1795658220000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795658220000,
+            "open": 2135,
+            "high": 2140,
+            "low": 2135,
+            "close": 2140,
+            "closeTime": 1795658280000,
+            "volume": 209000
+          },
+          "site": {
+            "time": 1795658220000,
+            "closeTime": 1795658280000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2140,
+            "low": 2135,
+            "close": 2140,
+            "volume": 207000
+          }
+        },
+        {
+          "time": 1795658280000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795658280000,
+            "open": 2135,
+            "high": 2145,
+            "low": 2135,
+            "close": 2145,
+            "closeTime": 1795658340000,
+            "volume": 212000
+          },
+          "site": {
+            "time": 1795658280000,
+            "closeTime": 1795658340000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2135,
+            "high": 2145,
+            "low": 2135,
+            "close": 2140,
+            "volume": 213000
+          }
+        },
+        {
+          "time": 1795658340000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795658340000,
+            "open": 2140,
+            "high": 2145,
+            "low": 2135,
+            "close": 2135,
+            "closeTime": 1795658400000,
+            "volume": 130000
+          },
+          "site": {
+            "time": 1795658340000,
+            "closeTime": 1795658400000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2140,
+            "high": 2145,
+            "low": 2135,
+            "close": 2135,
+            "volume": 129000
+          }
+        },
+        {
+          "time": 1795661760000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795661760000,
+            "open": 2145,
+            "high": 2150,
+            "low": 2140,
+            "close": 2140,
+            "closeTime": 1795661820000,
+            "volume": 85000
+          },
+          "site": {
+            "time": 1795661760000,
+            "closeTime": 1795661820000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2145,
+            "high": 2150,
+            "low": 2140,
+            "close": 2145,
+            "volume": 88000
+          }
+        },
+        {
+          "time": 1795662480000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795662480000,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "closeTime": 1795662540000,
+            "volume": 92000
+          },
+          "site": {
+            "time": 1795662480000,
+            "closeTime": 1795662540000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "volume": 93000
+          }
+        },
+        {
+          "time": 1795662540000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795662540000,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "closeTime": 1795662600000,
+            "volume": 149000
+          },
+          "site": {
+            "time": 1795662540000,
+            "closeTime": 1795662600000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "volume": 148000
+          }
+        },
+        {
+          "time": 1795664100000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795664100000,
+            "open": 2150,
+            "high": 2155,
+            "low": 2145,
+            "close": 2155,
+            "closeTime": 1795664160000,
+            "volume": 84000
+          },
+          "site": {
+            "time": 1795664100000,
+            "closeTime": 1795664160000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2150,
+            "high": 2155,
+            "low": 2145,
+            "close": 2155,
+            "volume": 85000
+          }
+        },
+        {
+          "time": 1795664160000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795664160000,
+            "open": 2155,
+            "high": 2155,
+            "low": 2145,
+            "close": 2155,
+            "closeTime": 1795664220000,
+            "volume": 112000
+          },
+          "site": {
+            "time": 1795664160000,
+            "closeTime": 1795664220000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2145,
+            "close": 2155,
+            "volume": 111000
+          }
+        },
+        {
+          "time": 1795665420000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795665420000,
+            "open": 2155,
+            "high": 2155,
+            "low": 2155,
+            "close": 2155,
+            "closeTime": 1795665480000,
+            "volume": 2000
+          },
+          "site": {
+            "time": 1795665420000,
+            "closeTime": 1795665480000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2155,
+            "close": 2155,
+            "volume": 47000
+          }
+        },
+        {
+          "time": 1795666620000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795666620000,
+            "open": 2160,
+            "high": 2160,
+            "low": 2155,
+            "close": 2160,
+            "closeTime": 1795666680000,
+            "volume": 54000
+          },
+          "site": {
+            "time": 1795666620000,
+            "closeTime": 1795666680000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2160,
+            "high": 2160,
+            "low": 2155,
+            "close": 2155,
+            "volume": 56000
+          }
+        },
+        {
+          "time": 1795666680000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795666680000,
+            "open": 2155,
+            "high": 2160,
+            "low": 2155,
+            "close": 2160,
+            "closeTime": 1795666740000,
+            "volume": 59000
+          },
+          "site": {
+            "time": 1795666680000,
+            "closeTime": 1795666740000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2160,
+            "low": 2155,
+            "close": 2160,
+            "volume": 57000
+          }
+        },
+        {
+          "time": 1795669020000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795669020000,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "closeTime": 1795669080000,
+            "volume": 76000
+          },
+          "site": {
+            "time": 1795669020000,
+            "closeTime": 1795669080000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2150,
+            "volume": 77000
+          }
+        },
+        {
+          "time": 1795669080000,
+          "reason": "different OHLCV or session bounds",
+          "native": {
+            "time": 1795669080000,
+            "open": 2150,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "closeTime": 1795669140000,
+            "volume": 144000
+          },
+          "site": {
+            "time": 1795669080000,
+            "closeTime": 1795669140000,
+            "forming": false,
+            "missing": false,
+            "gapBefore": false,
+            "open": 2155,
+            "high": 2155,
+            "low": 2150,
+            "close": 2155,
+            "volume": 143000
+          }
+        }
+      ]
+    },
+    "1D": {
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "nativeBars": 300,
+      "siteBars": 300,
+      "matched": 300,
+      "nativeFlat": 1,
+      "matchedFlat": 1,
+      "siteOnly": [],
+      "exclusions": []
+    }
+  },
+  "cases": [
+    {
+      "version": 4,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756688400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "timeframe": "1",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v4.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 4,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 837,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "timeframe": "1",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v5.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 4,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 837,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "timeframe": "1",
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v6.pine",
+      "native": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 2,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 300,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 900,
+          "missing": 4,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "IntradayIntensity": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "WilliamsVariableAD": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          },
+          "Shares": {
+            "compared": 279,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1795581780000,
+            "lastValid": 1795670640000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 837,
+          "missing": 2,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-iii-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `iii`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-wvad-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Error: Undeclared identifier `wvad`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-iii-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `iii`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-wvad-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `wvad`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-iii-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `iii`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-wvad-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `wvad`",
+      "firstOnly": false,
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-volume-pressure-20261127-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Undeclared identifier `iii`;\n第 4 行，第 1 欄：Undeclared identifier `wvad`",
+      "firstOnly": true,
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

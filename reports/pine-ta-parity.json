@@ -1,0 +1,6498 @@
+{
+  "source": "https://github.com/LuxAlgo/PineTS/tree/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/tests/namespaces/ta",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "series": 925,
+  "comparisons": 124861,
+  "differences": 0,
+  "captures": [
+    {
+      "reference": "local-block-btcusdt.json",
+      "reference_sha256": "e7984842a963812a49c8b440988ce3bd3d138cc30e69c5d74567b11bca46667b",
+      "script": "local",
+      "source_sha256": "74d7b2818b337742848df5dfb7d0353d180e27cb6d384151dcd3dd939a2bcf46",
+      "functions": [
+        "math.round",
+        "math.sum",
+        "ta.alma",
+        "ta.cci",
+        "ta.change",
+        "ta.cmo",
+        "ta.cog",
+        "ta.dev",
+        "ta.highest",
+        "ta.highestbars",
+        "ta.hma",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.median",
+        "ta.mfi",
+        "ta.mode",
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.pivothigh",
+        "ta.range",
+        "ta.rci",
+        "ta.roc",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.stoch",
+        "ta.valuewhen",
+        "ta.vwma",
+        "ta.wma",
+        "ta.wpr"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "roc": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "alma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "hma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "vwma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "hbars": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "prank": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pli": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mode": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cmo": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mfi": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "rci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "valuewhen": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pivothigh": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "wpr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "local-block-btcusdt.json",
+      "reference_sha256": "e7984842a963812a49c8b440988ce3bd3d138cc30e69c5d74567b11bca46667b",
+      "script": "local2",
+      "source_sha256": "4285f61e969a7df34637c25402f991e48cd88bbb955442ebcb0b0e7826be8c87",
+      "functions": [
+        "math.round",
+        "math.sum",
+        "ta.alma",
+        "ta.bbw",
+        "ta.cci",
+        "ta.change",
+        "ta.cmo",
+        "ta.cog",
+        "ta.dev",
+        "ta.highest",
+        "ta.highestbars",
+        "ta.hma",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.mfi",
+        "ta.mode",
+        "ta.mom",
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.pivothigh",
+        "ta.pivotlow",
+        "ta.range",
+        "ta.rci",
+        "ta.roc",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.stoch",
+        "ta.swma",
+        "ta.valuewhen",
+        "ta.variance",
+        "ta.vwma",
+        "ta.wma",
+        "ta.wpr"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "linreg": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stdev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "median": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "change": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "roc": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "dev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "alma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "hma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "vwma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cog": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "hbars": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "prank": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pli": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pnr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mode": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sum": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "range": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stoch": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cmo": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mfi": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "rci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "valuewhen": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pivothigh": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "wpr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lbars": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pivotlow": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791396000000,
+          "firstActualValid": 1791396000000
+        },
+        "mom": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "swma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "variance": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "bbw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "median g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wma g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "change g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "prank g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cog g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "dev g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stoch g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "hbars g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sum g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cmo g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pnr g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mode g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    },
+    {
+      "reference": "local-block-btcusdt.json",
+      "reference_sha256": "e7984842a963812a49c8b440988ce3bd3d138cc30e69c5d74567b11bca46667b",
+      "script": "local3",
+      "source_sha256": "a4c0139ff19cc4527f437d02e5b0132efa435fc29939d5d93ea6fb3b4ffaf66a",
+      "functions": [
+        "math.round",
+        "math.sum",
+        "ta.alma",
+        "ta.bbw",
+        "ta.cci",
+        "ta.change",
+        "ta.cmo",
+        "ta.cog",
+        "ta.dev",
+        "ta.highest",
+        "ta.highestbars",
+        "ta.hma",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.mfi",
+        "ta.mode",
+        "ta.mom",
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.pivothigh",
+        "ta.pivotlow",
+        "ta.range",
+        "ta.rci",
+        "ta.roc",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.stoch",
+        "ta.swma",
+        "ta.valuewhen",
+        "ta.variance",
+        "ta.vwma",
+        "ta.wma",
+        "ta.wpr"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "wma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "linreg": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "highest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "lowest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "stdev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "median": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "change": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "roc": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "dev": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "cci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "alma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "hma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "vwma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "cog": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "hbars": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "prank": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "pli": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "pnr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "mode": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "sum": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "range": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "stoch": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "cmo": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "mfi": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "rci": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "valuewhen": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "pivothigh": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "wpr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "lowest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "lbars": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "pivotlow": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791388800000,
+          "firstActualValid": 1791388800000
+        },
+        "mom": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "swma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "variance": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "bbw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "median g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "wma g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "change g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "prank g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "cog g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "dev g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "stoch g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "highest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "hbars g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "sum g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "cmo g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "pnr g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        },
+        "mode g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791352800000,
+          "firstActualValid": 1791352800000
+        }
+      }
+    },
+    {
+      "reference": "local-block-btcusdt.json",
+      "reference_sha256": "e7984842a963812a49c8b440988ce3bd3d138cc30e69c5d74567b11bca46667b",
+      "script": "localfn",
+      "source_sha256": "01537f94f98885d742a75ac62e0cd4da349e3aa571e5a663be6750954ccba2e3",
+      "functions": [
+        "math.round",
+        "ta.cog",
+        "ta.highest",
+        "ta.median",
+        "ta.percentrank",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "f1 sma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f1 highest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f1 median": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f1 cog": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f1 wma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f2 sma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f2 highest": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f2 median": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f2 cog": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "f2 wma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxTernary",
+      "source_sha256": "d8e8eb2ac1e25ff337067c859a2e9bacf4a6db8fcbc60195808b5736e54b7e5b",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "ema t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "rsi t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum tv": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxTernary2",
+      "source_sha256": "1280857c707cb9cd225e16b395dda6326bafb4230a301e3d8826a83744cdc9fb",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "ema b": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank n": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxAndOr",
+      "source_sha256": "5fd58935912f5aaeda9bf98293f8dfd6c1275fcf223e0ebd906feb8b7e642685",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "ema and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "rsi and": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank or": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxSwitch",
+      "source_sha256": "d05aec8a76c753a9f0aba27402dfb9f00491eff063968cfd996d8b34ca46a508",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "wma sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "linreg sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "highest sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "lowestbars sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "median sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "stdev sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "pnr sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "change sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "percentrank sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "cog sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "dev sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "range sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "sum sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        },
+        "ema sw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791338400000,
+          "firstActualValid": 1791338400000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxLoop",
+      "source_sha256": "5826281d464496fa51212574c038b6634789322e4446fde72c18964c13d91916",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "ema for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "rsi for": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr while": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "ctxFunc",
+      "source_sha256": "87f8158eb72cea0c998959c467bf961a1a78445e9230f2286bf67fadb2112e73",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cog",
+        "ta.dev",
+        "ta.ema",
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.range",
+        "ta.rsi",
+        "ta.sma",
+        "ta.stdev",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wma f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "linreg f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highest f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowestbars f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "median f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stdev f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pnr f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "change f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "percentrank f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cog f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "dev f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "range f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sum f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "ema f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "ema f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "rsi f1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "rsi f2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "method": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "var init": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        }
+      }
+    },
+    {
+      "reference": "ta-contexts-btcusdt.json",
+      "reference_sha256": "53461e1b6d4eff74290417b47a08726ae2b8ccb7df79560b4ffb39834aed4697",
+      "script": "naStoch",
+      "source_sha256": "7059cef569ed8f8bb49e2ee37bcebd52db2623753c2525d6bae30d0c2dcf7df9",
+      "functions": [
+        "ta.highest",
+        "ta.lowestbars",
+        "ta.stoch",
+        "ta.wpr"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "stoch g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch close g h": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch flat": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch flat hl": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wpr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars h": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covWinT",
+      "source_sha256": "9e7a71a91b95dcb0286a10706966b04aca8221cea3f265aef2aeb98e77ceb116",
+      "functions": [
+        "math.round",
+        "ta.alma",
+        "ta.bb",
+        "ta.bbw",
+        "ta.cci",
+        "ta.cmo",
+        "ta.correlation",
+        "ta.cross",
+        "ta.crossover",
+        "ta.crossunder",
+        "ta.dmi",
+        "ta.falling",
+        "ta.highestbars",
+        "ta.hma",
+        "ta.kc",
+        "ta.macd",
+        "ta.mfi",
+        "ta.mode",
+        "ta.mom",
+        "ta.percentile_linear_interpolation",
+        "ta.pivot_point_levels",
+        "ta.pivothigh",
+        "ta.pivotlow",
+        "ta.rci",
+        "ta.rising",
+        "ta.rma",
+        "ta.roc",
+        "ta.sma",
+        "ta.stoch",
+        "ta.supertrend",
+        "ta.swma",
+        "ta.tsi",
+        "ta.valuewhen",
+        "ta.variance",
+        "ta.vwma",
+        "ta.wpr"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "cci t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cmo t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "corr t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "hbars t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mode t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pli t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "stoch t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "variance t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "alma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "bbu t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "bbw t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mfi t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mom t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "roc t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wpr t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "hma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "ph t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791604800000,
+          "firstActualValid": 1791604800000
+        },
+        "pl t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791684000000,
+          "firstActualValid": 1791684000000
+        },
+        "rci t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vw t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cci tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cmo tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "corr tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "hbars tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mode tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pli tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "stoch tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "variance tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwma tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "alma tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "bbu tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "bbw tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mfi tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mom tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "roc tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wpr tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "hma tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "ph tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791795600000,
+          "firstActualValid": 1791795600000
+        },
+        "pl tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "rci tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "falling tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vw tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covTop",
+      "source_sha256": "889b6033f00995328b372b0b114d464880664643cea11c528027f66edf73b58f",
+      "functions": [
+        "ta.accdist",
+        "ta.atr",
+        "ta.barssince",
+        "ta.bb",
+        "ta.cum",
+        "ta.dmi",
+        "ta.iii",
+        "ta.kc",
+        "ta.kcw",
+        "ta.macd",
+        "ta.max",
+        "ta.min",
+        "ta.nvi",
+        "ta.obv",
+        "ta.pivot_point_levels",
+        "ta.pvi",
+        "ta.pvt",
+        "ta.rma",
+        "ta.sar",
+        "ta.supertrend",
+        "ta.swma",
+        "ta.tr",
+        "ta.tsi",
+        "ta.valuewhen",
+        "ta.vwap",
+        "ta.wad",
+        "ta.wvad"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "atr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "bs": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cumA": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "dmiP": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "dmiM": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "adx": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcU": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macd": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdS": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdH": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "maxA": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "minA": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "nviR": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "obvD": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pviR": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pvtD": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "sar": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "st": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "stDir": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "trT": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "accD": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "iii": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wadD": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wvad": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwap": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pplP": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "pplR1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vw": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covLocal",
+      "source_sha256": "b428217a07d67938d9035bd73c1260d53211a1b7b4cb4b9e42d51f2249e2f94f",
+      "functions": [
+        "ta.accdist",
+        "ta.atr",
+        "ta.barssince",
+        "ta.bb",
+        "ta.cross",
+        "ta.crossover",
+        "ta.crossunder",
+        "ta.cum",
+        "ta.dmi",
+        "ta.falling",
+        "ta.iii",
+        "ta.kc",
+        "ta.kcw",
+        "ta.macd",
+        "ta.max",
+        "ta.min",
+        "ta.nvi",
+        "ta.obv",
+        "ta.pivot_point_levels",
+        "ta.pvi",
+        "ta.pvt",
+        "ta.rising",
+        "ta.rma",
+        "ta.sar",
+        "ta.sma",
+        "ta.supertrend",
+        "ta.swma",
+        "ta.tr",
+        "ta.tsi",
+        "ta.valuewhen",
+        "ta.vwap",
+        "ta.wad",
+        "ta.wvad"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "atr l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cumA l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcU l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcw l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macd l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdS l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdH l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "maxA l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "minA l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "obvD l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "st l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "stDir l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tr l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "trT l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "iii l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wvad l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwap l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vw l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covTern",
+      "source_sha256": "32d7dd90068f9143180688137f0fa8641f037e9a45b37881c91e4f490d1689e0",
+      "functions": [
+        "ta.accdist",
+        "ta.atr",
+        "ta.barssince",
+        "ta.bb",
+        "ta.cum",
+        "ta.dmi",
+        "ta.iii",
+        "ta.kc",
+        "ta.kcw",
+        "ta.macd",
+        "ta.max",
+        "ta.min",
+        "ta.nvi",
+        "ta.obv",
+        "ta.pivot_point_levels",
+        "ta.pvi",
+        "ta.pvt",
+        "ta.rma",
+        "ta.sar",
+        "ta.supertrend",
+        "ta.swma",
+        "ta.tr",
+        "ta.tsi",
+        "ta.valuewhen",
+        "ta.vwap",
+        "ta.wad",
+        "ta.wvad"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "atr t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "cumA t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcU t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "kcw t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macd t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdS t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "macdH t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "maxA t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "minA t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "obvD t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "st t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "stDir t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tr t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "trT t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "iii t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "wvad t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwap t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vw t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi t": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covNa",
+      "source_sha256": "ee8d1454dec8bef9a191b318698428f9cf0242ea2b62df392ee9c0b95db7abf2",
+      "functions": [
+        "ta.alma",
+        "ta.bb",
+        "ta.bbw",
+        "ta.cum",
+        "ta.dmi",
+        "ta.ema",
+        "ta.hma",
+        "ta.kc",
+        "ta.kcw",
+        "ta.linreg",
+        "ta.macd",
+        "ta.max",
+        "ta.mfi",
+        "ta.min",
+        "ta.mom",
+        "ta.pivot_point_levels",
+        "ta.rci",
+        "ta.rma",
+        "ta.roc",
+        "ta.supertrend",
+        "ta.swma",
+        "ta.tsi",
+        "ta.valuewhen",
+        "ta.vwap"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "alma g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "mfi g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mom g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "roc g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "linreg g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "ema g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "swma g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791604800000,
+          "firstActualValid": 1791604800000
+        },
+        "vw g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "rma g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "tsi g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791597600000,
+          "firstActualValid": 1791597600000
+        },
+        "macd g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "vwap g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "cumA g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "maxA g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "minA g": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "alma r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "mfi r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "mom r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "roc r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "linreg r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "ema r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "swma r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791612000000,
+          "firstActualValid": 1791612000000
+        },
+        "vw r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791608400000,
+          "firstActualValid": 1791608400000
+        },
+        "rma r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "tsi r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791604800000,
+          "firstActualValid": 1791604800000
+        },
+        "macd r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "vwap r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "cumA r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        },
+        "maxA r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "minA r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "hma r": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791601200000,
+          "firstActualValid": 1791601200000
+        }
+      }
+    },
+    {
+      "reference": "ta-coverage-btcusdt.json",
+      "reference_sha256": "47947217948e39c9634c821ae47bf719d34fd03283685587c534b07428a5ddcd",
+      "script": "covSer",
+      "source_sha256": "48036efda0e1a290ab689e383b64f3cec230075d1e5aa292fe6cda0feb7ac536",
+      "functions": [
+        "ta.bb",
+        "ta.dmi",
+        "ta.falling",
+        "ta.kc",
+        "ta.macd",
+        "ta.pivot_point_levels",
+        "ta.pivothigh",
+        "ta.pivotlow",
+        "ta.rising",
+        "ta.supertrend"
+      ],
+      "bars": 999,
+      "firstReferenceTime": 1791594000000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "ph s": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791633600000,
+          "firstActualValid": 1791633600000
+        },
+        "pl s": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791612000000,
+          "firstActualValid": 1791612000000
+        },
+        "rising s": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "falling s": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791594000000,
+          "firstActualValid": 1791594000000
+        },
+        "ph s l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791637200000,
+          "firstActualValid": 1791637200000
+        },
+        "pl s l": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791680400000,
+          "firstActualValid": 1791680400000
+        },
+        "ph s lr": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791637200000,
+          "firstActualValid": 1791637200000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labExtremes",
+      "source_sha256": "adfaadfcef118ea0e09d424d6aa4af1238aee232637da6d013eeb0fe30f67e15",
+      "functions": [
+        "ta.highest",
+        "ta.highestbars",
+        "ta.lowest",
+        "ta.lowestbars"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "hi c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hb c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hb cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "hb cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "hi c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hb c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labNa",
+      "source_sha256": "5d6ced6de258e67c19f21d3fb6edc6d9a3676f349eda026e0e2ed8fccbf7bfcd",
+      "functions": [
+        "ta.highest",
+        "ta.highestbars",
+        "ta.lowest",
+        "ta.lowestbars"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "hi top": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo top": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hb top": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb top": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hb c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hb cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "hb cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "hi c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hb c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labSlots",
+      "source_sha256": "809237ec669502aa104e7a020475a7a56afd4218e0123337259d6b8be3f939d1",
+      "functions": [
+        "ta.lowest",
+        "ta.lowestbars"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "lo s7 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s7 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo s7 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s7 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo s10 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s10 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo s10 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s10 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo s13 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s13 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo s13 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb s13 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo g2 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb g2 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo g2 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb g2 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo g3 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        },
+        "lb g3 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        },
+        "lo g3 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        },
+        "lb g3 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        },
+        "lo g6 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb g6 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo g6 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb g6 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo g12 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb g12 5": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo g12 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb g12 8": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labLinreg",
+      "source_sha256": "0cf62eb63d4706f0dc6cb4d9ba16d62a54284e1c909985d29e91be79a8f846cc",
+      "functions": [
+        "ta.linreg",
+        "ta.rci"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "lr c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lro c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "rci c3": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lro cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "rci cr": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lro cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "rci cl": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lr c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lro c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "rci c10": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labPct",
+      "source_sha256": "672cfb635bcd1cfd15d34b727a6252768efe3fc53a63d5beaa477a59e5d280aa",
+      "functions": [
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "pli a 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pnr a 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pli a 6 30": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr a 6 70": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli b 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": null,
+          "firstActualValid": null
+        },
+        "pnr b 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli c 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr c 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr c 5 0": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr c 5 100": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790478000000,
+          "firstActualValid": 1790478000000
+        },
+        "pli c 5 0": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli c 5 100": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790478000000,
+          "firstActualValid": 1790478000000
+        },
+        "a": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "b": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "c": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labPct2",
+      "source_sha256": "881e59bd0701789cb4c492da8c4d425400ab0d1c3555cf17b3d687d7d8c8f462",
+      "functions": [
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "y": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr 5 30": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr 5 70": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790463600000,
+          "firstActualValid": 1790463600000
+        },
+        "pnr 5 100": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pnr 5 0": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli 5 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "pli 5 30": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli 5 70": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790463600000,
+          "firstActualValid": 1790463600000
+        },
+        "pnr 6 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pli 6 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr 3 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        },
+        "pli 3 50": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790460000000,
+          "firstActualValid": 1790460000000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labVarC3",
+      "source_sha256": "6039778d53792e2a8e2fa11b426aaba0801853589c4fe9fe0882251aecf75118",
+      "functions": [
+        "ta.change",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "pnr0 L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "med L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "chg L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "prk L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr0 R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "med R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "chg R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "prk R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "pnr0 J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "med J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "chg J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "prk J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labVarCr",
+      "source_sha256": "003dc555580439ff0f32f428eb2c5b40f9e9169c9c3205b282f58dc565e9a68e",
+      "functions": [
+        "ta.change",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "pnr0 L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "med L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "chg L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "prk L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pnr0 R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "med R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "chg R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "prk R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pnr0 J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "med J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "chg J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "prk J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labVarCl",
+      "source_sha256": "b2890c9244014aea76fc91d3be798d8fdc113e0a584341c58d7e1a2f527c2e3d",
+      "functions": [
+        "ta.change",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.median",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "pnr0 L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "med L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "sma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "chg L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "wma L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lr L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "prk L": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "pnr0 R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "med R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "sma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "chg R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "wma R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lr R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "prk R": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "pnr0 J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "med J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "sma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "chg J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "wma J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lo J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lb J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "lr J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "prk J": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labPiv",
+      "source_sha256": "16b181dde8637335110ac705384a94229a9d29d25a1b5ccbe6ed569486c78f09",
+      "functions": [
+        "math.floor",
+        "ta.highestbars",
+        "ta.lowestbars",
+        "ta.pivothigh",
+        "ta.pivotlow",
+        "ta.stoch"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "ph v top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pl v top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790463600000,
+          "firstActualValid": 1790463600000
+        },
+        "ph x top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pl x top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "ph q top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "pl q top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790467200000,
+          "firstActualValid": 1790467200000
+        },
+        "hb q top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb q top": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "phv c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790481600000,
+          "firstActualValid": 1790481600000
+        },
+        "plv c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790463600000,
+          "firstActualValid": 1790463600000
+        },
+        "phx c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790481600000,
+          "firstActualValid": 1790481600000
+        },
+        "plx c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790474400000,
+          "firstActualValid": 1790474400000
+        },
+        "phq c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790481600000,
+          "firstActualValid": 1790481600000
+        },
+        "hbq c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lbq c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "stq c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "stx c3": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "phv cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "plv cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790895600000,
+          "firstActualValid": 1790895600000
+        },
+        "phx cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "plx cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790488800000,
+          "firstActualValid": 1790488800000
+        },
+        "phq cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hbq cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lbq cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "stq cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "stx cr": {
+          "compared": 306,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labPosC3",
+      "source_sha256": "d61db295e4894c5fd971d833c4e41d484a8abc9754f4c390a99e3643fb24553e",
+      "functions": [
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "lo ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lo ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lb ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "hi ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "lr ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "wma ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        },
+        "sma ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790452800000,
+          "firstActualValid": 1790452800000
+        }
+      }
+    },
+    {
+      "reference": "tv-synthetic-sources.json",
+      "reference_sha256": "df06c5003701261d92c572eec3a47336ee28018742ec97a71f6f42cc0cb7235b",
+      "script": "labPosCr",
+      "source_sha256": "631f0db20cd597616e1bed094acd3f6cad258895e86c8dc9ccc54b80bb50a349",
+      "functions": [
+        "ta.highest",
+        "ta.linreg",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.sma",
+        "ta.wma"
+      ],
+      "bars": 399,
+      "firstReferenceTime": 1790452800000,
+      "tolerance": 1e-9,
+      "status": "model",
+      "checks": {
+        "lo ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lo ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lb ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "hi ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "lr ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "wma ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma ifs": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma ife": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma ter": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma swe": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma fic": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        },
+        "sma ftc": {
+          "compared": 305,
+          "differences": 0,
+          "firstExpectedValid": 1790456400000,
+          "firstActualValid": 1790456400000
+        }
+      }
+    },
+    {
+      "reference": "varlen-btcusdt.json",
+      "reference_sha256": "c46accb23be1cb1343ca5d5ef1bb9c1350cb3f18c4a4a868fb2ba3b00a6ddada",
+      "script": "vlAvg",
+      "source_sha256": "361c943052b1a36ca428bec1dcdd1865d7e22af31715fc3a2d5ad3344c6ca58c",
+      "functions": [
+        "ta.alma",
+        "ta.linreg",
+        "ta.sma",
+        "ta.vwma",
+        "ta.wma"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "sma l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sma cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sma cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wma l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wma cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wma cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "vwma l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "vwma l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "vwma l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "vwma l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "vwma cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "vwma cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "alma l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "alma l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "alma l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "alma l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "alma cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "alma cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "linreg l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "linreg cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    },
+    {
+      "reference": "varlen-btcusdt.json",
+      "reference_sha256": "c46accb23be1cb1343ca5d5ef1bb9c1350cb3f18c4a4a868fb2ba3b00a6ddada",
+      "script": "vlAvg2",
+      "source_sha256": "bbb5e0c9889727f6bacde42381d5315604d7e3eddd6502e0f68c1312aa4172e6",
+      "functions": [
+        "ta.bb",
+        "ta.bbw",
+        "ta.cci",
+        "ta.cog",
+        "ta.dev",
+        "ta.linreg",
+        "ta.stdev",
+        "ta.variance"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "linreg2 l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg2 l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg2 l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg2 l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "linreg2 cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "linreg2 cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cog l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cog cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cog cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stdev l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stdev cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stdev cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "variance l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "variance cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "variance cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "dev l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "dev cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "dev cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cci l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cci l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cci cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "bbw l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbw l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbw cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "bbw cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "bbmid l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmidu l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmid l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmidu l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmid l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmid l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmidu l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "bbmid cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "bbmid cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    },
+    {
+      "reference": "varlen-btcusdt.json",
+      "reference_sha256": "c46accb23be1cb1343ca5d5ef1bb9c1350cb3f18c4a4a868fb2ba3b00a6ddada",
+      "script": "vlRank",
+      "source_sha256": "38dd09188506c57872d20a8af97b6492b22806b7903ca738f63bfbcd10122301",
+      "functions": [
+        "math.round",
+        "ta.correlation",
+        "ta.median",
+        "ta.mode",
+        "ta.percentile_linear_interpolation",
+        "ta.percentile_nearest_rank",
+        "ta.percentrank"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "median l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "median cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "median cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mode l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mode l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mode l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mode l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mode cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mode cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "percentrank l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "percentrank cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "percentrank cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pli l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pli l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pli l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pli l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pli cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pli cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pnr l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "pnr cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "pnr cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "correlation l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "correlation l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "correlation cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    },
+    {
+      "reference": "varlen-btcusdt.json",
+      "reference_sha256": "c46accb23be1cb1343ca5d5ef1bb9c1350cb3f18c4a4a868fb2ba3b00a6ddada",
+      "script": "vlExt",
+      "source_sha256": "41b5e1ed5f40adceace601bec149a0ac484a5bc9b57663fdf54c3f989ab9aa87",
+      "functions": [
+        "ta.highest",
+        "ta.highestbars",
+        "ta.lowest",
+        "ta.lowestbars",
+        "ta.range",
+        "ta.stoch",
+        "ta.wpr"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "highest l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highest cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highest cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowest l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowest l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowest l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowest l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowest cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowest cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highestbars l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highestbars l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highestbars l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highestbars l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "highestbars cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "highestbars cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowestbars l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "lowestbars cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "lowestbars cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "range l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "range cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "range cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stoch l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "stoch cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "stoch cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wpr l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wpr l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wpr l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wpr l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "wpr cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "wpr cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    },
+    {
+      "reference": "varlen-btcusdt.json",
+      "reference_sha256": "c46accb23be1cb1343ca5d5ef1bb9c1350cb3f18c4a4a868fb2ba3b00a6ddada",
+      "script": "vlMom",
+      "source_sha256": "8c262e2e484f809c16a50a1522717e299b7fba176eb90616a7c5ae136e8874a8",
+      "functions": [
+        "math.sum",
+        "ta.change",
+        "ta.cmo",
+        "ta.mfi",
+        "ta.mom",
+        "ta.roc"
+      ],
+      "bars": 299,
+      "firstReferenceTime": 1791334800000,
+      "tolerance": 0.000001,
+      "status": "model",
+      "checks": {
+        "mom l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mom l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mom l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mom l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mom cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mom cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "change l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "change cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "change cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "roc l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "roc l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "roc l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "roc l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "roc cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "roc cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sum l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "sum cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "sum cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cmo l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cmo l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cmo l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cmo l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "cmo cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "cmo cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mfi l1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mfi l2": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mfi l3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mfi l4": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791334800000,
+          "firstActualValid": 1791334800000
+        },
+        "mfi cl1": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        },
+        "mfi cl3": {
+          "compared": 60,
+          "differences": 0,
+          "firstExpectedValid": 1791342000000,
+          "firstActualValid": 1791342000000
+        }
+      }
+    }
+  ]
+}

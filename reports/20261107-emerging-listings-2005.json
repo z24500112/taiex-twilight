@@ -1,0 +1,204 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/company/latestEmerge?date=2005&response=json",
+  "body": {
+    "date": "2005",
+    "endDate": "20260101",
+    "url": "/storage/emerging_register/EmergingNewListPrice.csv",
+    "tables": [
+      {
+        "title": "最近登錄興櫃公司",
+        "totalCount": 16,
+        "fields": [
+          "序號",
+          "股票代號",
+          "公司名稱",
+          "登錄日期",
+          "每股面額",
+          "公司概況資料",
+          "公司網址",
+          "公司名稱連結",
+          "公司網址連結"
+        ],
+        "data": [
+          [
+            1,
+            "3475",
+            "富晶電子股份有限公司 ",
+            "94/12/22",
+            "",
+            "/storage/emerging_register/2008/10/1223295067_3180_CH_OTC網站興櫃個股基本資料--富晶.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3475&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3475"
+          ],
+          [
+            2,
+            "3492",
+            "長盛科技股份有限公司",
+            "94/12/07",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223291014_3180_CH_3492長盛.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3492&date=2005",
+            "http://www.act-ioi.com.tw"
+          ],
+          [
+            3,
+            "3397",
+            "協泰國際",
+            "94/11/30",
+            "",
+            "/storage/emerging_register/2008/10/1223270598_3676_CH_OTC網站興櫃個股基本資料-協泰國際b.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3397&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3397"
+          ],
+          [
+            4,
+            "3496",
+            "大朋電子",
+            "94/11/15",
+            "",
+            "/storage/emerging_register/2008/10/1223017557_1616_CH_OTC網站興櫃個股基本資料--3496大朋電.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3496&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3496"
+          ],
+          [
+            5,
+            "3502",
+            "鉅航科技股份有限公司",
+            "94/11/08",
+            "",
+            "/storage/emerging_register/2008/10/1222996604_1616_CH_OTC網站興櫃個股基本資料--鉅航科技股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3502&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3502"
+          ],
+          [
+            6,
+            "3422",
+            "億泰興電子股份有限公司",
+            "94/11/03",
+            "",
+            "/storage/emerging_register/2008/10/1222996840_1616_CH_OTC網站興櫃個股基本資料--億泰興公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3422&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3422"
+          ],
+          [
+            7,
+            "8351",
+            "新東亞微電子股份有限公司",
+            "94/10/31",
+            "",
+            "/storage/emerging_register/2008/10/1223018739_1616_CH_970926公司資料.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=8351&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=8351"
+          ],
+          [
+            8,
+            "2229",
+            "富海工業股份有限公司",
+            "94/09/06",
+            "",
+            "/storage/emerging_register/2008/10/1223347424_3180_CH_2229富海公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=2229&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=2229"
+          ],
+          [
+            9,
+            "3435",
+            "德之傑科技股份有限公司",
+            "94/08/03",
+            "",
+            "/storage/emerging_register/2008/10/1222935440_2556_CH_OTC網站興櫃個股基本資料--德之傑科技股份有限公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3435&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3435"
+          ],
+          [
+            10,
+            "3423",
+            "聚興科技股份有限公司",
+            "94/06/27",
+            "",
+            "/storage/emerging_register/2008/10/1223026223_1616_CH_9709OTC網站興櫃個股基本資料-聚興.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3423&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3423"
+          ],
+          [
+            11,
+            "3412",
+            "寰波科技股份有限公司",
+            "94/06/22",
+            "",
+            "/storage/emerging_register/2008/10/1223282487_3180_CH_3412寰波.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3412&date=2005",
+            "www.smartant.com"
+          ],
+          [
+            12,
+            "1752",
+            "南光化學製藥股份有限公司",
+            "94/06/10",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223532503_2364_CH_OTC網站興櫃個股基本資料--南光公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1752&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=1752"
+          ],
+          [
+            13,
+            "3441",
+            "聯一光學工業股份有限公司",
+            "94/05/31",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223861401_972_CH_OTC網站興櫃個股基本資料-聯一光學.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3441&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3441"
+          ],
+          [
+            14,
+            "3437",
+            "先進開發光電股份有限公司",
+            "94/04/14",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223348926_3180_CH_OTC 網站興櫃個股基本資料--先進公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=3437&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=3437"
+          ],
+          [
+            15,
+            "2061",
+            "風青實業股份有限公司",
+            "94/03/07",
+            "新台幣                 10.0000元",
+            "/storage/emerging_register/2008/10/1223368625_3180_CH_OTC網站興櫃個股基本資料--風青公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=2061&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=2061"
+          ],
+          [
+            16,
+            "1577",
+            "立格鋁業股份有限公司 ",
+            "94/01/31",
+            "",
+            "/storage/emerging_register/2008/10/1223346657_3180_CH_1577立格公司.doc",
+            "公司基本資料查詢",
+            "./ipo/detail.html?code=1577&date=2005",
+            "http://mops.twse.com.tw/server-java/t05st03?co_id=1577"
+          ]
+        ]
+      }
+    ],
+    "stat": "ok"
+  }
+}

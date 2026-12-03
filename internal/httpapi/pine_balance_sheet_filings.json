@@ -1,0 +1,981 @@
+{
+  "TWSE:2330": [
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2024-12-31",
+      "published_at": "2025-02-27T06:02:03-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000019/tsmc2024q4consolidatedfina.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2127627043,
+        "Inventories": 287868810,
+        "CurrentAssets": 3088352120,
+        "PropertyPlantAndEquipment": 3234980070,
+        "RightOfUseAssets": 40128391,
+        "DeferredTaxAssets": 65943300,
+        "NoncurrentAssets": 3603585880,
+        "CurrentTaxLiabilities": 147438423,
+        "CurrentLiabilities": 1264524964,
+        "NoncurrentLiabilities": 1103837171,
+        "Liabilities": 2368362135,
+        "Equity": 4323575865,
+        "TotalAssets": 6691938000,
+        "TotalLiabilitiesEquity": 6691938000,
+        "NoncontrollingInterests": 35030698
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-03-31",
+      "published_at": "2025-05-15T06:09:20-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000059/tsmc2025q1consolidatdfinan.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2394804250,
+        "Inventories": 293387615,
+        "CurrentAssets": 3345663882,
+        "PropertyPlantAndEquipment": 3400806154,
+        "RightOfUseAssets": 41303416,
+        "DeferredTaxAssets": 66666777,
+        "NoncurrentAssets": 3787623538,
+        "CurrentTaxLiabilities": 217332999,
+        "CurrentLiabilities": 1399802998,
+        "NoncurrentLiabilities": 1131859965,
+        "Liabilities": 2531662963,
+        "Equity": 4601624457,
+        "TotalAssets": 7133287420,
+        "TotalLiabilitiesEquity": 7133287420,
+        "NoncontrollingInterests": 37461877
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-06-30",
+      "published_at": "2025-08-14T06:12:55-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000097/tsmc2025q2consolidatedfina.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2364524340,
+        "Inventories": 304193716,
+        "CurrentAssets": 3264917475,
+        "PropertyPlantAndEquipment": 3386206352,
+        "RightOfUseAssets": 43857918,
+        "DeferredTaxAssets": 64996327,
+        "NoncurrentAssets": 3741432074,
+        "CurrentTaxLiabilities": 182884380,
+        "CurrentLiabilities": 1377314334,
+        "NoncurrentLiabilities": 1012403365,
+        "Liabilities": 2389717699,
+        "Equity": 4616631850,
+        "TotalAssets": 7006349549,
+        "TotalLiabilitiesEquity": 7006349549,
+        "NoncontrollingInterests": 35557875
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-09-30",
+      "published_at": "2025-11-14T06:05:01-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/a2025q3consolidatedreport-.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2470759384,
+        "Inventories": 288689063,
+        "CurrentAssets": 3436015312,
+        "PropertyPlantAndEquipment": 3499340761,
+        "RightOfUseAssets": 43268856,
+        "DeferredTaxAssets": 62098853,
+        "NoncurrentAssets": 3918091764,
+        "CurrentTaxLiabilities": 116731894,
+        "CurrentLiabilities": 1275906624,
+        "NoncurrentLiabilities": 1042622650,
+        "Liabilities": 2318529274,
+        "Equity": 5035577802,
+        "TotalAssets": 7354107076,
+        "TotalLiabilitiesEquity": 7354107076,
+        "NoncontrollingInterests": 37270830
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2025-12-31",
+      "published_at": "2026-02-26T06:02:01-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 2767856402,
+        "Inventories": 288109485,
+        "CurrentAssets": 3817130817,
+        "PropertyPlantAndEquipment": 3691840916,
+        "RightOfUseAssets": 43918910,
+        "DeferredTaxAssets": 62940253,
+        "NoncurrentAssets": 4115893061,
+        "CurrentTaxLiabilities": 202337872,
+        "CurrentLiabilities": 1458019289,
+        "NoncurrentLiabilities": 1014209306,
+        "Liabilities": 2472228595,
+        "Equity": 5460795283,
+        "TotalAssets": 7933023878,
+        "TotalLiabilitiesEquity": 7933023878,
+        "NoncontrollingInterests": 41199289
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-03-31",
+      "published_at": "2026-05-15T07:54:38-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3035637228,
+        "Inventories": 311453459,
+        "CurrentAssets": 4265512176,
+        "PropertyPlantAndEquipment": 3954679396,
+        "RightOfUseAssets": 45965593,
+        "DeferredTaxAssets": 65327650,
+        "NoncurrentAssets": 4395437509,
+        "CurrentTaxLiabilities": 318839088,
+        "CurrentLiabilities": 1714253448,
+        "NoncurrentLiabilities": 1014307316,
+        "Liabilities": 2728560764,
+        "Equity": 5932388921,
+        "TotalAssets": 8660949685,
+        "TotalLiabilitiesEquity": 8660949685,
+        "NoncontrollingInterests": 41428669
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-06-30",
+      "published_at": "2026-08-14T06:02:33-04:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3134218213,
+        "Inventories": 385524542,
+        "CurrentAssets": 4565700742,
+        "PropertyPlantAndEquipment": 4302880478,
+        "RightOfUseAssets": 54895205,
+        "DeferredTaxAssets": 62888627,
+        "NoncurrentAssets": 4809953985,
+        "CurrentTaxLiabilities": 283343231,
+        "CurrentLiabilities": 1857761825,
+        "NoncurrentLiabilities": 1043421921,
+        "Liabilities": 2901183746,
+        "Equity": 6474470981,
+        "TotalAssets": 9375654727,
+        "TotalLiabilitiesEquity": 9375654727,
+        "NoncontrollingInterests": 41952647
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TWSE",
+      "period": "2026-09-30",
+      "published_at": "2026-11-13T06:02:30-05:00",
+      "document_source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+      "statement": "Consolidated balance sheets, current period, in thousands of New Taiwan dollars",
+      "balance_thousands_twd": {
+        "CashAndCashEquivalents": 3621893991,
+        "Inventories": 427753380,
+        "CurrentAssets": 5084925495,
+        "PropertyPlantAndEquipment": 4526488375,
+        "RightOfUseAssets": 56119934,
+        "DeferredTaxAssets": 63453139,
+        "NoncurrentAssets": 4967962019,
+        "CurrentTaxLiabilities": 232940082,
+        "CurrentLiabilities": 1967745043,
+        "NoncurrentLiabilities": 1041915041,
+        "Liabilities": 3009660084,
+        "Equity": 7043227430,
+        "TotalAssets": 10052887514,
+        "TotalLiabilitiesEquity": 10052887514,
+        "NoncontrollingInterests": 45326006
+      }
+    }
+  ],
+  "TWSE:2317": [
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2021-09-30",
+      "published_at": "2021-11-15T19:27:50+08:00",
+      "document": "202103_2317_AI1.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2021Q3_consolidared_report(c).pdf",
+      "document_sha256": "da6e00d8c66c64e44f03e9bcf12d55d71c3e08a2202dc8e7b8887a8141e568b6",
+      "pages": [
+        7
+      ],
+      "balance_thousands_twd": {
+        "Equity": 1513154679
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2021-12-31",
+      "published_at": "2022-03-28T17:25:20+08:00",
+      "document": "202104_2317_AI1.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/110Q4_鴻海合併財報電子書.pdf",
+      "document_sha256": "42a5888885cf5b66d3fc7553cce2f447fd556dd02a3fc53d1cbbf28f2986d2fa",
+      "pages": [
+        13
+      ],
+      "balance_thousands_twd": {
+        "Equity": 1573260118
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-06-30",
+      "published_at": "2022-08-15T14:27:14+08:00",
+      "document": "202202_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q2_consolidared_report(c).pdf",
+      "document_sha256": "b3d9348fa3085a2d2cd47b52fba8207c39f1d87b7b57ba6165684f00a411efdc",
+      "pages": [
+        7,
+        8
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 750872484,
+        "CurrentAssets": 3043137291,
+        "DeferredTaxAssets": 21679966,
+        "NoncurrentAssets": 900087152,
+        "CurrentTaxLiabilities": 20268244,
+        "CurrentLiabilities": 1999539120,
+        "NoncurrentLiabilities": 358645912
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-09-30",
+      "published_at": "2022-11-30T14:29:52+08:00",
+      "document": "202203_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q3_consolidared_report(c)_1669703015.pdf",
+      "document_sha256": "415e0c65946cdf70cd181e386f5b52cb805c78cd173c5fcef28f2123da8ea46a",
+      "pages": [
+        6,
+        7
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 880547988,
+        "CurrentAssets": 3467683073,
+        "DeferredTaxAssets": 19695143,
+        "NoncurrentAssets": 921226061,
+        "CurrentTaxLiabilities": 22843190,
+        "CurrentLiabilities": 2368846488,
+        "NoncurrentLiabilities": 371187322
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2022-12-31",
+      "published_at": "2023-03-16T17:42:10+08:00",
+      "document": "202204_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q4_consolidared_report(c).pdf",
+      "document_sha256": "a01ba3a09dd4bce80078df984bcf4046d23d149661940cf6fc85b2db5027402d",
+      "pages": [
+        11,
+        12
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 939022052,
+        "CurrentAssets": 3200505521,
+        "DeferredTaxAssets": 20761532,
+        "NoncurrentAssets": 933468759,
+        "CurrentTaxLiabilities": 24602394,
+        "CurrentLiabilities": 2113813519,
+        "NoncurrentLiabilities": 369629722
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-03-31",
+      "published_at": "2023-05-15T17:26:41+08:00",
+      "document": "202301_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "d48b1e4b1ae5597bb523f65ceee85411258d9ef0ae3991cacbefcf19355f7d8f",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 813156931,
+        "CurrentAssets": 2759479818,
+        "DeferredTaxAssets": 21672416,
+        "NoncurrentAssets": 899839431,
+        "CurrentTaxLiabilities": 25276114,
+        "CurrentLiabilities": 1730366002,
+        "NoncurrentLiabilities": 326194892
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-06-30",
+      "published_at": "2023-08-14T18:20:35+08:00",
+      "document": "202302_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "28ec7f4a6c0b0582582a73ba5d6928ed9d97a5a0c1499361099d42c537653f44",
+      "pages": [
+        6,
+        7
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 758844903,
+        "CurrentAssets": 2870976747,
+        "DeferredTaxAssets": 20748296,
+        "NoncurrentAssets": 891604432,
+        "CurrentTaxLiabilities": 17081304,
+        "CurrentLiabilities": 1820093011,
+        "NoncurrentLiabilities": 358187787
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-09-30",
+      "published_at": "2023-11-14T18:36:17+08:00",
+      "document": "202303_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "eeaf8f323637a6e583e00fb28ba13da661c1fe5be2653d9d34065635a8f626d7",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 772292910,
+        "CurrentAssets": 3150562974,
+        "DeferredTaxAssets": 19782674,
+        "NoncurrentAssets": 912826221,
+        "CurrentTaxLiabilities": 20687016,
+        "CurrentLiabilities": 2012985561,
+        "NoncurrentLiabilities": 363265721
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2023-12-31",
+      "published_at": "2024-03-15T19:14:37+08:00",
+      "document": "202304_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "cf7eed2bda33a1e9c276e3d8ca2f37c7ffc2a750622ada7528ca6e4ea81980d4",
+      "pages": [
+        12,
+        13
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 730765401,
+        "CurrentAssets": 3035965951,
+        "DeferredTaxAssets": 20203948,
+        "NoncurrentAssets": 903823026,
+        "CurrentTaxLiabilities": 24744828,
+        "CurrentLiabilities": 1909334694,
+        "NoncurrentLiabilities": 344210637
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-03-31",
+      "published_at": "2024-05-15T16:53:00+08:00",
+      "document": "202401_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "ce42afe1202a1bcfb204811cb6107048765f22136c6e3c991e4daf471f9e1ee7",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 753150052,
+        "CurrentAssets": 2848276739,
+        "DeferredTaxAssets": 20431959,
+        "NoncurrentAssets": 925362966,
+        "CurrentTaxLiabilities": 24189692,
+        "CurrentLiabilities": 1718150454,
+        "NoncurrentLiabilities": 364658625
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-06-30",
+      "published_at": "2024-08-14T19:04:15+08:00",
+      "document": "202402_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "365c2d9cdf7c9708d4167fe9615c39cb72d030ed50e70bfed858e705e0992034",
+      "pages": [
+        6,
+        7
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 808458797,
+        "CurrentAssets": 3006214387,
+        "DeferredTaxAssets": 20312455,
+        "NoncurrentAssets": 960634681,
+        "CurrentTaxLiabilities": 13518665,
+        "CurrentLiabilities": 1871443657,
+        "NoncurrentLiabilities": 373735348
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-09-30",
+      "published_at": "2024-11-14T17:37:44+08:00",
+      "document": "202403_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "5e65fc52ba248ff2deabbab90d06933d000d7eabaa625c46ab0aa2091983cca3",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 883537035,
+        "CurrentAssets": 3296224502,
+        "DeferredTaxAssets": 22647939,
+        "NoncurrentAssets": 976058047,
+        "CurrentTaxLiabilities": 15219938,
+        "CurrentLiabilities": 2090406315,
+        "NoncurrentLiabilities": 384109633
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2024-12-31",
+      "published_at": "2025-03-17T18:54:55+08:00",
+      "document": "202404_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+      "pages": [
+        12,
+        13
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 835016178,
+        "CurrentAssets": 3375765076,
+        "DeferredTaxAssets": 24013864,
+        "NoncurrentAssets": 1018734435,
+        "CurrentTaxLiabilities": 27479813,
+        "CurrentLiabilities": 2174817567,
+        "NoncurrentLiabilities": 368093896
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-03-31",
+      "published_at": "2025-05-15T18:17:13+08:00",
+      "document": "202501_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1047613181,
+        "CurrentAssets": 3533060727,
+        "DeferredTaxAssets": 25752045,
+        "NoncurrentAssets": 1053713066,
+        "CurrentTaxLiabilities": 28289169,
+        "CurrentLiabilities": 2357187203,
+        "NoncurrentLiabilities": 390198263
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-06-30",
+      "published_at": "2025-08-14T16:32:48+08:00",
+      "document": "202502_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+      "pages": [
+        6,
+        7
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 935826587,
+        "CurrentAssets": 3159842208,
+        "DeferredTaxAssets": 24465402,
+        "NoncurrentAssets": 979100066,
+        "CurrentTaxLiabilities": 19711279,
+        "CurrentLiabilities": 2130491261,
+        "NoncurrentLiabilities": 376843433
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-09-30",
+      "published_at": "2025-11-14T15:35:05+08:00",
+      "document": "202503_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "381507eac36fdf688e8421011fb85e3bf391bca372405d61dd22e29115731ae2",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1185675170,
+        "CurrentAssets": 3821839373,
+        "DeferredTaxAssets": 25070940,
+        "NoncurrentAssets": 1072615542,
+        "CurrentTaxLiabilities": 27291527,
+        "CurrentLiabilities": 2701759537,
+        "NoncurrentLiabilities": 370770647
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2025-12-31",
+      "published_at": "2026-03-16T18:37:49+08:00",
+      "document": "202504_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+      "pages": [
+        12,
+        13
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1095574319,
+        "CurrentAssets": 3961827499,
+        "DeferredTaxAssets": 27872532,
+        "NoncurrentAssets": 1142844724,
+        "CurrentTaxLiabilities": 42174938,
+        "CurrentLiabilities": 2710848518,
+        "NoncurrentLiabilities": 423060350
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-03-31",
+      "published_at": "2026-05-15T17:36:43+08:00",
+      "document": "202601_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1209878099,
+        "CurrentAssets": 4052387707,
+        "DeferredTaxAssets": 29898545,
+        "NoncurrentAssets": 1178091360,
+        "CurrentTaxLiabilities": 36280539,
+        "CurrentLiabilities": 2792211149,
+        "NoncurrentLiabilities": 449469449
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-06-30",
+      "published_at": "2026-08-14T17:47:54+08:00",
+      "document": "202602_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+      "pages": [
+        6,
+        7
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1370072780,
+        "CurrentAssets": 4378473822,
+        "DeferredTaxAssets": 34209927,
+        "NoncurrentAssets": 1244102652,
+        "CurrentTaxLiabilities": 31755492,
+        "CurrentLiabilities": 3077477192,
+        "NoncurrentLiabilities": 425511698
+      }
+    },
+    {
+      "symbol": "2317",
+      "market": "TWSE",
+      "period": "2026-09-30",
+      "published_at": "2026-11-16T16:52:24+08:00",
+      "document": "202603_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7024ecf1b637771fa0218cd33cdf055d1079a6f8599635ceb6d3dd44fe37be67",
+      "pages": [
+        5,
+        6
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 1507485125,
+        "CurrentAssets": 4883730580,
+        "DeferredTaxAssets": 36336459,
+        "NoncurrentAssets": 1310368596,
+        "CurrentTaxLiabilities": 32307804,
+        "CurrentLiabilities": 3471717442,
+        "NoncurrentLiabilities": 519583694
+      }
+    }
+  ],
+  "TPEX:6488": [
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2021-09-30",
+      "published_at": "2021-11-03T17:48:04+08:00",
+      "document": "202103_6488_AI1.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2020/08/GlobalWafer_2021Q3.pdf",
+      "document_sha256": "b092b85864a9d8a87d51f3a590f41d0e346f8dd7e40421d512823c1c21bc3487",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Equity": 47411348
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2021-12-31",
+      "published_at": "2022-03-16T19:28:53+08:00",
+      "document": "202104_6488_AI1.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2020/08/2021_6488合併財報.pdf",
+      "document_sha256": "95dc075b0bb348eda2451b2d1b2585763635839428a7c6d2e7df97037ae953c9",
+      "pages": [
+        8
+      ],
+      "balance_thousands_twd": {
+        "Equity": 45631503
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2022-03-31",
+      "published_at": "2022-05-04T19:01:50+08:00",
+      "document": "202201_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6884b5a8a001a2032ba30662d8761a84394de46ece86eedcc11d5f0ee9545c9e",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "CurrentAssets": 93368813,
+        "NoncurrentAssets": 56436814,
+        "CurrentLiabilities": 27092485,
+        "NoncurrentLiabilities": 75427329
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-09-30",
+      "published_at": "2023-11-08T19:30:12+08:00",
+      "document": "202303_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e50c97d83f1cc5d9b051118f9da6875626e8979a5cf8d02c76185a866e6904e4",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 9236308,
+        "CurrentAssets": 96015768,
+        "PropertyPlantAndEquipment": 62006499,
+        "RightOfUseAssets": 984764,
+        "DeferredTaxAssets": 2547195,
+        "NoncurrentAssets": 86427621,
+        "CurrentTaxLiabilities": 3330517,
+        "CurrentLiabilities": 64610762,
+        "NoncurrentLiabilities": 51645008
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2023-12-31",
+      "published_at": "2024-02-29T14:44:30+08:00",
+      "document": "202304_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_FY2023-Consolidated-Financial-Statements_CN.pdf",
+      "document_sha256": "c1ad293207f74c69838727dd56624545e8e009c9575fff2c2756edf768bd4050",
+      "pages": [
+        8
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 9359353,
+        "CurrentAssets": 90101089,
+        "PropertyPlantAndEquipment": 72250814,
+        "RightOfUseAssets": 929719,
+        "DeferredTaxAssets": 3361628,
+        "NoncurrentAssets": 98886912,
+        "CurrentTaxLiabilities": 3946454,
+        "CurrentLiabilities": 74274283,
+        "NoncurrentLiabilities": 48260093
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-03-31",
+      "published_at": "2024-05-08T19:13:16+08:00",
+      "document": "202401_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_2024Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abf1ef39a7d4e44e363b1180c07fdb9de2b5afa1e5dd52590f046402ac8ffabb",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 10737168,
+        "CurrentAssets": 94087736,
+        "PropertyPlantAndEquipment": 82398735,
+        "RightOfUseAssets": 917469,
+        "DeferredTaxAssets": 3330553,
+        "NoncurrentAssets": 108695349,
+        "CurrentTaxLiabilities": 3785429,
+        "CurrentLiabilities": 67564124,
+        "NoncurrentLiabilities": 63697509
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-06-30",
+      "published_at": "2024-08-07T19:18:28+08:00",
+      "document": "202402_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/GlobalWafers_2024Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "193cc47b856fe2da495e49d6218c87ade2e1bc4661de6bc13f59835397e1e07d",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 11055933,
+        "CurrentAssets": 109193041,
+        "PropertyPlantAndEquipment": 94434429,
+        "RightOfUseAssets": 917620,
+        "DeferredTaxAssets": 3326298,
+        "NoncurrentAssets": 125631751,
+        "CurrentTaxLiabilities": 2552368,
+        "CurrentLiabilities": 80613871,
+        "NoncurrentLiabilities": 63422254
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-09-30",
+      "published_at": "2024-11-06T18:04:56+08:00",
+      "document": "202403_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/2024Q3_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "a2531f318a8ffcfbf9e103eb6a9b2e2e48a74d7af9b8b5237683d8f8e2e27b88",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 12134160,
+        "CurrentAssets": 92873108,
+        "PropertyPlantAndEquipment": 107335058,
+        "RightOfUseAssets": 883460,
+        "DeferredTaxAssets": 3399041,
+        "NoncurrentAssets": 137260431,
+        "CurrentTaxLiabilities": 1768833,
+        "CurrentLiabilities": 74526108,
+        "NoncurrentLiabilities": 61200362
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2024-12-31",
+      "published_at": "2025-02-26T19:48:29+08:00",
+      "document": "202404_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/FY2024_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "3986818dedef48fe51ae279d963f40d7cc305b05f0208f5334d8b76c6ae702b3",
+      "pages": [
+        8
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 11238246,
+        "CurrentAssets": 80491722,
+        "PropertyPlantAndEquipment": 119074144,
+        "RightOfUseAssets": 869508,
+        "DeferredTaxAssets": 3838064,
+        "NoncurrentAssets": 144088849,
+        "CurrentTaxLiabilities": 2160179,
+        "CurrentLiabilities": 65064566,
+        "NoncurrentLiabilities": 68488214
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-03-31",
+      "published_at": "2025-05-07T18:47:29+08:00",
+      "document": "202501_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "cd489e25e92cd214f4bd12653e84444cdd121ca8fd4cbfeb37aacfbaaf914a8f",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 11953117,
+        "CurrentAssets": 74736455,
+        "PropertyPlantAndEquipment": 128494887,
+        "RightOfUseAssets": 932180,
+        "DeferredTaxAssets": 4057420,
+        "NoncurrentAssets": 153389582,
+        "CurrentTaxLiabilities": 2492131,
+        "CurrentLiabilities": 64927837,
+        "NoncurrentLiabilities": 71521408
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-06-30",
+      "published_at": "2025-08-06T19:42:27+08:00",
+      "document": "202502_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "f86eef8a50f2ea2466d3f27c7dbc2c932670e6bf506613e66858deb216825839",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 10303174,
+        "CurrentAssets": 69540275,
+        "PropertyPlantAndEquipment": 114496221,
+        "RightOfUseAssets": 824293,
+        "DeferredTaxAssets": 3875290,
+        "NoncurrentAssets": 136820930,
+        "CurrentTaxLiabilities": 1949850,
+        "CurrentLiabilities": 51611504,
+        "NoncurrentLiabilities": 69868879
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-09-30",
+      "published_at": "2025-11-05T19:08:24+08:00",
+      "document": "202503_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/GlobalWafers_2025Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "85fe9a239051d415d169e3ea1bc7ed5bcdd8d4fddef34ea85bf4ce8f709331a0",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 10100116,
+        "CurrentAssets": 70545943,
+        "PropertyPlantAndEquipment": 119943937,
+        "RightOfUseAssets": 799787,
+        "DeferredTaxAssets": 4151743,
+        "NoncurrentAssets": 144500642,
+        "CurrentTaxLiabilities": 1332265,
+        "CurrentLiabilities": 56011349,
+        "NoncurrentLiabilities": 69264877
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2025-12-31",
+      "published_at": "2026-03-10T15:58:39+08:00",
+      "document": "202504_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/FY2025_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "4d2c363274b285512b661677e28a9afbca8a63f7cbf827af8d1ab0d3df278170",
+      "pages": [
+        8
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 10398696,
+        "CurrentAssets": 86629456,
+        "PropertyPlantAndEquipment": 107241239,
+        "RightOfUseAssets": 785882,
+        "DeferredTaxAssets": 5015996,
+        "NoncurrentAssets": 131713361,
+        "CurrentTaxLiabilities": 1801514,
+        "CurrentLiabilities": 54108725,
+        "NoncurrentLiabilities": 70939034
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-03-31",
+      "published_at": "2026-05-11T16:07:12+08:00",
+      "document": "202601_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "30375d8441d746efdb292d41a9354b102bdbbd96a6495dcecf36f477218793ac",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 11000429,
+        "CurrentAssets": 76922308,
+        "PropertyPlantAndEquipment": 108860924,
+        "RightOfUseAssets": 768218,
+        "DeferredTaxAssets": 5031954,
+        "NoncurrentAssets": 134114614,
+        "CurrentTaxLiabilities": 2255000,
+        "CurrentLiabilities": 62223760,
+        "NoncurrentLiabilities": 55433704
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-06-30",
+      "published_at": "2026-08-07T15:22:28+08:00",
+      "document": "202602_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "8b23bb27baa389809c0fb27c63fec020cf6af4cb30d302e30a7afae25c3b2819",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 12015151,
+        "CurrentAssets": 82387095,
+        "PropertyPlantAndEquipment": 107864332,
+        "RightOfUseAssets": 725126,
+        "DeferredTaxAssets": 4778662,
+        "NoncurrentAssets": 136833331,
+        "CurrentTaxLiabilities": 1822826,
+        "CurrentLiabilities": 64293050,
+        "NoncurrentLiabilities": 58206879
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TPEX",
+      "period": "2026-09-30",
+      "published_at": "2026-11-06T16:17:41+08:00",
+      "document": "202603_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abe8aa34ea65d7e2aa4ebc79e3d5d0f8c56ff55261ec212bd5160148b960acca",
+      "pages": [
+        4
+      ],
+      "balance_thousands_twd": {
+        "Inventories": 12926959,
+        "CurrentAssets": 162070902,
+        "PropertyPlantAndEquipment": 109832045,
+        "RightOfUseAssets": 718461,
+        "DeferredTaxAssets": 5237610,
+        "NoncurrentAssets": 139565084,
+        "CurrentTaxLiabilities": 1265297,
+        "CurrentLiabilities": 99157572,
+        "NoncurrentLiabilities": 56610173
+      }
+    }
+  ]
+}

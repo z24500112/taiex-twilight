@@ -1,0 +1,33 @@
+//@version=6
+indicator("TW v6 fiscal year-over-year growth", overlay=false, precision=12, calc_bars_count=300, dynamic_requests=true)
+caseNo = input.int(0, "Company and period", minval=0, maxval=19)
+string issuer = switch int(caseNo / 4)
+    0 => "TWSE_DLY:2330"
+    1 => "TWSE_DLY:2317"
+    2 => "TPEX:6488"
+    3 => "TWSE_DLY:0050"
+    => "TPEX:5425"
+string term = switch caseNo % 4
+    0 => "FQ"
+    1 => "FH"
+    2 => "FY"
+    => "TTM"
+
+num(float n) => na(n) ? "~" : str.tostring(n, "#.############")
+values(simple string base, simple string growth) =>
+    float amount = request.financial(issuer, base, term, gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+    float change = request.financial(issuer, growth, term, gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+    float newAmount = request.financial(issuer, base, term, gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+    float newChange = request.financial(issuer, growth, term, gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+    float inUSD = request.financial(issuer, growth, term, ignore_invalid_symbol=true, currency=currency.USD)
+    [change, num(amount) + "|" + num(change) + "|" + num(newAmount) + "|" + num(newChange) + "|" + num(inUSD)]
+
+[sales, salesRow] = values("TOTAL_REVENUE", "REVENUE_ONE_YEAR_GROWTH")
+[basic, basicRow] = values("EARNINGS_PER_SHARE_BASIC", "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH")
+[diluted, dilutedRow] = values("EARNINGS_PER_SHARE_DILUTED", "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH")
+string header = "YG|" + str.tostring(caseNo) + "|" + issuer + "|" + term + "|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index)
+string candle = num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+log.info(header + "|" + candle + "|" + salesRow + "|" + basicRow + "|" + dilutedRow)
+plot(sales, "Sales growth")
+plot(basic, "Basic EPS growth")
+plot(diluted, "Diluted EPS growth")

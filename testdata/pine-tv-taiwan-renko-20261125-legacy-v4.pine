@@ -1,0 +1,13 @@
+//@version=4
+study("Pine Taiwan Synthetic Legacy 4", overlay=false)
+s = "TWSE_DLY:00981A"
+r = renko(s, "Traditional", 0.7)
+l = linebreak(s, 3)
+p = pointfigure(s, "hl", "Traditional", 0.7, 3)
+k = kagi(s, 0.7)
+plot(r == '={"inputs":{"boxSize":0.7,"sources":"Close","wicks":false,"style":"Traditional"},"symbol":"TWSE_DLY:00981A","type":"BarSetRenko@tv-prostudies-73!"}' ? 1 : 0, title="Renko ID")
+plot(l == '={"inputs":{"lb":3},"symbol":"TWSE_DLY:00981A","type":"BarSetPriceBreak@tv-prostudies-34!"}' ? 1 : 0, title="Line ID")
+plot(p == '={"inputs":{"reversalAmount":3,"boxSize":0.7,"sources":"HL","style":"Traditional"},"symbol":"TWSE_DLY:00981A","type":"BarSetPnF@tv-prostudies-73!"}' ? 1 : 0, title="Point ID")
+plot(k == '={"inputs":{"reversalAmount":0.7},"symbol":"TWSE_DLY:00981A","type":"BarSetKagi@tv-prostudies-73!"}' ? 1 : 0, title="Kagi ID")
+plot(security(r, "D", close), title="Renko Symbol Close")
+plot(security('={"inputs":{"boxSize":0.7,"sources":"Close","wicks":false,"style":"Traditional"},"symbol":"TWSE_DLY:00981A","type":"BarSetRenko@tv-prostudies-73!"}', "D", close), title="Renko Literal Close")

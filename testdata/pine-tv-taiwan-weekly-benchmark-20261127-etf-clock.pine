@@ -1,0 +1,4 @@
+//@version=6
+indicator("TW weekly benchmark clock", precision=10)
+plot(time_close, title="Week end")
+plot(volume, title="Week shares")

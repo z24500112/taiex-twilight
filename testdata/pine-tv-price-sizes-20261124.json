@@ -1,0 +1,927 @@
+{
+  "source": "TradingView Supercharts Pine Editor, native Pine Logs and chart CSV exports",
+  "timeframe": "1D",
+  "chart": "standard",
+  "adjustment": "none",
+  "fields": [
+    "time",
+    "time_close",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "bar_index"
+  ],
+  "widths": [
+    {
+      "id": "btc",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 6,
+      "format": "Pine Logs",
+      "symbol": "BINANCE:BTCUSDT",
+      "rows": 2,
+      "inputs": [
+        0.0474437628,
+        0.0490797546,
+        0.0507157464,
+        0.0529734151,
+        0.0533660532,
+        0.0539877301,
+        0.0570961145,
+        0.0574233129,
+        0.0611860941,
+        0.061595092,
+        0.0752556237,
+        0.0776278119,
+        0.0780368098,
+        0.1488752556,
+        0.1510838446,
+        0.1515746421,
+        0.1591820041,
+        0.1598364008,
+        0.1619631902,
+        0.1629447853,
+        0.1637627812,
+        0.1644171779,
+        0.1652351738,
+        0.2020449898,
+        0.2041717791,
+        0.2049897751,
+        0.2069529652,
+        0.2437627812,
+        0.2470347648,
+        0.2846625767,
+        0.2879345603,
+        0.3664621677,
+        0.3697341513,
+        1.5950920245,
+        1.6343558282,
+        1.6376278119,
+        2.036809816,
+        2.0531697342
+      ],
+      "fixed": [],
+      "file": "pine-tv-price-sizes-20261124-btc.csv.gz",
+      "sha256": "2a8076e674fbc53fe4012e0a7e91312f9a2056b92713483e1b40fe0bd49c3bcd",
+      "csv_sha256": "1428c4a5796870eaf00d0aac36f8917db742020927900933d5914c788282519e",
+      "source_sha256": "ef163713cf7b534bb33417a66d4cda47afbd2a4d0d4065bd2c45e08654836517",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine Renko percentage bands BTC\", overlay=true)",
+        "[o0, c0] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0474437628), \"1D\", [open, close])",
+        "[o1, c1] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0490797546), \"1D\", [open, close])",
+        "[o2, c2] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0507157464), \"1D\", [open, close])",
+        "[o3, c3] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0529734151), \"1D\", [open, close])",
+        "[o4, c4] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0533660532), \"1D\", [open, close])",
+        "[o5, c5] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0539877301), \"1D\", [open, close])",
+        "[o6, c6] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0570961145), \"1D\", [open, close])",
+        "[o7, c7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0574233129), \"1D\", [open, close])",
+        "[o8, c8] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0611860941), \"1D\", [open, close])",
+        "[o9, c9] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.061595092), \"1D\", [open, close])",
+        "[o10, c10] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0752556237), \"1D\", [open, close])",
+        "[o11, c11] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0776278119), \"1D\", [open, close])",
+        "[o12, c12] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0780368098), \"1D\", [open, close])",
+        "[o13, c13] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1488752556), \"1D\", [open, close])",
+        "[o14, c14] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1510838446), \"1D\", [open, close])",
+        "[o15, c15] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1515746421), \"1D\", [open, close])",
+        "[o16, c16] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1591820041), \"1D\", [open, close])",
+        "[o17, c17] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1598364008), \"1D\", [open, close])",
+        "[o18, c18] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1619631902), \"1D\", [open, close])",
+        "[o19, c19] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1629447853), \"1D\", [open, close])",
+        "[o20, c20] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1637627812), \"1D\", [open, close])",
+        "[o21, c21] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1644171779), \"1D\", [open, close])",
+        "[o22, c22] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1652351738), \"1D\", [open, close])",
+        "[o23, c23] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2020449898), \"1D\", [open, close])",
+        "[o24, c24] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2041717791), \"1D\", [open, close])",
+        "[o25, c25] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2049897751), \"1D\", [open, close])",
+        "[o26, c26] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2069529652), \"1D\", [open, close])",
+        "[o27, c27] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2437627812), \"1D\", [open, close])",
+        "[o28, c28] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2470347648), \"1D\", [open, close])",
+        "[o29, c29] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2846625767), \"1D\", [open, close])",
+        "[o30, c30] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2879345603), \"1D\", [open, close])",
+        "[o31, c31] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3664621677), \"1D\", [open, close])",
+        "[o32, c32] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3697341513), \"1D\", [open, close])",
+        "[o33, c33] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 1.5950920245), \"1D\", [open, close])",
+        "[o34, c34] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 1.6343558282), \"1D\", [open, close])",
+        "[o35, c35] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 1.6376278119), \"1D\", [open, close])",
+        "[o36, c36] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2.036809816), \"1D\", [open, close])",
+        "[o37, c37] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2.0531697342), \"1D\", [open, close])",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory))",
+        "    log.info(\"SIZE|\" + str.tostring(time) + \"|\" + str.tostring(math.abs(c0 - o0)) + \"|\" + str.tostring(math.abs(c1 - o1)) + \"|\" + str.tostring(math.abs(c2 - o2)) + \"|\" + str.tostring(math.abs(c3 - o3)) + \"|\" + str.tostring(math.abs(c4 - o4)) + \"|\" + str.tostring(math.abs(c5 - o5)) + \"|\" + str.tostring(math.abs(c6 - o6)) + \"|\" + str.tostring(math.abs(c7 - o7)) + \"|\" + str.tostring(math.abs(c8 - o8)) + \"|\" + str.tostring(math.abs(c9 - o9)) + \"|\" + str.tostring(math.abs(c10 - o10)) + \"|\" + str.tostring(math.abs(c11 - o11)) + \"|\" + str.tostring(math.abs(c12 - o12)) + \"|\" + str.tostring(math.abs(c13 - o13)) + \"|\" + str.tostring(math.abs(c14 - o14)) + \"|\" + str.tostring(math.abs(c15 - o15)) + \"|\" + str.tostring(math.abs(c16 - o16)) + \"|\" + str.tostring(math.abs(c17 - o17)) + \"|\" + str.tostring(math.abs(c18 - o18)) + \"|\" + str.tostring(math.abs(c19 - o19)) + \"|\" + str.tostring(math.abs(c20 - o20)) + \"|\" + str.tostring(math.abs(c21 - o21)) + \"|\" + str.tostring(math.abs(c22 - o22)) + \"|\" + str.tostring(math.abs(c23 - o23)) + \"|\" + str.tostring(math.abs(c24 - o24)) + \"|\" + str.tostring(math.abs(c25 - o25)) + \"|\" + str.tostring(math.abs(c26 - o26)) + \"|\" + str.tostring(math.abs(c27 - o27)) + \"|\" + str.tostring(math.abs(c28 - o28)) + \"|\" + str.tostring(math.abs(c29 - o29)) + \"|\" + str.tostring(math.abs(c30 - o30)) + \"|\" + str.tostring(math.abs(c31 - o31)) + \"|\" + str.tostring(math.abs(c32 - o32)) + \"|\" + str.tostring(math.abs(c33 - o33)) + \"|\" + str.tostring(math.abs(c34 - o34)) + \"|\" + str.tostring(math.abs(c35 - o35)) + \"|\" + str.tostring(math.abs(c36 - o36)) + \"|\" + str.tostring(math.abs(c37 - o37)))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T20:56:41.185Z"
+    },
+    {
+      "id": "taiwan",
+      "market": {
+        "base": "TWSE_DLY:00981A",
+        "timezone": "Asia/Taipei",
+        "session": "0900-1325:23456",
+        "currency": "TWD",
+        "type": "fund"
+      },
+      "version": 6,
+      "format": "Pine Logs",
+      "symbol": "TWSE_DLY:00981A",
+      "rows": 1,
+      "inputs": [
+        0.0099800399,
+        0.0244510978,
+        0.0254491018,
+        0.0444111776,
+        0.0494011976,
+        0.0503992016,
+        0.0548902196,
+        0.0743512974,
+        0.0753493014,
+        0.0873253493,
+        0.0993013972,
+        0.1002994012,
+        0.124251497,
+        0.125249501,
+        0.1492015968,
+        0.1501996008,
+        0.1741516966,
+        0.1751497006,
+        0.1991017964,
+        0.2000998004,
+        0.2240518962,
+        0.2250499002,
+        0.249001996,
+        0.25,
+        0.3238522954,
+        0.3248502994,
+        0.3488023952,
+        0.3498003992,
+        0.373752495,
+        0.374750499,
+        0.3987025948,
+        0.3997005988,
+        0.4735528942,
+        0.4745508982,
+        0.498502994,
+        0.499500998
+      ],
+      "fixed": [
+        0.01,
+        0.02,
+        0.03,
+        0.04
+      ],
+      "file": "pine-tv-price-sizes-20261124-taiwan.csv.gz",
+      "sha256": "19aa92fea2a691484ad2d64f64a9da67ac98581639d25683c7ad91f571c8859b",
+      "csv_sha256": "8b529a9bd8dc404fec6898f9b06d90a916546b1f1969c2d71a45707f9d340d40",
+      "source_sha256": "3000c8f94c9c72638b0f604ac89c2c58f8cdf2afdfb894d0bbdcab69351cf531",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine Renko percentage bands Taiwan\", overlay=true)",
+        "[o0, c0] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0099800399), \"1D\", [open, close])",
+        "[o1, c1] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0244510978), \"1D\", [open, close])",
+        "[o2, c2] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0254491018), \"1D\", [open, close])",
+        "[o3, c3] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0444111776), \"1D\", [open, close])",
+        "[o4, c4] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0494011976), \"1D\", [open, close])",
+        "[o5, c5] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0503992016), \"1D\", [open, close])",
+        "[o6, c6] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0548902196), \"1D\", [open, close])",
+        "[o7, c7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0743512974), \"1D\", [open, close])",
+        "[o8, c8] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0753493014), \"1D\", [open, close])",
+        "[o9, c9] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0873253493), \"1D\", [open, close])",
+        "[o10, c10] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0993013972), \"1D\", [open, close])",
+        "[o11, c11] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1002994012), \"1D\", [open, close])",
+        "[o12, c12] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.124251497), \"1D\", [open, close])",
+        "[o13, c13] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.125249501), \"1D\", [open, close])",
+        "[o14, c14] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1492015968), \"1D\", [open, close])",
+        "[o15, c15] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1501996008), \"1D\", [open, close])",
+        "[o16, c16] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1741516966), \"1D\", [open, close])",
+        "[o17, c17] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1751497006), \"1D\", [open, close])",
+        "[o18, c18] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1991017964), \"1D\", [open, close])",
+        "[o19, c19] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2000998004), \"1D\", [open, close])",
+        "[o20, c20] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2240518962), \"1D\", [open, close])",
+        "[o21, c21] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.2250499002), \"1D\", [open, close])",
+        "[o22, c22] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.249001996), \"1D\", [open, close])",
+        "[o23, c23] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.25), \"1D\", [open, close])",
+        "[o24, c24] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3238522954), \"1D\", [open, close])",
+        "[o25, c25] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3248502994), \"1D\", [open, close])",
+        "[o26, c26] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3488023952), \"1D\", [open, close])",
+        "[o27, c27] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3498003992), \"1D\", [open, close])",
+        "[o28, c28] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.373752495), \"1D\", [open, close])",
+        "[o29, c29] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.374750499), \"1D\", [open, close])",
+        "[o30, c30] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3987025948), \"1D\", [open, close])",
+        "[o31, c31] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.3997005988), \"1D\", [open, close])",
+        "[o32, c32] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.4735528942), \"1D\", [open, close])",
+        "[o33, c33] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.4745508982), \"1D\", [open, close])",
+        "[o34, c34] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.498502994), \"1D\", [open, close])",
+        "[o35, c35] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.499500998), \"1D\", [open, close])",
+        "[o36, c36] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.01), \"1D\", [open, close])",
+        "[o37, c37] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.02), \"1D\", [open, close])",
+        "[o38, c38] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.03), \"1D\", [open, close])",
+        "[o39, c39] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.04), \"1D\", [open, close])",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory))",
+        "    log.info(\"SIZE|\" + str.tostring(time) + \"|\" + str.tostring(math.abs(c0 - o0)) + \"|\" + str.tostring(math.abs(c1 - o1)) + \"|\" + str.tostring(math.abs(c2 - o2)) + \"|\" + str.tostring(math.abs(c3 - o3)) + \"|\" + str.tostring(math.abs(c4 - o4)) + \"|\" + str.tostring(math.abs(c5 - o5)) + \"|\" + str.tostring(math.abs(c6 - o6)) + \"|\" + str.tostring(math.abs(c7 - o7)) + \"|\" + str.tostring(math.abs(c8 - o8)) + \"|\" + str.tostring(math.abs(c9 - o9)) + \"|\" + str.tostring(math.abs(c10 - o10)) + \"|\" + str.tostring(math.abs(c11 - o11)) + \"|\" + str.tostring(math.abs(c12 - o12)) + \"|\" + str.tostring(math.abs(c13 - o13)) + \"|\" + str.tostring(math.abs(c14 - o14)) + \"|\" + str.tostring(math.abs(c15 - o15)) + \"|\" + str.tostring(math.abs(c16 - o16)) + \"|\" + str.tostring(math.abs(c17 - o17)) + \"|\" + str.tostring(math.abs(c18 - o18)) + \"|\" + str.tostring(math.abs(c19 - o19)) + \"|\" + str.tostring(math.abs(c20 - o20)) + \"|\" + str.tostring(math.abs(c21 - o21)) + \"|\" + str.tostring(math.abs(c22 - o22)) + \"|\" + str.tostring(math.abs(c23 - o23)) + \"|\" + str.tostring(math.abs(c24 - o24)) + \"|\" + str.tostring(math.abs(c25 - o25)) + \"|\" + str.tostring(math.abs(c26 - o26)) + \"|\" + str.tostring(math.abs(c27 - o27)) + \"|\" + str.tostring(math.abs(c28 - o28)) + \"|\" + str.tostring(math.abs(c29 - o29)) + \"|\" + str.tostring(math.abs(c30 - o30)) + \"|\" + str.tostring(math.abs(c31 - o31)) + \"|\" + str.tostring(math.abs(c32 - o32)) + \"|\" + str.tostring(math.abs(c33 - o33)) + \"|\" + str.tostring(math.abs(c34 - o34)) + \"|\" + str.tostring(math.abs(c35 - o35)) + \"|\" + str.tostring(math.abs(c36 - o36)) + \"|\" + str.tostring(math.abs(c37 - o37)) + \"|\" + str.tostring(math.abs(c38 - o38)) + \"|\" + str.tostring(math.abs(c39 - o39)))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T20:58:30.140Z"
+    },
+    {
+      "id": "cme",
+      "market": {
+        "base": "CME_MINI_DL:ES1!",
+        "timezone": "America/Chicago",
+        "session": "extended",
+        "currency": "USD",
+        "type": "futures"
+      },
+      "version": 6,
+      "format": "Pine Logs",
+      "symbol": "={\"settlement-as-close\":true,\"symbol\":\"CME_MINI_DL:ES1!\"}",
+      "rows": 2,
+      "inputs": [
+        0.0008267879,
+        0.0017086951,
+        0.0017362547,
+        0.0034311699,
+        0.0034587295,
+        0.0051536448,
+        0.0051812044,
+        0.0068761196,
+        0.0069036792,
+        0.0085985945,
+        0.0086261541,
+        0.0103210693,
+        0.0103486289,
+        0.0120435442,
+        0.0120711038,
+        0.013766019,
+        0.0137935786,
+        0.0154884939,
+        0.0155160535,
+        0.0172109687,
+        0.0172385283,
+        0.0205319002,
+        0.0208074962,
+        0.0239768499,
+        0.0242524459,
+        0.0258509026,
+        0.0292682927,
+        0.032740802,
+        0.034587295,
+        0.0361857517,
+        0.0483670938,
+        0.0756510955,
+        0.1032106931,
+        0.1344908364,
+        0.1721096872,
+        0.1723852832
+      ],
+      "fixed": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "file": "pine-tv-price-sizes-20261124-cme.csv.gz",
+      "sha256": "c492e49ae5857cc71aaa4ddf9b41bf3dedc22a21d0be088f641bba1f2a3e3acb",
+      "csv_sha256": "3307f756af6867c3494ecce88f76f8d09d0619d02e01c2bd4a1a0ddd73de3e74",
+      "source_sha256": "c6fee43a7a9ced37eb895a6e299f4d9455676feba1c19a7dfc0c72e2e131d336",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine Renko percentage bands CME\", overlay=true)",
+        "[o0, c0] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0008267879), \"1D\", [open, close])",
+        "[o1, c1] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0017086951), \"1D\", [open, close])",
+        "[o2, c2] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0017362547), \"1D\", [open, close])",
+        "[o3, c3] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0034311699), \"1D\", [open, close])",
+        "[o4, c4] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0034587295), \"1D\", [open, close])",
+        "[o5, c5] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0051536448), \"1D\", [open, close])",
+        "[o6, c6] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0051812044), \"1D\", [open, close])",
+        "[o7, c7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0068761196), \"1D\", [open, close])",
+        "[o8, c8] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0069036792), \"1D\", [open, close])",
+        "[o9, c9] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0085985945), \"1D\", [open, close])",
+        "[o10, c10] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0086261541), \"1D\", [open, close])",
+        "[o11, c11] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0103210693), \"1D\", [open, close])",
+        "[o12, c12] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0103486289), \"1D\", [open, close])",
+        "[o13, c13] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0120435442), \"1D\", [open, close])",
+        "[o14, c14] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0120711038), \"1D\", [open, close])",
+        "[o15, c15] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.013766019), \"1D\", [open, close])",
+        "[o16, c16] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0137935786), \"1D\", [open, close])",
+        "[o17, c17] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0154884939), \"1D\", [open, close])",
+        "[o18, c18] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0155160535), \"1D\", [open, close])",
+        "[o19, c19] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0172109687), \"1D\", [open, close])",
+        "[o20, c20] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0172385283), \"1D\", [open, close])",
+        "[o21, c21] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0205319002), \"1D\", [open, close])",
+        "[o22, c22] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0208074962), \"1D\", [open, close])",
+        "[o23, c23] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0239768499), \"1D\", [open, close])",
+        "[o24, c24] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0242524459), \"1D\", [open, close])",
+        "[o25, c25] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0258509026), \"1D\", [open, close])",
+        "[o26, c26] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0292682927), \"1D\", [open, close])",
+        "[o27, c27] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.032740802), \"1D\", [open, close])",
+        "[o28, c28] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.034587295), \"1D\", [open, close])",
+        "[o29, c29] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0361857517), \"1D\", [open, close])",
+        "[o30, c30] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0483670938), \"1D\", [open, close])",
+        "[o31, c31] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.0756510955), \"1D\", [open, close])",
+        "[o32, c32] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1032106931), \"1D\", [open, close])",
+        "[o33, c33] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1344908364), \"1D\", [open, close])",
+        "[o34, c34] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1721096872), \"1D\", [open, close])",
+        "[o35, c35] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.1723852832), \"1D\", [open, close])",
+        "[o36, c36] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.25), \"1D\", [open, close])",
+        "[o37, c37] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.5), \"1D\", [open, close])",
+        "[o38, c38] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.75), \"1D\", [open, close])",
+        "[o39, c39] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1), \"1D\", [open, close])",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory))",
+        "    log.info(\"SIZE|\" + str.tostring(time) + \"|\" + str.tostring(math.abs(c0 - o0)) + \"|\" + str.tostring(math.abs(c1 - o1)) + \"|\" + str.tostring(math.abs(c2 - o2)) + \"|\" + str.tostring(math.abs(c3 - o3)) + \"|\" + str.tostring(math.abs(c4 - o4)) + \"|\" + str.tostring(math.abs(c5 - o5)) + \"|\" + str.tostring(math.abs(c6 - o6)) + \"|\" + str.tostring(math.abs(c7 - o7)) + \"|\" + str.tostring(math.abs(c8 - o8)) + \"|\" + str.tostring(math.abs(c9 - o9)) + \"|\" + str.tostring(math.abs(c10 - o10)) + \"|\" + str.tostring(math.abs(c11 - o11)) + \"|\" + str.tostring(math.abs(c12 - o12)) + \"|\" + str.tostring(math.abs(c13 - o13)) + \"|\" + str.tostring(math.abs(c14 - o14)) + \"|\" + str.tostring(math.abs(c15 - o15)) + \"|\" + str.tostring(math.abs(c16 - o16)) + \"|\" + str.tostring(math.abs(c17 - o17)) + \"|\" + str.tostring(math.abs(c18 - o18)) + \"|\" + str.tostring(math.abs(c19 - o19)) + \"|\" + str.tostring(math.abs(c20 - o20)) + \"|\" + str.tostring(math.abs(c21 - o21)) + \"|\" + str.tostring(math.abs(c22 - o22)) + \"|\" + str.tostring(math.abs(c23 - o23)) + \"|\" + str.tostring(math.abs(c24 - o24)) + \"|\" + str.tostring(math.abs(c25 - o25)) + \"|\" + str.tostring(math.abs(c26 - o26)) + \"|\" + str.tostring(math.abs(c27 - o27)) + \"|\" + str.tostring(math.abs(c28 - o28)) + \"|\" + str.tostring(math.abs(c29 - o29)) + \"|\" + str.tostring(math.abs(c30 - o30)) + \"|\" + str.tostring(math.abs(c31 - o31)) + \"|\" + str.tostring(math.abs(c32 - o32)) + \"|\" + str.tostring(math.abs(c33 - o33)) + \"|\" + str.tostring(math.abs(c34 - o34)) + \"|\" + str.tostring(math.abs(c35 - o35)) + \"|\" + str.tostring(math.abs(c36 - o36)) + \"|\" + str.tostring(math.abs(c37 - o37)) + \"|\" + str.tostring(math.abs(c38 - o38)) + \"|\" + str.tostring(math.abs(c39 - o39)))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T21:02:15.048Z"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "btc-v6",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 6,
+      "format": "Pine Logs",
+      "symbol": "BINANCE:BTCUSDT",
+      "cases": [
+        [
+          "pd",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\")"
+        ],
+        [
+          "fd",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\")"
+        ],
+        [
+          "ps",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\")"
+        ],
+        [
+          "fs",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\")"
+        ],
+        [
+          "po",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"OHLC\")"
+        ],
+        [
+          "fo",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"OHLC\")"
+        ],
+        [
+          "ad",
+          "ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\")"
+        ],
+        [
+          "td",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\")"
+        ],
+        [
+          "pp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 2, 3)"
+        ],
+        [
+          "fp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 1000, 3)"
+        ],
+        [
+          "pk",
+          "ticker.kagi(syminfo.tickerid, 2, \"PercentageLTP\")"
+        ],
+        [
+          "fk",
+          "ticker.kagi(syminfo.tickerid, 1000, \"Traditional\")"
+        ]
+      ],
+      "percent": 2,
+      "box": 1000,
+      "atrBox": 2500,
+      "rows": 3386,
+      "firstBar": 1502928000000,
+      "lastBar": 1795392000000,
+      "formingBar": 1795392000000,
+      "file": "pine-tv-price-sizes-20261124-btc-v6.csv.gz",
+      "sha256": "aec2db92a982466360a84a3be760b1744752426ecdf1d066c14340b4ddfb21d6",
+      "csv_sha256": "82761dd6f41a3791cd4c169a212b58bd4aa28255b173d92dcfc9bb51d99e9093",
+      "source_sha256": "b10b33441f726b214e5d0e581b89ff0369c1e1ba308e259c50065dd0eee99cdc",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine Renko and price styles BTC v6\", overlay=true)",
+        "[pd0, pd1, pd2, pd3, pd4, pd5, pd6, pd7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fd0, fd1, fd2, fd3, fd4, fd5, fd6, fd7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[ps0, ps1, ps2, ps3, ps4, ps5, ps6, ps7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[po0, po1, po2, po3, po4, po5, po6, po7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[fo0, fo1, fo2, fo3, fo4, fo5, fo6, fo7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[ad0, ad1, ad2, ad3, ad4, ad5, ad6, ad7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[td0, td1, td2, td3, td4, td5, td6, td7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pp0, pp1, pp2, pp3, pp4, pp5, pp6, pp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 2, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fp0, fp1, fp2, fp3, fp4, fp5, fp6, fp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 1000, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pk0, pk1, pk2, pk3, pk4, pk5, pk6, pk7] = request.security(ticker.kagi(syminfo.tickerid, 2, \"PercentageLTP\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fk0, fk1, fk2, fk3, fk4, fk5, fk6, fk7] = request.security(ticker.kagi(syminfo.tickerid, 1000, \"Traditional\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "dailySMA = ta.sma(ta.tr(true), 14)",
+        "dailyATR = ta.atr(14)",
+        "if barstate.ishistory",
+        "    log.info(\"PAIR|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(pd0) + \"|\" + str.tostring(pd1) + \"|\" + str.tostring(pd2) + \"|\" + str.tostring(pd3) + \"|\" + str.tostring(pd4) + \"|\" + str.tostring(pd5) + \"|\" + str.tostring(pd6) + \"|\" + str.tostring(pd7) + \"|\" + str.tostring(fd0) + \"|\" + str.tostring(fd1) + \"|\" + str.tostring(fd2) + \"|\" + str.tostring(fd3) + \"|\" + str.tostring(fd4) + \"|\" + str.tostring(fd5) + \"|\" + str.tostring(fd6) + \"|\" + str.tostring(fd7) + \"|\" + str.tostring(ps0) + \"|\" + str.tostring(ps1) + \"|\" + str.tostring(ps2) + \"|\" + str.tostring(ps3) + \"|\" + str.tostring(ps4) + \"|\" + str.tostring(ps5) + \"|\" + str.tostring(ps6) + \"|\" + str.tostring(ps7) + \"|\" + str.tostring(fs0) + \"|\" + str.tostring(fs1) + \"|\" + str.tostring(fs2) + \"|\" + str.tostring(fs3) + \"|\" + str.tostring(fs4) + \"|\" + str.tostring(fs5) + \"|\" + str.tostring(fs6) + \"|\" + str.tostring(fs7) + \"|\" + str.tostring(po0) + \"|\" + str.tostring(po1) + \"|\" + str.tostring(po2) + \"|\" + str.tostring(po3) + \"|\" + str.tostring(po4) + \"|\" + str.tostring(po5) + \"|\" + str.tostring(po6) + \"|\" + str.tostring(po7) + \"|\" + str.tostring(fo0) + \"|\" + str.tostring(fo1) + \"|\" + str.tostring(fo2) + \"|\" + str.tostring(fo3) + \"|\" + str.tostring(fo4) + \"|\" + str.tostring(fo5) + \"|\" + str.tostring(fo6) + \"|\" + str.tostring(fo7) + \"|\" + str.tostring(ad0) + \"|\" + str.tostring(ad1) + \"|\" + str.tostring(ad2) + \"|\" + str.tostring(ad3) + \"|\" + str.tostring(ad4) + \"|\" + str.tostring(ad5) + \"|\" + str.tostring(ad6) + \"|\" + str.tostring(ad7) + \"|\" + str.tostring(td0) + \"|\" + str.tostring(td1) + \"|\" + str.tostring(td2) + \"|\" + str.tostring(td3) + \"|\" + str.tostring(td4) + \"|\" + str.tostring(td5) + \"|\" + str.tostring(td6) + \"|\" + str.tostring(td7) + \"|\" + str.tostring(pp0) + \"|\" + str.tostring(pp1) + \"|\" + str.tostring(pp2) + \"|\" + str.tostring(pp3) + \"|\" + str.tostring(pp4) + \"|\" + str.tostring(pp5) + \"|\" + str.tostring(pp6) + \"|\" + str.tostring(pp7) + \"|\" + str.tostring(fp0) + \"|\" + str.tostring(fp1) + \"|\" + str.tostring(fp2) + \"|\" + str.tostring(fp3) + \"|\" + str.tostring(fp4) + \"|\" + str.tostring(fp5) + \"|\" + str.tostring(fp6) + \"|\" + str.tostring(fp7) + \"|\" + str.tostring(pk0) + \"|\" + str.tostring(pk1) + \"|\" + str.tostring(pk2) + \"|\" + str.tostring(pk3) + \"|\" + str.tostring(pk4) + \"|\" + str.tostring(pk5) + \"|\" + str.tostring(pk6) + \"|\" + str.tostring(pk7) + \"|\" + str.tostring(fk0) + \"|\" + str.tostring(fk1) + \"|\" + str.tostring(fk2) + \"|\" + str.tostring(fk3) + \"|\" + str.tostring(fk4) + \"|\" + str.tostring(fk5) + \"|\" + str.tostring(fk6) + \"|\" + str.tostring(fk7))",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory) + \"|\" + str.tostring(dailySMA) + \"|\" + str.tostring(dailyATR))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T21:03:08.223Z"
+    },
+    {
+      "id": "taiwan-v5",
+      "market": {
+        "base": "TWSE_DLY:00981A",
+        "timezone": "Asia/Taipei",
+        "session": "0900-1325:23456",
+        "currency": "TWD",
+        "type": "fund"
+      },
+      "version": 5,
+      "format": "Pine Logs",
+      "symbol": "TWSE_DLY:00981A",
+      "cases": [
+        [
+          "pd",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\")"
+        ],
+        [
+          "fd",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\")"
+        ],
+        [
+          "ps",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\")"
+        ],
+        [
+          "fs",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\")"
+        ],
+        [
+          "po",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"OHLC\")"
+        ],
+        [
+          "fo",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"OHLC\")"
+        ],
+        [
+          "ad",
+          "ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\")"
+        ],
+        [
+          "td",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.7, true, \"Close\")"
+        ],
+        [
+          "pp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 0.75, 3)"
+        ],
+        [
+          "fp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 0.15, 3)"
+        ],
+        [
+          "fk",
+          "ticker.kagi(syminfo.tickerid, 0.15)"
+        ]
+      ],
+      "percent": 0.75,
+      "box": 0.15,
+      "atrBox": 0.7,
+      "rows": 365,
+      "firstBar": 1748307600000,
+      "lastBar": 1795395600000,
+      "formingBar": null,
+      "file": "pine-tv-price-sizes-20261124-taiwan-v5.csv.gz",
+      "sha256": "e3ed4841e48341255c3dc1e6f406c9d1fc872073b8c4520cab489503960e5ced",
+      "csv_sha256": "fbc7aa8537a9d37d2bf661ceab2a08987c8edd6f154e00f640c290cd770b5a16",
+      "source_sha256": "1291df7d507f2eb7eb144623a24457a22e1ce1375bd52e71f2e2b25af7df7445",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine Renko and price styles Taiwan v5\", overlay=true)",
+        "[pd0, pd1, pd2, pd3, pd4, pd5, pd6, pd7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fd0, fd1, fd2, fd3, fd4, fd5, fd6, fd7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[ps0, ps1, ps2, ps3, ps4, ps5, ps6, ps7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[po0, po1, po2, po3, po4, po5, po6, po7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[fo0, fo1, fo2, fo3, fo4, fo5, fo6, fo7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[ad0, ad1, ad2, ad3, ad4, ad5, ad6, ad7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[td0, td1, td2, td3, td4, td5, td6, td7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.7, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pp0, pp1, pp2, pp3, pp4, pp5, pp6, pp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 0.75, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fp0, fp1, fp2, fp3, fp4, fp5, fp6, fp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 0.15, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fk0, fk1, fk2, fk3, fk4, fk5, fk6, fk7] = request.security(ticker.kagi(syminfo.tickerid, 0.15), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "dailySMA = ta.sma(ta.tr(true), 14)",
+        "dailyATR = ta.atr(14)",
+        "if barstate.ishistory",
+        "    log.info(\"PAIR|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(pd0) + \"|\" + str.tostring(pd1) + \"|\" + str.tostring(pd2) + \"|\" + str.tostring(pd3) + \"|\" + str.tostring(pd4) + \"|\" + str.tostring(pd5) + \"|\" + str.tostring(pd6) + \"|\" + str.tostring(pd7) + \"|\" + str.tostring(fd0) + \"|\" + str.tostring(fd1) + \"|\" + str.tostring(fd2) + \"|\" + str.tostring(fd3) + \"|\" + str.tostring(fd4) + \"|\" + str.tostring(fd5) + \"|\" + str.tostring(fd6) + \"|\" + str.tostring(fd7) + \"|\" + str.tostring(ps0) + \"|\" + str.tostring(ps1) + \"|\" + str.tostring(ps2) + \"|\" + str.tostring(ps3) + \"|\" + str.tostring(ps4) + \"|\" + str.tostring(ps5) + \"|\" + str.tostring(ps6) + \"|\" + str.tostring(ps7) + \"|\" + str.tostring(fs0) + \"|\" + str.tostring(fs1) + \"|\" + str.tostring(fs2) + \"|\" + str.tostring(fs3) + \"|\" + str.tostring(fs4) + \"|\" + str.tostring(fs5) + \"|\" + str.tostring(fs6) + \"|\" + str.tostring(fs7) + \"|\" + str.tostring(po0) + \"|\" + str.tostring(po1) + \"|\" + str.tostring(po2) + \"|\" + str.tostring(po3) + \"|\" + str.tostring(po4) + \"|\" + str.tostring(po5) + \"|\" + str.tostring(po6) + \"|\" + str.tostring(po7) + \"|\" + str.tostring(fo0) + \"|\" + str.tostring(fo1) + \"|\" + str.tostring(fo2) + \"|\" + str.tostring(fo3) + \"|\" + str.tostring(fo4) + \"|\" + str.tostring(fo5) + \"|\" + str.tostring(fo6) + \"|\" + str.tostring(fo7) + \"|\" + str.tostring(ad0) + \"|\" + str.tostring(ad1) + \"|\" + str.tostring(ad2) + \"|\" + str.tostring(ad3) + \"|\" + str.tostring(ad4) + \"|\" + str.tostring(ad5) + \"|\" + str.tostring(ad6) + \"|\" + str.tostring(ad7) + \"|\" + str.tostring(td0) + \"|\" + str.tostring(td1) + \"|\" + str.tostring(td2) + \"|\" + str.tostring(td3) + \"|\" + str.tostring(td4) + \"|\" + str.tostring(td5) + \"|\" + str.tostring(td6) + \"|\" + str.tostring(td7) + \"|\" + str.tostring(pp0) + \"|\" + str.tostring(pp1) + \"|\" + str.tostring(pp2) + \"|\" + str.tostring(pp3) + \"|\" + str.tostring(pp4) + \"|\" + str.tostring(pp5) + \"|\" + str.tostring(pp6) + \"|\" + str.tostring(pp7) + \"|\" + str.tostring(fp0) + \"|\" + str.tostring(fp1) + \"|\" + str.tostring(fp2) + \"|\" + str.tostring(fp3) + \"|\" + str.tostring(fp4) + \"|\" + str.tostring(fp5) + \"|\" + str.tostring(fp6) + \"|\" + str.tostring(fp7) + \"|\" + str.tostring(fk0) + \"|\" + str.tostring(fk1) + \"|\" + str.tostring(fk2) + \"|\" + str.tostring(fk3) + \"|\" + str.tostring(fk4) + \"|\" + str.tostring(fk5) + \"|\" + str.tostring(fk6) + \"|\" + str.tostring(fk7))",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory) + \"|\" + str.tostring(dailySMA) + \"|\" + str.tostring(dailyATR))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T21:00:19.571Z"
+    },
+    {
+      "id": "taiwan-v6",
+      "market": {
+        "base": "TWSE_DLY:00981A",
+        "timezone": "Asia/Taipei",
+        "session": "0900-1325:23456",
+        "currency": "TWD",
+        "type": "fund"
+      },
+      "version": 6,
+      "format": "Pine Logs",
+      "symbol": "TWSE_DLY:00981A",
+      "cases": [
+        [
+          "pd",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\")"
+        ],
+        [
+          "fd",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\")"
+        ],
+        [
+          "ps",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\")"
+        ],
+        [
+          "fs",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\")"
+        ],
+        [
+          "po",
+          "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"OHLC\")"
+        ],
+        [
+          "fo",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"OHLC\")"
+        ],
+        [
+          "ad",
+          "ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\")"
+        ],
+        [
+          "td",
+          "ticker.renko(syminfo.tickerid, \"Traditional\", 0.7, true, \"Close\")"
+        ],
+        [
+          "pp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 0.75, 3)"
+        ],
+        [
+          "fp",
+          "ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 0.15, 3)"
+        ],
+        [
+          "pk",
+          "ticker.kagi(syminfo.tickerid, 0.75, \"PercentageLTP\")"
+        ],
+        [
+          "fk",
+          "ticker.kagi(syminfo.tickerid, 0.15, \"Traditional\")"
+        ]
+      ],
+      "percent": 0.75,
+      "box": 0.15,
+      "atrBox": 0.7,
+      "rows": 365,
+      "firstBar": 1748307600000,
+      "lastBar": 1795395600000,
+      "formingBar": null,
+      "file": "pine-tv-price-sizes-20261124-taiwan-v6.csv.gz",
+      "sha256": "ee83fac9628c600092a2c1798e540763090515f83a27f2b9aa2fbac58aab40f8",
+      "csv_sha256": "69b83f8d1b79808bdee3b4f89b8fcf4758be0e9cfed6379e288c7f632083c9c8",
+      "source_sha256": "d24634999c9118ac2c2aef518d0d07190d58f9b312f5bc80fd7a1d223cb62925",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine Renko and price styles Taiwan v6\", overlay=true)",
+        "[pd0, pd1, pd2, pd3, pd4, pd5, pd6, pd7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fd0, fd1, fd2, fd3, fd4, fd5, fd6, fd7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[ps0, ps1, ps2, ps3, ps4, ps5, ps6, ps7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[po0, po1, po2, po3, po4, po5, po6, po7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[fo0, fo1, fo2, fo3, fo4, fo5, fo6, fo7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[ad0, ad1, ad2, ad3, ad4, ad5, ad6, ad7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[td0, td1, td2, td3, td4, td5, td6, td7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.7, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pp0, pp1, pp2, pp3, pp4, pp5, pp6, pp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 0.75, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fp0, fp1, fp2, fp3, fp4, fp5, fp6, fp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 0.15, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pk0, pk1, pk2, pk3, pk4, pk5, pk6, pk7] = request.security(ticker.kagi(syminfo.tickerid, 0.75, \"PercentageLTP\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fk0, fk1, fk2, fk3, fk4, fk5, fk6, fk7] = request.security(ticker.kagi(syminfo.tickerid, 0.15, \"Traditional\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "dailySMA = ta.sma(ta.tr(true), 14)",
+        "dailyATR = ta.atr(14)",
+        "if barstate.ishistory",
+        "    log.info(\"PAIR|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(pd0) + \"|\" + str.tostring(pd1) + \"|\" + str.tostring(pd2) + \"|\" + str.tostring(pd3) + \"|\" + str.tostring(pd4) + \"|\" + str.tostring(pd5) + \"|\" + str.tostring(pd6) + \"|\" + str.tostring(pd7) + \"|\" + str.tostring(fd0) + \"|\" + str.tostring(fd1) + \"|\" + str.tostring(fd2) + \"|\" + str.tostring(fd3) + \"|\" + str.tostring(fd4) + \"|\" + str.tostring(fd5) + \"|\" + str.tostring(fd6) + \"|\" + str.tostring(fd7) + \"|\" + str.tostring(ps0) + \"|\" + str.tostring(ps1) + \"|\" + str.tostring(ps2) + \"|\" + str.tostring(ps3) + \"|\" + str.tostring(ps4) + \"|\" + str.tostring(ps5) + \"|\" + str.tostring(ps6) + \"|\" + str.tostring(ps7) + \"|\" + str.tostring(fs0) + \"|\" + str.tostring(fs1) + \"|\" + str.tostring(fs2) + \"|\" + str.tostring(fs3) + \"|\" + str.tostring(fs4) + \"|\" + str.tostring(fs5) + \"|\" + str.tostring(fs6) + \"|\" + str.tostring(fs7) + \"|\" + str.tostring(po0) + \"|\" + str.tostring(po1) + \"|\" + str.tostring(po2) + \"|\" + str.tostring(po3) + \"|\" + str.tostring(po4) + \"|\" + str.tostring(po5) + \"|\" + str.tostring(po6) + \"|\" + str.tostring(po7) + \"|\" + str.tostring(fo0) + \"|\" + str.tostring(fo1) + \"|\" + str.tostring(fo2) + \"|\" + str.tostring(fo3) + \"|\" + str.tostring(fo4) + \"|\" + str.tostring(fo5) + \"|\" + str.tostring(fo6) + \"|\" + str.tostring(fo7) + \"|\" + str.tostring(ad0) + \"|\" + str.tostring(ad1) + \"|\" + str.tostring(ad2) + \"|\" + str.tostring(ad3) + \"|\" + str.tostring(ad4) + \"|\" + str.tostring(ad5) + \"|\" + str.tostring(ad6) + \"|\" + str.tostring(ad7) + \"|\" + str.tostring(td0) + \"|\" + str.tostring(td1) + \"|\" + str.tostring(td2) + \"|\" + str.tostring(td3) + \"|\" + str.tostring(td4) + \"|\" + str.tostring(td5) + \"|\" + str.tostring(td6) + \"|\" + str.tostring(td7) + \"|\" + str.tostring(pp0) + \"|\" + str.tostring(pp1) + \"|\" + str.tostring(pp2) + \"|\" + str.tostring(pp3) + \"|\" + str.tostring(pp4) + \"|\" + str.tostring(pp5) + \"|\" + str.tostring(pp6) + \"|\" + str.tostring(pp7) + \"|\" + str.tostring(fp0) + \"|\" + str.tostring(fp1) + \"|\" + str.tostring(fp2) + \"|\" + str.tostring(fp3) + \"|\" + str.tostring(fp4) + \"|\" + str.tostring(fp5) + \"|\" + str.tostring(fp6) + \"|\" + str.tostring(fp7) + \"|\" + str.tostring(pk0) + \"|\" + str.tostring(pk1) + \"|\" + str.tostring(pk2) + \"|\" + str.tostring(pk3) + \"|\" + str.tostring(pk4) + \"|\" + str.tostring(pk5) + \"|\" + str.tostring(pk6) + \"|\" + str.tostring(pk7) + \"|\" + str.tostring(fk0) + \"|\" + str.tostring(fk1) + \"|\" + str.tostring(fk2) + \"|\" + str.tostring(fk3) + \"|\" + str.tostring(fk4) + \"|\" + str.tostring(fk5) + \"|\" + str.tostring(fk6) + \"|\" + str.tostring(fk7))",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory) + \"|\" + str.tostring(dailySMA) + \"|\" + str.tostring(dailyATR))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "exportedAt": "2026-11-23T20:59:21.556Z"
+    }
+  ],
+  "legacy": [
+    {
+      "id": "btc-v1",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 1,
+      "format": "chart data",
+      "symbol": "BINANCE:BTCUSDT",
+      "rows": 300,
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "warmup": "btc-v6",
+      "plots": [
+        "Renko percent",
+        "Renko fixed",
+        "Point Figure percent",
+        "Point Figure fixed"
+      ],
+      "file": "pine-tv-price-sizes-20261124-btc-v1.csv.gz",
+      "sha256": "9c5b2832a4b8be556e26510b6aa92d9fd4a8b2871465f075f561584812cb544d",
+      "csv_sha256": "e56fbc02956df6072ec38343d0de9c40fcdc9e3ab753de9b1869e1a433ddb5cc",
+      "source_sha256": "0fc97e86018ec5ed997657b7e61c5a19bd17213d1df494244e8b2c5f57c2c56c",
+      "sourceLines": [
+        "//@version=1",
+        "study(\"Pine percentage data v1\", overlay=true)",
+        "rp = renko(tickerid, \"close\", \"PercentageLTP\", 2)",
+        "rf = renko(tickerid, \"close\", \"Traditional\", 1000)",
+        "pp = pointfigure(tickerid, \"hl\", \"PercentageLTP\", 2, 3)",
+        "pf = pointfigure(tickerid, \"hl\", \"Traditional\", 1000, 3)",
+        "p = security(rp, period, close, false)",
+        "f = security(rf, period, close, false)",
+        "u = security(pp, period, close, false)",
+        "n = security(pf, period, close, false)",
+        "plot(p, \"Renko percent\")",
+        "plot(f, \"Renko fixed\")",
+        "plot(u, \"Point Figure percent\")",
+        "plot(n, \"Point Figure fixed\")"
+      ],
+      "exportedAt": "2026-11-23T21:06:35.081Z"
+    },
+    {
+      "id": "btc-v2",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 2,
+      "format": "chart data",
+      "symbol": "BINANCE:BTCUSDT",
+      "rows": 300,
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "warmup": "btc-v6",
+      "plots": [
+        "Renko percent",
+        "Renko fixed",
+        "Point Figure percent",
+        "Point Figure fixed"
+      ],
+      "file": "pine-tv-price-sizes-20261124-btc-v2.csv.gz",
+      "sha256": "99a4fa7fa905d8b6018088d671c4658e046585747a38084808d1e14cb75a92d2",
+      "csv_sha256": "897a825e5f88ecb45d748df2c969ecb8e7e82dd539c67f5ca5af1ab0a958a68e",
+      "source_sha256": "21caf490cb47bdd3a1b0bb9af076c259cf9f1c40153e0c087f20230d4dc34bb5",
+      "sourceLines": [
+        "//@version=2",
+        "study(\"Pine percentage data v2\", overlay=true)",
+        "rp = renko(tickerid, \"close\", \"PercentageLTP\", 2)",
+        "rf = renko(tickerid, \"close\", \"Traditional\", 1000)",
+        "pp = pointfigure(tickerid, \"hl\", \"PercentageLTP\", 2, 3)",
+        "pf = pointfigure(tickerid, \"hl\", \"Traditional\", 1000, 3)",
+        "p = security(rp, period, close, false)",
+        "f = security(rf, period, close, false)",
+        "u = security(pp, period, close, false)",
+        "n = security(pf, period, close, false)",
+        "plot(p, \"Renko percent\")",
+        "plot(f, \"Renko fixed\")",
+        "plot(u, \"Point Figure percent\")",
+        "plot(n, \"Point Figure fixed\")"
+      ],
+      "exportedAt": "2026-11-23T21:06:05.598Z"
+    },
+    {
+      "id": "btc-v3",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 3,
+      "format": "chart data",
+      "symbol": "BINANCE:BTCUSDT",
+      "rows": 300,
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "warmup": "btc-v6",
+      "plots": [
+        "Renko percent",
+        "Renko fixed",
+        "Point Figure percent",
+        "Point Figure fixed"
+      ],
+      "file": "pine-tv-price-sizes-20261124-btc-v3.csv.gz",
+      "sha256": "df3a8309e70346a8f07940cb683cb41bc5c3f288ff77bdc4adacc14b98fb2235",
+      "csv_sha256": "282171a4f0e4d9fb921bf077d89f444533ea4a568cf3e1efcb4bef3f7df9f1af",
+      "source_sha256": "a7fbd04ad3e4aeb51319c59a079d60e75260ed3dbfa6984213166c9d2b7eaf65",
+      "sourceLines": [
+        "//@version=3",
+        "study(\"Pine percentage data v3\", overlay=true)",
+        "rp = renko(tickerid, \"close\", \"PercentageLTP\", 2)",
+        "rf = renko(tickerid, \"close\", \"Traditional\", 1000)",
+        "pp = pointfigure(tickerid, \"hl\", \"PercentageLTP\", 2, 3)",
+        "pf = pointfigure(tickerid, \"hl\", \"Traditional\", 1000, 3)",
+        "p = security(rp, period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "f = security(rf, period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "u = security(pp, period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "n = security(pf, period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "plot(p, \"Renko percent\")",
+        "plot(f, \"Renko fixed\")",
+        "plot(u, \"Point Figure percent\")",
+        "plot(n, \"Point Figure fixed\")"
+      ],
+      "exportedAt": "2026-11-23T21:05:21.742Z"
+    },
+    {
+      "id": "btc-v4",
+      "market": {
+        "base": "BINANCE:BTCUSDT",
+        "timezone": "Etc/UTC",
+        "session": "24x7",
+        "currency": "USDT",
+        "type": "crypto"
+      },
+      "version": 4,
+      "format": "chart data",
+      "symbol": "BINANCE:BTCUSDT",
+      "rows": 300,
+      "firstBar": 1769558400000,
+      "lastBar": 1795392000000,
+      "warmup": "btc-v6",
+      "plots": [
+        "Renko percent",
+        "Renko fixed",
+        "Point Figure percent",
+        "Point Figure fixed"
+      ],
+      "file": "pine-tv-price-sizes-20261124-btc-v4.csv.gz",
+      "sha256": "8cc4c7104eb61db59b1ab9033882736181cb4d905ac9530703f488409784361d",
+      "csv_sha256": "9d849f438da801c448ec9397b28b12a5dac8267dc2126d993958c2e7f1d9ac13",
+      "source_sha256": "88901812d98daf1921b789454f77f751b57f56c66611ce8c4f23e29da7bb0a19",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine percentage data v4\", overlay=true)",
+        "rp = renko(syminfo.tickerid, \"PercentageLTP\", 2)",
+        "rf = renko(syminfo.tickerid, \"Traditional\", 1000)",
+        "pp = pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 2, 3)",
+        "pf = pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 1000, 3)",
+        "p = security(rp, timeframe.period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "f = security(rf, timeframe.period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "u = security(pp, timeframe.period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "n = security(pf, timeframe.period, close, barmerge.gaps_off, barmerge.lookahead_off)",
+        "plot(p, \"Renko percent\")",
+        "plot(f, \"Renko fixed\")",
+        "plot(u, \"Point Figure percent\")",
+        "plot(n, \"Point Figure fixed\")"
+      ],
+      "exportedAt": "2026-11-23T21:04:57.549Z"
+    }
+  ],
+  "closePairs": {
+    "id": "btc-close-v6",
+    "market": {
+      "base": "BINANCE:BTCUSDT",
+      "timezone": "Etc/UTC",
+      "session": "24x7",
+      "currency": "USDT",
+      "type": "crypto"
+    },
+    "version": 6,
+    "format": "Pine Logs",
+    "symbol": "BINANCE:BTCUSDT",
+    "cases": [
+      [
+        "pd",
+        "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\")"
+      ],
+      [
+        "ps",
+        "ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\")"
+      ],
+      [
+        "fd",
+        "ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\")"
+      ],
+      [
+        "fs",
+        "ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\")"
+      ],
+      [
+        "ad",
+        "ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\")"
+      ],
+      [
+        "as",
+        "ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\")"
+      ],
+      [
+        "td",
+        "ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\")"
+      ],
+      [
+        "ts",
+        "ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\")"
+      ]
+    ],
+    "percent": 2,
+    "box": 1000,
+    "atrBox": 2500,
+    "rows": 3386,
+    "firstBar": 1502928000000,
+    "lastBar": 1795392000000,
+    "formingBar": 1795392000000,
+    "file": "pine-tv-price-sizes-20261124-btc-close-v6.csv.gz",
+    "sha256": "0a868dcfc4350f0fd7233674ce3e73ff372ad739b236b5f2e380bb6c9e623980",
+    "csv_sha256": "e758bf379ce453679b30935d0d8c9504cd836d2cf59a238240b3b0e5b2d10f46",
+    "source_sha256": "ce6d21d46d23fced88808d4ec7c5063ab6b888b7dd35e29b02af719de87243cc",
+    "sourceLines": [
+      "//@version=6",
+      "indicator(\"Pine Renko size pairs BTC\", overlay=true)",
+      "[pD0, pD1, pD2, pD3, pD4, pD5, pD6, pD7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[pS0, pS1, pS2, pS3, pS4, pS5, pS6, pS7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 2, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[fD0, fD1, fD2, fD3, fD4, fD5, fD6, fD7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[fS0, fS1, fS2, fS3, fS4, fS5, fS6, fS7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 1000, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[aD0, aD1, aD2, aD3, aD4, aD5, aD6, aD7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[aS0, aS1, aS2, aS3, aS4, aS5, aS6, aS7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[tD0, tD1, tD2, tD3, tD4, tD5, tD6, tD7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+      "[tS0, tS1, tS2, tS3, tS4, tS5, tS6, tS7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 2500, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+      "[base0, tr0, ma0, ra0] = request.security(syminfo.tickerid, \"60\", [close, ta.tr(true), ta.sma(ta.tr(true), 14), ta.atr(14)], lookahead=barmerge.lookahead_off)",
+      "[base1, tr1, ma1, ra1] = request.security(syminfo.tickerid, \"240\", [close, ta.tr(true), ta.sma(ta.tr(true), 14), ta.atr(14)], lookahead=barmerge.lookahead_off)",
+      "[base2, tr2, ma2, ra2] = request.security(syminfo.tickerid, \"1W\", [close, ta.tr(true), ta.sma(ta.tr(true), 14), ta.atr(14)], lookahead=barmerge.lookahead_off)",
+      "if barstate.ishistory",
+      "    log.info(\"PAIR|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(pD0) + \"|\" + str.tostring(pD1) + \"|\" + str.tostring(pD2) + \"|\" + str.tostring(pD3) + \"|\" + str.tostring(pD4) + \"|\" + str.tostring(pD5) + \"|\" + str.tostring(pD6) + \"|\" + str.tostring(pD7) + \"|\" + str.tostring(pS0) + \"|\" + str.tostring(pS1) + \"|\" + str.tostring(pS2) + \"|\" + str.tostring(pS3) + \"|\" + str.tostring(pS4) + \"|\" + str.tostring(pS5) + \"|\" + str.tostring(pS6) + \"|\" + str.tostring(pS7) + \"|\" + str.tostring(fD0) + \"|\" + str.tostring(fD1) + \"|\" + str.tostring(fD2) + \"|\" + str.tostring(fD3) + \"|\" + str.tostring(fD4) + \"|\" + str.tostring(fD5) + \"|\" + str.tostring(fD6) + \"|\" + str.tostring(fD7) + \"|\" + str.tostring(fS0) + \"|\" + str.tostring(fS1) + \"|\" + str.tostring(fS2) + \"|\" + str.tostring(fS3) + \"|\" + str.tostring(fS4) + \"|\" + str.tostring(fS5) + \"|\" + str.tostring(fS6) + \"|\" + str.tostring(fS7) + \"|\" + str.tostring(aD0) + \"|\" + str.tostring(aD1) + \"|\" + str.tostring(aD2) + \"|\" + str.tostring(aD3) + \"|\" + str.tostring(aD4) + \"|\" + str.tostring(aD5) + \"|\" + str.tostring(aD6) + \"|\" + str.tostring(aD7) + \"|\" + str.tostring(aS0) + \"|\" + str.tostring(aS1) + \"|\" + str.tostring(aS2) + \"|\" + str.tostring(aS3) + \"|\" + str.tostring(aS4) + \"|\" + str.tostring(aS5) + \"|\" + str.tostring(aS6) + \"|\" + str.tostring(aS7) + \"|\" + str.tostring(tD0) + \"|\" + str.tostring(tD1) + \"|\" + str.tostring(tD2) + \"|\" + str.tostring(tD3) + \"|\" + str.tostring(tD4) + \"|\" + str.tostring(tD5) + \"|\" + str.tostring(tD6) + \"|\" + str.tostring(tD7) + \"|\" + str.tostring(tS0) + \"|\" + str.tostring(tS1) + \"|\" + str.tostring(tS2) + \"|\" + str.tostring(tS3) + \"|\" + str.tostring(tS4) + \"|\" + str.tostring(tS5) + \"|\" + str.tostring(tS6) + \"|\" + str.tostring(tS7))",
+      "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+      "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory))",
+      "    log.info(\"ATR|\" + str.tostring(time) + \"|\" + str.tostring(ta.tr(true)) + \"|\" + str.tostring(ta.sma(ta.tr(true), 14)) + \"|\" + str.tostring(ta.atr(14)) + \"|\" + str.tostring(base0) + \"|\" + str.tostring(tr0) + \"|\" + str.tostring(ma0) + \"|\" + str.tostring(ra0) + \"|\" + str.tostring(base1) + \"|\" + str.tostring(tr1) + \"|\" + str.tostring(ma1) + \"|\" + str.tostring(ra1) + \"|\" + str.tostring(base2) + \"|\" + str.tostring(tr2) + \"|\" + str.tostring(ma2) + \"|\" + str.tostring(ra2))",
+      "plot(close, \"Chart close\", display=display.none)"
+    ],
+    "exportedAt": "2026-11-23T20:56:59.818Z"
+  },
+  "diagnostics": [
+    {
+      "id": "v5-kagi-style",
+      "version": 5,
+      "symbol": "TWSE_DLY:00981A",
+      "source_sha256": "68067843a6a62011ecf83d1d4d09437b077ec68382eaacb334ce48aa55b9ca6d",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine Renko and price styles Taiwan v5\", overlay=true)",
+        "[pd0, pd1, pd2, pd3, pd4, pd5, pd6, pd7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fd0, fd1, fd2, fd3, fd4, fd5, fd6, fd7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[ps0, ps1, ps2, ps3, ps4, ps5, ps6, ps7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)",
+        "[po0, po1, po2, po3, po4, po5, po6, po7] = request.security(ticker.renko(syminfo.tickerid, \"PercentageLTP\", 0.75, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[fo0, fo1, fo2, fo3, fo4, fo5, fo6, fo7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.15, true, \"OHLC\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)",
+        "[ad0, ad1, ad2, ad3, ad4, ad5, ad6, ad7] = request.security(ticker.renko(syminfo.tickerid, \"ATR\", 14, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[td0, td1, td2, td3, td4, td5, td6, td7] = request.security(ticker.renko(syminfo.tickerid, \"Traditional\", 0.7, true, \"Close\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pp0, pp1, pp2, pp3, pp4, pp5, pp6, pp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"PercentageLTP\", 0.75, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fp0, fp1, fp2, fp3, fp4, fp5, fp6, fp7] = request.security(ticker.pointfigure(syminfo.tickerid, \"hl\", \"Traditional\", 0.15, 3), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[pk0, pk1, pk2, pk3, pk4, pk5, pk6, pk7] = request.security(ticker.kagi(syminfo.tickerid, 0.75, \"PercentageLTP\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "[fk0, fk1, fk2, fk3, fk4, fk5, fk6, fk7] = request.security(ticker.kagi(syminfo.tickerid, 0.15, \"Traditional\"), \"1D\", [time, time_close, open, high, low, close, volume, bar_index], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)",
+        "dailySMA = ta.sma(ta.tr(true), 14)",
+        "dailyATR = ta.atr(14)",
+        "if barstate.ishistory",
+        "    log.info(\"PAIR|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(bar_index) + \"|\" + str.tostring(pd0) + \"|\" + str.tostring(pd1) + \"|\" + str.tostring(pd2) + \"|\" + str.tostring(pd3) + \"|\" + str.tostring(pd4) + \"|\" + str.tostring(pd5) + \"|\" + str.tostring(pd6) + \"|\" + str.tostring(pd7) + \"|\" + str.tostring(fd0) + \"|\" + str.tostring(fd1) + \"|\" + str.tostring(fd2) + \"|\" + str.tostring(fd3) + \"|\" + str.tostring(fd4) + \"|\" + str.tostring(fd5) + \"|\" + str.tostring(fd6) + \"|\" + str.tostring(fd7) + \"|\" + str.tostring(ps0) + \"|\" + str.tostring(ps1) + \"|\" + str.tostring(ps2) + \"|\" + str.tostring(ps3) + \"|\" + str.tostring(ps4) + \"|\" + str.tostring(ps5) + \"|\" + str.tostring(ps6) + \"|\" + str.tostring(ps7) + \"|\" + str.tostring(fs0) + \"|\" + str.tostring(fs1) + \"|\" + str.tostring(fs2) + \"|\" + str.tostring(fs3) + \"|\" + str.tostring(fs4) + \"|\" + str.tostring(fs5) + \"|\" + str.tostring(fs6) + \"|\" + str.tostring(fs7) + \"|\" + str.tostring(po0) + \"|\" + str.tostring(po1) + \"|\" + str.tostring(po2) + \"|\" + str.tostring(po3) + \"|\" + str.tostring(po4) + \"|\" + str.tostring(po5) + \"|\" + str.tostring(po6) + \"|\" + str.tostring(po7) + \"|\" + str.tostring(fo0) + \"|\" + str.tostring(fo1) + \"|\" + str.tostring(fo2) + \"|\" + str.tostring(fo3) + \"|\" + str.tostring(fo4) + \"|\" + str.tostring(fo5) + \"|\" + str.tostring(fo6) + \"|\" + str.tostring(fo7) + \"|\" + str.tostring(ad0) + \"|\" + str.tostring(ad1) + \"|\" + str.tostring(ad2) + \"|\" + str.tostring(ad3) + \"|\" + str.tostring(ad4) + \"|\" + str.tostring(ad5) + \"|\" + str.tostring(ad6) + \"|\" + str.tostring(ad7) + \"|\" + str.tostring(td0) + \"|\" + str.tostring(td1) + \"|\" + str.tostring(td2) + \"|\" + str.tostring(td3) + \"|\" + str.tostring(td4) + \"|\" + str.tostring(td5) + \"|\" + str.tostring(td6) + \"|\" + str.tostring(td7) + \"|\" + str.tostring(pp0) + \"|\" + str.tostring(pp1) + \"|\" + str.tostring(pp2) + \"|\" + str.tostring(pp3) + \"|\" + str.tostring(pp4) + \"|\" + str.tostring(pp5) + \"|\" + str.tostring(pp6) + \"|\" + str.tostring(pp7) + \"|\" + str.tostring(fp0) + \"|\" + str.tostring(fp1) + \"|\" + str.tostring(fp2) + \"|\" + str.tostring(fp3) + \"|\" + str.tostring(fp4) + \"|\" + str.tostring(fp5) + \"|\" + str.tostring(fp6) + \"|\" + str.tostring(fp7) + \"|\" + str.tostring(pk0) + \"|\" + str.tostring(pk1) + \"|\" + str.tostring(pk2) + \"|\" + str.tostring(pk3) + \"|\" + str.tostring(pk4) + \"|\" + str.tostring(pk5) + \"|\" + str.tostring(pk6) + \"|\" + str.tostring(pk7) + \"|\" + str.tostring(fk0) + \"|\" + str.tostring(fk1) + \"|\" + str.tostring(fk2) + \"|\" + str.tostring(fk3) + \"|\" + str.tostring(fk4) + \"|\" + str.tostring(fk5) + \"|\" + str.tostring(fk6) + \"|\" + str.tostring(fk7))",
+        "if barstate.islastconfirmedhistory or (barstate.islast and barstate.isnew)",
+        "    log.info(\"META|\" + syminfo.tickerid + \"|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(timenow) + \"|\" + str.tostring(close) + \"|\" + str.tostring(close[1]) + \"|\" + str.tostring(syminfo.mintick) + \"|\" + str.tostring(barstate.islastconfirmedhistory) + \"|\" + str.tostring(dailySMA) + \"|\" + str.tostring(dailyATR))",
+        "plot(close, \"Chart close\", display=display.none)"
+      ],
+      "native": "Too many arguments passed into the `ticker.kagi()` function call. Passed 3 arguments but expected 2."
+    }
+  ]
+}

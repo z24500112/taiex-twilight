@@ -1,0 +1,37 @@
+{
+  "through": "2026-12-02",
+  "verificationStart": "2021-01-01",
+  "native": {
+    "file": "pine-tv-taiwan-quarterly-source-20261203.json",
+    "sha256": "791cc84c5beca322462596921bbd6c2e517a9027e6b087bee4bc1e6dee40355a"
+  },
+  "balanceInputs": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-inputs.json.gz",
+    "sha256": "959506e02b55c8412134ca54188a32241ed0aba77b1e8849d2ed3f4a5366e83c"
+  },
+  "incomeInputs": {
+    "file": "pine-site-taiwan-revenue-costs-20261128-inputs.json.gz",
+    "sha256": "e6e94c9d2b766eb46677542b28252240f4d18976366c8f37bdd2a8b59db075ea"
+  },
+  "api": {
+    "file": "pine-site-taiwan-quarterly-source-20261203-api.json.gz",
+    "sha256": "516d201cb254502a5b276d3b5fa3f4ee67fe51d87b57cd9182b2c94ec27cc297",
+    "response_sha256": "3d4975610a7cdb054d7c9dacbedd42b764d2ca0dacfee8ce56d4c65f842dedfe"
+  },
+  "before": {
+    "file": "pine-site-taiwan-quarterly-source-20261203-before.json.gz",
+    "sha256": "d87c0979d2750914c5dfc4f3b054a095aaf3c1d91da0e1963172e56769575272"
+  },
+  "filings": {
+    "file": "pine-site-taiwan-quarterly-source-20261203-filings.json.gz",
+    "sha256": "77d2982ccbf3281a9ac84f3bc469de6adcb12cc09db3ba98b6ad6468fc710344"
+  },
+  "reviewedEquity": {
+    "file": "pine-site-taiwan-quarterly-source-20261203-equity.json.gz",
+    "sha256": "40947be314520b4289372e5afa1e0a2b76aed99b3827c14accbadcad8594d22d"
+  },
+  "regressions": {
+    "file": "pine-site-taiwan-quarterly-source-20261203-regressions.json.gz",
+    "sha256": "395d5e0deaaa6288320f128014e496b832fabba3f7e946d85956dd0f8450af7e"
+  }
+}

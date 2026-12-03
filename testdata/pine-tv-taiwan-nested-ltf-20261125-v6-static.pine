@@ -1,0 +1,30 @@
+//@version=6
+indicator("Pine Taiwan Nested LTF 6 static", precision=10, dynamic_requests=false)
+const string parent = "TPEX:6488"
+const string tsmc = "TWSE_DLY:2330"
+const int octStart = timestamp("13 Oct 2026 09:00 +0800")
+const int octEnd = timestamp("30 Oct 2026 09:00 +0800")
+pack(simple string s) =>
+    [times, prices, prior] = request.security_lower_tf(s, "D", [time, close, close[1]])
+    string out = time >= timestamp("01 Aug 2026 00:00 +0800") ? str.tostring(times) + "/" + str.tostring(prices) + "/" + str.tostring(prior) : ""
+    [time, close, array.size(times), array.sum(prices), array.sum(prior), out]
+base = request.security_lower_tf("", "D", close)
+bound() =>
+    float[] previous = base[1]
+    [array.size(base), array.sum(base), na(previous) ? -1 : array.size(previous), na(previous) ? na : array.sum(previous)]
+[bTime, bClose, bCount, bSum, bPrev, bRaw] = request.security(parent, "M", pack(""))
+[xTime, xClose, xCount, xSum, xPrev, xRaw] = request.security(parent, "M", pack(tsmc))
+[aCount, aSum, pCount, pSum] = request.security(parent, "M", bound())
+inlineSum = request.security(parent, "M", array.sum(request.security_lower_tf("", "D", close)))
+aheadSum = request.security(parent, "M", array.sum(request.security_lower_tf(tsmc, "D", close)), lookahead=barmerge.lookahead_on)
+r = request.security_lower_tf(parent, "D", request.security("", "M", open))
+rCount = array.size(r)
+rOpen = rCount > 0 ? array.first(r) : na
+plot(bSum, "blank sum")
+plot(xSum, "explicit sum")
+plot(pSum, "prior month sum")
+plot(rOpen, "reverse open")
+if time >= octStart and time <= octEnd
+    log.info("NLTV|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + str.tostring(bTime) + "|" + str.tostring(bClose) + "|" + str.tostring(bCount) + "|" + str.tostring(bSum) + "|" + str.tostring(bPrev) + "|" + str.tostring(xTime) + "|" + str.tostring(xClose) + "|" + str.tostring(xCount) + "|" + str.tostring(xSum) + "|" + str.tostring(xPrev) + "|" + str.tostring(aCount) + "|" + str.tostring(aSum) + "|" + str.tostring(pCount) + "|" + str.tostring(pSum) + "|" + str.tostring(inlineSum) + "|" + str.tostring(aheadSum) + "|" + str.tostring(rCount) + "|" + str.tostring(rOpen))
+    if time == octStart or time == octEnd
+        log.info("NLAR|" + str.tostring(time) + "|" + bRaw + "|" + xRaw)

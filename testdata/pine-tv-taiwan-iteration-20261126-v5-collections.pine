@@ -1,0 +1,67 @@
+//@version=5
+indicator("Pine Taiwan collection iteration 5", precision=10)
+emit(string key, string value) =>
+    log.info("PITV~" + str.tostring(time) + "~" + key + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PITQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    array<float> prices = array.from(open, close)
+    int arrayCount = 0
+    float arraySum = 0.0
+    float arrayValue = for [position, price] in prices
+        arrayCount += 1
+        if position == 0
+            array.set(prices, 1, close + 0.25)
+            array.push(prices, high + 0.5)
+        arraySum += price * (position + 1)
+        arraySum
+    array<float> aliasPrices = array.from(open, close)
+    array<float> cursorPrices = aliasPrices
+    int aliasCount = 0
+    float aliasSum = 0.0
+    float aliasValue = for originalPrice in cursorPrices
+        aliasCount += 1
+        if aliasCount == 1
+            cursorPrices := array.from(high, low, hl2)
+        aliasSum += originalPrice
+        aliasSum
+    array<float> emptyPrices = array.new_float(0)
+    int emptyCount = 0
+    float emptyValue = for emptyPrice in emptyPrices
+        emptyCount += 1
+        emptyPrice
+    matrix<float> grid = matrix.new<float>(2, 2, close)
+    matrix.set(grid, 0, 0, open)
+    matrix.set(grid, 1, 1, low)
+    int rowCount = 0
+    float rowSum = 0.0
+    float rowValue = for [rowIndex, cells] in grid
+        rowCount += 1
+        if rowIndex == 0
+            matrix.set(grid, 1, 0, open + 0.5)
+            matrix.add_row(grid, 2, array.from(high, low))
+        rowSum += array.get(cells, 0) * (rowIndex + 1) + array.get(cells, 1)
+        array.set(cells, 0, -1.0)
+        rowSum
+    map<string, float> quotes = map.new<string, float>()
+    map.put(quotes, "close", close)
+    map.put(quotes, "open", open)
+    map.put(quotes, "low", low)
+    string keyOrder = ""
+    float priceSum = 0.0
+    [mapKey, mapValue] = for [key, price] in quotes
+        if key == "close"
+            map.put(quotes, "open", open + 0.5)
+        keyOrder += key + "/"
+        priceSum += price
+        [keyOrder, priceSum]
+    int varCount = 0
+    var float varValue = for price in prices
+        varCount += 1
+        price * 2
+    emit("array", str.tostring(arrayCount) + "/" + str.tostring(arrayValue) + "/" + str.tostring(array.size(prices)))
+    emit("array-alias", str.tostring(aliasCount) + "/" + str.tostring(aliasValue) + "/" + str.tostring(array.size(cursorPrices)))
+    emit("array-empty", str.tostring(emptyCount) + "/" + str.tostring(emptyValue))
+    emit("matrix", str.tostring(rowCount) + "/" + str.tostring(rowValue) + "/" + str.tostring(matrix.get(grid, 0, 0)))
+    emit("map", mapKey + "|" + str.tostring(mapValue))
+    emit("var", str.tostring(varCount) + "/" + str.tostring(varValue))
+plot(close, "PIT Close")

@@ -1,0 +1,321 @@
+package research
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"twstock/internal/store"
+)
+
+type ScreenDefinition struct {
+	HornLookback  int       `json:"horn_lookback,omitempty"`
+	CapitalTiers  []string  `json:"capital_tiers,omitempty"`
+	SortCapital   bool      `json:"sort_capital,omitempty"`
+	Markets       []string  `json:"markets"`
+	Symbols       []string  `json:"symbols"`
+	IncludeETF    bool      `json:"include_etf"`
+	WatchOnly     bool      `json:"watch_only"`
+	WatchGroupIDs []int64   `json:"watch_group_ids,omitempty"`
+	Condition     Condition `json:"condition"`
+	Sort          Operand   `json:"sort"`
+	Descending    bool      `json:"descending"`
+}
+
+func DefaultScreen() ScreenDefinition {
+	d := DefaultDefinition()
+	return ScreenDefinition{HornLookback: 60, Markets: d.Markets, Condition: Condition{Op: "and", Children: []Condition{d.Entry}}, Sort: d.Sort, Descending: true}
+}
+func (d ScreenDefinition) Research() Definition {
+	v := DefaultDefinition()
+	v.HornLookback = d.HornLookback
+	if v.HornLookback == 0 {
+		v.HornLookback = 60
+	}
+	v.Markets = d.Markets
+	v.Symbols = d.Symbols
+	v.IncludeETF = d.IncludeETF
+	v.Entry = d.Condition
+	v.Exit = Condition{Op: "eq", Left: Operand{Value: 0.}, Right: Operand{Value: 1.}}
+	v.Sort = d.Sort
+	if d.SortCapital {
+		v.Sort = Operand{Value: 0.}
+	}
+	return v
+}
+func ValidCapitalTiers(tiers []string) bool {
+	seen := map[string]bool{}
+	for _, tier := range tiers {
+		switch tier {
+		case "small", "mid_small", "medium", "large":
+		default:
+			return false
+		}
+		if seen[tier] {
+			return false
+		}
+		seen[tier] = true
+	}
+	return true
+}
+func (d ScreenDefinition) Validate() error {
+	if err := validateHornLookback(d.HornLookback); err != nil {
+		return err
+	}
+	if d.WatchGroupIDs != nil {
+		if !d.WatchOnly {
+			return fmt.Errorf("指定群組須先勾選僅自選股")
+		}
+		if len(d.WatchGroupIDs) == 0 || len(d.WatchGroupIDs) > 50 {
+			return fmt.Errorf("請至少選擇一個群組，最多50組")
+		}
+	}
+	if !ValidCapitalTiers(d.CapitalTiers) {
+		return fmt.Errorf("股本級距無效")
+	}
+	if len(d.Markets) == 0 || len(d.Markets) > 3 || len(d.Symbols) > 5000 {
+		return fmt.Errorf("請選擇市場；指定標的最多5000檔")
+	}
+	for _, m := range d.Markets {
+		if m != "twse" && m != "tpex" && m != "emerging" {
+			return fmt.Errorf("市場不正確")
+		}
+	}
+	for _, s := range d.Symbols {
+		if len(s) == 0 || len(s) > 12 {
+			return fmt.Errorf("股票代號不正確")
+		}
+	}
+	n := 0
+	if e := validateCondition(d.Condition, 0, &n); e != nil {
+		return e
+	}
+	if d.SortCapital {
+		return nil
+	}
+	if e := validateOperand(d.Sort); e != nil {
+		return e
+	}
+	if operandType(d.Sort) != "number" {
+		return fmt.Errorf("排序須為數值欄位")
+	}
+	return nil
+}
+func validateHornLookback(n int) error {
+	if n != 0 && n != 60 && n != 120 {
+		return fmt.Errorf("P2 喇叭回看請選 60 或 120 根")
+	}
+	return nil
+}
+func ScreenDate(ctx context.Context, s *store.Store, requested string) (string, error) {
+	var date string
+	if requested == "" {
+		e := s.DB.QueryRow(ctx, `SELECT coalesce(max(date)::text,'') FROM prices`).Scan(&date)
+		if e != nil {
+			return "", e
+		}
+		if date == "" {
+			return "", fmt.Errorf("尚無正式行情")
+		}
+		return date, nil
+	}
+	if e := CheckRange(requested, requested); e != nil {
+		return "", e
+	}
+	e := s.DB.QueryRow(ctx, `SELECT coalesce(max(date)::text,'') FROM (SELECT date FROM calendar WHERE is_open AND date<=$1::date UNION SELECT date FROM prices WHERE date<=$1::date)d`, requested).Scan(&date)
+	if e != nil {
+		return "", e
+	}
+	if date == "" {
+		return "", fmt.Errorf("指定日期以前沒有交易日資料")
+	}
+	return date, nil
+}
+
+type screenQuery interface {
+	Query(context.Context, string, ...any) (pgx.Rows, error)
+}
+
+func ScreenDates(ctx context.Context, s *store.Store, start, end string) ([]string, error) {
+	if !validDate(start) || !validDate(end) || start > end {
+		return nil, fmt.Errorf("請填寫有效的起日與迄日，起日須早於或等於迄日")
+	}
+	if end > store.TaipeiNow().Format("2006-01-02") {
+		return nil, fmt.Errorf("選股迄日不可晚於今天")
+	}
+	rows, err := s.DB.Query(ctx, `SELECT date::text FROM (
+		SELECT date FROM calendar WHERE is_open AND date BETWEEN $1 AND $2
+		UNION SELECT date FROM prices p WHERE date BETWEEN $1 AND $2
+		AND NOT EXISTS (SELECT 1 FROM calendar c WHERE c.date=p.date)
+	) d WHERE date <= (SELECT max(date) FROM prices) ORDER BY d.date`, start, end)
+	if err != nil {
+		return nil, err
+	}
+	dates, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err == nil && len(dates) == 0 {
+		return nil, fmt.Errorf("所選區間沒有可用的交易日")
+	}
+	return dates, err
+}
+
+func ScreenUniverse(ctx context.Context, db screenQuery, d ScreenDefinition, date string, uid int64, parentRunID *int64) ([]Instrument, error) {
+	if d.Symbols == nil {
+		d.Symbols = []string{}
+	}
+	rows, e := db.Query(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'market',coalesce(mp.market,p.market,i.market),'paid_capital',c.paid_capital,'capital_tier',c.capital_tier,'capital_date',c.capital_date,'kind',i.kind,'listed',coalesce(i.listed_on::text,''),'delisted',coalesce(i.delisted_on::text,'')) FROM instruments i
+ LEFT JOIN LATERAL capital_at(i.symbol,i.kind,$1::date) c ON true
+ LEFT JOIN LATERAL(SELECT market FROM market_periods WHERE symbol=i.symbol AND from_date<=$1::date AND (to_date IS NULL OR to_date>=$1::date) ORDER BY from_date DESC LIMIT 1)mp ON true
+ LEFT JOIN LATERAL(SELECT market FROM prices WHERE symbol=i.symbol AND date<=$1::date ORDER BY date DESC LIMIT 1)p ON true
+ WHERE i.kind IN ('stock','etf') AND (cardinality($2::text[])=0 OR i.symbol=ANY($2)) AND ($3 OR i.kind<>'etf')
+ AND ($8::bigint IS NULL OR EXISTS (SELECT 1 FROM screening_results parent WHERE parent.run_id=$8 AND parent.date=$1::date AND parent.status='matched' AND parent.symbol=i.symbol))
+ AND (coalesce(mp.market,p.market,i.market)=ANY($4) OR ($3 AND i.kind='etf' AND coalesce(mp.market,p.market,i.market)='etf'))
+ AND (coalesce(cardinality($7::text[]),0)=0 OR c.capital_tier=ANY($7))
+ AND (NOT $5 OR CASE WHEN $9::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$6)
+ ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$6 AND m.symbol=i.symbol AND m.group_id=ANY($9)) END)
+ AND (cardinality($2::text[])>0 OR ((i.listed_on IS NULL OR i.listed_on<=$1::date) AND (i.delisted_on IS NULL OR i.delisted_on>$1::date) AND (i.listed_on IS NOT NULL OR p.market IS NOT NULL OR $1::date>=(SELECT max(date) FROM prices)))) ORDER BY i.symbol`, date, d.Symbols, d.IncludeETF, d.Markets, d.WatchOnly, uid, d.CapitalTiers, parentRunID, d.WatchGroupIDs)
+	if e != nil {
+		return nil, e
+	}
+	out, e := pgx.CollectRows(rows, pgx.RowTo[Instrument])
+	if e != nil {
+		return nil, e
+	}
+	if parentRunID == nil && !d.WatchOnly && len(d.CapitalTiers) == 0 {
+		seen := make(map[string]bool, len(out))
+		for _, inst := range out {
+			seen[inst.Symbol] = true
+		}
+		for _, sym := range d.Symbols {
+			if !seen[sym] {
+				out = append(out, Instrument{Symbol: sym, Name: sym, Market: "unknown"})
+				seen[sym] = true
+			}
+		}
+	}
+	return out, nil
+}
+
+// ResultOperands lists the distinct condition and sorting inputs in display order.
+func (d ScreenDefinition) ResultOperands() []Operand {
+	var operands []Operand
+	seen := map[string]bool{}
+	var collect func(Condition)
+	collect = func(c Condition) {
+		for _, o := range []Operand{c.Left, c.Right} {
+			if o.Field == "" {
+				continue
+			}
+			key, _ := json.Marshal(o)
+			if !seen[string(key)] {
+				seen[string(key)] = true
+				operands = append(operands, o)
+			}
+		}
+		for _, child := range c.Children {
+			collect(child)
+		}
+	}
+	collect(d.Condition)
+	if !d.SortCapital {
+		collect(Condition{Left: d.Sort})
+	}
+	return operands
+}
+
+func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any {
+	values := map[string]any{}
+	missing := []string{}
+	i := -1
+	for j := range input.Daily {
+		if input.Daily[j].Date == date {
+			i = j
+		}
+	}
+	applicable := input.Instrument.Market != "unknown" && (input.Instrument.Listed == "" || input.Instrument.Listed <= date) && (input.Instrument.Delisted == "" || input.Instrument.Delisted > date)
+	if !applicable {
+		missing = append(missing, "不在指定日期或股票範圍內")
+	}
+	if i < 0 {
+		input.Daily = append(input.Daily, Bar{Date: date, Key: date, Gap: true, Values: values})
+		i = len(input.Daily) - 1
+		missing = append(missing, "該日行情缺漏，不使用其他日期替代")
+	}
+	if !applicable {
+		input.Daily[i].Values = values
+	}
+	if input.Instrument.Kind == "etf" {
+		for j := range input.Daily {
+			for _, f := range Fields {
+				if f.StockOnly {
+					delete(input.Daily[j].Values, f.ID)
+				}
+			}
+		}
+	}
+	values = input.Daily[i].Values
+	exp := Evaluate(d.Condition, input.Daily, i)
+	status := "unknown"
+	if applicable && exp.Result != nil {
+		if *exp.Result {
+			status = "matched"
+		} else {
+			status = "unmatched"
+		}
+	}
+	var visit func(Explanation)
+	visit = func(x Explanation) {
+		if x.Reason != "" {
+			missing = append(missing, x.Reason)
+		}
+		for _, c := range x.Children {
+			visit(c)
+		}
+	}
+	visit(exp)
+	operands := []map[string]any{}
+	for _, o := range d.ResultOperands() {
+		f, _ := FieldByID(o.Field)
+		value := Value(input.Daily, i, o)
+		operands = append(operands, map[string]any{"operand": o, "value": value, "unit": f.Unit, "info": operandInfo(input.Daily, i, o)})
+		if value == nil {
+			reason := f.Name + "：" + operandMissingReason(input.Daily, i, o)
+			if f.Frequency == "published" {
+				reason = f.Name + "：缺少指定日期前可驗證的公告資料"
+			}
+			if !f.Implemented {
+				reason = f.Name + "：尚未完成資料介接"
+			}
+			missing = append(missing, reason)
+		}
+	}
+	if input.Instrument.Kind == "etf" {
+		for key := range NeededFields(d.Research()) {
+			f, _ := FieldByID(key)
+			if f.StockOnly {
+				missing = append(missing, f.Name+"：ETF 不適用")
+			}
+		}
+	}
+	var sortValue any
+	if d.SortCapital {
+		if input.Instrument.PaidCapital != nil {
+			sortValue = *input.Instrument.PaidCapital
+		}
+	} else {
+		sortValue = Value(input.Daily, i, d.Sort)
+	}
+	if sortValue == nil {
+		missing = append(missing, "排序欄位資料缺漏，置於清單末尾")
+	}
+	revisions := map[string]any{}
+	for _, b := range input.Daily {
+		revisions[b.Date] = b.Revision
+	}
+	version := input.Engine
+	if version == "" {
+		version = EngineVersion
+	}
+	return map[string]any{"paid_capital": input.Instrument.PaidCapital, "capital_date": input.Instrument.CapitalDate, "capital_tier": input.Instrument.CapitalTier, "symbol": input.Instrument.Symbol, "name": input.Instrument.Name, "market": input.Instrument.Market, "kind": input.Instrument.Kind, "date": date, "status": status, "close": values["close"], "change_rate": values["change_rate"], "volume_lots": values["volume_lots"], "amount": values["amount"], "values": values, "operands": operands, "explanation": exp, "missing": missing, "sort_value": sortValue, "revisions": revisions, "sources": input.Sources, "evaluated_at": time.Now(), "engine_version": version}
+}

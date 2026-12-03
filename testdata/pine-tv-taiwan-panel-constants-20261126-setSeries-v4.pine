@@ -1,0 +1,9 @@
+//@version=4
+study("TW font 4 setSeries")
+var t = table.new(position.bottom_right, 1, 1)
+n = input(10)
+seriesN = close > open ? 14 : 8
+if barstate.islast
+    table.cell(t, 0, 0, "Size")
+    table.cell_set_text_size(t, 0, 0, seriesN)
+plot(close, "Close")

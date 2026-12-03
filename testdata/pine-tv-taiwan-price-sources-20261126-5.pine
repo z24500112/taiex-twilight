@@ -1,0 +1,10 @@
+//@version=5
+indicator("Pine Taiwan Price Sources 5", overlay=true, precision=10)
+plot(hl2, "PS5_hl2")
+plot(hl2[1], "PS5_hl2_prev")
+plot(hlc3, "PS5_hlc3")
+plot(hlc3[1], "PS5_hlc3_prev")
+plot(ohlc4, "PS5_ohlc4")
+plot(ohlc4[1], "PS5_ohlc4_prev")
+plot(hlcc4, "PS5_hlcc4")
+plot(hlcc4[1], "PS5_hlcc4_prev")

@@ -1,0 +1,525 @@
+
+> twstock-afterhours@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:14072) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: visible extrema use wicks, exclude outside history and choose the latest equal price
+ok 1 - visible extrema use wicks, exclude outside history and choose the latest equal price
+  ---
+  duration_ms: 1.2628
+  ...
+# Subtest: empty, invalid and no-trade rows are excluded without turning gaps into zero prices
+ok 2 - empty, invalid and no-trade rows are excluded without turning gaps into zero prices
+  ---
+  duration_ms: 0.2532
+  ...
+# Subtest: single and flat candles retain both markers; source corrections replace the extrema
+ok 3 - single and flat candles retain both markers; source corrections replace the extrema
+  ---
+  duration_ms: 0.2451
+  ...
+# Subtest: panning, span changes and prepended history keep extrema tied to the visible dates, not the pinned cursor
+ok 4 - panning, span changes and prepended history keep extrema tied to the visible dates, not the pinned cursor
+  ---
+  duration_ms: 0.4913
+  ...
+# Subtest: all minute intervals retain explicit gap positions and never use a daily snapshot high
+ok 5 - all minute intervals retain explicit gap positions and never use a daily snapshot high
+  ---
+  duration_ms: 1.3665
+  ...
+# Subtest: edge, same-price and small-range labels fit desktop and phone plots without overlapping
+ok 6 - edge, same-price and small-range labels fit desktop and phone plots without overlapping
+  ---
+  duration_ms: 13.6433
+  ...
+# Subtest: ECharts renders two silent wick labels inside the zoomed price plot and recomputes on resize
+ok 7 - ECharts renders two silent wick labels inside the zoomed price plot and recomputes on resize
+  ---
+  duration_ms: 44.0426
+  ...
+# (node:63664) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: drag direction, threshold and boundaries retain span
+ok 8 - drag direction, threshold and boundaries retain span
+  ---
+  duration_ms: 1.5688
+  ...
+# Subtest: wheel preserves cursor anchor within one candle and clamps ten to all
+ok 9 - wheel preserves cursor anchor within one candle and clamps ten to all
+  ---
+  duration_ms: 1.8945
+  ...
+# Subtest: minute viewport preserves gap edges, follows latest at fixed span and maps new intervals by time
+ok 10 - minute viewport preserves gap edges, follows latest at fixed span and maps new intervals by time
+  ---
+  duration_ms: 2.6334
+  ...
+# Subtest: daily chip reasons distinguish missing observations, provisional day and historical shares
+ok 11 - daily chip reasons distinguish missing observations, provisional day and historical shares
+  ---
+  duration_ms: 0.2617
+  ...
+# Subtest: brush is inclusive, reversible and preserves one-bar ranges after refresh
+ok 12 - brush is inclusive, reversible and preserves one-bar ranges after refresh
+  ---
+  duration_ms: 0.6429
+  ...
+# (node:33604) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: initial six-month viewport ends at latest, and half-page panning reaches both history edges
+ok 13 - initial six-month viewport ends at latest, and half-page panning reaches both history edges
+  ---
+  duration_ms: 8.6062
+  ...
+# Subtest: year-month jump centers and selects the first available date, without inventing missing months
+ok 14 - year-month jump centers and selects the first available date, without inventing missing months
+  ---
+  duration_ms: 3.2299
+  ...
+# Subtest: span changes retain the visible right edge when enough history exists
+ok 15 - span changes retain the visible right edge when enough history exists
+  ---
+  duration_ms: 5.1337
+  ...
+# Subtest: prepending old history and appending new quotes preserve a historical date anchor
+ok 16 - prepending old history and appending new quotes preserve a historical date anchor
+  ---
+  duration_ms: 3.3969
+  ...
+# Subtest: a removed anchor clamps safely, and data inserted within a window keeps a fixed date visible
+ok 17 - a removed anchor clamps safely, and data inserted within a window keeps a fixed date visible
+  ---
+  duration_ms: 15.1983
+  ...
+# Subtest: keyboard selection crosses viewport boundaries and selects the correct global candle
+ok 18 - keyboard selection crosses viewport boundaries and selects the correct global candle
+  ---
+  duration_ms: 11.2456
+  ...
+# Subtest: empty and short histories have safe windows and disabled scrolling
+ok 19 - empty and short histories have safe windows and disabled scrolling
+  ---
+  duration_ms: 0.5269
+  ...
+# Subtest: native scrollbar coordinates map to global window positions without overflow
+ok 20 - native scrollbar coordinates map to global window positions without overflow
+  ---
+  duration_ms: 0.4
+  ...
+# Subtest: all six moving averages use complete warmup and source history outside the visible window
+ok 21 - all six moving averages use complete warmup and source history outside the visible window
+  ---
+  duration_ms: 7.0959
+  ...
+# Subtest: an unavailable candle high does not remove an otherwise valid close from the average
+ok 22 - an unavailable candle high does not remove an otherwise valid close from the average
+  ---
+  duration_ms: 1.4269
+  ...
+# Subtest: resize-generated scroll events are ignored until the scrollbar geometry is synchronized
+ok 23 - resize-generated scroll events are ignored until the scrollbar geometry is synchronized
+  ---
+  duration_ms: 2.727
+  ...
+# (node:37456) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: moving average uses complete windows and keeps missing values unavailable
+ok 24 - moving average uses complete windows and keeps missing values unavailable
+  ---
+  duration_ms: 2.5344
+  ...
+# Subtest: price change uses the source comparison reference, including ex-dividend sessions
+ok 25 - price change uses the source comparison reference, including ex-dividend sessions
+  ---
+  duration_ms: 20.9991
+  ...
+# Subtest: quote formatting preserves zero, missing values and odd-lot volume
+ok 26 - quote formatting preserves zero, missing values and odd-lot volume
+  ---
+  duration_ms: 0.7924
+  ...
+# Subtest: institutional and broker net lots retain signed selling, buying, zero and missing data
+ok 27 - institutional and broker net lots retain signed selling, buying, zero and missing data
+  ---
+  duration_ms: 0.5091
+  ...
+# Subtest: emerging quotes do not treat previous average as an opening price
+ok 28 - emerging quotes do not treat previous average as an opening price
+  ---
+  duration_ms: 0.6532
+  ...
+# Subtest: selection is tied to trading dates and survives a prepended history or corrected quote
+ok 29 - selection is tied to trading dates and survives a prepended history or corrected quote
+  ---
+  duration_ms: 0.3411
+  ...
+# Subtest: removed dates or shortened windows never resolve an invalid candle index
+ok 30 - removed dates or shortened windows never resolve an invalid candle index
+  ---
+  duration_ms: 0.2752
+  ...
+# Subtest: hit testing excludes axis gutters and bounds the last candle
+ok 31 - hit testing excludes axis gutters and bounds the last candle
+  ---
+  duration_ms: 0.2342
+  ...
+# Subtest: tooltip stays inside desktop and narrow canvases near all plot edges
+ok 32 - tooltip stays inside desktop and narrow canvases near all plot edges
+  ---
+  duration_ms: 0.7914
+  ...
+# Subtest: unusable candle prices are skipped without losing missing volume or change
+ok 33 - unusable candle prices are skipped without losing missing volume or change
+  ---
+  duration_ms: 0.6217
+  ...
+# (node:73512) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: group edits preserve all branches and stable identities
+ok 34 - group edits preserve all branches and stable identities
+  ---
+  duration_ms: 1.82
+  ...
+# Subtest: percentage summaries use display units without mutating canonical values
+ok 35 - percentage summaries use display units without mutating canonical values
+  ---
+  duration_ms: 0.7171
+  ...
+# Subtest: chip conditions preserve lots, percent, signs and numeric precision
+ok 36 - chip conditions preserve lots, percent, signs and numeric precision
+  ---
+  duration_ms: 20.0295
+  ...
+# Subtest: whole-lot fields retain precision selection and window evidence
+ok 37 - whole-lot fields retain precision selection and window evidence
+  ---
+  duration_ms: 0.8405
+  ...
+# (node:24756) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: all registered datasets and documented columns have Chinese definitions
+ok 38 - all registered datasets and documented columns have Chinese definitions
+  ---
+  duration_ms: 3.1915
+  ...
+# Subtest: institutional categories and amount/share units are dataset specific
+ok 39 - institutional categories and amount/share units are dataset specific
+  ---
+  duration_ms: 27.4228
+  ...
+# Subtest: financial original Chinese name wins, percentages and EPS keep actual units
+ok 40 - financial original Chinese name wins, percentages and EPS keep actual units
+  ---
+  duration_ms: 1.0376
+  ...
+# Subtest: identifiers, holding ranges and enum unknowns do not leak raw values
+ok 41 - identifiers, holding ranges and enum unknowns do not leak raw values
+  ---
+  duration_ms: 0.6682
+  ...
+# Subtest: public display removes deployment/provider terms without changing raw identifiers
+ok 42 - public display removes deployment/provider terms without changing raw identifiers
+  ---
+  duration_ms: 0.2803
+  ...
+# (node:36488) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: weekly history aligns every visible day, regardless of response order, and retains its date
+ok 43 - weekly history aligns every visible day, regardless of response order, and retains its date
+  ---
+  duration_ms: 14.9302
+  ...
+# Subtest: missing and stale weeks stay missing; single-week scope is explicit
+ok 44 - missing and stale weeks stay missing; single-week scope is explicit
+  ---
+  duration_ms: 0.2962
+  ...
+# Subtest: percent and weekly percentage-point units differ and evidence preserves dates
+ok 45 - percent and weekly percentage-point units differ and evidence preserves dates
+  ---
+  duration_ms: 8.4778
+  ...
+# Subtest: weekly changes use signed percentage points and normalize rounded negative zero
+ok 46 - weekly changes use signed percentage points and normalize rounded negative zero
+  ---
+  duration_ms: 0.3446
+  ...
+# Subtest: each series labels each weekly transition once, even when levels do not change
+ok 47 - each series labels each weekly transition once, even when levels do not change
+  ---
+  duration_ms: 1.8106
+  ...
+# Subtest: missing, stale and nonadjacent weekly data never gain a change label
+ok 48 - missing, stale and nonadjacent weekly data never gain a change label
+  ---
+  duration_ms: 0.4628
+  ...
+# Subtest: weekly source dates remain available to the tooltip after slicing the chart
+ok 49 - weekly source dates remain available to the tooltip after slicing the chart
+  ---
+  duration_ms: 0.5084
+  ...
+# Subtest: label layout prioritizes selection then latest, and stays nonoverlapping within small charts
+ok 50 - label layout prioritizes selection then latest, and stays nonoverlapping within small charts
+  ---
+  duration_ms: 1.83
+  ...
+# (node:37968) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: time-based selection survives period changes and respects half-open buckets
+ok 51 - time-based selection survives period changes and respects half-open buckets
+  ---
+  duration_ms: 2.2695
+  ...
+# Subtest: heatmap preserves neutral, missing, rise and fall; saturates only colour
+ok 52 - heatmap preserves neutral, missing, rise and fall; saturates only colour
+  ---
+  duration_ms: 1.0775
+  ...
+# Subtest: outages and session changes interrupt charts without invented OHLC
+ok 53 - outages and session changes interrupt charts without invented OHLC
+  ---
+  duration_ms: 0.3537
+  ...
+# Subtest: live day overlay never replaces official or historical data
+ok 54 - live day overlay never replaces official or historical data
+  ---
+  duration_ms: 0.3323
+  ...
+# Subtest: prior-day warmup does not become the current minute quote before new data arrives
+ok 55 - prior-day warmup does not become the current minute quote before new data arrives
+  ---
+  duration_ms: 0.2047
+  ...
+# (node:25720) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: retry timestamp is explicit Taipei time, including midnight and dates across UTC days
+ok 56 - retry timestamp is explicit Taipei time, including midnight and dates across UTC days
+  ---
+  duration_ms: 39.1703
+  ...
+# Subtest: countdown preserves positive partial seconds and stops at zero when eligible
+ok 57 - countdown preserves positive partial seconds and stops at zero when eligible
+  ---
+  duration_ms: 0.4067
+  ...
+# Subtest: server anchored countdown is independent of a wrongly set browser wall clock
+ok 58 - server anchored countdown is independent of a wrongly set browser wall clock
+  ---
+  duration_ms: 0.8661
+  ...
+# (node:48640) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: minute gaps keep their actual positions and reset indicators
+ok 59 - minute gaps keep their actual positions and reset indicators
+  ---
+  duration_ms: 3.9795
+  ...
+# Subtest: normal overnight boundaries are not filled with fake K bars
+ok 60 - normal overnight boundaries are not filled with fake K bars
+  ---
+  duration_ms: 0.3885
+  ...
+# Subtest: refresh anchors history while latest follows; single-bar selections survive
+ok 61 - refresh anchors history while latest follows; single-bar selections survive
+  ---
+  duration_ms: 1.1006
+  ...
+# Subtest: future volume means stay in contracts and never inherit a different contract
+ok 62 - future volume means stay in contracts and never inherit a different contract
+  ---
+  duration_ms: 3.775
+  ...
+# Subtest: period changes remap a fixed time or clear an unavailable selection
+ok 63 - period changes remap a fixed time or clear an unavailable selection
+  ---
+  duration_ms: 0.3271
+  ...
+# Subtest: indices use shares converted to lots, including daily fractions and genuine zero
+ok 64 - indices use shares converted to lots, including daily fractions and genuine zero
+  ---
+  duration_ms: 0.2648
+  ...
+# Subtest: gap placeholders never borrow index quantities from the following bar
+ok 65 - gap placeholders never borrow index quantities from the following bar
+  ---
+  duration_ms: 0.3328
+  ...
+# Subtest: index volume warmup is independent of price continuity and uses lots
+ok 66 - index volume warmup is independent of price continuity and uses lots
+  ---
+  duration_ms: 0.4895
+  ...
+# (node:4040) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: member navigation places My Tasks in research and hides management entries
+ok 67 - member navigation places My Tasks in research and hides management entries
+  ---
+  duration_ms: 1.0792
+  ...
+# Subtest: admin retains Data Center without member navigation mutating the shared catalog
+ok 68 - admin retains Data Center without member navigation mutating the shared catalog
+  ---
+  duration_ms: 1.3934
+  ...
+# (node:66540) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: live views require today exchange date, ignoring recently fetched previous trades
+ok 69 - live views require today exchange date, ignoring recently fetched previous trades
+  ---
+  duration_ms: 28.0619
+  ...
+# (node:48020) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: recovery state is independent from resumed live quotes
+ok 70 - recovery state is independent from resumed live quotes
+  ---
+  duration_ms: 0.8512
+  ...
+# (node:75752) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: chart and Go engine share the same fixed indicator series, warmup and gap restart
+ok 71 - chart and Go engine share the same fixed indicator series, warmup and gap restart
+  ---
+  duration_ms: 11.9273
+  ...
+# (node:69072) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: each existing dataset has exactly one section and each default belongs there
+ok 72 - each existing dataset has exactly one section and each default belongs there
+  ---
+  duration_ms: 2.1246
+  ...
+# Subtest: range and signed lot display preserve boundaries and zeros
+ok 73 - range and signed lot display preserve boundaries and zeros
+  ---
+  duration_ms: 22.5439
+  ...
+# Subtest: financial matrix keeps each period, origin, null and YTD independently
+ok 74 - financial matrix keeps each period, origin, null and YTD independently
+  ---
+  duration_ms: 3.2632
+  ...
+# Subtest: revenue growth uses matching months and does not sum duplicate revisions
+ok 75 - revenue growth uses matching months and does not sum duplicate revisions
+  ---
+  duration_ms: 0.739
+  ...
+# Subtest: holding levels and market indices do not share or sum incompatible series
+ok 76 - holding levels and market indices do not share or sum incompatible series
+  ---
+  duration_ms: 0.8401
+  ...
+# (node:54216) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bollinger uses population deviation and nearest-rank including current width
+ok 77 - Bollinger uses population deviation and nearest-rank including current width
+  ---
+  duration_ms: 4.4364
+  ...
+# Subtest: KD starts at 50, smooths recursively and handles flat ranges
+ok 78 - KD starts at 50, smooths recursively and handles flat ranges
+  ---
+  duration_ms: 0.4589
+  ...
+# Subtest: RSV uses configured inclusive window, endpoints, gaps and separate minute sessions
+ok 79 - RSV uses configured inclusive window, endpoints, gaps and separate minute sessions
+  ---
+  duration_ms: 0.45
+  ...
+# Subtest: MACD uses SMA seeds, EMA smoothing, and undoubled histogram
+ok 80 - MACD uses SMA seeds, EMA smoothing, and undoubled histogram
+  ---
+  duration_ms: 0.1595
+  ...
+# Subtest: gaps reset warmup; verified no trades skip without introducing a zero price
+ok 81 - gaps reset warmup; verified no trades skip without introducing a zero price
+  ---
+  duration_ms: 0.3067
+  ...
+# Subtest: minute overnight continuity, gaps and afterhours stay distinct
+ok 82 - minute overnight continuity, gaps and afterhours stay distinct
+  ---
+  duration_ms: 0.2451
+  ...
+# Subtest: invalid parameters and source correction cannot retain stale indicator output
+ok 83 - invalid parameters and source correction cannot retain stale indicator output
+  ---
+  duration_ms: 1.4763
+  ...
+# Subtest: minute MA warmup uses separate sessions and resets all six intervals after an unobserved day
+ok 84 - minute MA warmup uses separate sessions and resets all six intervals after an unobserved day
+  ---
+  duration_ms: 0.7149
+  ...
+# Subtest: official scheduled auction gap preserves indicator warmup when backend confirms continuity
+ok 85 - official scheduled auction gap preserves indicator warmup when backend confirms continuity
+  ---
+  duration_ms: 1.6155
+  ...
+# Subtest: chart volume uses five periods including current, distinct from research volume ratio
+ok 86 - chart volume uses five periods including current, distinct from research volume ratio
+  ---
+  duration_ms: 1.8446
+  ...
+# (node:30672) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: whole percentage labels round for display, preserve zero and ignore missing values
+ok 87 - whole percentage labels round for display, preserve zero and ignore missing values
+  ---
+  duration_ms: 1.193
+  ...
+# Subtest: dense labels retain the selected bar and stay inside day/minute plot boundaries
+ok 88 - dense labels retain the selected bar and stay inside day/minute plot boundaries
+  ---
+  duration_ms: 9.2424
+  ...
+# (node:35236) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Go research and chart share inclusive volume parity fixtures
+ok 89 - Go research and chart share inclusive volume parity fixtures
+  ---
+  duration_ms: 2.3275
+  ...
+# Subtest: inclusive 5/20 volume averages use all history; visible slicing cannot restart warmup
+ok 90 - inclusive 5/20 volume averages use all history; visible slicing cannot restart warmup
+  ---
+  duration_ms: 0.3878
+  ...
+# Subtest: volume colours compare only adjacent observations, including zero and invalid gaps
+ok 91 - volume colours compare only adjacent observations, including zero and invalid gaps
+  ---
+  duration_ms: 0.6133
+  ...
+# Subtest: 3324 volume decreases on Nov11 despite a rising price; raw precision retained
+ok 92 - 3324 volume decreases on Nov11 despite a rising price; raw precision retained
+  ---
+  duration_ms: 0.1687
+  ...
+# Subtest: overnight minute warmup survives; sessions and explicit gaps stay separate in all six intervals
+ok 93 - overnight minute warmup survives; sessions and explicit gaps stay separate in all six intervals
+  ---
+  duration_ms: 0.6497
+  ...
+# Subtest: sampled and unfinished bars are labelled; replacing official history rebuilds values
+ok 94 - sampled and unfinished bars are labelled; replacing official history rebuilds values
+  ---
+  duration_ms: 0.2045
+  ...
+# Subtest: percentage bounds are shared by main/volume grids; hiding volume leaves no orphan plot
+ok 95 - percentage bounds are shared by main/volume grids; hiding volume leaves no orphan plot
+  ---
+  duration_ms: 0.2112
+  ...
+1..95
+# tests 95
+# suites 0
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1754.0645

@@ -1,0 +1,3513 @@
+{
+  "data": [
+    {
+      "code": "mainboard",
+      "title": "上櫃",
+      "menu": [
+        {
+          "title": "交易資訊",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mis.twse.com.tw/stock/index?lang=zhHant",
+              "title": "上櫃股票市況報導"
+            },
+            {
+              "title": "盤中指數及熱門資料",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.twse.com.tw/stock/index?lang=zhHant",
+                  "title": "盤中指數資料"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/broker-vol.html",
+                  "title": "熱門股證券商進出排行(依成交量)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/broker-amt.html",
+                  "title": "熱門股證券商進出排行(依成交金額)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/amount.html",
+                  "title": "個股成交金額排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/advance.html",
+                  "title": "個股漲幅排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/decline.html",
+                  "title": "個股跌幅排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/delayed-open.html",
+                  "title": "暫緩開盤個股資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/realtime/delayed-close.html",
+                  "title": "暫緩收盤個股資訊"
+                }
+              ]
+            },
+            {
+              "title": "盤後資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/info/pricing.html",
+                  "title": "上櫃股票行情"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/indices-pricing.html",
+                  "title": "上櫃股價指數收盤行情"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/highlight.html",
+                  "title": "上櫃股票市場現況"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/statistics/day.html",
+                  "title": "上櫃證券成交統計"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/mi-pricing.html",
+                  "title": "每日收盤行情(不含定價)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/daily-indices.html",
+                  "title": "日成交量值指數"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/stock-pricing.html",
+                  "title": "個股日成交資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/stock-month.html",
+                  "title": "個股月成交資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/stock-year.html",
+                  "title": "個股年成交資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/short.html",
+                  "title": "當日融券賣出與借券賣出成交量值"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/post.html",
+                  "title": "盤後定價行情"
+                },
+                {
+                  "title": "零股交易資訊",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/trading/info/odd-lot/pricing.html",
+                      "title": "盤中零股每日收盤行情"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/info/odd-lot/post-pricing/day.html",
+                      "title": "盤後零股每日收盤行情"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/info/odd-lot/statistics/day.html",
+                      "title": "零股交易成交統計"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/daily-pe.html",
+                  "title": "個股本益比、殖利率及股價淨值比(依日期查詢)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/stock-pe.html",
+                  "title": "個股本益比、殖利率及股價淨值比(依代碼查詢)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/no-limit.html",
+                  "title": "首五日無漲跌幅資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/altered.html",
+                  "title": "變更交易、分盤交易、管理股票與停止交易資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/sec-trading.html",
+                  "title": "各券商當日營業金額統計表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/sec-summary.html",
+                  "title": "各券商總公司當日營業金額統計表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/info/volume-profile.html",
+                  "title": "等價系統成交分價表"
+                }
+              ]
+            },
+            {
+              "title": "歷史熱門資料",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/market-value.html",
+                  "title": "個股市值排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/turnover-ratio/day.html",
+                  "title": "個股週轉率排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/rank-volume/day.html",
+                  "title": "個股成交量排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/rank-amount/day.html",
+                  "title": "個股成交值排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/avg-volume/day.html",
+                  "title": "個股日均量排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/avg-amount/day.html",
+                  "title": "個股日均值排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/broker-vol.html",
+                  "title": "熱門股證券商進出排行 (依成交量)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/broker-amt.html",
+                  "title": "熱門股證券商進出排行(依成交金額)"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/advance/day.html",
+                  "title": "個股漲幅排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/decline/day.html",
+                  "title": "個股跌幅排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/weights.html",
+                  "title": "類股成交價量比重"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/pe.html",
+                  "title": "個股本益比排行"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/historical/weekly.html",
+                  "title": "證券行情週報表"
+                }
+              ]
+            },
+            {
+              "title": "現股當日沖銷交易",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/rules.html",
+                  "title": "制度介紹"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/securities.html",
+                  "title": "現股當沖交易標的"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/statistics/day.html",
+                  "title": "現股當沖交易統計資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/fee.html",
+                  "title": "應付現股當日沖銷券差借券費率"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/suspended-annouce.html",
+                  "title": "暫停先賣後買當日沖銷交易標的預告表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/day-trading/suspended-historical.html",
+                  "title": "暫停先賣後買當日沖銷交易歷史查詢"
+                }
+              ]
+            },
+            {
+              "title": "融資融券",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/suspension.html",
+                  "title": "暫停融券賣出預告表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/adjusting.html",
+                  "title": "調整成數"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/borrowing.html",
+                  "title": "標借"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/sbl.html",
+                  "title": "融券借券賣出餘額"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/highlight.html",
+                  "title": "信用交易餘額概況表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/exempted.html",
+                  "title": "平盤下得融(借)券賣出之證券名單"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/announce.html",
+                  "title": "信用交易公告"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/transactions.html",
+                  "title": "融資融券餘額表"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.twse.com.tw/zh/trading/margin/twta1u.html",
+                  "title": "借貸款項與不限用途款項借貸擔保品餘額表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/usage/day.html",
+                  "title": "融資融券使用率報表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/margin-trading/rank/day.html",
+                  "title": "融資融券增減排行表"
+                }
+              ]
+            },
+            {
+              "title": "借券交易",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/exchange/TWT60U.html",
+                  "title": "標的證券"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/exchange/TWT59U.html",
+                  "title": "可擔保證券"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.twse.com.tw/stock/detail-sblInquiry?lang=zhHant",
+                  "title": "當日借券資訊揭示"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/exchange/TWT72U.html",
+                  "title": "借券餘額表"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/SBL/TWT96U.html",
+                  "title": "當日可借券賣出股數"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/SBL/t13sa870.html",
+                  "title": "歷史還券明細查詢"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "http://www.twse.com.tw/zh/page/trading/SBL/t13sa710.html",
+                  "title": "歷史借券成交明細查詢"
+                }
+              ]
+            },
+            {
+              "title": "三大法人",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/summary/day.html",
+                  "title": "三大法人買賣金額彙總表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/detail/day.html",
+                  "title": "三大法人買賣明細資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/dealer/day.html",
+                  "title": "自營商買賣超彙總表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/domestic-inst/day.html",
+                  "title": "投信買賣超彙總表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/foreign/day.html",
+                  "title": "外資及陸資買賣超彙總表"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mopsov.twse.com.tw/server-java/t13sa150_otc?step=0",
+                  "title": "外資及陸資投資持股統計"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/stock-ocfi.html",
+                  "title": "僑外資及陸資持股比例排行表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/major-institutional/sector-ocfi.html",
+                  "title": "各類股僑外資及陸資持股比例表"
+                }
+              ]
+            },
+            {
+              "title": "鉅額交易",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/block-trading/pricing.html",
+                  "title": "鉅額交易日成交資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/block-trading/stock-pricing.html",
+                  "title": "個股單一證券鉅額交易日成交資訊"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/block-trading/day.html",
+                  "title": "鉅額交易日成交量值統計"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/block-trading/month.html",
+                  "title": "鉅額交易月成交量值統計"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/block-trading/year.html",
+                  "title": "鉅額交易年成交量值統計"
+                }
+              ]
+            },
+            {
+              "title": "上櫃統計報表",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/statistics/highlight.html",
+                  "title": "櫃買市場重要指標"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/statistics/month.html",
+                  "title": "市場交易日報"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/statistics/month/market.html",
+                  "title": "市場交易月報"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/statistics/year.html",
+                  "title": "市場交易年報"
+                },
+                {
+                  "title": "股價指數月報",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/indices/summary.html",
+                      "title": "股價指數概要"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/indices/daily-major.html",
+                      "title": "股價指數及指數平均數一覽表"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/indices/daily-sector.html",
+                      "title": "產業分類股價指數一覽表"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/indices/constituents.html",
+                      "title": "股價指數採樣股票一覽表"
+                    }
+                  ]
+                },
+                {
+                  "title": "證券商月報",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/securities-firms/summary.html",
+                      "title": "櫃檯買賣股票營業彙總表"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/securities-firms/trading-amount.html",
+                      "title": "證券商成交金額"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/securities-firms/trading-status.html",
+                      "title": "證券商成交金額彙計表"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/trading/statistics/securities-firms/trading-area.html",
+                      "title": "證券商成交金額統計表-地區別"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "交易制度專區",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/system.html",
+                  "title": "上櫃有價證券交易系統簡介"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/maker.html",
+                  "title": "股票造市者制度專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/continuous.html",
+                  "title": "盤中全面逐筆交易專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/odd-lot.html",
+                  "title": "盤中零股交易專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/fluctuation-limit.html",
+                  "title": "放寬漲跌幅度專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/opening-closing.html",
+                  "title": "開收盤前資訊揭露配套措施專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/fixed-term.html",
+                  "title": "定期定額投資股票及ETF專區"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/res-fund.html",
+                  "title": "共同責任制給付結算基金簡介"
+                },
+                {
+                  "link": "/zh-tw/mainboard/trading/rules/ccp.html",
+                  "title": "櫃買中心金融市場基本架構原則資訊揭露報告（CCP&SSS）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "上櫃公司資訊",
+          "menu": [
+            {
+              "link": "/zh-tw/mainboard/listed/company.html",
+              "title": "上櫃公司查詢"
+            },
+            {
+              "link": "/zh-tw/mainboard/listed/latest.html",
+              "title": "近期上櫃公司"
+            },
+            {
+              "link": "/zh-tw/mainboard/listed/delisted.html",
+              "title": "終止上櫃公司"
+            },
+            {
+              "link": "/zh-tw/mainboard/listed/flexible-face-value.html",
+              "title": "採彈性面額之上(興)櫃公司資訊"
+            },
+            {
+              "link": "/zh-tw/mainboard/applying/status/listed-tdr.html",
+              "title": "近期發行台灣存託憑證公司"
+            },
+            {
+              "title": "相關資源",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mopsov.twse.com.tw/mops/web/t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=otc&year=114&month=02&co_id=",
+                  "title": "法說會資訊"
+                },
+                {
+                  "link": "/zh-tw/about/company/media/investor-conference.html",
+                  "title": "櫃買影音"
+                }
+              ]
+            },
+            {
+              "title": "上櫃財務統計報表",
+              "menu": [
+                {
+                  "title": "上櫃公司月報",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/listed/month/fundamentals.html",
+                      "title": "獲利及股利分派情形"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/listed/month/funding.html",
+                      "title": "櫃買市場募集資金相關資訊"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/listed/month/revenue.html",
+                      "title": "營業額及背書保證金額彙總表"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/mainboard/listed/financial/summary.html",
+                  "title": "上櫃公司季報"
+                },
+                {
+                  "title": "上櫃公司財務排名",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/listed/financial/rank-revenue.html",
+                      "title": "上櫃營收額排名"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/listed/financial/rank-capital.html",
+                      "title": "上櫃資本額排名"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/listed/financial/rank-pe.html",
+                      "title": "上櫃EPS排名"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "公發及募資",
+              "menu": [
+                {
+                  "title": "公告資訊",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/service/pi/announce/effective/company.html",
+                      "title": "當日生效案件"
+                    },
+                    {
+                      "link": "/zh-tw/service/pi/announce/market/company.html",
+                      "title": "市場公告訊息"
+                    }
+                  ]
+                },
+                {
+                  "title": "申報案件",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/service/pi/statement/apply/company.html",
+                      "title": "減資、私募補辦公發及合併、受讓、收購或分割"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/service/pi.html",
+                  "title": "行政委託說明"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://ic.tpex.org.tw/",
+              "title": "產業價值鏈資訊平台",
+              "content": "瞭解產業資訊、連結國內外企業、發掘價值開拓商機",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b7f99cd0001.jpg"
+            }
+          ]
+        },
+        {
+          "title": "申請上櫃",
+          "menu": [
+            {
+              "title": "上櫃申請標準及流程",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/ipo/ways-to-list/domestic.html",
+                  "title": "本國企業上櫃"
+                },
+                {
+                  "link": "/zh-tw/mainboard/ipo/ways-to-list/tech.html",
+                  "title": "科技事業及文創事業上櫃"
+                },
+                {
+                  "link": "/zh-tw/mainboard/ipo/ways-to-list/foreign.html",
+                  "title": "外國企業來臺上(興)櫃專區"
+                }
+              ]
+            },
+            {
+              "title": "掛牌進度",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/applying/status/company.html",
+                  "title": "申請上櫃公司"
+                },
+                {
+                  "link": "/zh-tw/mainboard/applying/status/listed-tdr.html",
+                  "title": "最近發行臺灣存託憑證公司"
+                },
+                {
+                  "link": "/zh-tw/mainboard/applying/status/new-listed.html",
+                  "title": "新上櫃(申請)公司一覽表"
+                },
+                {
+                  "link": "/zh-tw/mainboard/applying/status/latest-tdr.html",
+                  "title": "申請發行臺灣存託憑證公司"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://dsp.tpex.org.tw/web/listing/briefing_session.php",
+              "title": "申請上(興)櫃之宣導說明會",
+              "content": "內容包含申請上興櫃注意事項、本國補辦公開發行注意事項、依法舉辦勞資會議應注意事項、新藥或醫材開發公司申請上櫃之公開說明書揭露重點參考等",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b81a5450003.jpg"
+            }
+          ]
+        },
+        {
+          "title": "上櫃發行人服務",
+          "menu": [
+            {
+              "title": "上櫃公司入口網",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/highlight/info?lang=zh-TW",
+                  "title": "企業永續發展亮點"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/esg/individual?lang=zh-TW",
+                  "title": "ESG數位平台"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/greenhouse/path/code01?lang=zh-TW",
+                  "title": "溫室氣體盤查"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/disclosure/standard/code01?lang=zh-TW",
+                  "title": "永續資訊揭露"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/governace/evaluation/code01?lang=zh-TW",
+                  "title": "公司治理文化"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://portal.tpex.org.tw/inquiry/listedBus/todo/code01?lang=zh-TW",
+                  "title": "上櫃公司業務資訊"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://isds.tpex.org.tw/",
+              "title": "接軌IFRS永續揭露準則專區"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://eco-fin.tpex.org.tw/",
+              "title": "綠色證券資訊平台"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://ic.tpex.org.tw/",
+              "title": "產業價值鏈資訊平台"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://portal.tpex.org.tw/inquiry/listedBus/xbrl/code01?lang=zh-TW",
+              "title": "國際財務報導準則 IFRSs"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://portal.tpex.org.tw/inquiry/listedBus/xbrl/code01?lang=zh-TW",
+              "title": "財務報告語言 XBRL"
+            },
+            {
+              "link": "/zh-tw/mainboard/ipo/ways-to-list/AIC.html",
+              "title": "亞洲創新籌資平台"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://eco-fin.tpex.org.tw/",
+              "title": "綠色證券資訊平台",
+              "content": "提供綠色相關資訊，為綠色投資融資提供一站式服務平台",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b8591bf0005.jpg"
+            },
+            {
+              "link": "https://isds.tpex.org.tw/IFRS/front/#/main/home",
+              "title": "接軌IFRS永續揭露準則專區",
+              "content": "提供企業永續資訊一站式服務",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b8772160007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "esb",
+      "title": "興櫃",
+      "menu": [
+        {
+          "title": "交易資訊",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mis.tpex.org.tw/",
+              "title": "興櫃股票市況報導"
+            },
+            {
+              "link": "/zh-tw/esb/trading/statistics/day.html",
+              "title": "興櫃股票成交統計"
+            },
+            {
+              "link": "/zh-tw/esb/trading/highlight.html",
+              "title": "興櫃股票市場現況"
+            },
+            {
+              "title": "行情資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/esb/trading/info/pricing.html",
+                  "title": "當日行情表"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.tpex.org.tw/ib140srt2.aspx?RankingType=6",
+                  "title": "成交金額排行"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.tpex.org.tw/ib140srt2.aspx?RankingType=3",
+                  "title": "成交量排行"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/info/historical/day.html",
+                  "title": "歷史行情(日統計)"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/info/historical/week.html",
+                  "title": "歷史行情(週統計)"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/info/historical/month.html",
+                  "title": "歷史行情(月統計)"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/info/historical/year.html",
+                  "title": "歷史行情(年統計)"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/info/stock-pricing.html",
+                  "title": "個股歷史行情"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mis.tpex.org.tw/IB150News.aspx",
+              "title": "興櫃股票即時公告"
+            },
+            {
+              "link": "/zh-tw/esb/trading/halt/today.html",
+              "title": "興櫃交易時間內股價異常波動達暫停交易標準之興櫃股票查詢"
+            },
+            {
+              "link": "/zh-tw/esb/trading/ex/ex-dividend.html",
+              "title": "除權除息"
+            },
+            {
+              "title": "興櫃股票交易制度",
+              "menu": [
+                {
+                  "link": "/zh-tw/esb/trading/rules/overview.html",
+                  "title": "制度說明"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/rules/qa.html",
+                  "title": "問與答"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/rules/regulations.html",
+                  "title": "規章公告"
+                },
+                {
+                  "link": "/zh-tw/esb/trading/rules/education.html",
+                  "title": "相關文件下載"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "興櫃公司資訊",
+          "menu": [
+            {
+              "link": "/zh-tw/esb/listed/company.html",
+              "title": "興櫃公司資訊查詢"
+            },
+            {
+              "link": "/zh-tw/esb/listed/ipo.html",
+              "title": "最近登錄興櫃公司"
+            },
+            {
+              "link": "/zh-tw/mainboard/listed/flexible-face-value.html",
+              "title": "採彈性面額之上(興)櫃公司資訊"
+            },
+            {
+              "title": "統計報表",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/trading/statistics/highlight.html",
+                  "title": "市場重要指標"
+                },
+                {
+                  "title": "興櫃公司月報",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/mainboard/listed/month/funding.html",
+                      "title": "櫃買市場募集資金相關資訊"
+                    },
+                    {
+                      "link": "/zh-tw/mainboard/listed/month/revenue.html",
+                      "title": "營業額及背書保證金額彙總表"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/mainboard/listed/financial/summary.html",
+                  "title": "興櫃公司季報"
+                },
+                {
+                  "title": "上櫃/興櫃公司財務排名",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/esb/listed/statistics/financial/capital.html",
+                      "title": "興櫃資本額排名"
+                    },
+                    {
+                      "link": "/zh-tw/esb/listed/statistics/financial/eps.html",
+                      "title": "興櫃EPS排名"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "相關資源",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mopsov.twse.com.tw/mops/web/t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=rotc&year=114&month=02&co_id=",
+                  "title": "法說會資訊"
+                },
+                {
+                  "link": "/zh-tw/about/company/media/investor-conference.html",
+                  "title": "櫃買影音檔案"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://www.tpex.org.tw/zh-tw/market-listing.html",
+              "title": "最近上興櫃公司",
+              "content": "最近上興櫃公司之公司代號、名稱、掛牌(登錄)日期與交易資訊",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b8b5dc30009.jpg"
+            }
+          ]
+        },
+        {
+          "title": "申請興櫃",
+          "menu": [
+            {
+              "link": "/zh-tw/esb/ipo/information.html",
+              "title": "興櫃市場簡介"
+            },
+            {
+              "title": "申請興櫃條件及流程",
+              "menu": [
+                {
+                  "link": "/zh-tw/mainboard/ipo/ways-to-list/domestic.html",
+                  "title": "本國企業興櫃"
+                },
+                {
+                  "link": "/zh-tw/mainboard/ipo/ways-to-list/foreign.html",
+                  "title": "外國企業來台興櫃"
+                }
+              ]
+            },
+            {
+              "title": "推薦券商資料",
+              "menu": [
+                {
+                  "link": "/zh-tw/esb/ipo/recommended-dealers/assistance.html",
+                  "title": "主辦輔導推薦證券商參考名單"
+                },
+                {
+                  "link": "/zh-tw/esb/ipo/recommended-dealers/list.html",
+                  "title": "興櫃股票推薦證券商名單"
+                },
+                {
+                  "link": "/zh-tw/esb/ipo/recommended-dealers/search/stock.html",
+                  "title": "推薦證券商與推薦之股票查詢"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "興櫃發行人服務",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw",
+              "title": "櫃買市場業務宣導網站"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://ic.tpex.org.tw",
+              "title": "產業價值鏈"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://dsp.tpex.org.tw/web/listing/briefing_session.php",
+              "title": "興櫃公司資訊申報講習",
+              "content": "協助興櫃公司快速了解資訊申報、重大訊息、內部人等相關規定",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b8dfd7d000b.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "gisa",
+      "title": "創櫃",
+      "menu": [
+        {
+          "title": "創櫃板Plus",
+          "menu": [
+            {
+              "blank": true,
+              "link": "/storage/about_event/gisaplus/index.htm",
+              "title": "創櫃板Plus簡介",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/index.htm#sc01",
+                  "title": "櫃買中心多層次市場介紹"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/index.htm#sc02",
+                  "title": "企業登錄創櫃板的好處"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/index.htm#sc03",
+                  "title": "創櫃板輔導資源"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/index.htm#sc04",
+                  "title": "創櫃板Plus 平台大聯盟"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/index.htm#promote",
+                  "title": "創櫃板Plus 宣導資料"
+                }
+              ]
+            },
+            {
+              "title": "申請及登錄流程",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/process.htm#sc05",
+                  "title": "登錄創櫃板之程序"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/process.htm#sc06",
+                  "title": "創櫃板公司應揭露資訊"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/process.htm#sc07",
+                  "title": "聯合輔導機構"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/analytics.htm",
+              "title": "創櫃板重要數據"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/saleinfo.htm",
+              "title": "認購規則"
+            },
+            {
+              "link": "/zh-tw/gisa/aplply/regulation.html",
+              "title": "創櫃板管理辦法"
+            },
+            {
+              "link": "/zh-tw/gisa/aplply/contact.html",
+              "title": "推薦單位聯絡窗口"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/gisa/faq.php",
+              "title": "創櫃板常見問題及說明彙總"
+            },
+            {
+              "title": "資源連結",
+              "menu": [
+                {
+                  "link": "/zh-tw/gisa/aplply/info.html",
+                  "title": "綜合輔導資源"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.sme.gov.tw/article-tw-2898-13879",
+                  "title": "運用國發基金投資中小企業"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.sbir.org.tw/",
+                  "title": "SBIR(經濟部小型企業創新研發計畫)"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://gcis.nat.gov.tw/neo-s/Web/Index.aspx",
+                  "title": "SIIR(經濟部服務業創新研發計畫)"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.smelearning.org.tw/",
+                  "title": "中小企業網路大學校"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://0800280280.sme.gov.tw/",
+                  "title": "中企署馬上辦服務平台"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.sme.gov.tw/drsme/drsme/",
+                  "title": "中小微企業多元振興發展計畫平台"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://0800280280.sme.gov.tw/cloud_accounting/p3_detail.html",
+                  "title": "企業虛擬財務長相關服務"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.sme.gov.tw/caas/masterpage-caas",
+                  "title": "中小企業減碳服務站"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://0800280280.sme.gov.tw/0800/plus_ai/index.php",
+                  "title": "中小微企業多元發展貸款"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "blank": true,
+              "link": "/storage/gisa/創櫃板活動行事曆.pdf?t=20260516",
+              "title": "創櫃板2026年度活動行事曆",
+              "content": "",
+              "image": "/storage/advertisement/2026/2c92e0fb9b5d9bb1019b6e913a3c0000.png"
+            },
+            {
+              "link": "https://vimeopro.com/tpex/gisaplus",
+              "title": "歡迎收看相關影音",
+              "content": "",
+              "image": "/storage/advertisement/2026/402850839a5ddcc1019a6b906a8c000d.png"
+            }
+          ]
+        },
+        {
+          "title": "創櫃板最新資訊",
+          "menu": [
+            {
+              "title": "重要消息",
+              "menu": [
+                {
+                  "link": "/zh-tw/gisa/announce/news/press.html",
+                  "title": "創櫃板新聞稿"
+                },
+                {
+                  "link": "/zh-tw/gisa/announce/announce/announce.html",
+                  "title": "創櫃板近期公告"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/gisa/info/listed.html",
+              "title": "創櫃公司列表"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://gisaplus.tpex.org.tw/zh-tw",
+              "title": "創櫃公司資訊網"
+            },
+            {
+              "link": "/zh-tw/gisa/info/risk.html",
+              "title": "高風險新創事業"
+            },
+            {
+              "title": "統計資料",
+              "menu": [
+                {
+                  "link": "/zh-tw/gisa/info/market/highlight.html",
+                  "title": "創櫃板基本市況"
+                },
+                {
+                  "link": "/zh-tw/gisa/info/statistics/listed.html",
+                  "title": "累計登錄創櫃板公司統計資料"
+                },
+                {
+                  "link": "/zh-tw/gisa/info/statistics/applied.html",
+                  "title": "累計申請公司統計資料"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/event.htm",
+              "title": "創櫃板各項活動"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.tpex.org.tw/storage/about_event/gisaplus/courses.htm",
+              "title": "創櫃板輔導課程"
+            },
+            {
+              "title": "籌資資訊",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://dsp.tpex.org.tw/web/gisa/fundraising_in_process.php",
+                  "title": "辦理中籌資資訊"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://gisa.tpex.org.tw/financing_s.htm",
+                  "title": "投資人認購申請及認購資訊查詢"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://dsp.tpex.org.tw/web/gisa/fundraising_before_gisa.php",
+                  "title": "於登錄創櫃板前辦理籌資資訊查詢"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://dsp.tpex.org.tw/web/gisa/fundraising_on_gisa.php",
+                  "title": "創櫃板公司透過籌資系統辦理籌資資訊查詢"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://gisaplus.tpex.org.tw/zh-tw",
+              "title": "New! 創櫃公司資訊網 GISA InfoHub",
+              "content": " 全新功能一鍵查找，快速呈現完整訊息",
+              "image": "/storage/advertisement/2026/2c92e0fb9e8c6931019e9167bb5c0000.png"
+            },
+            {
+              "external": true,
+              "link": "https://gisa-elite-award.careernet.org.tw/",
+              "title": "2026創櫃菁英決選優勝名單出爐",
+              "content": "透過公開選拔機制發掘優質新創！",
+              "image": "/storage/advertisement/2026/402850839a5ddcc1019a6b944ab90010.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "bond",
+      "title": "債券",
+      "menu": [
+        {
+          "title": "市況與統計",
+          "menu": [
+            {
+              "title": "債券市況",
+              "menu": [
+                {
+                  "title": "公債等殖買賣斷即時行情",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-ops/quote.html",
+                      "title": "盤中報價行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-ops/trade.html",
+                      "title": "盤中成交行情表"
+                    }
+                  ]
+                },
+                {
+                  "title": "公債等殖附條件即時行情",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-rps/quote.html",
+                      "title": "盤中報價行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-rps/trade.html",
+                      "title": "盤中成交行情表"
+                    }
+                  ]
+                },
+                {
+                  "title": "公司債及金融債即時行情",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-cb/quote.html",
+                      "title": "等殖買賣斷盤中報價行情"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/ebts-cb/trade.html",
+                      "title": "等殖買賣斷盤中成交行情"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-cb/quote.html",
+                      "title": "處所議價盤中報價行情"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-cb/trade.html",
+                      "title": "處所議價盤中成交行情"
+                    }
+                  ]
+                },
+                {
+                  "title": "國際債券當日盤中資訊(含寶島債)",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/market/ibts/quote.html",
+                      "title": "盤中報價行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/ibts/trade.html",
+                      "title": "盤中成交行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-ib/quote.html",
+                      "title": "處所盤中報價行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-ib/trade-gen.html",
+                      "title": "處所盤中成交行情表(一般投資人)"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-ib/trade-pro.html",
+                      "title": "處所盤中成交行情表(僅售予專業投資人者)"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/otc-ib/trade-str.html",
+                      "title": "處所盤中成交行情表(結構型國際債券)"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/offshore/trade.html",
+                      "title": "境外成交行情表(外國發行人於OBU或OSU發行者)"
+                    }
+                  ]
+                },
+                {
+                  "title": "借券中心即時行情",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/market/lending/real-time.html",
+                      "title": "借券即時行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/market/lending/after-hour.html",
+                      "title": "借券盤後行情表"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "公債、公司債與金融債統計",
+              "menu": [
+                {
+                  "title": "日統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/day/ebts.html",
+                      "title": "等殖成交系統行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/day/otc.html",
+                      "title": "營業處所行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/day/yield.html",
+                      "title": "殖利率曲線"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/day/fair.html",
+                      "title": "公平價格"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/day/position.html",
+                      "title": "指標公債持券狀況"
+                    }
+                  ]
+                },
+                {
+                  "title": "月統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/month/price.html",
+                      "title": "成交行情表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-gb/month/statistics.html",
+                      "title": "成交統計表"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-gb/year.html",
+                  "title": "年統計"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-gb/issue.html",
+                  "title": "公債發行前交易統計表"
+                }
+              ]
+            },
+            {
+              "title": "國際債券統計",
+              "menu": [
+                {
+                  "title": "日統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/ibts.html",
+                      "title": "系統收盤行情"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/otc.html",
+                      "title": "處所收盤行情"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/yield.html",
+                      "title": "寶島債券殖利率曲線"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/curve.html",
+                      "title": "美元國際債券殖利率曲線"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/theo.html",
+                      "title": "理論價格"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-ib/day/liquid.html",
+                      "title": "國際債券流動量提供者資訊"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-ib/month.html",
+                  "title": "月統計"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-ib/year.html",
+                  "title": "年統計"
+                }
+              ]
+            },
+            {
+              "title": "轉(交)換債統計",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/day.html",
+                  "title": "日統計"
+                },
+                {
+                  "title": "月統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/bond/info/statistics-cb/month/overview.html",
+                      "title": "轉(交)換債轉換暨累計彙總表"
+                    },
+                    {
+                      "link": "/zh-tw/bond/info/statistics-cb/month/statistics.html",
+                      "title": "轉(交)換債月交易彙總表"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/year.html",
+                  "title": "年統計"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/inst-summary/day.html",
+                  "title": "三大法人買賣轉(交)換債買賣金額彙總表"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/inst-trading/day.html",
+                  "title": "三大法人買賣轉(交)換債明細資訊"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/day-quotes.html",
+                  "title": "個別債券日資訊查詢"
+                },
+                {
+                  "link": "/zh-tw/bond/info/statistics-cb/year-quotes.html",
+                  "title": "個別債券年度資訊查詢"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/bond/info/chart.html",
+              "title": "殖利率曲線圖"
+            }
+          ]
+        },
+        {
+          "title": "發行資訊",
+          "menu": [
+            {
+              "title": "公司債/金融債",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/issue/cobond/gen.html",
+                  "title": "公司債及金融債券(一般投資人)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/cobond/pro.html",
+                  "title": "公司債及金融債券(僅售予專業投資人)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/cobond/res.html",
+                  "title": "金融債券(限制交易對象)"
+                }
+              ]
+            },
+            {
+              "title": "國際債券(含寶島債)",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/issue/ibond/gen.html",
+                  "title": "國際債券(一般投資人)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/ibond/pro.html",
+                  "title": "國際債券(僅售予專業投資人者)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/ibond/for.html",
+                  "title": "國際債券(外國發行人於OBU或OSU發行者)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/ibond/str.html",
+                  "title": "結構型國際債券(僅售予高資產客戶者)"
+                }
+              ]
+            },
+            {
+              "title": "新台幣計價外國債券",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/issue/fbond/gen.html",
+                  "title": "新台幣計價外國債券(一般投資人)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/fbond/pro.html",
+                  "title": "新台幣計價外國債券(僅售予專業投資人者)"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/fbond/for.html",
+                  "title": "新台幣計價外國債券(轉換公司債)"
+                }
+              ]
+            },
+            {
+              "title": "轉(交)換公司債",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/issue/cbond/listed.html",
+                  "title": "最近上櫃轉(交)換公司債"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/cbond/delisted.html",
+                  "title": "最近下櫃轉(交)換公司債"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/cbond/rate.html",
+                  "title": "債息資料"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/cbond/option.html",
+                  "title": "賣回權資料"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/bond/issue/latest.html",
+              "title": "最近上櫃債券"
+            },
+            {
+              "link": "/zh-tw/bond/issue/statistics/overview.html",
+              "title": "債券統計資料"
+            },
+            {
+              "link": "/zh-tw/bond/issue/sustainability/publish.html",
+              "title": "永續發展債券發行資料"
+            },
+            {
+              "link": "/zh-tw/bond/issue/foreign.html",
+              "title": "經登錄外國債券專區"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://www.tpex.org.tw/web/bond/sustainability/news2.php?l=zh-tw",
+              "title": "永續發展債券費用補貼辦法",
+              "content": "鼓勵發行人發行永續發展債券，提升發行人參與發行永續發展債券之意願",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b99b19f0012.jpg"
+            }
+          ]
+        },
+        {
+          "title": "業務服務",
+          "menu": [
+            {
+              "title": "公發及募資",
+              "menu": [
+                {
+                  "title": "公告資訊",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/service/pi/announce/effective/bond.html",
+                      "title": "當日生效案件"
+                    },
+                    {
+                      "link": "/zh-tw/service/pi/announce/market/bond.html",
+                      "title": "市場公告訊息"
+                    }
+                  ]
+                },
+                {
+                  "title": "申報案件",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/service/pi/statement/apply/bond.html",
+                      "title": "受理申報案件情形"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/bond/service/application.html",
+              "title": "債券發行文件"
+            },
+            {
+              "link": "/zh-tw/bond/service/document.html",
+              "title": "其他相關文件"
+            },
+            {
+              "link": "/zh-tw/bond/service/law.html",
+              "title": "債券相關法規"
+            },
+            {
+              "link": "/zh-tw/bond/service/conversion.html",
+              "title": "殖利率/百元價格換算"
+            },
+            {
+              "link": "/zh-tw/bond/service/rp.html",
+              "title": "附條件交易金額/配券試算"
+            },
+            {
+              "title": "制度簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/bond/service/introduction/tpex-bond.html",
+                  "title": "櫃檯買賣市場債券制度"
+                },
+                {
+                  "link": "/zh-tw/bond/service/introduction/gov-bond.html",
+                  "title": "公債"
+                },
+                {
+                  "link": "/zh-tw/bond/service/introduction/co-bond.html",
+                  "title": "公司債暨金融債券"
+                },
+                {
+                  "link": "/zh-tw/bond/service/introduction/int-bond.html",
+                  "title": "國際債券"
+                },
+                {
+                  "link": "/zh-tw/bond/issue/sustainability/institution.html",
+                  "title": "永續發展債券"
+                },
+                {
+                  "link": "/zh-tw/bond/service/introduction/bs-abs.html",
+                  "title": "受益證券及資產基礎證券"
+                },
+                {
+                  "link": "/zh-tw/service/investor/info/faq.html#part5",
+                  "title": "外資投資債市常見問題"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "重要消息",
+          "menu": [
+            {
+              "link": "/zh-tw/bond/announce/market.html",
+              "title": "市場公告"
+            },
+            {
+              "link": "/zh-tw/bond/announce/early-redemption.html",
+              "title": "轉換公司債行使贖回權公告"
+            },
+            {
+              "link": "/zh-tw/bond/announce/suspend.html",
+              "title": "轉(交)換債變更交易、分盤交易與停止交易資訊"
+            },
+            {
+              "link": "/zh-tw/bond/announce/close.html",
+              "title": "轉(交)換公司債停止轉(交)換資訊"
+            },
+            {
+              "link": "/zh-tw/bond/announce/shareholder.html",
+              "title": "股東會股票停止過戶期間須停止轉(交)換債券"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "product",
+      "title": "ETF/ETN",
+      "menu": [
+        {
+          "title": "ETF",
+          "menu": [
+            {
+              "title": "市況與統計",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.twse.com.tw/stock/various-areas/etf-price/otc-etf?lang=zhHant",
+                  "title": "盤中交易資訊"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/price.html",
+                  "title": "當日行情表"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/historical/day.html",
+                  "title": "歷史行情"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/month-stat.html",
+                  "title": "上櫃ETF成交資料及發行規模月報表"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/year-stat.html",
+                  "title": "債券ETF上櫃發行及交易統計表(年)"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/foreign.html",
+                  "title": "ETF外資及陸資持股統計"
+                },
+                {
+                  "link": "/zh-tw/product/etf/info/statistics/day.html",
+                  "title": "債券ETF處所成交行情表"
+                }
+              ]
+            },
+            {
+              "title": "商品簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etf/overview/categories.html",
+                  "title": "商品分類"
+                },
+                {
+                  "link": "/zh-tw/product/etf/overview/introduction.html",
+                  "title": "產品概述"
+                },
+                {
+                  "link": "/zh-tw/product/etf/overview/glossary.html",
+                  "title": "名詞解釋"
+                },
+                {
+                  "link": "/zh-tw/product/etf/overview/education.html",
+                  "title": "宣導資料"
+                }
+              ]
+            },
+            {
+              "title": "商品資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etf/product/domestic.html",
+                  "title": "國內成分股ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/foreign.html",
+                  "title": "國外成分股ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/bond.html",
+                  "title": "債券及固定收益ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/multi.html",
+                  "title": "多資產ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/active.html",
+                  "title": "主動式ETF"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/serial_etf_etn.html",
+                  "title": "ESG ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/dual.html",
+                  "title": "加掛ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/leveraged-inverse.html",
+                  "title": "槓桿型及反向型ETF"
+                },
+                {
+                  "link": "/zh-tw/product/etf/product/futures.html",
+                  "title": "期貨ETF"
+                }
+              ]
+            },
+            {
+              "title": "相關規章及公告",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etf/regulations/announce.html",
+                  "title": "規章公告"
+                },
+                {
+                  "link": "/zh-tw/product/etf/regulations/rules.html",
+                  "title": "規章函令"
+                }
+              ]
+            },
+            {
+              "title": "獎勵活動專區",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etf/reward/issuer-reward.html",
+                  "title": "上櫃ETF流動量提供者造市競賽活動辦法(115年度)"
+                },
+                {
+                  "link": "/zh-tw/product/etf/reward/investor-reward2.html ",
+                  "title": "投資人交易獎勵活動(115年)"
+                },
+                {
+                  "link": "/zh-tw/product/etf/reward/securities-firm-reward2.html",
+                  "title": "證券商ETF競賽獎勵活動(115年)"
+                },
+                {
+                  "link": "/zh-tw/product/etf/reward/document.html",
+                  "title": "文件下載"
+                },
+                {
+                  "link": "/zh-tw/product/etf/reward/winners.html",
+                  "title": "E門豪傑獎競賽龍虎榜"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/service/pi/statement/apply/etf.html",
+              "title": "ETF受理申報案件情形"
+            },
+            {
+              "title": "上櫃ETF鉅額詢價平台",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etf/etfrfq/price.html",
+                  "title": "合意價格揭示"
+                },
+                {
+                  "link": "/zh-tw/product/etf/etfrfq/document.html",
+                  "title": "相關文件"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://info.tpex.org.tw/ETF/zh/",
+              "title": "ETF訊息中心"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://info.tpex.org.tw/ETF/zh/index.html",
+              "title": "ETF訊息中心",
+              "content": "提供ETF市場統計資訊及「ETF篩選器」",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6b9e59920014.jpg"
+            },
+            {
+              "link": "https://info.tpex.org.tw/ETF/zh/focus-list.html",
+              "title": "ETF訊息中心-TPEx焦點新兵",
+              "content": " ",
+              "image": "/storage/advertisement/2026/2c92e0fb9e73038b019e87967d1b0001.png"
+            }
+          ]
+        },
+        {
+          "title": "ETN",
+          "menu": [
+            {
+              "title": "市況與統計",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.twse.com.tw/stock/various-areas/etn-price/otc-etn?lang=zhHant",
+                  "title": "盤中交易資訊"
+                },
+                {
+                  "link": "/zh-tw/product/etn/info/price.html",
+                  "title": "當日行情表"
+                },
+                {
+                  "link": "/zh-tw/product/etn/info/historical/day.html",
+                  "title": "歷史行情"
+                },
+                {
+                  "link": "/zh-tw/product/etn/info/statistics.html",
+                  "title": "ETN統計"
+                }
+              ]
+            },
+            {
+              "title": "商品簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etn/overview/introduction.html",
+                  "title": "產品概述"
+                },
+                {
+                  "link": "/zh-tw/product/etn/overview/categories.html",
+                  "title": "商品分類"
+                },
+                {
+                  "link": "/zh-tw/product/etn/overview/glossary.html",
+                  "title": "名詞解釋"
+                }
+              ]
+            },
+            {
+              "title": "商品資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etn/product/list.html",
+                  "title": "上櫃清單"
+                },
+                {
+                  "link": "/zh-tw/product/etn/product/domestic.html",
+                  "title": "國內成分ETN"
+                },
+                {
+                  "link": "/zh-tw/product/etn/product/foreign.html",
+                  "title": "國外成分ETN"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/serial_etf_etn.html",
+                  "title": "ESG ETN"
+                },
+                {
+                  "link": "/zh-tw/product/etn/product/leveraged-inverse.html",
+                  "title": "槓桿反向型ETN"
+                },
+                {
+                  "link": "/zh-tw/product/etn/product/delisted.html",
+                  "title": "到期或終止上櫃資訊"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/product/etn/announce.html",
+              "title": "重要消息"
+            },
+            {
+              "title": "獎勵活動專區",
+              "menu": [
+                {
+                  "link": "/zh-tw/product/etn/reward/investor-reward2.html",
+                  "title": "投資人交易獎勵活動 (115年)"
+                },
+                {
+                  "link": "/zh-tw/product/etn/reward/securities-firm-reward2.html",
+                  "title": "證券商業績競賽獎勵活動 (115年)"
+                },
+                {
+                  "link": "/zh-tw/product/etn/reward/document.html",
+                  "title": "文件下載"
+                },
+                {
+                  "link": "/zh-tw/product/etn/reward/winners.html",
+                  "title": "E門豪傑獎競賽龍虎榜"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "indices",
+      "title": "指數",
+      "menu": [
+        {
+          "title": "櫃買股價指數系列",
+          "menu": [
+            {
+              "title": "櫃買指數暨產業分類指數",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/intro.html",
+                  "title": "指數簡介"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/method.html",
+                  "title": "指數編製要點"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/consti.html",
+                  "title": "櫃買指數成分股"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.twse.com.tw/stock/market/otc-market?lang=zhHant　",
+                  "title": "盤中資訊"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/sec.html",
+                  "title": "每5秒盤後統計"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/inxsect.html",
+                  "title": "櫃買指數暨產業分類指數(日查詢)"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/inxh.html",
+                  "title": "櫃買指數(月查詢)"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/roe.html",
+                  "title": "櫃買指數與報酬指數(月查詢)"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/industrial/idxsm.html",
+                  "title": "產業分類指數及其報酬指數(月查詢)"
+                }
+              ]
+            },
+            {
+              "title": "櫃買主題型指數",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/stock-index/thematic/IX0060.html",
+                  "title": "富櫃50指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/thematic/IX0118.html",
+                  "title": "富櫃200指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/thematic/IR0141.html",
+                  "title": "櫃買富櫃200報酬正向2倍指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/thematic/IR0140.html",
+                  "title": "櫃買半導體領航報酬指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/thematic/list.html",
+                  "title": "更多指數"
+                }
+              ]
+            },
+            {
+              "title": "櫃買永續指數系列",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/stock-index/sustainability/IX0134.html",
+                  "title": "臺灣上櫃永續指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/sustainability//IX0177.html",
+                  "title": "上櫃ESG 30指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/sustainability/IR0200.html",
+                  "title": "特選上櫃ESG龍頭報酬指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/sustainability/IR0173.html",
+                  "title": "特選上櫃ESG永續高股息報酬指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/serial_esg.html",
+                  "title": "更多指數"
+                }
+              ]
+            },
+            {
+              "title": "TPEx FactSet氣候韌性指數系列",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/stock-index/factset/IX0201.html",
+                  "title": "TPEx FactSet氣候韌性指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/factset/IX0202.html",
+                  "title": "TPEx FactSet半導體氣候韌性指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/factset/IR0203.html",
+                  "title": "TPEx FactSet半導體氣候淨零優選報酬指數"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/serial_factset.html",
+                  "title": "更多指數"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/indices/stock-index/cross-market.html",
+              "title": "跨市場指數"
+            },
+            {
+              "link": "/zh-tw/indices/stock-index/announcement.html",
+              "title": "技術通知"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://www.tpex.org.tw/web/stock/iNdex_info/serial_factset.php?l=zh-tw",
+              "title": "氣候韌性指數系列",
+              "content": "",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6ba0d1ed0016.jpg"
+            }
+          ]
+        },
+        {
+          "title": "櫃買債券指數系列",
+          "menu": [
+            {
+              "title": "台灣公債指數",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/bond-index/gov-bond/method.html",
+                  "title": "指數編製基本規則"
+                },
+                {
+                  "link": "/zh-tw/indices/bond-index/gov-bond/report/day.html",
+                  "title": "指數報表"
+                }
+              ]
+            },
+            {
+              "title": "櫃買台灣指標公債指數",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/bond-index/benchmark/method.html",
+                  "title": "指數編製基本規則"
+                },
+                {
+                  "link": "/zh-tw/indices/bond-index/benchmark/report/day.html",
+                  "title": "指數報表"
+                },
+                {
+                  "link": "/zh-tw/indices/bond-index/benchmark/licensing.html",
+                  "title": "指數之授權"
+                }
+              ]
+            },
+            {
+              "title": "櫃買中銀寶島債券指數",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/bond-index/boc/introduction.html",
+                  "title": "指數簡介"
+                },
+                {
+                  "link": "/zh-tw/indices/bond-index/boc/methodology.html",
+                  "title": "指數編製原則"
+                },
+                {
+                  "link": "/zh-tw/indices/stock-index/boc/consti.html",
+                  "title": "指數當日成分債"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "櫃買黃金指數系列",
+          "menu": [
+            {
+              "title": "櫃買黃金現貨指數系列",
+              "menu": [
+                {
+                  "link": "/zh-tw/indices/gold-index/spot/tpex-gold-spot.html",
+                  "title": "櫃買黃金現貨指數"
+                },
+                {
+                  "link": "/zh-tw/indices/gold-index/spot/AU9901-spot.html",
+                  "title": "櫃買臺灣黃金現貨指數"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TPEx聯名指數",
+          "menu": [
+            {
+              "link": "/zh-tw/indices/co-branded/ice-list.html",
+              "title": "TPEx & ICE聯名指數"
+            },
+            {
+              "link": "/zh-tw/indices/co-branded/bloomberg-list.html",
+              "title": "TPEx & 彭博聯名指數"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "derivative",
+      "title": "衍生性金融商品",
+      "menu": [
+        {
+          "title": "認購(售)權證",
+          "menu": [
+            {
+              "title": "市況與統計",
+              "menu": [
+                {
+                  "link": "/zh-tw/derivative/warrant/statistics/rank-issued.html",
+                  "title": "權證發行檔數排行"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/statistics/rank-amount.html",
+                  "title": "權證發行金額排行"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/statistics/rank-underlying-sec.html",
+                  "title": "發行標的證券排行"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/statistics/rank-trading.html",
+                  "title": "受託買賣權證成交金額排行"
+                }
+              ]
+            },
+            {
+              "title": "權證資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/derivative/warrant/info/info.html",
+                  "title": "權證即時行情及基本資料查詢"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/search.html",
+                  "title": "權證搜尋"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/price/day.html",
+                  "title": "權證收盤行情"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/issue.html",
+                  "title": "權證發行基本資料"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wcb-price/day.html",
+                  "title": "牛證熊證收盤行情(不含展延型牛熊證)"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wcb.html",
+                  "title": "牛證熊證基本資料(不含展延型牛熊證)"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wxy-price/day.html",
+                  "title": "展延型牛證熊證收盤行情"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wxy.html",
+                  "title": "展延型牛證熊證基本資料"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/w-price.html",
+                  "title": "個別權證交易資訊"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/suspend.html",
+                  "title": "權證暫停/恢復交易資訊"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mopsov.twse.com.tw/mops/web/t90sb01",
+                  "title": "已下櫃權證基本資料彙總"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mopsov.twse.com.tw/mops/web/t132sb11",
+                  "title": "上櫃權證註銷統計"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/statistics/day.html",
+                  "title": "權證統計數據"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wkc-summary.html",
+                  "title": "上(下)限型權證彙總表"
+                },
+                {
+                  "link": "/zh-tw/derivative/warrant/info/wg.html",
+                  "title": "黃金現貨權證資訊"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/derivative/warrant/law.html",
+              "title": "權證法規"
+            },
+            {
+              "link": "/zh-tw/derivative/warrant/investor.html",
+              "title": "投資人園地"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mopsov.twse.com.tw/server-java/t95sb05?step=0",
+              "title": "權證發行人聯絡資料"
+            },
+            {
+              "link": "/zh-tw/derivative/warrant/announce.html",
+              "title": "公開資訊觀測站權證資訊"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://warrants.twse.com.tw/",
+              "title": "權證資訊揭露平台"
+            }
+          ]
+        },
+        {
+          "title": "店頭衍生性金融商品",
+          "menu": [
+            {
+              "title": "市況與統計",
+              "menu": [
+                {
+                  "title": "衍生性金融商品交易系統統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/tads/price.html",
+                      "title": "即時行情"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/tads/day.html",
+                      "title": "日報表"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/tads/month.html",
+                      "title": "月報表"
+                    }
+                  ]
+                },
+                {
+                  "title": "店頭衍生性金融商品統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/td/day.html",
+                      "title": "日報表"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/td/month.html",
+                      "title": "月報表"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/td/year.html",
+                      "title": "年報表"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/td/structure.html",
+                      "title": "結構型商品統計資料"
+                    }
+                  ]
+                },
+                {
+                  "title": "衍生性金融商品交易資訊儲存庫統計",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/tr/day.html",
+                      "title": "日報表"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/statistics/tr/month.html",
+                      "title": "月報表"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "商品簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/product/otc-derivatives.html",
+                  "title": "店頭衍生性金融商品"
+                },
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/product/leverage-contract.html",
+                  "title": "槓桿保證金契約"
+                }
+              ]
+            },
+            {
+              "title": "商品資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/product/structure/overview.html",
+                  "title": "證券商及槓桿交易商結構型商品總覽"
+                },
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/product/bank.html",
+                  "title": "銀行發行募集型結構型商品總覽"
+                }
+              ]
+            },
+            {
+              "title": "業務服務",
+              "menu": [
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/application/list.html",
+                  "title": "證券商及槓桿交易商名單"
+                },
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/application/pfmi.html",
+                  "title": "衍生性商品交易資訊儲存庫PFMI揭露報告"
+                },
+                {
+                  "link": "/zh-tw/derivative/tpex-derivative/application/tads.html",
+                  "title": "衍生性金融商品交易系統簡介"
+                },
+                {
+                  "title": "提前了結系統",
+                  "menu": [
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/application/unwind/introduction.html",
+                      "title": "系統簡介"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/application/unwind/process.html",
+                      "title": "系統作業流程"
+                    },
+                    {
+                      "link": "/zh-tw/derivative/tpex-derivative/application/unwind/announce.html",
+                      "title": "系統相關法規及公告"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "other",
+      "title": "其他商品",
+      "menu": [
+        {
+          "title": "黃金現貨",
+          "menu": [
+            {
+              "title": "市況及統計",
+              "menu": [
+                {
+                  "link": "/zh-tw/other/gold/statistics/info.html",
+                  "title": "黃金現貨基本資料"
+                },
+                {
+                  "title": "黃金現貨市況報導",
+                  "menu": [
+                    {
+                      "external": true,
+                      "blank": true,
+                      "link": "https://mis.tpex.org.tw/ib120stk.aspx?SymbolType=03",
+                      "title": "各檔黃金現貨行情"
+                    },
+                    {
+                      "external": true,
+                      "blank": true,
+                      "link": "https://mis.tpex.org.tw/ib130srt1.aspx?QueryProductType=AU",
+                      "title": "黃金現貨行情"
+                    },
+                    {
+                      "external": true,
+                      "blank": true,
+                      "link": "https://mis.tpex.org.tw/ib140srt2.aspx?ProductType=03",
+                      "title": "行情排行"
+                    }
+                  ]
+                },
+                {
+                  "link": "/zh-tw/other/gold/statistics/day.html",
+                  "title": "黃金現貨成交統計"
+                },
+                {
+                  "link": "/zh-tw/other/gold/statistics/highlight.html",
+                  "title": "黃金現貨市場現況"
+                },
+                {
+                  "link": "/zh-tw/other/gold/statistics/price.html",
+                  "title": "當日行情表"
+                }
+              ]
+            },
+            {
+              "title": "歷史行情",
+              "menu": [
+                {
+                  "link": "/zh-tw/other/gold/historical/day.html",
+                  "title": "日統計"
+                },
+                {
+                  "link": "/zh-tw/other/gold/historical/week.html",
+                  "title": "週統計"
+                },
+                {
+                  "link": "/zh-tw/other/gold/historical/month.html",
+                  "title": "月統計"
+                },
+                {
+                  "link": "/zh-tw/other/gold/historical/year.html",
+                  "title": "年統計"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/other/gold/announce.html",
+              "title": "黃金現貨即時公告"
+            },
+            {
+              "link": "/zh-tw/other/gold/maker.html",
+              "title": "造市商與造市之黃金現貨查詢"
+            },
+            {
+              "title": "制度簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/other/gold/introduction.html",
+                  "title": "概要說明"
+                },
+                {
+                  "link": "/zh-tw/other/gold/introduction/overview.html",
+                  "title": "制度介紹"
+                },
+                {
+                  "link": "/zh-tw/other/gold/introduction/withdraw.html",
+                  "title": "提領實體黃金"
+                },
+                {
+                  "link": "/zh-tw/other/gold/introduction/faq.html",
+                  "title": "問與答"
+                },
+                {
+                  "link": "/zh-tw/other/gold/introduction/regulation.html",
+                  "title": "相關規章函令"
+                },
+                {
+                  "link": "/zh-tw/other/gold/introduction/education.html",
+                  "title": "宣導資料"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "link": "/zh-tw/other/gold/statistics/info.html",
+              "title": "櫃買黃金現貨交易平台",
+              "content": "臺銀金AU9901 / 一銀金AU9902</br>證券帳戶直接下單，投資黃金更便利",
+              "image": "/storage/advertisement/2025/2c92e0fb9b5d9bb1019b73bed9e60003.jpg"
+            }
+          ]
+        },
+        {
+          "title": "開放式基金",
+          "menu": [
+            {
+              "title": "開放式基金受益憑證市況報導",
+              "menu": [
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.tpex.org.tw/ib120stk.aspx?SymbolType=02",
+                  "title": "各檔基金行情"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.tpex.org.tw/ib130srt1.aspx?QueryProductType=T",
+                  "title": "基金行情"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://mis.tpex.org.tw/ib140srt2.aspx?ProductType=02",
+                  "title": "行情排行"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/other/opfund/info.html",
+              "title": "開放式基金基本資料"
+            },
+            {
+              "link": "/zh-tw/other/opfund/summary.html",
+              "title": "開放式基金市場現況"
+            },
+            {
+              "link": "/zh-tw/other/opfund/price.html",
+              "title": "當日行情"
+            },
+            {
+              "title": "歷史行情",
+              "menu": [
+                {
+                  "link": "/zh-tw/other/opfund/historical/day.html",
+                  "title": "日統計"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/historical/week.html",
+                  "title": "週統計"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/historical/month.html",
+                  "title": "月統計"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/historical/year.html",
+                  "title": "年統計"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/other/opfund/historical.html",
+              "title": "各基金歷史行情"
+            },
+            {
+              "link": "/zh-tw/other/opfund/announce.html",
+              "title": "基金即時公告"
+            },
+            {
+              "link": "/zh-tw/other/opfund/maker.html",
+              "title": "造市商與造市之基金查詢"
+            },
+            {
+              "title": "制度簡介",
+              "menu": [
+                {
+                  "link": "/zh-tw/other/opfund/introduction/overview.html",
+                  "title": "概要說明"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/introduction/faq.html",
+                  "title": "問與答"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/introduction/regulation.html",
+                  "title": "相關規章內容"
+                },
+                {
+                  "link": "/zh-tw/other/opfund/introduction/promotion.html",
+                  "title": "宣導資料"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "service",
+      "title": "服務",
+      "menu": [
+        {
+          "title": "證券商資訊",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.twse.com.tw/zh/products/broker/infomation/list.html",
+              "title": "證券商總分公司資訊"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://cam.twse.com.tw/antifraud",
+              "title": "證券反詐騙聯防行動專區"
+            },
+            {
+              "title": "證券性質虛擬通貨業務(STO)",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/securities-firm/sto/introduction.html",
+                  "title": "簡介"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/sto/regulation.html",
+                  "title": "管理辦法及相關規章"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/sto/sec.html",
+                  "title": "經營證券性質之虛擬通貨業務(STO)之證券商"
+                }
+              ]
+            },
+            {
+              "title": "股權募資",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/securities-firm/eqcf/introduction.html",
+                  "title": "簡介"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/eqcf/regulation.html",
+                  "title": "管理辦法及相關規章"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/eqcf/sec.html",
+                  "title": "經營股權性質群眾募資業務之證券商"
+                }
+              ]
+            },
+            {
+              "title": "基金受益憑證買賣及互易之居間業務",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/securities-firm/brokerage/introduction.html",
+                  "title": "簡介"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/brokerage/regulation.html",
+                  "title": "管理辦法及相關規章"
+                },
+                {
+                  "link": "/zh-tw/service/securities-firm/brokerage/sec.html",
+                  "title": "基金受益憑證買賣及互易之居間業務證券商"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "投資人服務",
+          "menu": [
+            {
+              "title": "投資人服務",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/investor/info/personal.html",
+                  "title": "投資人個人資料查詢"
+                },
+                {
+                  "link": "/zh-tw/service/investor/info/faq.html",
+                  "title": "投資人問與答"
+                },
+                {
+                  "external": true,
+                  "blank": true,
+                  "link": "https://www.sfipc.org.tw/MainWeb/Article.aspx?L=1&SNO=jO4FikqcQuqZwjAIa3ecDA==",
+                  "title": "投資人求償"
+                }
+              ]
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/listing/shareholder_information.php",
+              "title": "內部人股權申報專區"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/listing/shareholder_calc.php",
+              "title": "歸入權試算"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/listing/shareholder_stock.php",
+              "title": "大量取得股份申報新制專區"
+            },
+            {
+              "link": "/zh-tw/about/company/event/announce.html",
+              "title": "活動布告欄"
+            },
+            {
+              "link": "/zh-tw/about/company/media/investor-conference.html",
+              "title": "熱門影音"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/event/home_edu/intro.php",
+              "title": "櫃買HOME學堂"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://antifraud.tpex.org.tw/",
+              "title": "防制金融投資詐騙專區"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://dsp.tpex.org.tw/web/event/home_edu/intro.php",
+              "title": "櫃買Home學堂",
+              "content": "彙集線上學習相關資源，提供投資人一站式查詢及金融學習服務。",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6bba475f001e.png"
+            },
+            {
+              "link": "https://antifraud.tpex.org.tw/",
+              "title": "防制金融投資詐騙專區",
+              "content": "提供防詐資訊以及相關宣導資料",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6bbe8c670020.png"
+            }
+          ]
+        },
+        {
+          "title": "資訊購買",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://eshop.tpex.org.tw/zh/front/index",
+              "title": "交易資訊商店"
+            },
+            {
+              "link": "/zh-tw/service/data/overview.html",
+              "title": "商品總覽"
+            },
+            {
+              "title": "商品說明",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/data/product/real-time.html",
+                  "title": "即時交易資訊"
+                },
+                {
+                  "link": "/zh-tw/service/data/product/real-time-index.html",
+                  "title": "即時交易指數資訊"
+                },
+                {
+                  "link": "/zh-tw/service/data/product/delay.html",
+                  "title": "延遲交易資訊"
+                },
+                {
+                  "link": "/zh-tw/service/data/product/post.html",
+                  "title": "盤後資訊( 收市後交易 )"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/service/data/product/regulation.html",
+              "title": "本中心交易資訊使用管理辦法/法規/計費標準"
+            },
+            {
+              "link": "/zh-tw/service/data/other/list.html",
+              "title": "簽約資訊公司名冊"
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://eshop.tpex.org.tw/zh/front/index",
+              "title": "交易資訊商店",
+              "content": "",
+              "image": "/storage/advertisement/2025/402850839a5ddcc1019a6bc21c900022.png"
+            }
+          ]
+        },
+        {
+          "title": "公發及募集",
+          "menu": [
+            {
+              "title": "公告資訊",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/pi/announce/effective/retro.html",
+                  "title": "當日生效案件"
+                },
+                {
+                  "link": "/zh-tw/service/pi/announce/market/retro.html",
+                  "title": "市場公告訊息"
+                }
+              ]
+            },
+            {
+              "title": "申報案件",
+              "menu": [
+                {
+                  "link": "/zh-tw/service/pi/statement/apply/retro.html",
+                  "title": "補辦公開發行/上櫃前現金增資"
+                },
+                {
+                  "link": "/zh-tw/service/pi/statement/apply/company.html",
+                  "title": "減資、私募補辦公發及合併、受讓、收購或分割"
+                },
+                {
+                  "link": "/zh-tw/service/pi/statement/apply/bond.html",
+                  "title": "普通公司債"
+                },
+                {
+                  "link": "/zh-tw/service/pi/statement/apply/etf.html",
+                  "title": "上櫃ETF"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/service/pi.html",
+              "title": "行政委託說明"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "announce",
+      "title": "公告與法規",
+      "menu": [
+        {
+          "title": "市場公告",
+          "menu": [
+            {
+              "link": "/zh-tw/announce/market/announce.html",
+              "title": "公告查詢"
+            },
+            {
+              "link": "/zh-tw/announce/market/download.html",
+              "title": "公告資料下載"
+            },
+            {
+              "title": "上櫃除權除息",
+              "menu": [
+                {
+                  "link": "/zh-tw/announce/market/ex/announce.html",
+                  "title": "除權除息預告表"
+                },
+                {
+                  "link": "/zh-tw/announce/market/ex/cal.html",
+                  "title": "除權除息計算結果表"
+                }
+              ]
+            },
+            {
+              "title": "上櫃普通股減資",
+              "menu": [
+                {
+                  "link": "/zh-tw/announce/market/reduction.html",
+                  "title": "減資預告表"
+                },
+                {
+                  "link": "/zh-tw/announce/market/reduction/reference.html",
+                  "title": "減資恢復交易參考價"
+                }
+              ]
+            },
+            {
+              "title": "上櫃變更股票面額",
+              "menu": [
+                {
+                  "link": "/zh-tw/announce/market/change.html",
+                  "title": "變更股票面額預告表"
+                },
+                {
+                  "link": "/zh-tw/announce/market/change/reference.html",
+                  "title": "變更股票面額恢復交易參考價"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/esb/trading/halt/today.html",
+              "title": "興櫃交易時間內股價異常波動達暫停交易標準之股票查詢"
+            },
+            {
+              "title": "ETF分割",
+              "menu": [
+                {
+                  "link": "/zh-tw/announce/market/etf-split.html",
+                  "title": "ETF分割預告表"
+                },
+                {
+                  "link": "/zh-tw/announce/market/etf-split/reference.html",
+                  "title": "ETF分割恢復交易參考價"
+                }
+              ]
+            },
+            {
+              "title": "ETF反分割",
+              "menu": [
+                {
+                  "link": "/zh-tw/announce/market/etf-rev-split.html",
+                  "title": "ETF反分割預告表"
+                },
+                {
+                  "link": "/zh-tw/announce/market/etf-rev-split/reference.html",
+                  "title": "ETF反分割恢復交易參考價"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/announce/market/default.html",
+              "title": "違約公告專區"
+            },
+            {
+              "link": "/zh-tw/announce/market/halt.html",
+              "title": "公布暫停/恢復交易有價證券"
+            },
+            {
+              "link": "/zh-tw/announce/market/unusual.html",
+              "title": "投資理財節目異常推介有價證券"
+            },
+            {
+              "link": "/zh-tw/announce/market/specific.html",
+              "title": "特殊異常有價證券"
+            },
+            {
+              "link": "/zh-tw/announce/market/holiday.html",
+              "title": "開休市日期表"
+            },
+            {
+              "link": "/zh-tw/announce/market/employee.html",
+              "title": "員工認股權憑證、可轉換特別股、海外轉換公司債暨興櫃公司國內轉換公司債情形公告"
+            },
+            {
+              "link": "/zh-tw/announce/market/reduction-tdr.html",
+              "title": "股票增減資上櫃掛牌（興櫃登錄）公告暨TDR再發行及註銷公告"
+            }
+          ]
+        },
+        {
+          "title": "法令規章",
+          "menu": [
+            {
+              "link": "/zh-tw/announce/law/revised.html",
+              "title": "法規修訂資訊"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.selaw.com.tw/Chinese/LegalSystemInquiry/LawSystemQueryList/8080",
+              "title": "證券法令查詢系統"
+            }
+          ]
+        },
+        {
+          "title": "重要消息",
+          "menu": [
+            {
+              "link": "/zh-tw/about/company/press/list.html",
+              "title": "新聞稿"
+            },
+            {
+              "link": "/zh-tw/about/company/event/announce.html",
+              "title": "活動專區"
+            },
+            {
+              "link": "/zh-tw/about/company/media/investor-conference.html",
+              "title": "影音專區"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "announcement",
+      "title": "注意及處置",
+      "menu": [
+        {
+          "title": "注意及處置",
+          "menu": [
+            {
+              "title": "上櫃有價證券",
+              "menu": [
+                {
+                  "link": "/zh-tw/announcement/mainboard/disposal.html",
+                  "title": "上櫃處置有價證券"
+                },
+                {
+                  "link": "/zh-tw/announcement/mainboard/attention.html",
+                  "title": "上櫃公布注意有價證券"
+                },
+                {
+                  "link": "/zh-tw/announcement/mainboard/warning.html",
+                  "title": "上櫃公布注意累計次數可能達處置標準之有價證券"
+                }
+              ]
+            },
+            {
+              "title": "興櫃股票",
+              "menu": [
+                {
+                  "link": "/zh-tw/announcement/esb/esb-disposal.html",
+                  "title": "興櫃處置股票"
+                },
+                {
+                  "link": "/zh-tw/announcement/esb/esb-attention.html",
+                  "title": "興櫃達通知標準及公布注意股票"
+                },
+                {
+                  "link": "/zh-tw/announcement/esb/esb-warning.html",
+                  "title": "興櫃公布注意累計次數可能達處置標準之股票"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "公告及法規",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10814118",
+              "title": "財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10819047",
+              "title": "財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點第四條第一項各款異常標準之詳細數據及除外情形"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10856371",
+              "title": "興櫃股票公布或通知注意交易資訊暨處置作業要點"
+            },
+            {
+              "link": "https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDAwNTEzNTEuaHRtbA%3D%3D&docId=MTE1MDAwNTEzNTE%3D",
+              "title": "115年8月3日公告修正處置相關規定及公布注意第11款標準，並自115年8月10日起實施"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "about",
+      "title": "關於櫃買",
+      "menu": [
+        {
+          "title": "簡介",
+          "menu": [
+            {
+              "link": "/zh-tw/about/company/welcome.html",
+              "title": "首長歡迎詞"
+            },
+            {
+              "link": "/zh-tw/about/company/press/list.html",
+              "title": "櫃買新聞稿"
+            },
+            {
+              "link": "/zh-tw/about/company/history.html",
+              "title": "認識櫃買"
+            },
+            {
+              "link": "/zh-tw/about/company/milestones.html",
+              "title": "櫃買中心重要發展歷程"
+            },
+            {
+              "link": "/zh-tw/about/company/board.html",
+              "title": "董監名錄"
+            },
+            {
+              "link": "/zh-tw/about/company/executives.html",
+              "title": "經營團隊"
+            },
+            {
+              "link": "/zh-tw/about/company/organization.html",
+              "title": "組織介紹"
+            },
+            {
+              "link": "/zh-tw/about/csr/index.html",
+              "title": "永續專區"
+            },
+            {
+              "link": "/zh-tw/about/company/faq.html",
+              "title": "FAQ"
+            },
+            {
+              "title": "聯絡我們",
+              "menu": [
+                {
+                  "link": "/zh-tw/about/company/contact/contact.html",
+                  "title": "聯絡我們"
+                }
+              ]
+            },
+            {
+              "title": "資訊公開",
+              "menu": [
+                {
+                  "link": "/zh-tw/about/company/information/workplan.html",
+                  "title": "年度工作計畫"
+                },
+                {
+                  "link": "/zh-tw/about/company/information/budget.html",
+                  "title": "預算"
+                },
+                {
+                  "link": "/zh-tw/about/company/information/workreport.html",
+                  "title": "工作報告"
+                },
+                {
+                  "link": "/zh-tw/about/company/information/financial.html",
+                  "title": "決算"
+                },
+                {
+                  "link": "/zh-tw/about/company/information/supervision.html",
+                  "title": "監察報告書"
+                },
+                {
+                  "link": "/zh-tw/about/company/information/ethical.html",
+                  "title": "誠信經營規範"
+                }
+              ]
+            }
+          ],
+          "ad": [
+            {
+              "link": "https://vimeopro.com/tpex/abouttpex/video/1086988523",
+              "title": "櫃買中心形象影片",
+              "content": "",
+              "image": "/storage/advertisement/2026/402850839a5ddcc1019a6bc4bde30024.jpg"
+            },
+            {
+              "link": "https://vimeopro.com/tpex/abouttpex/video/900058749",
+              "title": "櫃買中心(TPEx)特色及優勢",
+              "content": "",
+              "image": "/storage/advertisement/2026/402850839a5ddcc1019a6bc714210026.jpg"
+            }
+          ]
+        },
+        {
+          "title": "出版品",
+          "menu": [
+            {
+              "link": "/zh-tw/about/publication/overview.html",
+              "title": "業務簡介"
+            },
+            {
+              "link": "/zh-tw/about/publication/annual.html",
+              "title": "年報"
+            },
+            {
+              "link": "/zh-tw/about/publication/factbook.html",
+              "title": "年鑑"
+            },
+            {
+              "link": "/zh-tw/about/publication/sustainablility.html",
+              "title": "永續報告書"
+            },
+            {
+              "link": "/zh-tw/about/csr/financial.html",
+              "title": "金融大回饋",
+              "menu": [
+                {
+                  "link": "/storage/publish/csr/financial/金融大回饋_回饋消費者(市場參與者).pdf",
+                  "title": "回饋消費者(市場參與者)"
+                },
+                {
+                  "link": "/storage/publish/csr/financial/金融大回饋_回饋社會大眾.pdf",
+                  "title": "回饋社會大眾"
+                },
+                {
+                  "link": "/storage/publish/csr/financial/金融大回饋_回饋員工.pdf",
+                  "title": "回饋員工"
+                }
+              ]
+            },
+            {
+              "link": "/zh-tw/about/publication/cnReport.html",
+              "title": "碳中和報告書"
+            },
+            {
+              "link": "/epaper/monthly/zh-index.html",
+              "title": "電子報"
+            },
+            {
+              "link": "/zh-tw/about/publication/lesson.html",
+              "title": "國小版金融理財及永續教育教案"
+            },
+            {
+              "link": "/zh-tw/about/company/media/promotion.html",
+              "title": "教育宣導影片"
+            },
+            {
+              "link": "/zh-tw/about/publication/others-2.html",
+              "title": "其他出版品"
+            },
+            {
+              "link": "/zh-tw/about/publication/logo.html",
+              "title": "櫃買中心LOGO圖檔使用申請表"
+            }
+          ]
+        },
+        {
+          "title": "各項專區",
+          "menu": [
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://info.tpex.org.tw/IIH/",
+              "title": "市場訊息中心"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://info.tpex.org.tw/ETF/",
+              "title": "ETF訊息中心"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://portal.tpex.org.tw/inquiry/home?lang=zh-TW",
+              "title": "上櫃公司入口網"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://isds.tpex.org.tw",
+              "title": "接軌IFRS永續揭露準則專區"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://www.tpex.org.tw/web/esg/index.php?l=zh-tw",
+              "title": "ESG專區"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://eco-fin.tpex.org.tw/",
+              "title": "綠色證券資訊平台"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://ic.tpex.org.tw",
+              "title": "產業價值鏈資訊平台"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://antifraud.tpex.org.tw/",
+              "title": "防制金融投資詐騙專區"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw",
+              "title": "櫃買市場業務宣導網站"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mops.twse.com.tw",
+              "title": "公開資訊觀測站"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mopsov.twse.com.tw/mops/web/ezsearch",
+              "title": "公開資訊觀測站公告快易查"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://mopsov.twse.com.tw/server-java/gotc/gotc_index",
+              "title": "創櫃板資訊公開系統"
+            },
+            {
+              "external": true,
+              "blank": true,
+              "link": "https://dsp.tpex.org.tw/web/event/home_edu/intro.php",
+              "title": "櫃買HOME學堂"
+            }
+          ]
+        },
+        {
+          "title": "櫃買影音",
+          "menu": [
+            {
+              "link": "/zh-tw/live.html",
+              "title": "現場直播"
+            },
+            {
+              "link": "/zh-tw/about/company/media/investor-conference.html",
+              "title": "法人說明會/業績發表會"
+            },
+            {
+              "link": "/zh-tw/about/company/media/investor-conference-company.html",
+              "title": "公司自辦法人說明會"
+            },
+            {
+              "link": "/zh-tw/about/company/media/press-conference.html",
+              "title": "重大訊息記者會"
+            },
+            {
+              "link": "/zh-tw/about/company/media/education.html",
+              "title": "投資人講座"
+            },
+            {
+              "link": "/zh-tw/about/company/media/ceremony.html",
+              "title": "掛牌典禮"
+            },
+            {
+              "link": "/zh-tw/about/company/media/promotion.html",
+              "title": "教育宣導影片"
+            },
+            {
+              "link": "/zh-tw/about/company/media/overview.html",
+              "title": "櫃買中心簡介"
+            },
+            {
+              "link": "/zh-tw/about/company/media/foreign-conference.html",
+              "title": "海外法人說明會"
+            },
+            {
+              "link": "/zh-tw/about/company/media/seminar.html",
+              "title": "論壇活動"
+            }
+          ]
+        },
+        {
+          "title": "櫃買活動",
+          "menu": [
+            {
+              "link": "/zh-tw/about/company/event/announce.html",
+              "title": "公布訊息"
+            },
+            {
+              "link": "/zh-tw/about/company/event/listing.html",
+              "title": "掛牌訊息"
+            },
+            {
+              "link": "/zh-tw/about/company/event/registration.html",
+              "title": "報名活動"
+            },
+            {
+              "link": "/zh-tw/about/company/event/visitor.html",
+              "title": "外賓參訪"
+            },
+            {
+              "link": "/zh-tw/about/company/event/taiwan-week.html",
+              "title": "臺灣週"
+            },
+            {
+              "link": "/zh-tw/about/company/event/others.html",
+              "title": "其它"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

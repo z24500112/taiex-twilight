@@ -1,0 +1,8 @@
+//@version=3
+study("Pine Taiwan Price Sources 3", overlay=true, precision=10)
+plot(hl2, "PS3_hl2")
+plot(hl2[1], "PS3_hl2_prev")
+plot(hlc3, "PS3_hlc3")
+plot(hlc3[1], "PS3_hlc3_prev")
+plot(ohlc4, "PS3_ohlc4")
+plot(ohlc4[1], "PS3_ohlc4_prev")

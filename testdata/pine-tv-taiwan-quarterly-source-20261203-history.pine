@@ -1,0 +1,23 @@
+//@version=6
+indicator("TW v6 quarterly source history", precision=16, calc_bars_count=24, max_bars_back=32)
+n(float x) => str.tostring(x, "0.################")
+s(string x) => na(x) ? "<na>" : x
+history() =>
+    avg = ta.sma(close, 2)
+    string rows = ""
+    for i = 0 to math.min(bar_index, 23)
+        if time[i] >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0)
+            row = n(time[i]) + "~" + n(time_close[i]) + "~" + n(open[i]) + "~" + n(high[i]) + "~" + n(low[i]) + "~" + n(close[i]) + "~" + n(volume[i]) + "~" + n(close[i + 1]) + "~" + n(avg[i]) + "~" + n(bar_index[i])
+            rows += (str.length(rows) == 0 ? "" : ";") + row
+    meta = s(syminfo.tickerid) + "~" + s(syminfo.type) + "~" + s(syminfo.currency) + "~" + s(syminfo.timezone) + "~" + s(syminfo.session) + "~" + n(syminfo.mintick) + "~" + n(syminfo.minmove) + "~" + n(syminfo.pricescale) + "~" + s(syminfo.description)
+    meta + "|" + rows
+read(string id) =>
+    value = request.security(id, "1D", history(), ignore_invalid_symbol=true, calc_bars_count=24)
+    if barstate.islastconfirmedhistory
+        log.info("QH|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + id + "|" + s(value))
+var issuers = array.from("TWSE;2317;", "TPEX;6488;")
+var fields = array.from("TOTAL_EQUITY", "INCOME_TAX_PAYABLE", "CASH_N_EQUIVALENTS", "CASH_N_SHORT_TERM_INVEST", "TOTAL_NON_CURRENT_ASSETS", "PPE_TOTAL_NET", "DEFERRED_TAX_ASSESTS", "TOTAL_LIABILITIES_SHRHLDRS_EQUITY", "CURRENT_RATIO", "BOOK_VALUE_PER_SHARE", "TOTAL_SHARES_OUTSTANDING", "BASIC_SHARES_OUTSTANDING", "DILUTED_SHARES_OUTSTANDING", "EARNINGS_PER_SHARE_BASIC", "EARNINGS_PER_SHARE_DILUTED", "TOTAL_REVENUE", "GROSS_PROFIT", "NET_INCOME", "OPER_INCOME")
+for issuer in issuers
+    for field in fields
+        read("FUND:" + issuer + field + "_FQ")
+plot(close, "Host close")

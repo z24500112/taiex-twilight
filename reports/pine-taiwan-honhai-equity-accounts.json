@@ -1,0 +1,275 @@
+{
+  "source": {
+    "file": "pine-tv-taiwan-honhai-equity-accounts-20261203.pine",
+    "sha256": "b019be7795e9e26e8cb05cfa07edc91deb728ba43787a4e9d5066b70d2cb41fc"
+  },
+  "siteInputs": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-inputs.json.gz",
+    "sha256": "959506e02b55c8412134ca54188a32241ed0aba77b1e8849d2ed3f4a5366e83c",
+    "response_sha256": "4ae0ff0fd316797d83974f80f8c46497718e4cae6c444edfe5597d8215089864"
+  },
+  "runtime_sha256": "aa4ed3f8913c84fe0b173f3e40a0b29cda274d0640e6ff84c818299dc79485a4",
+  "renderer_sha256": "a33fbb6611ef943a2991be117fa14c0b962e5040e0f2003b83873135df489d01",
+  "through": "2026-12-02",
+  "siteChart": "TWSE:2330",
+  "nativeChart": "TWSE_DLY:2330",
+  "ticker": "TWSE:2317",
+  "period": "FH",
+  "timeframe": "1M",
+  "native_csv_sha256": "0c547c4d4d357e038d9dcc5b2fa7e5ff3c830d107da499c672c577abbbaf8ac1",
+  "nativeEvents": 6,
+  "diagnostic": "此財報欄位或會計期間尚未對應本站資料",
+  "fields": [
+    {
+      "field": "TOTAL_EQUITY",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 150770867000
+          },
+          {
+            "time": 1136178000000,
+            "value": 196089781000
+          },
+          {
+            "time": 1151640000000,
+            "value": 220271163000
+          },
+          {
+            "time": 1167368400000,
+            "value": 285416374000
+          },
+          {
+            "time": 1183089600000,
+            "value": 332779650000
+          },
+          {
+            "time": 1199077200000,
+            "value": 382309492000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "SHRHLDRS_EQUITY",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "COMMON_EQUITY_TOTAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與合併財報股本附註",
+        "items": [],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "MINORITY_INTEREST",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 11441996000
+          },
+          {
+            "time": 1136178000000,
+            "value": 13946898000
+          },
+          {
+            "time": 1151640000000,
+            "value": 16520067000
+          },
+          {
+            "time": 1167368400000,
+            "value": 22256700000
+          },
+          {
+            "time": 1183089600000,
+            "value": 26835077000
+          },
+          {
+            "time": 1199077200000,
+            "value": 32814040999.999996
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "COMMON_STOCK_PAR",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "ADDITIONAL_PAID_IN_CAPITAL",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet",
+        "items": [],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "PAID_IN_CAPITAL",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "RETAINED_EARNINGS",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet",
+        "items": [],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "OTHER_COMMON_EQUITY",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "TREASURY_STOCK_COMMON",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "PREFERRED_STOCK_CARRYING_VALUE",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "LONG_TERM_DEBT",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "OTHER_LIABILITIES_TOTAL",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "DEFERRED_TAX_LIABILITIES",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "TOTAL_NON_CURRENT_LIABILITIES",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet",
+        "items": [],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE",
+      "status": 422,
+      "body": {
+        "error": "此財報欄位或會計期間尚未對應本站資料"
+      }
+    },
+    {
+      "field": "TOTAL_LIABILITIES",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet",
+        "items": [],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "TOTAL_ASSETS",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 324440346000
+          },
+          {
+            "time": 1136178000000,
+            "value": 458982917000
+          },
+          {
+            "time": 1151640000000,
+            "value": 491101107000
+          },
+          {
+            "time": 1167368400000,
+            "value": 627106913000
+          },
+          {
+            "time": 1183089600000,
+            "value": 727323447000
+          },
+          {
+            "time": 1199077200000,
+            "value": 868370856000
+          }
+        ],
+        "unit": "TWD"
+      }
+    },
+    {
+      "field": "EQUITY_TO_ASSET",
+      "status": 200,
+      "body": {
+        "dataset": "TaiwanStockBalanceSheet 與公開資訊觀測站歷史合併財報",
+        "items": [
+          {
+            "time": 1120104000000,
+            "value": 0.4294437258429012
+          },
+          {
+            "time": 1136178000000,
+            "value": 0.3968402227048463
+          },
+          {
+            "time": 1151640000000,
+            "value": 0.4148862486681383
+          },
+          {
+            "time": 1167368400000,
+            "value": 0.4196408436020542
+          },
+          {
+            "time": 1183089600000,
+            "value": 0.420644452288639
+          },
+          {
+            "time": 1199077200000,
+            "value": 0.40247257100484723
+          }
+        ],
+        "unit": "ratio"
+      }
+    }
+  ]
+}

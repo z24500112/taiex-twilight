@@ -1,0 +1,29 @@
+//@version=6
+indicator("TW v6 function call history", overlay=false, calc_bars_count=24)
+n(float x) =>
+    na(x) ? "na" : str.tostring(x, "#.############")
+sample(float x) =>
+    var int calls = 0
+    calls += 1
+    float doubled = x * 2
+    n(calls) + "," + n(calls[1]) + "," + n(x) + "," + n(x[1]) + "," + n(x[2]) + "," + n(doubled[1])
+wrapped(float x) =>
+    sample(x)
+var int step = 0
+step += 1
+string atClose = wrapped(close)
+string atOpen = wrapped(open)
+string alternate = step % 2 == 0 ? wrapped(high) : "skip"
+string repeats = ""
+for i = 0 to 2
+    string item = wrapped(low + i)
+    repeats += (i == 0 ? "" : ";") + item
+string skipped = ""
+for i = 0 to 2
+    if (step + i) % 3 == 0
+        continue
+    string item = wrapped(close + i)
+    skipped += (skipped == "" ? "" : ";") + item
+if barstate.isconfirmed
+    log.info("FCH|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(step) + "|" + atClose + "|" + atOpen + "|" + alternate + "|" + repeats + "|" + skipped)
+plot(close, "Host close")

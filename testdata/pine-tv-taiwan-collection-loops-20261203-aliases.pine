@@ -1,0 +1,48 @@
+//@version=6
+indicator("TW v6 collection loop aliases", overlay=false, calc_bars_count=2000)
+n(float value) =>
+    str.tostring(value, "#.############")
+appendPrice(array<float> data, float price) =>
+    data.push(price)
+raw = array.from(open, low)
+int initial = raw.size()
+int earlyCount = 0
+float earlySum = 0.0
+for [i, value] in raw
+    if i == 0
+        raw.push(high)
+    earlyCount += 1
+    earlySum += value
+base = array.from(open, low)
+other = base
+int aliasCount = 0
+float aliasSum = 0.0
+for [i, value] in base
+    if i == 0
+        other.push(close)
+    aliasCount += 1
+    aliasSum += value
+unused = array.from(low, high)
+float setSum = 0.0
+for [i, value] in unused
+    if i == 0
+        unused.set(1, close)
+    setSum += value
+kept = array.from(low, high)
+float keptSum = 0.0
+for [i, value] in kept
+    if i == 0
+        kept.set(1, close)
+    keptSum += value
+through = array.from(open, close)
+int helperCount = 0
+float helperSum = 0.0
+for [i, value] in through
+    if i == 0
+        appendPrice(through, high)
+    helperCount += 1
+    helperSum += value
+result = earlySum + aliasSum + setSum + keptSum + helperSum
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0) and time < timestamp("Asia/Taipei", 2026, 12, 3, 0, 0)
+    log.info("CLA|" + syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(initial) + "|" + n(earlyCount) + "|" + n(earlySum) + "|" + n(base.size()) + "|" + n(aliasCount) + "|" + n(aliasSum) + "|" + n(setSum) + "|" + n(keptSum) + "|" + n(kept.get(1)) + "|" + n(helperCount) + "|" + n(helperSum) + "|" + n(result))
+plot(result, "Loop total")

@@ -1,0 +1,131 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chart": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "calcBarsCount": 300,
+  "requests": [
+    {
+      "label": "HonHai",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D"
+    },
+    {
+      "label": "GWC",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D"
+    },
+    {
+      "label": "ETF",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D"
+    },
+    {
+      "label": "Weekly",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W"
+    }
+  ],
+  "columns": [
+    "Chart end",
+    "Chart volume",
+    "Chart index",
+    "Chart total",
+    "Chart float",
+    "Chart employees",
+    "Chart holders",
+    "Chart capital",
+    "HonHai start",
+    "HonHai end",
+    "HonHai open",
+    "HonHai high",
+    "HonHai low",
+    "HonHai close",
+    "HonHai volume",
+    "HonHai total",
+    "HonHai float",
+    "HonHai employees",
+    "HonHai holders",
+    "HonHai capital",
+    "GWC start",
+    "GWC end",
+    "GWC open",
+    "GWC high",
+    "GWC low",
+    "GWC close",
+    "GWC volume",
+    "GWC total",
+    "GWC float",
+    "GWC employees",
+    "GWC holders",
+    "GWC capital",
+    "ETF start",
+    "ETF end",
+    "ETF open",
+    "ETF high",
+    "ETF low",
+    "ETF close",
+    "ETF volume",
+    "ETF total",
+    "ETF float",
+    "ETF employees",
+    "ETF holders",
+    "ETF capital",
+    "Weekly start",
+    "Weekly end",
+    "Weekly open",
+    "Weekly high",
+    "Weekly low",
+    "Weekly close",
+    "Weekly volume",
+    "Weekly total",
+    "Weekly float",
+    "Weekly employees",
+    "Weekly holders",
+    "Weekly capital"
+  ],
+  "captures": [
+    {
+      "version": 5,
+      "source": {
+        "file": "pine-tv-taiwan-issuer-equity-20261128-v5.pine",
+        "sha256": "690e1b91220fc27776aec00945b2a014b4462a4662471819019597446ca0548b"
+      },
+      "editorFingerprint": "8fd49901",
+      "original": "TWSE_DLY_2330, 1D (550).csv",
+      "file": "pine-tv-taiwan-issuer-equity-20261128-v5.csv.gz",
+      "sha256": "74b1b33d9dff1e734e95923820a3bb046f77a6b8172f71f79a158de2063220c2",
+      "csv_sha256": "36131dcada5790bbb6f53b3e4b861325ddc0789fdb2d363468d939cd8162f9ed",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    },
+    {
+      "version": 6,
+      "source": {
+        "file": "pine-tv-taiwan-issuer-equity-20261128-v6.pine",
+        "sha256": "6332e17cbe3186d767df310b86f56df469843a78f32e1c49b3fac7b9d4c03909"
+      },
+      "editorFingerprint": "95b947bb",
+      "original": "TWSE_DLY_2330, 1D (549).csv",
+      "file": "pine-tv-taiwan-issuer-equity-20261128-v6.csv.gz",
+      "sha256": "74b1b33d9dff1e734e95923820a3bb046f77a6b8172f71f79a158de2063220c2",
+      "csv_sha256": "36131dcada5790bbb6f53b3e4b861325ddc0789fdb2d363468d939cd8162f9ed",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-issuer-equity-20261128.json.gz",
+    "sha256": "30f547e2970f06b113525151c1d35f258d615a1a19ce14a3daf6b81466a2fd99"
+  }
+}

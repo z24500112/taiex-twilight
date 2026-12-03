@@ -1,0 +1,484 @@
+import {dateAdjustment,useStrategyChartDate,type StrategyChartLink} from './StrategyChartDate'
+import {chartHorizontalBounds} from '../volume'
+import {VolumeReadout,VolumePlot,VolumeRatioOverlay,volumeTooltip} from './VolumeChart'
+import type {InstitutionRounding,InstitutionRoundingModes} from '../chip-history'
+import {attachHolderHistory} from "../holder-chart"
+import {useResource} from './DataHooks'
+import { usePanelLayout } from './WorkbenchTools'
+import { Term } from './Glossary'
+import { useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
+import type { FormEvent, KeyboardEvent, MouseEvent, PointerEvent, UIEvent } from 'react'
+import { dateText, fmt, today } from '../api'
+import { technicalSeries, dailyTechnicalBars, type TechnicalPoint, type TechnicalSettings } from '../technical'
+import { TechnicalControls, TechnicalReadout, useTechnicalSettings } from './TechnicalControls'
+import { BollingerLines, TechnicalPanels } from './TechnicalPanels'
+import { visibleExtrema } from '../chart-extrema'
+import { ExtremaMarks } from './ExtremaMarks'
+import { useChartNavigation } from './ChartNavigation'
+import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
+import { ChipReadout } from './ChipReadout'
+import type { ChipHistory } from '../chip-history'
+import {
+  candleAtPoint, candleAverages, candleSelectionReducer, emptySelection, finiteNumber,
+  formatLots, formatNetLots, formatInstitutionLots, formatPrice, MOVING_AVERAGES, placeTooltip, plottableCandles, quoteFields, selectedCandleIndex,
+  type CandleRow, type PlottableCandle, type QuoteField,
+} from '../chart'
+import {
+  firstDateIndex,latestViewport, monthViewport, panViewport, resolveViewport, resizeViewport,
+  revealDate, scrollbarGeometryReady, scrollbarOffset, scrollbarStart, viewportAtStart,
+} from '../chart-window'
+
+function FieldValue({ field }: { field: QuoteField }) {
+  return <><span className={field.tone}>{field.value}</span>{field.value !== '—' && <small>{field.unit}</small>}</>
+}
+interface Props {
+  strategyLink?: StrategyChartLink
+  symbol?:string
+  initialHornLookback?:TechnicalSettings['hornLookback']
+  rows: CandleRow[]
+  visibleCount?: number
+  availableFrom?: string | null
+  availableTo?: string | null
+  total?: number
+  rangeVersion?: number
+  onCustomRange?: () => void
+  institutionRounding?: InstitutionRoundingModes
+  onInstitutionRounding?: (who:"foreign"|"trust",mode:InstitutionRounding)=>void
+  brokerRounding?: InstitutionRounding
+  onBrokerRounding?: (mode:InstitutionRounding)=>void
+  brokerMethod?: "daily"|"interval"
+  onBrokerMethod?: (method:"daily"|"interval")=>void
+  chips?: ChipHistory | null
+  chipsLoading?: boolean
+  chipsError?: string
+}
+export function PriceChart({ strategyLink,symbol,initialHornLookback, rows, visibleCount = 126, availableFrom, availableTo, total, rangeVersion, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: Props) {
+  const settings = useTechnicalSettings('day',initialHornLookback)
+  const holders=useResource(symbol&&rows.length?`/indicators/${symbol}/holders?end=${rows.at(-1)?.date||''}&start=${rows[0]?.date||''}`:null,30000)
+  const technical = useMemo(() => {
+    return attachHolderHistory(technicalSeries(dailyTechnicalBars(rows),settings.value),rows.map(r=>r.date),holders.data?.items||[])
+  },[rows,settings.value,holders.data])
+  const span = Number.isFinite(visibleCount) ? Math.max(1, Math.floor(visibleCount)) : 126
+  const valid = useMemo(() => plottableCandles(rows), [rows])
+  // Include every source closing price, even when that day's high/low cannot be plotted.
+  const averages = useMemo(() => new Map<number, Map<string, number | null>>(
+    MOVING_AVERAGES.map(({ period }) => [period, candleAverages(rows, period)]),
+  ), [rows])
+  if (!valid.length) return <div className="empty"><h3>行情尚未匯入</h3><p>可在資料中心查看這檔股票的下載狀態。</p></div>
+  return <>{holders.error&&settings.value.showHolders&&<p className="notice error">大戶週資料讀取失敗：{holders.error}</p>}{holders.loading&&settings.value.showHolders&&<p className="small-note">載入大戶歷史週資料…</p>}<InteractivePriceChart strategyLink={strategyLink} technical={technical} settings={settings} rows={valid} averages={averages} visibleCount={span}
+    availableFrom={availableFrom ?? rows[0]?.date} availableTo={availableTo ?? rows.at(-1)?.date} total={total ?? rows.length}
+    rangeVersion={rangeVersion} onCustomRange={onCustomRange} institutionRounding={institutionRounding} onInstitutionRounding={onInstitutionRounding} brokerMethod={brokerMethod} onBrokerMethod={onBrokerMethod} brokerRounding={brokerRounding} onBrokerRounding={onBrokerRounding} chips={chips} chipsLoading={chipsLoading} chipsError={chipsError}/></>
+}
+interface InteractiveProps {
+  strategyLink?: StrategyChartLink
+  technical: Map<string, TechnicalPoint>
+  settings: ReturnType<typeof useTechnicalSettings>
+  rows: PlottableCandle[]
+  averages: Map<number, Map<string, number | null>>
+  visibleCount: number
+  availableFrom?: string
+  availableTo?: string
+  total: number
+  rangeVersion?: number
+  onCustomRange?: () => void
+  institutionRounding?: InstitutionRoundingModes
+  onInstitutionRounding?: (who:"foreign"|"trust",mode:InstitutionRounding)=>void
+  brokerRounding?: InstitutionRounding
+  onBrokerRounding?: (mode:InstitutionRounding)=>void
+  brokerMethod?: "daily"|"interval"
+  onBrokerMethod?: (method:"daily"|"interval")=>void
+  chips?: ChipHistory | null
+  chipsLoading?: boolean
+  chipsError?: string
+}
+function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
+ const panelLayout=usePanelLayout()
+  const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
+  const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
+  const [viewport, setViewport] = useState(() => latestViewport(allRows, visibleCount))
+  const appliedPreset = useRef(`${visibleCount}:${rangeVersion}`)
+  const [customRange, setCustomRange] = useState(false)
+  const chipDates = useMemo(() => new Map(chips?.items.map(p => [p.date, p]) || []), [chips])
+  const [month, setMonth] = useState(() => allRows.at(-1)!.date.slice(0, 7))
+  const [monthMessage, setMonthMessage] = useState('')
+  const [width, setWidth] = useState(900)
+  const [scrollbarWidth, setScrollbarWidth] = useState(900)
+  const [activePanel,setActivePanel] = useState<string|null>(null)
+  const [pointer, setPointer] = useState({ x: 0, y: 0 })
+  const [subPointer, setSubPointer] = useState<TooltipPoint>({ x: 0, y: 0 })
+  const [tipSize, setTipSize] = useState({ width: 244, height: 232 })
+  const canvasRef = useRef<HTMLDivElement>(null)
+  const scrollbarRef = useRef<HTMLDivElement>(null)
+  const pendingScroll = useRef<number | null>(null)
+  const layoutSyncPending = useRef(true)
+  const userScrollPending = useRef(false)
+  const measuredGeometry = useRef({ canvas: 0, scrollbar: 0 })
+  const tooltipRef = useRef<HTMLDivElement>(null)
+  const helpId = useId(), tooltipId = useId(), plotId = useId()
+  const view = resolveViewport(allRows, viewport, selection.pinnedDate)
+  const rows = useMemo(() => allRows.slice(view.start, view.end), [allRows, view.start, view.end])
+  const extrema = useMemo(() => visibleExtrema(rows), [rows])
+  const visibleAverages = useMemo(() => MOVING_AVERAGES.filter(ma => enabledAverages.has(ma.period)).map(ma => ({
+    ...ma, values: rows.map(row => averages.get(ma.period)?.get(row.date) ?? null),
+  })), [rows, averages, enabledAverages])
+  const plot = { width, height: 300, ...chartHorizontalBounds(settings.value.showVolumeRatio), top: 20, bottom: 28 }
+  const selectedIndex = selectedCandleIndex(rows, selection)
+  const selected = rows[selectedIndex]
+  useStrategyChartDate(strategyLink,selection.pinnedDate || rows[rows.length-1].date,requested=>{
+    const next=firstDateIndex(allRows,requested)
+    const target=allRows[allRows[next]?.date===requested ? next : next-1]
+    if (!target) return {message:'最早可選日期為 '+allRows[0].date+'。'}
+    userScrollPending.current=false
+    setViewport(revealDate(allRows,viewport,target.date,selection.pinnedDate))
+    dispatch({type:'focus',date:target.date})
+    return dateAdjustment(requested,target.date)
+  })
+  const globalSelectedIndex = view.start + selectedIndex
+  const pinned = selection.pinnedDate === selected.date
+  const inspecting = pinned || selection.hoverDate === selected.date
+  const showPriceTooltip = inspecting && activePanel === 'price'
+  const fields = quoteFields(selected)
+  const step = Math.max(1, width - plot.left - plot.right) / rows.length
+  const x = (i: number) => plot.left + step * (i + .5)
+  const navigation = useChartNavigation(canvasRef, {
+    keys: allRows.map(r=>r.date), label: dateText,
+    begin: () => { dispatch({type:'clear'}); setActivePanel(null) },
+    view: { total: allRows.length, start: view.start, count: view.count },
+    bounds: w => ({ left: plot.left, right: w - plot.right, top: plot.top, bottom: plot.height - plot.bottom }),
+    change: (next, zoom) => {
+      userScrollPending.current = false
+      setViewport(viewportAtStart(allRows, next.count, next.start))
+      dispatch({ type: 'clear' }); setActivePanel(null); setMonthMessage('')
+      if (zoom) { setCustomRange(true); onCustomRange?.() }
+    },
+  })
+  const bounds = useMemo(() => {
+    const bands = settings.value.showBoll ? rows.flatMap(r => [technical.get(r.date)?.upper, technical.get(r.date)?.lower]).filter((v): v is number => v != null) : []
+    const ma = [...bands, ...visibleAverages.flatMap(series => series.values).filter((value): value is number => value != null && Number.isFinite(value))]
+    const min = Math.min(...rows.map(row => row.low), ...ma), max = Math.max(...rows.map(row => row.high), ...ma)
+    const padding = (max - min) * .08 || Math.abs(max) * .02 || 1
+    return { min: min - padding, max: max + padding }
+  }, [rows, visibleAverages, technical, settings.value.showBoll])
+  const y = (v: number) => plot.top + (bounds.max - v) / (bounds.max - bounds.min) * (plot.height - plot.top - plot.bottom)
+
+  useEffect(() => { dispatch({ type: 'sync', dates: allRows.map(row => row.date) }) }, [allRows])
+  useLayoutEffect(() => {
+    const preset = `${visibleCount}:${rangeVersion}`
+    if (appliedPreset.current !== preset) {
+      appliedPreset.current = preset
+      setCustomRange(false)
+      layoutSyncPending.current = true
+      userScrollPending.current = false
+      setViewport(resizeViewport(allRows, viewport, visibleCount, selection.pinnedDate))
+      dispatch({ type: 'clear' })
+      setMonthMessage('')
+    }
+  }, [visibleCount, rangeVersion, allRows, viewport, selection.pinnedDate])
+  useLayoutEffect(() => {
+    const element = canvasRef.current
+    if (!element) return
+    const measure = () => {
+      const next = element.getBoundingClientRect().width
+      const barWidth = scrollbarRef.current?.clientWidth ?? 0
+      if (next > 0 && barWidth > 0 && (measuredGeometry.current.canvas !== next || measuredGeometry.current.scrollbar !== barWidth)) {
+        measuredGeometry.current = { canvas: next, scrollbar: barWidth }
+        layoutSyncPending.current = true
+        setWidth(next)
+        setScrollbarWidth(barWidth)
+      }
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    if (scrollbarRef.current) observer.observe(scrollbarRef.current)
+    return () => observer.disconnect()
+  }, [])
+  useLayoutEffect(() => {
+    const element = scrollbarRef.current
+    if (!element) return
+    if (!scrollbarGeometryReady(element.clientWidth, element.scrollWidth, scrollbarWidth, allRows.length, view.count)) return
+    const maxScroll = element.scrollWidth - element.clientWidth
+    // While dragging, the native thumb can be ahead of React's last rendered index.
+    if (userScrollPending.current && !layoutSyncPending.current) {
+      userScrollPending.current = false
+      return
+    }
+    userScrollPending.current = false
+    layoutSyncPending.current = false
+    // Do not snap a user-dragged thumb while it already represents the correct candle.
+    if (scrollbarStart(element.scrollLeft, maxScroll, view.maxStart) === view.start) return
+    const target = scrollbarOffset(view.start, view.maxStart, maxScroll)
+    pendingScroll.current = target
+    element.scrollLeft = target
+  }, [view.start, view.count, view.maxStart, allRows.length, width, scrollbarWidth])
+  useLayoutEffect(() => {
+    const element = tooltipRef.current
+    if (!showPriceTooltip || !element) return
+    let active = true
+    const measure = () => {
+      // Switching panels unmounts this tooltip even while the date stays pinned.
+      // Ignore detached-node notifications and measure each new mount before paint.
+      if (!active || !element.isConnected) return
+      const rect = element.getBoundingClientRect()
+      if (rect.width <= 0 || rect.height <= 0) return
+      setTipSize(old => old.width === rect.width && old.height === rect.height ? old : { width: rect.width, height: rect.height })
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => { active = false; observer.disconnect() }
+  }, [showPriceTooltip, selected.market])
+
+  const drawing = useMemo(() => {
+    const { height: chartHeight, left, right, top, bottom } = plot
+    const step = Math.max(1, width - left - right) / rows.length
+    const x = (i: number) => left + step * (i + .5)
+    const y = (value: number) => top + (bounds.max - value) / (bounds.max - bounds.min) * (chartHeight - top - bottom)
+    const candleWidth = Math.min(10, Math.max(.35, step * .6))
+    const paths = visibleAverages.map(series => ({ ...series, path: series.values.map((value, i) => value == null ? '' : (i === 0 || series.values[i - 1] == null ? 'M' : 'L') + x(i) + ',' + y(value)).join(' ') }))
+    return <>
+      {settings.value.showBoll && <BollingerLines keys={rows.map(r=>r.date)} points={technical} x={x} y={y}/>}
+      {[0, 1, 2, 3, 4].map(i => {
+        const value = bounds.min + (bounds.max - bounds.min) / 4 * i
+        return <g key={i}><line x1={left} x2={width - right} y1={y(value)} y2={y(value)} stroke="#202b3a" strokeDasharray="3 4"/><text x={width - right + 10} y={y(value) + 4} fill="#7e8da2" fontSize="11">{fmt(value, 1)}</text></g>
+      })}
+      {rows.map((row, i) => {
+        const open = row.market === 'emerging' ? null : finiteNumber(row.open)
+        const change = finiteNumber(row.change)
+        const direction = open == null ? change : row.close - open
+        const color = direction == null || direction === 0 ? '#9aa7b8' : direction > 0 ? '#ee7f87' : '#62c7aa'
+        return <g key={row.date}>
+          <line x1={x(i)} x2={x(i)} y1={y(row.high)} y2={y(row.low)} stroke={color} strokeWidth={Math.min(1.2, Math.max(.3, step * .6))}/>
+          {open != null
+            ? <rect x={x(i) - candleWidth / 2} y={Math.min(y(open), y(row.close))} width={candleWidth} height={Math.max(1, Math.abs(y(open) - y(row.close)))} fill={color}/>
+            : <line x1={x(i)} x2={x(i) + candleWidth} y1={y(row.close)} y2={y(row.close)} stroke={color}/>}
+        </g>
+      })}
+      {paths.map(series => <path key={series.period} d={series.path} fill="none" stroke={series.color} strokeWidth="1.2" data-testid={'visible-ma' + series.period} data-ma-period={series.period}/>)}
+      {settings.value.showVolumeRatio && <VolumeRatioOverlay values={rows.map(r=>technical.get(r.date)?.volumeRatio??null)} x={x} plot={plot}/>}
+      <ExtremaMarks anchors={extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) }))}
+        plot={{ x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }}/>
+      {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill="#7e8da2" fontSize="11">{dateText(rows[i].date)}</text>)}
+    </>
+  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema])
+
+  function clearSelection() {
+    userScrollPending.current = false
+    dispatch({ type: 'clear' })
+    setViewport(viewportAtStart(allRows, viewport.count, view.start))
+  }
+  function manualPan(start: number, fromNativeScroll = false) {
+    userScrollPending.current = fromNativeScroll
+    setViewport(viewportAtStart(allRows, viewport.count, start))
+    dispatch({ type: 'clear' })
+    setMonthMessage('')
+  }
+  function shift(direction: -1 | 1) {
+    userScrollPending.current = false
+    setViewport(panViewport(allRows, viewport, direction, selection.pinnedDate))
+    dispatch({ type: 'clear' })
+    setMonthMessage('')
+  }
+  function jump(event: FormEvent) {
+    event.preventDefault()
+    const target = monthViewport(allRows, viewport, month)
+    if (!target) { setMonthMessage(month.replace('-', '/') + ' 尚無可繪製行情，已保留目前位置。'); return }
+    userScrollPending.current = false
+    setViewport(target.viewport)
+    dispatch({ type: 'focus', date: target.date })
+    setMonthMessage('')
+  }
+  function latest() {
+    userScrollPending.current = false
+    setViewport(latestViewport(allRows, viewport.count))
+    dispatch({ type: 'clear' })
+    setMonth(allRows.at(-1)!.date.slice(0, 7))
+    setMonthMessage('')
+  }
+  function scrolled(event: UIEvent<HTMLDivElement>) {
+    const element = event.currentTarget
+    if (layoutSyncPending.current || !scrollbarGeometryReady(element.clientWidth, element.scrollWidth, scrollbarWidth, allRows.length, view.count)) return
+    if (pendingScroll.current != null && Math.abs(element.scrollLeft - pendingScroll.current) < 1.5) {
+      pendingScroll.current = null
+      return
+    }
+    pendingScroll.current = null
+    const next = scrollbarStart(element.scrollLeft, element.scrollWidth - element.clientWidth, view.maxStart)
+    if (next !== view.start) manualPan(next, true)
+  }
+  function scrollKeys(event: KeyboardEvent<HTMLDivElement>) {
+    let next: number
+    switch (event.key) {
+      case 'ArrowLeft': next = view.start - 1; break
+      case 'ArrowRight': next = view.start + 1; break
+      case 'PageUp': next = view.start - Math.max(1, Math.floor(view.count / 2)); break
+      case 'PageDown': next = view.start + Math.max(1, Math.floor(view.count / 2)); break
+      case 'Home': next = 0; break
+      case 'End': next = view.maxStart; break
+      default: return
+    }
+    event.preventDefault()
+    manualPan(next)
+  }
+  function eventPoint(event: PointerEvent<SVGSVGElement> | MouseEvent<SVGSVGElement>) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    return { x: (event.clientX - rect.left) / rect.width * width, y: (event.clientY - rect.top) / rect.height * plot.height }
+  }
+  function move(event: PointerEvent<SVGSVGElement>) {
+    if (navigation.suppressHover()) return
+    setActivePanel('price')
+    if (event.pointerType === 'touch' || pinned) return
+    const point = eventPoint(event), index = candleAtPoint(point.x, point.y, plot, rows.length)
+    setPointer(point)
+    dispatch({ type: 'hover', date: index == null ? null : rows[index].date })
+  }
+  function togglePin(date: string) {
+    userScrollPending.current = false
+    const clearing = selection.pinnedDate === date
+    setViewport(viewportAtStart(allRows, viewport.count, view.start, clearing ? view.end === allRows.length : false))
+    dispatch({ type: 'pin', date })
+  }
+  function pin(event: MouseEvent<SVGSVGElement>) {
+    if (navigation.suppressClick()) return
+    const point = eventPoint(event), index = candleAtPoint(point.x, point.y, plot, rows.length)
+    if (index == null) return
+    event.currentTarget.focus({ preventScroll: true })
+    setPointer(point)
+    togglePin(rows[index].date)
+  }
+  function keyboard(event: KeyboardEvent<SVGSVGElement>) {
+    let index: number
+    if(event.key === 'Escape'){event.preventDefault();clearSelection();return}
+    if (event.key === 'ArrowLeft') index = Math.max(0, globalSelectedIndex - 1)
+    else if (event.key === 'ArrowRight') index = Math.min(allRows.length - 1, globalSelectedIndex + 1)
+    else if (event.key === 'Home') index = 0
+    else if (event.key === 'End') index = allRows.length - 1
+    else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); togglePin(selected.date); return }
+    else return
+    event.preventDefault()
+    const date = allRows[index].date
+    userScrollPending.current = false
+    setViewport(revealDate(allRows, viewport, date, selection.pinnedDate))
+    dispatch({ type: 'focus', date })
+    setMonthMessage('')
+  }
+  const tipPosition = placeTooltip(pinned ? { x: x(selectedIndex), y: y(selected.close) } : pointer, plot, tipSize)
+  const crossY = pinned ? y(selected.close) : Math.max(plot.top, Math.min(plot.height - plot.bottom, pointer.y))
+  const visibleRange = dateText(rows[0].date) + ' — ' + dateText(rows.at(-1)!.date)
+  return <div onPointerLeave={()=>{dispatch({type:"leave"});setActivePanel(null)}} className="price-chart" data-plot-left={plot.left} data-plot-right={plot.right} data-visible-from={rows[0].date} data-visible-to={rows.at(-1)!.date}>
+    <div className="history-navigation">
+      <form className="history-month-jump" onSubmit={jump}>
+        <label>跳至年月<input aria-label="跳至年月" type="month" value={month}
+          min={availableFrom?.slice(0, 7)} max={availableTo?.slice(0, 7)} required onChange={event => setMonth(event.target.value)}/></label>
+        <button type="submit">跳轉</button>
+      </form>
+      <button type="button" onClick={latest}>回到最新</button>
+    </div>
+    {monthMessage && <div className="history-message" role="status">{monthMessage}</div>}
+    <div className="history-visible-range" data-testid="chart-visible-range"><span>可見日期</span><strong>{visibleRange}</strong><small>{customRange ? '自訂 · ' : ''}{fmt(view.count)} 根日 K</small></div>
+    <section className="candle-info" data-testid="candle-info" data-selected-date={selected.date} aria-label="所選交易日行情">
+      <div className="candle-info-heading">
+        <strong>{dateText(selected.date)}</strong>
+        <span className={'candle-selection-mode ' + (pinned ? 'pinned' : '')}>{pinned ? '固定日期' : inspecting ? '游標日期' : viewport.followLatest && view.end === allRows.length ? '最新交易日' : '可見區間末日'}</span>
+        {pinned && <button type="button" className="unpin-button" onClick={clearSelection}>取消固定</button>}
+      </div>
+      <dl className="candle-quote-grid">{fields.map(field => <div key={field.key} data-field={field.key}><dt>{field.label}</dt><dd><FieldValue field={field}/></dd></div>)}</dl>
+      {selected.market === 'emerging' && <p className="candle-emerging-note">興櫃無開盤價；前日均價獨立列示。</p>}
+    </section>
+    <TechnicalControls settings={settings}/>
+    <TechnicalReadout point={technical.get(selected.date)} settings={settings.value}/>
+    <div className="moving-average-legend" aria-label="均線顯示設定">
+      {MOVING_AVERAGES.map(ma => <button type="button" key={ma.period} aria-pressed={enabledAverages.has(ma.period)}
+        aria-label={'MA' + ma.period + ' 均線'} className={enabledAverages.has(ma.period) ? 'is-enabled' : ''}
+        title={'切換 MA' + ma.period + '；數值對應 ' + dateText(selected.date)}
+        onClick={() => setEnabledAverages(previous => { const next = new Set(previous); if (next.has(ma.period)) next.delete(ma.period); else next.add(ma.period); return next })}>
+        <i style={{ backgroundColor: ma.color }}/><Term term={"MA"+ma.period}/><strong>{formatPrice(averages.get(ma.period)?.get(selected.date))}</strong>
+      </button>)}
+    </div>
+    <div className="chart-canvas" ref={canvasRef}>
+      <svg id={plotId} viewBox={'0 0 ' + width + ' ' + plot.height} role="img" tabIndex={0}
+        aria-label="互動 K 線圖：拖曳框選放大、Ctrl＋滾輪縮放；點擊固定日期，左右鍵選日"
+        aria-describedby={helpId} data-testid="candle-plot"
+        onPointerMove={move} onPointerLeave={() => setActivePanel(null)} onClick={pin} onKeyDown={keyboard}>
+        {drawing}
+        {inspecting && <g className="candle-crosshair" pointerEvents="none">
+          <line x1={x(selectedIndex)} x2={x(selectedIndex)} y1={plot.top} y2={plot.height - plot.bottom} stroke="#91a6be" strokeDasharray="3 4"/>
+          <line x1={plot.left} x2={width - plot.right} y1={crossY} y2={crossY} stroke="#91a6be" strokeDasharray="3 4" opacity=".55"/>
+          <circle cx={x(selectedIndex)} cy={y(selected.close)} r="3" fill="#dec18c" stroke="#121a25"/>
+        </g>}
+      </svg>
+      {showPriceTooltip && <div ref={tooltipRef} id={tooltipId} role="tooltip" className="candle-tooltip" data-testid="candle-tooltip"
+        style={{ left: tipPosition.x, top: tipPosition.y }} data-selected-date={selected.date}>
+        <div className="candle-tooltip-heading"><strong>{dateText(selected.date)}</strong><span>{pinned ? '已固定' : '點擊固定'}</span></div>
+        <dl>{fields.map(field => <div key={field.key}><dt>{field.label}</dt><dd><FieldValue field={field}/></dd></div>)}</dl>
+        <div className="candle-tooltip-volume">{volumeTooltip(technical.get(selected.date))}</div>
+        {selected.market === 'emerging' && <div className="candle-tooltip-note">興櫃無開盤價</div>}
+      </div>}
+    </div>
+    <div className="chart-legend"><span>均線不足計算天數時顯示「—」</span><span>價格未還原 · 紅漲綠跌</span></div>
+    <div className="history-scroll-controls">
+      <button type="button" disabled={view.start === 0} onClick={() => shift(-1)} aria-label="查看較早行情">← 較早</button>
+      <div ref={scrollbarRef} className={'history-scrollbar ' + (view.maxStart === 0 ? 'is-disabled' : '')}
+        role="scrollbar" tabIndex={view.maxStart ? 0 : -1} aria-label="歷史行情水平捲軸" aria-orientation="horizontal"
+        aria-controls={plotId} aria-valuemin={0} aria-valuemax={view.maxStart} aria-valuenow={view.start}
+        aria-valuetext={visibleRange} aria-disabled={view.maxStart === 0} onScroll={scrolled} onKeyDown={scrollKeys}>
+        <div aria-hidden="true" style={{ width: Math.max(scrollbarWidth, scrollbarWidth * allRows.length / view.count), height: 1 }}/>
+      </div>
+      <button type="button" disabled={view.end === allRows.length} onClick={() => shift(1)} aria-label="查看較近行情">較近 →</button>
+    </div>
+    <div className="history-loaded-range"><button disabled={!navigation.canBack} onClick={navigation.back}>返回上一範圍</button><span>已載入 {dateText(availableFrom)} — {dateText(availableTo)}</span><span>{fmt(total)} 筆{view.maxStart === 0 ? ' · 已顯示全部可用 K 棒' : ''}</span></div>
+    {([
+      ...(panelLayout.volume ? ['volume'] as const : []),
+      ...(panelLayout.institutional ? ['foreign_net','broker_net'] as const : []),
+      ...(panelLayout.brokerBranchCounts ? ['broker_branch_counts'] as const : []),
+      ...(panelLayout.institutional ? ['trust_net'] as const : []),
+    ]).map(field=>{
+      const isCount = field === 'broker_branch_counts'
+      const label = {volume:'成交量',foreign_net:'外資買賣超',broker_net:'主力買賣超',trust_net:'投信買賣超',broker_branch_counts:'買賣家數差'}[field]
+      const counts = chipDates.get(selected.date)?.broker_branch_counts
+      const valueAt = (row: PlottableCandle) => field === 'broker_branch_counts'
+        ? chipDates.get(row.date)?.broker_branch_counts?.difference ?? null
+        : finiteNumber(row[field])
+      const v = valueAt(selected), max = Math.max(1,...rows.map(r=>Math.abs(valueAt(r)??0))), h=60, base=30
+      const quantity = isCount ? v == null ? '—' : (v>0?'+':'')+v : field === 'volume' ? formatLots(v) : field === 'broker_net' ? formatNetLots(v) : formatInstitutionLots(v)
+      const unit = isCount ? '家' : '張'
+      const detail = isCount ? `買家數 ${counts?.buyers??'—'} 家 · 賣家數 ${counts?.sellers??'—'} 家` : ''
+      let reason = ''
+      if (v == null) {
+        if (!isCount) reason = '該日資料缺漏'
+        else if (chipsLoading) reason = '載入分點資料中'
+        else if (chipsError) reason = '分點資料讀取失敗'
+        else if (selected.provisional || selected.date===today()) reason = '尚未取得當日盤後分點資料'
+        else reason = '缺少完整分點日明細'
+      }
+      const at=(e:PointerEvent<SVGSVGElement>|MouseEvent<SVGSVGElement>)=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*width;return px<plot.left||px>=width-plot.right?null:Math.min(rows.length-1,Math.floor((px-plot.left)/step))}
+      function hoverSubchart(event: PointerEvent<SVGSVGElement>) {
+        const index = at(event)
+        const rect = event.currentTarget.getBoundingClientRect()
+        const yInPlot = (event.clientY - rect.top) / rect.height * panelLayout.height
+        if (index == null || event.pointerType === 'touch' || (field === 'volume' && (yInPlot < 12 || yInPlot >= panelLayout.height - 20))) {
+          setActivePanel(null)
+          return
+        }
+        setActivePanel(field)
+        setSubPointer(subchartPoint(event))
+        if (!pinned) {
+          setPointer({ x: x(index), y: y(rows[index].close) })
+          dispatch({ type: 'hover', date: rows[index].date })
+        }
+      }
+      if(field==='volume')return <section className="volume-strip combined-volume" key={field} data-selected-date={selected.date}>
+        <div className="volume-readout"><b>成交量（張）</b><time>{dateText(selected.date)}</time></div><VolumeReadout point={technical.get(selected.date)}/>
+        <VolumePlot keys={rows.map(r=>r.date)} points={technical} selectedKey={selected.date} width={width} height={panelLayout.height} left={plot.left} right={plot.right} inspecting={inspecting}
+          onHover={hoverSubchart} onLeave={()=>setActivePanel(null)}
+          onPin={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyboard={keyboard}/>
+        {activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {volumeTooltip(technical.get(selected.date))}</SubchartTooltip>}
+      </section>
+      return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={v==null||v===0?'muted':v>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}</div>{!isCount&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
+      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke="#91a6be" strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?'#ee7f87':'#62c7aa'}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke="#243044"/>{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke="#91a6be" strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}</SubchartTooltip>}</section>
+    })}
+    <TechnicalPanels onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
+    <p id={helpId} className="candle-help">按住 K 線水平拖曳框選時間；Escape 取消框選。按住 Ctrl 並向上滾動可放大，向下滾動可縮小。單獨滾動可捲動頁面。點擊固定日期。籌碼累計以選取日期為截止日，均線使用完整歷史。固定日期後，右側 SOP 會顯示該日的分析。</p>
+  </div>
+}
+

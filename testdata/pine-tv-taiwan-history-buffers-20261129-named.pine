@@ -1,0 +1,6 @@
+//@version=6
+indicator("TW v6 buffer named", precision=8, calc_bars_count=12)
+max_bars_back(num=8, var=close)
+float out = close[3]
+log.info("HBC|named|" + str.tostring(bar_index) + "|" + str.tostring(time) + "|" + str.tostring(time_close) + "|" + str.tostring(open) + "|" + str.tostring(high) + "|" + str.tostring(low) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + (na(out) ? "~" : str.tostring(out,"#.########")))
+plot(out)

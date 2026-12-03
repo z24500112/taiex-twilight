@@ -1,0 +1,2319 @@
+{
+  "fixture": "pine-tv-taiwan-drawings-20261126.json",
+  "method": "stock-drawing-geometry-and-diagnostic-replay",
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "de5b087105d98b06b1cbfc783ae9a3b398ce3778661a2d6e701768ad590b77df",
+    "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "market": {
+    "symbol": "TWSE_DLY:2330",
+    "timeframe": "1D",
+    "range": [
+      "2025-01-06",
+      "2026-11-20"
+    ],
+    "history": {
+      "file": "pine-tv-taiwan-halts-20261124-2330-1D-v6.csv.gz",
+      "csv_sha256": "94899e45ab06fff5030fbe4c0a300b7631d416f35fdbbb7867437ca0eb06fb4f",
+      "rows": 454
+    }
+  },
+  "cases": [
+    {
+      "id": "line-v6",
+      "group": "line",
+      "version": 6,
+      "source_sha256": "46f530855e2d08632d23e97acfb99c3e192b51fcb7c7419f3e2293c4a984a814",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DLClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 2.2737367544323206e-13
+        },
+        "DLBackAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLVerticalAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLVerticalOther": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLCopyX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLBefore": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLAfter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5940,
+        "missing": 1316,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 4,
+            "expected": 4,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "lines.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "lines.0.x1": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "lines.0.x2": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "lines.0.y1": {
+            "actual": 2085,
+            "expected": 2085,
+            "matched": true
+          },
+          "lines.0.y2": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "lines.3.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "lines.3.x1": {
+            "actual": 1794963600000,
+            "expected": 1794963600000,
+            "matched": true
+          },
+          "lines.3.x2": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "lines.3.y1": {
+            "actual": 2195,
+            "expected": 2195,
+            "matched": true
+          },
+          "lines.3.y2": {
+            "actual": 1995,
+            "expected": 1995,
+            "matched": true
+          }
+        },
+        "compared": 13,
+        "differences": 0
+      }
+    },
+    {
+      "id": "box-label-v6",
+      "group": "box-label",
+      "version": 6,
+      "source_sha256": "843c5e80c8fe3883f703cf52aaa15e9349f315ab6649994b349825ed7ec6996a",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DBClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DBBoxes": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBLabels": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 722,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "boxes.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.0.left": {
+            "actual": 454,
+            "expected": 454,
+            "matched": true
+          },
+          "boxes.0.right": {
+            "actual": 451,
+            "expected": 451,
+            "matched": true
+          },
+          "boxes.0.top": {
+            "actual": 1970,
+            "expected": 1970,
+            "matched": true
+          },
+          "boxes.0.bottom": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "boxes.1.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.1.left": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "boxes.1.right": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "boxes.1.top": {
+            "actual": 2065,
+            "expected": 2065,
+            "matched": true
+          },
+          "boxes.1.bottom": {
+            "actual": 1965,
+            "expected": 1965,
+            "matched": true
+          },
+          "labels.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "labels.0.x": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "labels.0.y": {
+            "actual": 2165,
+            "expected": 2165,
+            "matched": true
+          },
+          "labels.0.text": {
+            "actual": "Start",
+            "expected": "Start",
+            "matched": true
+          },
+          "labels.1.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "labels.1.x": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "labels.1.y": {
+            "actual": 2005,
+            "expected": 2005,
+            "matched": true
+          },
+          "labels.1.text": {
+            "actual": "Finish",
+            "expected": "Finish",
+            "matched": true
+          }
+        },
+        "compared": 21,
+        "differences": 0
+      }
+    },
+    {
+      "id": "line-v5",
+      "group": "line",
+      "version": 5,
+      "source_sha256": "e88f1a3328aa806eb489de69d3022f933a745beba6936d2a5fa365d482505b61",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DLClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 2.2737367544323206e-13
+        },
+        "DLBackAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLVerticalAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLVerticalOther": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLCopyX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLBefore": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLAfter": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5940,
+        "missing": 1316,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 4,
+            "expected": 4,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "lines.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "lines.0.x1": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "lines.0.x2": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "lines.0.y1": {
+            "actual": 2085,
+            "expected": 2085,
+            "matched": true
+          },
+          "lines.0.y2": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "lines.3.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "lines.3.x1": {
+            "actual": 1794963600000,
+            "expected": 1794963600000,
+            "matched": true
+          },
+          "lines.3.x2": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "lines.3.y1": {
+            "actual": 2195,
+            "expected": 2195,
+            "matched": true
+          },
+          "lines.3.y2": {
+            "actual": 1995,
+            "expected": 1995,
+            "matched": true
+          }
+        },
+        "compared": 13,
+        "differences": 0
+      }
+    },
+    {
+      "id": "box-label-v5",
+      "group": "box-label",
+      "version": 5,
+      "source_sha256": "17b9dd68eb06069a6bbe0a641ea6af8fc35abb971f4b6fd33798a00da5f2ded7",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DBClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DBBoxes": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBLabels": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 722,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "boxes.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.0.left": {
+            "actual": 454,
+            "expected": 454,
+            "matched": true
+          },
+          "boxes.0.right": {
+            "actual": 451,
+            "expected": 451,
+            "matched": true
+          },
+          "boxes.0.top": {
+            "actual": 1970,
+            "expected": 1970,
+            "matched": true
+          },
+          "boxes.0.bottom": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "boxes.1.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.1.left": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "boxes.1.right": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "boxes.1.top": {
+            "actual": 2065,
+            "expected": 2065,
+            "matched": true
+          },
+          "boxes.1.bottom": {
+            "actual": 1965,
+            "expected": 1965,
+            "matched": true
+          },
+          "labels.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "labels.0.x": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "labels.0.y": {
+            "actual": 2165,
+            "expected": 2165,
+            "matched": true
+          },
+          "labels.0.text": {
+            "actual": "Start",
+            "expected": "Start",
+            "matched": true
+          },
+          "labels.1.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "labels.1.x": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "labels.1.y": {
+            "actual": 2005,
+            "expected": 2005,
+            "matched": true
+          },
+          "labels.1.text": {
+            "actual": "Finish",
+            "expected": "Finish",
+            "matched": true
+          }
+        },
+        "compared": 21,
+        "differences": 0
+      }
+    },
+    {
+      "id": "line-v4",
+      "group": "line",
+      "version": 4,
+      "source_sha256": "c554e177d8ccaa5f9a94639466888a5e4fd4d33552eca0451c38e083b0071de2",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DLClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLMainRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 2.2737367544323206e-13
+        },
+        "DLBackAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLBackRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLVerticalAt": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLVerticalOther": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DLCopyX1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyX2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLCopyY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DLDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 5346,
+        "missing": 1266,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 4,
+            "expected": 4,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "lines.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "lines.0.x1": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "lines.0.x2": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "lines.0.y1": {
+            "actual": 2085,
+            "expected": 2085,
+            "matched": true
+          },
+          "lines.0.y2": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "lines.3.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "lines.3.x1": {
+            "actual": 1794963600000,
+            "expected": 1794963600000,
+            "matched": true
+          },
+          "lines.3.x2": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "lines.3.y1": {
+            "actual": 2195,
+            "expected": 2195,
+            "matched": true
+          },
+          "lines.3.y2": {
+            "actual": 1995,
+            "expected": 1995,
+            "matched": true
+          }
+        },
+        "compared": 13,
+        "differences": 0
+      }
+    },
+    {
+      "id": "box-label-v4",
+      "group": "box-label",
+      "version": 4,
+      "source_sha256": "35678935b1aeb68da667eadb4cf8337cb3d20fff7ad7ca13fd535a056307d406",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DBClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBCopyBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBStartText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBEndText": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DBDeleted": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 4752,
+        "missing": 672,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 0,
+            "expected": 0,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "boxes.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.0.left": {
+            "actual": 454,
+            "expected": 454,
+            "matched": true
+          },
+          "boxes.0.right": {
+            "actual": 451,
+            "expected": 451,
+            "matched": true
+          },
+          "boxes.0.top": {
+            "actual": 1970,
+            "expected": 1970,
+            "matched": true
+          },
+          "boxes.0.bottom": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "boxes.1.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.1.left": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "boxes.1.right": {
+            "actual": 455,
+            "expected": 455,
+            "matched": true
+          },
+          "boxes.1.top": {
+            "actual": 2065,
+            "expected": 2065,
+            "matched": true
+          },
+          "boxes.1.bottom": {
+            "actual": 1965,
+            "expected": 1965,
+            "matched": true
+          },
+          "labels.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "labels.0.x": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "labels.0.y": {
+            "actual": 2165,
+            "expected": 2165,
+            "matched": true
+          },
+          "labels.0.text": {
+            "actual": "Start",
+            "expected": "Start",
+            "matched": true
+          },
+          "labels.1.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "labels.1.x": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "labels.1.y": {
+            "actual": 2005,
+            "expected": 2005,
+            "matched": true
+          },
+          "labels.1.text": {
+            "actual": "Finish",
+            "expected": "Finish",
+            "matched": true
+          }
+        },
+        "compared": 21,
+        "differences": 0
+      }
+    },
+    {
+      "id": "point-v5",
+      "group": "point",
+      "version": 5,
+      "source_sha256": "b8c417124771f8430b2dd96029724f063189e760e7377a3eea9b0cb4d59349be",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DPClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPLabelX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPLabelY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPPointA": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPPointD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPCopy": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexNoTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DPTimeNoIndex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DPNowTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPNowIndex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 6534,
+        "missing": 1094,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "lines.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "lines.0.x1": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "lines.0.x2": {
+            "actual": 453,
+            "expected": 453,
+            "matched": true
+          },
+          "lines.0.y1": {
+            "actual": 2085,
+            "expected": 2085,
+            "matched": true
+          },
+          "lines.0.y2": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "lines.1.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "lines.1.x1": {
+            "actual": 1794963600000,
+            "expected": 1794963600000,
+            "matched": true
+          },
+          "lines.1.x2": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "lines.1.y1": {
+            "actual": 2210,
+            "expected": 2210,
+            "matched": true
+          },
+          "lines.1.y2": {
+            "actual": 2000,
+            "expected": 2000,
+            "matched": true
+          },
+          "boxes.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.0.left": {
+            "actual": 451,
+            "expected": 451,
+            "matched": true
+          },
+          "boxes.0.right": {
+            "actual": 454,
+            "expected": 454,
+            "matched": true
+          },
+          "boxes.0.top": {
+            "actual": 2075,
+            "expected": 2075,
+            "matched": true
+          },
+          "boxes.0.bottom": {
+            "actual": 1955,
+            "expected": 1955,
+            "matched": true
+          },
+          "labels.0.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "labels.0.x": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "labels.0.y": {
+            "actual": 2000,
+            "expected": 2000,
+            "matched": true
+          }
+        },
+        "compared": 21,
+        "differences": 0
+      }
+    },
+    {
+      "id": "point-v6",
+      "group": "point",
+      "version": 6,
+      "source_sha256": "102beaeb731163626dcb80632b3c5730437d8d306b2e1910bba9dfeb7bfc497b",
+      "status": "model",
+      "bars": 297,
+      "unpaired": [
+        1795395600000,
+        1795482000000,
+        1795568400000
+      ],
+      "checks": {
+        "DPClock": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeY1": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPTimeY2": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxLeft": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxRight": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxTop": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPBoxBottom": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPLabelX": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPLabelY": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPPointA": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPPointD": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPCopy": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPIndexNoTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DPTimeNoIndex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 297,
+          "firstValid": null,
+          "lastValid": null,
+          "maxError": 0
+        },
+        "DPNowTime": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "DPNowIndex": {
+          "compared": 297,
+          "differences": 0,
+          "missing": 25,
+          "firstValid": 1759798800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "totals": {
+        "compared": 6534,
+        "missing": 1094,
+        "differences": 0
+      },
+      "geometry": {
+        "time": 1795136400000,
+        "index": 453,
+        "checks": {
+          "lines.count": {
+            "actual": 2,
+            "expected": 2,
+            "matched": true
+          },
+          "boxes.count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "labels.count": {
+            "actual": 1,
+            "expected": 1,
+            "matched": true
+          },
+          "lines.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "lines.0.x1": {
+            "actual": 452,
+            "expected": 452,
+            "matched": true
+          },
+          "lines.0.x2": {
+            "actual": 453,
+            "expected": 453,
+            "matched": true
+          },
+          "lines.0.y1": {
+            "actual": 2085,
+            "expected": 2085,
+            "matched": true
+          },
+          "lines.0.y2": {
+            "actual": 2060,
+            "expected": 2060,
+            "matched": true
+          },
+          "lines.1.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "lines.1.x1": {
+            "actual": 1794963600000,
+            "expected": 1794963600000,
+            "matched": true
+          },
+          "lines.1.x2": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "lines.1.y1": {
+            "actual": 2210,
+            "expected": 2210,
+            "matched": true
+          },
+          "lines.1.y2": {
+            "actual": 2000,
+            "expected": 2000,
+            "matched": true
+          },
+          "boxes.0.xloc": {
+            "actual": "bar_index",
+            "expected": "bar_index",
+            "matched": true
+          },
+          "boxes.0.left": {
+            "actual": 451,
+            "expected": 451,
+            "matched": true
+          },
+          "boxes.0.right": {
+            "actual": 454,
+            "expected": 454,
+            "matched": true
+          },
+          "boxes.0.top": {
+            "actual": 2075,
+            "expected": 2075,
+            "matched": true
+          },
+          "boxes.0.bottom": {
+            "actual": 1955,
+            "expected": 1955,
+            "matched": true
+          },
+          "labels.0.xloc": {
+            "actual": "bar_time",
+            "expected": "bar_time",
+            "matched": true
+          },
+          "labels.0.x": {
+            "actual": 1795136400000,
+            "expected": 1795136400000,
+            "matched": true
+          },
+          "labels.0.y": {
+            "actual": 2000,
+            "expected": 2000,
+            "matched": true
+          }
+        },
+        "compared": 21,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-line-copy",
+      "version": 4,
+      "source_sha256": "667f7675e089b0d5f53889947b77b8b8abaa20e7d8dadac5380c36b9baa16a5f",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 16 行，第 1 欄：Pine Script v4 Error at @L16:C0: Could not find function or function reference 'line.copy'.",
+      "line": 16,
+      "column": 1,
+      "bar": null,
+      "code": null,
+      "matched": true,
+      "native": {
+        "message": "Could not find function or function reference 'line.copy'.",
+        "line": 16,
+        "column": 1,
+        "bar": null,
+        "code": null
+      }
+    },
+    {
+      "id": "v4-box-copy",
+      "version": 4,
+      "source_sha256": "5c4999cd9bd7e9c4d40dc5ee0d78b1c2ac86042d785b17f2235e89fd279900d7",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 14 行，第 1 欄：Pine Script v4 Error at @L14:C0: Could not find function or function reference 'box.copy'.",
+      "line": 14,
+      "column": 1,
+      "bar": null,
+      "code": null,
+      "matched": true,
+      "native": {
+        "message": "Could not find function or function reference 'box.copy'.",
+        "line": 14,
+        "column": 1,
+        "bar": null,
+        "code": null
+      }
+    },
+    {
+      "id": "v4-box-all",
+      "version": 4,
+      "source_sha256": "aa5406cb541b93594d659046fa9a008a230612c0152e5cf51ff2de24b42a456b",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 32 行，第 1 欄：Pine Script v4 Error at @L32:C0: Undeclared identifier 'box.all';",
+      "line": 32,
+      "column": 1,
+      "bar": null,
+      "code": null,
+      "matched": true,
+      "native": {
+        "message": "Undeclared identifier 'box.all';",
+        "line": 32,
+        "column": 1,
+        "bar": null,
+        "code": null
+      }
+    },
+    {
+      "id": "v4-line-all",
+      "version": 4,
+      "source_sha256": "987a42485b099bd6d1a029f042bdd15a47ee5776ec2f9a0d29a49e6c526eadf2",
+      "status": "diagnostic",
+      "phase": "compile",
+      "message": "第 28 行，第 1 欄：Pine Script v4 Error at @L28:C0: Undeclared identifier 'line.all';",
+      "line": 28,
+      "column": 1,
+      "bar": null,
+      "code": null,
+      "matched": true,
+      "native": {
+        "message": "Undeclared identifier 'line.all';",
+        "line": 28,
+        "column": 1,
+        "bar": null,
+        "code": null
+      }
+    },
+    {
+      "id": "v6-time-line-price",
+      "version": 6,
+      "source_sha256": "83b21fb7aab0ccf829f702d7d5c5126716e4c4c49f837e0672e506411fb14f4b",
+      "status": "diagnostic",
+      "phase": "runtime",
+      "message": "RE10119 · Error on bar 0: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'.（第 4 行）",
+      "line": 4,
+      "column": null,
+      "bar": 0,
+      "code": "RE10119",
+      "matched": true,
+      "native": {
+        "message": "'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'.",
+        "line": 4,
+        "column": null,
+        "bar": 0,
+        "code": "RE10119"
+      }
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "inputBars": 454,
+    "values": {
+      "compared": 45738,
+      "missing": 8202,
+      "differences": 0
+    },
+    "geometry": {
+      "compared": 144,
+      "differences": 0
+    },
+    "diagnostics": 5
+  },
+  "passed": true
+}

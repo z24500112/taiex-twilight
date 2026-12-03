@@ -1,0 +1,1576 @@
+{
+  "fixture": "pine-tv-taiwan-trix-20261127.json",
+  "fixture_sha256": "904b295ab1acef86166e762258b75a26c7ca528f4f21a5c4d855c859d1734f43",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "cutoff": "2026-11-26",
+  "firstInput": 1755133200000,
+  "firstSource": 1756688400000,
+  "last": 1795654800000,
+  "inputBars": 312,
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-trix-20261127-v1.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            20959114,
+            -30.335727435133464,
+            -44.75806881612421,
+            -38.3895377538108,
+            -6.368531062313409,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-trix-20261127-v2.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            20878700,
+            -29.483321143173313,
+            -44.71311770307018,
+            -38.380547531199994,
+            -6.332570171870188,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-trix-20261127-v3.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            20785618,
+            -29.483321143173313,
+            -44.71311770307018,
+            -38.380547531199994,
+            -6.332570171870188,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-v4.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            20725699,
+            -30.335727435133464,
+            -44.75806881612421,
+            -38.3895377538108,
+            -6.368531062313409,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-trix-20261127-v5.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            20648789,
+            -29.483321143173313,
+            -44.71311770307018,
+            -38.380547531199994,
+            -6.332570171870188,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-v6.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            20598137,
+            -29.483321143173313,
+            -44.71311770307018,
+            -38.380547531199994,
+            -6.332570171870188,
+            0
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "TRIX signal": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Histogram": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 50,
+            "firstValid": 1763341200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Cross": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 1794,
+          "missing": 154,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "components": [
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-components-v4.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            21315902,
+            7.684783943522785,
+            7.674485700683729,
+            7.6722590726860975,
+            7.678155736914733,
+            -0.0029483321143173313,
+            -0.0029483321143173313,
+            -29.483321143173313,
+            7.690744952743135,
+            7.7227206751005735,
+            7.7540198574927235,
+            -44.71311770307018
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Log price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "First EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 3,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Second EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 7,
+            "firstValid": 1757552400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Third EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": 1758070800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One bar change": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Subtraction": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1758243600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long second": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 27,
+            "firstValid": 1760403600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long third": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 41,
+            "firstValid": 1762218000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3588,
+          "missing": 180,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Log price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "First EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 3,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Second EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 7,
+            "firstValid": 1757552400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Third EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": 1758070800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One bar change": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Subtraction": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1758243600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long second": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 27,
+            "firstValid": 1760403600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long third": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 41,
+            "firstValid": 1762218000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3588,
+          "missing": 180,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-components-v6.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            21256556,
+            7.684783943522785,
+            7.674485700683729,
+            7.6722590726860975,
+            7.678155736914733,
+            -0.0029483321143173313,
+            -0.0029483321143173313,
+            -29.483321143173313,
+            7.690744952743135,
+            7.7227206751005735,
+            7.7540198574927235,
+            -44.71311770307018
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Log price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "First EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 3,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Second EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 7,
+            "firstValid": 1757552400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Third EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": 1758070800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One bar change": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Subtraction": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1758243600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long second": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 27,
+            "firstValid": 1760403600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long third": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 41,
+            "firstValid": 1762218000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3588,
+          "missing": 180,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Log price": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "First EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 3,
+            "firstValid": 1757034000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Second EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 7,
+            "firstValid": 1757552400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Third EMA": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 11,
+            "firstValid": 1758070800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "One bar change": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Subtraction": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Fast TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 12,
+            "firstValid": 1758157200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 13,
+            "firstValid": 1758243600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long second": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 27,
+            "firstValid": 1760403600000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Long third": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 41,
+            "firstValid": 1762218000000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Slow TRIX": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 42,
+            "firstValid": 1762304400000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 3588,
+          "missing": 180,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-seed-v6.pine",
+      "first": 1756774800000,
+      "bars": 299,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            21723649,
+            300,
+            2857142857142857,
+            -4285714285714285,
+            -1428571428571428,
+            null,
+            0.5000000000000001,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "native": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Index": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny middle": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny last": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Extreme unit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "Extreme pair": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Extreme triple": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 303,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "Shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Index": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny middle": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny last": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Tiny first": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Extreme unit": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 299,
+            "firstValid": null,
+            "lastValid": null,
+            "maxError": 0
+          },
+          "Extreme pair": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Extreme triple": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 1,
+            "firstValid": 1756861200000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 303,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Could not find function or function reference 'trix'.",
+      "matched": true
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Could not find function or function reference 'trix'.",
+      "matched": true
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Could not find function or function reference 'trix'.",
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Could not find function or function reference 'trix'.",
+      "matched": true
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v5.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Could not find function or function reference 'ta.trix'",
+      "matched": true
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-trix-20261127-lookup-v6.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Could not find function or function reference 'ta.trix' (CE10271)",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

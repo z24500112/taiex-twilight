@@ -1,0 +1,41 @@
+//@version=6
+indicator("TW equity polyline retention v6", overlay=true, max_polylines_count=3, calc_bars_count=36, precision=8)
+int before = array.size(polyline.all)
+array<polyline> snapshot = polyline.all
+var polyline latest = na
+var polyline first = na
+var array<polyline> created = array.new<polyline>()
+if bar_index >= 2
+    bool byTime = bar_index % 2 == 0
+    chart.point a = chart.point.new(time[2], bar_index - 2, low[2])
+    chart.point b = chart.point.new(time[1], bar_index - 1, high[1])
+    chart.point c = chart.point.now(close)
+    array<chart.point> vertices = array.from(a, b, c)
+    latest := polyline.new(vertices, curved=bar_index % 3 == 0, closed=bar_index % 4 == 0, xloc=byTime ? xloc.bar_time : xloc.bar_index, line_color=color.blue, fill_color=color.new(color.orange, 82), line_style=line.style_dashed, line_width=2)
+    if na(first)
+        first := latest
+    array.push(created, latest)
+    b.price := open
+    array.clear(vertices)
+int added = array.size(polyline.all)
+int oldest = added > 0 ? array.indexof(created, array.first(polyline.all)) : -1
+int newest = added > 0 ? array.indexof(created, array.last(polyline.all)) : -1
+if bar_index % 7 == 4 and added > 0
+    polyline.delete(array.first(polyline.all))
+if bar_index % 7 == 5
+    polyline.delete(latest)
+    polyline.delete(latest)
+if bar_index % 7 == 6
+    polyline.delete(first)
+plot(bar_index, "PL ordinal")
+plot(time, "PL time")
+plot(time_close, "PL close time")
+plot(volume, "PL volume")
+plot(before, "PL before")
+plot(added, "PL after create")
+plot(array.size(snapshot), "PL saved list")
+plot(array.size(polyline.all), "PL after delete")
+plot(oldest, "PL oldest")
+plot(newest, "PL newest")
+plot(array.indexof(polyline.all, latest), "PL kept latest")
+plot(array.indexof(polyline.all, first), "PL kept first")

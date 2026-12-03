@@ -1,0 +1,29 @@
+//@version=6
+indicator("Pine Taiwan CBC 6 320", overlay=true, calc_bars_count=320)
+snapshot(int salt) =>
+    [time, time_close, bar_index, close, close[1], ta.sma(close, 3), ta.cum(1) + salt]
+num(float v) => str.tostring(v, "0.##########")
+pack(int o, int c, int i, float v, float p, float a, float m) =>
+    str.tostring(o) + "," + str.tostring(c) + "," + str.tostring(i) + "," + num(v) + "," + num(p) + "," + num(a) + "," + num(m)
+[sameME_openAt, sameME_closeAt, sameME_idx, sameME_price, sameME_prior, sameME_mean, sameME_memory] = request.security("TPEX:6488", "1M", snapshot(100), lookahead=barmerge.lookahead_on)
+[sameMC_openAt, sameMC_closeAt, sameMC_idx, sameMC_price, sameMC_prior, sameMC_mean, sameMC_memory] = request.security("TPEX:6488", "1M", snapshot(101), lookahead=barmerge.lookahead_off)
+[crossME_openAt, crossME_closeAt, crossME_idx, crossME_price, crossME_prior, crossME_mean, crossME_memory] = request.security("TWSE_DLY:2330", "1M", snapshot(102), lookahead=barmerge.lookahead_on)
+[crossMC_openAt, crossMC_closeAt, crossMC_idx, crossMC_price, crossMC_prior, crossMC_mean, crossMC_memory] = request.security("TWSE_DLY:2330", "1M", snapshot(103), lookahead=barmerge.lookahead_off)
+[sameM2000_openAt, sameM2000_closeAt, sameM2000_idx, sameM2000_price, sameM2000_prior, sameM2000_mean, sameM2000_memory] = request.security("TPEX:6488", "1M", snapshot(104), lookahead=barmerge.lookahead_on, calc_bars_count=2000)
+[crossM2000_openAt, crossM2000_closeAt, crossM2000_idx, crossM2000_price, crossM2000_prior, crossM2000_mean, crossM2000_memory] = request.security("TWSE_DLY:2330", "1M", snapshot(105), lookahead=barmerge.lookahead_on, calc_bars_count=2000)
+[sameM3_openAt, sameM3_closeAt, sameM3_idx, sameM3_price, sameM3_prior, sameM3_mean, sameM3_memory] = request.security("TPEX:6488", "1M", snapshot(106), lookahead=barmerge.lookahead_on, calc_bars_count=3)
+[crossM3_openAt, crossM3_closeAt, crossM3_idx, crossM3_price, crossM3_prior, crossM3_mean, crossM3_memory] = request.security("TWSE_DLY:2330", "1M", snapshot(107), lookahead=barmerge.lookahead_on, calc_bars_count=3)
+[sameM400_openAt, sameM400_closeAt, sameM400_idx, sameM400_price, sameM400_prior, sameM400_mean, sameM400_memory] = request.security("TPEX:6488", "1M", snapshot(108), lookahead=barmerge.lookahead_on, calc_bars_count=400)
+[sameW_openAt, sameW_closeAt, sameW_idx, sameW_price, sameW_prior, sameW_mean, sameW_memory] = request.security("TPEX:6488", "1W", snapshot(109), lookahead=barmerge.lookahead_off)
+[crossW_openAt, crossW_closeAt, crossW_idx, crossW_price, crossW_prior, crossW_mean, crossW_memory] = request.security("TWSE_DLY:2330", "1W", snapshot(110), lookahead=barmerge.lookahead_off)
+[crossW2000_openAt, crossW2000_closeAt, crossW2000_idx, crossW2000_price, crossW2000_prior, crossW2000_mean, crossW2000_memory] = request.security("TWSE_DLY:2330", "1W", snapshot(111), lookahead=barmerge.lookahead_off, calc_bars_count=2000)
+[sameD_openAt, sameD_closeAt, sameD_idx, sameD_price, sameD_prior, sameD_mean, sameD_memory] = request.security("TPEX:6488", "1D", snapshot(112), lookahead=barmerge.lookahead_off)
+[sameD2000_openAt, sameD2000_closeAt, sameD2000_idx, sameD2000_price, sameD2000_prior, sameD2000_mean, sameD2000_memory] = request.security("TPEX:6488", "1D", snapshot(113), lookahead=barmerge.lookahead_off, calc_bars_count=2000)
+lowD = request.security_lower_tf("TPEX:6488", "1D", time)
+lowD2000 = request.security_lower_tf("TPEX:6488", "1D", time + 0, calc_bars_count=2000)
+plot(close, "CBC main close", display=display.data_window)
+if barstate.isconfirmed or barstate.islast
+    main = str.tostring(time) + "," + str.tostring(time_close) + "," + num(open) + "," + num(high) + "," + num(low) + "," + num(close) + "," + num(volume) + "," + str.tostring(bar_index) + "," + str.tostring(last_bar_index) + "," + str.tostring(barstate.isconfirmed) + "," + str.tostring(barstate.isrealtime)
+    log.info("TWCBC|" + main + "|" + pack(sameME_openAt, sameME_closeAt, sameME_idx, sameME_price, sameME_prior, sameME_mean, sameME_memory) + "|" + pack(sameMC_openAt, sameMC_closeAt, sameMC_idx, sameMC_price, sameMC_prior, sameMC_mean, sameMC_memory) + "|" + pack(crossME_openAt, crossME_closeAt, crossME_idx, crossME_price, crossME_prior, crossME_mean, crossME_memory) + "|" + pack(crossMC_openAt, crossMC_closeAt, crossMC_idx, crossMC_price, crossMC_prior, crossMC_mean, crossMC_memory) + "|" + pack(sameM2000_openAt, sameM2000_closeAt, sameM2000_idx, sameM2000_price, sameM2000_prior, sameM2000_mean, sameM2000_memory) + "|" + pack(crossM2000_openAt, crossM2000_closeAt, crossM2000_idx, crossM2000_price, crossM2000_prior, crossM2000_mean, crossM2000_memory) + "|" + pack(sameM3_openAt, sameM3_closeAt, sameM3_idx, sameM3_price, sameM3_prior, sameM3_mean, sameM3_memory) + "|" + pack(crossM3_openAt, crossM3_closeAt, crossM3_idx, crossM3_price, crossM3_prior, crossM3_mean, crossM3_memory) + "|" + pack(sameM400_openAt, sameM400_closeAt, sameM400_idx, sameM400_price, sameM400_prior, sameM400_mean, sameM400_memory) + "|" + pack(sameW_openAt, sameW_closeAt, sameW_idx, sameW_price, sameW_prior, sameW_mean, sameW_memory) + "|" + pack(crossW_openAt, crossW_closeAt, crossW_idx, crossW_price, crossW_prior, crossW_mean, crossW_memory) + "|" + pack(crossW2000_openAt, crossW2000_closeAt, crossW2000_idx, crossW2000_price, crossW2000_prior, crossW2000_mean, crossW2000_memory) + "|" + pack(sameD_openAt, sameD_closeAt, sameD_idx, sameD_price, sameD_prior, sameD_mean, sameD_memory) + "|" + pack(sameD2000_openAt, sameD2000_closeAt, sameD2000_idx, sameD2000_price, sameD2000_prior, sameD2000_mean, sameD2000_memory) + "|" + str.tostring(lowD) + "|" + str.tostring(lowD2000))
+if barstate.islast
+    log.info("TWCBMETA|" + syminfo.tickerid + "|" + timeframe.period + "|" + syminfo.timezone + "|" + syminfo.session + "|" + syminfo.currency + "|" + str.tostring(syminfo.mintick))

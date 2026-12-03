@@ -1,0 +1,25 @@
+//@version=6
+indicator("TW v6 explicit history buffers", precision=8, calc_bars_count=300)
+int depth = input.int(37, "Lookback", minval=0, maxval=40)
+float basis = (open + 2 * close + low) / 4
+float withGap = bar_index % 11 == 0 ? na : close - open
+bool up = close >= open
+max_bars_back(close, 41)
+max_bars_back(time, 41)
+max_bars_back(basis, 41)
+max_bars_back(withGap, 41)
+max_bars_back(up, 41)
+int offset = bar_index % (depth + 1)
+float p = close[offset]
+float b = basis[offset]
+float g = withGap[offset]
+float fixed = close[depth]
+int t = time[offset]
+num(float v) => na(v) ? "~" : str.tostring(v, "#.########")
+string host = syminfo.tickerid + "|" + timeframe.period + "|" + str.tostring(bar_index) + "|" + num(time) + "|" + num(time_close) + "|" + num(open) + "|" + num(high) + "|" + num(low) + "|" + num(close) + "|" + num(volume)
+log.info("HB|" + host + "|" + str.tostring(depth) + "|" + str.tostring(offset) + "|" + num(p) + "|" + num(b) + "|" + num(g) + "|" + num(fixed) + "|" + num(t) + "|" + str.tostring(up[offset]))
+plot(p, "Historical close")
+plot(b, "Historical basis")
+plot(g, "Historical gap")
+plot(fixed, "Fixed close")
+plot(t, "Historical time")

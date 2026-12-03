@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_shape", precision=8)
+tone = color.red
+plotshape(close > open, color=tone)
+plot(close, "PCR_after_shape")
+if close > open
+    tone := color.lime

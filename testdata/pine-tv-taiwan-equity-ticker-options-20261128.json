@@ -1,0 +1,1328 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartType": "standard candles",
+  "chartNumber": 2,
+  "chart": "TWSE_DLY:2330",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "marketClosed": true,
+  "adjustForDividends": false,
+  "timeFormat": "UNIX timestamp",
+  "version": 6,
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "minuteInputs": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-minutes.json.gz",
+    "sha256": "df52953de2ca56c949221ab735935df0f87196038635efd92967b2a83f915694"
+  },
+  "minuteAPI": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-api.json.gz",
+    "sha256": "b55947c783b3152e5307bd7c77f7ebe57b42b0f3152e013e5eff1102bac53b5a",
+    "response_sha256": "1bdd15511e67b4fb97e6dbf7e3d9a134a00af6c64e932ecc2d82d5ae74abe6bd"
+  },
+  "sites": {
+    "2330": {
+      "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+      "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+    },
+    "2317": {
+      "file": "pine-site-taiwan-calculation-modes-20261128-prices.json.gz",
+      "sha256": "6d404641c397b2acf66c08d221b620d54599fcf8d7b3990bd2acdf3f980c4f12"
+    },
+    "6488": {
+      "file": "pine-site-taiwan-equity-ticker-options-20261128-prices.json.gz",
+      "sha256": "56273520f42d74c7859f78b9fea4c8d3cc8b64c9b56d3f43bdcd57ddcb478a41"
+    },
+    "0050": {
+      "file": "pine-site-taiwan-equity-ticker-options-20261128-prices.json.gz",
+      "sha256": "56273520f42d74c7859f78b9fea4c8d3cc8b64c9b56d3f43bdcd57ddcb478a41"
+    }
+  },
+  "peerOverlap": {
+    "input": {
+      "file": "pine-site-taiwan-holder-profiles-20261128-after.json.gz",
+      "sha256": "994cd6fa030882c9877690777540e6dd711924f07c44fb303ff0480e2b6d548d"
+    },
+    "days": 306,
+    "fields": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "non_block_volume",
+      "market"
+    ]
+  },
+  "nativeControls": [
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1D",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-day.csv.gz",
+      "sha256": "42c792ce7d0502c15b75d7ac2d2684dfc07b117b6c1a79be5d358dfe133eb8e0",
+      "csv_sha256": "34422704c1f9ce6149193e976553fdc0278e64b9993be4a607c1c60a15b9263d"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1W",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-week.csv.gz",
+      "sha256": "0607af944711d7439f3337a4349502699ce2ccad23a96602bad5be2ad067d0ba",
+      "csv_sha256": "dd1d3f5c7e19b9892784b696b2f67e52364642fa5b4cd4f4d9e97ec1dc8fd0a3"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1M",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-month.csv.gz",
+      "sha256": "cd92da913b898e45b6fde15c3a4e2602fe43dabf869dce0a4111102b38d66711",
+      "csv_sha256": "7794d08dc4147d605f9a0d272b844fa7a6c7596ed8a4f9d7baab110c77a75072"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-1min.csv.gz",
+      "sha256": "4ca8e4f7c7b1e5ab30f2fdd001e6c9f3260a79f04fda71bebde8e792f5849540",
+      "csv_sha256": "20bec602c4213b50f6cf3f3db3f1fae3fc351da7ee275cff5b0f3f45b53e972c"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "5",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-5min.csv.gz",
+      "sha256": "129af2c7de4839f82095406348720461d9e291683d2284b50c40afa9de72ec8b",
+      "csv_sha256": "8c14cb000e9e776dbf1fb59d8a667461f252869f51d0c46a2d49cbdede4fdc4c"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "10",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-10min.csv.gz",
+      "sha256": "ce1d32a6059d7b187c5e17994e4eb61578a79859ff2d03e094e0dc8c6316567a",
+      "csv_sha256": "dc8a2de8d37f99ded62a8b687eec000fc599d0d3ea11e806fc29f81871a61ddc"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "15",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-15min.csv.gz",
+      "sha256": "f077a25db740a4e19d4c9c405aac7d198317e45a787e6aece62a0fc211ac1545",
+      "csv_sha256": "d3173c78e7d0d2a6af191d7d7174b25b24acd3b728f6b63343564946d2583970"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "30",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-30min.csv.gz",
+      "sha256": "5aa2a150038068a103606d9895dd13ba70f100d09b51e494ca620e0bc08361cc",
+      "csv_sha256": "a0795625479afc36dc308fe6b0be05460989c6ad285889e9a514e34c194e25a0"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "60",
+      "file": "pine-tv-taiwan-volume-indicators-20261128-60min.csv.gz",
+      "sha256": "2c2b687ac5b6888ad9957c7342d017341c11bf10d86320de6a6de1040d6a9237",
+      "csv_sha256": "f948e0038894b93276a1fe6a75081450d3b155409142243b3fa011ab2d5266bd"
+    }
+  ],
+  "columns": {
+    "compare": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "Back inherit",
+      "Settlement inherit",
+      "Back on",
+      "Settlement on",
+      "Back off",
+      "Settlement off"
+    ],
+    "alias": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "New time",
+      "New close",
+      "Modify time",
+      "Modify close",
+      "Requested IDs equal",
+      "Constructor IDs equal",
+      "Back on",
+      "Settlement on",
+      "Chosen back",
+      "Explicit back"
+    ],
+    "matrix": [
+      "Chart end",
+      "Share volume",
+      "Bar ordinal",
+      "Peer time",
+      "Peer end",
+      "Peer open",
+      "Peer high",
+      "Peer low",
+      "Peer close",
+      "Peer volume",
+      "Peer expiry",
+      "Peer expiry missing",
+      "Peer contract length",
+      "Peer contract missing",
+      "Chart expiry",
+      "Chart contract length",
+      "New inherit inherit",
+      "Modify inherit inherit",
+      "Same constructor ID inherit inherit",
+      "Same requested ID inherit inherit",
+      "New inherit on",
+      "Modify inherit on",
+      "Same constructor ID inherit on",
+      "Same requested ID inherit on",
+      "New inherit off",
+      "Modify inherit off",
+      "Same constructor ID inherit off",
+      "Same requested ID inherit off",
+      "New on inherit",
+      "Modify on inherit",
+      "Same constructor ID on inherit",
+      "Same requested ID on inherit",
+      "New on on",
+      "Modify on on",
+      "Same constructor ID on on",
+      "Same requested ID on on",
+      "New on off",
+      "Modify on off",
+      "Same constructor ID on off",
+      "Same requested ID on off",
+      "New off inherit",
+      "Modify off inherit",
+      "Same constructor ID off inherit",
+      "Same requested ID off inherit",
+      "New off on",
+      "Modify off on",
+      "Same constructor ID off on",
+      "Same requested ID off on",
+      "New off off",
+      "Modify off off",
+      "Same constructor ID off off",
+      "Same requested ID off off"
+    ]
+  },
+  "sources": {
+    "compare": {
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare.pine",
+      "sha256": "4db168391da33d31d80dabcb7a08703adcb807298a7cd9959fb1d8d85f5a9eaf"
+    },
+    "alias": {
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-alias.pine",
+      "sha256": "c633cd5fbacd971566732d0734f0786b75b5e93019fa85b21fcdb241afe8027e"
+    },
+    "matrix": {
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-matrix.pine",
+      "sha256": "2e1d27ecfa898baf69e04a5ec2c9f760452fad9b5a353e3a95806072be275f69"
+    }
+  },
+  "captures": [
+    {
+      "id": "compare-2330-1D",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-1D.csv.gz",
+      "sha256": "6cc56c8b8208b18cd915e3b7266cb28a3bdb83316d2914c3644f7b61bc52922b",
+      "csv_sha256": "607ffae6fffee332c7602de2cd471e90f7bccbf80e12793a17eeda95d2aafdc0",
+      "download": "TWSE_DLY_2330, 1D (643).csv",
+      "downloaded_at": "2026-11-28T03:53:47.550673+00:00"
+    },
+    {
+      "id": "compare-2330-1W",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-1W.csv.gz",
+      "sha256": "9f26b11ae4262796cbec2051ac70d12bb2711e2c4f311b01aa45ef0ddb917b93",
+      "csv_sha256": "4801e8f26b0f97010a176d07b5a8d937da55e36abda8aea963322cb3703a87ec",
+      "download": "TWSE_DLY_2330, 1W (31).csv",
+      "downloaded_at": "2026-11-28T03:54:06.306483+00:00"
+    },
+    {
+      "id": "compare-2330-1M",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "1M",
+      "calculatedBars": 24,
+      "first": 1733101200000,
+      "last": 1793581200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-1M.csv.gz",
+      "sha256": "a6be0e05bc726c9fb3e4a4604cb2cca2f0b28846991675aba0215692b941e619",
+      "csv_sha256": "245602d6eb783f99c70a6157b12fef99a330673ab19c5b5178fb6c8bbdf14119",
+      "download": "TWSE_DLY_2330, 1M (32).csv",
+      "downloaded_at": "2026-11-28T03:54:09.249593+00:00"
+    },
+    {
+      "id": "compare-2330-60",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-60.csv.gz",
+      "sha256": "bf5e9c54453e96c2dd982c22c55141f1ef60045cd663f1f8f76bd4bf68775fca",
+      "csv_sha256": "c35e5f42cc838ef0948263703745946d2eaa0eec3ec593e264cb0c3b6fdd0fa0",
+      "download": "TWSE_DLY_2330, 60 (101).csv",
+      "downloaded_at": "2026-11-28T03:54:12.196158+00:00"
+    },
+    {
+      "id": "compare-2330-30",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "30",
+      "calculatedBars": 24,
+      "first": 1795573800000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-30.csv.gz",
+      "sha256": "5c55da30686f426a106789ca8b2b7b2dbeac730efe4acbfb3915bc8735ae37d5",
+      "csv_sha256": "ad36d7e1adcb3b8c0a52d4604b727998ae09fb568b0d9dd00a5c21419aeaf19a",
+      "download": "TWSE_DLY_2330, 30 (28).csv",
+      "downloaded_at": "2026-11-28T03:54:15.220728+00:00"
+    },
+    {
+      "id": "compare-2330-15",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "15",
+      "calculatedBars": 24,
+      "first": 1795665600000,
+      "last": 1795756500000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-15.csv.gz",
+      "sha256": "3cccf834a1da2118d1a03a12bcab3e543e0f0065eca2d74ab3a53208c7924eb3",
+      "csv_sha256": "5bd5f94a83d3d3ef5dc73fa70a35f915cd2239f307988cdcafa5368dc8761162",
+      "download": "TWSE_DLY_2330, 15 (23).csv",
+      "downloaded_at": "2026-11-28T03:54:18.143156+00:00"
+    },
+    {
+      "id": "compare-2330-10",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "10",
+      "calculatedBars": 24,
+      "first": 1795743000000,
+      "last": 1795756800000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-10.csv.gz",
+      "sha256": "d6ea923c7e3754b44dc25bf75c889ee9677447a768f80f8a38c2124f4a4658fa",
+      "csv_sha256": "c772251e8738d926356295c0894127cb2d406115b789bbc375be3cd4ad85f692",
+      "download": "TWSE_DLY_2330, 10 (23).csv",
+      "downloaded_at": "2026-11-28T03:54:20.924378+00:00"
+    },
+    {
+      "id": "compare-2330-5",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "5",
+      "calculatedBars": 24,
+      "first": 1795749900000,
+      "last": 1795756800000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-5.csv.gz",
+      "sha256": "3255d72fa5c375551e685fe0c2a2a37e9bfb61c954ce1cb43b80f96573f26983",
+      "csv_sha256": "360fd5199947f569fee360cde11e9cda2b7b7ec77358b9ed62b168941c64936a",
+      "download": "TWSE_DLY_2330, 5 (24).csv",
+      "downloaded_at": "2026-11-28T03:54:23.794598+00:00"
+    },
+    {
+      "id": "compare-2330-1",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "1",
+      "calculatedBars": 24,
+      "first": 1795755660000,
+      "last": 1795757040000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-1.csv.gz",
+      "sha256": "618b50c19cbc51aa54c128eece0ada29b3a7f219d598e81d6c5825f6c9bc0ede",
+      "csv_sha256": "f7bb8c1665121d2a14244bc16a2b8a194a5df73fc34400681905bc1222159b97",
+      "download": "TWSE_DLY_2330, 1 (53).csv",
+      "downloaded_at": "2026-11-28T03:54:26.617090+00:00"
+    },
+    {
+      "id": "compare-2330-1D-repeat",
+      "source": "compare",
+      "issuer": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-compare-2330-1D-repeat.csv.gz",
+      "sha256": "6cc56c8b8208b18cd915e3b7266cb28a3bdb83316d2914c3644f7b61bc52922b",
+      "csv_sha256": "607ffae6fffee332c7602de2cd471e90f7bccbf80e12793a17eeda95d2aafdc0",
+      "download": "TWSE_DLY_2330, 1D (644).csv",
+      "downloaded_at": "2026-11-28T03:54:29.625979+00:00",
+      "repeatOf": "compare-2330-1D",
+      "byteIdentical": true
+    },
+    {
+      "id": "alias-2330-1D-on",
+      "source": "alias",
+      "issuer": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-alias-2330-1D-on.csv.gz",
+      "sha256": "756eec087b35d4369270e6cdb734e8db1c5c1182e8e0835741957882ca9f8690",
+      "csv_sha256": "d406f0279ff02313e9f9f197fc538a0d71ff5405f4150613043b1766d2a96b3f",
+      "download": "TWSE_DLY_2330, 1D (645).csv",
+      "downloaded_at": "2026-11-28T03:54:40.843251+00:00",
+      "alternate": true
+    },
+    {
+      "id": "alias-2330-1D-off",
+      "source": "alias",
+      "issuer": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-alias-2330-1D-off.csv.gz",
+      "sha256": "d9d9da70c233af27342e9022e061be3f4b945d6305f07b6117030f06322de5b9",
+      "csv_sha256": "1f38e5e2bebb3d9046ecc8e42e2b4eb313683a3de7319e7506db3772d41afa60",
+      "download": "TWSE_DLY_2330, 1D (646).csv",
+      "downloaded_at": "2026-11-28T03:55:04.526747+00:00",
+      "alternate": false
+    },
+    {
+      "id": "alias-2330-1W-off",
+      "source": "alias",
+      "issuer": "TWSE:2330",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-alias-2330-1W-off.csv.gz",
+      "sha256": "3b9012a7211ac4c749a3dc335ee4c7fc30dffc9c99678ac68009e41ea7d91351",
+      "csv_sha256": "f525a45d2c3817b28e02d86fb8e4ba5a7313c1a49c3d1588767ec89ec0a193fe",
+      "download": "TWSE_DLY_2330, 1W (32).csv",
+      "downloaded_at": "2026-11-28T03:55:07.471236+00:00",
+      "alternate": false
+    },
+    {
+      "id": "alias-2330-60-off",
+      "source": "alias",
+      "issuer": "TWSE:2330",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-alias-2330-60-off.csv.gz",
+      "sha256": "4bfa41915aa1f27bf349f8f4912ca54b06f2c3ebb02058bd92792359aa188354",
+      "csv_sha256": "a64cc77cdda15fe29ac0c83a8b1f7ced4b5832c1d5884d659052f6c39a925f3b",
+      "download": "TWSE_DLY_2330, 60 (102).csv",
+      "downloaded_at": "2026-11-28T03:55:10.423760+00:00",
+      "alternate": false
+    },
+    {
+      "id": "2330-1D-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-1D-chart.csv.gz",
+      "sha256": "51244f2dc93278d6b24e52493eb66d0ab49743bbe4c8dfd3c1dc42a26cb4e7a5",
+      "csv_sha256": "b82b3d9fb87147d0805a41ea2bcc57574285336e794ec5da5b47c10c6700e871",
+      "download": "TWSE_DLY_2330, 1D (647).csv",
+      "downloaded_at": "2026-11-28T03:55:23.522964+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-1W-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-1W-chart.csv.gz",
+      "sha256": "dd8d1d62d253de3a812440271b5b1877ec924c992ed86b6d62e050f934dfdb72",
+      "csv_sha256": "c0e960aa46042c8daa590607df06896c3e80d642d3e65ae34d98048742fede12",
+      "download": "TWSE_DLY_2330, 1W (33).csv",
+      "downloaded_at": "2026-11-28T03:56:16.569591+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-1M-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "1M",
+      "calculatedBars": 24,
+      "first": 1733101200000,
+      "last": 1793581200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-1M-chart.csv.gz",
+      "sha256": "0e4d873f72f86b4bc4e407e397a1fd5a19988759b691d29d46c317cd59cad451",
+      "csv_sha256": "077511a59ecd9985ff425e81958182d69741eb9aef101e6ef20f47d43c8941e3",
+      "download": "TWSE_DLY_2330, 1M (33).csv",
+      "downloaded_at": "2026-11-28T03:56:19.908390+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-60-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-60-chart.csv.gz",
+      "sha256": "8e1f6f6607d7c94b72ce7cdf33bab0d01865236a21cf250fec1c6718b24ce4b4",
+      "csv_sha256": "1d1fee5299b07de0509cda6be9a2de3b3fad393c9acceace235a880824fcb2d3",
+      "download": "TWSE_DLY_2330, 60 (103).csv",
+      "downloaded_at": "2026-11-28T03:56:22.902064+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-30-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "30",
+      "calculatedBars": 24,
+      "first": 1795573800000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-30-chart.csv.gz",
+      "sha256": "4bf714ba638dfe4be413019782d9c3aa56179157ab79dd12a2ef8f9ebd2e347e",
+      "csv_sha256": "c28d2d8002a9a248d7931e890e6a4f3ed9a441090b7aea02aaa8b1e2b97a34cb",
+      "download": "TWSE_DLY_2330, 30 (29).csv",
+      "downloaded_at": "2026-11-28T03:56:26.137107+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-15-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "15",
+      "calculatedBars": 24,
+      "first": 1795665600000,
+      "last": 1795756500000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-15-chart.csv.gz",
+      "sha256": "91fecf1e322466023ffefe1cbedb6b9df0ea865932d686d0730ff3335ffe8f9d",
+      "csv_sha256": "152b710fd46769fe8003fa4767164cda9299daf5ce20130a6c8faa83393a62c4",
+      "download": "TWSE_DLY_2330, 15 (24).csv",
+      "downloaded_at": "2026-11-28T03:56:29.290739+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-10-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "10",
+      "calculatedBars": 24,
+      "first": 1795743000000,
+      "last": 1795756800000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-10-chart.csv.gz",
+      "sha256": "f12945b87d473396341a3b91e26313c743c9d75371db0dbdc67cd93986e4601b",
+      "csv_sha256": "ec6b366b5f00cb2886253cc3cdc9f20cf97539cb871d4564cb8f39a76616da37",
+      "download": "TWSE_DLY_2330, 10 (24).csv",
+      "downloaded_at": "2026-11-28T03:56:32.554643+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-5-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "5",
+      "calculatedBars": 24,
+      "first": 1795749900000,
+      "last": 1795756800000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-5-chart.csv.gz",
+      "sha256": "db1a38d55650ae722a3985f3cd57547019142078e429428d76f4b3aacb23aae3",
+      "csv_sha256": "1d1d577b41dbdfa1dc84758f865dacfc11346b3655c22c340ba9174150b6b9a1",
+      "download": "TWSE_DLY_2330, 5 (25).csv",
+      "downloaded_at": "2026-11-28T03:56:35.685674+00:00",
+      "period": ""
+    },
+    {
+      "id": "2330-1-chart",
+      "source": "matrix",
+      "issuer": "TWSE:2330",
+      "timeframe": "1",
+      "calculatedBars": 24,
+      "first": 1795755660000,
+      "last": 1795757040000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2330-1-chart.csv.gz",
+      "sha256": "eb98900316e0773358cef5a21ad06c25a7b35b7a69ac8f104f81f05bcb5221c8",
+      "csv_sha256": "7bb9ae2bf931df7a672480c565720ed8a2ff0aac715c89aed8110255d2403ab8",
+      "download": "TWSE_DLY_2330, 1 (54).csv",
+      "downloaded_at": "2026-11-28T03:56:38.624314+00:00",
+      "period": ""
+    },
+    {
+      "id": "2317-1D-1W",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1D-1W.csv.gz",
+      "sha256": "5f7f8441702a7001f4ebe3cde125b8371aa436281eea4f6eda5022b45de551c0",
+      "csv_sha256": "62a8e41fbce193f6ba97b368581e549a76f21c59f1d914626cafb891be1e854b",
+      "download": "TWSE_DLY_2330, 1D (648).csv",
+      "downloaded_at": "2026-11-28T03:57:00.304076+00:00",
+      "period": "1W"
+    },
+    {
+      "id": "2317-1D-1W-repeat",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1D-1W-repeat.csv.gz",
+      "sha256": "5f7f8441702a7001f4ebe3cde125b8371aa436281eea4f6eda5022b45de551c0",
+      "csv_sha256": "62a8e41fbce193f6ba97b368581e549a76f21c59f1d914626cafb891be1e854b",
+      "download": "TWSE_DLY_2330, 1D (649).csv",
+      "downloaded_at": "2026-11-28T03:57:02.305919+00:00",
+      "period": "1W",
+      "repeatOf": "2317-1D-1W",
+      "byteIdentical": true
+    },
+    {
+      "id": "2317-1D-1D",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1D-1D.csv.gz",
+      "sha256": "a800a42483c25556161cbcd68b104493fe3893a6806b75654e5f38a2c0ce04f2",
+      "csv_sha256": "be8dc33fdc686e384d1059fd70f432cce981e351b4bed49d1316176053e89bae",
+      "download": "TWSE_DLY_2330, 1D (650).csv",
+      "downloaded_at": "2026-11-28T03:57:05.902951+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "2317-1D-1M",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1D-1M.csv.gz",
+      "sha256": "47c9bcb8ef4409c247b77fbf318fd27d05ba0246df3cf7df686712dc96bd3230",
+      "csv_sha256": "0144fb4b3543c6177beebc07cdc4cd23fab2c4fd8172baef38bd79863ce6c13e",
+      "download": "TWSE_DLY_2330, 1D (651).csv",
+      "downloaded_at": "2026-11-28T03:57:12.815499+00:00",
+      "period": "1M"
+    },
+    {
+      "id": "2317-1D-1M-100",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1D",
+      "calculatedBars": 100,
+      "first": 1783040400000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1D-1M-100.csv.gz",
+      "sha256": "51f756ae9837f6bfb41c15cbc01520fec7e40b6ec911de5ed07122ec3b9c43a3",
+      "csv_sha256": "3de23a97ec54f513c224be4be303375bb21d1e21e13598531c33eeaaddd3e2c0",
+      "download": "TWSE_DLY_2330, 1D (652).csv",
+      "downloaded_at": "2026-11-28T03:57:16.475726+00:00",
+      "period": "1M"
+    },
+    {
+      "id": "6488-1D-1D",
+      "source": "matrix",
+      "issuer": "TPEX:6488",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-6488-1D-1D.csv.gz",
+      "sha256": "f8a0e0e370b154a5e8a99d024ee0f9cf22a504940bd9cacd8631f03a5940b75f",
+      "csv_sha256": "c24ab362e95bf051bb32e653840a697e3e0f584629518d067d04b1f961dd6365",
+      "download": "TWSE_DLY_2330, 1D (653).csv",
+      "downloaded_at": "2026-11-28T03:57:31.504920+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "6488-1D-1W",
+      "source": "matrix",
+      "issuer": "TPEX:6488",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-6488-1D-1W.csv.gz",
+      "sha256": "8b98fa80cfcb9b012b50873d6bf758b66abcfbedd47033e5d491bd0cec68ab87",
+      "csv_sha256": "153cf53c0b30687003b3dd134e40e1bb2acb69cc0f88f2169357f0cf519559b7",
+      "download": "TWSE_DLY_2330, 1D (654).csv",
+      "downloaded_at": "2026-11-28T03:57:37.954549+00:00",
+      "period": "1W"
+    },
+    {
+      "id": "0050-1D-1D",
+      "source": "matrix",
+      "issuer": "TWSE:0050",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-0050-1D-1D.csv.gz",
+      "sha256": "17c96e3de7978c31fe0ac24b4d78c1f12e857cdaeb924cdf25f46a3be46c1cd4",
+      "csv_sha256": "9da58c7dbd6e020b7c696d1465755efd86b2765b72c4aaaf6d4132ec29302e58",
+      "download": "TWSE_DLY_2330, 1D (655).csv",
+      "downloaded_at": "2026-11-28T03:57:41.888243+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "0050-1D-1W",
+      "source": "matrix",
+      "issuer": "TWSE:0050",
+      "timeframe": "1D",
+      "calculatedBars": 24,
+      "first": 1793062800000,
+      "last": 1795741200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-0050-1D-1W.csv.gz",
+      "sha256": "52986812e757d2f36267c32af84a23ed46f98c3a8269848137635141939f1d74",
+      "csv_sha256": "7e58baaacb96a69e7d54e4a566d0d2b906e3aa19b86d138ce68b8fe539d6eb43",
+      "download": "TWSE_DLY_2330, 1D (656).csv",
+      "downloaded_at": "2026-11-28T03:57:48.352367+00:00",
+      "period": "1W"
+    },
+    {
+      "id": "0050-1W-1D",
+      "source": "matrix",
+      "issuer": "TWSE:0050",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-0050-1W-1D.csv.gz",
+      "sha256": "fdbfc9affd993457c860e384ba3ed01dae59b00d74f7c8da8ae0adfe2a4841c4",
+      "csv_sha256": "3b939dd60f03fffbcfb6d397f71066743de323e46b46665b619b2420da1d3a5b",
+      "download": "TWSE_DLY_2330, 1W (34).csv",
+      "downloaded_at": "2026-11-28T03:57:52.763380+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "0050-1M-1D",
+      "source": "matrix",
+      "issuer": "TWSE:0050",
+      "timeframe": "1M",
+      "calculatedBars": 24,
+      "first": 1733101200000,
+      "last": 1793581200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-0050-1M-1D.csv.gz",
+      "sha256": "c0a9383daa68ab7b233db667805ac90cb62725779364a4c86c0cd1cd79ad56e9",
+      "csv_sha256": "b56376189ef02702ece934e04c8c7670f60099718e8e76fd7a46d036957c3214",
+      "download": "TWSE_DLY_2330, 1M (34).csv",
+      "downloaded_at": "2026-11-28T03:57:55.835247+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "0050-60-1D",
+      "source": "matrix",
+      "issuer": "TWSE:0050",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-0050-60-1D.csv.gz",
+      "sha256": "a023351f86d4ff861d1b9a84f4389ce7e939717bfdb036ce06f166d79f45813b",
+      "csv_sha256": "e3218a19b1f297c69396f7a2f947acb76d0bca1096ef2ca26dc6b85e8f0c4f90",
+      "download": "TWSE_DLY_2330, 60 (104).csv",
+      "downloaded_at": "2026-11-28T03:57:58.770725+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "6488-1W-1D",
+      "source": "matrix",
+      "issuer": "TPEX:6488",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-6488-1W-1D.csv.gz",
+      "sha256": "1a4a402b6cecbe5ae02f10ddf694cc237a1f6eb1dcf8d7cdc1bc9d3776073257",
+      "csv_sha256": "0de9d147da5bc430e9f4a9efd95c9989fb425e62af9c623735c28dac97874599",
+      "download": "TWSE_DLY_2330, 1W (35).csv",
+      "downloaded_at": "2026-11-28T03:58:03.970296+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "6488-1M-1D",
+      "source": "matrix",
+      "issuer": "TPEX:6488",
+      "timeframe": "1M",
+      "calculatedBars": 24,
+      "first": 1733101200000,
+      "last": 1793581200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-6488-1M-1D.csv.gz",
+      "sha256": "a0d6dd6db81d6449a422b263bf98da16bc3da259b8fe15373b73351028aed5ac",
+      "csv_sha256": "68bc549267c9da90ac07eb036cc9b73a693b4cce1aabcaa4349798f53e698f87",
+      "download": "TWSE_DLY_2330, 1M (35).csv",
+      "downloaded_at": "2026-11-28T03:58:07.037241+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "6488-60-1D",
+      "source": "matrix",
+      "issuer": "TPEX:6488",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-6488-60-1D.csv.gz",
+      "sha256": "15b698501bcd36a721836eab05f0dd37575e52aa9a5d6d8e11750e9cf7dceef8",
+      "csv_sha256": "6b413a8baba567babb480897287564bed6e7c92d94393bd1b8acf3bd242fa3ee",
+      "download": "TWSE_DLY_2330, 60 (105).csv",
+      "downloaded_at": "2026-11-28T03:58:10.309169+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "2317-1W-1D",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1W",
+      "calculatedBars": 24,
+      "first": 1781485200000,
+      "last": 1795395600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1W-1D.csv.gz",
+      "sha256": "3c00cbc5a14c938ff5f8f3c72c77ed8c20ba0f023dcd6317c4036865b7ff7d56",
+      "csv_sha256": "69599f4098062931f91b1d33d1aba18b89a2b829fc265988b42f747c85a3f155",
+      "download": "TWSE_DLY_2330, 1W (36).csv",
+      "downloaded_at": "2026-11-28T03:58:15.498309+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "2317-1M-1D",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "1M",
+      "calculatedBars": 24,
+      "first": 1733101200000,
+      "last": 1793581200000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-1M-1D.csv.gz",
+      "sha256": "5b3c820b632701fa949ed673d58c5b9608f50a20e0d865766133ac9b98daa912",
+      "csv_sha256": "9dda24bae0b71a2779171c90b6e414b861e838ca07a5b2566db761d39558935b",
+      "download": "TWSE_DLY_2330, 1M (36).csv",
+      "downloaded_at": "2026-11-28T03:58:18.662255+00:00",
+      "period": "1D"
+    },
+    {
+      "id": "2317-60-1D",
+      "source": "matrix",
+      "issuer": "TWSE:2317",
+      "timeframe": "60",
+      "calculatedBars": 24,
+      "first": 1795399200000,
+      "last": 1795755600000,
+      "exported": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-2317-60-1D.csv.gz",
+      "sha256": "3d1807078d4780b8ec1fb871c3b57d1fd5382a6e6a59ddd1362ddaa122281e57",
+      "csv_sha256": "9c9150780095232f4f0e463a634ef36366fa2cc64952a00cc965773ad6436acc",
+      "download": "TWSE_DLY_2330, 60 (106).csv",
+      "downloaded_at": "2026-11-28T03:58:21.775901+00:00",
+      "period": "1D"
+    }
+  ],
+  "logs": [
+    {
+      "id": "logs-2330-1D",
+      "capture": "2330-1D-chart",
+      "rows": 9,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-logs-2330-1D.csv.gz",
+      "sha256": "91def27de3ff4a847671b95a86646a068f69ea9af86ea58d66874771a97376c5",
+      "csv_sha256": "cab3c76e42238bfd282d93d1716b6717427feb76c8356ac73d6f82d24899fb67",
+      "download": "pine-logs-TW v6 equity ticker matrix.csv",
+      "downloaded_at": "2026-11-28T03:56:13.336847+00:00"
+    },
+    {
+      "id": "logs-2317-1D",
+      "capture": "2317-1D-1D",
+      "rows": 9,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-logs-2317-1D.csv.gz",
+      "sha256": "90b33f9abd5b9e050d0d736e4c2ba6e3a4ed0fdf247d7706bffc26e0d4133a57",
+      "csv_sha256": "a4d7e5bae06b05e674c32ff88154a1b1c91ff58ff82514261bd6133378785b59",
+      "download": "pine-logs-TW v6 equity ticker matrix (1).csv",
+      "downloaded_at": "2026-11-28T03:57:08.845303+00:00"
+    },
+    {
+      "id": "logs-6488-1D",
+      "capture": "6488-1D-1D",
+      "rows": 9,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-logs-6488-1D.csv.gz",
+      "sha256": "68f0e454da24e5daa46dcb923cb3aa3a13a6091f42883104519e09b96a709b6e",
+      "csv_sha256": "ab02a15c1afc47a40320e1e91695b12f6050abb7a308bfc4dcd2634b048699e2",
+      "download": "pine-logs-TW v6 equity ticker matrix (2).csv",
+      "downloaded_at": "2026-11-28T03:57:34.155376+00:00"
+    },
+    {
+      "id": "logs-0050-1D",
+      "capture": "0050-1D-1D",
+      "rows": 9,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-logs-0050-1D.csv.gz",
+      "sha256": "d7d089a6a531b77e54277004d5cfe4df65696aef45461df0c5c8d5489a411f42",
+      "csv_sha256": "7e18294358664581761ad8fabcaf29ab2458f853ec864f99db54844cb48762bd",
+      "download": "pine-logs-TW v6 equity ticker matrix (3).csv",
+      "downloaded_at": "2026-11-28T03:57:44.421133+00:00"
+    }
+  ],
+  "compiler": {
+    "file": "pine-tv-taiwan-equity-ticker-options-20261128-compiler.json",
+    "sha256": "c08e9771cfb85aac8ee1a058bee5679b01a0d7ef53eda466a4ae9dfe114e7e4f"
+  },
+  "priorDownloadAttempts": {
+    "reason": "Download controls were invoked before an actual browser file receipt was available. These attempts are preserved separately from the completed downloads.",
+    "chart": [
+      [
+        "2330-1D-chart",
+        1795836840932
+      ],
+      [
+        "2330-1W-chart",
+        1795836904813
+      ],
+      [
+        "2330-1M-chart",
+        1795836919546
+      ],
+      [
+        "2330-60-chart",
+        1795836922213
+      ],
+      [
+        "2330-30-chart",
+        1795836925021
+      ],
+      [
+        "2330-15-chart",
+        1795836927892
+      ],
+      [
+        "2330-10-chart",
+        1795836930509
+      ],
+      [
+        "2330-5-chart",
+        1795836933336
+      ],
+      [
+        "2330-1-chart",
+        1795836935774
+      ],
+      [
+        "2317-1D-1W",
+        1795836975768
+      ],
+      [
+        "2317-1D-1W-repeat",
+        1795837012962
+      ],
+      [
+        "2317-1D-1D",
+        1795837015836
+      ],
+      [
+        "2317-1D-1M",
+        1795837018877
+      ],
+      [
+        "2317-1D-1M-100",
+        1795837041724
+      ],
+      [
+        "6488-1D-1D",
+        1795837047184
+      ],
+      [
+        "6488-1D-1W",
+        1795837050112
+      ],
+      [
+        "0050-1D-1D",
+        1795837054815
+      ],
+      [
+        "0050-1D-1W",
+        1795837058200
+      ],
+      [
+        "0050-1W-1D",
+        1795837070517
+      ],
+      [
+        "0050-1M-1D",
+        1795837073028
+      ],
+      [
+        "0050-60-1D",
+        1795837075723
+      ],
+      [
+        "6488-1W-1D",
+        1795837080522
+      ],
+      [
+        "6488-1M-1D",
+        1795837082963
+      ],
+      [
+        "6488-60-1D",
+        1795837085287
+      ],
+      [
+        "2317-1W-1D",
+        1795837089967
+      ],
+      [
+        "2317-1M-1D",
+        1795837092408
+      ],
+      [
+        "2317-60-1D",
+        1795837094775
+      ],
+      [
+        "compare-2330-1D",
+        1795837225341
+      ],
+      [
+        "compare-2330-1W",
+        1795837227703
+      ],
+      [
+        "compare-2330-1M",
+        1795837229974
+      ],
+      [
+        "compare-2330-60",
+        1795837232317
+      ],
+      [
+        "compare-2330-30",
+        1795837234534
+      ],
+      [
+        "compare-2330-15",
+        1795837236914
+      ],
+      [
+        "compare-2330-10",
+        1795837239313
+      ],
+      [
+        "compare-2330-5",
+        1795837241496
+      ],
+      [
+        "compare-2330-1",
+        1795837243877
+      ],
+      [
+        "compare-2330-1D-repeat",
+        1795837246284
+      ],
+      [
+        "alias-2330-1D-on",
+        1795837403334
+      ],
+      [
+        "alias-2330-1D-off",
+        1795837425764
+      ],
+      [
+        "alias-2330-1W-off",
+        1795837428066
+      ],
+      [
+        "alias-2330-60-off",
+        1795837430360
+      ]
+    ],
+    "logs": [
+      [
+        "2317-1D-1D",
+        1795837149483
+      ],
+      [
+        "6488-1D-1D",
+        1795837183863
+      ],
+      [
+        "0050-1D-1D",
+        1795837185902
+      ],
+      [
+        "2330-1D-1D",
+        1795837187980
+      ]
+    ]
+  },
+  "priorRuns": [
+    {
+      "stage": "before",
+      "file": "pine-site-taiwan-equity-ticker-options-20261128-before.json.gz",
+      "sha256": "eaefb926dfc8e82f60083569078b073169eedf7256c844881bb8a8b7dc5fca3a",
+      "report_sha256": "e083ddbb36ac5880eac45484f08fda6817735f221deb814badf645e98a54b093"
+    },
+    {
+      "stage": "chart-as-peer",
+      "file": "pine-site-taiwan-equity-ticker-options-20261128-chart-as-peer.json.gz",
+      "sha256": "3f0e26928c8afb50b461dd9d0e1eab91177626d981c529555c4e4bdc7b5c6c95",
+      "report_sha256": "1c45ce45ce5f06b7ca8f42dbb94528625699b0b0c843fd9cdae2be54c2382ef3"
+    }
+  ],
+  "controlProgram": {
+    "file": "pine-tv-taiwan-equity-ticker-options-20261128-control.pine",
+    "sha256": "27db190c77f4fbcc897298b5680dd6428d139a158a65381d48f09d9fec653a82"
+  },
+  "peerControls": [
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-1D.csv.gz",
+      "sha256": "d15377686ed9f1125b3ca4ffb6ec5e2ea1ef3305fd8929bd01a267ee3e847a02",
+      "csv_sha256": "2608b0ea390b6a2d08a8117111659475b783a1601a8a809055c16de8b547e87e",
+      "download": "TWSE_DLY_2330, 1D (657).csv",
+      "downloaded_at": "2026-11-28T04:24:23.501472+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-1W.csv.gz",
+      "sha256": "adeee26025ffc7034817b521eb8cf05e94b2d2c62e431be1618eb6ec110eb214",
+      "csv_sha256": "0051e769600c9b2eb895b3033325eb68c316294870ba74de26faa7d962233f57",
+      "download": "TWSE_DLY_2330, 1W (37).csv",
+      "downloaded_at": "2026-11-28T04:24:45.183015+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1M",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-1M.csv.gz",
+      "sha256": "bc86f954c02962bee73d3d2b26c3ff003e9026e772f2e45df57527bfa824e1b0",
+      "csv_sha256": "3901dde1fe951522f5d8d07ee05741e75f7448112e8a2269d1369008a9393a5b",
+      "download": "TWSE_DLY_2330, 1M (37).csv",
+      "downloaded_at": "2026-11-28T04:24:54.244209+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "60",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-60.csv.gz",
+      "sha256": "0752a8ed8fce8a429f5abccfd08f68364507532bd9e60b671bd1ffb86fa0f017",
+      "csv_sha256": "b532917963243ee9f39bb5758d5254122a71609677af5717bbca11dba400c663",
+      "download": "TWSE_DLY_2330, 60 (107).csv",
+      "downloaded_at": "2026-11-28T04:25:04.230639+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "30",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-30.csv.gz",
+      "sha256": "06b95cd8dfc67f4226e1e2b334b3dfc14be6cf5bc9eef971720c8dbd56ebd012",
+      "csv_sha256": "58e6985640a5eff8283af781e49f2010f83020f043781c58ed65d8515e60a398",
+      "download": "TWSE_DLY_2330, 30 (30).csv",
+      "downloaded_at": "2026-11-28T04:25:13.269178+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "15",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-15.csv.gz",
+      "sha256": "368b11a469906273acd75d8275ae918ac7ee69653b07ad9035602188c8080e90",
+      "csv_sha256": "585bfc2ccb29385264ead7b570930cbf94b7fd19850356dd8d2af38b388e5ef6",
+      "download": "TWSE_DLY_2330, 15 (25).csv",
+      "downloaded_at": "2026-11-28T04:25:22.345849+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "10",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-10.csv.gz",
+      "sha256": "745bfdd093d8c9b2073fede456e34eeb60840d4592b73e691bf3ec2371f25642",
+      "csv_sha256": "86f93eac09a7bc0191ce649a58c216e6cc5a4c177988e599b630bc9534abd967",
+      "download": "TWSE_DLY_2330, 10 (25).csv",
+      "downloaded_at": "2026-11-28T04:25:32.537644+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "5",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-5.csv.gz",
+      "sha256": "8202416f6673625cd8179e941838c5ee79bcc9920149ba1b01cb4d911882ac77",
+      "csv_sha256": "1cdf2fefbc57ea32578bda814b9a8287d5d66ceb4e7d23fc17e8408fce0ba134",
+      "download": "TWSE_DLY_2330, 5 (26).csv",
+      "downloaded_at": "2026-11-28T04:25:42.409537+00:00"
+    },
+    {
+      "symbol": "TWSE:2330",
+      "timeframe": "1",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2330-1.csv.gz",
+      "sha256": "e84508ac6fae75a0bd9a580bbde3164cef5dec6d242af98003a28553fe67c119",
+      "csv_sha256": "294a315db44d950da7448df3ca32256fac67381762da3f78bcd78fa979cb4305",
+      "download": "TWSE_DLY_2330, 1 (55).csv",
+      "downloaded_at": "2026-11-28T04:25:51.421589+00:00"
+    },
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1D.csv.gz",
+      "sha256": "98742217b4385a552bb3a329ef86a9c6d4e89e6e8d45762d92c2c4ac9254edbc",
+      "csv_sha256": "4b34c8f6b8543a7a6e258c55e6cab76994105fa8ccbe0fc566cf97ff4a60f6b6",
+      "download": "TWSE_DLY_2330, 1D (658).csv",
+      "downloaded_at": "2026-11-28T04:26:14.794983+00:00",
+      "logs": {
+        "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-logs-2317-1D.csv.gz",
+        "sha256": "0927207895e1f4a52ff9825fd73ab70f28b921d302c5ec7ed43d64c9ec5be944",
+        "csv_sha256": "11da946457e16ddb46c69531538276464bf97fa54708fbbde754adafc742363c",
+        "download": "pine-logs-TW v6 requested candle control.csv",
+        "downloaded_at": "2026-11-28T04:26:23.625091+00:00",
+        "rows": 899
+      }
+    },
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1W.csv.gz",
+      "sha256": "db992d371c62911078587216b233accb56c9a1607a0801905f8823d6ab379a1d",
+      "csv_sha256": "fe824a0bdf8d2ac6763d9b2ee5bd70189e35340073b28b49a2be70193f8e1c0f",
+      "download": "TWSE_DLY_2330, 1W (38).csv",
+      "downloaded_at": "2026-11-28T04:29:11.275684+00:00"
+    },
+    {
+      "symbol": "TWSE:2317",
+      "timeframe": "1M",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-2317-1M.csv.gz",
+      "sha256": "61e3debe08b356f784601c1da2165f69d23c99fa1071c1c5fbcedd7ae5a37d17",
+      "csv_sha256": "565d6697c93c94fb1cf10c68183ad3c724cc53a9c9f4cf323aeebb828fdea57f",
+      "download": "TWSE_DLY_2330, 1M (38).csv",
+      "downloaded_at": "2026-11-28T04:29:32.575693+00:00"
+    },
+    {
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-6488-1D.csv.gz",
+      "sha256": "4eccf7e7378644350f5410a57e6205fc33c9748ec55b53dcfb8103221e29a54f",
+      "csv_sha256": "0e0b81d10768e0a8a2a3a81a37f172ea792e663c6e843fa8af29280912baf77b",
+      "download": "TWSE_DLY_2330, 1D (659).csv",
+      "downloaded_at": "2026-11-28T04:30:01.755905+00:00",
+      "logs": {
+        "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-logs-6488-1D.csv.gz",
+        "sha256": "8543a364c5481cdf78d8e21ab894cedfd4b011e9756f94cb16ac9d348b8a7573",
+        "csv_sha256": "845e9cab460070d6e02dab62d08b55077169ff1ae2689bf062bc046ed5ad0c84",
+        "download": "pine-logs-TW v6 requested candle control (1).csv",
+        "downloaded_at": "2026-11-28T04:30:10.541556+00:00",
+        "rows": 900
+      }
+    },
+    {
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-6488-1W.csv.gz",
+      "sha256": "71c4c4ff39b3790cda33136cd999b1d4bb9606829622d2bb14620e61cd62f50a",
+      "csv_sha256": "bbdfe4dc0dde6da9989438961e60247476ab0f16e31941d0566b34fa0ad09efe",
+      "download": "TWSE_DLY_2330, 1W (39).csv",
+      "downloaded_at": "2026-11-28T04:30:25.438122+00:00"
+    },
+    {
+      "symbol": "TWSE:0050",
+      "timeframe": "1D",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-0050-1D.csv.gz",
+      "sha256": "4155e18edbabb1462bdbf6bd174311464ae7f911d317c02d98f657d6d756d080",
+      "csv_sha256": "dbd58559e72a6ef8a3173a7259645d24d4d2bac6b3abd40c3a924aeadcac00f3",
+      "download": "TWSE_DLY_2330, 1D (660).csv",
+      "downloaded_at": "2026-11-28T04:30:38.589587+00:00",
+      "logs": {
+        "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-logs-0050-1D.csv.gz",
+        "sha256": "a9f78a1d8769c0b270c4d1bfd40db2460b8daf770b8445799aac930db67dac9f",
+        "csv_sha256": "25cf209da14f48e9539297c27cb06ef7a5869edac4dd12cb1e675bc9fe6f99e1",
+        "download": "pine-logs-TW v6 requested candle control (2).csv",
+        "downloaded_at": "2026-11-28T04:30:54.479817+00:00",
+        "rows": 895
+      }
+    },
+    {
+      "symbol": "TWSE:0050",
+      "timeframe": "1W",
+      "exported": 300,
+      "observed": 300,
+      "file": "pine-tv-taiwan-equity-ticker-options-20261128-control-0050-1W.csv.gz",
+      "sha256": "62500090634e01b01ffbd0add430c5519dbf10c569a8ef6a469896c4d06cc058",
+      "csv_sha256": "49a9b31ddf49cb4b7f0c94a940f197976afc7ba0cb30d0a039d1c0eae147efce",
+      "download": "TWSE_DLY_2330, 1W (40).csv",
+      "downloaded_at": "2026-11-28T04:31:03.654071+00:00"
+    }
+  ]
+}

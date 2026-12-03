@@ -1,0 +1,3 @@
+//@version=6
+indicator("Pine Taiwan VWAP Empty 6")
+plot(ta.vwap())

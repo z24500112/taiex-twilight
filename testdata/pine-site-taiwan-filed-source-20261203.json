@@ -1,0 +1,26 @@
+{
+  "through": "2026-12-02",
+  "verificationStart": "2021-01-01",
+  "native": {
+    "file": "pine-tv-taiwan-filed-source-context-20261203.json",
+    "sha256": "fc46358187ad43383cb7e7779afa6f47886d65c7ed9d438d837e803555ad6998"
+  },
+  "site": {
+    "file": "pine-site-taiwan-half-year-balances-20261202.json",
+    "sha256": "9b6825a0ccf59246ccc2b7d2773af6ee5983f810185e03f83d2e6c67e3170d4e"
+  },
+  "halfYear": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203.json",
+    "sha256": "04f9c495d8574b91f40ab4192815fddc10baa80e8e4aee0a89873d936e9f2ed9"
+  },
+  "quarter": {
+    "file": "pine-site-taiwan-filed-source-20261203-quarter.json.gz",
+    "sha256": "aae14a58aef8eac478d9702dcac6246a9d24da8a79e961f138fe2a286fd6859a",
+    "response_sha256": "985b5df3cdc299bf282dd66a68359d46fb843a3bd2721ea58646203e0f10e9cb"
+  },
+  "before": {
+    "file": "pine-site-taiwan-filed-source-20261203-before.json.gz",
+    "sha256": "98863c5a2ca09850da741069bc7d02f394281ac33213fa45006bfb09308cb791",
+    "response_sha256": "bbf386833dc1b7654f255ca46c2a8819c13637136e719c9ae769bb099a9b52cc"
+  }
+}

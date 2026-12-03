@@ -1,0 +1,11 @@
+//@version=4
+study("Pine TW strings named v4", precision=10)
+active = time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+plot(active ? close : na, "PSTR Close")
+plot(active ? time_close : na, "PSTR Clock")
+plot(active ? tonumber(tostring(value=close, format="0.00")) : na, "PSTR Named Price")
+plot(active ? tonumber("0x10") : na, "PSTR Hex")
+plot(active ? tonumber("0x1.8p1") : na, "PSTR Hex Float")
+plot(active ? tonumber("0b10") : na, "PSTR Binary")
+plot(active ? tonumber("1.25f") : na, "PSTR Float Suffix")
+plot(active ? tonumber("　12　") : na, "PSTR Fullwidth Space")

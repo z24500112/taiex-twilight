@@ -1,0 +1,52 @@
+//@version=6
+indicator("TW v6 stock quote table", overlay=false, precision=6, calc_bars_count=16)
+string mode = input.string("Setters", "Cell updates", options=["Setters", "Direct", "Overwrite", "Clear tooltip"])
+float nameWidth = input.float(8.5, "Name column (%)", minval=0, step=0.5)
+float quoteHeight = input.float(9.5, "Quote row (%)", minval=0, step=0.5)
+bool direct = mode == "Direct"
+var table grid = table.new(direct ? position.middle_center : position.top_center, 2, 3, bgcolor=direct ? #176B75 : #571033, frame_color=direct ? #D57517 : #260340, frame_width=direct ? 3 : 1, border_color=direct ? #4365B6 : #205907, border_width=direct ? 2 : 1)
+var table horizontal = table.new(position.top_left, 1, 1)
+var table vertical = table.new(position.bottom_right, 1, 1)
+paint(table id, int c, int r, string value, float w, float h, color bg, color ink, string horiz, string vert, int sz, string family, style, string tip) =>
+    if direct
+        table.cell(id, c, r, value, width=w, height=h, text_color=ink, text_halign=horiz, text_valign=vert, text_size=sz, bgcolor=bg, tooltip=tip, text_font_family=family, text_formatting=style)
+    else
+        table.cell(id, c, r, "Seed", width=26, height=26, text_color=#112233, bgcolor=#103245, tooltip="Before")
+        id.cell_set_text(c, r, value)
+        table.cell_set_width(id, c, r, w)
+        id.cell_set_height(c, r, h)
+        table.cell_set_bgcolor(id, c, r, bg)
+        id.cell_set_text_color(c, r, ink)
+        table.cell_set_text_halign(id, c, r, horiz)
+        id.cell_set_text_valign(c, r, vert)
+        table.cell_set_text_size(id, c, r, sz)
+        id.cell_set_text_font_family(c, r, family)
+        table.cell_set_text_formatting(id, c, r, style)
+        id.cell_set_tooltip(c, r, tip)
+if not direct
+    grid.set_position(position.middle_center)
+    table.set_bgcolor(grid, #176B75)
+    grid.set_frame_color(#D57517)
+    table.set_frame_width(grid, 3)
+    grid.set_border_color(#4365B6)
+    table.set_border_width(grid, 2)
+string quote = str.tostring(close, "0.00")
+string shares = str.tostring(volume, "#")
+string tip = syminfo.tickerid + " close " + quote
+table.cell(horizontal, 0, 0, "", width=100, height=2, bgcolor=#16B8AD)
+table.cell(vertical, 0, 0, "", width=1.5, height=100, bgcolor=#AD168F)
+paint(grid, 0, 0, "Symbol", nameWidth, 0, #214867, #FFFFFF, text.align_left, text.align_center, 14, font.family_default, text.format_bold, syminfo.tickerid)
+paint(grid, 1, 0, syminfo.ticker, 13.5, 0, #65447B, #FFF0C9, text.align_center, text.align_center, 14, font.family_monospace, text.format_none, syminfo.tickerid)
+paint(grid, 0, 1, "Closing price of the trading session", nameWidth, quoteHeight, #8A423A, #FFDD95, text.align_left, text.align_top, 17, font.family_monospace, text.format_italic, tip)
+paint(grid, 1, 1, quote, 13.5, quoteHeight, close >= open ? #2B6945 : #885328, #FFFFFF, text.align_right, text.align_bottom, 17, font.family_default, text.format_bold + text.format_italic, tip)
+paint(grid, 0, 2, "Volume", nameWidth, 0, na, #FFFFCC, text.align_center, text.align_center, 12, font.family_default, text.format_none, "Shares")
+paint(grid, 1, 2, shares, 13.5, 0, #4D3760, #FFFFFF, text.align_right, text.align_center, 12, font.family_monospace, text.format_none, "Shares " + shares)
+if mode == "Overwrite"
+    table.cell(grid, 1, 1, quote)
+if mode == "Clear tooltip"
+    grid.cell_set_tooltip(1, 1, "")
+string packet = "TC|" + syminfo.tickerid + "|" + timeframe.period + "|" + mode
+for v in array.from(float(time), float(time_close), open, high, low, close, volume, nameWidth, quoteHeight, float(array.size(table.all)))
+    packet += "|" + str.tostring(v, "#.##########")
+log.info(packet + "|" + quote + "|" + shares)
+plot(close, "Quote", display=display.data_window)

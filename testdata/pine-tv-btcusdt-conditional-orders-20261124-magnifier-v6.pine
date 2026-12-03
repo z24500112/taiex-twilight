@@ -1,0 +1,130 @@
+//@version=6
+strategy("Pine conditional detailed v6", overlay=false, precision=10, initial_capital=1000000, commission_type=strategy.commission.percent, commission_value=0.06, slippage=1, margin_long=0, margin_short=0, backtest_fill_limits_assumption=0, use_bar_magnifier=true, calc_on_order_fills=false, process_orders_on_close=false)
+f(float a) => na(a) ? "na" : str.tostring(a, "#.##########")
+int action = 0
+switch time
+    1795421700000 =>
+        strategy.entry("CancelLong", strategy.long, qty=0.01, stop=61265.52, limit=61165.63)
+        action := 1
+    1795422600000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -1
+    1795423200000 =>
+        strategy.entry("DelayedLong", strategy.long, qty=0.01, stop=61559.82, limit=61500.93)
+        action := 2
+    1795424100000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -2
+    1795425300000 =>
+        strategy.entry("LimitGapLong", strategy.long, qty=0.01, limit=61872.17)
+        action := 3
+    1795426200000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -3
+    1795426500000 =>
+        strategy.entry("CancelShort", strategy.short, qty=0.01, stop=61532.33, limit=61590.38)
+        action := 4
+    1795427400000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -4
+    1795427700000 =>
+        strategy.entry("DelayedShort", strategy.short, qty=0.01, stop=61402.12, limit=61442.72)
+        action := 5
+    1795428600000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -5
+    1795428900000 =>
+        strategy.entry("AfterStopLong", strategy.long, qty=0.01, stop=61387.01, limit=61362.49)
+        action := 6
+    1795429800000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -6
+    1795430100000 =>
+        strategy.entry("LimitGapShort", strategy.short, qty=0.01, limit=61432)
+        action := 7
+    1795431000000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -7
+    1795431300000 =>
+        strategy.entry("AfterStopShort", strategy.short, qty=0.01, stop=61415.45, limit=61451.37)
+        action := 8
+    1795432200000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -8
+    1795433100000 =>
+        strategy.entry("ActivatedShort", strategy.short, qty=0.01, stop=61416.63, limit=61416.64)
+        action := 9
+    1795434000000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -9
+    1795435200000 =>
+        strategy.order("OCAShort", strategy.short, qty=0.01, stop=61348.6, limit=61421.23, oca_name="OCAShort", oca_type=strategy.oca.cancel)
+        strategy.order("OCAShortAlt", strategy.long, qty=0.01, stop=61397.49, oca_name="OCAShort", oca_type=strategy.oca.cancel)
+        action := 10
+    1795436100000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -10
+    1795436400000 =>
+        strategy.order("OCALong", strategy.long, qty=0.01, stop=61335.47, limit=61281.55, oca_name="OCALong", oca_type=strategy.oca.cancel)
+        strategy.order("OCALongAlt", strategy.short, qty=0.01, stop=61292.87, oca_name="OCALong", oca_type=strategy.oca.cancel)
+        action := 11
+    1795437300000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -11
+    1795438500000 =>
+        strategy.entry("ActivatedLong", strategy.long, qty=0.01, stop=61328.67, limit=61326.2)
+        action := 12
+    1795439400000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -12
+    1795439700000 =>
+        strategy.entry("StopLong", strategy.long, qty=0.01, stop=61296.3)
+        action := 13
+    1795440600000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -13
+    1795440900000 =>
+        strategy.entry("MarketableLong", strategy.long, qty=0.01, stop=61296.33, limit=61296.37)
+        action := 14
+    1795441800000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -14
+    1795442100000 =>
+        strategy.entry("StopShort", strategy.short, qty=0.01, stop=63532.64)
+        action := 15
+    1795443000000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -15
+    1795443300000 =>
+        strategy.entry("MarketableShort", strategy.short, qty=0.01, stop=63613.07, limit=63613.03)
+        action := 16
+    1795444200000 =>
+        strategy.cancel_all()
+        strategy.close_all(immediately=true)
+        action := -16
+[lt, le, lo, lh, ll, lc, lv] = request.security_lower_tf(syminfo.tickerid, "1", [time, time_close, open, high, low, close, volume])
+bool window = time >= 1795420800000 and time < 1795451700000
+if window
+    string lower = ""
+    if array.size(lt) > 0
+        for j = 0 to array.size(lt) - 1
+            lower += (j == 0 ? "" : ";") + f(array.get(lt, j)) + "," + f(array.get(le, j)) + "," + f(array.get(lo, j)) + "," + f(array.get(lh, j)) + "," + f(array.get(ll, j)) + "," + f(array.get(lc, j)) + "," + f(array.get(lv, j))
+    int last = strategy.closedtrades - 1
+    log.info("COND6|" + f(time) + "," + f(time_close) + "," + f(open) + "," + f(high) + "," + f(low) + "," + f(close) + "," + f(volume) + "|" + lower + "|" + f(action) + "," + f(strategy.position_size) + "," + f(strategy.position_avg_price) + "," + f(strategy.netprofit) + "," + f(strategy.opentrades) + "," + f(strategy.closedtrades) + "," + f(strategy.opentrades.entry_time(0)) + "," + f(strategy.closedtrades.entry_time(last)) + "," + f(strategy.closedtrades.exit_time(last)) + "," + f(strategy.closedtrades.entry_price(last)) + "," + f(strategy.closedtrades.exit_price(last)) + "," + f(strategy.closedtrades.size(last)) + "," + f(strategy.closedtrades.profit(last)) + "," + f(strategy.closedtrades.commission(last)) + "|" + (strategy.opentrades > 0 ? strategy.opentrades.entry_id(0) : "-") + "," + (last >= 0 ? strategy.closedtrades.entry_id(last) : "-"))
+plot(window ? strategy.position_size : na, "Position")
+plot(window ? strategy.netprofit : na, "Net")

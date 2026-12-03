@@ -1,0 +1,2366 @@
+{
+  "version": 6,
+  "through": "2026-11-27",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartType": "Candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "marketFixture": {
+    "file": "pine-tv-taiwan-signed-volume-20261128.json",
+    "sha256": "dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd"
+  },
+  "tape": {
+    "file": "pine-site-taiwan-footprint-rows-20261129-tape.json",
+    "sha256": "6c39baed935bd236cfd01e23075e15c3c08c26b4860fd41a24576085b2995b3a"
+  },
+  "additionalPrices": {
+    "file": "pine-site-taiwan-profile-capital-20261129-market.json.gz",
+    "sha256": "db1f59b75d317512c4300725aae499df8095e2d51ae5afe2caebe26c7b9d2ad8"
+  },
+  "observedAt": "2026-11-29T03:42:11.115Z",
+  "sources": {
+    "market": {
+      "file": "pine-tv-taiwan-momentum-20261129-market.pine",
+      "sha256": "8df328758c3508c7fb4124c51bc39c62cca13bbbf1e6da07045de7898658d35d"
+    },
+    "conditional": {
+      "file": "pine-tv-taiwan-momentum-20261129-conditional.pine",
+      "sha256": "e82e376bcf4ceb996b1c6cfe382a26eea43eddd60f27da57933200a609574c4d"
+    },
+    "mom-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-negative.pine",
+      "sha256": "9f28529529d01a189bc946a7dd4ee430e412cc10fd5db8398cf3070672011b0c"
+    },
+    "mom-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-zero.pine",
+      "sha256": "3f7ba0ed16e6b2fc993edda9c3d91319c96747472b12a95cf93396f60eaf2977"
+    },
+    "mom-dynamic-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-dynamic-zero.pine",
+      "sha256": "e371ded5a26c8790028b538aee3f83946e29bb5da0487e59faac044821a2d237"
+    },
+    "mom-dynamic-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-dynamic-negative.pine",
+      "sha256": "e1fa92cd8d89c71b1b8002b5f083ef721fecf858359eb2bc70d63e6e66db9c42"
+    },
+    "mom-dynamic-na": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-dynamic-na.pine",
+      "sha256": "76190ab811867ce328a60a2e0ab7d780aec17e05dc477b36708c1b87c650061f"
+    },
+    "mom-over-history": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-over-history.pine",
+      "sha256": "29d32ba85a6a0c4843ec1120c0f0d06b12179f238c6149dcff883a2440c4806f"
+    },
+    "mom-long": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-long.pine",
+      "sha256": "e5a523d403b0071d7f2dafa64b20f2640374d67877b96450629ed29cd3138b41"
+    },
+    "roc-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-zero.pine",
+      "sha256": "06256a4259e7484103dadbce019c40457bb58387d1521c8bc942078d0a0f719e"
+    },
+    "roc-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-negative.pine",
+      "sha256": "3b5698a372c49c398cdea566274f082b779812e51a459241f13c065f0f489468"
+    },
+    "roc-dynamic-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-dynamic-zero.pine",
+      "sha256": "1ed1a67d651489803f962b352a178d6722e002c656ae63cb78dabf3046c136ea"
+    },
+    "roc-dynamic-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-dynamic-negative.pine",
+      "sha256": "d6d50af31b5d61a7e30c1c2bad4548f3eb759e943877ce601dba9465c3c9ce51"
+    },
+    "roc-dynamic-na": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-dynamic-na.pine",
+      "sha256": "b34278180b2dba7b485dbb64f86ca7d4a6081b0b95f852fc55b91144ca8d305f"
+    },
+    "roc-over-history": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-over-history.pine",
+      "sha256": "e9beda1757794092355da5c8454ec73ee60e970a390e36a6856a8f594e64dc50"
+    },
+    "roc-long": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-long.pine",
+      "sha256": "48561645f0c0a7a185d0f16a9683eda5e308a94cf8dae93691f95c0aa5636a01"
+    },
+    "change-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-zero.pine",
+      "sha256": "bdc88d78df06fa0c60e8bb3af56ac4b2903c3322eb0cc7331f8c65fee91f842f"
+    },
+    "change-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-negative.pine",
+      "sha256": "bf53bf2f7f648e94d84748b6689d351b1b1e26cc1eab74836e85e78a01380751"
+    },
+    "change-dynamic-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-dynamic-zero.pine",
+      "sha256": "9cd9cacf84be93d05590dce25afb9072a4ea8993bb58f6ed410f486544c6a2a6"
+    },
+    "change-dynamic-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-dynamic-negative.pine",
+      "sha256": "3f146471f0ef5ee7a4321aeda783e5fac7914b10e24be694e0852cedfcc5e188"
+    },
+    "change-dynamic-na": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-dynamic-na.pine",
+      "sha256": "7f237c6973dd8403c1f64a8fa7b9320702e5f178a1d34f94a6729245d4f475fc"
+    },
+    "change-over-history": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-over-history.pine",
+      "sha256": "f2693d313e89d8119c4d687ad7425bd81e069c8eb73da26791b29d79503a1578"
+    },
+    "change-long": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-long.pine",
+      "sha256": "c36c94f539035c5e24a8a89dd3bde31058e502c50242f06a298201e7efcae866"
+    },
+    "bool-change-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-zero.pine",
+      "sha256": "ae9f082164316fa041984aad6b8376116900c7265719652c8ec762e4cc2bb436"
+    },
+    "bool-change-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-negative.pine",
+      "sha256": "ab04410de6a8b50dffbe68adb3cd284f1649401559a5bca309de285cb3757000"
+    },
+    "bool-change-dynamic-zero": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-dynamic-zero.pine",
+      "sha256": "5f0281e8ecb6b0532e3c0336e489ec06f8e1d82a55222d6289f4c68798f5ac04"
+    },
+    "bool-change-dynamic-negative": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-dynamic-negative.pine",
+      "sha256": "2199d71dbfcb6bd5737f62d0f1d7afdb24825fa9e26c4b7bddf7024931d35f89"
+    },
+    "bool-change-dynamic-na": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-dynamic-na.pine",
+      "sha256": "41aa40cf77f501104db932e76e885af74ce1290df6986ac65879780adebee1b4"
+    },
+    "bool-change-over-history": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-over-history.pine",
+      "sha256": "a8ad535b22bc437cac8204c9ef5cecd8bc2c1908ff5a92db0c05a0ced1c7a1aa"
+    },
+    "bool-change-long": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-long.pine",
+      "sha256": "e4e03bc87cb32780e911a36ce3b38a2fecb481d6dd1f1d371199158e6e169aed"
+    },
+    "mom-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-limit.pine",
+      "sha256": "bc5991bc3b75f2500b192333d1e1fea6aa838b5a5b0002b237ffa0f3a523a3c6"
+    },
+    "mom-price-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-price-limit.pine",
+      "sha256": "ca34480dbe96ebe9701c0e22301671da4eb4d2be91e5f0afbc85d492100b432b"
+    },
+    "mom-price-excess": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-price-excess.pine",
+      "sha256": "0928c1973b94b189351bceab7ef4e858316dc334fc668f96c2a4ec8b589662f2"
+    },
+    "roc-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-limit.pine",
+      "sha256": "3021cef817f5c23608802fb56f1324741165048366942f56e41d9fba63f7ce41"
+    },
+    "roc-price-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-price-limit.pine",
+      "sha256": "6b3dde51af46af27df4ad7615e2fb5282fb628068114f1e68e730cd2a2543716"
+    },
+    "roc-price-excess": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-price-excess.pine",
+      "sha256": "95f79e73238fe1dfb9c421ca2c8d4916c1de3fca7b19f55b1a27b9b928f25037"
+    },
+    "change-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-limit.pine",
+      "sha256": "7372cd27a711d381a314b63e83bd3a098420d2da750f91476a55a0fdd4cdfddd"
+    },
+    "change-price-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-price-limit.pine",
+      "sha256": "8a15af35410115ad9dc22f96b100de4f4440808bfe1e6dca7ae87fca69566534"
+    },
+    "change-price-excess": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-price-excess.pine",
+      "sha256": "5bce633e49c44b2cd43f7ac1100df27d00f49031db79d8305a7bc2dce1948ae5"
+    },
+    "bool-change-limit": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-limit.pine",
+      "sha256": "32afa3415ff5850b2b26916b16a85d5373f02a3ff4cd5e999d9457ee6d59d2f1"
+    },
+    "bool-change-price-excess": {
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-price-excess.pine",
+      "sha256": "8dd57fbd9c79753d986359afdb367aae69892cba4116a8adf26c823c1a26073d"
+    },
+    "mom-float-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-float-length.pine",
+      "sha256": "1a63f66e16234b53e04eb6af169ead5ab7a51f3c735a9156667b230775994e6d"
+    },
+    "mom-series-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-series-length.pine",
+      "sha256": "ca9e8f8223b69182dda27c227e2d04eef93f5e11e8124cd70750bcb1dc756847"
+    },
+    "mom-string-source": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-string-source.pine",
+      "sha256": "20beaf734cf23106286da9dc413237791396966901a616d422c758c9a8c5fe26"
+    },
+    "mom-bad-name": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-bad-name.pine",
+      "sha256": "f6678b74c749ddf71c0024ac88f3a937b2ed4dbe5c3a61f2d1f36277cc0043d9"
+    },
+    "mom-bool-source": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-bool-source.pine",
+      "sha256": "53d8218328680a7bbe9451bdace7aa3d5f043c3f73eec6eb25a9cae03ab71faf"
+    },
+    "mom-missing-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-missing-length.pine",
+      "sha256": "db1837687720ab22dd4f55be95a19de807e186fd5dfbd453e02b13c7491a3a74"
+    },
+    "roc-float-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-float-length.pine",
+      "sha256": "217288cb0369bc4a6b6e93d149bfb50b6de4627771b2e2920f997736bf08a96a"
+    },
+    "roc-series-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-series-length.pine",
+      "sha256": "d5730799bf956ebdf8ace02906732cfdbd15f43416c01b3162e36a04a8eaf686"
+    },
+    "roc-string-source": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-string-source.pine",
+      "sha256": "6600c91f70af69f987f5f76ad24a23d72a081488b89685bcce49e6c8fbd715b8"
+    },
+    "roc-bad-name": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-bad-name.pine",
+      "sha256": "854c5aa34710cffa84ff9af09476854a665375c329f225851f2c590528f4e98f"
+    },
+    "roc-bool-source": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-bool-source.pine",
+      "sha256": "da9849b29f533f0c02b647fbfc064748cc435f949f2f93814938d0e5e184311d"
+    },
+    "roc-missing-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-missing-length.pine",
+      "sha256": "0af3c4cb7518419bbb3ea3f5d2e80566578bbc1e7c3c7de03564e35317b10b36"
+    },
+    "change-float-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-float-length.pine",
+      "sha256": "afaf50169151e15b64eaf7282d9d4762b260381ff5b8a836a1fc3ac1f810332c"
+    },
+    "change-series-length": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-series-length.pine",
+      "sha256": "6b2743873a70feccb8b0519a1d7378be8a2f29377f2df8833f4f2e62d60f69e4"
+    },
+    "change-string-source": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-string-source.pine",
+      "sha256": "ad1d47380c9c70d0eae250df0978799c4787bcc4df576304b383cb4ec0934feb"
+    },
+    "change-bad-name": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-bad-name.pine",
+      "sha256": "dd6e1829ac47cb0cebcbe77502d32f0c42d143b6d52abf7c6b914a2dc7499d2d"
+    },
+    "roc-constant-derived": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-constant-derived.pine",
+      "sha256": "8eda706e24f49758d672b98d4c082008d2b198886378c8ec830dfa2f48672ae9"
+    },
+    "roc-series-price": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-series-price.pine",
+      "sha256": "4f3016fde7fe8c247c0c7985d99476eb6cc7631ac6f7b26ceab47460296fd961"
+    },
+    "mom-int-result": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-int-result.pine",
+      "sha256": "d88c4a2ea6a85ad959a90dc11779f4670d0487fb18e278e87cc2ca06c0231ac0"
+    },
+    "roc-int-result": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-int-result.pine",
+      "sha256": "c5981480392542a3b34472f30ca5d246622d5035261f34c1e0f9d7db809be865"
+    },
+    "change-int-result": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-int-result.pine",
+      "sha256": "0df4e4bbd5b567bcac4d5af3ca75d8c658be3bedb89ca6c56a44abbbd3d5a5e3"
+    },
+    "change-float-result-as-int": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-float-result-as-int.pine",
+      "sha256": "4cc66d9c14275ac4a5e00b4493da2f33c81cad2af7702648f032f72756dad040"
+    },
+    "mom-float-result-as-int": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-float-result-as-int.pine",
+      "sha256": "724f4726dafea0a2650a8c4591fc8a352b2a0c6040bff6c7afc618af2eb43b50"
+    },
+    "mom-function-frame": {
+      "file": "pine-tv-taiwan-momentum-20261129-mom-function-frame.pine",
+      "sha256": "99372a4e2b97118cc56b93a648fdd1a212569f4350401bd4fffdd4514d1d6fbc"
+    },
+    "roc-function-frame": {
+      "file": "pine-tv-taiwan-momentum-20261129-roc-function-frame.pine",
+      "sha256": "b7058b787ae89d125f6a82420c5b754cef105806ee4aa54a80446f09ddc221aa"
+    },
+    "change-function-frame": {
+      "file": "pine-tv-taiwan-momentum-20261129-change-function-frame.pine",
+      "sha256": "6680fd5b0f9634a3fab159fb10a1d8ce95d231b000b0b2abc3978b1fa5052eeb"
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "mom-float-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(price, n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.mom(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(price, n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-series-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(price, n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.mom(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(price, n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.mom\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-string-source",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(s, 2), Error at 6:23.",
+          "message": "Cannot call \"ta.mom\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(s, 2), Error at 6:23.\":\n    - alert \"float output = ta.mom(s, 2), Error at 6:23.\":\n      - text: Cannot call \"ta.mom\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.mom(s, 2), Error at 6:23.",
+          "message": "Cannot call \"ta.mom\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(s, 2), Error at 6:23.\":\n    - alert \"float output = ta.mom(s, 2), Error at 6:23.\":\n      - text: Cannot call \"ta.mom\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-bad-name",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(price, bars=n), Error at 6:30.",
+          "message": "The \"ta.mom\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n      - text: The \"ta.mom\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.mom(price, bars=n), Error at 6:30.",
+          "message": "No value assigned to the \"length\" parameter in ta.mom() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n      - text: No value assigned to the \"length\" parameter in ta.mom()\n      - generic: (CE10165)"
+        },
+        {
+          "position": "float output = ta.mom(price, bars=n), Error at 6:30.",
+          "message": "The \"ta.mom\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n      - text: The \"ta.mom\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.mom(price, bars=n), Error at 6:30.",
+          "message": "No value assigned to the \"length\" parameter in ta.mom() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.mom(price, bars=n), Error at 6:30.\":\n      - text: No value assigned to the \"length\" parameter in ta.mom()\n      - generic: (CE10165)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-bool-source",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(close > open, n), Error at 6:23.",
+          "message": "Cannot call \"ta.mom\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(close > open, n), Error at 6:23.\":\n    - alert \"float output = ta.mom(close > open, n), Error at 6:23.\":\n      - text: Cannot call \"ta.mom\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.mom(close > open, n), Error at 6:23.",
+          "message": "Cannot call \"ta.mom\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.mom(close > open, n), Error at 6:23.\":\n    - alert \"float output = ta.mom(close > open, n), Error at 6:23.\":\n      - text: Cannot call \"ta.mom\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-missing-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.mom(close), Error at 6:16.",
+          "message": "No value assigned to the \"length\" parameter in ta.mom() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.mom(close), Error at 6:16.\":\n    - alert \"float output = ta.mom(close), Error at 6:16.\":\n      - text: No value assigned to the \"length\" parameter in ta.mom()\n      - generic: (CE10165)"
+        },
+        {
+          "position": "float output = ta.mom(close), Error at 6:16.",
+          "message": "No value assigned to the \"length\" parameter in ta.mom() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.mom(close), Error at 6:16.\":\n    - alert \"float output = ta.mom(close), Error at 6:16.\":\n      - text: No value assigned to the \"length\" parameter in ta.mom()\n      - generic: (CE10165)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-float-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(price, n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-series-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(price, n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.roc(price, n), Error at 6:30.",
+          "message": "Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(price, n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, n), Error at 6:30.\":\n      - text: Cannot call \"ta.roc\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-string-source",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(s, 2), Error at 6:23.",
+          "message": "Cannot call \"ta.roc\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(s, 2), Error at 6:23.\":\n    - alert \"float output = ta.roc(s, 2), Error at 6:23.\":\n      - text: Cannot call \"ta.roc\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.roc(s, 2), Error at 6:23.",
+          "message": "Cannot call \"ta.roc\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(s, 2), Error at 6:23.\":\n    - alert \"float output = ta.roc(s, 2), Error at 6:23.\":\n      - text: Cannot call \"ta.roc\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-bad-name",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(price, bars=n), Error at 6:30.",
+          "message": "The \"ta.roc\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n      - text: The \"ta.roc\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.roc(price, bars=n), Error at 6:30.",
+          "message": "No value assigned to the \"length\" parameter in ta.roc() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n      - text: No value assigned to the \"length\" parameter in ta.roc()\n      - generic: (CE10165)"
+        },
+        {
+          "position": "float output = ta.roc(price, bars=n), Error at 6:30.",
+          "message": "The \"ta.roc\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n      - text: The \"ta.roc\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.roc(price, bars=n), Error at 6:30.",
+          "message": "No value assigned to the \"length\" parameter in ta.roc() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n    - alert \"float output = ta.roc(price, bars=n), Error at 6:30.\":\n      - text: No value assigned to the \"length\" parameter in ta.roc()\n      - generic: (CE10165)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-bool-source",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(close > open, n), Error at 6:23.",
+          "message": "Cannot call \"ta.roc\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(close > open, n), Error at 6:23.\":\n    - alert \"float output = ta.roc(close > open, n), Error at 6:23.\":\n      - text: Cannot call \"ta.roc\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.roc(close > open, n), Error at 6:23.",
+          "message": "Cannot call \"ta.roc\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.roc(close > open, n), Error at 6:23.\":\n    - alert \"float output = ta.roc(close > open, n), Error at 6:23.\":\n      - text: Cannot call \"ta.roc\" with argument \"source\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-missing-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.roc(close), Error at 6:16.",
+          "message": "No value assigned to the \"length\" parameter in ta.roc() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.roc(close), Error at 6:16.\":\n    - alert \"float output = ta.roc(close), Error at 6:16.\":\n      - text: No value assigned to the \"length\" parameter in ta.roc()\n      - generic: (CE10165)"
+        },
+        {
+          "position": "float output = ta.roc(close), Error at 6:16.",
+          "message": "No value assigned to the \"length\" parameter in ta.roc() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.roc(close), Error at 6:16.\":\n    - alert \"float output = ta.roc(close), Error at 6:16.\":\n      - text: No value assigned to the \"length\" parameter in ta.roc()\n      - generic: (CE10165)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-float-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.change(price, n), Error at 6:33.",
+          "message": "Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.change(price, n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, n), Error at 6:33.\":\n      - text: Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.change(price, n), Error at 6:33.",
+          "message": "Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.change(price, n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, n), Error at 6:33.\":\n      - text: Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"const float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-series-length",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.change(price, n), Error at 6:33.",
+          "message": "Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.change(price, n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, n), Error at 6:33.\":\n      - text: Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        },
+        {
+          "position": "float output = ta.change(price, n), Error at 6:33.",
+          "message": "Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.change(price, n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, n), Error at 6:33.\":\n      - text: Cannot call \"ta.change\" with argument \"length\"=\"n\". An argument of \"series float\" type was used but a \"series int\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-string-source",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.change(s, 2), Error at 6:26.",
+          "message": "Cannot call \"ta.change\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected. (CE10123)",
+          "raw": "  - tooltip \"float output = ta.change(s, 2), Error at 6:26.\":\n    - alert \"float output = ta.change(s, 2), Error at 6:26.\":\n      - text: Cannot call \"ta.change\" with argument \"source\"=\"s\". An argument of \"const string\" type was used but a \"series float\" is expected.\n      - generic: (CE10123)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-bad-name",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "float output = ta.change(price, bars=n), Error at 6:33.",
+          "message": "The \"ta.change\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.change(price, bars=n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, bars=n), Error at 6:33.\":\n      - text: The \"ta.change\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.change(price, bars=n), Error at 6:33.",
+          "message": "No value assigned to the \"length\" parameter in ta.change() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.change(price, bars=n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, bars=n), Error at 6:33.\":\n      - text: No value assigned to the \"length\" parameter in ta.change()\n      - generic: (CE10165)"
+        },
+        {
+          "position": "float output = ta.change(price, bars=n), Error at 6:33.",
+          "message": "The \"ta.change\" function does not have an argument with the name \"bars\" (CE10120)",
+          "raw": "  - tooltip \"float output = ta.change(price, bars=n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, bars=n), Error at 6:33.\":\n      - text: The \"ta.change\" function does not have an argument with the name \"bars\"\n      - generic: (CE10120)"
+        },
+        {
+          "position": "float output = ta.change(price, bars=n), Error at 6:33.",
+          "message": "No value assigned to the \"length\" parameter in ta.change() (CE10165)",
+          "raw": "  - tooltip \"float output = ta.change(price, bars=n), Error at 6:33.\":\n    - alert \"float output = ta.change(price, bars=n), Error at 6:33.\":\n      - text: No value assigned to the \"length\" parameter in ta.change()\n      - generic: (CE10165)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-int-result",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "int output = ta.mom(int(volume), n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.mom(int(volume), n), Error at 6:1.\":\n    - alert \"int output = ta.mom(int(volume), n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        },
+        {
+          "position": "int output = ta.mom(int(volume), n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.mom(int(volume), n), Error at 6:1.\":\n    - alert \"int output = ta.mom(int(volume), n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-int-result",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "int output = ta.roc(int(volume), n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.roc(int(volume), n), Error at 6:1.\":\n    - alert \"int output = ta.roc(int(volume), n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        },
+        {
+          "position": "int output = ta.roc(int(volume), n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.roc(int(volume), n), Error at 6:1.\":\n    - alert \"int output = ta.roc(int(volume), n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-float-result-as-int",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "int output = ta.change(close, n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.change(close, n), Error at 6:1.\":\n    - alert \"int output = ta.change(close, n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        },
+        {
+          "position": "int output = ta.change(close, n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.change(close, n), Error at 6:1.\":\n    - alert \"int output = ta.change(close, n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-float-result-as-int",
+      "stage": "compile",
+      "markers": [
+        {
+          "position": "int output = ta.mom(close, n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.mom(close, n), Error at 6:1.\":\n    - alert \"int output = ta.mom(close, n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        },
+        {
+          "position": "int output = ta.mom(close, n), Error at 6:1.",
+          "message": "Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type. (CE10173)",
+          "raw": "  - tooltip \"int output = ta.mom(close, n), Error at 6:1.\":\n    - alert \"int output = ta.mom(close, n), Error at 6:1.\":\n      - text: Cannot assign a value of the \"series float\" type to the \"output\" variable. The variable is declared with the \"const int\" type.\n      - generic: (CE10173)"
+        }
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (-1) in the 'mom' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (0) in the 'mom' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-dynamic-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (0) in the 'mom' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-dynamic-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the 'mom' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-dynamic-na",
+      "stage": "runtime",
+      "title": "Runtime error: RE10003",
+      "message": "Error on bar 8: Invalid value of the 'length' argument in the 'mom' function. It must not be na",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-over-history",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 8: The 'mom'->'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (0) in the 'roc' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (-1) in the 'roc' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-dynamic-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (0) in the 'roc' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-dynamic-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the 'roc' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-dynamic-na",
+      "stage": "runtime",
+      "title": "Runtime error: RE10003",
+      "message": "Error on bar 8: Invalid value of the 'length' argument in the 'roc' function. It must not be na",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-over-history",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 8: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (0) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-dynamic-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (0) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-dynamic-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-dynamic-na",
+      "stage": "runtime",
+      "title": "Runtime error: RE10003",
+      "message": "Error on bar 8: Invalid value of the 'length' argument in the ''change'' function. It must not be na",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-over-history",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 8: The 'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (0) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 0: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-dynamic-zero",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (0) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-dynamic-negative",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-dynamic-na",
+      "stage": "runtime",
+      "title": "Runtime error: RE10003",
+      "message": "Error on bar 8: Invalid value of the 'length' argument in the ''change'' function. It must not be na",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-over-history",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 8: The 'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-price-excess",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 0: The 'mom'->'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-price-excess",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 0: The roc function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-price-excess",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 0: The 'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "bool-change-price-excess",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 0: The 'change' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-constant-derived",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 0: The 'roc'->'offset' function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-series-price",
+      "stage": "runtime",
+      "title": "Runtime error: RE10004",
+      "message": "Error on bar 8: The roc function references too many historical candles (5001), the limit is 5000.",
+      "at": "#main():6",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "mom-function-frame",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the 'mom' function. It must be > 0.",
+      "at": "measure():7",
+      "nativeStack": [
+        "- generic: \"Error on bar 8: Invalid value of the 'length' argument (-1) in the 'mom' function. It must be > 0.\"",
+        "- text: at",
+        "- generic: measure()",
+        "- text: :7",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :8"
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "roc-function-frame",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the 'roc' function. It must be > 0.",
+      "at": "measure():7",
+      "nativeStack": [
+        "- generic: \"Error on bar 8: Invalid value of the 'length' argument (-1) in the 'roc' function. It must be > 0.\"",
+        "- text: at",
+        "- generic: measure()",
+        "- text: :7",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :8"
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    },
+    {
+      "id": "change-function-frame",
+      "stage": "runtime",
+      "title": "Runtime error: RE10001",
+      "message": "Error on bar 8: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.",
+      "at": "measure():7",
+      "nativeStack": [
+        "- generic: \"Error on bar 8: Invalid value of the 'length' argument (-1) in the ''change'' function. It must be > 0.\"",
+        "- text: at",
+        "- generic: measure()",
+        "- text: :7",
+        "- text: at",
+        "- generic: \"#main()\"",
+        "- text: :8"
+      ],
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D"
+    }
+  ],
+  "captures": [
+    {
+      "id": "market-00",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "count": 48,
+      "period": 6,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-00.csv.gz",
+      "csv_sha256": "a37168fd4ae0f67c4ba2fb3cf5fc18a5ea29ac47294a040e354dccd9d1f761b0",
+      "packed_sha256": "0a28743990df6b196342e2b6dbd2e5a038e56b707df1d0385ddd61bcd985e121",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts.csv",
+      "downloaded_at": "2026-11-29T03:45:37.978178+00:00"
+    },
+    {
+      "id": "market-01",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-01.csv.gz",
+      "csv_sha256": "9cc2e7922bbbd5c2f00325b1468c0845e71e107b1b67ceafea74ca9dcbbc01d8",
+      "packed_sha256": "06a939ce11651b675e737622bae7feaa2ac3cf340f2b3a3144cb9f1df9086af3",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (1).csv",
+      "downloaded_at": "2026-11-29T03:46:00.893732+00:00"
+    },
+    {
+      "id": "market-02",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "count": 48,
+      "period": 6,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-02.csv.gz",
+      "csv_sha256": "b1ab000633c46e10febe3984a6e6d64ab0039224a615b39874306adc989e318f",
+      "packed_sha256": "7d74c3fc6797919d08efda27f3efc9856202c67a502d615e4b4824e60cb574d0",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (2).csv",
+      "downloaded_at": "2026-11-29T03:46:03.607111+00:00"
+    },
+    {
+      "id": "market-03",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "count": 48,
+      "period": 6,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-03.csv.gz",
+      "csv_sha256": "86f807e878da594d6f61d7bda60166ae4edb24dafb7d749ff85afe6f8ec56cf7",
+      "packed_sha256": "57dcae8049492550fbd7519d052f32b229973c114ee2d8833e2e783747638f44",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (3).csv",
+      "downloaded_at": "2026-11-29T03:46:06.254654+00:00"
+    },
+    {
+      "id": "market-04",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "count": 48,
+      "period": 6,
+      "first": 1795754100000,
+      "last": 1795757040000,
+      "rows": 191,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 47
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-04.csv.gz",
+      "csv_sha256": "d3bac3884c81bb6f255be46921f090b68b90cc304041a49cac4658fb69d6701c",
+      "packed_sha256": "a96cd5948196bf008617f207e0965c0d4c5bfd996cf841487650a7b26ad41d3b",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (4).csv",
+      "downloaded_at": "2026-11-29T03:46:08.979648+00:00"
+    },
+    {
+      "id": "market-05",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "count": 48,
+      "period": 6,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-05.csv.gz",
+      "csv_sha256": "e7209c5f10bfc6119e074b955eeffee10cd500b7806f9413e64d082bbdf43b38",
+      "packed_sha256": "eb4b5306cd105c7d4b308c7e30aea9076f285da94f36cbc90cff74dfaa26e200",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (5).csv",
+      "downloaded_at": "2026-11-29T03:46:11.684640+00:00"
+    },
+    {
+      "id": "market-06",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "count": 48,
+      "period": 6,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-06.csv.gz",
+      "csv_sha256": "323446f93a45f91bc6ab8be7526abc699c3a4d86c1d59acd45f5132b3d01e91c",
+      "packed_sha256": "a904fc0574d293cf3730f5bff556a769f67ccb8f64babfc2237cd6e28046b6e1",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (6).csv",
+      "downloaded_at": "2026-11-29T03:46:14.401067+00:00"
+    },
+    {
+      "id": "market-07",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "count": 48,
+      "period": 6,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-07.csv.gz",
+      "csv_sha256": "0c3ee477ded873170d25ed8f0f61894430d1c313867e01533e355ecc2c538a95",
+      "packed_sha256": "cee262cc07d986b43a74dc05726a563ef82e75f6ae825834785a4946eb803d4a",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (7).csv",
+      "downloaded_at": "2026-11-29T03:46:17.094843+00:00"
+    },
+    {
+      "id": "market-08",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "count": 48,
+      "period": 6,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-08.csv.gz",
+      "csv_sha256": "d2d34430ae90d229556f9ef59a628b46141ef1adc3c3d4b7476d91d1a9f80678",
+      "packed_sha256": "785c5429ee9c2c806f7be788e3c107fc22e9bc7d6e9ccf97d6917b598f551bab",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (8).csv",
+      "downloaded_at": "2026-11-29T03:46:19.791042+00:00"
+    },
+    {
+      "id": "market-09",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "repeatOf": "market-01",
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-09.csv.gz",
+      "csv_sha256": "9cc2e7922bbbd5c2f00325b1468c0845e71e107b1b67ceafea74ca9dcbbc01d8",
+      "packed_sha256": "06a939ce11651b675e737622bae7feaa2ac3cf340f2b3a3144cb9f1df9086af3",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (9).csv",
+      "downloaded_at": "2026-11-29T03:46:22.392665+00:00"
+    },
+    {
+      "id": "market-10",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 1,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-10.csv.gz",
+      "csv_sha256": "14c2e69678a2be7d15c642325148cc7627b20781313a9403d4e962a0654d6b96",
+      "packed_sha256": "35d63a0d6c8d2529ada59b27d71d3ba2b45de1aa5113e7f1ed045afe414c7bb5",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (10).csv",
+      "downloaded_at": "2026-11-29T03:46:31.976264+00:00"
+    },
+    {
+      "id": "market-11",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 40,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-11.csv.gz",
+      "csv_sha256": "0ade1db1acd6950619242faa48f3d93dc30d9df0b7b4c921d2d24e123adcf284",
+      "packed_sha256": "62be4beb432fcd4404dce130c85032020c5f81ea5bf2083d99c8ef4d41e000df",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (11).csv",
+      "downloaded_at": "2026-11-29T03:46:35.511683+00:00"
+    },
+    {
+      "id": "market-12",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "period": 40,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 84,
+      "messages": {
+        "MVH": 12,
+        "MVR": 12,
+        "MVL": 12,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-12.csv.gz",
+      "csv_sha256": "31a3b9fa1dc6a7847fc1cbf1990d556ace827e7963fdc6bb061acc6be9e3216f",
+      "packed_sha256": "9d906f2dce5fb56d32c3a464d3c2f3de7f4fc68b14b22ad0fc7e18547fe04db4",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (12).csv",
+      "downloaded_at": "2026-11-29T03:46:38.259755+00:00"
+    },
+    {
+      "id": "market-13",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 300,
+      "period": 6,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "rows": 948,
+      "messages": {
+        "MVH": 300,
+        "MVR": 300,
+        "MVL": 300,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-13.csv.gz",
+      "csv_sha256": "6262a6450c3424b08c861df6cacb8ffc56b8037641a28d2913167c1459e438f2",
+      "packed_sha256": "a8ccd4b4320ec6f4c960620dd95d3fd491dc4f2e65ceffbec45f67cbff141e6c",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (13).csv",
+      "downloaded_at": "2026-11-29T03:46:43.381792+00:00"
+    },
+    {
+      "id": "market-14",
+      "source": "market",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "repeatOf": "market-01",
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-14.csv.gz",
+      "csv_sha256": "9cc2e7922bbbd5c2f00325b1468c0845e71e107b1b67ceafea74ca9dcbbc01d8",
+      "packed_sha256": "06a939ce11651b675e737622bae7feaa2ac3cf340f2b3a3144cb9f1df9086af3",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (14).csv",
+      "downloaded_at": "2026-11-29T03:46:46.211207+00:00"
+    },
+    {
+      "id": "market-15",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-15.csv.gz",
+      "csv_sha256": "e29ae5c8863c00915d560ace2d33921aa85aa2b619140edf01ae0796e75b8dbb",
+      "packed_sha256": "6a2ccc3d98bab6b1349e6f26c03b20ddc0e8d58fd3bbf98e90660e5dbad689ab",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (15).csv",
+      "downloaded_at": "2026-11-29T03:46:49.112845+00:00"
+    },
+    {
+      "id": "market-16",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1W",
+      "count": 48,
+      "period": 6,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-16.csv.gz",
+      "csv_sha256": "b083ff3a8947ee64566512dd0e57cab0ecd69cb8bf6d58f022eea5176c421c3c",
+      "packed_sha256": "d9fe14c557abae500c3815110599b12dba481cd3a5262fe13062f7cc1301d3a5",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (16).csv",
+      "downloaded_at": "2026-11-29T03:46:51.587013+00:00"
+    },
+    {
+      "id": "market-17",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1M",
+      "count": 48,
+      "period": 6,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-17.csv.gz",
+      "csv_sha256": "44ac4265e1a2d2cab25046392dec435e05ca094310f3ce26a8e919945a75d25e",
+      "packed_sha256": "510ff3c77056ee47ec4b812afc01c17e24792b0e2548492ce6a7b98d633d1449",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (17).csv",
+      "downloaded_at": "2026-11-29T03:46:54.029544+00:00"
+    },
+    {
+      "id": "market-18",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "1",
+      "count": 48,
+      "period": 6,
+      "first": 1795754160000,
+      "last": 1795757040000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-18.csv.gz",
+      "csv_sha256": "59bebc83f061621183c61cead491eea09dbdb88bbc5e56ca2d8966cb9ce466dc",
+      "packed_sha256": "f68c0385177963f1db6c73e459a71cd317391a7e461f18b230a35f56d9dab223",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (18).csv",
+      "downloaded_at": "2026-11-29T03:46:56.511618+00:00"
+    },
+    {
+      "id": "market-19",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "5",
+      "count": 48,
+      "period": 6,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-19.csv.gz",
+      "csv_sha256": "022a6ac330ba9332cd978384fb3f15091eec2e254500986e4c8643c4d693260f",
+      "packed_sha256": "4a3f334d50599e27337edcae7fc8ef3996ea8bbae4c5fa516cbe7fd99775b03c",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (19).csv",
+      "downloaded_at": "2026-11-29T03:46:59.122830+00:00"
+    },
+    {
+      "id": "market-20",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "10",
+      "count": 48,
+      "period": 6,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-20.csv.gz",
+      "csv_sha256": "7639389e0bb8c2741c9b5a080a40aa791b7a4e38b4a8db5b20305fc1ed71806f",
+      "packed_sha256": "86ceffceb6598162117e8f38bfc2e942c95784011f6e26168d7c02c94a6ecd09",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (20).csv",
+      "downloaded_at": "2026-11-29T03:47:01.708325+00:00"
+    },
+    {
+      "id": "market-21",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "15",
+      "count": 48,
+      "period": 6,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-21.csv.gz",
+      "csv_sha256": "29c330e969560279b61a2432619b13f2f25f59a4ed49a6fa045ca5cf4190ff4a",
+      "packed_sha256": "f263886c694ac9d2cb436a3468add59651a99f5d61a0d9fca72b447bd0558d49",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (21).csv",
+      "downloaded_at": "2026-11-29T03:47:04.175549+00:00"
+    },
+    {
+      "id": "market-22",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "30",
+      "count": 48,
+      "period": 6,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-22.csv.gz",
+      "csv_sha256": "a2edc0a1ee4068555a99237f5d8b1f7a2f273e1bc484c6eb3bc2741192d79731",
+      "packed_sha256": "9dca70288c6b9224b1509113a0aa83d5ffa5c88b69c4dc5e4263803a81c3d91f",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (22).csv",
+      "downloaded_at": "2026-11-29T03:47:06.809195+00:00"
+    },
+    {
+      "id": "market-23",
+      "source": "market",
+      "symbol": "TWSE_DLY:2317",
+      "timeframe": "60",
+      "count": 48,
+      "period": 6,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-23.csv.gz",
+      "csv_sha256": "b6d6e0d612fa9ebb646f41cdf7c803350dec46774af5ff17ea745e63709dabf5",
+      "packed_sha256": "5e9f4de3ce7241cef01494cdee4c8751d4e847bf6962ba876bdf2c8841baca73",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (23).csv",
+      "downloaded_at": "2026-11-29T03:47:09.390261+00:00"
+    },
+    {
+      "id": "market-24",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-24.csv.gz",
+      "csv_sha256": "61adde72a9e0313c90279b742fd8e4a760b054d45cf4eabd66c60c3c3a8ab60c",
+      "packed_sha256": "08563d5d93eae3f0857ef312959c26cd49af55a99a4d6f13af855954903446ca",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (24).csv",
+      "downloaded_at": "2026-11-29T03:47:19.995863+00:00"
+    },
+    {
+      "id": "market-25",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "1W",
+      "count": 48,
+      "period": 6,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-25.csv.gz",
+      "csv_sha256": "79b474760600d20e0b18d2bde193d795ab0a41e28133c0627fea7b182e8f68aa",
+      "packed_sha256": "90885942ba1ff5321e816c0d889731bdddde5f0cb6332caa1756e340af47c4d8",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (25).csv",
+      "downloaded_at": "2026-11-29T03:47:22.590930+00:00"
+    },
+    {
+      "id": "market-26",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "1M",
+      "count": 48,
+      "period": 6,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-26.csv.gz",
+      "csv_sha256": "66df2e51c9ca6650fd9e254a48bdc31d833a53393da8c69a65c2f92483399792",
+      "packed_sha256": "6c5f93c8cc9062a3165f704f9e119a782fd102de3a23e07c5412e9aea4e6942b",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (26).csv",
+      "downloaded_at": "2026-11-29T03:47:25.254361+00:00"
+    },
+    {
+      "id": "market-27",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "1",
+      "count": 48,
+      "period": 6,
+      "first": 1795754220000,
+      "last": 1795757040000,
+      "rows": 191,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 47
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-27.csv.gz",
+      "csv_sha256": "22760b70709236f9c5a31a641b5206d1af50ca1d5bd5e26a04211343be6c3bea",
+      "packed_sha256": "7fce88418b98c82d8398c7584dae2014af43a995c2f717b35cf11b9b97092553",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (27).csv",
+      "downloaded_at": "2026-11-29T03:47:27.709528+00:00"
+    },
+    {
+      "id": "market-28",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "5",
+      "count": 48,
+      "period": 6,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-28.csv.gz",
+      "csv_sha256": "f0646c72918b639e9fa38b295b0ddd6c44a99b072454fde383fcf8472f37c36d",
+      "packed_sha256": "9a01e143525207feca24d756923f998ce3a669f9532bd16501a9e2460ae790f0",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (28).csv",
+      "downloaded_at": "2026-11-29T03:47:30.226407+00:00"
+    },
+    {
+      "id": "market-29",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "10",
+      "count": 48,
+      "period": 6,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-29.csv.gz",
+      "csv_sha256": "598fb612acb2bbdc9926a148eb927c21a289958fa57b0a9af0399b4bb605b6ee",
+      "packed_sha256": "2a641b85a0d7d2a0e5cc0c0502b1ac36da32fa433ff905019b16ae6eb4263399",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (29).csv",
+      "downloaded_at": "2026-11-29T03:47:32.690458+00:00"
+    },
+    {
+      "id": "market-30",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "15",
+      "count": 48,
+      "period": 6,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-30.csv.gz",
+      "csv_sha256": "41f46bc440a443299a227eba0ec7ad5ee1bc2ad6672c4e2daaefaaf70856977e",
+      "packed_sha256": "3d276ecb61c6fcc3caba0d0fba9b2a326e6b71da14b4af9c30ebd04b7d10c066",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (30).csv",
+      "downloaded_at": "2026-11-29T03:47:35.288929+00:00"
+    },
+    {
+      "id": "market-31",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "30",
+      "count": 48,
+      "period": 6,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-31.csv.gz",
+      "csv_sha256": "088585a7d8b4e7127593734ab3771fd00f031493eaaab6ad9607fe566b4f4998",
+      "packed_sha256": "008b7d821e8373628d5628428c6be9c1337529dfb65be7a81da19785446dfebf",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (31).csv",
+      "downloaded_at": "2026-11-29T03:47:37.821303+00:00"
+    },
+    {
+      "id": "market-32",
+      "source": "market",
+      "symbol": "TPEX:6488",
+      "timeframe": "60",
+      "count": 48,
+      "period": 6,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-32.csv.gz",
+      "csv_sha256": "fa727a4b4d2656d1fcdb29888d21bbd2784fe83b511e5f9407c8d1722f3bac9d",
+      "packed_sha256": "8acc1e92d31d7d388a2269ce5a65fd53a3b2e146e07df0db07654f3250a60bc3",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (32).csv",
+      "downloaded_at": "2026-11-29T03:47:40.330607+00:00"
+    },
+    {
+      "id": "market-33",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 6,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-33.csv.gz",
+      "csv_sha256": "0321b6dd110d6ba5e159906b6e7531c00a25e76adaa07db422f92626f08c20fd",
+      "packed_sha256": "a9070a730ac2b631c0ff14b5e534743a0f20df2d664718fc2f0bf000303764fb",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (33).csv",
+      "downloaded_at": "2026-11-29T03:47:44.401184+00:00"
+    },
+    {
+      "id": "market-34",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1W",
+      "count": 48,
+      "period": 6,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-34.csv.gz",
+      "csv_sha256": "c786b496af4fcd33b01ad00b025968c0987f95492936668d8ebc95ac81b1fb70",
+      "packed_sha256": "8d91e5a598c3110b40856ace1e30be98e6fac148615bc912c3041ba09a566571",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (34).csv",
+      "downloaded_at": "2026-11-29T03:47:46.935364+00:00"
+    },
+    {
+      "id": "market-35",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1M",
+      "count": 48,
+      "period": 6,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-35.csv.gz",
+      "csv_sha256": "d08dd774e47e030640324dc9b3d18e958897474bcca56dba7bbf802fdaca5cc4",
+      "packed_sha256": "d9fa5f9c802fcd9b768811f148a8055f04ee672bf10385ea590dfca8d6431baa",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (35).csv",
+      "downloaded_at": "2026-11-29T03:47:49.423085+00:00"
+    },
+    {
+      "id": "market-36",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "1",
+      "count": 48,
+      "period": 6,
+      "first": 1795754220000,
+      "last": 1795757040000,
+      "rows": 191,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 47
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-36.csv.gz",
+      "csv_sha256": "711fe32d13ba9fffda498d9bd995234bb9048edce587b8a7226208668a65b2d1",
+      "packed_sha256": "8ca473974714ddc60cec1c0fbcca7d0846d3ce638a0acfd380d9769be1606a34",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (36).csv",
+      "downloaded_at": "2026-11-29T03:47:51.921045+00:00"
+    },
+    {
+      "id": "market-37",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "5",
+      "count": 48,
+      "period": 6,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-37.csv.gz",
+      "csv_sha256": "d1356365fa3a3abe423894bedcc229c3f03f1ac70ad1e47e2c650e5575022402",
+      "packed_sha256": "2849c0e99ca9ff710d78100121e3a518906c6dba6fb34df5f67cc6053e6e17ff",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (37).csv",
+      "downloaded_at": "2026-11-29T03:47:54.502371+00:00"
+    },
+    {
+      "id": "market-38",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "10",
+      "count": 48,
+      "period": 6,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-38.csv.gz",
+      "csv_sha256": "179347fcd77aeb09303baf8f69a6ea37ffc937781cbc44142d54b512f6a7dd42",
+      "packed_sha256": "e296308cb59965ba02a4dc25fb7f6f538d720c46a788e420bb9b485522fc85bc",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (38).csv",
+      "downloaded_at": "2026-11-29T03:47:57.006731+00:00"
+    },
+    {
+      "id": "market-39",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "15",
+      "count": 48,
+      "period": 6,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-39.csv.gz",
+      "csv_sha256": "f62c3fdaf5a91e0a47473288a6eb14ac4b0fd27476b4de80fb41b2be50a52300",
+      "packed_sha256": "1977c5616fe5445e19fd7575caf3806d94dc596163fcbc0a2189af43b0b7051f",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (39).csv",
+      "downloaded_at": "2026-11-29T03:47:59.519028+00:00"
+    },
+    {
+      "id": "market-40",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "30",
+      "count": 48,
+      "period": 6,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-40.csv.gz",
+      "csv_sha256": "c45717aae3261c1dd8c2ed85038d085044c959cce0935f488dd2a11e7420821b",
+      "packed_sha256": "1bbacf8cc72a814cbc0134b76b0ebb1757ae8c0bd919537731cd563ad2ac9953",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (40).csv",
+      "downloaded_at": "2026-11-29T03:48:02.004318+00:00"
+    },
+    {
+      "id": "market-41",
+      "source": "market",
+      "symbol": "TWSE_DLY:0050",
+      "timeframe": "60",
+      "count": 48,
+      "period": 6,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-market-41.csv.gz",
+      "csv_sha256": "37fc96cca53ad2732a4fd8f2fdde939bdc73cc066e4e13f193a29c4726dde412",
+      "packed_sha256": "e2abc2dcb5b4b64a4d260d6dbda9ec5ba227547d12944440df2a169b9c8a6c53",
+      "downloadName": "pine-logs-TW v6 momentum across stock contexts (41).csv",
+      "downloaded_at": "2026-11-29T03:48:04.507889+00:00"
+    },
+    {
+      "id": "conditional-00",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 3,
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-00.csv.gz",
+      "csv_sha256": "56e8ab0f6831a629de40e1fa2d42b0240f77f251f46faa9bca91931222636fc2",
+      "packed_sha256": "30f9a8f46093939ed10668fffb3fee5d91c6f191b420338742cbbc74e1b174d2",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls.csv",
+      "downloaded_at": "2026-11-29T03:48:18.772054+00:00"
+    },
+    {
+      "id": "conditional-01",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "count": 48,
+      "period": 3,
+      "first": 1766365200000,
+      "last": 1795395600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-01.csv.gz",
+      "csv_sha256": "8c8b257531350024713e4c13670f5cc445e57399633a9d97cfff793a7aef2d97",
+      "packed_sha256": "3cf02bb8cb6efe2e2531d2596da80cc5afa76a510fb129cedfcf40771549f4e1",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (1).csv",
+      "downloaded_at": "2026-11-29T03:48:21.620624+00:00"
+    },
+    {
+      "id": "conditional-02",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "count": 48,
+      "period": 3,
+      "first": 1669856400000,
+      "last": 1793581200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-02.csv.gz",
+      "csv_sha256": "1336158655adad7f519933de2c7ce31a40e479ee29637ba2a62e900f70cbe2ae",
+      "packed_sha256": "0597e80a4b58bc049dbc7142172c3c523db2f9c57ec74d26b1985233be172873",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (2).csv",
+      "downloaded_at": "2026-11-29T03:48:24.364981+00:00"
+    },
+    {
+      "id": "conditional-03",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "count": 48,
+      "period": 3,
+      "first": 1795754100000,
+      "last": 1795757040000,
+      "rows": 191,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 47
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-03.csv.gz",
+      "csv_sha256": "a939b7b5a06ee393366e6023c259db2dbadf3f73da3d72aa236f2d8ebfe31f64",
+      "packed_sha256": "a56c8d89a5ae26fabe195740a00a2725cab938e4d5e6e4832039ac082f15e9c4",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (3).csv",
+      "downloaded_at": "2026-11-29T03:48:27.085333+00:00"
+    },
+    {
+      "id": "conditional-04",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "count": 48,
+      "period": 3,
+      "first": 1795742700000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-04.csv.gz",
+      "csv_sha256": "e75e429e1da004a7dc2d9d5f4aa9a81f2bc12a104ad8a2a418ee51fd6478369a",
+      "packed_sha256": "57954f85e4bd94c537b407a8c412855c2508284e1a119e679c8cd0477ad558ab",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (4).csv",
+      "downloaded_at": "2026-11-29T03:48:29.923848+00:00"
+    },
+    {
+      "id": "conditional-05",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "count": 48,
+      "period": 3,
+      "first": 1795658400000,
+      "last": 1795756800000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-05.csv.gz",
+      "csv_sha256": "a5d9ab3ca8c877165beb4b0a59a4d8c17aa3b058d1ddbb0e15e12352ae89071a",
+      "packed_sha256": "6def6d4dba6915212c7d1b77ec74564b4e767c561e0b4f8fc8914d8aa96fcdf3",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (5).csv",
+      "downloaded_at": "2026-11-29T03:48:32.675786+00:00"
+    },
+    {
+      "id": "conditional-06",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "count": 48,
+      "period": 3,
+      "first": 1795573800000,
+      "last": 1795756500000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-06.csv.gz",
+      "csv_sha256": "ee90b3cdd0f5189b9ac7c6367f8028fe536655e1032b7f6feb30ee9c4c8a6719",
+      "packed_sha256": "470d5f652a5e0df23cb1c55b64c24cf3a3b7fa192a075ab9547cc50408e14a07",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (6).csv",
+      "downloaded_at": "2026-11-29T03:48:35.471461+00:00"
+    },
+    {
+      "id": "conditional-07",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "count": 48,
+      "period": 3,
+      "first": 1795147200000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-07.csv.gz",
+      "csv_sha256": "e52ad5c51154527b890e0332fbf528a6eb39ee9d420f780ca2b3496156ef20a5",
+      "packed_sha256": "e052f50d2bbd0e72bde121bdef01f38e0d689bfc465d5acdf635921ce282fa68",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (7).csv",
+      "downloaded_at": "2026-11-29T03:48:38.172612+00:00"
+    },
+    {
+      "id": "conditional-08",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "count": 48,
+      "period": 3,
+      "first": 1794798000000,
+      "last": 1795755600000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-08.csv.gz",
+      "csv_sha256": "840f2a0b8fc38539426d66bb489b15a959c0c4bbce7889ee8e309c9c06f6c415",
+      "packed_sha256": "dad2679bef69a37bf691276bf83b22b75b8d4e680fe7a373fa824c26c3619337",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (8).csv",
+      "downloaded_at": "2026-11-29T03:48:41.095781+00:00"
+    },
+    {
+      "id": "conditional-09",
+      "source": "conditional",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 48,
+      "period": 3,
+      "repeatOf": "conditional-00",
+      "first": 1789520400000,
+      "last": 1795741200000,
+      "rows": 192,
+      "messages": {
+        "MVH": 48,
+        "MVR": 48,
+        "MVL": 48,
+        "MVI": 48
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-conditional-09.csv.gz",
+      "csv_sha256": "56e8ab0f6831a629de40e1fa2d42b0240f77f251f46faa9bca91931222636fc2",
+      "packed_sha256": "30f9a8f46093939ed10668fffb3fee5d91c6f191b420338742cbbc74e1b174d2",
+      "downloadName": "pine-logs-TW v6 intermittent momentum calls (9).csv",
+      "downloaded_at": "2026-11-29T03:48:43.756160+00:00"
+    },
+    {
+      "id": "mom-long-00",
+      "source": "mom-long",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-mom-long-00.csv.gz",
+      "csv_sha256": "e79c76bf6fc96862732aba55e3dac704101281030956e0e33add8ebd9e17606e",
+      "packed_sha256": "a272e6be5e987976cca6b1f630f3fd72242870a7aa8b1b4930f5df73876c5c42",
+      "downloadName": "pine-logs-TW v6 momentum mom-long.csv",
+      "downloaded_at": "2026-11-29T03:48:55.309163+00:00"
+    },
+    {
+      "id": "roc-long-00",
+      "source": "roc-long",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-roc-long-00.csv.gz",
+      "csv_sha256": "58d2b9979dbffc06f9272438e9720ad8f9a3fd194db8d7ee909ba3109c49eb4e",
+      "packed_sha256": "ef88e458a10ce7e985f58d1e658cec55b8b63e307ad7c1ae1ac3be70dd5adede",
+      "downloadName": "pine-logs-TW v6 momentum roc-long.csv",
+      "downloaded_at": "2026-11-29T03:48:57.320157+00:00"
+    },
+    {
+      "id": "change-long-00",
+      "source": "change-long",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-change-long-00.csv.gz",
+      "csv_sha256": "35ab011a75672af16c3ff1ff342a0f17425608e013a1b50024d193a79a3aa858",
+      "packed_sha256": "30470b0b1bfaaf7a50a46b5a8abde34fe5abdff6d34e6aa9ee6120328fd37b5e",
+      "downloadName": "pine-logs-TW v6 momentum change-long.csv",
+      "downloaded_at": "2026-11-29T03:48:59.358565+00:00"
+    },
+    {
+      "id": "bool-change-long-00",
+      "source": "bool-change-long",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-long-00.csv.gz",
+      "csv_sha256": "5812a6fbc50d9153e8ed9274a431037c074b0cd487fe1ee2995a1f28b35a73b5",
+      "packed_sha256": "49a9a230cd6361eda1c53a26d3c1b68f32e7bc909cccdaa16acb3b83702d8bf7",
+      "downloadName": "pine-logs-TW v6 momentum bool-change-long.csv",
+      "downloaded_at": "2026-11-29T03:49:01.509241+00:00"
+    },
+    {
+      "id": "mom-limit-00",
+      "source": "mom-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-mom-limit-00.csv.gz",
+      "csv_sha256": "c5c9a6dd23d565e6d7613bd0004d3a4b89080556f4b4c06d908a4687c7a193e4",
+      "packed_sha256": "ae93fbc9bc9a2f9d511b7adac7bd7e5f62d558d9f7b44b07a9a59c29114bf8d9",
+      "downloadName": "pine-logs-TW v6 momentum mom-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:03.453134+00:00"
+    },
+    {
+      "id": "mom-price-limit-00",
+      "source": "mom-price-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-mom-price-limit-00.csv.gz",
+      "csv_sha256": "230f550b26cde32278df7e4bfcbc8a2699d5d12fddc49b3aa7ca7ffcba5d882e",
+      "packed_sha256": "926c637ca66a643a41655783acb04d1d84ff83556519d0979be0db801e80d527",
+      "downloadName": "pine-logs-TW v6 momentum mom-price-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:05.592391+00:00"
+    },
+    {
+      "id": "roc-limit-00",
+      "source": "roc-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-roc-limit-00.csv.gz",
+      "csv_sha256": "49311b40a2f3e612e2bfb8d09339c339922dfa4a097ad69959eb41a34ffa804b",
+      "packed_sha256": "ba8b7a5ce23b0687c4ba67019e413819a2700950c7b3c0dc8ebda617758ae188",
+      "downloadName": "pine-logs-TW v6 momentum roc-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:07.675884+00:00"
+    },
+    {
+      "id": "roc-price-limit-00",
+      "source": "roc-price-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-roc-price-limit-00.csv.gz",
+      "csv_sha256": "1661e891e22c14bc0922409fa492866f8560d3d8410f93468e4318a19857a2a2",
+      "packed_sha256": "c6c30a1f5fd983072790cf392ddccdf63b8a0eddfda10f6ff524d5d3dcbf5c01",
+      "downloadName": "pine-logs-TW v6 momentum roc-price-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:09.765715+00:00"
+    },
+    {
+      "id": "change-limit-00",
+      "source": "change-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-change-limit-00.csv.gz",
+      "csv_sha256": "1fbe3824a104675290438dabce032053ad6d8adc83293551d9e592ff505a0462",
+      "packed_sha256": "876eebef3ea7505c46016abc5be8157e7b0719cff27a1046dfe23776c431fa02",
+      "downloadName": "pine-logs-TW v6 momentum change-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:11.803387+00:00"
+    },
+    {
+      "id": "change-price-limit-00",
+      "source": "change-price-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-change-price-limit-00.csv.gz",
+      "csv_sha256": "b3a69f6238d576a00c8cf32f6fb8d7f05b19f27788a32fe783920de517744949",
+      "packed_sha256": "df5421f16fd3df09b39a984000ab7bacdbcdcf71a104b7540fe6a035f01f1a6b",
+      "downloadName": "pine-logs-TW v6 momentum change-price-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:13.867382+00:00"
+    },
+    {
+      "id": "bool-change-limit-00",
+      "source": "bool-change-limit",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-bool-change-limit-00.csv.gz",
+      "csv_sha256": "3bc42c4f29a64eef0692077db12ba8abb1e21d5a7317f51d28db90bb27297281",
+      "packed_sha256": "8699b95ad2a7be757729d79eaf519cfed619d990faf6fe953b6a7f87a196c47f",
+      "downloadName": "pine-logs-TW v6 momentum bool-change-limit.csv",
+      "downloaded_at": "2026-11-29T03:49:16.036211+00:00"
+    },
+    {
+      "id": "change-int-result-00",
+      "source": "change-int-result",
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "count": 12,
+      "first": 1794445200000,
+      "last": 1795741200000,
+      "rows": 12,
+      "messages": {
+        "MVC": 12
+      },
+      "file": "pine-tv-taiwan-momentum-20261129-change-int-result-00.csv.gz",
+      "csv_sha256": "ca623a53950655034a29825092e109119d51aee1ae6b4514857d6eae6649ddbd",
+      "packed_sha256": "779b740970f19d6d4c8de3442357146f19a9980208ed4ac565db024e618b973a",
+      "downloadName": "pine-logs-TW v6 momentum change-int-result.csv",
+      "downloaded_at": "2026-11-29T03:49:18.117064+00:00"
+    }
+  ]
+}

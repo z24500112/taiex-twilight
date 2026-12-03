@@ -1,0 +1,15 @@
+//@version=6
+indicator("Pine Taiwan Direction 6 SAR from Second Bar", precision=12)
+run = bar_index >= 1 and bar_index % 3 != 2
+float intermittent = na
+float fromNext = na
+if run
+    intermittent := ta.sar(0.02, 0.02, 0.2)
+if bar_index >= 1
+    fromNext := ta.sar(0.02, 0.02, 0.2)
+plot(ta.sar(0.02, 0.02, 0.2), "TTD_SAR_ALWAYS")
+plot(intermittent, "TTD_SAR_INTERMITTENT")
+plot(fromNext, "TTD_SAR_SECOND")
+plot(run ? 1 : 0, "TTD_GATE")
+plot(bar_index, "TTD_INDEX")
+plot(time_close, "TTD_END")

@@ -1,0 +1,459 @@
+{
+  "fixture": "pine-tv-taiwan-declared-main-period-20261127.json",
+  "fixture_sha256": "42b01ad0f95b5cd811147d8439c90cd2d345bc2344d66c704b2b3c48ebc5b880",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "first": 1756774800000,
+  "last": 1795654800000,
+  "days": 305,
+  "weeks": 65,
+  "warmup": 1756083600000,
+  "formingWeeks": [
+    {
+      "time": 1795395600000,
+      "open": 1990,
+      "high": 2230,
+      "low": 1970,
+      "close": 2145,
+      "closeTime": 1795757100000,
+      "volume": 208887109,
+      "forming": true
+    }
+  ],
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "gaps": false,
+      "source_sha256": "37406b972565db9216b77972fba6b50ef3bc5142c064afa19c0a9365b3b4e948",
+      "csv_sha256": "e96fc7c989d1ff605cefa1c643ab5ada20b985614bb356425fc6f5cecba76ff7",
+      "rows": 299,
+      "excluded": [
+        1795741200000
+      ],
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Weekly context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main in request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Weekly time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Weekly shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Weekly context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Main in request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Weekly time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          },
+          "Weekly shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 0,
+            "firstValid": 1756774800000,
+            "lastValid": 1795654800000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "gaps": true,
+      "source_sha256": "c933fd87bef1f5b9ec280e19f3ee91a49fbf12f81d0b675b129a56b35fd54441",
+      "csv_sha256": "6aaeb6fd0a2426af259c94e5808892e2ed7b0c9c8a816b5bf2576d165813b7a0",
+      "rows": 299,
+      "excluded": [
+        1795741200000
+      ],
+      "site": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Weekly context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Main context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Main in request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Weekly time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Weekly shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 1888,
+          "differences": 0
+        }
+      },
+      "native": {
+        "status": "model",
+        "reads": [
+          [
+            "bars",
+            "TWSE_DLY:2330",
+            "1W"
+          ],
+          [
+            "bars",
+            "TWSE:2330",
+            "1D"
+          ],
+          [
+            "symbol",
+            "TWSE:2330"
+          ]
+        ],
+        "checks": {
+          "Weekly context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Main context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested context": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Main in request": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested close": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Requested time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Weekly time": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          },
+          "Weekly shares": {
+            "compared": 299,
+            "differences": 0,
+            "missing": 236,
+            "firstValid": 1757034000000,
+            "lastValid": 1795136400000,
+            "maxError": 0
+          }
+        },
+        "totals": {
+          "compared": 2392,
+          "missing": 1888,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "source_sha256": "9e227e9db0c36aee822a179fe035f1d33e07bb8557bf0b51c8148a4d400df473",
+      "expected": "第 1 行，第 1 欄：Error: Undeclared identifier `timeframe.main_period`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v1 Error at @L3:C5: 'timeframe' is not a namespace in Pine Script v1, so 'timeframe.main_period' cannot be resolved.",
+      "matched": false
+    },
+    {
+      "version": 2,
+      "source_sha256": "b7626c149e23a1d30cc8ae642e951f2ae92f541a45c884a42668728995391fee",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `timeframe.main_period`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v2 Error at @L3:C5: 'timeframe' is not a namespace in Pine Script v2, so 'timeframe.main_period' cannot be resolved.",
+      "matched": false
+    },
+    {
+      "version": 3,
+      "source_sha256": "17d2a7719a10c7c5ecc7abb7f4bd0e40aa8af5ca224d917b4d9c498fffe7ae12",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier `timeframe.main_period`",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v3 Error at @L3:C5: 'timeframe' is not a namespace in Pine Script v3, so 'timeframe.main_period' cannot be resolved.",
+      "matched": false
+    },
+    {
+      "version": 4,
+      "source_sha256": "3ce4ce86fadc546a0dfdcc5455d3efc2e433698594e67e8a795ce12fd4a5d81a",
+      "expected": "第 3 行，第 1 欄：Undeclared identifier 'timeframe.main_period'",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 6 欄：Pine Script v4 Error at @L3:C5: 'timeframe.main_period' is not available in Pine Script v4. It was added in a later version.",
+      "matched": false
+    },
+    {
+      "version": 5,
+      "source_sha256": "2e4263f9e5531146357c0c7c8023a22aa9890d9d6ad3d325d216c6824b49c942",
+      "expected": "第 3 行，第 6 欄：Undeclared identifier 'timeframe'",
+      "status": "model",
+      "prepared": true,
+      "message": null,
+      "matched": false
+    }
+  ],
+  "runtime_sha256": "0d66793728644b7d1127f6fe9606c6cbb3499276bc4493553dbc68a40a8c0aa7",
+  "passed": false
+}

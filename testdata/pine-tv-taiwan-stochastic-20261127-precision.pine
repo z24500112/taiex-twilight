@@ -1,0 +1,9 @@
+//@version=6
+indicator("TW numeric precision", precision=10)
+plot(0, "int zero")
+plot(0.0, "float zero")
+plot(1, "int one")
+plot(1.0, "float one")
+plot(-1.0, "negative one")
+plot(close / 3, "third")
+plot(close / 3, "two decimals", precision=2)

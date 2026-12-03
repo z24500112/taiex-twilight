@@ -1,0 +1,558 @@
+[
+  {
+    "query": {
+      "dataset": "TaiwanStockMonthRevenue",
+      "data_id": "2072",
+      "start_date": "2021-11-01",
+      "end_date": "2022-02-01"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=2072&start_date=2021-11-01&end_date=2022-02-01",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockMonthRevenue",
+      "data_id": "4169",
+      "start_date": "2021-11-01",
+      "end_date": "2022-02-01"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=4169&start_date=2021-11-01&end_date=2022-02-01",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockFinancialStatements",
+      "data_id": "2891",
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=2891&start_date=2024-01-01&end_date=2024-12-31",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": [
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "NetChangeInProvisionsForInsuranceLiabilities",
+          "value": -1758446000.0,
+          "origin_name": "保險負債準備淨變動"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "NetNonInterestIncome",
+          "value": 16608586000.0,
+          "origin_name": "利息以外淨收益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "NetInterestIncome",
+          "value": 31902964000.0,
+          "origin_name": "利息淨收益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "BadDebts",
+          "value": 2476132000.0,
+          "origin_name": "呆帳費用、承諾及保證責任準備提存"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "EPS",
+          "value": 1.07,
+          "origin_name": "基本每股盈餘（元）"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "TAX",
+          "value": 4369947000.0,
+          "origin_name": "所得稅（費用）利益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "OtherComprehensiveIncomeAfterTaxThePeriod",
+          "value": 6770169000.0,
+          "origin_name": "本期其他綜合損益（稅後淨額）"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "IncomeAfterTax",
+          "value": 21172678000.0,
+          "origin_name": "本期稅後淨利（淨損）"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "TotalConsolidatedProfitForThePeriod",
+          "value": 27942847000.0,
+          "origin_name": "本期綜合損益總額"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "EquityAttributableToOwnersOfParent",
+          "value": 20920112000.0,
+          "origin_name": "淨利（淨損）歸屬於母公司業主"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "NoncontrollingInterests",
+          "value": 252566000.0,
+          "origin_name": "淨利（淨損）歸屬於非控制權益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "Revenue",
+          "value": 48511550000.0,
+          "origin_name": "淨收益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "OperatingExpenses",
+          "value": 22251239000.0,
+          "origin_name": "營業費用"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest",
+          "value": -6646000.0,
+          "origin_name": "綜合損益總額歸屬於非控制權益"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "IncomeFromContinuingOperations",
+          "value": 21172678000.0,
+          "origin_name": "繼續營業單位本期淨利（淨損）"
+        },
+        {
+          "date": "2024-03-31",
+          "stock_id": "2891",
+          "type": "PreTaxIncome",
+          "value": 25542625000.0,
+          "origin_name": "繼續營業單位稅前損益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "NetChangeInProvisionsForInsuranceLiabilities",
+          "value": -4709258000.0,
+          "origin_name": "保險負債準備淨變動"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "NetNonInterestIncome",
+          "value": 9822901000.0,
+          "origin_name": "利息以外淨收益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "NetInterestIncome",
+          "value": 32751535000.0,
+          "origin_name": "利息淨收益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "BadDebts",
+          "value": 3754975000.0,
+          "origin_name": "呆帳費用、承諾及保證責任準備提存"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "EPS",
+          "value": 0.78,
+          "origin_name": "基本每股盈餘（元）"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "TAX",
+          "value": 3866776000.0,
+          "origin_name": "所得稅（費用）利益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "OtherComprehensiveIncomeAfterTaxThePeriod",
+          "value": 4780349000.0,
+          "origin_name": "本期其他綜合損益（稅後淨額）"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "IncomeAfterTax",
+          "value": 16588007000.0,
+          "origin_name": "本期稅後淨利（淨損）"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "TotalConsolidatedProfitForThePeriod",
+          "value": 21368356000.0,
+          "origin_name": "本期綜合損益總額"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "EquityAttributableToOwnersOfParent",
+          "value": 16286745000.0,
+          "origin_name": "淨利（淨損）歸屬於母公司業主"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "NoncontrollingInterests",
+          "value": 301262000.0,
+          "origin_name": "淨利（淨損）歸屬於非控制權益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "Revenue",
+          "value": 42574436000.0,
+          "origin_name": "淨收益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "OperatingExpenses",
+          "value": 23073936000.0,
+          "origin_name": "營業費用"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest",
+          "value": 200509000.0,
+          "origin_name": "綜合損益總額歸屬於非控制權益"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "IncomeFromContinuingOperations",
+          "value": 16588007000.0,
+          "origin_name": "繼續營業單位本期淨利（淨損）"
+        },
+        {
+          "date": "2024-06-30",
+          "stock_id": "2891",
+          "type": "PreTaxIncome",
+          "value": 20454783000.0,
+          "origin_name": "繼續營業單位稅前損益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "NetChangeInProvisionsForInsuranceLiabilities",
+          "value": -3116369000.0,
+          "origin_name": "保險負債準備淨變動"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "NetNonInterestIncome",
+          "value": 16249046000.0,
+          "origin_name": "利息以外淨收益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "NetInterestIncome",
+          "value": 33947966000.0,
+          "origin_name": "利息淨收益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "BadDebts",
+          "value": 3589427000.0,
+          "origin_name": "呆帳費用、承諾及保證責任準備提存"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "EPS",
+          "value": 1.1,
+          "origin_name": "基本每股盈餘（元）"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "TAX",
+          "value": 3522741000.0,
+          "origin_name": "所得稅（費用）利益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "OtherComprehensiveIncomeAfterTaxThePeriod",
+          "value": 10297936000.0,
+          "origin_name": "本期其他綜合損益（稅後淨額）"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "IncomeAfterTax",
+          "value": 21785233000.0,
+          "origin_name": "本期稅後淨利（淨損）"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "TotalConsolidatedProfitForThePeriod",
+          "value": 32083169000.0,
+          "origin_name": "本期綜合損益總額"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "EquityAttributableToOwnersOfParent",
+          "value": 21442491000.0,
+          "origin_name": "淨利（淨損）歸屬於母公司業主"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "NoncontrollingInterests",
+          "value": 342742000.0,
+          "origin_name": "淨利（淨損）歸屬於非控制權益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "Revenue",
+          "value": 50197012000.0,
+          "origin_name": "淨收益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "OperatingExpenses",
+          "value": 24415980000.0,
+          "origin_name": "營業費用"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest",
+          "value": 3234437000.0,
+          "origin_name": "綜合損益總額歸屬於非控制權益"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "IncomeFromContinuingOperations",
+          "value": 21785233000.0,
+          "origin_name": "繼續營業單位本期淨利（淨損）"
+        },
+        {
+          "date": "2024-09-30",
+          "stock_id": "2891",
+          "type": "PreTaxIncome",
+          "value": 25307974000.0,
+          "origin_name": "繼續營業單位稅前損益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "NetChangeInProvisionsForInsuranceLiabilities",
+          "value": 6096857000.0,
+          "origin_name": "保險負債準備淨變動"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "NetNonInterestIncome",
+          "value": 13359268000.0,
+          "origin_name": "利息以外淨收益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "NetInterestIncome",
+          "value": 34767307000.0,
+          "origin_name": "利息淨收益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "BadDebts",
+          "value": 2294460000.0,
+          "origin_name": "呆帳費用、承諾及保證責任準備提存"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "EPS",
+          "value": 0.69,
+          "origin_name": "基本每股盈餘（元）"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "TAX",
+          "value": 2966191000.0,
+          "origin_name": "所得稅（費用）利益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "OtherComprehensiveIncomeAfterTaxThePeriod",
+          "value": -14101028000.0,
+          "origin_name": "本期其他綜合損益（稅後淨額）"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "IncomeAfterTax",
+          "value": 13818142000.0,
+          "origin_name": "本期稅後淨利（淨損）"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "TotalConsolidatedProfitForThePeriod",
+          "value": -282886000.0,
+          "origin_name": "本期綜合損益總額"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "EquityAttributableToOwnersOfParent",
+          "value": 13379101000.0,
+          "origin_name": "淨利（淨損）歸屬於母公司業主"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "NoncontrollingInterests",
+          "value": 439041000.0,
+          "origin_name": "淨利（淨損）歸屬於非控制權益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "Revenue",
+          "value": 48126575000.0,
+          "origin_name": "淨收益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "OperatingExpenses",
+          "value": 22950925000.0,
+          "origin_name": "營業費用"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest",
+          "value": -289087000.0,
+          "origin_name": "綜合損益總額歸屬於非控制權益"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "IncomeFromContinuingOperations",
+          "value": 13818142000.0,
+          "origin_name": "繼續營業單位本期淨利（淨損）"
+        },
+        {
+          "date": "2024-12-31",
+          "stock_id": "2891",
+          "type": "PreTaxIncome",
+          "value": 16784333000.0,
+          "origin_name": "繼續營業單位稅前損益"
+        }
+      ]
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockHoldingSharesPer",
+      "data_id": "1563",
+      "start_date": "2021-11-12",
+      "end_date": "2021-11-12"
+    },
+    "error": "HTTP Error 400: Bad Request"
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockBalanceSheet",
+      "data_id": "1701",
+      "start_date": "2022-12-31",
+      "end_date": "2022-12-31"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockBalanceSheet&data_id=1701&start_date=2022-12-31&end_date=2022-12-31",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockBalanceSheet",
+      "data_id": "6514",
+      "start_date": "2022-12-31",
+      "end_date": "2022-12-31"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockBalanceSheet&data_id=6514&start_date=2022-12-31&end_date=2022-12-31",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockBalanceSheet",
+      "data_id": "2888",
+      "start_date": "2023-09-30",
+      "end_date": "2023-09-30"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockBalanceSheet&data_id=2888&start_date=2023-09-30&end_date=2023-09-30",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  },
+  {
+    "query": {
+      "dataset": "TaiwanStockFinancialStatements",
+      "data_id": "2237",
+      "start_date": "2023-03-31",
+      "end_date": "2023-03-31"
+    },
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=2237&start_date=2023-03-31&end_date=2023-03-31",
+    "response": {
+      "msg": "success",
+      "status": 200,
+      "data": []
+    }
+  }
+]

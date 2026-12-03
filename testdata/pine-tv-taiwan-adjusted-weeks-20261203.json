@@ -1,0 +1,225 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "verifiedEditorFNV": "5c5d5bf7",
+  "verificationStart": "2021-01-01",
+  "through": "2026-11-24",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chartAdjustment": "dividend adjustment off",
+  "marketState": "closed",
+  "calcBarsCount": 4500,
+  "siteInputs": {
+    "file": "pine-site-taiwan-adjusted-weeks-20261203-inputs.json.gz",
+    "sha256": "062d815a275e1cca0f1ca6165a0e004979150068ae05124906bd75e6c7f13191"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-adjusted-weeks-20261203.pine",
+    "sha256": "fdce4dfbdd576e18c279fefedda57786d4283b86a9e0634e6d4fb10b65514794"
+  },
+  "site": {
+    "daily": {
+      "file": "pine-site-taiwan-self-actions-20261124.json.gz",
+      "sha256": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81"
+    },
+    "minute": {
+      "file": "pine-site-taiwan-lower-timeframes-20261124.json.gz",
+      "sha256": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5"
+    },
+    "events": {
+      "file": "pine-site-taiwan-3321-capital-20261124.json",
+      "sha256": "737537cb2e6be0f32a91c451928350b6d181f46a41efa0e4f42e1f4b46f404a0"
+    },
+    "calendar": {
+      "file": "pine-site-calendar-multiples-20261124.json",
+      "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+    }
+  },
+  "captures": [
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks.csv",
+      "csv_sha256": "e7dcc98ee0e3b34523e0ff2e49e460a7ab5a6db783d5bce7dc8f50fcecfc5ae6",
+      "rows": 1429,
+      "first": 1609722000000,
+      "last": 1795482000000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (1).csv",
+      "csv_sha256": "371c6d015c3ea913f27f750199e38e6a262fc85aea212e4f1bf8d3c9b6fec952",
+      "rows": 302,
+      "first": 1609722000000,
+      "last": 1794790800000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (2).csv",
+      "csv_sha256": "97ec429b3e090aea8bcf6564469e484a9bbe52b8bf9b0d10c56933d78b12ac7b",
+      "rows": 70,
+      "first": 1609722000000,
+      "last": 1790816400000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (3).csv",
+      "csv_sha256": "69abfd408e70da6bce98f39d92c215c8cf2c07fc37a43ad5f80d50bec01d359a",
+      "rows": 2918,
+      "first": 1794201720000,
+      "last": 1795497840000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (4).csv",
+      "csv_sha256": "840c87aa243f95ba6e096cd6ec59c59f288b6425155cb3357d75c34988a17931",
+      "rows": 4182,
+      "first": 1785374700000,
+      "last": 1795497600000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (5).csv",
+      "csv_sha256": "bd5f8fe808622001d782c8cbf4fcba1ee0802b4352a34c7b350bc8326e98ce50",
+      "rows": 4338,
+      "first": 1774924200000,
+      "last": 1795497600000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (6).csv",
+      "csv_sha256": "0c0061b7b12d95046950713258842426fb0afe9b020fe7723bf51c1f061c0a56",
+      "rows": 4392,
+      "first": 1763600400000,
+      "last": 1795497300000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (7).csv",
+      "csv_sha256": "a7726e9830e86169e0159b84e44ccce8cfdc9fc503b4e7dc592ae782c791dae9",
+      "rows": 4446,
+      "first": 1731373200000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (8).csv",
+      "csv_sha256": "7a7688bd6b2cd46ae66fc71d6559cfb106887371475693558ab94a3b9a8149fd",
+      "rows": 4470,
+      "first": 1679360400000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (9).csv",
+      "csv_sha256": "e7dcc98ee0e3b34523e0ff2e49e460a7ab5a6db783d5bce7dc8f50fcecfc5ae6",
+      "rows": 1429,
+      "first": 1609722000000,
+      "last": 1795482000000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (10).csv",
+      "csv_sha256": "fc2ad2bcfd1d45f1c4efcf0143fbe6cf2c8a31b30ddeeceeade0a37bcc272941",
+      "rows": 1419,
+      "first": 1609722000000,
+      "last": 1795482000000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (11).csv",
+      "csv_sha256": "3a7f362c8d3c85ebdd1fc7d07867877c74690098b0a7c4af9e93a660ba3cc548",
+      "rows": 301,
+      "first": 1609722000000,
+      "last": 1794790800000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (12).csv",
+      "csv_sha256": "e0667345eda5c6a7fe777b11418c24359c483f620f7b127c3ed6534979988177",
+      "rows": 70,
+      "first": 1609722000000,
+      "last": 1790816400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (13).csv",
+      "csv_sha256": "57d1f014e65795169f594967d770d8de9c285df916df02c26a685467a460a24d",
+      "rows": 4190,
+      "first": 1786676700000,
+      "last": 1795496760000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (14).csv",
+      "csv_sha256": "c60355306feda0f74c0f453fc1e7706e773b21bd523f33f2310250fce4b6a4f2",
+      "rows": 4305,
+      "first": 1780622700000,
+      "last": 1795496700000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (15).csv",
+      "csv_sha256": "9d06b91732418338bd8b4917cb423940f6a3cbb7332e603b3808eca2f838fbd0",
+      "rows": 4368,
+      "first": 1770784800000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (16).csv",
+      "csv_sha256": "b31373f0af206275626b0d27e5a41101503095315072e858e64e9ead9349e7a6",
+      "rows": 4400,
+      "first": 1761708600000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (17).csv",
+      "csv_sha256": "e85f8de385ee823ae38c36cc0108f2dd20327282e6ff355c5b8917fe32fa1294",
+      "rows": 4446,
+      "first": 1723608000000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (18).csv",
+      "csv_sha256": "a0818257c5fff7e3dd69366d7b8ae2182fab828cd324abc415fee26defe84735",
+      "rows": 4470,
+      "first": 1672282800000,
+      "last": 1795496400000
+    },
+    {
+      "symbol": "TWSE_DLY:3321",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 cross-stock adjusted weeks (19).csv",
+      "csv_sha256": "fc2ad2bcfd1d45f1c4efcf0143fbe6cf2c8a31b30ddeeceeade0a37bcc272941",
+      "rows": 1419,
+      "first": 1609722000000,
+      "last": 1795482000000
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-adjusted-weeks-20261203-logs.json.gz",
+    "sha256": "1fd595d224b1b28efa685ec7a0b66b517eb0f3c63ed0537a4886cf5b6e9fd8a9"
+  }
+}

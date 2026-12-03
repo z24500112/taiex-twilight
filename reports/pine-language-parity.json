@@ -1,0 +1,4457 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
+  "comparisons": 309970,
+  "differences": 0,
+  "captures": [
+    {
+      "script": "v5/golden/harness_v5_gaps.pine",
+      "reference": "v5/golden/harness_v5_gaps.BTCUSDT.1.log",
+      "status": "model",
+      "bars": 2499,
+      "source_sha256": "e3dd9f29a0b99a4c1f0e4f3b14999488f3cdd7635c6b04a1b44b3d442166c53e",
+      "reference_sha256": "fdda67110a4a5dbe66fb1a6f2a10adfbe94d4bc39cd4ae8ef105998ca1395164",
+      "loggedBars": 2499,
+      "headerExact": true,
+      "colors": {
+        "aqua": {
+          "rgb": {
+            "value": 48340,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "black": {
+          "rgb": {
+            "value": 3553861,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "blue": {
+          "rgb": {
+            "value": 2712319,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "fuchsia": {
+          "rgb": {
+            "value": 14696699,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "gray": {
+          "rgb": {
+            "value": 7895942,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "green": {
+          "rgb": {
+            "value": 5025616,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "lime": {
+          "rgb": {
+            "value": 58998,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "maroon": {
+          "rgb": {
+            "value": 8916559,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "navy": {
+          "rgb": {
+            "value": 3218322,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "olive": {
+          "rgb": {
+            "value": 8421376,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "orange": {
+          "rgb": {
+            "value": 16750592,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "purple": {
+          "rgb": {
+            "value": 10233776,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "red": {
+          "rgb": {
+            "value": 16732754,
+            "compared": 2499,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "silver": {
+          "rgb": {
+            "value": 11711934,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "teal": {
+          "rgb": {
+            "value": 35195,
+            "compared": 2499,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "white": {
+          "rgb": {
+            "value": 16777215,
+            "compared": 2499,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2499,
+            "differences": 0
+          }
+        },
+        "yellow": {
+          "rgb": {
+            "value": 16771899,
+            "compared": 2499,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2499,
+            "differences": 0
+          }
+        }
+      },
+      "palette": {
+        "table": "https://www.tradingview.com/pine-script-docs/v5/concepts/colors/#constant-colors",
+        "literal": "https://www.tradingview.com/pine-script-docs/v5/language/type-system/#color",
+        "blueReference": "https://www.tradingview.com/pine-script-reference/v5/#const_color.blue",
+        "source_sha256": "3641dd8a91c3b3c65fd4fe8a1df070bcc1409d51b6016cfca039aa608d31fa3f",
+        "status": "model",
+        "checks": {
+          "aqua": {
+            "hex": "00BCD4",
+            "compared": 2499,
+            "differences": 0
+          },
+          "black": {
+            "hex": "363A45",
+            "compared": 2499,
+            "differences": 0
+          },
+          "blue": {
+            "hex": "2962FF",
+            "compared": 2499,
+            "differences": 0
+          },
+          "fuchsia": {
+            "hex": "E040FB",
+            "compared": 2499,
+            "differences": 0
+          },
+          "gray": {
+            "hex": "787B86",
+            "compared": 2499,
+            "differences": 0
+          },
+          "green": {
+            "hex": "4CAF50",
+            "compared": 2499,
+            "differences": 0
+          },
+          "lime": {
+            "hex": "00E676",
+            "compared": 2499,
+            "differences": 0
+          },
+          "maroon": {
+            "hex": "880E4F",
+            "compared": 2499,
+            "differences": 0
+          },
+          "navy": {
+            "hex": "311B92",
+            "compared": 2499,
+            "differences": 0
+          },
+          "olive": {
+            "hex": "808000",
+            "compared": 2499,
+            "differences": 0
+          },
+          "orange": {
+            "hex": "FF9800",
+            "compared": 2499,
+            "differences": 0
+          },
+          "purple": {
+            "hex": "9C27B0",
+            "compared": 2499,
+            "differences": 0
+          },
+          "silver": {
+            "hex": "B2B5BE",
+            "compared": 2499,
+            "differences": 0
+          },
+          "white": {
+            "hex": "FFFFFF",
+            "compared": 2499,
+            "differences": 0
+          },
+          "red": {
+            "hex": "FF5252",
+            "compared": 2499,
+            "differences": 0
+          },
+          "teal": {
+            "hex": "00897B",
+            "compared": 2499,
+            "differences": 0
+          },
+          "yellow": {
+            "hex": "FFEB3B",
+            "compared": 2499,
+            "differences": 0
+          }
+        }
+      },
+      "sortOrder": {
+        "script_sha256": "c57db6a247d0ebde2fc38a742b7f1833a1c1d889796c56f89532cee3201dbe33",
+        "status": "model",
+        "loggedBars": 2499,
+        "distinct": 2499,
+        "checks": {
+          "ascending": {
+            "field": "sort_asc",
+            "compared": 2499,
+            "differences": 0
+          },
+          "descending": {
+            "field": "sort_desc",
+            "compared": 2499,
+            "differences": 0
+          }
+        }
+      },
+      "declarationWindow": {
+        "rule": "https://www.tradingview.com/pine-script-docs/language/declaration-statements/#calc_bars_count",
+        "inputs": "native-capture OHLCV",
+        "captureContainsScriptOutputs": false,
+        "requested": 40,
+        "source_sha256": "d12905f362639c62dc9a8f52306ebae284afbb98823e5bc7b02edea8036dd629",
+        "status": "model",
+        "compared": 40,
+        "rendered": 40,
+        "first": 1792515540000,
+        "last": 1792517880000,
+        "differences": 0
+      },
+      "drawingXLoc": {
+        "bar_index": {
+          "columns": [
+            "set_xloc_x1",
+            "set_xloc_x2"
+          ],
+          "status": "model",
+          "bars": 2499,
+          "time": 1792517880000,
+          "expected": [
+            2495,
+            2498
+          ],
+          "actual": [
+            2495,
+            2498
+          ],
+          "xloc": "bar_index",
+          "matched": true
+        }
+      },
+      "checks": {
+        "time": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "open": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "high": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "low": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "close": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "t_D": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "t_W": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "t_M": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "t_240": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "tc_D": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "tc_W": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "set_xloc_x1": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "set_xloc_x2": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "sort_asc": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "sort_desc": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bs_2": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsl_2": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsr_2": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsl_4": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsr_4": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsl_0": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsr_0": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsl_6": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "bsr_6": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "rgb[aqua;black;blue;fuchsia;gray;green;lime;maroon;navy;olive;orange;purple;red;silver;teal;white;yellow]": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "t[red;teal;yellow;white]": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "div_const": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "div_input": {
+          "compared": 2499,
+          "differences": 0
+        },
+        "div_series": {
+          "compared": 2499,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "script": "v6/golden/harness_v6_language.pine",
+      "reference": "v6/golden/harness_v6_language.BTCUSDT.1.log",
+      "status": "model",
+      "bars": 2500,
+      "source_sha256": "4c1742b9f9ee045b6ef862a6b5b8782769b954def167017b73c3260337f21f5a",
+      "reference_sha256": "2616cde89f50e9a13373d896bd0dfcda3704e6ae289014b1b9f805e618b8e6f1",
+      "loggedBars": 2500,
+      "headerExact": true,
+      "secondaryInputs": {
+        "fixture": "testdata/pine-binance-btcusdt-oct19-warmup.csv",
+        "fixture_sha256": "0f22d3795ad45fd8543b8e82dd3da624b02d2debe576938f5d02c965c511cdb4",
+        "archives": [
+          {
+            "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10-18.zip",
+            "sha256": "7b4d9784e2034cb7a05860d2b67ceb74368eb5d71d8f2e16a04e00e2045cb784"
+          },
+          {
+            "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10-19.zip",
+            "sha256": "b2fdee20be764f88cd640d933a492bcdfe833452fff1d6fb87b9ede081e8061b"
+          }
+        ],
+        "minuteBarsBeforeChart": 60,
+        "identicalOverlappingMinutes": 60,
+        "fiveMinuteReference": "v5/parity/harness_strategy_reentry.BTCUSDT.5.csv",
+        "fiveMinuteReference_sha256": "bcadd702b3ddae3c1bc9dfc8fb90c5e858ef1d4b832a0f8982684cb2f8139cf9",
+        "fiveMinuteOHLCVComparisons": 180,
+        "firstSecondaryOpen": {
+          "5": 1792368000000,
+          "15": 1792364400000,
+          "60": 1792364400000
+        }
+      },
+      "booleans": {
+        "true": {
+          "value": true,
+          "compared": 357,
+          "differences": 0
+        },
+        "false": {
+          "value": false,
+          "compared": 357,
+          "differences": 0
+        }
+      },
+      "colors": {
+        "aqua": {
+          "rgb": {
+            "value": 48340,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "black": {
+          "rgb": {
+            "value": 3553861,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "blue": {
+          "rgb": {
+            "value": 2712319,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "fuchsia": {
+          "rgb": {
+            "value": 14696699,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "gray": {
+          "rgb": {
+            "value": 7895942,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "green": {
+          "rgb": {
+            "value": 5025616,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "lime": {
+          "rgb": {
+            "value": 58998,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "maroon": {
+          "rgb": {
+            "value": 8916559,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "navy": {
+          "rgb": {
+            "value": 3218322,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "olive": {
+          "rgb": {
+            "value": 8421376,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "orange": {
+          "rgb": {
+            "value": 16750592,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "purple": {
+          "rgb": {
+            "value": 10233776,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "red": {
+          "rgb": {
+            "value": 15873605,
+            "compared": 2500,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "silver": {
+          "rgb": {
+            "value": 11711934,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "teal": {
+          "rgb": {
+            "value": 563585,
+            "compared": 2500,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "white": {
+          "rgb": {
+            "value": 16777215,
+            "compared": 2500,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2500,
+            "differences": 0
+          }
+        },
+        "yellow": {
+          "rgb": {
+            "value": 16635957,
+            "compared": 2500,
+            "differences": 0
+          },
+          "transparency": {
+            "value": 0,
+            "compared": 2500,
+            "differences": 0
+          }
+        }
+      },
+      "palette": {
+        "table": "https://www.tradingview.com/pine-script-docs/visuals/colors/#constant-colors",
+        "literal": "https://www.tradingview.com/pine-script-docs/language/type-system/#color",
+        "blueReference": "https://www.tradingview.com/pine-script-reference/v6/#const_color.blue",
+        "source_sha256": "10aed0fedd33612768b456c39f2a572802d4a06518015a4aff8bfdb1b1d1cdc7",
+        "status": "model",
+        "checks": {
+          "aqua": {
+            "hex": "00BCD4",
+            "compared": 2500,
+            "differences": 0
+          },
+          "black": {
+            "hex": "363A45",
+            "compared": 2500,
+            "differences": 0
+          },
+          "blue": {
+            "hex": "2962FF",
+            "compared": 2500,
+            "differences": 0
+          },
+          "fuchsia": {
+            "hex": "E040FB",
+            "compared": 2500,
+            "differences": 0
+          },
+          "gray": {
+            "hex": "787B86",
+            "compared": 2500,
+            "differences": 0
+          },
+          "green": {
+            "hex": "4CAF50",
+            "compared": 2500,
+            "differences": 0
+          },
+          "lime": {
+            "hex": "00E676",
+            "compared": 2500,
+            "differences": 0
+          },
+          "maroon": {
+            "hex": "880E4F",
+            "compared": 2500,
+            "differences": 0
+          },
+          "navy": {
+            "hex": "311B92",
+            "compared": 2500,
+            "differences": 0
+          },
+          "olive": {
+            "hex": "808000",
+            "compared": 2500,
+            "differences": 0
+          },
+          "orange": {
+            "hex": "FF9800",
+            "compared": 2500,
+            "differences": 0
+          },
+          "purple": {
+            "hex": "9C27B0",
+            "compared": 2500,
+            "differences": 0
+          },
+          "silver": {
+            "hex": "B2B5BE",
+            "compared": 2500,
+            "differences": 0
+          },
+          "white": {
+            "hex": "FFFFFF",
+            "compared": 2500,
+            "differences": 0
+          },
+          "red": {
+            "hex": "F23645",
+            "compared": 2500,
+            "differences": 0
+          },
+          "teal": {
+            "hex": "089981",
+            "compared": 2500,
+            "differences": 0
+          },
+          "yellow": {
+            "hex": "FDD835",
+            "compared": 2500,
+            "differences": 0
+          }
+        }
+      },
+      "sortOrder": {
+        "script_sha256": "51e60aca45d9219655aa4a301455b2fe797283403430cc6f5e8d5ad053586755",
+        "status": "model",
+        "loggedBars": 2500,
+        "distinct": 2500,
+        "checks": {
+          "ascending": {
+            "field": "sf_by_stamp",
+            "compared": 2500,
+            "differences": 0
+          },
+          "descending": {
+            "field": "sf_by_index_desc",
+            "compared": 2500,
+            "differences": 0
+          }
+        }
+      },
+      "declarationWindow": {
+        "rule": "https://www.tradingview.com/pine-script-docs/language/declaration-statements/#calc_bars_count",
+        "inputs": "native-capture OHLCV",
+        "captureContainsScriptOutputs": false,
+        "requested": 40,
+        "source_sha256": "fc3bdee6bcace5098194951666a1ac336b0c0cd9139ef5bb2c67ce34fefd16e9",
+        "status": "model",
+        "compared": 40,
+        "rendered": 40,
+        "first": 1792515600000,
+        "last": 1792517940000,
+        "differences": 0
+      },
+      "drawingXLoc": {
+        "bar_time": {
+          "columns": [
+            "bx_left",
+            "bx_right"
+          ],
+          "status": "model",
+          "bars": 2500,
+          "time": 1792517940000,
+          "expected": [
+            1792517820000,
+            1792517940000
+          ],
+          "actual": [
+            1792517820000,
+            1792517940000
+          ],
+          "xloc": "bar_time",
+          "matched": true
+        },
+        "bar_index": {
+          "columns": [
+            "bx_left",
+            "bx_right"
+          ],
+          "status": "model",
+          "bars": 2499,
+          "time": 1792517880000,
+          "expected": [
+            2496,
+            2498
+          ],
+          "actual": [
+            2496,
+            2498
+          ],
+          "xloc": "bar_index",
+          "matched": true
+        }
+      },
+      "checks": {
+        "time": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "open": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "high": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "low": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "close": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "volume": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bar_index": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_and": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_or": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_tern": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_nest": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_evals[and;or;tern;nest]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_sma": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_sma_value": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_cum": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lz_cum_value": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bh_1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bh_3": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bh_fn": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_if": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_sw": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_udt": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_udt_float": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_array": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_map_missing": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_cast_na": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_cast_zero": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "b_cast_bar": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "d_const": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "d_declared": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "d_neg": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "d_series": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "d_int_cast": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "m_neg": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "m_negdiv": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "m_float": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "r_half": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "r_neghalf": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "r_prec": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ni_get-1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ni_get-5": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ni_removed": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ni_after": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lp_grow": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "lp_shrink": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "rgb[aqua;black;blue;fuchsia;gray;green;lime;maroon;navy;olive;orange;purple;red;silver;teal;white;yellow]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ct[red;teal;yellow;white]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tf_period": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tf_main_period": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tf_from_seconds[1;60;3600;14400;86400;172800;604800;2628003]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tf_in_seconds[1D;D;1W;1M;12M;240]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tf_change_60": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_D": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_D_back1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_D_fwd1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_240_back2": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_1M_back3": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_1W_back1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tc_D_fwd1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "tc_60_back1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_60_bars90": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_60_bars90_back1": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_chart_back2": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "t_chart_bars-3": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sym_main_tickerid": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sym_mincontract": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bid": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "ask": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_multiline": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_multiline_len": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_single_quoted": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_big_len": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_big_tail": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "s_wrapped": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_first": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_cond": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_fn_a": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_fn_b": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_loop": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "o_late": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_by_first_field": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_by_stamp": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_by_index_desc": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_bs_3": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_bsl_2": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_bsr_2": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sf_bsl_4": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "p_hist": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bx_left": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "bx_right": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sec_loop_close[5;15;60]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sec_loop_tf[5;15;60]": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sec_series_tf_sma": {
+          "compared": 2500,
+          "differences": 0
+        },
+        "sec_main_tickerid": {
+          "compared": 2500,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "matrixDefaults": {
+    "version": 5,
+    "bars": 4,
+    "inputs": "constant matrices in the source",
+    "reference": "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/tests/namespaces/matrix/matrix-submatrix-defaults-concat-return.test.ts",
+    "status": "model",
+    "source_sha256": "4d27b41a8a36e7173e4f6185a9d4bda7b91a5d038becbded1b80848fcb88028c",
+    "reference_sha256": "e1443c7fd7bdbda8c2d92091857f09cc15eac949b7fd54e583097696f3baf343",
+    "comparisons": 28,
+    "checks": {
+      "f9": {
+        "expected": 2,
+        "compared": 4,
+        "differences": 0
+      },
+      "f9c": {
+        "expected": 4,
+        "compared": 4,
+        "differences": 0
+      },
+      "g1": {
+        "expected": 4,
+        "compared": 4,
+        "differences": 0
+      },
+      "g2": {
+        "expected": 4,
+        "compared": 4,
+        "differences": 0
+      },
+      "g3": {
+        "expected": 7,
+        "compared": 4,
+        "differences": 0
+      },
+      "g4": {
+        "expected": 99,
+        "compared": 4,
+        "differences": 0
+      },
+      "g5": {
+        "expected": 2,
+        "compared": 4,
+        "differences": 0
+      }
+    }
+  },
+  "unusedArrayRead": {
+    "version": 5,
+    "timeframe": "5",
+    "symbol": "BINANCE:BTCUSDT",
+    "bars": 16,
+    "inputs": "aggregated OHLCV from the v5 language capture; array and index are fixed in the source",
+    "executions": [
+      {
+        "script": "v5/parity/parse_errors/pe6_array_get_out_of_bounds.pine",
+        "reference": "https://github.com/be-thomas/OpenPineScript/blob/a796015632c9b1120fe55f285616adbb924f754e/conformance/v5/parity/parse_errors/pe6_array_get_out_of_bounds.png",
+        "source_sha256": "ddeed495df9337fb149d239fe87fc1078386036d56ad004c180da58bb8ca58d9",
+        "reference_sha256": "c0e55c01c21364f000ce5b43ddb51f7d8999007bdaaec1887a7613fd0dd4cdfd",
+        "status": "model",
+        "compared": 16,
+        "differences": 0
+      },
+      {
+        "script": "v5/parity/parse_errors/pe6b_array_get_out_of_bounds_used.pine",
+        "reference": "https://github.com/be-thomas/OpenPineScript/blob/a796015632c9b1120fe55f285616adbb924f754e/conformance/v5/parity/parse_errors/pe6b_array_get_out_of_bounds_used.png",
+        "source_sha256": "0a750175abb2a10f06abc3da4160e0b6f86119fbc3da3811d3a72d1a9c64b75c",
+        "reference_sha256": "a7f4e139fb54dac53408e3d7f295ba2c2ca372e8da74874a1c496df41193fc44",
+        "status": "model",
+        "compared": 10,
+        "differences": 0,
+        "errorReference": {
+          "code": "RE10045",
+          "bar": 10,
+          "index": 5,
+          "size": 3
+        },
+        "triggered": {
+          "bars": 11,
+          "prepared": true,
+          "rendered": false,
+          "warnings": 0,
+          "status": "diagnostic",
+          "message": "Index 5 is out of bounds, array size is 3."
+        }
+      }
+    ]
+  },
+  "nativeNumeric": {
+    "monthly": {
+      "source": "TradingView Supercharts Pine Editor and Download chart data",
+      "fixture": "testdata/pine-tv-tsmc-numeric-20261124.json",
+      "fixture_sha256": "9373054170a1c4c9caf3cdb8f42c22ddb94c9ff486d64b1c5ada8ec6a1e93b91",
+      "inputs_sha256": "54aed42d533d652288e77a16836729fc8f5d5b25276b0667102ea8e88f3e59a1",
+      "chart": {
+        "symbol": "TWSE_DLY:2330",
+        "timeframe": "1M",
+        "timezone": "Asia/Taipei",
+        "session": "regular",
+        "exchangeHours": "0900-1330:23456",
+        "currency": "TWD",
+        "mintick": 5
+      },
+      "bars": 387,
+      "firstBar": 778381200000,
+      "lastBar": 1793581200000,
+      "relativeTolerance": 1.4210854715202004e-14,
+      "captures": [
+        {
+          "version": 1,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v1.csv",
+          "csv_sha256": "9d20619f1ad29d0dc5841bc13cf86eaa8c1e5340b34c03d679b06ddba5d2411d",
+          "original_export_sha256": "d36817d8964e519be2a411409e7811b0a25567eb29de76b486af06386d0aa35b",
+          "source_sha256": "d2cbae7715019f30590755f4dbd7f6b8727ff9b48ab4310a70b32f5545023877",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn1_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn1_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn1_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn1_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn1_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn1_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn1_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn1_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn1_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 2,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v2.csv",
+          "csv_sha256": "f0190f5cb2d816245d1d08bbab283ffa1f65c7dba16960c65eb79cc31f4a99b9",
+          "original_export_sha256": "c1e71e9c5258eb8f5dae03596e98517c12f9762ccd5021ae2f67a6a89b6fad9b",
+          "source_sha256": "4af6fc3e234823443560697e0ffbeafdd88dafb54c14f7fb089c05856cc11238",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn2_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn2_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn2_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn2_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn2_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn2_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn2_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn2_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn2_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 3,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v3.csv",
+          "csv_sha256": "fb0f29c0674a6099e318c795c86a6420dbf19ddd955f0a4fe61d25eb9dc1a7c0",
+          "original_export_sha256": "fd0124095b3cf0fbf155cb23e5b5edc43d763dd62663e376bb3411d7d7475007",
+          "source_sha256": "0e6def810d6c41074ee77643cbd411e6b36065bb0b48860e8b29d1d716eaafb7",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn3_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn3_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn3_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn3_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn3_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn3_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn3_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn3_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn3_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 4,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v4.csv",
+          "csv_sha256": "001fddf838c894886b872d4f67cadc96f38df780bec02eb8039257695c6d087f",
+          "original_export_sha256": "c9debf184ea0c4186263182375b38a93f6612866edab69486c7960d2234b0c4c",
+          "source_sha256": "f7d540317ae9a8ba208bb605149e504b69935808b6bdb89de0a42132cff00f3d",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn4_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn4_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn4_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn4_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn4_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn4_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn4_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_max4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_min4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn4_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_round_prec2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_round_prec_neg": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_round_tick": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_round_price": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_todeg": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_torad": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_pi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_e": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_phi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn4_rphi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 5,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v5.csv",
+          "csv_sha256": "af5775a2f0135409b47c8a11365700239ea3d1b87241a4e99edf8a0749bb1631",
+          "original_export_sha256": "c1f6c47b9490fb4ffe3c3ea6795536fd6000b9cb976248637071d07e263928fc",
+          "source_sha256": "9f8214fc3f0624fbe6825dc7a8cc9035c5426957e4319916662c53d1817cbf57",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn5_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn5_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn5_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn5_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn5_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn5_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn5_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_max4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_min4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn5_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_round_prec2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_round_tick": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_round_price": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_todeg": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 5.684341886080802e-14
+            },
+            "pn5_torad": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.3877787807814457e-17
+            },
+            "pn5_pi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_e": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_phi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_rphi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_seed42": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_seed42_copy": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn5_seed43": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 6,
+          "category": "numeric",
+          "file": "pine-tv-tsmc-numeric-20261124-v6.csv",
+          "csv_sha256": "9769fd10e0cd8ddd38039499e01eeb1a0eb61de3947f907a8872c3e7da6ae518",
+          "original_export_sha256": "22ced8c43f74c286282aa92c1fcd4c6b539c618690d57a1058875b0fd32ef433",
+          "source_sha256": "ce04deb4cbd8b8dce3a9b6d9d69aaa5dbd9fb81fef2cbc556dde5f2bcd67c309",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pn6_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_x": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_y": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_abs": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_acos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn6_asin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 786243600000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_atan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_ceil": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_cos": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_exp": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 2.220446049250313e-16
+            },
+            "pn6_floor": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_log": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn6_log10": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 209,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn6_round": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_sign": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_sin": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.1102230246251565e-16
+            },
+            "pn6_sqrt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 188,
+              "firstValid": 781146000000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn6_tan": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_abs_int": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_avg2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_avg4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_max2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_max4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_min2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_min4": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_pow": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 111,
+              "firstValid": 778381200000,
+              "lastValid": 1790816400000,
+              "maxError": 0
+            },
+            "pn6_mod": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 97,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_const_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_series_div": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_round_prec2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_round_tick": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_round_price": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_todeg": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 5.684341886080802e-14
+            },
+            "pn6_torad": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 21,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 1.3877787807814457e-17
+            },
+            "pn6_pi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_e": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_phi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_rphi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_seed42": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_seed42_copy": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pn6_seed43": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 5,
+          "category": "random",
+          "file": "pine-tv-tsmc-numeric-20261124-v5-random.csv",
+          "csv_sha256": "1f5cd63df7f94106796453b6ff526c83ff4855fd95825b299e40d4ee054658e7",
+          "original_export_sha256": "717ef90fb9dd4c7e960a900a9f3ade0f738ea07734e35646694f3d6261ad54c7",
+          "source_sha256": "10a3e29f2a50db7fd666bc6a76e20d46fe700da10e7aa1fe1d79edad3f176857",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pr5_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_lo": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_hi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_range": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 96,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_f1": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_f2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_lazy": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_seedInput": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_seedNegative": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_seedWide": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_adjacent": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_zero": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_a": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_b": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_const_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_const_tiny_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_round0": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr5_round100": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 8.881784197001252e-16
+            }
+          }
+        },
+        {
+          "version": 6,
+          "category": "random",
+          "file": "pine-tv-tsmc-numeric-20261124-v6-random.csv",
+          "csv_sha256": "7b34b0b189b1d41f29f232bac9e83ad9134f093e73cc32cb90db799ca0d6f596",
+          "original_export_sha256": "be869c4f48e125361d67a1304f893b54d9891aa9ecc08f4b6f5f580fa1a3481f",
+          "source_sha256": "d2cbcbf05fe1bd294d59447ade06468410b6e27fbdf476ae98e5a86c66ffa2d0",
+          "bars": 387,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pr6_slot": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_lo": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_hi": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_range": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 96,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_f1": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_f2": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_lazy": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 193,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_seedInput": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_seedNegative": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_seedWide": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_adjacent": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_zero": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_a": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_b": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_ne": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_lt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_le": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_gt": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_ge": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_const_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_const_tiny_eq": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_round0": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 0
+            },
+            "pr6_round100": {
+              "compared": 387,
+              "differences": 0,
+              "missing": 48,
+              "firstValid": 778381200000,
+              "lastValid": 1793581200000,
+              "maxError": 8.881784197001252e-16
+            }
+          }
+        }
+      ],
+      "diagnostics": [
+        {
+          "version": 1,
+          "kind": "extrema-arity",
+          "stage": "compile",
+          "problems": [
+            "Error: Cannot call `max` with arguments (series, series, literal__integer, integer); available overloads: max(integer, integer) => integer; max(float, float) => float; max(float, series) => series; max(series, float) => series; max(series, series) => series;",
+            "Error: Cannot call `min` with arguments (series, series, literal__integer, integer); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series"
+          ],
+          "source_sha256": "7a329bbb7d42d8007e351dc6ae14b03587c682ad7b74ec39baf673c46d5ace96",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 28 行，第 6 欄：Pine Script v1 Error at @L28:C5: Cannot call `max` with arguments (series, series, literal__integer, integer); available overloads: max(integer, integer) => integer; max(float, float) => float; max(float, series) => series; max(series, float) => series; max(series, series) => series;",
+              "matched": true
+            },
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 29 行，第 6 欄：Pine Script v1 Error at @L29:C5: Cannot call `min` with arguments (series, series, literal__integer, integer); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series",
+              "matched": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "version": 2,
+          "kind": "extrema-arity",
+          "stage": "compile",
+          "problems": [
+            "Cannot call `max` with arguments (series, series, literal__integer, integer); available overloads: max(integer, integer) => integer; max(float, float) => float; max(float, series) => series; max(series, float) => series; max(series, series) => series;",
+            "Cannot call `min` with arguments (series, series, literal__integer, integer); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series"
+          ],
+          "source_sha256": "25525898e013fe133adcdb4924de3e397c5646d81b694e1ab6ed5afa20271fca",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 28 行，第 6 欄：Pine Script v2 Error at @L28:C5: Cannot call `max` with arguments (series, series, literal__integer, integer); available overloads: max(integer, integer) => integer; max(float, float) => float; max(float, series) => series; max(series, float) => series; max(series, series) => series;",
+              "matched": true
+            },
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 29 行，第 6 欄：Pine Script v2 Error at @L29:C5: Cannot call `min` with arguments (series, series, literal__integer, integer); available overloads: min(integer, integer) => integer; min(float, float) => float; min(float, series) => series; min(series, float) => series; min(series, series) => series",
+              "matched": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "version": 3,
+          "kind": "extrema-arity",
+          "stage": "compile",
+          "problems": [
+            "Cannot call `max` with arguments (series, series, literal integer, const integer); available overloads: max(const integer, const integer) => const integer; max(integer, integer) => integer; max(series[integer], series[integer]) => series[integer]; max(const float, const float) => const float; max(float, float) => float; max(series, series) => series;",
+            "Cannot call `min` with arguments (series, series, literal integer, const integer); available overloads: min(const integer, const integer) => const integer; min(integer, integer) => integer; min(series[integer], series[integer]) => series[integer]; min(const float, const float) => const float; min(float, float) => float; min(series, series) => series"
+          ],
+          "source_sha256": "a159a6f96db77385a16f7b7dee35114050405e93494b699da30fc97705b35f44",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 28 行，第 6 欄：Pine Script v3 Error at @L28:C5: Cannot call `max` with arguments (series, series, literal integer, const integer); available overloads: max(const integer, const integer) => const integer; max(integer, integer) => integer; max(series[integer], series[integer]) => series[integer]; max(const float, const float) => const float; max(float, float) => float; max(series, series) => series;",
+              "matched": true
+            },
+            {
+              "status": "diagnostic",
+              "prepared": false,
+              "rendered": false,
+              "message": "第 29 行，第 6 欄：Pine Script v3 Error at @L29:C5: Cannot call `min` with arguments (series, series, literal integer, const integer); available overloads: min(const integer, const integer) => const integer; min(integer, integer) => integer; min(series[integer], series[integer]) => series[integer]; min(const float, const float) => const float; min(float, float) => float; min(series, series) => series",
+              "matched": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "version": 5,
+          "kind": "round-precision",
+          "stage": "compile",
+          "problems": [
+            "Invalid value '-1' for 'precision' parameter of the 'math.round' function. It must be between 0 and 100"
+          ],
+          "source_sha256": "f096d551112131a19269d054754ad676d48d932725d4dbd1f3b99d33f05671ba",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": true,
+              "rendered": false,
+              "message": "Failed to transpile Pine Script version 5: math.round() precision must be between 0 and 100",
+              "matched": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "version": 6,
+          "kind": "round-precision",
+          "stage": "compile",
+          "problems": [
+            "Invalid value \"-1\" for \"precision\" parameter of the \"math.round()\" function. It must be between 0 and 100 (CE10041)"
+          ],
+          "source_sha256": "5133a843ae86f54efeb45377872912092de36c0a9e8a0d78e840545837070566",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": true,
+              "rendered": false,
+              "message": "Failed to transpile Pine Script version 6: math.round() precision must be between 0 and 100",
+              "matched": true
+            }
+          ],
+          "matched": true
+        }
+      ],
+      "comparisons": 113004,
+      "missing": 12449,
+      "differences": 0
+    },
+    "limits": {
+      "source": "TradingView Supercharts Pine Editor and Download chart data",
+      "fixture": "testdata/pine-tv-binance-numeric-limits-20261124.json",
+      "fixture_sha256": "2147d1ef5191ff83829a39451f731cc0141a9a0771952806d90a625f064cec68",
+      "inputs_sha256": "dfc03c7a1a3f3f0d7694955f29b58b3cec9c99173a37d14c2589c21e24aa71f7",
+      "chart": {
+        "symbol": "BINANCE:BTCUSDT",
+        "timeframe": "5",
+        "timezone": "Etc/UTC",
+        "session": "regular",
+        "exchangeHours": "24x7",
+        "currency": "USDT",
+        "mintick": 0.01
+      },
+      "bars": 33,
+      "firstBar": 1795442400000,
+      "lastBar": 1795452000000,
+      "relativeTolerance": 1.4210854715202004e-14,
+      "captures": [
+        {
+          "version": 1,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v1.csv",
+          "csv_sha256": "4c584b2150c38b3421f2e984bfda3c28548a29ea383ba7aecf4388c96f8977a2",
+          "original_export_sha256": "7ae88400e006289a5ece08dcc3f24bf405a7f04e35dc7a085d641f3892a083a4",
+          "source_sha256": "58a19d614388265edb70613697cee3505d713294cb376ce54cea96570600e6f2",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb1_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb1_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb1_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb1_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb1_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb1_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb1_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb1_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb1_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb1_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 2,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v2.csv",
+          "csv_sha256": "48f69d30c06646a34bb298e97a51a06a20e774ad0a108651c5b640ed015ce6f0",
+          "original_export_sha256": "c23ea63cb837e7888603d52b95a5cc295ef181124e0a46127dd4d5fd6b0861df",
+          "source_sha256": "e1ba6e6369a24a0b8778293a336413809cc7976d4169b4ecc16711caf80440f4",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb2_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb2_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb2_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb2_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb2_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb2_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb2_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb2_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb2_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb2_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 3,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v3.csv",
+          "csv_sha256": "03238e9a82717d7cc6b308aa1146e639ed8cfa5223b880e4ce2819ff055e3cad",
+          "original_export_sha256": "7341c6163b53a3e851f8880c7691d8a93888ce60873bf922454bda531c15f4e7",
+          "source_sha256": "1a63827becdb486e17b151dabce55e5411b0c7fb1a177171d7409de95516deff",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb3_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb3_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb3_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb3_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb3_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb3_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb3_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb3_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb3_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb3_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 4,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v4.csv",
+          "csv_sha256": "f198d52d8ca0fc9bf4ca78d804e97ad61f9c98a1f950f362092e7a2c52e397b4",
+          "original_export_sha256": "69bfbf4e8bde7016a837633e7307f37374a49f79ddae6b73d3656ee349d94971",
+          "source_sha256": "3eed2ce3a12d47cbda84e75516c82aa1cc57dc3ba711be2ae8edc41511b42118",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb4_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb4_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb4_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb4_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb4_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb4_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb4_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb4_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb4_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb4_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 5,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v5.csv",
+          "csv_sha256": "7a254b6cbc1944572b173a989a2efb90597a044b8c3a05c632c00b6602e4dcb0",
+          "original_export_sha256": "c22dc6931556ec2346e77069c426ff1577c78cfeed831074c1126607eeba3baa",
+          "source_sha256": "ef5f34eea281f71dfb21dc6370ad47a66e9276212e52eb54ff5adbcad963bb7f",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb5_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb5_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb5_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb5_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb5_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb5_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb5_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb5_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb5_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb5_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        },
+        {
+          "version": 6,
+          "category": "limits",
+          "file": "pine-tv-binance-numeric-limits-20261124-v6.csv",
+          "csv_sha256": "9d957d649572479ff55b557b0f78a78edb44580cc9fea2f09a4a1ff5348d3688",
+          "original_export_sha256": "363e5d26afeb425a2e2e0121299fb9f8c029f65ce575619f106228cd528f84ce",
+          "source_sha256": "090d73cfc2ea7d64dfb0b70ededc291adc2e935293d5d9e6191598c201a5a783",
+          "bars": 33,
+          "status": "model",
+          "plotsExact": true,
+          "checks": {
+            "pnb6_slot": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb6_value": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb6_negated": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 17,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb6_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb6_scaled_down": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 8,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb6_scaled_up": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 26,
+              "firstValid": 1795449600000,
+              "lastValid": 1795451400000,
+              "maxError": 0
+            },
+            "pnb6_normalization": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 6,
+              "firstValid": 1795442400000,
+              "lastValid": 1795451100000,
+              "maxError": 0
+            },
+            "pnb6_finite_pow": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 32,
+              "firstValid": 1795446300000,
+              "lastValid": 1795446300000,
+              "maxError": 0
+            },
+            "pnb6_divide_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            },
+            "pnb6_multiply_missing": {
+              "compared": 33,
+              "differences": 0,
+              "missing": 0,
+              "firstValid": 1795442400000,
+              "lastValid": 1795452000000,
+              "maxError": 0
+            }
+          }
+        }
+      ],
+      "diagnostics": [
+        {
+          "version": 5,
+          "kind": "zero-divisor",
+          "stage": "compile",
+          "problems": [
+            "Division by zero"
+          ],
+          "source_sha256": "1675571d548c46e6dc80a60dde7232a1b2cd936ef5d618a04da36e54ebd62327",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": true,
+              "rendered": false,
+              "message": "Failed to transpile Pine Script version 5: Division by zero",
+              "matched": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "version": 6,
+          "kind": "zero-divisor",
+          "stage": "compile",
+          "problems": [
+            "Division by zero (CE10224)"
+          ],
+          "source_sha256": "9f6da863f4316859df9bbd717be0848b420cf92c3177931d8b189f39b06e35c1",
+          "executions": [
+            {
+              "status": "diagnostic",
+              "prepared": true,
+              "rendered": false,
+              "message": "Failed to transpile Pine Script version 6: Division by zero",
+              "matched": true
+            }
+          ],
+          "matched": true
+        }
+      ],
+      "comparisons": 1980,
+      "missing": 636,
+      "differences": 0
+    },
+    "comparisons": 114984,
+    "missing": 13085,
+    "differences": 0
+  }
+}

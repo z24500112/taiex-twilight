@@ -1,0 +1,298 @@
+[
+  {
+    "symbol": "TPEX:2245",
+    "date": "2025-09-08",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2025-09-03",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDEwMTczNjEuaHRtbA%3D%3D&docId=MTE0MDEwMTczNjE%3D"
+  },
+  {
+    "symbol": "TPEX:3086",
+    "date": "2026-04-20",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2026-04-17",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwMjQ0MDEuaHRtbA%3D%3D&docId=MTE1MDAwMjQ0MDE%3D"
+  },
+  {
+    "symbol": "TPEX:3093",
+    "date": "2022-12-12",
+    "numerator": 4,
+    "denominator": 1,
+    "published": "2022-12-08",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMzEyMDEuaHRtbA%3D%3D&docId=MTExMDAxMzEyMDE%3D"
+  },
+  {
+    "symbol": "TPEX:4747",
+    "date": "2026-08-31",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2026-08-28",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwNTUzMzEuaHRtbA%3D%3D&docId=MTE1MDAwNTUzMzE%3D"
+  },
+  {
+    "symbol": "TPEX:5278",
+    "date": "2024-12-09",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2024-12-06",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAxMTMzMDEuaHRtbA%3D%3D&docId=MTEzMDAxMTMzMDE%3D"
+  },
+  {
+    "symbol": "TPEX:5314",
+    "date": "2025-03-31",
+    "numerator": 20,
+    "denominator": 1,
+    "published": "2025-03-27",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE0MDAwMTc0NTEuaHRtbA%3D%3D&docId=MTE0MDAwMTc0NTE%3D"
+  },
+  {
+    "symbol": "TPEX:5536",
+    "date": "2022-09-19",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2022-09-15",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMDQ4MjEuaHRtbA%3D%3D&docId=MTExMDAxMDQ4MjE%3D"
+  },
+  {
+    "symbol": "TPEX:5904",
+    "date": "2026-08-10",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2026-08-07",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwNTE2NDEuaHRtbA%3D%3D&docId=MTE1MDAwNTE2NDE%3D"
+  },
+  {
+    "symbol": "TPEX:6548",
+    "date": "2022-09-05",
+    "numerator": 5,
+    "denominator": 2,
+    "published": "2022-09-02",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMDE5Ny5odG1s&docId=MTExMDAxMDE5Nw%3D%3D"
+  },
+  {
+    "symbol": "TPEX:6613",
+    "date": "2022-08-29",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2022-08-25",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAxMDA1NDEuaHRtbA%3D%3D&docId=MTExMDAxMDA1NDE%3D"
+  },
+  {
+    "symbol": "TPEX:6696",
+    "date": "2026-08-31",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2026-08-27",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDEwMTY0NjEuaHRtbA%3D%3D&docId=MTE1MDEwMTY0NjE%3D"
+  },
+  {
+    "symbol": "TPEX:6763",
+    "date": "2024-09-09",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2024-09-06",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwODkwNDEuaHRtbA%3D%3D&docId=MTEzMDAwODkwNDE%3D"
+  },
+  {
+    "symbol": "TPEX:6919",
+    "date": "2024-03-29",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2024-03-27",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDEwMDUwODEuaHRtbA%3D%3D&docId=MTEzMDEwMDUwODE%3D"
+  },
+  {
+    "symbol": "TPEX:7731",
+    "date": "2024-07-22",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2024-07-19",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwNjgwMDEuaHRtbA%3D%3D&docId=MTEzMDAwNjgwMDE%3D"
+  },
+  {
+    "symbol": "TPEX:8932",
+    "date": "2024-09-09",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2024-09-04",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTEzMDAwODc5OTEuaHRtbA%3D%3D&docId=MTEzMDAwODc5OTE%3D"
+  },
+  {
+    "symbol": "TPEX:8932",
+    "date": "2026-03-09",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2026-03-06",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwMDgzMzEuaHRtbA%3D%3D&docId=MTE1MDAwMDgzMzE%3D"
+  },
+  {
+    "symbol": "TPEX:8937",
+    "date": "2026-04-13",
+    "numerator": 4,
+    "denominator": 1,
+    "published": "2026-04-10",
+    "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwMjMyOTEuaHRtbA%3D%3D&docId=MTE1MDAwMjMyOTE%3D"
+  },
+  {
+    "symbol": "TWSE:0050",
+    "date": "2025-06-18",
+    "numerator": 4,
+    "denominator": 1,
+    "published": "2025-05-14",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=E7448C2030A711F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:0052",
+    "date": "2025-11-26",
+    "numerator": 7,
+    "denominator": 1,
+    "published": "2025-10-15",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=A694003BA9A111F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00631L",
+    "date": "2026-03-31",
+    "numerator": 22,
+    "denominator": 1,
+    "published": "2026-02-26",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=DDAF73A312F711F199A2F6A8670AFEDB&response=json"
+  },
+  {
+    "symbol": "TWSE:00632R",
+    "date": "2024-12-11",
+    "numerator": 1,
+    "denominator": 7,
+    "published": "2024-11-06",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=1B5F9E7C9BF511EFAC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00662",
+    "date": "2026-11-17",
+    "numerator": 5,
+    "denominator": 1,
+    "published": "2026-11-16",
+    "source": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20261116&fund=00662&seq=1&type=all"
+  },
+  {
+    "symbol": "TWSE:00663L",
+    "date": "2025-06-11",
+    "numerator": 7,
+    "denominator": 1,
+    "published": "2025-05-07",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=60B9FBAB2B3011F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00673R",
+    "date": "2025-10-22",
+    "numerator": 1,
+    "denominator": 4,
+    "published": "2025-09-16",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=EE966CDD92EF11F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00674R",
+    "date": "2026-04-22",
+    "numerator": 1,
+    "denominator": 5,
+    "published": "2026-03-18",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=71D852B722AB11F199A2F6A8670AFEDB&response=json"
+  },
+  {
+    "symbol": "TWSE:00676R",
+    "date": "2025-02-19",
+    "numerator": 1,
+    "denominator": 6,
+    "published": "2024-12-26",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=018C8323C35611EFAC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00685L",
+    "date": "2026-07-07",
+    "numerator": 24,
+    "denominator": 1,
+    "published": "2026-06-04",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=4E00C0985FEE11F199A2F6A8670AFEDB&response=json"
+  },
+  {
+    "symbol": "TWSE:00706L",
+    "date": "2025-10-22",
+    "numerator": 1,
+    "denominator": 4,
+    "published": "2025-09-16",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=EE966CDD92EF11F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:00715L",
+    "date": "2025-12-10",
+    "numerator": 1,
+    "denominator": 2,
+    "published": "2025-11-06",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=0428AE8CBAF111F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:2327",
+    "date": "2025-08-25",
+    "numerator": 4,
+    "denominator": 1,
+    "published": "2025-07-31",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=802A52346DF311F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:4763",
+    "date": "2025-06-30",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2025-06-06",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=EC22AE98429D11F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:6415",
+    "date": "2022-07-13",
+    "numerator": 4,
+    "denominator": 1,
+    "published": "2022-06-22",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=D4D17940F20311ECB2DA005056BE380E&response=json"
+  },
+  {
+    "symbol": "TWSE:6919",
+    "date": "2025-07-21",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2025-06-30",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=C0BD2493555611F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:6949",
+    "date": "2026-09-07",
+    "numerator": 20,
+    "denominator": 1,
+    "published": "2026-08-12",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=C53CF607963611F19A80005056BE3760&response=json"
+  },
+  {
+    "symbol": "TWSE:7780",
+    "date": "2026-01-19",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2025-12-24",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=0CD98E55E0AD11F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:8422",
+    "date": "2025-11-17",
+    "numerator": 10,
+    "denominator": 1,
+    "published": "2025-10-21",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=A77058ADAE5711F0AC832D9568472C08&response=json"
+  },
+  {
+    "symbol": "TWSE:8476",
+    "date": "2024-11-11",
+    "numerator": 2,
+    "denominator": 1,
+    "published": "2024-10-18",
+    "source": "https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=BF9D9A298D1D11EFAC832D9568472C08&response=json"
+  }
+]

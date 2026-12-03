@@ -1,0 +1,254 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "TWSE_DLY:2330",
+  "through": "2026-12-02",
+  "session": "regular",
+  "adjustment": "none",
+  "timezone": "Asia/Taipei",
+  "tickers": [
+    "TWSE:2317",
+    "TPEX:6488"
+  ],
+  "period": "FH",
+  "fields": [
+    "TOTAL_CURRENT_ASSETS",
+    "TOTAL_CURRENT_LIABILITIES",
+    "TOTAL_INVENTORY",
+    "TOTAL_ASSETS",
+    "TOTAL_EQUITY",
+    "MINORITY_INTEREST",
+    "CURRENT_RATIO",
+    "QUICK_RATIO",
+    "EQUITY_TO_ASSET"
+  ],
+  "gaps": [
+    "off",
+    "on"
+  ],
+  "chartTitles": [
+    "Hon Hai current ratio",
+    "GlobalWafers current ratio",
+    "Hon Hai balance event",
+    "GlobalWafers balance event"
+  ],
+  "calcBarsCount": 10000,
+  "editorFNV": "99619c8b",
+  "source": {
+    "file": "pine-tv-taiwan-half-year-balances-20261202.pine",
+    "sha256": "d9be703d3511355f89c6bed9ae060484adae006c4db80b6ff1c0a66e57e64e70"
+  },
+  "exports": {
+    "file": "pine-tv-taiwan-half-year-balances-20261202-exports.json.gz",
+    "sha256": "5eaeb6a9c007fe56fcd305190357f8dab99dd9824310766dcd8723203b0b9502"
+  },
+  "marketReference": {
+    "file": "pine-tv-taiwan-table-cells-20261202.json",
+    "sha256": "a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1"
+  },
+  "captures": [
+    {
+      "kind": "logs",
+      "timeframe": "10",
+      "exported": "2026-12-02T15:14:32.975Z",
+      "file": "pine-logs-TW v6 historical half-year balances.csv",
+      "csv_sha256": "45515e1c281e54398d3419bba11cfda6191f6b3c1c474eb53e4de779e267b69b",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1M",
+      "exported": "2026-12-02T15:15:22.125Z",
+      "file": "pine-logs-TW v6 historical half-year balances (1).csv",
+      "csv_sha256": "f96e20d2e8fe56360d3aa59c1648a3e9e53f9a37ffbf4b2510214aa411b232b0",
+      "rows": 388,
+      "first": 778381200000,
+      "last": 1796086800000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1W",
+      "exported": "2026-12-02T15:15:42.259Z",
+      "file": "pine-logs-TW v6 historical half-year balances (2).csv",
+      "csv_sha256": "5c84e1022d32686e7702b1a5feb1bc111067a3b41cc81b08721afb5e08ed30b2",
+      "rows": 1661,
+      "first": 778726800000,
+      "last": 1796000400000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1D",
+      "exported": "2026-12-02T15:15:49.335Z",
+      "file": "pine-logs-TW v6 historical half-year balances (3).csv",
+      "csv_sha256": "4d5df5be0d8c53efdd270620496bc6b3ed1b34b50f08bb95532131a0c000012c",
+      "rows": 7858,
+      "first": 778726800000,
+      "last": 1796173200000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1",
+      "exported": "2026-12-02T15:15:55.776Z",
+      "file": "pine-logs-TW v6 historical half-year balances (4).csv",
+      "csv_sha256": "0b39de5a67190ad3ba1abe80f72e1bb4e9e8c3e3574bbdf4818ab629b0457fef",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "5",
+      "exported": "2026-12-02T15:16:03.033Z",
+      "file": "pine-logs-TW v6 historical half-year balances (5).csv",
+      "csv_sha256": "d0f3ef67a8414ff64c01073b59494994b936c2f78f2d35377e7cca2710dae9bb",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "15",
+      "exported": "2026-12-02T15:16:09.176Z",
+      "file": "pine-logs-TW v6 historical half-year balances (6).csv",
+      "csv_sha256": "e073dc2cf970877fddf91b4d985dee4c656ae5fc11f750714d81c9bf9f1ed47a",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "30",
+      "exported": "2026-12-02T15:16:13.095Z",
+      "file": "pine-logs-TW v6 historical half-year balances (7).csv",
+      "csv_sha256": "d9995f0c2b58980b1e6421e61e98f32256e70537629e5e03a90e603fc7f45693",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "60",
+      "exported": "2026-12-02T15:16:17.088Z",
+      "file": "pine-logs-TW v6 historical half-year balances (8).csv",
+      "csv_sha256": "c69cebd71808e2a6a8e6dbc43f82da0671415c1bb39869d66912105b5a692fc3",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1M",
+      "exported": "2026-12-02T15:16:34.870Z",
+      "file": "pine-logs-TW v6 historical half-year balances (9).csv",
+      "csv_sha256": "f96e20d2e8fe56360d3aa59c1648a3e9e53f9a37ffbf4b2510214aa411b232b0",
+      "rows": 388,
+      "first": 778381200000,
+      "last": 1796086800000,
+      "identicalTo": 1
+    },
+    {
+      "kind": "logs",
+      "timeframe": "1D",
+      "exported": "2026-12-02T15:16:37.645Z",
+      "file": "pine-logs-TW v6 historical half-year balances (10).csv",
+      "csv_sha256": "4d5df5be0d8c53efdd270620496bc6b3ed1b34b50f08bb95532131a0c000012c",
+      "rows": 7858,
+      "first": 778726800000,
+      "last": 1796173200000,
+      "identicalTo": 3
+    },
+    {
+      "kind": "chart",
+      "timeframe": "1D",
+      "exported": "2026-12-02T15:17:05.391Z",
+      "file": "TWSE_DLY_2330, 1D.csv",
+      "csv_sha256": "80f8233e6d1d12ef8a35e489926b5fc41c5bdc0d68a5bd2d37fd66d77564c1e1",
+      "rows": 300,
+      "first": 1757034000000,
+      "last": 1796173200000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "1M",
+      "exported": "2026-12-02T15:17:09.163Z",
+      "file": "TWSE_DLY_2330, 1M.csv",
+      "csv_sha256": "608d557e83d19e1ad60e4c8187e2be86b995769f800f1f3d096cdd1aaff309f3",
+      "rows": 300,
+      "first": 1009846800000,
+      "last": 1796086800000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "1W",
+      "exported": "2026-12-02T15:17:12.832Z",
+      "file": "TWSE_DLY_2330, 1W.csv",
+      "csv_sha256": "2b9681b9669d45b1864a1d4c2bc47bc0fcf22a5d0a024e232f83492a1fc636ff",
+      "rows": 300,
+      "first": 1612141200000,
+      "last": 1796000400000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "1",
+      "exported": "2026-12-02T15:17:20.492Z",
+      "file": "TWSE_DLY_2330, 1.csv",
+      "csv_sha256": "3aee7af596d5349321af3d1aaf0b2ba40a83610b549f4b9caf43cb0240faa826",
+      "rows": 300,
+      "first": 1796100600000,
+      "last": 1796189040000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "5",
+      "exported": "2026-12-02T15:17:23.831Z",
+      "file": "TWSE_DLY_2330, 5.csv",
+      "csv_sha256": "fbc557a364592461411a003a765de707e35ad3cc6a03ffe56dfcd2ac176d5e48",
+      "rows": 300,
+      "first": 1795573800000,
+      "last": 1796188800000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "10",
+      "exported": "2026-12-02T15:17:27.325Z",
+      "file": "TWSE_DLY_2330, 10.csv",
+      "csv_sha256": "c9c6e1b616d9bc5b1ccdf8a4b057be41e1de995f03639879b3b6872bf7179a09",
+      "rows": 300,
+      "first": 1794891600000,
+      "last": 1796188800000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "15",
+      "exported": "2026-12-02T15:17:30.532Z",
+      "file": "TWSE_DLY_2330, 15.csv",
+      "csv_sha256": "bc1f6f09a48ca07ba1ed8227b3697a8e6dd8354cf0b9d141df555f220b1af5b4",
+      "rows": 300,
+      "first": 1794277800000,
+      "last": 1796188500000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "30",
+      "exported": "2026-12-02T15:17:33.712Z",
+      "file": "TWSE_DLY_2330, 30.csv",
+      "csv_sha256": "8b3f564cb69b3215cf1d255896e38a12591488447dd139b9977390446e3ec73d",
+      "rows": 300,
+      "first": 1791950400000,
+      "last": 1796187600000
+    },
+    {
+      "kind": "chart",
+      "timeframe": "60",
+      "exported": "2026-12-02T15:17:36.901Z",
+      "file": "TWSE_DLY_2330, 60.csv",
+      "csv_sha256": "0e361ef7543e7b91a4c8db9e66581e93ea7d94d6d16e971af6fbababef8e9537",
+      "rows": 300,
+      "first": 1788397200000,
+      "last": 1796187600000
+    }
+  ]
+}

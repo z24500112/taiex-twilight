@@ -1,0 +1,24 @@
+//@version=6
+indicator("TW v6 calculation modes", precision=8, calc_bars_count=13)
+const string chartMode = runtime.calculation.mode.chart
+const string alertMode = runtime.calculation.mode.alert
+simple string currentMode = runtime.calculation.mode
+modeCode(string value) =>
+    value == chartMode ? 1 : value == alertMode ? 2 : 0
+[weekStart, weekClose, peerMode] = request.security("TWSE:2317", "1W", [time, close, runtime.calculation.mode])
+plot(bar_index, "bar_number")
+plot(time_close, "bar_close_time")
+plot(volume, "volume_shares")
+plot(modeCode(currentMode), "chart_mode")
+plot(modeCode(currentMode[1]), "previous_mode")
+plot(modeCode(peerMode), "peer_mode")
+plot(weekStart, "peer_week_open_time")
+plot(weekClose, "peer_week_close")
+plot(str.length(currentMode), "mode_length")
+plot(close, "Chart constant/" + chartMode)
+plot(open, "Alert constant/" + alertMode)
+plot(high, "All frequency/" + alert.freq_all)
+plot(low, "Once frequency/" + alert.freq_once_per_bar)
+plot(close - open, "Close frequency/" + alert.freq_once_per_bar_close)
+if currentMode == alertMode
+    alert("TW chart mode probe", freq=alert.freq_once_per_bar_close)

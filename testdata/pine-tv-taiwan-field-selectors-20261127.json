@@ -1,0 +1,121 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "timeframe": "1D",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-field-selectors-20261127-v3.pine",
+      "source_sha256": "9fd8b1237f7419a6994dd2b861a600ae57b616575312a3a018ed1886569f0bf4",
+      "file": "pine-tv-taiwan-field-selectors-20261127-v3.csv.gz",
+      "csv_sha256": "0df6d5af7b4982eab6ba3fc70cb51b06b3d02346b3a2a0689cd29b0a8bedbb0f",
+      "packed_sha256": "1069082380db53e19e29000dc8a64530cd1e5928eee6ea547cccab427eef4837",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "columns": [
+        "Shares",
+        "session.regular/regular",
+        "session.extended/extended",
+        "adjustment.none/none",
+        "adjustment.splits/splits",
+        "adjustment.dividends/dividends",
+        "Plot",
+        "Plot"
+      ]
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-field-selectors-20261127-v4.pine",
+      "source_sha256": "74beec329b70d4f007c64f283082b53a254cdd9ca06526a6b6aa9e0584c9eff3",
+      "file": "pine-tv-taiwan-field-selectors-20261127-v4.csv.gz",
+      "csv_sha256": "052cb8d9937ce941234eafd00aeb96363c5161667f952b353b141c04bc7d598e",
+      "packed_sha256": "7e5b7972bc6e49dc5f01c6a932e25f6d775426d02f37d75239ecfdfe73fdcedd",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "columns": [
+        "Shares",
+        "session.regular/regular",
+        "session.extended/extended",
+        "adjustment.none/none",
+        "adjustment.splits/splits",
+        "adjustment.dividends/dividends",
+        "dividends.gross/dividends_gross",
+        "dividends.net/dividends_net",
+        "earnings.actual/earnings_actual",
+        "earnings.estimate/earnings_estimate",
+        "splits.numerator/splits_numerator",
+        "splits.denominator/splits_denominator",
+        "Plot",
+        "Plot"
+      ]
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-field-selectors-20261127-v5.pine",
+      "source_sha256": "567359b96fce18dde940079c12f1b513b53bbf394c693ec6e459fd2bf6bb10a4",
+      "file": "pine-tv-taiwan-field-selectors-20261127-v5.csv.gz",
+      "csv_sha256": "1daf3cc2fad774c0aef25830370309af043268e8bfe4c2b0c6ddfa45416d29cb",
+      "packed_sha256": "7b5eb6c3428ad28341dc10ddd878ede5a76f5ca5e312c968c759e742bfcde2c2",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "columns": [
+        "Shares",
+        "session.regular/regular",
+        "session.extended/extended",
+        "adjustment.none/none",
+        "adjustment.splits/splits",
+        "adjustment.dividends/dividends",
+        "dividends.gross/dividends_gross",
+        "dividends.net/dividends_net",
+        "earnings.actual/earnings_actual",
+        "earnings.estimate/earnings_estimate",
+        "splits.numerator/splits_numerator",
+        "splits.denominator/splits_denominator",
+        "earnings.standardized/earnings_standardized",
+        "Plot",
+        "Plot"
+      ]
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-field-selectors-20261127-v6.pine",
+      "source_sha256": "3a111085b7e29844852737b25a724fa2420ee0739efc5ba9a6a126385e897b3a",
+      "file": "pine-tv-taiwan-field-selectors-20261127-v6.csv.gz",
+      "csv_sha256": "1daf3cc2fad774c0aef25830370309af043268e8bfe4c2b0c6ddfa45416d29cb",
+      "packed_sha256": "7b5eb6c3428ad28341dc10ddd878ede5a76f5ca5e312c968c759e742bfcde2c2",
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "columns": [
+        "Shares",
+        "session.regular/regular",
+        "session.extended/extended",
+        "adjustment.none/none",
+        "adjustment.splits/splits",
+        "adjustment.dividends/dividends",
+        "dividends.gross/dividends_gross",
+        "dividends.net/dividends_net",
+        "earnings.actual/earnings_actual",
+        "earnings.estimate/earnings_estimate",
+        "splits.numerator/splits_numerator",
+        "splits.denominator/splits_denominator",
+        "earnings.standardized/earnings_standardized",
+        "Plot",
+        "Plot"
+      ]
+    }
+  ]
+}

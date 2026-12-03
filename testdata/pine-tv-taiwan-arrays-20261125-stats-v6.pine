@@ -1,0 +1,33 @@
+//@version=6
+indicator("Pine Taiwan Array Stats 6", precision=10)
+i = ta.cum(time >= 1793667600000 ? 1 : 0) - 1
+d = (close - open) / 10.0
+regime = i % 6
+a = array.from(d, (high - open) / 10.0 + 0.25, float(na), (low - open) / 10.0 - 0.25, d)
+b = array.from(float(na), d + 1.0, 7.0, d - 2.0, 2.0)
+if regime == 1
+    a := array.from(d)
+    b := array.from(d + 1.0)
+if regime == 2
+    a := array.from(d, d, d)
+    b := array.from(1.0, 2.0, 3.0)
+if regime == 3
+    a := array.new_float(3)
+    b := array.new_float(3)
+if regime == 4
+    a := array.new_float(0)
+    b := array.new_float(0)
+if regime == 5
+    a := array.from(d - 2.25, d + 1.75, d + 3.25, d + 7.0)
+    b := array.from(3.0, 2.0, 1.0, -1.0)
+pick(id, index) => array.size(id) > index ? array.get(id, index) : na
+z = array.standardize(a)
+s = array.copy(a)
+array.sort(s, order.ascending)
+r = array.copy(s)
+array.reverse(r)
+good = regime == 0 or regime == 2 or regime == 5
+n(float x) => str.tostring(x, "#.##########")
+if time >= 1793667600000 and time <= 1795482000000
+    log.info("TWAR|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + n(i) + "|" + n(array.size(a)) + "|" + n(array.sum(a)) + "|" + n(array.avg(a)) + "|" + n(array.min(a)) + "|" + n(array.max(a)) + "|" + n(array.median(a)) + "|" + n(array.mode(a)) + "|" + n(array.range(a)) + "|" + n(array.variance(a)) + "|" + n(array.stdev(a)) + "|" + n(array.covariance(a, b)) + "|" + n(array.size(z)) + "|" + n(pick(z, 0)) + "|" + n(pick(z, 1)) + "|" + n(pick(z, 2)) + "|" + n(pick(z, 3)) + "|" + n(pick(z, 4)) + "|" + n(array.variance(a, false)) + "|" + n(array.stdev(a, false)) + "|" + n(array.covariance(a, b, false)) + "|" + n(good ? array.max(a, 1) : na) + "|" + n(good ? array.min(a, 1) : na) + "|" + n(good ? array.percentile_linear_interpolation(s, 25) : na) + "|" + n(good ? array.percentile_linear_interpolation(r, 25) : na) + "|" + n(good ? array.percentile_nearest_rank(s, 50) : na) + "|" + n(good ? array.percentrank(a, 0) : na))
+plot(time >= 1793667600000 and time <= 1795482000000 ? (i) : na, "AC_idx")

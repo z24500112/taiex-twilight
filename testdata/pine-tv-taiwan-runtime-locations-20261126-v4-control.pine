@@ -1,0 +1,10 @@
+//@version=4
+study("Pine Taiwan Runtime Location Control 4", precision=10)
+sample = line.new(bar_index - 1, open, bar_index + 1, close)
+positional = line.get_price(sample, bar_index)
+named = line.get_price(x=bar_index, id=sample)
+line.delete(sample)
+plot(bar_index, "RL4Index")
+plot(time, "RL4Clock")
+plot(positional, "RL4Positional")
+plot(named, "RL4Named")

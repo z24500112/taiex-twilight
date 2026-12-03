@@ -1,0 +1,672 @@
+{
+  "source": "TradingView Supercharts, Pine Editor and Pine Logs in the ChatGPT in-app browser",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustment": "splits, dividends off",
+  "comparisonRange": [
+    "2026-11-09",
+    "2026-11-24"
+  ],
+  "cutoff": "2026-11-24",
+  "split": {
+    "symbol": "TWSE:00662",
+    "date": "2026-11-17",
+    "numerator": 5,
+    "denominator": 1
+  },
+  "site": {
+    "etf": "c1b5f25dfa631791e3632905453bf6676e225c1cfc466c4616cf2210d69f05c7",
+    "stock": "413f3e7193fd7fdfb24072b5247852a79c7e12844afa30a6b6da5c35fa998316",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "control": {
+    "file": "pine-tv-taiwan-ticker-inherit-20261126.json",
+    "sha256": "e66d9e46276f9354523ea8a3429d680f0d88f53c62c0ea2a52ada8c60fd02ce1",
+    "id": "pass-v6"
+  },
+  "captures": [
+    {
+      "id": "options-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-options-v5.pine",
+        "version": 5,
+        "sha256": "6540ff030fa2d165dd48b0cbd745ca171c2ae5a2b952763705bf299e32850b51",
+        "editor_fingerprint": "8e3c4df8",
+        "ids": [
+          "rawID",
+          "rawOn",
+          "rawOff",
+          "rawAuto",
+          "rawBack",
+          "rawSettlement",
+          "changedOff",
+          "changedDefault",
+          "changedAuto",
+          "changedBack",
+          "changedSettle",
+          "changedSplit",
+          "inherited",
+          "cashMixed",
+          "standardized",
+          "synthetic",
+          "syntheticStandard",
+          "syntheticAuto"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "flaggedDaily",
+            "1D"
+          ],
+          [
+            "flaggedWeek",
+            "1W"
+          ],
+          [
+            "defaultWeek",
+            "1W"
+          ],
+          [
+            "splitWeek",
+            "1W"
+          ],
+          [
+            "inheritedDay",
+            "1D"
+          ],
+          [
+            "cashDay",
+            "1D"
+          ],
+          [
+            "standardWeek",
+            "1W"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Stock Ticker Options 5.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-options-v5.csv.gz",
+      "csv_sha256": "252eb05de88423025ec379e2a36006b99c46d3d0cdd3b9b114d2813dab7dd048",
+      "packed_sha256": "59d895d0d55d4a8fb87d8759f9fa07a6a2d2281fbf5e042255107af822d27c28",
+      "rows": 156,
+      "identicalDuplicateRows": 30
+    },
+    {
+      "id": "options-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-options-v6.pine",
+        "version": 6,
+        "sha256": "99b63a06afcccd43320ab6255f2581d63efcb11998354c6c86398e3b4c475f51",
+        "editor_fingerprint": "dc99ef00",
+        "ids": [
+          "rawID",
+          "rawOn",
+          "rawOff",
+          "rawAuto",
+          "rawBack",
+          "rawSettlement",
+          "changedOff",
+          "changedDefault",
+          "changedAuto",
+          "changedBack",
+          "changedSettle",
+          "changedSplit",
+          "inherited",
+          "cashMixed",
+          "standardized",
+          "synthetic",
+          "syntheticStandard",
+          "syntheticAuto"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "flaggedDaily",
+            "1D"
+          ],
+          [
+            "flaggedWeek",
+            "1W"
+          ],
+          [
+            "defaultWeek",
+            "1W"
+          ],
+          [
+            "splitWeek",
+            "1W"
+          ],
+          [
+            "inheritedDay",
+            "1D"
+          ],
+          [
+            "cashDay",
+            "1D"
+          ],
+          [
+            "standardWeek",
+            "1W"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Stock Ticker Options 6.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-options-v6.csv.gz",
+      "csv_sha256": "b0400537d44d46146b19dfb30d9ab42813d4be698278d5dc26d0d19d64bad5d9",
+      "packed_sha256": "1a7e3b99bcc2beb7cba9d60e23996317691ef333d4870bfa0ba45adb920df7b1",
+      "rows": 126,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "fixed-never-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-fixed-never-v5.pine",
+        "version": 5,
+        "sha256": "2c68ca974d1060020fd9c6a8fa9c88714093a4e1b7aa4f51aebac77b412e2a84",
+        "editor_fingerprint": "782fc5a3",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Unreached Fixed Synthetic 5.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-fixed-never-v5.csv.gz",
+      "csv_sha256": "5ff1d22c2069458f1003fa0c3f900d1f5b4d751d3d0a499a3752273af021649c",
+      "packed_sha256": "973974473ca3f23bbdcf19d060b8d2e7c38d53e1143db533b64341658817fe19",
+      "rows": 82,
+      "identicalDuplicateRows": 7
+    },
+    {
+      "id": "series-never-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-series-never-v6.pine",
+        "version": 6,
+        "sha256": "ecc906b160ceb9fc19153ddf93144d39e2bbec47349511f883ce8b231d2f2831",
+        "editor_fingerprint": "40b77aa7",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Unreached Series Synthetic 6.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-series-never-v6.csv.gz",
+      "csv_sha256": "0d0a541390cb38031b92bafaee05b3195a2575e58dac3377722e47d4f089e244",
+      "packed_sha256": "adb3f80f5a5fb48dff9b5c23d1ea933ceed48b90aa7ce2c283bdb1172db1cf16",
+      "rows": 75,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "literal-never-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-literal-never-v6.pine",
+        "version": 6,
+        "sha256": "d3271b36b2c5eaaa1edf1c2875b751ba4cfe946deae7513910d5528f13d9d848",
+        "editor_fingerprint": "1087ac7c",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Constant False Synthetic 6.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-literal-never-v6.csv.gz",
+      "csv_sha256": "0d0a541390cb38031b92bafaee05b3195a2575e58dac3377722e47d4f089e244",
+      "packed_sha256": "adb3f80f5a5fb48dff9b5c23d1ea933ceed48b90aa7ce2c283bdb1172db1cf16",
+      "rows": 75,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "unused-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-unused-v6.pine",
+        "version": 6,
+        "sha256": "240a7a1a35694b42305a75b2622c7de3f5562368362ee033ae7f2c52669f3733",
+        "editor_fingerprint": "c1254ae9",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Unused Synthetic Result 6.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-unused-v6.csv.gz",
+      "csv_sha256": "0d0a541390cb38031b92bafaee05b3195a2575e58dac3377722e47d4f089e244",
+      "packed_sha256": "adb3f80f5a5fb48dff9b5c23d1ea933ceed48b90aa7ce2c283bdb1172db1cf16",
+      "rows": 75,
+      "identicalDuplicateRows": 0
+    },
+    {
+      "id": "uncalled-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-uncalled-v6.pine",
+        "version": 6,
+        "sha256": "957dde11cc3613b6d5e7338f21537b36fbb35b9424b298a28bde6f27beb94f54",
+        "editor_fingerprint": "1aa3c01a",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "nativeFile": "pine-logs-Pine TW Uncalled Synthetic Request 6.csv",
+      "file": "pine-tv-taiwan-ticker-stock-options-20261126-uncalled-v6.csv.gz",
+      "csv_sha256": "0d0a541390cb38031b92bafaee05b3195a2575e58dac3377722e47d4f089e244",
+      "packed_sha256": "adb3f80f5a5fb48dff9b5c23d1ea933ceed48b90aa7ce2c283bdb1172db1cf16",
+      "rows": 75,
+      "identicalDuplicateRows": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "trace-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-trace-v6.pine",
+        "version": 6,
+        "sha256": "6a3a275fece34ff877b8219c7e36f1dc3e1c1fb785588c89cf39e4c77eea6ad4",
+        "editor_fingerprint": "10df8c90"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+    },
+    {
+      "id": "first-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-first-v6.pine",
+        "version": 6,
+        "sha256": "1b51dcf59d8426e07d539caf0e7f675fac81467e723cfd6b58a5a3e605ef9af7",
+        "editor_fingerprint": "d7e0dc79"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+    },
+    {
+      "id": "wrapped-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-wrapped-v6.pine",
+        "version": 6,
+        "sha256": "8425374f8b5c0aba216988aa930288d7111cdc95a0cde4883d210eb273d55405",
+        "editor_fingerprint": "9a49f44a"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"inputs\\\":{},\\\"symbol\\\":{\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"},\\\"type\\\":\\\"BarSetHeikenAshi@tv-basicstudies-60!\\\"}\"}"
+    },
+    {
+      "id": "synthetic-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-synthetic-v5.pine",
+        "version": 5,
+        "sha256": "0adcc708b730cf8920119a5bd5c57fd4ab4f637cbbd0598e76dad540026d3744",
+        "editor_fingerprint": "44a3cb65"
+      },
+      "phase": "runtime",
+      "attempts": 2,
+      "message": "Internal server study error"
+    },
+    {
+      "id": "synthetic-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-synthetic-v6.pine",
+        "version": 6,
+        "sha256": "bef4baa3e2d4f1a588ac326679fdb4b6bd8e69dd91363028b72078be446fce0c",
+        "editor_fingerprint": "ed39c6cf"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "guard-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-guard-v5.pine",
+        "version": 5,
+        "sha256": "8f6b85df5938f05a9bf0aed09a57bd487144f34a6bd86b91ad063fbc5f7040d0",
+        "editor_fingerprint": "b85c9d4b"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Internal server study error"
+    },
+    {
+      "id": "guard-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-guard-v6.pine",
+        "version": 6,
+        "sha256": "c5e23e178a1f2df15d261314b59bb7a0951535ce2b14daad34ce9ead58978d9a",
+        "editor_fingerprint": "2d3138b7"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "lower-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-lower-v5.pine",
+        "version": 5,
+        "sha256": "c319dd4110ce451afdadd47a3131817fcd5dbf6c29b2f4471ddf24c340c38030",
+        "editor_fingerprint": "74862cd0"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Internal server study error"
+    },
+    {
+      "id": "lower-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-lower-v6.pine",
+        "version": 6,
+        "sha256": "2bcc5ff8a680e48534ae327f925b7ec6ed771c5fbcac96ff820f33e97dcdaa44",
+        "editor_fingerprint": "41c99616"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "conditional-v5",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-conditional-v5.pine",
+        "version": 5,
+        "sha256": "6c4676231268ea4939d32bd927310f6c98717a3737defc14103e310f8ff10a85",
+        "editor_fingerprint": "95ac84d9"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+    },
+    {
+      "id": "conditional-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-conditional-v6.pine",
+        "version": 6,
+        "sha256": "f7a8818db7f901eb6c02c764bcc59bce825b034278f1f53e26276a83825ee568",
+        "editor_fingerprint": "4faec097"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "synthetic-first-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-synthetic-first-v6.pine",
+        "version": 6,
+        "sha256": "19ab33691e55f61cdcc63f9630a4b070d3c6fbd64f8b403ea673ae3a9d865ac5",
+        "editor_fingerprint": "de470fff"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "fixed-never-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-fixed-never-v6.pine",
+        "version": 6,
+        "sha256": "88cf6495afa1801e9e92e81d1a6b0e4236636eebd2f729ef3d6fcfbaf6432c23",
+        "editor_fingerprint": "831a9135"
+      },
+      "phase": "runtime",
+      "attempts": 1,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    },
+    {
+      "id": "conditional-series-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-conditional-series-v6.pine",
+        "version": 6,
+        "sha256": "3c7fa290c7ef7770b4d745d56389315d4f18869e6bb62210d3f6c55296113e09",
+        "editor_fingerprint": "d246a56b"
+      },
+      "phase": "runtime",
+      "attempts": 2,
+      "message": "Symbol resolve error: ={\"adjustment\":\"splits\",\"symbol\":\"={\\\"adjustment\\\":\\\"none\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}",
+      "pending": "TradingView showed the two invalid standard IDs in different runs of the same source and chart settings.",
+      "repeatMessages": [
+        "Symbol resolve error: ={\"adjustment\":\"none\",\"symbol\":\"={\\\"adjustment\\\":\\\"splits\\\",\\\"symbol\\\":\\\"TWSE_DLY:00662\\\"}\"}"
+      ]
+    },
+    {
+      "id": "original-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-inherit-20261126-merge-v6.pine",
+        "version": 6,
+        "sha256": "593ebaeccd318baf8178818e9d9d840d13e7b27e4bab77658e4873672acf00e0",
+        "editor_fingerprint": "10f914d4",
+        "ids": [
+          "extBase",
+          "extTarget",
+          "haBase",
+          "haTarget",
+          "lbTarget",
+          "bareToRaw",
+          "bareToHa",
+          "rawToSplit",
+          "splitToRaw",
+          "rawToExtended",
+          "extendedToRaw",
+          "rawToHa",
+          "haToRaw",
+          "haToLine",
+          "standardized"
+        ],
+        "probes": [
+          [
+            "raw",
+            "1D"
+          ],
+          [
+            "split",
+            "1D"
+          ],
+          [
+            "bareToRaw",
+            "1D"
+          ],
+          [
+            "rawToSplit",
+            "1W"
+          ],
+          [
+            "splitToRaw",
+            "1D"
+          ],
+          [
+            "rawToHa",
+            "1D"
+          ],
+          [
+            "haToRaw",
+            "1D"
+          ],
+          [
+            "standardized",
+            "1D"
+          ]
+        ]
+      },
+      "phase": "runtime",
+      "attempts": 3,
+      "message": "Invalid indicator properties. Please remove the indicator from the chart and add it again."
+    }
+  ],
+  "observations": [
+    {
+      "id": "isolated-v6",
+      "program": {
+        "file": "pine-tv-taiwan-ticker-stock-options-20261126-isolated-v6.pine",
+        "version": 6,
+        "sha256": "5be81276ddf8a385389ce059c36fa32696aa6b572cde34014c3a81e678e6787f",
+        "editor_fingerprint": "711d82f5"
+      },
+      "note": "The script with a hidden plot mounted with no visible runtime badge during observation. It did not log execution. The traced variant records the actual runtime diagnostic."
+    }
+  ]
+}

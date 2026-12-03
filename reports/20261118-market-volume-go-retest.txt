@@ -1,0 +1,2 @@
+ok  	twstock/internal/marketdata	10.430s
+ok  	twstock/internal/provider	1.454s

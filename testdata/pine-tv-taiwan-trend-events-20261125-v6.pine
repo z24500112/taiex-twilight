@@ -1,0 +1,38 @@
+//@version=6
+indicator("Pine Taiwan Trend Events 6", precision=10, max_bars_back=64)
+truth(x) => x ? 1 : 0
+phase = (year + 3 * month + dayofmonth + 2 * hour + minute) % 11
+tied = phase < 3 ? 4 : phase < 7 ? 9 : phase < 9 ? 4 : 1
+sparse = phase == 2 or phase == 7 ? na : phase == 4 ? 12 : 3 + phase % 5
+signal = phase == 2 or phase == 8
+selected = phase % 3 != 0
+plot(phase, "TTE_PHASE")
+plot(sparse, "TTE_SPARSE")
+plot(truth(signal), "TTE_EVENT")
+plot(truth(ta.rising(close, 3)), "TTE_PRICE_RISE")
+plot(truth(ta.falling(close, 3)), "TTE_PRICE_FALL")
+plot(truth(ta.rising(sparse, 3)), "TTE_SPARSE_RISE")
+plot(truth(ta.falling(sparse, 3)), "TTE_SPARSE_FALL")
+plot(truth(ta.rising(9, 1)), "TTE_FLAT_RISE")
+plot(truth(ta.falling(9, 1)), "TTE_FLAT_FALL")
+plot(ta.pivothigh(2, 2), "TTE_PRICE_PH")
+plot(ta.pivotlow(2, 2), "TTE_PRICE_PL")
+plot(ta.pivothigh(sparse, 3, 2), "TTE_SPARSE_PH")
+plot(ta.pivotlow(sparse, 3, 2), "TTE_SPARSE_PL")
+plot(ta.pivothigh(tied, 2, 2), "TTE_TIE_PH")
+plot(ta.pivotlow(tied, 2, 2), "TTE_TIE_PL")
+plot(ta.barssince(signal), "TTE_SINCE")
+plot(ta.barssince(close < 0), "TTE_SINCE_NEVER")
+plot(ta.valuewhen(signal, close, 0), "TTE_CLOSE_WHEN")
+plot(ta.valuewhen(signal, close, 2), "TTE_CLOSE_2")
+plot(ta.valuewhen(signal, sparse, 0), "TTE_SPARSE_WHEN")
+plot(ta.valuewhen(signal, sparse, 1), "TTE_SPARSE_PREV")
+plot(truth(ta.valuewhen(signal, close > open, 1)), "TTE_BOOL_WHEN")
+plot(selected ? truth(ta.rising(close, 3)) : na, "TTE_LOCAL_RISE")
+plot(selected ? ta.barssince(signal) : na, "TTE_LOCAL_SINCE")
+plot(selected ? ta.valuewhen(signal, close, 1) : na, "TTE_LOCAL_WHEN")
+plot(truth(ta.rising(sparse, 1 + phase % 4)), "TTE_VAR_RISE")
+plot(truth(ta.falling(sparse, 1 + phase % 4)), "TTE_VAR_FALL")
+plot(ta.pivothigh(sparse, 1 + phase % 3, 1 + phase % 2), "TTE_VAR_PH")
+plot(ta.pivotlow(sparse, 1 + phase % 3, 1 + phase % 2), "TTE_VAR_PL")
+plot(time_close, "TTE_TIME_CLOSE")

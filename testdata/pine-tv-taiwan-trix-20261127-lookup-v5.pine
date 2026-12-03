@@ -1,0 +1,3 @@
+//@version=5
+indicator("Taiwan TRIX lookup 5", precision=10)
+plot(ta.trix(close, 5))

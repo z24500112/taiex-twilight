@@ -1,0 +1,11 @@
+//@version=5
+indicator("Taiwan Closing Executions 5")
+[opens, ends, prices, quantities] = request.security_lower_tf(syminfo.tickerid, "1T", [time, time_close, close, volume])
+number = array.size(opens)
+plot(number, "TC_tick_count")
+plot(number > 0 ? array.first(opens) : na, "TC_first_trade")
+plot(number > 0 ? array.last(opens) : na, "TC_last_trade")
+plot(number > 0 ? array.last(ends) : na, "TC_last_close_time")
+plot(number > 0 ? array.last(prices) : na, "TC_last_price")
+plot(array.sum(quantities), "TC_tick_volume")
+plot(time_close, "TC_parent_close")

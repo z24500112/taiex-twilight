@@ -1,0 +1,1552 @@
+{
+  "fixture": "pine-tv-taiwan-vwap-20261125.json",
+  "inputs": {
+    "native": "c4eb187a09764e07b4678e13fd39ce321f9ae5a0ff8c09e443a5f739ebc20eed",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "hour_native": "a55b00d829a7191ae9012aedf04653f50a96ce941f7c12d0a2e15d7b69219036",
+    "hour_site": "3a616697e25c74b856629c706388cd0bf5c0a1b409a390c23d616509eb438224",
+    "hour_warmup": "9d065d836f2e66bf35da9070284c66a3651f0d09940a3fecc841751a5fa5a5ca",
+    "hour_api": "af27725d0d900b898ebcbe39b11f9d0ebe36f6e0333a6de957c35c813532264b"
+  },
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "warmup": [
+    {
+      "time": 1794531600000,
+      "open": 2375,
+      "high": 2390,
+      "low": 2365,
+      "close": 2380,
+      "volume": 10658000,
+      "closeTime": 1794535200000
+    },
+    {
+      "time": 1794535200000,
+      "open": 2380,
+      "high": 2390,
+      "low": 2365,
+      "close": 2370,
+      "volume": 3681000,
+      "closeTime": 1794538800000
+    },
+    {
+      "time": 1794538800000,
+      "open": 2365,
+      "high": 2375,
+      "low": 2340,
+      "close": 2355,
+      "volume": 3635000,
+      "closeTime": 1794542400000
+    },
+    {
+      "time": 1794542400000,
+      "open": 2355,
+      "high": 2370,
+      "low": 2345,
+      "close": 2360,
+      "volume": 4131000,
+      "closeTime": 1794546000000
+    },
+    {
+      "time": 1794546000000,
+      "open": 2360,
+      "high": 2370,
+      "low": 2355,
+      "close": 2360,
+      "volume": 2624000,
+      "closeTime": 1794547500000
+    }
+  ],
+  "cases": [
+    {
+      "id": "daily-v5",
+      "version": 5,
+      "source_sha256": "d6d98959add4be2476a410292c3228db08ac07c08800238be4f733c1215baad7",
+      "nativeBars": 16,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "log.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.time": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.a": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.hi": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.lo": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap_hi": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap_lo": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.neg_hi": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.neg_lo": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.nm": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.na_hi": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.na_lo": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.implicit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.simple": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.masked_default": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.anchored": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.never": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.conditional": {
+          "compared": 16,
+          "missing": 10,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "plot.vwap": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        }
+      },
+      "totals": {
+        "compared": 416,
+        "missing": 142,
+        "differences": 0
+      }
+    },
+    {
+      "id": "daily-v6",
+      "version": 6,
+      "source_sha256": "5dc9f629669085058c49535dccd9874ef422407c4057d05b9dc399e589f7e2dd",
+      "nativeBars": 16,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "log.present": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.time": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.closeTime": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.open": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.high": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.low": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.close": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "log.volume": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.a": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.hi": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.lo": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap_hi": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.gap_lo": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.neg_hi": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.neg_lo": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.nm": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.na_hi": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.na_lo": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.implicit": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.simple": {
+          "compared": 16,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.masked_default": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "value.anchored": {
+          "compared": 16,
+          "missing": 15,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "value.never": {
+          "compared": 16,
+          "missing": 16,
+          "differences": 0,
+          "firstValid": null
+        },
+        "value.conditional": {
+          "compared": 16,
+          "missing": 10,
+          "differences": 0,
+          "firstValid": 1793926800000
+        },
+        "plot.vwap": {
+          "compared": 16,
+          "missing": 3,
+          "differences": 0,
+          "firstValid": 1793926800000
+        }
+      },
+      "totals": {
+        "compared": 416,
+        "missing": 142,
+        "differences": 0
+      }
+    },
+    {
+      "id": "hour-v5",
+      "version": 5,
+      "source_sha256": "6809cb66db853a13e096fecf12a9eda675b14398295e695685c94d0a2e07de5d",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "checks": {
+        "log.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.time": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.builtin": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.plain": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.masked_default": {
+          "compared": 15,
+          "missing": 11,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.masked_daily": {
+          "compared": 15,
+          "missing": 11,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.a": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.hi": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.lo": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.w": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.w_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.w_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rt": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.ri": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rp": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rw": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.vwap": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        }
+      },
+      "totals": {
+        "compared": 450,
+        "missing": 30,
+        "differences": 0
+      }
+    },
+    {
+      "id": "hour-v6",
+      "version": 6,
+      "source_sha256": "e37b805a5c3f8b786c52ca25db370925c2ad96c86d9b21b7fde61425f3fdf27c",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "D"
+        ]
+      ],
+      "checks": {
+        "log.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.time": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.builtin": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.plain": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.masked_default": {
+          "compared": 15,
+          "missing": 11,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.masked_daily": {
+          "compared": 15,
+          "missing": 11,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.a": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.hi": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.lo": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        },
+        "value.w": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.w_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.w_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.c_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z_hi": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.z_lo": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rt": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.ri": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rp": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.rw": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.vwap": {
+          "compared": 15,
+          "missing": 2,
+          "differences": 0,
+          "firstValid": 1794798000000
+        }
+      },
+      "totals": {
+        "compared": 450,
+        "missing": 30,
+        "differences": 0
+      }
+    },
+    {
+      "id": "lower-v5",
+      "version": 5,
+      "source_sha256": "848aec5b7b9c6a894604a21b4b327f028ea074d56d1eec434f214367f3318c07",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "60"
+        ]
+      ],
+      "checks": {
+        "log.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.time": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.parent": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.count": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.implicit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.plain": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.weekly": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.hourCount": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 198,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "lower-v6",
+      "version": 6,
+      "source_sha256": "924fffc1ecf8a4eadb27d0d86223260de1c088cc5c0300cd8475be2c1a5d722e",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "60"
+        ]
+      ],
+      "checks": {
+        "log.present": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.time": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.closeTime": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.open": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.high": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.low": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.close": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "log.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.parent": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.count": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.implicit": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.plain": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "value.weekly": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.hourCount": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 198,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-v1",
+      "version": 1,
+      "source_sha256": "a0d85130a3d770fe357fe1d01c5edacaccf73ad543add4a6910592014844c044",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "plot.bare": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.source": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 45,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-v2",
+      "version": 2,
+      "source_sha256": "4d8b6b58377e9908fe4d9f82586cd97c66413f5a9480771955a5504d99268e87",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "plot.bare": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.source": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 45,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-v3",
+      "version": 3,
+      "source_sha256": "0992a4396135ca3eeb4a6e15ce79524f1c7485b57df5ec8604779aee3a1089ae",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "plot.bare": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.source": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 45,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-v4",
+      "version": 4,
+      "source_sha256": "3a1705e415bac056357771b87be0ae6e322f37d491ab3fceec1e73a6969ffcf3",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "plot.bare": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.source": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 45,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-implicit",
+      "version": 1,
+      "source_sha256": "397c92dc171f7360b6a1d625491183b3994921a480af4ad220089a9034553c83",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "checks": {
+        "plot.bare": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.source": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 45,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-context-v1",
+      "version": 1,
+      "source_sha256": "d5400493af41456a609773c19a703796a09f45058b34e1ff76ba306966c735a0",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "plot.named": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.previous": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 60,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-context-v2",
+      "version": 2,
+      "source_sha256": "63a8cc23c72b853e93c13b04ba139c2040811f7c50a9f5bd4a43d5394d0718f1",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "plot.named": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.previous": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 60,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-context-v3",
+      "version": 3,
+      "source_sha256": "1acd2bc515a64b9b88c1b39a6d0635f1719d58c77eaf96571d44676afca0ad4f",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "plot.named": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.previous": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 60,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "id": "legacy-context-v4",
+      "version": 4,
+      "source_sha256": "6ea603731bb75bbd44ee82a703e851d6c11d34fa13cc67d67559dc92294a4bdc",
+      "nativeBars": 15,
+      "status": "model",
+      "prepared": true,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "1D"
+        ]
+      ],
+      "checks": {
+        "plot.named": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.previous": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.daily": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        },
+        "plot.volume": {
+          "compared": 15,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794790800000
+        }
+      },
+      "totals": {
+        "compared": 60,
+        "missing": 0,
+        "differences": 0
+      }
+    }
+  ],
+  "rejections": [
+    {
+      "id": "anchor-v1",
+      "diagnostic": "Error: Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "line": 1,
+      "column": 1,
+      "version": 1,
+      "source_sha256": "4773676dd8a73bd68de1ec79e0068fbe79bd0fab9a6912e8b784ea3a4a7d659e",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "sameRejection": true
+    },
+    {
+      "id": "anchor-v2",
+      "diagnostic": "Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "line": 3,
+      "column": 1,
+      "version": 2,
+      "source_sha256": "baa5984ac7466a7ab0babb549986a71e9602a7c07b2103f9c68410c5827fdd37",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Cannot call `vwap` with arguments (series, literal__bool); available overloads: vwap(series) => series",
+      "sameRejection": true
+    },
+    {
+      "id": "anchor-v3",
+      "diagnostic": "Cannot call `vwap` with arguments (series, literal bool); available overloads: vwap(series) => series",
+      "line": 3,
+      "column": 1,
+      "version": 3,
+      "source_sha256": "6f47248b2c0fc77d2767e517f4986c16e93214b13a0ed0091a1ae92c576090c9",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 1 欄：Pine Script v3 Error at @L3:C0: Cannot call `vwap` with arguments (series, literal bool); available overloads: vwap(series) => series",
+      "sameRejection": true
+    },
+    {
+      "id": "anchor-v4",
+      "diagnostic": "Too much arguments",
+      "line": 3,
+      "column": 1,
+      "version": 4,
+      "source_sha256": "4f3c4632854f860b929efa30b20c6a83da9033028585bf800e949be122b14bbc",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Too much arguments",
+      "sameRejection": true
+    },
+    {
+      "id": "empty-v1",
+      "diagnostic": "Error: Cannot call `vwap` with arguments (); available overloads: vwap(series) => series",
+      "line": 1,
+      "column": 1,
+      "version": 1,
+      "source_sha256": "eeded14b9168874243a8ca83bcff8ee730cf6f563477dc77e70b209671fa2443",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Cannot call `vwap` with arguments (); available overloads: vwap(series) => series",
+      "sameRejection": true
+    },
+    {
+      "id": "empty-v4",
+      "diagnostic": "Unassigned argument x",
+      "line": 3,
+      "column": 1,
+      "version": 4,
+      "source_sha256": "3aaae488adb3d143b9a3e96f513ead85662f12a1f62923468576b660c08f045a",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Unassigned argument x",
+      "sameRejection": true
+    },
+    {
+      "id": "empty-v5",
+      "diagnostic": "No value assigned to the `source` parameter in ta.vwap()",
+      "line": 3,
+      "column": 6,
+      "version": 5,
+      "source_sha256": "cb7e57b1ee9343b9f696aec23f5e0eda93f1b39e3da53c48edcff4a378637d19",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 6 欄：No value assigned to the `source` parameter in ta.vwap()",
+      "sameRejection": true
+    },
+    {
+      "id": "empty-v6",
+      "diagnostic": "No value assigned to the \"source\" parameter in ta.vwap()",
+      "line": 3,
+      "column": 6,
+      "code": "CE10165",
+      "version": 6,
+      "source_sha256": "82fe84ff5a1c9debbe3abf66c8a439dde33ded46cc86167aa628fb9eb6a0385f",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 6 欄：No value assigned to the \"source\" parameter in ta.vwap() (CE10165)",
+      "sameRejection": true
+    },
+    {
+      "id": "named-v4",
+      "diagnostic": "Unknown argument 'source' of type 'series[float]'",
+      "line": 3,
+      "column": 1,
+      "version": 4,
+      "source_sha256": "6658869f181574b33e834cbd9f25e343bb3d56583796e7a7a99e47f5855f50fc",
+      "status": "diagnostic",
+      "prepared": false,
+      "rendered": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Unknown argument 'source' of type 'series[float]'",
+      "sameRejection": true
+    }
+  ],
+  "namedCalls": [
+    {
+      "id": "named-x-v1",
+      "version": 1,
+      "source_sha256": "e766d8febe4984bcec49122f71761277721cff1ee5931070b5aff9bc0538a53d",
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "id": "named-x-v2",
+      "version": 2,
+      "source_sha256": "2596366028697af8cce537c0cfb2cb0052f61c58169ee9205e2184ce56136b3b",
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "id": "named-x-v3",
+      "version": 3,
+      "source_sha256": "c87ddb4f923b84c79bea6f2d1fa6ecffe61c71f9976648668bd8b3744c8b2647",
+      "status": "model",
+      "prepared": true
+    },
+    {
+      "id": "named-x-v4",
+      "version": 4,
+      "source_sha256": "9eaed6f3006ea4b148addf10d8c1d395ff7ed0c9fb2b2d38644d4e5024fede90",
+      "status": "model",
+      "prepared": true
+    }
+  ],
+  "summary": {
+    "compared": 2593,
+    "missing": 344,
+    "differences": 0,
+    "captures": 15,
+    "matched": 15,
+    "rejected": 9,
+    "named": 4,
+    "dailyBars": 16,
+    "hourBars": 15,
+    "warmupHours": 5
+  },
+  "passed": true,
+  "baseline": {
+    "runtime_sha256": "e94928bf9abaab758ecf57cf0dd236502debbc71a86ece71fb0e335b92e05c89",
+    "summary": {
+      "compared": 2353,
+      "missing": 344,
+      "differences": 75,
+      "captures": 15,
+      "matched": 6,
+      "rejected": 0,
+      "named": 0,
+      "dailyBars": 16,
+      "hourBars": 15,
+      "warmupHours": 5
+    }
+  }
+}

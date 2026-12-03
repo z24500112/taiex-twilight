@@ -1,0 +1,19 @@
+//@version=6
+indicator("TW v6 nested libdelta", precision=0, calc_bars_count=13)
+import TradingView/ta/14 as tv
+stock = "TWSE_DLY:2317"
+sourceData() =>
+    [buy, sell, _, delta] = tv.requestVolumeDelta("1", "1D")
+    [time, time_close, volume, bar_index, buy, sell, delta]
+[origin, finish, shares, ordinal, count, first, child] = request.security("TWSE_DLY:2317", timeframe.period, sourceData())
+plot(bar_index, "NH Chart index")
+plot(time, "NH Chart time")
+plot(time_close, "NH Chart end")
+plot(volume, "NH Chart shares")
+plot(origin, "NH Origin")
+plot(finish, "NH End")
+plot(shares, "NH Shares")
+plot(ordinal, "NH Requested index")
+plot(count, "NH Up")
+plot(first, "NH Down")
+plot(child, "NH Delta")

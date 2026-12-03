@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_arrow", precision=8)
+tone = color.red
+plotarrow(close > open ? 1 : -1, colorup=tone)
+plot(close, "PCR_after_arrow")
+if close > open
+    tone := color.lime

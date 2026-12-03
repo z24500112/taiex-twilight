@@ -1,0 +1,8 @@
+//@version=4
+study("TW format constants v4")
+plot(volume, title="Shares")
+plot(close, title="format.inherit/" + format.inherit)
+plot(close, title="format.price/" + format.price)
+plot(close, title="format.percent/" + format.percent)
+plot(close, title="format.volume/" + format.volume)
+plot(close, title="format.mintick/" + format.mintick)

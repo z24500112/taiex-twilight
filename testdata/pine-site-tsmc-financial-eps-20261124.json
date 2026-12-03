@@ -1,0 +1,71 @@
+{
+  "source": "Read-only site dataset_records snapshot, 2026-11-24 (Asia/Taipei)",
+  "symbol": "2330",
+  "dataset": "TaiwanStockFinancialStatements",
+  "components": [
+    "EquityAttributableToOwnersOfParent",
+    "EPS"
+  ],
+  "rows": [
+    {
+      "date": "2023-12-31",
+      "profit_twd": 238712143000,
+      "basic_eps": 9.21
+    },
+    {
+      "date": "2024-03-31",
+      "profit_twd": 225484877000,
+      "basic_eps": 8.7
+    },
+    {
+      "date": "2024-06-30",
+      "profit_twd": 247845528000,
+      "basic_eps": 9.56
+    },
+    {
+      "date": "2024-09-30",
+      "profit_twd": 325257571000,
+      "basic_eps": 12.55
+    },
+    {
+      "date": "2024-12-31",
+      "profit_twd": 374679727000,
+      "basic_eps": 14.45
+    },
+    {
+      "date": "2025-03-31",
+      "profit_twd": 361564128000,
+      "basic_eps": 13.95
+    },
+    {
+      "date": "2025-06-30",
+      "profit_twd": 398273102000,
+      "basic_eps": 15.36
+    },
+    {
+      "date": "2025-09-30",
+      "profit_twd": 452301407000,
+      "basic_eps": 17.44
+    },
+    {
+      "date": "2025-12-31",
+      "profit_twd": 505743990000,
+      "basic_eps": 19.51
+    },
+    {
+      "date": "2026-03-31",
+      "profit_twd": 572479752000,
+      "basic_eps": 22.08
+    },
+    {
+      "date": "2026-06-30",
+      "profit_twd": 706561938000,
+      "basic_eps": 27.25
+    },
+    {
+      "date": "2026-09-30",
+      "profit_twd": 763064422000,
+      "basic_eps": 29.43
+    }
+  ]
+}

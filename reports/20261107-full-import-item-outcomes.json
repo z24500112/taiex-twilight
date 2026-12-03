@@ -1,0 +1,490 @@
+[
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2421285,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanDailyShortSaleBalances"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2026-11-03",
+        "rows": 1044,
+        "items": 1,
+        "state": "fetched",
+        "dataset": "TaiwanSecuritiesTraderInfo"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2128569,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStock10Year"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2025-05-05",
+        "rows": 435817,
+        "items": 367,
+        "state": "fetched",
+        "dataset": "TaiwanStockActiveETFHolding"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2025-05-13",
+        "rows": 42196,
+        "items": 355,
+        "state": "fetched",
+        "dataset": "TaiwanStockActiveETFHoldingChange"
+    },
+    {
+        "max": "2025-05-23",
+        "min": "2025-05-05",
+        "rows": 0,
+        "items": 12,
+        "state": "no_data",
+        "dataset": "TaiwanStockActiveETFHoldingChange"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2026-11-03",
+        "rows": 43,
+        "items": 1,
+        "state": "fetched",
+        "dataset": "TaiwanStockActiveETFInfo"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 29721899,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockAfterHoursFixedPriceTrading"
+    },
+    {
+        "max": "2026-09-30",
+        "min": "2021-12-31",
+        "rows": 3231751,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockBalanceSheet"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 54316,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockBlockTrade"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-07-07",
+        "rows": 3040487,
+        "items": 52649,
+        "state": "fetched",
+        "dataset": "TaiwanStockBrokerDailyConcentration"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-07-07",
+        "rows": 0,
+        "items": 12559,
+        "state": "no_data",
+        "dataset": "TaiwanStockBrokerDailyConcentration"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 198,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockCapitalReductionReferencePrice"
+    },
+    {
+        "max": "2026-09-30",
+        "min": "2021-12-31",
+        "rows": 1010729,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockCashFlowsStatement"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2226694,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockDayTrading"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 62397,
+        "items": 1168,
+        "state": "fetched",
+        "dataset": "TaiwanStockDayTradingBorrowingFeeRate"
+    },
+    {
+        "max": "2024-07-31",
+        "min": "2024-05-02",
+        "rows": 0,
+        "items": 43,
+        "state": "no_data",
+        "dataset": "TaiwanStockDayTradingBorrowingFeeRate"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 18900,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockDayTradingSuspension"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2026-11-03",
+        "rows": 726,
+        "items": 1,
+        "state": "fetched",
+        "dataset": "TaiwanStockDelisting"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 3528949,
+        "items": 1826,
+        "state": "fetched",
+        "dataset": "TaiwanStockDispositionSecuritiesPeriod"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-06",
+        "rows": 12914,
+        "items": 1378,
+        "state": "fetched",
+        "dataset": "TaiwanStockDividend"
+    },
+    {
+        "max": "2026-10-29",
+        "min": "2021-11-04",
+        "rows": 0,
+        "items": 448,
+        "state": "no_data",
+        "dataset": "TaiwanStockDividend"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 11730,
+        "items": 1019,
+        "state": "fetched",
+        "dataset": "TaiwanStockDividendResult"
+    },
+    {
+        "max": "2026-11-01",
+        "min": "2021-11-06",
+        "rows": 0,
+        "items": 807,
+        "state": "no_data",
+        "dataset": "TaiwanStockDividendResult"
+    },
+    {
+        "max": "2026-09-30",
+        "min": "2021-12-31",
+        "rows": 646631,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockFinancialStatements"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 17447002,
+        "items": 1210,
+        "state": "fetched",
+        "dataset": "TaiwanStockGovernmentBankBuySell"
+    },
+    {
+        "max": "2023-01-11",
+        "min": "2023-01-11",
+        "rows": 0,
+        "items": 1,
+        "state": "no_data",
+        "dataset": "TaiwanStockGovernmentBankBuySell"
+    },
+    {
+        "max": "2026-10-30",
+        "min": "2021-11-05",
+        "rows": 14364738,
+        "items": 260,
+        "state": "fetched",
+        "dataset": "TaiwanStockHoldingSharesPer"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 0,
+        "items": 1566,
+        "state": "no_data",
+        "dataset": "TaiwanStockHoldingSharesPer"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2026-11-03",
+        "rows": 6950,
+        "items": 1,
+        "state": "fetched",
+        "dataset": "TaiwanStockIndustryChain"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 671000,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockIndustryChainMoneyFlow"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2026-11-03",
+        "rows": 4381,
+        "items": 1,
+        "state": "fetched",
+        "dataset": "TaiwanStockInfo"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 114603184,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2384853,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockLoanCollateralBalance"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2169045,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockMarginMaintenance"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2386282,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockMarginPurchaseShortSale"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 18498420,
+        "items": 1826,
+        "state": "fetched",
+        "dataset": "TaiwanStockMarginShortSaleSuspension"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2930143,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockMarketValue"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2024-10-30",
+        "rows": 175786,
+        "items": 177,
+        "state": "fetched",
+        "dataset": "TaiwanStockMarketValueWeight"
+    },
+    {
+        "max": "2026-09-09",
+        "min": "2024-11-01",
+        "rows": 0,
+        "items": 310,
+        "state": "no_data",
+        "dataset": "TaiwanStockMarketValueWeight"
+    },
+    {
+        "max": "2026-10-01",
+        "min": "2021-12-01",
+        "rows": 2721885,
+        "items": 59,
+        "state": "fetched",
+        "dataset": "TaiwanStockMonthPrice"
+    },
+    {
+        "max": "2026-11-01",
+        "min": "2026-11-01",
+        "rows": 0,
+        "items": 1,
+        "state": "no_data",
+        "dataset": "TaiwanStockMonthPrice"
+    },
+    {
+        "max": "2026-11-01",
+        "min": "2021-12-01",
+        "rows": 124851,
+        "items": 60,
+        "state": "fetched",
+        "dataset": "TaiwanStockMonthRevenue"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 0,
+        "items": 1766,
+        "state": "no_data",
+        "dataset": "TaiwanStockMonthRevenue"
+    },
+    {
+        "max": "2025-11-03",
+        "min": "2022-05-04",
+        "rows": 13,
+        "items": 8,
+        "state": "fetched",
+        "dataset": "TaiwanStockParValueChange"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 0,
+        "items": 12,
+        "state": "no_data",
+        "dataset": "TaiwanStockParValueChange"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2228566,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockPER"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 51183479,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockPrice"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 3077244,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockPriceAdj"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 3085982,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockPriceLimit"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 848373,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockSecuritiesLending"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2607264,
+        "items": 1211,
+        "state": "fetched",
+        "dataset": "TaiwanStockShareholding"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2022-05-04",
+        "rows": 32,
+        "items": 12,
+        "state": "fetched",
+        "dataset": "TaiwanStockSplitPrice"
+    },
+    {
+        "max": "2024-08-03",
+        "min": "2021-11-04",
+        "rows": 0,
+        "items": 8,
+        "state": "no_data",
+        "dataset": "TaiwanStockSplitPrice"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 4441,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockSuspended"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 7266,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockTotalInstitutionalInvestors"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 3633,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanStockTotalMarginPurchaseShortSale"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 2422,
+        "items": 40,
+        "state": "fetched",
+        "dataset": "TaiwanStockTotalReturnIndex"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-08",
+        "rows": 10481762,
+        "items": 964,
+        "state": "fetched",
+        "dataset": "TaiwanStockWeekPrice"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2022-01-31",
+        "rows": 0,
+        "items": 90,
+        "state": "no_data",
+        "dataset": "TaiwanStockWeekPrice"
+    },
+    {
+        "max": "2026-11-03",
+        "min": "2021-11-04",
+        "rows": 1211,
+        "items": 20,
+        "state": "fetched",
+        "dataset": "TaiwanTotalExchangeMarginMaintenance"
+    }
+]

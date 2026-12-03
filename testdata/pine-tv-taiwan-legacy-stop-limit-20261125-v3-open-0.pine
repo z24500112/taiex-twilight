@@ -1,0 +1,36 @@
+//@version=3
+strategy("Pine TW Legacy SL 3 O0", initial_capital=1000000, pyramiding=10, backtest_fill_limits_assumption=0)
+active = time >= 1793667600000 and time <= 1795482000000
+longSetup = time == 1793840400000
+shortSetup = time == 1794272400000
+pathSetup = time == 1794445200000
+gapSetup = time == 1795395600000
+resetPosition = time == 1793926800000 or time == 1794358800000 or time == 1795050000000
+strategy.entry("L.limit", long=true, qty=1, limit=close, when=longSetup)
+strategy.order("L.equal", long=true, qty=1, stop=close, limit=close, when=longSetup)
+strategy.order("L.one", long=true, qty=1, stop=close, limit=close + 5, when=longSetup)
+strategy.order("L.far", long=true, qty=1, stop=close - 10, limit=close + 10, when=longSetup)
+strategy.entry("L.armed", long=true, qty=1, stop=close, limit=close - 10, when=longSetup)
+strategy.order("L.better", long=true, qty=1, stop=close - 5, limit=close - 15, when=longSetup)
+strategy.order("L.untouched", long=true, qty=1, stop=close + 5, limit=close - 10, when=longSetup)
+strategy.order("L.stop", long=true, qty=1, stop=close, when=longSetup)
+strategy.order("S.equal", long=false, qty=1, stop=close, limit=close, when=shortSetup)
+strategy.order("S.one", long=false, qty=1, stop=close, limit=close - 5, when=shortSetup)
+strategy.entry("S.armed", long=false, qty=1, stop=close, limit=close + 10, when=shortSetup)
+strategy.order("S.better", long=false, qty=1, stop=close + 5, limit=close + 15, when=shortSetup)
+strategy.order("S.untouched", long=false, qty=1, stop=close - 5, limit=close + 10, when=shortSetup)
+strategy.order("S.stop", long=false, qty=1, stop=close, when=shortSetup)
+strategy.order("P.verify", long=true, qty=1, stop=2370, limit=2340, when=pathSetup)
+strategy.order("P.gap", long=true, qty=1, stop=2370, limit=2375, when=pathSetup)
+strategy.order("P.extreme", long=true, qty=1, stop=2390, limit=2385, when=pathSetup)
+strategy.order("P.untouched", long=true, qty=1, stop=2395, limit=2340, when=pathSetup)
+strategy.order("G.equal", long=true, qty=1, stop=2225, limit=2230, when=gapSetup)
+strategy.order("G.better", long=true, qty=1, stop=2225, limit=2235, when=gapSetup)
+strategy.cancel_all(when=resetPosition)
+strategy.close_all(when=resetPosition)
+plot(active ? strategy.position_size : na, "TWLS Position")
+plot(active ? strategy.position_avg_price : na, "TWLS Average")
+plot(active ? strategy.opentrades : na, "TWLS Open")
+plot(active ? strategy.closedtrades : na, "TWLS Closed")
+plot(active ? strategy.netprofit : na, "TWLS Net")
+plot(active ? strategy.equity : na, "TWLS Equity")

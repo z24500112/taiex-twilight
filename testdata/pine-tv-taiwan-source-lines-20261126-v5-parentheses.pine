@@ -1,0 +1,12 @@
+//@version=5
+indicator(
+    "Pine Taiwan parenthesis 5",
+        overlay = false
+)
+delta = (
+    close - open
+)
+plot(
+delta,
+    title = "Delta"
+)

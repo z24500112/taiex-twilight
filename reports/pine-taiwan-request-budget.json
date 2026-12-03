@@ -1,0 +1,1642 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-request-budget-20261125.json",
+  "inputs": {
+    "native": "c15a5171a4e856c52f1616b6f237618cf0e40b7d15f0e9ef0a60a49ced874341",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "cross": "00317e5f8f6b34d22a838cb7fcdec47b18c2e5a67a8ca25f2759e4a9966c22b4",
+    "splits": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+  },
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "first": 1793667600000,
+  "last": 1795482000000,
+  "summary": {
+    "compared": 928,
+    "differences": 0,
+    "rendered": 24,
+    "matchedDiagnostics": 26,
+    "chartBars": 16,
+    "crossBars": 16
+  },
+  "cases": [
+    {
+      "id": "v6-auto-40",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "c3a91901c2ada0215695630af90013955fea4293a6f9d97242fc5f8e805f22b4",
+      "csv_sha256": "fc0e1743cedc561857fa97e55e801dfdfa95058e4a17357b4f50276621ff0523",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-duplicate",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "8bd15433548a70f0f49b1c81a864595468367f0c547c70760add130daacfc0c7",
+      "csv_sha256": "2890ab22fb197eda03ef223dd0c4840af5b8820b249fed4f82a5edab3d1a316f",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-defaults",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "69e6e525f25e3a93fcef6d98fedc3ee6094df502abc66e6a18d51c30f2be30d4",
+      "csv_sha256": "0a99f6935ba083f2d420a031d74cfe6f2579cddeae1c2b6e924069cacfe4d3db",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-scope",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "a6852cedd0546d2c645c0db28d7f1c8b97d33222a20e208b52ea63d6d78f1411",
+      "csv_sha256": "d2076aa67cd1dd537435d02ab51d714abd0b974ffcaa439f5a53043b09e41083",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-scope-twin",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "5d899fb37722df5b12a710b09369d134090ae44f188fd78591d7535f4559f4b2",
+      "csv_sha256": "ad93089e028199be43a3d8f0a0caa0b4dc2fb8975beea85ae1bce05d41cac0bf",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-mixed",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "0c474c7b85bc05e8bd9f35896442c658bdff6a8fc169e434678ccbedcf7bc07a",
+      "csv_sha256": "f251d94e975403418202478d53e3ddb91ada908bf187ade1058c3ba9ac60b26f",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-mixed-over",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "c798818a237176b6604f75da46f7e24feee519b0b1e66d399e5cd032b7401fe4",
+      "csv_sha256": "f3e9c79bdad0c70ffdab7f8a0910105c39d86f86f079632dbb9becc9deb4eccc",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-40",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "4f896adc256442a8be0039d0c46bc5da79436f5b0f982308c483f7466bc45f4a",
+      "csv_sha256": "f648bffda3be8b57fe264eab15e8a2729a5729ef28122cff6049ead4b884adf0",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-duplicate",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "a568c61ab6be3b66d09bbd4ef9393aacb01358d3971af917ac4b91aaaf467550",
+      "csv_sha256": "9a5375f66c3041647259e55bcedebe04e53d4665604e82c178d4433545f1021f",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-defaults",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "86c0a584ec9c86493639df51ceb9f88306c1cfe07a13eed0a587398e293ff7a7",
+      "csv_sha256": "a1b311377aff211114f2e76757237c1b2ac53f3b86bd8684ef1e73cf953c7f68",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-static-40",
+      "version": 6,
+      "mode": "static",
+      "source_sha256": "bba2565f259c50eb6f36d5972733b1690c5c601d61b3f22f2a40b5cc404d0ae2",
+      "csv_sha256": "58e50e5badb57a1d8168e3e4d98644361b025e40f46eeb5679a7c2edd33e6a8b",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-dynamic-40",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "7ebe93c310be2c95592ba32578c99e3001c9810e4632079d2b097441acad17c6",
+      "csv_sha256": "3f592eb1183e7ec3590f002aff5ed5ee0fc69de872189ce2710cabd3159a203b",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-currency",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "13aeb8528aa1d22f26d479fa77d7ea1566b79b1f7030bc6440e2c9c8ef31eb88",
+      "csv_sha256": "ecc8db8444dbb08256ec1a0c2ae215d4946a51425b7ef5f0e44964ad4754922e",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-lower-defaults",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "7f80059b1e3d463a294a8aa897aa1e82147c3ca83118b4fb56620f20d7f0ad30",
+      "csv_sha256": "a8ae8b1c74717b37e7bb3d33763ddbdc887f23949e89d248f74338fe578fa8ec",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 64,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Other": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-loop-repeat",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "e9dc6e5f5c88f158ddb65b0683f5a8e0d0b187fc4b763172878289a441d04b11",
+      "csv_sha256": "d04e8fdf8f6d78f7b8b115f8367a6a406bfc3d0215feb7bd96f1f1a871a83f47",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-cross-40",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "0beba9b42a37ab71bd444fb10f60d6098a3593eea5b2f239137155f21768f64e",
+      "csv_sha256": "defea77b449650320d4a40c484dcc396f40499c170956066d6f1347958a2ae54",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-dynamic-cross-40",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "c3c161815b561cf101d45056b243527b85561b694baac06c4fd89b6fcff7de52",
+      "csv_sha256": "48460cf3a7f2b4e38bc258f4e70aff127f3b622ffac090213b0c10209a95c037",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 1.8189894035458565e-12
+        }
+      }
+    },
+    {
+      "id": "v6-auto-currency-input",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "d255d65ffce4f35c905cea7912fd4a957f384dde4c180f4a97baebdb71c8db87",
+      "csv_sha256": "22b9567e6bf93ac74db58d6d6e00f927d0d322342124b8e1c13cf9db35d3229f",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-auto-symbol-identity",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "83a9f8224175e7a27c97bb1b6d88fdbb9eb7ec1f22278dc492bf5a994b57748c",
+      "csv_sha256": "12d4161406b14684a805bb76c9258d35132714df6eac9edce055d878de6944ec",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 64,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Other": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-scope",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "4907eb507fb3dd61d1bc1fbd4544a2afa3d513b63afcd7c3daba0ca48b212de8",
+      "csv_sha256": "803abf3155fa82a4da81bd591690b6d7357e98ae9204377e695b9680ee49ea20",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-scope-twin",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "80da25808531e0b238df1f21cbd5f7871fc5e8d7e0c7a1cde71daad5c9038f96",
+      "csv_sha256": "5987ad0ba62afd8cf9224db7fc2c871460bc2de818e8acebff3cca1fb2109582",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-dynamic-currency",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "9c0202dd8dbd7235cd010df94c577b67e2ac2778c6d93e0c367380509d3506eb",
+      "csv_sha256": "a5aa63c09f18d7bc22dc3692f036754723d7ad74b13017f0fc7519b02894921b",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 48,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Extra": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-unused",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "425a1434ff2f5e3ca5a81c0350611c020289dfd40e6a74401221d345bdd5610f",
+      "csv_sha256": "ec8514deaacb8167562a3c11075eeb26157e9af6c0f7e6cb19417f17b72f3a85",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-auto-bound",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "54e8b22174fd8895965f6f704255a4c905a6100e85604cb0ee0b7730fea5c91d",
+      "csv_sha256": "8423ffc1353b1c30aa168817d398c7f1bb6771696b8a1b78192af78d9a8ef7af",
+      "status": "model",
+      "prepared": true,
+      "bars": 16,
+      "compared": 32,
+      "differences": 0,
+      "checks": {
+        "TWBR Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWBR Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-auto-41",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "2078c7079ddd7c644cd2058386d57f2e3e0e253f084bd6840f6785badd4cd976",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-frame",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "4df45d8a412983160056ac6607153413cf43ce948be06b2754457f394a0151d5",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-empty",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "41c1f98f3854c3258dee37f4c058b2600dbda9b168fd406445aaa8f69abd0a95",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-symbol",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "9584c27826f5f5f1be44d06251f6012fe0b81b011452e9b627ec728a707a8447",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-money",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "71b392d5056d541e511bbc9402ecfbe1bea8d0f6a61988d02651e2a65bbf3541",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-gaps",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "ed741ca5c5d869de07a765a57ca544d7e7f1e3d60d24114185f72dbe0e237e1a",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-ahead",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "e06e041b2f44f4851a7b7372459d4dd5fe921a5954f9dbc433535b3807abbdfb",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-ignore",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "d00a8e17f4f03c6477dc1fa2f8ea015b4b520a6e367fbe1228bb60a25cd009a4",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-history",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "2fa8041a9c35960545e712a180ee15a6bebc97eb467392a65a5da8aac68e5092",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-41",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "220ea394cd5a9f55a082f50e19e522f8c17bd96b0ef3e0d4a8b87e94e1520a1b",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-frame",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "e09a640a18c333af9185b9eb5e7dc2e254f406a005676d6446c13e4b813e5a6a",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-symbol",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "a489f04b8379b2ea62ac22567621aa2ae6523534f5835e98665df27f6ba51db4",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-static-41",
+      "version": 6,
+      "mode": "static",
+      "source_sha256": "2a893f7e5e6fea04c5581430cd5234907a9b12336a508eb0bf8a347afbce19ad",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-dynamic-41",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "139c77d4a4503f14ce9208b7b896a34a15050b590fcf66c7da5834c81362f8f8",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "at": "#main () : 44",
+        "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 44"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-lower",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "67ef375116b2d4d5b16a3453a3438e370a91cc41e810f1d9ff0a57f587105f33",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-split",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "648de3cd981dff80fec2f6db816722d2ab0f3d9890b07e2a0fc85b835e3f6be9",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-split-pair",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "16d14496ed7459ed8e37fc51414ab75360f2c88100f57b124deb4fe833e05f92",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-lower-frame",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "f337b2c78311e643bd48eb3c60525533c7b4a9e446e91767fd0dd04552244482",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-resolved-symbol",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "9b85e390d7e92e8eaf4c571ef62af3efdbdab2476207efd3ed4c704e1f8d8c5d",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-loop-limit",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "0bdc838704057d5af61df746c559dd2cdb23cbc51bd862a446b3337c50b52fd0",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "at": "#main () : 46",
+        "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 46"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-cross-41",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "39117b9b3d9505a15160ee2ba3dcc17550ee1f0d92054bc06f5bd5b2dcc39aa8",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "at": "#main () : 45",
+        "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 45"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-auto-currency-different",
+      "version": 6,
+      "mode": "auto",
+      "source_sha256": "d19a9ecf2b600dc5ae01025ab6745c092f7f7231a8cb5c26e7b3ea35b5b840f4",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-dynamic-frame",
+      "version": 5,
+      "mode": "dynamic",
+      "source_sha256": "96955e9438ef978c483f29794315e38c6a33a0d054a66424db9f056116a6a768",
+      "expected": {
+        "phase": "runtime",
+        "code": "RE10137",
+        "at": "#main () : 44",
+        "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 44"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "runtime",
+        "message": "The script executes too many unique request.*() function calls. Limit: 40."
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-currency",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "bea558ec3d1d84a582db11b4b67d7ce865d0a78a0e4086c72a71c48fa8b22242",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-mixed-over",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "5f8946824efa596a53ce9025f9e4a07ac90649ff90b2095a069517be7528360d",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-auto-bound-over",
+      "version": 5,
+      "mode": "auto",
+      "source_sha256": "3c29324c0d63e9ddc96352bf560e8b45f9f9a94b1e95c3e7cb0f8860603feeb7",
+      "expected": {
+        "phase": "compile",
+        "at": "1:1",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "site": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "Script requests too many securities: 41. The limit is 40"
+      },
+      "matched": true
+    }
+  ],
+  "unusedCrossFields": [
+    {
+      "time": 1795482000000,
+      "field": "volume",
+      "tradingView": 181088,
+      "site": null
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "7a75f44b1500253a49b865b09969cfe1f194ee2b4046c18c895994e49904952f",
+    "summary": {
+      "compared": 496,
+      "differences": 0,
+      "rendered": 13,
+      "matchedDiagnostics": 18,
+      "chartBars": 16,
+      "crossBars": 16
+    },
+    "cases": [
+      {
+        "id": "v6-auto-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-duplicate",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-defaults",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-scope",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-scope-twin",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-mixed",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-mixed-over",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v5-auto-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-auto-duplicate",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-auto-defaults",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-static-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-dynamic-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-currency",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-lower-defaults",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-loop-repeat",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-cross-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-dynamic-cross-40",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-auto-currency-input",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v6-auto-symbol-identity",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-auto-scope",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v5-auto-scope-twin",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v5-dynamic-currency",
+        "status": "diagnostic"
+      },
+      {
+        "id": "v5-auto-unused",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-auto-bound",
+        "status": "model",
+        "differences": 0
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "v6-auto-41",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-frame",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-empty",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-symbol",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-money",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-gaps",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-ahead",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-ignore",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-history",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-41",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-frame",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-symbol",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-static-41",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-dynamic-41",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-lower",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-split",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-split-pair",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-lower-frame",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-resolved-symbol",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v6-auto-loop-limit",
+        "matched": false,
+        "site": {
+          "status": "model",
+          "phase": "runtime"
+        }
+      },
+      {
+        "id": "v6-auto-cross-41",
+        "matched": false,
+        "site": {
+          "status": "model",
+          "phase": "runtime"
+        }
+      },
+      {
+        "id": "v6-auto-currency-different",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-dynamic-frame",
+        "matched": true,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-currency",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-mixed-over",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      },
+      {
+        "id": "v5-auto-bound-over",
+        "matched": false,
+        "site": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "The script executes too many unique request.*() function calls. Limit: 40."
+        }
+      }
+    ]
+  }
+}

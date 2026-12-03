@@ -1,0 +1,21 @@
+{
+  "symbol": "TWSE:2330",
+  "asOf": "2026-11-23",
+  "issuer": {
+    "release": "https://pr.tsmc.com/english/news/3332",
+    "record": "https://investor.tsmc.com/chinese/dividends/2q26",
+    "publishedOn": "2026-08-11",
+    "availableBy": "2026-08-12T00:00:00+08:00",
+    "currency": "TWD",
+    "amount": 7.0,
+    "exDate": "2026-12-10",
+    "payDate": "2027-01-07"
+  },
+  "tradingView": {
+    "source": "https://www.tradingview.com/symbols/TWSE-2330/financials-dividends/",
+    "evidence": "public symbol fundamentals, calendar-date precision",
+    "currency": "TWD",
+    "nextAmount": 7.0,
+    "buyBeforeMonthDay": "12-10"
+  }
+}

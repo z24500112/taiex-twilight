@@ -1,0 +1,10 @@
+//@version=6
+indicator("Pine Taiwan Table Merge Overlap 6", precision=10)
+active = time == 1795136400000
+var table panel = table.new(position.top_right, 3, 3)
+if active
+    table.cell(panel, 0, 0, "First")
+    table.cell(panel, 1, 1, "Second")
+    table.merge_cells(panel, 0, 0, 1, 1)
+    table.merge_cells(panel, 1, 1, 2, 2)
+plot(close, "TTErrorGate")

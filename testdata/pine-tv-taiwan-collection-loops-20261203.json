@@ -1,0 +1,528 @@
+{
+  "version": 6,
+  "layout": "Pine 相容性驗證",
+  "chart": "TWSE_DLY:2330",
+  "verificationStart": "2021-01-01",
+  "through": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "adjustment": "none",
+  "marketState": "closed",
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "calcBarsCount": 2000,
+  "site": {
+    "file": "pine-site-taiwan-quarterly-source-20261203.json",
+    "sha256": "d8708bbeeb181fad000a759eccd06e0b4bf0f4d06c1c8df550972b9645dcf73b"
+  },
+  "sources": {
+    "CLV": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-values.pine",
+      "sha256": "03f4d3e1a96ccfd869402b2ec35a9ceddf9dd8bae000834c533eb5742864a8f5",
+      "editorFNV": "413eab87"
+    },
+    "CLS": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-sizes.pine",
+      "sha256": "80a5643a7e5283190926dd519d8e8f35ae3b508b1c31422df19087ac9e00f96c",
+      "editorFNV": "f874f725"
+    },
+    "CLA": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-aliases.pine",
+      "sha256": "6098fb9e9d235207861e3031aa2033806687c97c2699add1d573b718ac07f11e",
+      "editorFNV": "4802c021"
+    },
+    "CLR": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-reads.pine",
+      "sha256": "4bef121af5cd8cd6d01fb8336772d229670601843dfe0e5f0ad10b2213ce25aa",
+      "editorFNV": "4c21327a",
+      "calcBarsCount": 2000
+    },
+    "CLX": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-unused.pine",
+      "sha256": "ead567eed18366c10682bcea3553992784a9b09c93fdad5e3fe3510a999ef0fd",
+      "editorFNV": "b8ed2f9e",
+      "calcBarsCount": 24
+    }
+  },
+  "captures": [
+    {
+      "tag": "CLV",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop values.csv",
+      "csv_sha256": "838af99e962e281fcfdd38e8d410728190bf9192be14971996681917180434a4",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 collection loop values (1).csv",
+      "csv_sha256": "de840cb3bd38b68f738e59e1c9448326bcbbdca63137d42be75bc74ce3397e6c",
+      "rows": 303,
+      "first": 1609722000000,
+      "last": 1795395600000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 collection loop values (2).csv",
+      "csv_sha256": "9c5329fcdd5c02c4fe0d500ee0410c9298d7c46ede00bea2f5ad86a94eb27e53",
+      "rows": 71,
+      "first": 1609722000000,
+      "last": 1793581200000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 collection loop values (3).csv",
+      "csv_sha256": "c4081e391e2c0310af8639f43e7af912cc6c579ccb4776ce8574b9d31352aab8",
+      "rows": 2000,
+      "first": 1795402320000,
+      "last": 1796189040000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 collection loop values (4).csv",
+      "csv_sha256": "648d6e55c4fcefcc31a42c75ec470186fe958a23f039146b78edd553632a4782",
+      "rows": 2000,
+      "first": 1791339000000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 collection loop values (5).csv",
+      "csv_sha256": "0eea47097a2e1f7d35efc6406c9714914cd7d6cfd607563119a09a29967fa919",
+      "rows": 2000,
+      "first": 1786597800000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 collection loop values (6).csv",
+      "csv_sha256": "22ce86634052732fe9e5a6fe2151165cc63c28594ae01117baa7eb03fe58c569",
+      "rows": 2000,
+      "first": 1782104400000,
+      "last": 1796188500000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 collection loop values (7).csv",
+      "csv_sha256": "02722e7cefdab2e3267175f25aaf65bd089838a3bd19b85f4532c38b58bc2da9",
+      "rows": 2000,
+      "first": 1767069000000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 collection loop values (8).csv",
+      "csv_sha256": "d3675eb1350a9d7d30b4d83aacdea8487024a00f220a723e66094e5a463f3661",
+      "rows": 2000,
+      "first": 1744765200000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLV",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop values (9).csv",
+      "csv_sha256": "838af99e962e281fcfdd38e8d410728190bf9192be14971996681917180434a4",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 observed collection sizes.csv",
+      "csv_sha256": "7d71ae45e0889e26241c37545270ee8a06cee9d9a72b2274c65f9c1b3d8677f7",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 observed collection sizes (1).csv",
+      "csv_sha256": "7802c04e6320b7a4a29712dfb8d894e8bf620ace94172cfd2e49ba1db8be9904",
+      "rows": 303,
+      "first": 1609722000000,
+      "last": 1795395600000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 observed collection sizes (2).csv",
+      "csv_sha256": "12d5be160c322b689dcb85baf8d304d4a15bdb1cc798a4e7ad74edb052c2cf01",
+      "rows": 71,
+      "first": 1609722000000,
+      "last": 1793581200000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 observed collection sizes (3).csv",
+      "csv_sha256": "269a620a1aa9cf5a08e68db409661988918a5b312689ed8db879ec2bd86418b2",
+      "rows": 2000,
+      "first": 1795402320000,
+      "last": 1796189040000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 observed collection sizes (4).csv",
+      "csv_sha256": "86c922721f37ae04b930a51ce63550daa6af8552ba9f53ada230910d4ef2b801",
+      "rows": 2000,
+      "first": 1791339000000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 observed collection sizes (5).csv",
+      "csv_sha256": "cb765aad669de24a95e579b987ae68c9555622e9cd2449258dd074d96fc97142",
+      "rows": 2000,
+      "first": 1786597800000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 observed collection sizes (6).csv",
+      "csv_sha256": "fbf5bc6ca004f1526357756320b37ec94c94b9a4b96ab28c0cb545f988d3350f",
+      "rows": 2000,
+      "first": 1782104400000,
+      "last": 1796188500000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 observed collection sizes (7).csv",
+      "csv_sha256": "92617c0fc411d209f059b6d8f756b8cddfbd9b75ffc7c6fb02018d6c6e2205ec",
+      "rows": 2000,
+      "first": 1767069000000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 observed collection sizes (8).csv",
+      "csv_sha256": "48b4f22ac5fcc7bc37c65e0803889f3f773e3e893894eb5caf261c4129edab39",
+      "rows": 2000,
+      "first": 1744765200000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLS",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 observed collection sizes (9).csv",
+      "csv_sha256": "7d71ae45e0889e26241c37545270ee8a06cee9d9a72b2274c65f9c1b3d8677f7",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop aliases.csv",
+      "csv_sha256": "39b64ff768fd1b5adb0eb81fb5c6d230941d5cdceaa79c31d188d2b5c9366bf9",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 collection loop aliases (1).csv",
+      "csv_sha256": "f7fe745a69ddabffd5e89f9e115e885a5268e2cf953707d3d234bb016e6ac68f",
+      "rows": 303,
+      "first": 1609722000000,
+      "last": 1795395600000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 collection loop aliases (2).csv",
+      "csv_sha256": "ff27972c6f40c180c09b087ca971a342c18dc7c1394dea05401bd3f0e7a774b1",
+      "rows": 71,
+      "first": 1609722000000,
+      "last": 1793581200000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 collection loop aliases (3).csv",
+      "csv_sha256": "edb8e11626b5de7c09f76ec666e3467cc098c643bdf14e21971867f676a8f999",
+      "rows": 2000,
+      "first": 1795402320000,
+      "last": 1796189040000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 collection loop aliases (4).csv",
+      "csv_sha256": "770622a797adeff3a7b1b9d9eca67115b4a1bd7915656d866d7c17b2b3b22410",
+      "rows": 2000,
+      "first": 1791339000000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 collection loop aliases (5).csv",
+      "csv_sha256": "b3f981c88a8c089c872a723e788c0f5d89b6d83c80e7e58c5c37a4b5c9145fd4",
+      "rows": 2000,
+      "first": 1786597800000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 collection loop aliases (6).csv",
+      "csv_sha256": "e273a8d691775baf3040dc34c9a7154a55a4b619c1e743c52651a6eb48eb75e2",
+      "rows": 2000,
+      "first": 1782104400000,
+      "last": 1796188500000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 collection loop aliases (7).csv",
+      "csv_sha256": "68a8b7a6541bb46a60e5f6d201932e9ffdd9be3d2f6daeb1a76b8fb82d1d6b26",
+      "rows": 2000,
+      "first": 1767069000000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 collection loop aliases (8).csv",
+      "csv_sha256": "c8a749dc98be7b576ab48f1375b28cc8db20720c84c9a0c2d8626fcfaa63b587",
+      "rows": 2000,
+      "first": 1744765200000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLA",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop aliases (9).csv",
+      "csv_sha256": "39b64ff768fd1b5adb0eb81fb5c6d230941d5cdceaa79c31d188d2b5c9366bf9",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop reads.csv",
+      "csv_sha256": "e39b71d3636ffd53525eb405ee99855400d4334eca5b93390a37d61d61c003b8",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 collection loop reads (1).csv",
+      "csv_sha256": "5b39cc4eef8fe30f42819fcb77894c416deb5573ea833e64baa23e1bc0f1b8fe",
+      "rows": 303,
+      "first": 1609722000000,
+      "last": 1795395600000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 collection loop reads (2).csv",
+      "csv_sha256": "abee634eacd592f3f7f1e070c0ab78b6a71c59a3280e4829cc884e7eca665814",
+      "rows": 71,
+      "first": 1609722000000,
+      "last": 1793581200000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 collection loop reads (3).csv",
+      "csv_sha256": "9ac1e509b14f67f0fc27106b3f951fec7883618fd31847c3c3e14457b9d5bc85",
+      "rows": 2000,
+      "first": 1795402320000,
+      "last": 1796189040000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 collection loop reads (4).csv",
+      "csv_sha256": "44020a328b2c4928a337a1df1541498e4b49c05c562abba7e559d4641610bd34",
+      "rows": 2000,
+      "first": 1791339000000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 collection loop reads (5).csv",
+      "csv_sha256": "0f45599423296f369bc3784300ed7dd260e064fbc46c34f66ec4f39409634eb8",
+      "rows": 2000,
+      "first": 1786597800000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 collection loop reads (6).csv",
+      "csv_sha256": "d2f1e4c57138a6570ac9be01b3d0d8f140bee2cdafa43548531339c93b9bee1b",
+      "rows": 2000,
+      "first": 1782104400000,
+      "last": 1796188500000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 collection loop reads (7).csv",
+      "csv_sha256": "c27de9ff2060fd3b3dea67f7984bc9e6800efa0e11b4239d9c0b1345467b3899",
+      "rows": 2000,
+      "first": 1767069000000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 collection loop reads (8).csv",
+      "csv_sha256": "905019e6d4cf27d306367e8e989957013bb33872d0972a5f731dfa17c1e885a4",
+      "rows": 2000,
+      "first": 1744765200000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLR",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 collection loop reads (9).csv",
+      "csv_sha256": "e39b71d3636ffd53525eb405ee99855400d4334eca5b93390a37d61d61c003b8",
+      "rows": 1435,
+      "first": 1609722000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 unused loop write.csv",
+      "csv_sha256": "85eb868f49e8c76c679af7fd64c9d9c255bc2926ce093c61b68e9661a45aa7d3",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "1W",
+      "download": "pine-logs-TW v6 unused loop write (1).csv",
+      "csv_sha256": "bb99c1a3407985ac61f258e3f00f5124156273f10530cc2804db39ee54b7a28d",
+      "rows": 23,
+      "first": 1782090000000,
+      "last": 1795395600000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "1M",
+      "download": "pine-logs-TW v6 unused loop write (2).csv",
+      "csv_sha256": "6061f1b0e07f0123695ccf42c13ad58ba70ea51614b40327055fc6bf7f2ceed0",
+      "rows": 23,
+      "first": 1735779600000,
+      "last": 1793581200000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "1",
+      "download": "pine-logs-TW v6 unused loop write (3).csv",
+      "csv_sha256": "f986eba45d961514b0433959134b7da218c694d00e1a7cd3f69468aa81d69bf6",
+      "rows": 24,
+      "first": 1796187660000,
+      "last": 1796189040000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "5",
+      "download": "pine-logs-TW v6 unused loop write (4).csv",
+      "csv_sha256": "9f148ff67c32658c73e1cbd7ff2ee14c6575bea0e7fe9696908b5790a42dfd2c",
+      "rows": 24,
+      "first": 1796181900000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "10",
+      "download": "pine-logs-TW v6 unused loop write (5).csv",
+      "csv_sha256": "6083151db11246d43e9518738b763d9c8a2cc2d021f94d8001d43282062c4732",
+      "rows": 24,
+      "first": 1796175000000,
+      "last": 1796188800000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "15",
+      "download": "pine-logs-TW v6 unused loop write (6).csv",
+      "csv_sha256": "f7ac58de2f28d762bd1abdc64d6b6aa4b7edc3f1cb4a262dabec94afa65d9b0d",
+      "rows": 24,
+      "first": 1796097600000,
+      "last": 1796188500000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "30",
+      "download": "pine-logs-TW v6 unused loop write (7).csv",
+      "csv_sha256": "34791d5a8c77e52520f0b2e682a0fed7b9ef91e6ed6b3dd0b010c2abcb54e0b9",
+      "rows": 24,
+      "first": 1796005800000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "60",
+      "download": "pine-logs-TW v6 unused loop write (8).csv",
+      "csv_sha256": "6ec6386020bba0c7801f36fac3ff04f7d58e25aff6ffe466c484a3a8f4b675a0",
+      "rows": 24,
+      "first": 1795658400000,
+      "last": 1796187600000
+    },
+    {
+      "tag": "CLX",
+      "timeframe": "1D",
+      "download": "pine-logs-TW v6 unused loop write (9).csv",
+      "csv_sha256": "85eb868f49e8c76c679af7fd64c9d9c255bc2926ce093c61b68e9661a45aa7d3",
+      "rows": 24,
+      "first": 1793322000000,
+      "last": 1796173200000
+    }
+  ],
+  "exports": {
+    "file": "pine-tv-taiwan-collection-loops-20261203-logs.json.gz",
+    "sha256": "92decb7bf9f4eaeea0831f4a1f7c2a75501fb5d8c73e976f4467ce1a6202437d"
+  },
+  "diagnostic": {
+    "tag": "CLY",
+    "source": {
+      "file": "pine-tv-taiwan-collection-loops-20261203-observed.pine",
+      "sha256": "a5d2f272d832baa7d70f57fc3e0721fdefe85201979fdf420f524d53b1f50ea2",
+      "editorFNV": "344df733",
+      "calcBarsCount": 24
+    },
+    "timeframes": [
+      "1D",
+      "1W",
+      "1M",
+      "1",
+      "5",
+      "10",
+      "15",
+      "30",
+      "60",
+      "1D"
+    ],
+    "title": "Runtime error: RE10045",
+    "code": "RE10045",
+    "message": "Error on bar 0: In 'array.set()' function. Index 99 is out of bounds, array size is 2.",
+    "stack": "at #main():7",
+    "pineLogs": "Download logs disabled before first log"
+  }
+}

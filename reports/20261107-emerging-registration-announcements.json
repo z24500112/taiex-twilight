@@ -1,0 +1,21 @@
+{
+  "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/announcement?startDate=2021%2F01%2F01&endDate=2026%2F11%2F07&cate=all&txtKeyword=%E7%99%BB%E9%8C%84%E8%88%88%E6%AB%83&response=json",
+  "body": {
+    "date": "20210101~20261107",
+    "tables": [
+      {
+        "subtitle": "查詢範圍: 110/01/01~115/11/07",
+        "fields": [
+          "項次",
+          "資料日期",
+          "發文字號",
+          "主旨",
+          "詳細資料"
+        ],
+        "data": [],
+        "totalCount": 0
+      }
+    ],
+    "stat": "ok"
+  }
+}

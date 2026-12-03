@@ -1,0 +1,56 @@
+//@version=6
+strategy("TW v6 USD percent accounting", overlay = false, precision = 12, currency = currency.USD, initial_capital = 1000000, pyramiding = 3, commission_type = strategy.commission.percent, commission_value = 0.12, process_orders_on_close = false, calc_on_order_fills = false, use_bar_magnifier = false, calc_bars_count = 300)
+phase = bar_index % 16
+if phase == 0
+    strategy.entry("discard", strategy.long, qty = 7)
+    strategy.cancel("discard")
+    strategy.order("survivor", strategy.long, qty = 2)
+    strategy.cancel("no such ID")
+if phase == 1
+    strategy.cancel("survivor")
+if phase == 2
+    strategy.close("survivor", comment = "timed exit")
+if phase == 4
+    strategy.order("limit", strategy.long, qty = 9, limit = close * 1.5)
+    strategy.order("stop", strategy.short, qty = 8, stop = close * 1.5)
+    strategy.cancel_all()
+    strategy.order("after", strategy.short, qty = 3)
+if phase == 5
+    strategy.order("resting", strategy.long, qty = 11, limit = close * 0.25)
+if phase == 6
+    strategy.cancel("resting")
+    strategy.order("resting", strategy.long, qty = 3)
+if phase == 8
+    strategy.entry("bracketed", strategy.long, qty = 4)
+if phase == 9
+    strategy.exit("bracket", from_entry = "bracketed", stop = low * 0.5, limit = close * 0.75)
+    strategy.cancel("bracket")
+if phase == 10
+    strategy.close("bracketed", comment = "released exit")
+if phase == 12
+    strategy.order("reused", strategy.short, qty = 5, limit = close * 3)
+    strategy.cancel("reused")
+    strategy.order("reused", strategy.long, qty = 1)
+if phase == 14
+    strategy.close_all(comment = "end cycle")
+last = strategy.closedtrades - 1
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(strategy.position_size, "Position")
+plot(strategy.position_avg_price, "Average entry")
+plot(strategy.equity, "Equity")
+plot(strategy.netprofit, "Net profit")
+plot(strategy.openprofit, "Open profit")
+plot(strategy.grossprofit, "Gross profit")
+plot(strategy.grossloss, "Gross loss")
+plot(strategy.closedtrades, "Closed trades")
+plot(strategy.closedtrades.profit(last), "Last profit")
+plot(strategy.closedtrades.profit_percent(last), "Last return")
+plot(strategy.closedtrades.commission(last), "Last fee")
+plot(strategy.closedtrades.max_runup(last), "Last runup")
+plot(strategy.closedtrades.max_drawdown(last), "Last drawdown")
+plot(strategy.opentrades.profit(0), "Open trade profit")
+plot(strategy.opentrades.commission(0), "Open fee")
+plot(strategy.opentrades.max_runup(0), "Open runup")
+plot(strategy.opentrades.max_drawdown(0), "Open drawdown")

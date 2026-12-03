@@ -1,0 +1,5 @@
+//@version=4
+study("Pine TW Unused Rank", precision=10)
+active = time >= 1793667600000 and time <= 1795136400000
+neverCalled() => valuewhen(close > open, close, dayofmonth % 2)
+plot(active ? close : na, "LR_unused")

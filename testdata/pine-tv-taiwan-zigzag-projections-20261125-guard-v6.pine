@@ -1,0 +1,7 @@
+//@version=6
+indicator("Pine TW Object guard 6", calc_bars_count=8)
+chart.point p = time < 1795050000000 ? chart.point.now(close) : na
+bool ok = not na(p) and p.price == close
+if time >= 1794963600000 and time <= 1795482000000
+    log.info("TWOF~" + str.tostring(time, "#") + "~" + (ok ? "1" : "0") + "~" + (na(p) ? "1" : "0"))
+plot(ok ? 1 : 0, "Guard")

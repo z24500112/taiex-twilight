@@ -1,0 +1,147 @@
+{
+  "task": "額度恢復後自動補齊分時缺口",
+  "status": "已部署；11/17缺口等待正式資料發布",
+  "evidence": {
+    "migration": [
+      {
+        "name": "024_intraday_recovery.sql",
+        "applied_at": "2026-11-17T11:39:41.807205+08:00"
+      }
+    ],
+    "collectors": [
+      {
+        "feed": "stocks",
+        "outage_start": null,
+        "last_success_at": "2026-11-17T11:44:05.191361+08:00"
+      },
+      {
+        "feed": "futures",
+        "outage_start": null,
+        "last_success_at": "2026-11-17T11:44:06.434234+08:00"
+      }
+    ],
+    "captured_at": "2026-11-17T11:44:12.160517+08:00",
+    "today_focus": [
+      {
+        "kind": "market",
+        "state": "waiting_publication",
+        "due_at": "2026-11-17T16:00:00+08:00",
+        "job_id": null,
+        "symbol": "TAIEX",
+        "gap_end": "2026-11-17T11:04:00+08:00",
+        "minutes": 69.0,
+        "session": "day",
+        "contract": "",
+        "gap_start": "2026-11-17T09:55:00+08:00"
+      },
+      {
+        "kind": "market",
+        "state": "waiting_publication",
+        "due_at": "2026-11-17T17:40:00+08:00",
+        "job_id": null,
+        "symbol": "TPEX",
+        "gap_end": "2026-11-17T11:04:00+08:00",
+        "minutes": 69.0,
+        "session": "day",
+        "contract": "",
+        "gap_start": "2026-11-17T09:55:00+08:00"
+      },
+      {
+        "kind": "market",
+        "state": "waiting_publication",
+        "due_at": "2026-11-17T16:40:00+08:00",
+        "job_id": null,
+        "symbol": "TX",
+        "gap_end": "2026-11-17T09:01:00+08:00",
+        "minutes": 1.0,
+        "session": "day",
+        "contract": "202611",
+        "gap_start": "2026-11-17T09:00:00+08:00"
+      },
+      {
+        "kind": "market",
+        "state": "waiting_publication",
+        "due_at": "2026-11-17T16:40:00+08:00",
+        "job_id": null,
+        "symbol": "TX",
+        "gap_end": "2026-11-17T11:04:00+08:00",
+        "minutes": 70.0,
+        "session": "day",
+        "contract": "202611",
+        "gap_start": "2026-11-17T09:54:00+08:00"
+      }
+    ],
+    "coverage_states": [
+      {
+        "kind": "market",
+        "state": "complete",
+        "ranges": 18
+      },
+      {
+        "kind": "market",
+        "state": "waiting_publication",
+        "ranges": 171
+      },
+      {
+        "kind": "market",
+        "state": "waiting_retry",
+        "ranges": 607
+      },
+      {
+        "kind": "stock",
+        "state": "complete",
+        "ranges": 408
+      },
+      {
+        "kind": "stock",
+        "state": "queued",
+        "ranges": 64
+      },
+      {
+        "kind": "stock",
+        "state": "recovering",
+        "ranges": 4
+      },
+      {
+        "kind": "stock",
+        "state": "waiting_publication",
+        "ranges": 112
+      },
+      {
+        "kind": "stock",
+        "state": "waiting_retry",
+        "ranges": 198
+      }
+    ],
+    "today_stock_scope": {
+      "ranges": 112,
+      "symbols": 112,
+      "pending_ranges": 112
+    },
+    "taiex_confirmed_gap": {
+      "sampled_points": 0,
+      "official_points": 0,
+      "expected_minutes": 69
+    }
+  },
+  "validation": [
+    "Go 全套測試與隔離 PostgreSQL 整合測試通過",
+    "修改後 provider/jobs/marketdata/httpapi 回歸通過",
+    "Postman 本機來源：429 → 即時恢復 → 空回應 → 部分 → 完整 271 根；69 分鐘缺口僅在完整覆蓋後關閉",
+    "前端 87 項測試與 TypeScript/Vite 建置通過",
+    "1440px/390px 補抓提示與明細無額外橫向捲軸",
+    "公開網站與本機網站 HTTP 200；API healthcheck 通過"
+  ],
+  "backup": "backups/20261117-intraday-recovery",
+  "rollback_image": "twstock-local:before-intraday-recovery-20261117",
+  "notes": [
+    "gap_end 為不含結束時間；11:04 表示缺至11:03",
+    "真實盤後補齊結果尚未驗證，須待來源正式發布",
+    "舊缺口 complete 計數包含已存在正式資料的重新核對，不等同本次新增下載數",
+    "沒有插值、前值或零量補造行情"
+  ],
+  "sources": [
+    "https://finmind.github.io/tutor/TaiwanMarket/Technical/",
+    "https://finmind.github.io/tutor/TaiwanMarket/Derivative/"
+  ]
+}

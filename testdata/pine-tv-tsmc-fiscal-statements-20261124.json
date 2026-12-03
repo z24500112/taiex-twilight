@@ -1,0 +1,2473 @@
+{
+  "source": "TradingView Supercharts Pine Editor, Download Pine Logs and Download chart data (UTC UNIX)",
+  "stock": "TWSE_DLY:2330",
+  "market": {
+    "TWSE_DLY:2330": {
+      "ticker": "2330",
+      "tickerid": "TWSE_DLY:2330",
+      "prefix": "TWSE_DLY",
+      "type": "stock",
+      "timezone": "Asia/Taipei",
+      "session": "0900-1325:23456",
+      "currency": "TWD",
+      "mintick": 5,
+      "pointvalue": 1
+    },
+    "BINANCE:BTCUSDT": {
+      "ticker": "BTCUSDT",
+      "tickerid": "BINANCE:BTCUSDT",
+      "prefix": "BINANCE",
+      "type": "crypto",
+      "timezone": "Etc/UTC",
+      "session": "24x7",
+      "currency": "USDT",
+      "mintick": 0.01,
+      "pointvalue": 1
+    }
+  },
+  "pairs": [
+    [
+      "revenue",
+      "TOTAL_REVENUE",
+      "FQ"
+    ],
+    [
+      "gross",
+      "GROSS_PROFIT",
+      "FQ"
+    ],
+    [
+      "op",
+      "OPER_INCOME",
+      "FQ"
+    ],
+    [
+      "pretax",
+      "PRETAX_INCOME",
+      "FQ"
+    ],
+    [
+      "other",
+      "TOTAL_NON_OPER_INCOME",
+      "FQ"
+    ],
+    [
+      "cost",
+      "COST_OF_GOODS",
+      "FQ"
+    ],
+    [
+      "opex",
+      "TOTAL_OPER_EXPENSE",
+      "FQ"
+    ],
+    [
+      "tax",
+      "INCOME_TAX_PAYABLE",
+      "FQ"
+    ],
+    [
+      "minor",
+      "MINORITY_INTEREST",
+      "FQ"
+    ],
+    [
+      "liabEquity",
+      "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+      "FQ"
+    ],
+    [
+      "cap",
+      "ADDITIONAL_PAID_IN_CAPITAL",
+      "FQ"
+    ],
+    [
+      "ppe",
+      "PPE_TOTAL_NET",
+      "FQ"
+    ],
+    [
+      "retained",
+      "RETAINED_EARNINGS",
+      "FQ"
+    ],
+    [
+      "costY",
+      "COST_OF_GOODS",
+      "FY"
+    ],
+    [
+      "costT",
+      "COST_OF_GOODS",
+      "TTM"
+    ],
+    [
+      "costH",
+      "COST_OF_GOODS",
+      "FH"
+    ],
+    [
+      "opexY",
+      "TOTAL_OPER_EXPENSE",
+      "FY"
+    ],
+    [
+      "opexT",
+      "TOTAL_OPER_EXPENSE",
+      "TTM"
+    ],
+    [
+      "ppeY",
+      "PPE_TOTAL_NET",
+      "FY"
+    ],
+    [
+      "ppeH",
+      "PPE_TOTAL_NET",
+      "FH"
+    ]
+  ],
+  "barColumns": [
+    "time",
+    "time_close",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "captures": [
+    {
+      "id": "day-v4",
+      "version": 4,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "exportedAt": "2026-11-23T19:30:04.625Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-day-v4.csv",
+      "sha256": "bed61cf79d8cd3c06a2c52a5107258d06275fe4f0d09cc21c710b5412deddc4c",
+      "rows": 722,
+      "format": "chart",
+      "export_sha256": "6070815c2bc50f3232317728500467de0af7893daf78e7e1313a6bf75ff28d35",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "5e2cc5e6e88c9645eaef6df7cab6406399cbe7b56cf35681511e0f9c533e7961",
+      "sourceLines": [
+        "//@version=4",
+        "study(\"Pine fiscal statements day v4\", precision=10)",
+        "revenueDense = financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "plot(time_close, \"fin4_closeTime\")",
+        "plot(revenueDense, \"fin4_revenueDense\")",
+        "plot(revenueSparse, \"fin4_revenueSparse\")",
+        "plot(grossDense, \"fin4_grossDense\")",
+        "plot(grossSparse, \"fin4_grossSparse\")",
+        "plot(opDense, \"fin4_opDense\")",
+        "plot(opSparse, \"fin4_opSparse\")",
+        "plot(pretaxDense, \"fin4_pretaxDense\")",
+        "plot(pretaxSparse, \"fin4_pretaxSparse\")",
+        "plot(otherDense, \"fin4_otherDense\")",
+        "plot(otherSparse, \"fin4_otherSparse\")",
+        "plot(costDense, \"fin4_costDense\")",
+        "plot(costSparse, \"fin4_costSparse\")",
+        "plot(opexDense, \"fin4_opexDense\")",
+        "plot(opexSparse, \"fin4_opexSparse\")",
+        "plot(taxDense, \"fin4_taxDense\")",
+        "plot(taxSparse, \"fin4_taxSparse\")",
+        "plot(minorDense, \"fin4_minorDense\")",
+        "plot(minorSparse, \"fin4_minorSparse\")",
+        "plot(liabEquityDense, \"fin4_liabEquityDense\")",
+        "plot(liabEquitySparse, \"fin4_liabEquitySparse\")",
+        "plot(capDense, \"fin4_capDense\")",
+        "plot(capSparse, \"fin4_capSparse\")",
+        "plot(ppeDense, \"fin4_ppeDense\")",
+        "plot(ppeSparse, \"fin4_ppeSparse\")",
+        "plot(retainedDense, \"fin4_retainedDense\")",
+        "plot(retainedSparse, \"fin4_retainedSparse\")",
+        "plot(costYDense, \"fin4_costYDense\")",
+        "plot(costYSparse, \"fin4_costYSparse\")",
+        "plot(costTDense, \"fin4_costTDense\")",
+        "plot(costTSparse, \"fin4_costTSparse\")",
+        "plot(costHDense, \"fin4_costHDense\")",
+        "plot(costHSparse, \"fin4_costHSparse\")",
+        "plot(opexYDense, \"fin4_opexYDense\")",
+        "plot(opexYSparse, \"fin4_opexYSparse\")",
+        "plot(opexTDense, \"fin4_opexTDense\")",
+        "plot(opexTSparse, \"fin4_opexTSparse\")",
+        "plot(ppeYDense, \"fin4_ppeYDense\")",
+        "plot(ppeYSparse, \"fin4_ppeYSparse\")",
+        "plot(ppeHDense, \"fin4_ppeHDense\")",
+        "plot(ppeHSparse, \"fin4_ppeHSparse\")"
+      ]
+    },
+    {
+      "id": "day-v5",
+      "version": 5,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "exportedAt": "2026-11-23T19:27:46.915Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-day-v5.csv",
+      "sha256": "6432b6b3e38c27687fdde67337e1ba4c54cf1eea62298077483cefc744920e1c",
+      "rows": 721,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "d82d235ba917e43ea6ca4b3de66e0acf47cc6b878cc27dce847e6141797a358d",
+      "sourceLines": [
+        "//@version=5",
+        "indicator(\"Pine fiscal statements day v5\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "day-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "exportedAt": "2026-11-23T19:27:12.778Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-day-v6.csv",
+      "sha256": "2e6a77c77b79b805b4d06377c2be2eef6e23b40093ea08397a7e1639a94a377c",
+      "rows": 721,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "bc4571bb643fff23ee9a80b6610e40bdf9d09dd6663b1f92d1cdfec37699a7bc",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements day v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "hour-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "exportedAt": "2026-11-23T19:28:08.179Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-hour-v6.csv",
+      "sha256": "a9ab3255390c42bbd4c427af4e190d76f651e021f25043407fb7614eb880679f",
+      "rows": 3601,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "74b2d83fa4ebad1d5e8f1c1ea93d0c21a6f887fbc4258b33fbc526eaf523877e",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements hour v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "week-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "exportedAt": "2026-11-23T19:28:54.758Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-week-v6.csv",
+      "sha256": "21251600cbd96cf6e1a0113832ecd54ab8f75d5743cf6288e5752d333809ddf5",
+      "rows": 155,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "86dfe034305dc8265aaba71ab370ae22faef80918c9d7d8f20e3f8237ef1b6c3",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements week v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "month-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "exportedAt": "2026-11-23T19:29:32.433Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-month-v6.csv",
+      "sha256": "198e0d08449773a0fd729b5cf403b779a751a39f900898d4edd0c8f3751d08a1",
+      "rows": 37,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "1679979b1e03e625b175b96659e0a2c78b3d5676d62634660a92f1d777d4eec7",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements month v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "minute-v6",
+      "version": 6,
+      "symbol": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "exportedAt": "2026-11-23T19:31:18.591Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-minute-v6.csv",
+      "sha256": "2543f6208dcf51bc25993d1d9c012899c43c7265904dc0f303cc8bc7c2693390",
+      "rows": 1114,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "cba2d5174984ad627bde06fddef8312f00a691ee208d87f4fbdc36e55aa4490e",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements minute v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2024, 12, 24, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish and ((month % 3 == 0 and dayofmonth >= 24) or (month % 3 == 1 and dayofmonth <= 3))",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "cross-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "exportedAt": "2026-11-23T19:26:14.211Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-cross-v6.csv",
+      "sha256": "ab86395eb93c0c82ffd5abf60138f8f2f252ecb05326f1764bf272bce7e541c9",
+      "rows": 1090,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "grossDense",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "grossSparse",
+          "field": "GROSS_PROFIT",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opDense",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opSparse",
+          "field": "OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "pretaxDense",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "pretaxSparse",
+          "field": "PRETAX_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "otherDense",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "otherSparse",
+          "field": "TOTAL_NON_OPER_INCOME",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "opexSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "taxDense",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "taxSparse",
+          "field": "INCOME_TAX_PAYABLE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "minorDense",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "minorSparse",
+          "field": "MINORITY_INTEREST",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "liabEquityDense",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "liabEquitySparse",
+          "field": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "capDense",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "capSparse",
+          "field": "ADDITIONAL_PAID_IN_CAPITAL",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "retainedDense",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "retainedSparse",
+          "field": "RETAINED_EARNINGS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costYDense",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "costYSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "costTDense",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "costTSparse",
+          "field": "COST_OF_GOODS",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "costHDense",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "costHSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FH",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "opexTDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "off"
+        },
+        {
+          "column": "opexTSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "TTM",
+          "gap": "on"
+        },
+        {
+          "column": "ppeYDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "ppeYSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FY",
+          "gap": "on"
+        },
+        {
+          "column": "ppeHDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "off"
+        },
+        {
+          "column": "ppeHSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FH",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "bc8aa26147371fcf41fd7a2346f42d3606a4e24fea93e7eddb3044982010685d",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements cross v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "grossDense = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "grossSparse = request.financial(\"TWSE_DLY:2330\", \"GROSS_PROFIT\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opDense = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opSparse = request.financial(\"TWSE_DLY:2330\", \"OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "pretaxDense = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "pretaxSparse = request.financial(\"TWSE_DLY:2330\", \"PRETAX_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "otherDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "otherSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_NON_OPER_INCOME\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "taxDense = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "taxSparse = request.financial(\"TWSE_DLY:2330\", \"INCOME_TAX_PAYABLE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "minorDense = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "minorSparse = request.financial(\"TWSE_DLY:2330\", \"MINORITY_INTEREST\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "liabEquityDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "liabEquitySparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_LIABILITIES_SHRHLDRS_EQUITY\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "capDense = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "capSparse = request.financial(\"TWSE_DLY:2330\", \"ADDITIONAL_PAID_IN_CAPITAL\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "retainedDense = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "retainedSparse = request.financial(\"TWSE_DLY:2330\", \"RETAINED_EARNINGS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costYDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costYSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costTDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costTSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costHDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costHSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexTDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexTSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"TTM\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeYDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeYSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeHDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeHSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FH\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2023, 12, 1, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(grossDense) + \"|\" + str.tostring(grossSparse) + \"|\" + str.tostring(opDense) + \"|\" + str.tostring(opSparse) + \"|\" + str.tostring(pretaxDense) + \"|\" + str.tostring(pretaxSparse) + \"|\" + str.tostring(otherDense) + \"|\" + str.tostring(otherSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(opexDense) + \"|\" + str.tostring(opexSparse) + \"|\" + str.tostring(taxDense) + \"|\" + str.tostring(taxSparse) + \"|\" + str.tostring(minorDense) + \"|\" + str.tostring(minorSparse) + \"|\" + str.tostring(liabEquityDense) + \"|\" + str.tostring(liabEquitySparse) + \"|\" + str.tostring(capDense) + \"|\" + str.tostring(capSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(retainedDense) + \"|\" + str.tostring(retainedSparse) + \"|\" + str.tostring(costYDense) + \"|\" + str.tostring(costYSparse) + \"|\" + str.tostring(costTDense) + \"|\" + str.tostring(costTSparse) + \"|\" + str.tostring(costHDense) + \"|\" + str.tostring(costHSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse) + \"|\" + str.tostring(opexTDense) + \"|\" + str.tostring(opexTSparse) + \"|\" + str.tostring(ppeYDense) + \"|\" + str.tostring(ppeYSparse) + \"|\" + str.tostring(ppeHDense) + \"|\" + str.tostring(ppeHSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    },
+    {
+      "id": "crosshour-v6",
+      "version": 6,
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "exportedAt": "2026-11-23T19:32:09.995Z",
+      "file": "pine-tv-tsmc-fiscal-statements-20261124-crosshour-v6.csv",
+      "sha256": "b91a7372de84138aafff4afe994ff120c6a992703e8ab01ca0320d6fc880f88e",
+      "rows": 1825,
+      "format": "logs",
+      "columns": [
+        {
+          "column": "revenueDense",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "revenueSparse",
+          "field": "TOTAL_REVENUE",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "costDense",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "costSparse",
+          "field": "COST_OF_GOODS",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "ppeDense",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "off"
+        },
+        {
+          "column": "ppeSparse",
+          "field": "PPE_TOTAL_NET",
+          "period": "FQ",
+          "gap": "on"
+        },
+        {
+          "column": "opexYDense",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "off"
+        },
+        {
+          "column": "opexYSparse",
+          "field": "TOTAL_OPER_EXPENSE",
+          "period": "FY",
+          "gap": "on"
+        }
+      ],
+      "source_sha256": "461c4f0e288b425649a5549c49d68158ce99cf8da11f6c16b177fcf38ecd6969",
+      "sourceLines": [
+        "//@version=6",
+        "indicator(\"Pine fiscal statements crosshour v6\", precision=10)",
+        "revenueDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "revenueSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_REVENUE\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "costDense = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "costSparse = request.financial(\"TWSE_DLY:2330\", \"COST_OF_GOODS\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "ppeDense = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "ppeSparse = request.financial(\"TWSE_DLY:2330\", \"PPE_TOTAL_NET\", \"FQ\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "opexYDense = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)",
+        "opexYSparse = request.financial(\"TWSE_DLY:2330\", \"TOTAL_OPER_EXPENSE\", \"FY\", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)",
+        "if barstate.isfirst",
+        "    log.info(\"FIN_META|\" + syminfo.tickerid + \"|\" + syminfo.timezone + \"|\" + timeframe.period + \"|\" + syminfo.currency)",
+        "begin = timestamp(\"Asia/Taipei\", 2024, 12, 24, 0, 0)",
+        "finish = timestamp(\"Asia/Taipei\", 2026, 11, 24, 0, 0)",
+        "if barstate.ishistory and time >= begin and time < finish and ((month % 3 == 0 and dayofmonth >= 24) or (month % 3 == 1 and dayofmonth <= 3))",
+        "    log.info(\"FIN|\" + str.tostring(time) + \"|\" + str.tostring(time_close) + \"|\" + str.tostring(open) + \"|\" + str.tostring(high) + \"|\" + str.tostring(low) + \"|\" + str.tostring(close) + \"|\" + str.tostring(volume) + \"|\" + str.tostring(revenueDense) + \"|\" + str.tostring(revenueSparse) + \"|\" + str.tostring(costDense) + \"|\" + str.tostring(costSparse) + \"|\" + str.tostring(ppeDense) + \"|\" + str.tostring(ppeSparse) + \"|\" + str.tostring(opexYDense) + \"|\" + str.tostring(opexYSparse))",
+        "plot(revenueDense, \"fiscal revenue\")"
+      ]
+    }
+  ]
+}

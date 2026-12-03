@@ -1,0 +1,280 @@
+{
+  "previous": {
+    "file": "pine-tv-taiwan-zigzag-inputs-20261126.json",
+    "sha256": "fe4a09c55d1e712f5f361584cad1c683566bc302b09f637008c6cf080b8d6989"
+  },
+  "capture": "2026-11-26T21:47+08:00",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "30",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "inputs": {
+    "Depth": 4,
+    "Minimum reversal": 0.65
+  },
+  "first": 1795141800000,
+  "activeFirst": 1795395600000,
+  "last": 1795496400000,
+  "warmup": 6,
+  "activeBars": 18,
+  "program": {
+    "file": "pine-tv-taiwan-zigzag-20261125-v6-trend-30.pine",
+    "title": "Pine TW ZigZag trend 6 30m",
+    "sha256": "579da3f6f93a400054f9d08e7673a4739738f04d41a7149283493fc4b55444d8",
+    "editor_fingerprint": "6f6ae88e",
+    "editor_fnv32_lf": "6f6ae88e"
+  },
+  "feedProgram": {
+    "file": "pine-tv-taiwan-zigzag-revisions-20261126-feed.pine",
+    "editor_fnv32_lf": "33fd5849",
+    "sha256": "6169bac6392eee55feb5d35ad40d29fb32b9d3acab35ebf5fb091905fb9bc073"
+  },
+  "chart": {
+    "file": "pine-tv-taiwan-zigzag-revisions-20261126-chart.csv.gz",
+    "original": "TWSE_DLY_2330, 30 (11).csv",
+    "csv_sha256": "4f286588d1cf96e53fa5e5ec9740cdb41f3227b1c4db18693c25647af58856df",
+    "rows": 300,
+    "first": 1791345600000,
+    "last": 1795669200000
+  },
+  "logs": {
+    "file": "pine-tv-taiwan-zigzag-revisions-20261126-minutes.csv.gz",
+    "original": "pine-logs-TW ZigZag 30m feed audit.csv",
+    "csv_sha256": "9a6cf2c7080ae16180afbec1339402fee3e36dcd2fd022295516abd6f20e1507",
+    "parents": 24,
+    "minutes": 693
+  },
+  "comparisonWithPrevious": {
+    "parentFieldsCompared": 120,
+    "plotsCompared": 360,
+    "parentDifferences": [
+      {
+        "time": 1795397400000,
+        "field": "close",
+        "previous": 2020.0,
+        "current": 2010.0
+      },
+      {
+        "time": 1795397400000,
+        "field": "Volume",
+        "previous": 8502000.0,
+        "current": 8389000.0
+      },
+      {
+        "time": 1795401000000,
+        "field": "close",
+        "previous": 2000.0,
+        "current": 1995.0
+      },
+      {
+        "time": 1795401000000,
+        "field": "Volume",
+        "previous": 2962000.0,
+        "current": 2864000.0
+      },
+      {
+        "time": 1795404600000,
+        "field": "Volume",
+        "previous": 2920000.0,
+        "current": 2968000.0
+      },
+      {
+        "time": 1795483800000,
+        "field": "Volume",
+        "previous": 1179000.0,
+        "current": 1158000.0
+      },
+      {
+        "time": 1795487400000,
+        "field": "Volume",
+        "previous": 1163000.0,
+        "current": 1171000.0
+      },
+      {
+        "time": 1795491000000,
+        "field": "Volume",
+        "previous": 120000.0,
+        "current": 125000.0
+      },
+      {
+        "time": 1795494600000,
+        "field": "Volume",
+        "previous": 226000.0,
+        "current": 175000.0
+      }
+    ],
+    "plotDifferences": [
+      {
+        "time": 1795401000000,
+        "field": "TWZZ Sum",
+        "previous": 8502000.0,
+        "current": 8389000.0
+      },
+      {
+        "time": 1795402800000,
+        "field": "TWZZ Sum",
+        "previous": 13409000.0,
+        "current": 13296000.0
+      },
+      {
+        "time": 1795404600000,
+        "field": "TWZZ Sum",
+        "previous": 16371000.0,
+        "current": 16160000.0
+      },
+      {
+        "time": 1795406400000,
+        "field": "TWZZ Volume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795408200000,
+        "field": "TWZZ Sum",
+        "previous": 2920000.0,
+        "current": 2968000.0
+      },
+      {
+        "time": 1795408200000,
+        "field": "TWZZ Volume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795408200000,
+        "field": "TWZZ OtherVolume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795410000000,
+        "field": "TWZZ Sum",
+        "previous": 5654000.0,
+        "current": 5702000.0
+      },
+      {
+        "time": 1795410000000,
+        "field": "TWZZ Volume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795410000000,
+        "field": "TWZZ OtherVolume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795482000000,
+        "field": "TWZZ Sum",
+        "previous": 7655000.0,
+        "current": 7703000.0
+      },
+      {
+        "time": 1795482000000,
+        "field": "TWZZ Volume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795482000000,
+        "field": "TWZZ OtherVolume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795483800000,
+        "field": "TWZZ Volume",
+        "previous": 11628000.0,
+        "current": 11676000.0
+      },
+      {
+        "time": 1795483800000,
+        "field": "TWZZ OtherVolume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795485600000,
+        "field": "TWZZ OtherVolume",
+        "previous": 22039000.0,
+        "current": 21828000.0
+      },
+      {
+        "time": 1795487400000,
+        "field": "TWZZ Sum",
+        "previous": 1179000.0,
+        "current": 1158000.0
+      },
+      {
+        "time": 1795487400000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      },
+      {
+        "time": 1795489200000,
+        "field": "TWZZ Sum",
+        "previous": 3255000.0,
+        "current": 3234000.0
+      },
+      {
+        "time": 1795489200000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      },
+      {
+        "time": 1795491000000,
+        "field": "TWZZ Sum",
+        "previous": 4418000.0,
+        "current": 4405000.0
+      },
+      {
+        "time": 1795491000000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      },
+      {
+        "time": 1795492800000,
+        "field": "TWZZ Sum",
+        "previous": 4629000.0,
+        "current": 4616000.0
+      },
+      {
+        "time": 1795492800000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      },
+      {
+        "time": 1795494600000,
+        "field": "TWZZ Sum",
+        "previous": 4749000.0,
+        "current": 4741000.0
+      },
+      {
+        "time": 1795494600000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      },
+      {
+        "time": 1795496400000,
+        "field": "TWZZ Sum",
+        "previous": 4876000.0,
+        "current": 4868000.0
+      },
+      {
+        "time": 1795496400000,
+        "field": "TWZZ OtherVolume",
+        "previous": 38970000.0,
+        "current": 38807000.0
+      }
+    ]
+  }
+}

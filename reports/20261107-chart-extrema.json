@@ -1,0 +1,48 @@
+{
+  "feature": "K 線可見區間最高與最低價標記",
+  "date": "2026-11-07",
+  "scope": ["日 K", "1 分", "5 分", "10 分", "15 分", "30 分", "60 分"],
+  "implementation": {
+    "calculation": "可見有效 K 棒的 high 最大值與 low 最小值；同價取最右側",
+    "layout": "SVG 與 ECharts 共用標籤避讓規則，標記不攔截指標事件",
+    "api_or_database_changes": false,
+    "provider_requests_added": false
+  },
+  "validation": {
+    "frontend_tests": { "passed": 53, "failed": 0 },
+    "typescript_and_vite_build": "passed",
+    "production_image_build": "passed; backend layers reused",
+    "browser_console_errors": [],
+    "viewports": ["1440×1000", "1024×900", "390×844"],
+    "real_daily_examples": [
+      { "symbol": "6182", "span": "6M", "high": 194.5, "low": 48.6 },
+      { "symbol": "6182", "span": "1M", "from": "2026-10-06", "to": "2026-11-06", "high": 135.5, "low": 67.3 },
+      { "symbol": "6182", "span": "1M panned earlier", "from": "2026-09-18", "to": "2026-10-21", "high": 140, "low": 103.5 },
+      { "symbol": "6182", "span": "3M", "from": "2026-08-05", "to": "2026-11-06", "high": 140, "low": 67.3 }
+    ],
+    "real_minute_examples": {
+      "symbol": "6182", "date": "2026-11-06", "source": "official",
+      "all_six_intervals": { "high": 71, "low": 67.3 },
+      "zoomed_60_minute_11_to_13": { "high": 70, "low": 67.3 },
+      "line_chart_has_no_extrema_labels": true
+    },
+    "pinned_daily_roundtrip": {
+      "date": "2026-10-22", "panels": ["成交量", "外資", "主力", "投信", "KD", "MACD", "主圖"],
+      "dimensions_before_and_after": "880.6667×300", "extrema_unchanged": true
+    },
+    "pinned_minute_roundtrip": {
+      "time": "2026-11-06 13:24", "panels": ["成交量", "KD", "MACD", "主圖"],
+      "dimensions_before_and_after": "880.6667×420", "selection_preserved": true
+    },
+    "mobile_overflow": false,
+    "unit_edge_cases": ["空行情", "無效價格", "確認零成交", "同價取右側", "單根平盤", "前補歷史", "來源修訂", "分鐘缺段", "首尾標記碰撞"],
+    "viewport_override_reset": true
+  },
+  "deployment": {
+    "service_updated": "api", "status": "healthy", "frontend_entry": "index-CoNOPgzq.js",
+    "worker_containers_unchanged": ["worker:095ed2db2ae6", "realtime:8f1457d9b987", "backtest:720bcaa4dfc6", "screening:029d20f97e6b"],
+    "download_job_74": { "state": "running", "done": 82897, "total": 101773, "failed": 32, "checkpoint_updated_at": "2026-11-07T02:57:06+08:00" }
+  },
+  "screenshots": ["20261107-extrema-day-desktop.png", "20261107-extrema-day-mobile.png", "20261107-extrema-minute-mobile.png"],
+  "implementation_reference": "https://github.com/apache/echarts-doc/blob/master/en/tutorial/custom-series.md"
+}

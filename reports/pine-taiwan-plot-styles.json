@@ -1,0 +1,1116 @@
+{
+  "fixture": "pine-tv-taiwan-plot-styles-20261127.json",
+  "fixture_sha256": "f331ea62e14c0740085f9bb1a5b2f6a05cdd6defffa4e65fc4e78552ae3bb699",
+  "inputReference": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "cutoff": "2026-11-26",
+  "inputBars": 300,
+  "firstInput": 1756688400000,
+  "lastInput": 1795654800000,
+  "cases": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v1.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2160
+          },
+          "values": [
+            null,
+            15,
+            65,
+            115,
+            165,
+            215,
+            265,
+            315,
+            365
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 2392,
+        "missing": 512,
+        "differences": 0
+      }
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v2.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2160
+          },
+          "values": [
+            null,
+            15,
+            65,
+            115,
+            165,
+            215,
+            265,
+            315,
+            365
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 2392,
+        "missing": 512,
+        "differences": 0
+      }
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v3.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2160
+          },
+          "values": [
+            null,
+            15,
+            65,
+            115,
+            165,
+            215,
+            265,
+            315,
+            365,
+            415
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "stepline",
+          "kind": "step",
+          "actual": "stepline",
+          "selected": "Step line",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 2691,
+        "missing": 576,
+        "differences": 0
+      }
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v4.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2160
+          },
+          "values": [
+            null,
+            15,
+            65,
+            115,
+            165,
+            215,
+            265,
+            315,
+            365,
+            415
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "stepline",
+          "kind": "step",
+          "actual": "stepline",
+          "selected": "Step line",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 2691,
+        "missing": 576,
+        "differences": 0
+      }
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v5.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2175
+          },
+          "values": [
+            null,
+            30,
+            80,
+            130,
+            180,
+            230,
+            280,
+            330,
+            380,
+            430,
+            480,
+            530
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline_diamond": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "steplinebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "stepline",
+          "kind": "step",
+          "actual": "stepline",
+          "selected": "Step line",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        },
+        {
+          "name": "stepline_diamond",
+          "kind": "step",
+          "actual": "stepline_diamond",
+          "selected": "Step line with diamonds",
+          "matched": true
+        },
+        {
+          "name": "steplinebr",
+          "kind": "step",
+          "actual": "steplinebr",
+          "selected": "Step line with breaks",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 3289,
+        "missing": 704,
+        "differences": 0
+      }
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-plot-styles-20261127-v6.pine",
+      "bars": 299,
+      "first": 1756774800000,
+      "last": 1795654800000,
+      "afterCutoff": [
+        {
+          "bar": {
+            "time": 1795741200000,
+            "open": 2145,
+            "high": 2175,
+            "low": 2135,
+            "close": 2170
+          },
+          "values": [
+            null,
+            25,
+            75,
+            125,
+            175,
+            225,
+            275,
+            325,
+            375,
+            425,
+            475,
+            525
+          ]
+        }
+      ],
+      "status": "model",
+      "checks": {
+        "line": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "linebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "area": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "areabr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "columns": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "histogram": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "circles": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "cross": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "stepline_diamond": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        },
+        "steplinebr": {
+          "compared": 299,
+          "differences": 0,
+          "missing": 64,
+          "firstValid": 1756774800000,
+          "lastValid": 1795654800000,
+          "maxError": 0
+        }
+      },
+      "styles": [
+        {
+          "name": "line",
+          "kind": "line",
+          "actual": "line",
+          "selected": "Line",
+          "matched": true
+        },
+        {
+          "name": "linebr",
+          "kind": "line",
+          "actual": "linebr",
+          "selected": "Line with breaks",
+          "matched": true
+        },
+        {
+          "name": "stepline",
+          "kind": "step",
+          "actual": "stepline",
+          "selected": "Step line",
+          "matched": true
+        },
+        {
+          "name": "area",
+          "kind": "area",
+          "actual": "area",
+          "selected": "Area",
+          "matched": true
+        },
+        {
+          "name": "areabr",
+          "kind": "area",
+          "actual": "areabr",
+          "selected": "Area with breaks",
+          "matched": true
+        },
+        {
+          "name": "columns",
+          "kind": "columns",
+          "actual": "columns",
+          "selected": "Columns",
+          "matched": true
+        },
+        {
+          "name": "histogram",
+          "kind": "histogram",
+          "actual": "histogram",
+          "selected": "Histogram",
+          "matched": true
+        },
+        {
+          "name": "circles",
+          "kind": "circles",
+          "actual": "circles",
+          "selected": "Circles",
+          "matched": true
+        },
+        {
+          "name": "cross",
+          "kind": "cross",
+          "actual": "cross",
+          "selected": "Cross",
+          "matched": true
+        },
+        {
+          "name": "stepline_diamond",
+          "kind": "step",
+          "actual": "stepline_diamond",
+          "selected": "Step line with diamonds",
+          "matched": true
+        },
+        {
+          "name": "steplinebr",
+          "kind": "step",
+          "actual": "steplinebr",
+          "selected": "Step line with breaks",
+          "matched": true
+        }
+      ],
+      "totals": {
+        "compared": 3289,
+        "missing": 704,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-plot-styles-20261127-unavailable-v2.pine",
+      "status": "diagnostic",
+      "message": "第 6 行，第 1 欄：Pine Script v2 Error at @L6:C0: Undeclared identifier `stepline`",
+      "prepared": false,
+      "matched": true
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-plot-styles-20261127-unavailable-v4.pine",
+      "status": "diagnostic",
+      "message": "第 13 行，第 1 欄：Pine Script v4 Error at @L13:C0: Undeclared identifier 'plot.style_stepline_diamond';",
+      "prepared": false,
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "passed": true
+}

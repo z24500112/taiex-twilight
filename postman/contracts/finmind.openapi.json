@@ -1,0 +1,551 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FinMind Sponsor dependency contract",
+    "version": "2026-11-04",
+    "description": "Official FinMind llms-full.txt and RealTime docs; mock values are synthetic, not live permission evidence."
+  },
+  "servers": [
+    {
+      "url": "https://api.finmindtrade.com"
+    }
+  ],
+  "paths": {
+    "/api/v4/data": {
+      "get": {
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "securities_trader_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 200,
+                  "msg": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid parameters",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 400,
+                  "msg": "invalid parameters",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid token",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 401,
+                  "msg": "invalid token",
+                  "data": []
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Requests reach the upper limit.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 402,
+                  "msg": "Requests reach the upper limit.",
+                  "data": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "sponsor required",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 403,
+                  "msg": "sponsor required",
+                  "data": []
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate limit",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 429,
+                  "msg": "rate limit",
+                  "data": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "upstream unavailable",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 503,
+                  "msg": "upstream unavailable",
+                  "data": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v4/taiwan_stock_tick_snapshot": {
+      "get": {
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "securities_trader_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 200,
+                  "msg": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid parameters",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 400,
+                  "msg": "invalid parameters",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid token",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 401,
+                  "msg": "invalid token",
+                  "data": []
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Requests reach the upper limit.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 402,
+                  "msg": "Requests reach the upper limit.",
+                  "data": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "sponsor required",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 403,
+                  "msg": "sponsor required",
+                  "data": []
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate limit",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 429,
+                  "msg": "rate limit",
+                  "data": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "upstream unavailable",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 503,
+                  "msg": "upstream unavailable",
+                  "data": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v4/taiwan_stock_trading_daily_report": {
+      "get": {
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "securities_trader_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 200,
+                  "msg": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid parameters",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 400,
+                  "msg": "invalid parameters",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid token",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 401,
+                  "msg": "invalid token",
+                  "data": []
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Requests reach the upper limit.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 402,
+                  "msg": "Requests reach the upper limit.",
+                  "data": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "sponsor required",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 403,
+                  "msg": "sponsor required",
+                  "data": []
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate limit",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 429,
+                  "msg": "rate limit",
+                  "data": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "upstream unavailable",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 503,
+                  "msg": "upstream unavailable",
+                  "data": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v4/taiwan_stock_trading_daily_report_secid_agg": {
+      "get": {
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "securities_trader_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 200,
+                  "msg": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid parameters",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 400,
+                  "msg": "invalid parameters",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid token",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 401,
+                  "msg": "invalid token",
+                  "data": []
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Requests reach the upper limit.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 402,
+                  "msg": "Requests reach the upper limit.",
+                  "data": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "sponsor required",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 403,
+                  "msg": "sponsor required",
+                  "data": []
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate limit",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 429,
+                  "msg": "rate limit",
+                  "data": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "upstream unavailable",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": 503,
+                  "msg": "upstream unavailable",
+                  "data": []
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

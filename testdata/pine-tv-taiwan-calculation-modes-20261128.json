@@ -1,0 +1,395 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "minuteAPI": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-api.json.gz",
+    "sha256": "b55947c783b3152e5307bd7c77f7ebe57b42b0f3152e013e5eff1102bac53b5a",
+    "response_sha256": "1bdd15511e67b4fb97e6dbf7e3d9a134a00af6c64e932ecc2d82d5ae74abe6bd"
+  },
+  "minuteInputs": {
+    "file": "pine-site-taiwan-volume-indicators-20261128-minutes.json.gz",
+    "sha256": "df52953de2ca56c949221ab735935df0f87196038635efd92967b2a83f915694"
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "chartNumber": 2,
+  "version": 6,
+  "requestedSymbol": "TWSE:2317",
+  "requestedTimeframe": "1W",
+  "sites": {
+    "2330": {
+      "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+      "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+    },
+    "2317": {
+      "file": "pine-site-taiwan-calculation-modes-20261128-prices.json.gz",
+      "sha256": "6d404641c397b2acf66c08d221b620d54599fcf8d7b3990bd2acdf3f980c4f12"
+    }
+  },
+  "sources": {
+    "indicator": {
+      "file": "pine-tv-taiwan-calculation-modes-20261128-indicator.pine",
+      "sha256": "b57bc9c4dc6879a09b957155cc24db1fde7ee6109801660a504872b05a141547"
+    },
+    "strategy": {
+      "file": "pine-tv-taiwan-calculation-modes-20261128-strategy.pine",
+      "sha256": "387ccb252869c0ff0801dceeca0a6abffbd9974b95791bc771fcd8be0ea26ae5"
+    },
+    "const": {
+      "file": "pine-tv-taiwan-calculation-modes-20261128-const.pine",
+      "sha256": "41ce85dc8849bb91dce0edd65385b31da18bf9f044b8c8f82e5f2c0f7cff25e6"
+    },
+    "title": {
+      "file": "pine-tv-taiwan-calculation-modes-20261128-title.pine",
+      "sha256": "f50f1034b5538b1417a1bea4d520d9ad005abec78a92684e8c8a4a3c4c3e7640"
+    }
+  },
+  "captures": [
+    {
+      "id": "2330-1W",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1W",
+      "calculatedBars": 13,
+      "first": 1788138000000,
+      "last": 1795395600000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1W.csv.gz",
+        "original": "TWSE_DLY_2330, 1W (20).csv",
+        "packed_sha256": "30736f2d5fa0cca5f07a55442e74e4ed6929f3fb08407f6bea640d82088fa952",
+        "csv_sha256": "65d106a844ec195708a23aa40d758fb4967348123a258bdd6dfd6885b0a6f33b",
+        "downloaded_at": "2026-11-28T01:19:45.109814+00:00"
+      }
+    },
+    {
+      "id": "2330-1M",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1M",
+      "calculatedBars": 13,
+      "first": 1762131600000,
+      "last": 1793581200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1M.csv.gz",
+        "original": "TWSE_DLY_2330, 1M (20).csv",
+        "packed_sha256": "01a66ebe4c54820ff0f06b10d53edf7a0faa17a149e56f52273b2fc1b423f77a",
+        "csv_sha256": "8becc64e4e6a02cdfc729fb766ca632c4608b21b248e33039513f72b387b4a7a",
+        "downloaded_at": "2026-11-28T01:19:47.487210+00:00"
+      }
+    },
+    {
+      "id": "2330-1",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1",
+      "calculatedBars": 13,
+      "first": 1795756320000,
+      "last": 1795757040000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1.csv.gz",
+        "original": "TWSE_DLY_2330, 1 (36).csv",
+        "packed_sha256": "2e61775a86e6f7d184f1ae1524370b4115ce3ad24439ee351b5d643c1661d585",
+        "csv_sha256": "6ced47f67f9a35e041d02254ee0c9b638adf2db02f42839cfa150580a2fc659f",
+        "downloaded_at": "2026-11-28T01:19:50.246030+00:00"
+      }
+    },
+    {
+      "id": "2330-5",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "5",
+      "calculatedBars": 13,
+      "first": 1795753200000,
+      "last": 1795756800000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-5.csv.gz",
+        "original": "TWSE_DLY_2330, 5 (18).csv",
+        "packed_sha256": "6f1bdb8cc4f2df954bcfd0930c4b10453a013acc94531eb5d6ff60b621caf072",
+        "csv_sha256": "d784fede89170a354d80cf7922b7e897bf6773fd95dc02956e819f081f2aff82",
+        "downloaded_at": "2026-11-28T01:19:52.664968+00:00"
+      }
+    },
+    {
+      "id": "2330-10",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "10",
+      "calculatedBars": 13,
+      "first": 1795749600000,
+      "last": 1795756800000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-10.csv.gz",
+        "original": "TWSE_DLY_2330, 10 (17).csv",
+        "packed_sha256": "5f20103cb99f5bb32f5c0e751aa66aade426328d6120d0697cfa661ef8fbeecc",
+        "csv_sha256": "1a091135b25e184863b41fd78545ba177f68e79f7442beeeb4c12df9eb9a083e",
+        "downloaded_at": "2026-11-28T01:19:55.175371+00:00"
+      }
+    },
+    {
+      "id": "2330-15",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "15",
+      "calculatedBars": 13,
+      "first": 1795745700000,
+      "last": 1795756500000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-15.csv.gz",
+        "original": "TWSE_DLY_2330, 15 (17).csv",
+        "packed_sha256": "832d6a4ce3e7e30179d28bc1ca92d7dbd800105152d4337a428bfeabea6e0c37",
+        "csv_sha256": "e7fa4540f5077e6b7701f58352e566eef1bcbcb261d9a8d360c5c2e75ca6467c",
+        "downloaded_at": "2026-11-28T01:19:57.648180+00:00"
+      }
+    },
+    {
+      "id": "2330-30",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "30",
+      "calculatedBars": 13,
+      "first": 1795663800000,
+      "last": 1795755600000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-30.csv.gz",
+        "original": "TWSE_DLY_2330, 30 (22).csv",
+        "packed_sha256": "1a269c90f6adb6f5af4c299996380633f5f1eb039007058fdb5854ea3db325c1",
+        "csv_sha256": "a631bb2d270406a9582eeaf085b20c74084ab45742178bb0be5f4227dbc7d374",
+        "downloaded_at": "2026-11-28T01:20:00.184834+00:00"
+      }
+    },
+    {
+      "id": "2330-60",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "60",
+      "calculatedBars": 13,
+      "first": 1795575600000,
+      "last": 1795755600000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-60.csv.gz",
+        "original": "TWSE_DLY_2330, 60 (70).csv",
+        "packed_sha256": "f439742ebb717a15c4df85a7d7942ecbc924fc99e5fcad6a889cb339a9a4a739",
+        "csv_sha256": "cd84f83fb35b68e82ec00e26009e345e576e1e2d56bf8fdcbbaf8d21e462f5ae",
+        "downloaded_at": "2026-11-28T01:20:02.650648+00:00"
+      }
+    },
+    {
+      "id": "2330-1D",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1D.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (609).csv",
+        "packed_sha256": "d753e0481f028133437b228f68fd37cfd84030b16e23aef15a3f8934a66e1c72",
+        "csv_sha256": "4651c9d03488449bbf9412021e5543de05083cdc3e333e5cb36706b29eccaf92",
+        "downloaded_at": "2026-11-28T01:20:05.231153+00:00"
+      }
+    },
+    {
+      "id": "2317-1D",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2317-1D.csv.gz",
+        "original": "TWSE_DLY_2317, 1D.csv",
+        "packed_sha256": "c75f0eca246eb23354569448d5d455f27e9ba474934c4c0527515a416b8e028a",
+        "csv_sha256": "92770dc74072f41c52af447b28af80a5554506cc420b696e9de49464e87ffb5b",
+        "downloaded_at": "2026-11-28T01:20:16.092556+00:00"
+      }
+    },
+    {
+      "id": "2317-1W",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1W",
+      "calculatedBars": 13,
+      "first": 1788138000000,
+      "last": 1795395600000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2317-1W.csv.gz",
+        "original": "TWSE_DLY_2317, 1W.csv",
+        "packed_sha256": "e5e77c720379e304841526065381bd89b812bc5f80a3f35e7f0685fa6f4185a0",
+        "csv_sha256": "6bf46e0075f930a1c81c1cbf14bcaeac7f84ea3b8c68bbb71602c3193f9f42a2",
+        "downloaded_at": "2026-11-28T01:20:18.543119+00:00"
+      }
+    },
+    {
+      "id": "2317-1W-300",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1W",
+      "calculatedBars": 300,
+      "first": 1611536400000,
+      "last": 1795395600000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2317-1W-300.csv.gz",
+        "original": "TWSE_DLY_2317, 1W (1).csv",
+        "packed_sha256": "c66547b0f0eae23a21812876c400b89d1c40e5e2824841ac694f6cc01f21ff56",
+        "csv_sha256": "2b7d8db84d6901792c4c0925d16640d24aabec5c44bff53db03a8c36cbf24342",
+        "downloaded_at": "2026-11-28T01:20:21.655156+00:00"
+      }
+    },
+    {
+      "id": "2317-1D-300",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2317-1D-300.csv.gz",
+        "original": "TWSE_DLY_2317, 1D (1).csv",
+        "packed_sha256": "bdf7915a19ecec8c3eb061c104fe72f2d3b023156efffe71b6fa80f252b14b39",
+        "csv_sha256": "a5524d2844ceb319a1798c26ac9c100242165b42cb0ef16afc768aa7bd19f798",
+        "downloaded_at": "2026-11-28T01:20:24.107448+00:00"
+      }
+    },
+    {
+      "id": "2330-1D-300",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1D-300.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (610).csv",
+        "packed_sha256": "9042fcd972a528118730e47f34c77b8fc57a5bd6d013614ae4fadee8149c6b22",
+        "csv_sha256": "a2e0ab343a0f5651fa94deef7b0f874270f103bc48e1d4898c0a45af514b6dca",
+        "downloaded_at": "2026-11-28T01:20:26.751342+00:00"
+      }
+    },
+    {
+      "id": "strategy-300",
+      "source": "strategy",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "calculatedBars": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-strategy-300.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (611).csv",
+        "packed_sha256": "1e3e7316aa32eb21b8bf6e2db64b2731fc374fcb24ffd6bed6e4d84a2d9ff0be",
+        "csv_sha256": "f3682ccaac40d543e0a57db0a4ac3fa5c0ee0f06b2240b876606d7243262cd77",
+        "downloaded_at": "2026-11-28T01:20:56.887912+00:00"
+      },
+      "trades": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-strategy-300-trades.csv.gz",
+        "original": "TW_v6_chart_mode_strategy_TWSE_2330_2026-11-28.csv",
+        "packed_sha256": "a0b1d259ab4fd473aebbe59a87034b1d9dddd10275961e7461fd94469dca1500",
+        "csv_sha256": "9ca476c70347d1a01173d275f5fbc4734b0c89001ebedd3792d4553901d3d16f",
+        "downloaded_at": "2026-11-28T01:20:57.558602+00:00"
+      },
+      "tradeCount": 75
+    },
+    {
+      "id": "strategy-13",
+      "source": "strategy",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-strategy-13.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (612).csv",
+        "packed_sha256": "afa44c656a17ecb0d42d53be7fc09eac11b17643507131e2b4ef26586c8123ab",
+        "csv_sha256": "74a8792ae13597cb65a56eb9f5e8ced40b1c681dc3051d471ba3760f226687e4",
+        "downloaded_at": "2026-11-28T01:21:01.944263+00:00"
+      },
+      "trades": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-strategy-13-trades.csv.gz",
+        "original": "TW_v6_chart_mode_strategy_TWSE_2330_2026-11-28 (1).csv",
+        "packed_sha256": "0b70c58347e3305754760935c5be75d965fde2492c98030f34ceada9dae90513",
+        "csv_sha256": "ff48b76a8d5fb42a7f6d7c5d3bd5a266df104246cfacd1d910e3c779028820e6",
+        "downloaded_at": "2026-11-28T01:21:02.142883+00:00"
+      },
+      "tradeCount": 3
+    },
+    {
+      "id": "2330-1D-repeat",
+      "source": "indicator",
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "calculatedBars": 13,
+      "first": 1794358800000,
+      "last": 1795741200000,
+      "chartExport": {
+        "file": "pine-tv-taiwan-calculation-modes-20261128-2330-1D-repeat.csv.gz",
+        "original": "TWSE_DLY_2330, 1D (613).csv",
+        "packed_sha256": "d753e0481f028133437b228f68fd37cfd84030b16e23aef15a3f8934a66e1c72",
+        "csv_sha256": "4651c9d03488449bbf9412021e5543de05083cdc3e333e5cb36706b29eccaf92",
+        "downloaded_at": "2026-11-28T01:21:26.249792+00:00"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "const",
+      "line": 3,
+      "column": 25,
+      "code": "CE10127",
+      "message": "A variable declared with the \"const\" keyword cannot accept values of the \"simple string\" form. Assign a \"const\" value to this variable or remove the \"const\" keyword from its declaration."
+    },
+    {
+      "source": "title",
+      "line": 3,
+      "column": 19,
+      "code": "CE10123",
+      "message": "Cannot call \"plot\" with argument \"title\"=\"runtime.calculation.mode\". An argument of \"simple string\" type was used but a \"const string\" is expected."
+    }
+  ],
+  "indicatorColumns": [
+    "bar_number",
+    "bar_close_time",
+    "volume_shares",
+    "chart_mode",
+    "previous_mode",
+    "peer_mode",
+    "peer_week_open_time",
+    "peer_week_close",
+    "mode_length",
+    "Chart constant/chart",
+    "Alert constant/alert",
+    "All frequency/all",
+    "Once frequency/once_per_bar",
+    "Close frequency/once_per_bar_close"
+  ],
+  "strategyColumns": [
+    "bar_number",
+    "bar_close_time",
+    "volume_shares",
+    "alert_branch",
+    "position_size",
+    "net_profit",
+    "closed_trades",
+    "open_trades"
+  ],
+  "otherChart": {
+    "original": "TWSE_DLY_2330, 1D (608).csv",
+    "csv_sha256": "9c07a5653c687de6f9a26f5cdbde37d8ff1d8446fd35a25bcd81cc96dafddb3f",
+    "chartNumber": 1,
+    "reason": "The export dialog initially selected chart 1. Its header contains other studies and no calculation-mode outputs."
+  }
+}

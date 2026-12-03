@@ -1,0 +1,6694 @@
+{
+  "fixture": "pine-tv-taiwan-session-flags-20261127.json",
+  "fixture_sha256": "7a9b08ac0ab91c74a31f5ff5975d3787f2837f7e0131280075452d3071817d22",
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "cutoff": "2026-11-26",
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "1",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 279,
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "excluded": {
+        "different site OHLCV or session": 21
+      },
+      "counts": {
+        "ismarket": 279,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 1,
+        "isfirstbar_regular": 1,
+        "islastbar": 2,
+        "islastbar_regular": 2
+      },
+      "checks": {
+        "End time": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Shares": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ismarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispremarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispostmarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "isfirstbar": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "isfirstbar_regular": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "islastbar": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "islastbar_regular": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        }
+      },
+      "totals": {
+        "compared": 2511,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "5",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 264,
+      "first": 1795055400000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 36
+      },
+      "counts": {
+        "ismarket": 264,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 5,
+        "isfirstbar_regular": 5,
+        "islastbar": 4,
+        "islastbar_regular": 4
+      },
+      "checks": {
+        "End time": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "Shares": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ismarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispremarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispostmarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "isfirstbar": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "isfirstbar_regular": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "islastbar": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "islastbar_regular": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        }
+      },
+      "totals": {
+        "compared": 2376,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "10",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 268,
+      "first": 1794373200000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 32
+      },
+      "counts": {
+        "ismarket": 268,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 9,
+        "isfirstbar_regular": 9,
+        "islastbar": 9,
+        "islastbar_regular": 9
+      },
+      "checks": {
+        "End time": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "Shares": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ismarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispremarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispostmarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "isfirstbar": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "isfirstbar_regular": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "islastbar": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "islastbar_regular": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        }
+      },
+      "totals": {
+        "compared": 2412,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "15",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 258,
+      "first": 1793759400000,
+      "last": 1795670100000,
+      "excluded": {
+        "different site OHLCV or session": 42
+      },
+      "counts": {
+        "ismarket": 258,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 12,
+        "isfirstbar_regular": 12,
+        "islastbar": 14,
+        "islastbar_regular": 14
+      },
+      "checks": {
+        "End time": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "Shares": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ismarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispremarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispostmarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "isfirstbar": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "isfirstbar_regular": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "islastbar": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "islastbar_regular": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        }
+      },
+      "totals": {
+        "compared": 2322,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "30",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 134,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 138,
+        "different site OHLCV or session": 28
+      },
+      "counts": {
+        "ismarket": 134,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 14,
+        "isfirstbar_regular": 14,
+        "islastbar": 18,
+        "islastbar_regular": 18
+      },
+      "checks": {
+        "End time": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar_regular": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar_regular": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 1206,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "60",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 68,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "different site OHLCV or session": 22
+      },
+      "counts": {
+        "ismarket": 68,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 11,
+        "isfirstbar_regular": 11,
+        "islastbar": 18,
+        "islastbar_regular": 18
+      },
+      "checks": {
+        "End time": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar_regular": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar_regular": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 612,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "1D",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "excluded": {},
+      "counts": {
+        "ismarket": 300,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 300,
+        "isfirstbar_regular": 300,
+        "islastbar": 300,
+        "islastbar_regular": 300
+      },
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ismarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispremarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispostmarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "isfirstbar": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "isfirstbar_regular": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "islastbar": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "islastbar_regular": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 2700,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "1W",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 273,
+      "first": 1627866000000,
+      "last": 1794790800000,
+      "excluded": {
+        "site bar unavailable": 26,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 273,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 273,
+        "isfirstbar_regular": 273,
+        "islastbar": 273,
+        "islastbar_regular": 273
+      },
+      "checks": {
+        "End time": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar_regular": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar_regular": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 2457,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v6.pine",
+      "timeframe": "1M",
+      "kind": "chart",
+      "version": 6,
+      "status": "model",
+      "paired": 63,
+      "first": 1627866000000,
+      "last": 1790816400000,
+      "excluded": {
+        "site bar unavailable": 236,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 63,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 63,
+        "isfirstbar_regular": 63,
+        "islastbar": 63,
+        "islastbar_regular": 63
+      },
+      "checks": {
+        "End time": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar_regular": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar_regular": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 567,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "1",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 279,
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "excluded": {
+        "different site OHLCV or session": 21
+      },
+      "counts": {
+        "ismarket": 279,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 1,
+        "isfirstbar_regular": 1,
+        "islastbar": 2,
+        "islastbar_regular": 2
+      },
+      "checks": {
+        "End time": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Shares": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ismarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispremarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispostmarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "isfirstbar": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "isfirstbar_regular": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "islastbar": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "islastbar_regular": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        }
+      },
+      "totals": {
+        "compared": 2511,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "5",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 264,
+      "first": 1795055400000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 36
+      },
+      "counts": {
+        "ismarket": 264,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 5,
+        "isfirstbar_regular": 5,
+        "islastbar": 4,
+        "islastbar_regular": 4
+      },
+      "checks": {
+        "End time": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "Shares": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ismarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispremarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispostmarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "isfirstbar": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "isfirstbar_regular": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "islastbar": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "islastbar_regular": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        }
+      },
+      "totals": {
+        "compared": 2376,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "10",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 268,
+      "first": 1794373200000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 32
+      },
+      "counts": {
+        "ismarket": 268,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 9,
+        "isfirstbar_regular": 9,
+        "islastbar": 9,
+        "islastbar_regular": 9
+      },
+      "checks": {
+        "End time": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "Shares": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ismarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispremarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispostmarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "isfirstbar": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "isfirstbar_regular": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "islastbar": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "islastbar_regular": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        }
+      },
+      "totals": {
+        "compared": 2412,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "15",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 258,
+      "first": 1793759400000,
+      "last": 1795670100000,
+      "excluded": {
+        "different site OHLCV or session": 42
+      },
+      "counts": {
+        "ismarket": 258,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 12,
+        "isfirstbar_regular": 12,
+        "islastbar": 14,
+        "islastbar_regular": 14
+      },
+      "checks": {
+        "End time": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "Shares": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ismarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispremarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispostmarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "isfirstbar": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "isfirstbar_regular": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "islastbar": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "islastbar_regular": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        }
+      },
+      "totals": {
+        "compared": 2322,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "30",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 134,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 138,
+        "different site OHLCV or session": 28
+      },
+      "counts": {
+        "ismarket": 134,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 14,
+        "isfirstbar_regular": 14,
+        "islastbar": 18,
+        "islastbar_regular": 18
+      },
+      "checks": {
+        "End time": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar_regular": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar_regular": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 1206,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "60",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 68,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "different site OHLCV or session": 22
+      },
+      "counts": {
+        "ismarket": 68,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 11,
+        "isfirstbar_regular": 11,
+        "islastbar": 18,
+        "islastbar_regular": 18
+      },
+      "checks": {
+        "End time": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "isfirstbar_regular": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "islastbar_regular": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 612,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "1D",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "excluded": {},
+      "counts": {
+        "ismarket": 300,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 300,
+        "isfirstbar_regular": 300,
+        "islastbar": 300,
+        "islastbar_regular": 300
+      },
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ismarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispremarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispostmarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "isfirstbar": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "isfirstbar_regular": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "islastbar": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "islastbar_regular": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 2700,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "1W",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 273,
+      "first": 1627866000000,
+      "last": 1794790800000,
+      "excluded": {
+        "site bar unavailable": 26,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 273,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 273,
+        "isfirstbar_regular": 273,
+        "islastbar": 273,
+        "islastbar_regular": 273
+      },
+      "checks": {
+        "End time": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar_regular": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar_regular": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 2457,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v5.pine",
+      "timeframe": "1M",
+      "kind": "chart",
+      "version": 5,
+      "status": "model",
+      "paired": 63,
+      "first": 1627866000000,
+      "last": 1790816400000,
+      "excluded": {
+        "site bar unavailable": 236,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 63,
+        "ispremarket": 0,
+        "ispostmarket": 0,
+        "isfirstbar": 63,
+        "isfirstbar_regular": 63,
+        "islastbar": 63,
+        "islastbar_regular": 63
+      },
+      "checks": {
+        "End time": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "isfirstbar_regular": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "islastbar_regular": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 567,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "1",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 279,
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "excluded": {
+        "different site OHLCV or session": 21
+      },
+      "counts": {
+        "ismarket": 279,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Shares": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ismarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispremarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "ispostmarket": {
+          "compared": 279,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        }
+      },
+      "totals": {
+        "compared": 1395,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "5",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 264,
+      "first": 1795055400000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 36
+      },
+      "counts": {
+        "ismarket": 264,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "Shares": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ismarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispremarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        },
+        "ispostmarket": {
+          "compared": 264,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795055400000
+        }
+      },
+      "totals": {
+        "compared": 1320,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "10",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 268,
+      "first": 1794373200000,
+      "last": 1795670400000,
+      "excluded": {
+        "different site OHLCV or session": 32
+      },
+      "counts": {
+        "ismarket": 268,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "Shares": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ismarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispremarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        },
+        "ispostmarket": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1794373200000
+        }
+      },
+      "totals": {
+        "compared": 1340,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "15",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 258,
+      "first": 1793759400000,
+      "last": 1795670100000,
+      "excluded": {
+        "different site OHLCV or session": 42
+      },
+      "counts": {
+        "ismarket": 258,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "Shares": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ismarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispremarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        },
+        "ispostmarket": {
+          "compared": 258,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793759400000
+        }
+      },
+      "totals": {
+        "compared": 1290,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "30",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 134,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 138,
+        "different site OHLCV or session": 28
+      },
+      "counts": {
+        "ismarket": 134,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 134,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 670,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "60",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 68,
+      "first": 1793667600000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "different site OHLCV or session": 22
+      },
+      "counts": {
+        "ismarket": 68,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ismarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispremarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "ispostmarket": {
+          "compared": 68,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 340,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "1D",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "excluded": {},
+      "counts": {
+        "ismarket": 300,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ismarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispremarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "ispostmarket": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 1500,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "1W",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 273,
+      "first": 1627866000000,
+      "last": 1794790800000,
+      "excluded": {
+        "site bar unavailable": 26,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 273,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 273,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 1365,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-chart-v4.pine",
+      "timeframe": "1M",
+      "kind": "chart",
+      "version": 4,
+      "status": "model",
+      "paired": 63,
+      "first": 1627866000000,
+      "last": 1790816400000,
+      "excluded": {
+        "site bar unavailable": 236,
+        "period not closed at cutoff": 1
+      },
+      "counts": {
+        "ismarket": 63,
+        "ispremarket": 0,
+        "ispostmarket": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "Shares": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ismarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispremarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        },
+        "ispostmarket": {
+          "compared": 63,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1627866000000
+        }
+      },
+      "totals": {
+        "compared": 315,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-lower-v6.pine",
+      "timeframe": "1D",
+      "kind": "lower",
+      "version": 6,
+      "status": "model",
+      "paired": 7,
+      "first": 1793667600000,
+      "last": 1795050000000,
+      "excluded": {
+        "hourly inputs unpaired": 293
+      },
+      "counts": {
+        "Market0": 7,
+        "First0": 7,
+        "Last0": 0,
+        "RF0": 7,
+        "RL0": 0,
+        "Market1": 7,
+        "First1": 0,
+        "Last1": 0,
+        "RF1": 0,
+        "RL1": 0,
+        "Market2": 7,
+        "First2": 0,
+        "Last2": 0,
+        "RF2": 0,
+        "RL2": 0,
+        "Market3": 7,
+        "First3": 0,
+        "Last3": 0,
+        "RF3": 0,
+        "RL3": 0,
+        "Market4": 7,
+        "First4": 0,
+        "Last4": 7,
+        "RF4": 0,
+        "RL4": 7
+      },
+      "checks": {
+        "End time": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Hour count": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 231,
+        "missing": 0,
+        "differences": 0
+      },
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "60"
+        ]
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-lower-v5.pine",
+      "timeframe": "1D",
+      "kind": "lower",
+      "version": 5,
+      "status": "model",
+      "paired": 7,
+      "first": 1793667600000,
+      "last": 1795050000000,
+      "excluded": {
+        "hourly inputs unpaired": 293
+      },
+      "counts": {
+        "Market0": 7,
+        "First0": 7,
+        "Last0": 0,
+        "RF0": 7,
+        "RL0": 0,
+        "Market1": 7,
+        "First1": 0,
+        "Last1": 0,
+        "RF1": 0,
+        "RL1": 0,
+        "Market2": 7,
+        "First2": 0,
+        "Last2": 0,
+        "RF2": 0,
+        "RL2": 0,
+        "Market3": 7,
+        "First3": 0,
+        "Last3": 0,
+        "RF3": 0,
+        "RL3": 0,
+        "Market4": 7,
+        "First4": 0,
+        "Last4": 7,
+        "RF4": 0,
+        "RL4": 7
+      },
+      "checks": {
+        "End time": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Hour count": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL0": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL1": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL2": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL3": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Time4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Market4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "First4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Last4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RF4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "RL4": {
+          "compared": 7,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        }
+      },
+      "totals": {
+        "compared": 231,
+        "missing": 0,
+        "differences": 0
+      },
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:2330",
+          "60"
+        ]
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v6.pine",
+      "timeframe": "1",
+      "kind": "history",
+      "version": 6,
+      "status": "model",
+      "paired": 12,
+      "first": 1795669980000,
+      "last": 1795670640000,
+      "excluded": {
+        "before native calculation window": 288
+      },
+      "counts": {
+        "ismarket": 12,
+        "ismarket prev": 11,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "isfirstbar": 1,
+        "isfirstbar prev": 1,
+        "isfirstbar_regular": 1,
+        "isfirstbar_regular prev": 1,
+        "islastbar": 1,
+        "islastbar prev": 0,
+        "islastbar_regular": 1,
+        "islastbar_regular prev": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "Shares": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ismarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ismarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispremarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispremarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispostmarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispostmarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar_regular": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar_regular prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar_regular": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar_regular prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        }
+      },
+      "totals": {
+        "compared": 192,
+        "missing": 0,
+        "differences": 0
+      },
+      "beforeWindow": {
+        "End time": 0,
+        "Shares": 0,
+        "ismarket": 0,
+        "ismarket prev": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "isfirstbar": 0,
+        "isfirstbar prev": 0,
+        "isfirstbar_regular": 0,
+        "isfirstbar_regular prev": 0,
+        "islastbar": 0,
+        "islastbar prev": 0,
+        "islastbar_regular": 0,
+        "islastbar_regular prev": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v6.pine",
+      "timeframe": "60",
+      "kind": "history",
+      "version": 6,
+      "status": "model",
+      "paired": 5,
+      "first": 1795568400000,
+      "last": 1795669200000,
+      "excluded": {
+        "before native calculation window": 288,
+        "different site OHLCV or session": 4,
+        "preceding input unpaired": 3
+      },
+      "counts": {
+        "ismarket": 5,
+        "ismarket prev": 5,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "isfirstbar": 2,
+        "isfirstbar prev": 1,
+        "isfirstbar_regular": 2,
+        "isfirstbar_regular prev": 1,
+        "islastbar": 1,
+        "islastbar prev": 2,
+        "islastbar_regular": 1,
+        "islastbar_regular prev": 2
+      },
+      "checks": {
+        "End time": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "Shares": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ismarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ismarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispremarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispremarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispostmarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispostmarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar_regular": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar_regular prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar_regular": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar_regular prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        }
+      },
+      "totals": {
+        "compared": 80,
+        "missing": 0,
+        "differences": 0
+      },
+      "beforeWindow": {
+        "End time": 0,
+        "Shares": 0,
+        "ismarket": 0,
+        "ismarket prev": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "isfirstbar": 0,
+        "isfirstbar prev": 0,
+        "isfirstbar_regular": 0,
+        "isfirstbar_regular prev": 0,
+        "islastbar": 0,
+        "islastbar prev": 0,
+        "islastbar_regular": 0,
+        "islastbar_regular prev": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v5.pine",
+      "timeframe": "1",
+      "kind": "history",
+      "version": 5,
+      "status": "model",
+      "paired": 12,
+      "first": 1795669980000,
+      "last": 1795670640000,
+      "excluded": {
+        "before native calculation window": 288
+      },
+      "counts": {
+        "ismarket": 12,
+        "ismarket prev": 11,
+        "ismarket prev na": 1,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 1,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 1,
+        "isfirstbar": 1,
+        "isfirstbar prev": 1,
+        "isfirstbar prev na": 1,
+        "isfirstbar_regular": 1,
+        "isfirstbar_regular prev": 1,
+        "isfirstbar_regular prev na": 1,
+        "islastbar": 1,
+        "islastbar prev": 0,
+        "islastbar prev na": 1,
+        "islastbar_regular": 1,
+        "islastbar_regular prev": 0,
+        "islastbar_regular prev na": 1
+      },
+      "checks": {
+        "End time": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "Shares": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ismarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ismarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ismarket prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispremarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispremarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispremarket prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispostmarket": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispostmarket prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "ispostmarket prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar_regular": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar_regular prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "isfirstbar_regular prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar_regular": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar_regular prev": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        },
+        "islastbar_regular prev na": {
+          "compared": 12,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795669980000
+        }
+      },
+      "totals": {
+        "compared": 276,
+        "missing": 0,
+        "differences": 0
+      },
+      "beforeWindow": {
+        "End time": 0,
+        "Shares": 0,
+        "ismarket": 0,
+        "ismarket prev": 0,
+        "ismarket prev na": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 0,
+        "isfirstbar": 0,
+        "isfirstbar prev": 0,
+        "isfirstbar prev na": 0,
+        "isfirstbar_regular": 0,
+        "isfirstbar_regular prev": 0,
+        "isfirstbar_regular prev na": 0,
+        "islastbar": 0,
+        "islastbar prev": 0,
+        "islastbar prev na": 0,
+        "islastbar_regular": 0,
+        "islastbar_regular prev": 0,
+        "islastbar_regular prev na": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v5.pine",
+      "timeframe": "60",
+      "kind": "history",
+      "version": 5,
+      "status": "model",
+      "paired": 5,
+      "first": 1795568400000,
+      "last": 1795669200000,
+      "excluded": {
+        "before native calculation window": 288,
+        "different site OHLCV or session": 4,
+        "preceding input unpaired": 3
+      },
+      "counts": {
+        "ismarket": 5,
+        "ismarket prev": 5,
+        "ismarket prev na": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 0,
+        "isfirstbar": 2,
+        "isfirstbar prev": 1,
+        "isfirstbar prev na": 0,
+        "isfirstbar_regular": 2,
+        "isfirstbar_regular prev": 1,
+        "isfirstbar_regular prev na": 0,
+        "islastbar": 1,
+        "islastbar prev": 2,
+        "islastbar prev na": 0,
+        "islastbar_regular": 1,
+        "islastbar_regular prev": 2,
+        "islastbar_regular prev na": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "Shares": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ismarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ismarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ismarket prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispremarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispremarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispremarket prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispostmarket": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispostmarket prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "ispostmarket prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar_regular": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar_regular prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "isfirstbar_regular prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar_regular": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar_regular prev": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        },
+        "islastbar_regular prev na": {
+          "compared": 5,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795568400000
+        }
+      },
+      "totals": {
+        "compared": 115,
+        "missing": 0,
+        "differences": 0
+      },
+      "beforeWindow": {
+        "End time": 0,
+        "Shares": 0,
+        "ismarket": 0,
+        "ismarket prev": 0,
+        "ismarket prev na": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 0,
+        "isfirstbar": 0,
+        "isfirstbar prev": 0,
+        "isfirstbar prev na": 0,
+        "isfirstbar_regular": 0,
+        "isfirstbar_regular prev": 0,
+        "isfirstbar_regular prev na": 0,
+        "islastbar": 0,
+        "islastbar prev": 0,
+        "islastbar prev na": 0,
+        "islastbar_regular": 0,
+        "islastbar_regular prev": 0,
+        "islastbar_regular prev na": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v4.pine",
+      "timeframe": "1",
+      "kind": "history",
+      "version": 4,
+      "status": "model",
+      "paired": 267,
+      "first": 1795581840000,
+      "last": 1795670640000,
+      "excluded": {
+        "preceding input unpaired": 12,
+        "different site OHLCV or session": 21
+      },
+      "counts": {
+        "ismarket": 267,
+        "ismarket prev": 267,
+        "ismarket prev na": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "Shares": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ismarket": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ismarket prev": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ismarket prev na": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispremarket": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispremarket prev": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispremarket prev na": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispostmarket": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispostmarket prev": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        },
+        "ispostmarket prev na": {
+          "compared": 267,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581840000
+        }
+      },
+      "totals": {
+        "compared": 2937,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-history-v4.pine",
+      "timeframe": "60",
+      "kind": "history",
+      "version": 4,
+      "status": "model",
+      "paired": 54,
+      "first": 1793671200000,
+      "last": 1795669200000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "preceding input unpaired": 14,
+        "different site OHLCV or session": 22
+      },
+      "counts": {
+        "ismarket": 54,
+        "ismarket prev": 54,
+        "ismarket prev na": 0,
+        "ispremarket": 0,
+        "ispremarket prev": 0,
+        "ispremarket prev na": 0,
+        "ispostmarket": 0,
+        "ispostmarket prev": 0,
+        "ispostmarket prev na": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "Shares": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ismarket": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ismarket prev": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ismarket prev na": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispremarket": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispremarket prev": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispremarket prev na": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispostmarket": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispostmarket prev": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        },
+        "ispostmarket prev na": {
+          "compared": 54,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793671200000
+        }
+      },
+      "totals": {
+        "compared": 594,
+        "missing": 0,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-scoped-v6.pine",
+      "timeframe": "1",
+      "kind": "scoped",
+      "version": 6,
+      "status": "model",
+      "paired": 268,
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "excluded": {
+        "different site OHLCV or session": 21,
+        "preceding input unpaired": 11
+      },
+      "counts": {
+        "Selected": 166,
+        "m": 166,
+        "f": 0,
+        "l": 1,
+        "Chart last prev": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Shares": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Selected": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "m": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "f": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "l": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "Chart last prev": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        }
+      },
+      "totals": {
+        "compared": 1876,
+        "missing": 408,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-scoped-v6.pine",
+      "timeframe": "60",
+      "kind": "scoped",
+      "version": 6,
+      "status": "model",
+      "paired": 62,
+      "first": 1793667600000,
+      "last": 1795665600000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "different site OHLCV or session": 22,
+        "preceding input unpaired": 6
+      },
+      "counts": {
+        "Selected": 3,
+        "m": 3,
+        "f": 0,
+        "l": 1,
+        "Chart last prev": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Selected": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "m": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "f": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "l": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "Chart last prev": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        }
+      },
+      "totals": {
+        "compared": 434,
+        "missing": 236,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-scoped-v5.pine",
+      "timeframe": "1",
+      "kind": "scoped",
+      "version": 5,
+      "status": "model",
+      "paired": 268,
+      "first": 1795581780000,
+      "last": 1795670640000,
+      "excluded": {
+        "different site OHLCV or session": 21,
+        "preceding input unpaired": 11
+      },
+      "counts": {
+        "Selected": 166,
+        "m": 166,
+        "m na": 0,
+        "f": 0,
+        "f na": 0,
+        "l": 1,
+        "l na": 0,
+        "Chart last prev": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Shares": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "Selected": {
+          "compared": 268,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1795581780000
+        },
+        "m": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "m na": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "f": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "f na": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "l": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "l na": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        },
+        "Chart last prev": {
+          "compared": 268,
+          "missing": 102,
+          "differences": 0,
+          "firstValid": 1795582860000
+        }
+      },
+      "totals": {
+        "compared": 2680,
+        "missing": 714,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-scoped-v5.pine",
+      "timeframe": "60",
+      "kind": "scoped",
+      "version": 5,
+      "status": "model",
+      "paired": 62,
+      "first": 1793667600000,
+      "last": 1795665600000,
+      "excluded": {
+        "site bar unavailable": 210,
+        "different site OHLCV or session": 22,
+        "preceding input unpaired": 6
+      },
+      "counts": {
+        "Selected": 3,
+        "m": 3,
+        "m na": 0,
+        "f": 0,
+        "f na": 0,
+        "l": 1,
+        "l na": 0,
+        "Chart last prev": 0
+      },
+      "checks": {
+        "End time": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Shares": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "Selected": {
+          "compared": 62,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1793667600000
+        },
+        "m": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "m na": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "f": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "f na": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "l": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "l na": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        },
+        "Chart last prev": {
+          "compared": 62,
+          "missing": 59,
+          "differences": 0,
+          "firstValid": 1795489200000
+        }
+      },
+      "totals": {
+        "compared": 620,
+        "missing": 413,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-ismarket-v1.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 1 行，第 1 欄：Pine Script v1 Error at @L1:C0: Error: Undeclared identifier `session.ismarket`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-ismarket-v2.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v2 Error at @L3:C0: Undeclared identifier `session.ismarket`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-ismarket-v3.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v3 Error at @L3:C0: Undeclared identifier `session.ismarket`",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-isfirstbar-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Undeclared identifier 'session.isfirstbar'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-isfirstbar_regular-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Undeclared identifier 'session.isfirstbar_regular'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-islastbar-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Undeclared identifier 'session.islastbar'",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-session-flags-20261127-invalid-islastbar_regular-v4.pine",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 3 行，第 1 欄：Pine Script v4 Error at @L3:C0: Undeclared identifier 'session.islastbar_regular'",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "replay": [
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "09:00",
+      "time": 1795568400000,
+      "volume": 25698000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795568400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "10:00",
+      "time": 1795572000000,
+      "volume": 3605500,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "10:00",
+      "time": 1795572000000,
+      "volume": 14422000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795572000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "11:00",
+      "time": 1795575600000,
+      "volume": 3367500,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "11:00",
+      "time": 1795575600000,
+      "volume": 13470000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795575600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "12:00",
+      "time": 1795579200000,
+      "volume": 3221000,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "12:00",
+      "time": 1795579200000,
+      "volume": 12884000,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795579200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Wed 25 Nov '26",
+      "clock": "13:00",
+      "time": 1795582800000,
+      "volume": 6865000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795582800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "09:00",
+      "time": 1795654800000,
+      "volume": 4458000,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "09:00",
+      "time": 1795654800000,
+      "volume": 17832000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795654800000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "10:00",
+      "time": 1795658400000,
+      "volume": 1850250,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "10:00",
+      "time": 1795658400000,
+      "volume": 7401000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795658400000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "11:00",
+      "time": 1795662000000,
+      "volume": 1472000,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "11:00",
+      "time": 1795662000000,
+      "volume": 5888000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795662000000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "12:00",
+      "time": 1795665600000,
+      "volume": 1559500,
+      "forming": true,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "inputs",
+        "fields": [
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "12:00",
+      "time": 1795665600000,
+      "volume": 6238000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795665600000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "date": "Thu 26 Nov '26",
+      "clock": "13:00",
+      "time": 1795669200000,
+      "volume": 2024000,
+      "forming": false,
+      "native": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "site": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      "stream": {
+        "status": "model",
+        "checks": {
+          "End time": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "Shares": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ismarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispremarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "ispostmarket": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "isfirstbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          },
+          "islastbar_regular": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795669200000
+          }
+        },
+        "totals": {
+          "compared": 9,
+          "missing": 0,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "compared": 54127,
+    "missing": 1771,
+    "differences": 0
+  },
+  "replayTotals": {
+    "compared": 378,
+    "missing": 0,
+    "differences": 0
+  },
+  "passed": true
+}

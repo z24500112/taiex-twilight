@@ -1,0 +1,605 @@
+[
+  {
+    "name": "inclusive and lots",
+    "rows": [
+      {
+        "key": "d00",
+        "volume": 1000
+      },
+      {
+        "key": "d01",
+        "volume": 2000
+      },
+      {
+        "key": "d02",
+        "volume": 3000
+      },
+      {
+        "key": "d03",
+        "volume": 4000
+      },
+      {
+        "key": "d04",
+        "volume": 5000
+      },
+      {
+        "key": "d05",
+        "volume": 6000
+      },
+      {
+        "key": "d06",
+        "volume": 7000
+      },
+      {
+        "key": "d07",
+        "volume": 8000
+      },
+      {
+        "key": "d08",
+        "volume": 9000
+      },
+      {
+        "key": "d09",
+        "volume": 10000
+      },
+      {
+        "key": "d10",
+        "volume": 11000
+      },
+      {
+        "key": "d11",
+        "volume": 12000
+      },
+      {
+        "key": "d12",
+        "volume": 13000
+      },
+      {
+        "key": "d13",
+        "volume": 14000
+      },
+      {
+        "key": "d14",
+        "volume": 15000
+      },
+      {
+        "key": "d15",
+        "volume": 16000
+      },
+      {
+        "key": "d16",
+        "volume": 17000
+      },
+      {
+        "key": "d17",
+        "volume": 18000
+      },
+      {
+        "key": "d18",
+        "volume": 19000
+      },
+      {
+        "key": "d19",
+        "volume": 20000
+      },
+      {
+        "key": "d20",
+        "volume": 21000
+      }
+    ],
+    "checks": {
+      "d03": {
+        "volumeMean": null,
+        "volumeMean20": null,
+        "volumeRatio": null
+      },
+      "d04": {
+        "volumeMean": 3000,
+        "volumeMean20": null,
+        "volumeRatio": 166.66666666666669
+      },
+      "d19": {
+        "volumeMean": 18000,
+        "volumeMean20": 10500,
+        "volumeRatio": 111.11111111111111
+      },
+      "d20": {
+        "volumeMean": 19000,
+        "volumeMean20": 11500,
+        "volumeRatio": 110.5263157894737
+      }
+    }
+  },
+  {
+    "name": "zero is observed, ratio denominator zero",
+    "rows": [
+      {
+        "key": "d00",
+        "volume": 0
+      },
+      {
+        "key": "d01",
+        "volume": 0
+      },
+      {
+        "key": "d02",
+        "volume": 0
+      },
+      {
+        "key": "d03",
+        "volume": 0
+      },
+      {
+        "key": "d04",
+        "volume": 0
+      },
+      {
+        "key": "d05",
+        "volume": 0
+      },
+      {
+        "key": "d06",
+        "volume": 0
+      },
+      {
+        "key": "d07",
+        "volume": 0
+      },
+      {
+        "key": "d08",
+        "volume": 0
+      },
+      {
+        "key": "d09",
+        "volume": 0
+      },
+      {
+        "key": "d10",
+        "volume": 0
+      },
+      {
+        "key": "d11",
+        "volume": 0
+      },
+      {
+        "key": "d12",
+        "volume": 0
+      },
+      {
+        "key": "d13",
+        "volume": 0
+      },
+      {
+        "key": "d14",
+        "volume": 0
+      },
+      {
+        "key": "d15",
+        "volume": 0
+      },
+      {
+        "key": "d16",
+        "volume": 0
+      },
+      {
+        "key": "d17",
+        "volume": 0
+      },
+      {
+        "key": "d18",
+        "volume": 0
+      },
+      {
+        "key": "d19",
+        "volume": 0
+      },
+      {
+        "key": "d20",
+        "volume": 5000
+      }
+    ],
+    "checks": {
+      "d19": {
+        "volumeMean": 0,
+        "volumeMean20": 0,
+        "volumeRatio": null
+      },
+      "d20": {
+        "volumeMean": 1000,
+        "volumeMean20": 250,
+        "volumeRatio": 500
+      }
+    }
+  },
+  {
+    "name": "missing and explicit reset",
+    "rows": [
+      {
+        "key": "d00",
+        "volume": 1000
+      },
+      {
+        "key": "d01",
+        "volume": 1000
+      },
+      {
+        "key": "d02",
+        "volume": 1000
+      },
+      {
+        "key": "d03",
+        "volume": 1000
+      },
+      {
+        "key": "d04",
+        "volume": 1000
+      },
+      {
+        "key": "d05",
+        "volume": 1000
+      },
+      {
+        "key": "d06",
+        "volume": 1000
+      },
+      {
+        "key": "d07",
+        "volume": 1000
+      },
+      {
+        "key": "d08",
+        "volume": 1000
+      },
+      {
+        "key": "d09",
+        "volume": 1000
+      },
+      {
+        "key": "d10",
+        "volume": 1000
+      },
+      {
+        "key": "d11",
+        "volume": 1000
+      },
+      {
+        "key": "d12",
+        "volume": 1000
+      },
+      {
+        "key": "d13",
+        "volume": 1000
+      },
+      {
+        "key": "d14",
+        "volume": 1000
+      },
+      {
+        "key": "d15",
+        "volume": 1000
+      },
+      {
+        "key": "d16",
+        "volume": 1000
+      },
+      {
+        "key": "d17",
+        "volume": 1000
+      },
+      {
+        "key": "d18",
+        "volume": 1000
+      },
+      {
+        "key": "d19",
+        "volume": 1000
+      },
+      {
+        "key": "d20",
+        "volume": null
+      },
+      {
+        "key": "d21",
+        "volume": 1000
+      },
+      {
+        "key": "d22",
+        "volume": 2000
+      },
+      {
+        "key": "d23",
+        "volume": 3000
+      },
+      {
+        "key": "d24",
+        "volume": 4000
+      },
+      {
+        "key": "d25",
+        "volume": 5000
+      },
+      {
+        "key": "d26",
+        "volume": 6000,
+        "reset": true
+      }
+    ],
+    "checks": {
+      "d19": {
+        "volumeMean": 1000,
+        "volumeMean20": 1000,
+        "volumeRatio": 100
+      },
+      "d20": {
+        "volumeMean": null,
+        "volumeMean20": null,
+        "volumeRatio": null
+      },
+      "d24": {
+        "volumeMean": null,
+        "volumeMean20": null,
+        "volumeRatio": null
+      },
+      "d25": {
+        "volumeMean": 3000,
+        "volumeMean20": null,
+        "volumeRatio": 166.66666666666669
+      },
+      "d26": {
+        "volumeMean": null,
+        "volumeMean20": null,
+        "volumeRatio": null
+      }
+    }
+  },
+  {
+    "name": "normal overnight and independent sessions",
+    "rows": [
+      {
+        "key": "d00",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d01",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d02",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d03",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d04",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d05",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d06",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d07",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d08",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d09",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d10",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d11",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d12",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d13",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d14",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d15",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d16",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d17",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d18",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "d19",
+        "volume": 1000,
+        "session": "regular"
+      },
+      {
+        "key": "next-day",
+        "volume": 2000,
+        "session": "regular"
+      },
+      {
+        "key": "auction",
+        "volume": 9000,
+        "session": "afterhours"
+      },
+      {
+        "key": "regular-again",
+        "volume": 3000,
+        "session": "regular"
+      },
+      {
+        "key": "forming",
+        "volume": 10000,
+        "session": "regular",
+        "forming": true
+      },
+      {
+        "key": "closed-next",
+        "volume": 4000,
+        "session": "regular"
+      }
+    ],
+    "checks": {
+      "next-day": {
+        "volumeMean": 1200,
+        "volumeMean20": 1050,
+        "volumeRatio": 166.66666666666669
+      },
+      "auction": {
+        "volumeMean": null,
+        "volumeMean20": null,
+        "volumeRatio": null
+      },
+      "regular-again": {
+        "volumeMean": 1600,
+        "volumeMean20": 1150,
+        "volumeRatio": 187.5
+      },
+      "forming": {
+        "volumeMean": 3400,
+        "volumeMean20": 1600,
+        "volumeRatio": 294.11764705882354
+      },
+      "closed-next": {
+        "volumeMean": 2200,
+        "volumeMean20": 1300,
+        "volumeRatio": 181.8181818181818
+      }
+    }
+  },
+  {
+    "name": "3324 Nov11 verified totals",
+    "rows": [
+      {
+        "key": "d00",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d01",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d02",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d03",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d04",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d05",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d06",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d07",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d08",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d09",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d10",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d11",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d12",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d13",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d14",
+        "volume": 4019531.466666667
+      },
+      {
+        "key": "d15",
+        "volume": 4332393.666666667
+      },
+      {
+        "key": "d16",
+        "volume": 4332393.666666667
+      },
+      {
+        "key": "d17",
+        "volume": 4332393.666666667
+      },
+      {
+        "key": "d18",
+        "volume": 6637379
+      },
+      {
+        "key": "d19",
+        "volume": 4738496
+      }
+    ],
+    "checks": {
+      "d19": {
+        "volumeMean": 4874611.2,
+        "volumeMean20": 4233301.4,
+        "volumeRatio": 97.20767063432669
+      }
+    }
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "period": "2024-03-31",
+    "announcement_date": "2024-04-18",
+    "accepted_at": "2024-04-18T10:05:21Z",
+    "actual": 8.7,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000046/0001046179-24-000046-index.htm",
+    "release_url": "https://pr.tsmc.com/english/news/3131"
+  },
+  {
+    "period": "2024-06-30",
+    "announcement_date": "2024-07-18",
+    "accepted_at": "2024-07-18T10:19:06Z",
+    "actual": 9.56,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000083/0001046179-24-000083-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000083/a2q24e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2024-09-30",
+    "announcement_date": "2024-10-17",
+    "accepted_at": "2024-10-17T10:13:36Z",
+    "actual": 12.54,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000116/0001046179-24-000116-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000116/a3q24e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2024-12-31",
+    "announcement_date": "2025-01-16",
+    "accepted_at": "2025-01-16T11:13:35Z",
+    "actual": 14.45,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000004/0001046179-25-000004-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000004/a4q24e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2025-03-31",
+    "announcement_date": "2025-04-17",
+    "accepted_at": "2025-04-17T11:00:49Z",
+    "actual": 13.94,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000035/0001046179-25-000035-index.htm",
+    "release_url": "https://pr.tsmc.com/english/news/3222"
+  },
+  {
+    "period": "2025-06-30",
+    "announcement_date": "2025-07-17",
+    "accepted_at": "2025-07-17T11:45:12Z",
+    "actual": 15.36,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000082/0001046179-25-000082-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000082/a2q25e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2025-09-30",
+    "announcement_date": "2025-10-16",
+    "accepted_at": "2025-10-16T10:39:55Z",
+    "actual": 17.44,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000116/0001046179-25-000116-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000116/a3q25e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2025-12-31",
+    "announcement_date": "2026-01-15",
+    "accepted_at": "2026-01-15T11:58:24Z",
+    "actual": 19.5,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000008/0001046179-26-000008-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000008/a4q25e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2026-03-31",
+    "announcement_date": "2026-04-16",
+    "accepted_at": "2026-04-16T12:00:18Z",
+    "actual": 22.08,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/0001046179-26-000199-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2026-06-30",
+    "announcement_date": "2026-07-16",
+    "accepted_at": "2026-07-16T11:45:43Z",
+    "actual": 27.25,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/0001046179-26-000451-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/a2q26e_withguidancexfinal.htm"
+  },
+  {
+    "period": "2026-09-30",
+    "announcement_date": "2026-10-15",
+    "accepted_at": "2026-10-15T10:40:56Z",
+    "actual": 29.43,
+    "sec_index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/0001046179-26-000726-index.htm",
+    "release_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm"
+  }
+]

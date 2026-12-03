@@ -1,0 +1,153 @@
+{
+  "source": "Read-only site dataset_records, 2026-11-24 (Asia/Taipei)",
+  "dataset": "TaiwanStockFinancialStatements",
+  "field": "EPS",
+  "label": "基本每股盈餘",
+  "unit": "TWD/share",
+  "rows": [
+    {
+      "symbol": "2317",
+      "period": "2023-12-31",
+      "amount": 3.83,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2024-03-31",
+      "amount": 1.59,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2024-06-30",
+      "amount": 2.53,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2024-09-30",
+      "amount": 3.55,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2024-12-31",
+      "amount": 3.34,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2025-03-31",
+      "amount": 3.03,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2025-06-30",
+      "amount": 3.19,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2025-09-30",
+      "amount": 4.15,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2025-12-31",
+      "amount": 3.23,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2026-03-31",
+      "amount": 3.56,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2026-06-30",
+      "amount": 4.27,
+      "publishedAt": null
+    },
+    {
+      "symbol": "2317",
+      "period": "2026-09-30",
+      "amount": 5.51,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2023-12-31",
+      "amount": 10.19,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2024-03-31",
+      "amount": 8.1,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2024-06-30",
+      "amount": 6.02,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2024-09-30",
+      "amount": 6.18,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2024-12-31",
+      "amount": 0.87,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2025-03-31",
+      "amount": 3.05,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2025-06-30",
+      "amount": 3.52,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2025-09-30",
+      "amount": 4.12,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2025-12-31",
+      "amount": 4.61,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2026-03-31",
+      "amount": 3.97,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2026-06-30",
+      "amount": 7.9,
+      "publishedAt": null
+    },
+    {
+      "symbol": "6488",
+      "period": "2026-09-30",
+      "amount": 3.13,
+      "publishedAt": null
+    }
+  ]
+}

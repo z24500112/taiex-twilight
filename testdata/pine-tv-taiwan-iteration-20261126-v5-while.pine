@@ -1,0 +1,51 @@
+//@version=5
+indicator("Pine Taiwan while 5", precision=10)
+emit(string key, string value) =>
+    log.info("PITV~" + str.tostring(time) + "~" + key + "~|" + value + "|")
+if time >= timestamp(2026, 11, 3, 0, 0) and time < timestamp(2026, 11, 23, 0, 0)
+    log.info("PITQ~" + str.tostring(time) + "~" + str.tostring(time_close) + "~" + str.tostring(open) + "~" + str.tostring(high) + "~" + str.tostring(low) + "~" + str.tostring(close) + "~" + str.tostring(volume))
+    array<int> checks = array.from(0)
+    int cursor = 0
+    float total = close
+    [lastIndex, lastValue] = while array.get(checks, 0) < 8 and cursor < 5
+        array.set(checks, 0, array.get(checks, 0) + 1)
+        cursor += 1
+        if cursor == 2 and close >= open
+            continue
+        if cursor == 4 or (cursor == 3 and close >= open)
+            break
+        total += close - open + cursor
+        [cursor, total]
+    int zeroCount = 0
+    int zeroValue = while zeroCount < 0
+        zeroCount += 1
+        zeroCount
+    int skipCount = 0
+    int skipValue = while skipCount < 3
+        skipCount += 1
+        if skipCount <= 2
+            continue
+        if skipCount == 3
+            break
+        skipCount
+    int initCount = 0
+    var float initValue = while initCount < 4
+        initCount += 1
+        close + initCount
+    int intraCount = 0
+    varip float intraValue = while intraCount < 4
+        intraCount += 1
+        open + intraCount
+    int finalCount = 0
+    float finalValue = while finalCount < 4
+        finalCount += 1
+        if finalCount == 4
+            continue
+        close + finalCount
+    emit("break-tuple", str.tostring(cursor) + "/" + str.tostring(lastIndex) + "/" + str.tostring(lastValue) + "/" + str.tostring(array.get(checks, 0)))
+    emit("zero", str.tostring(zeroCount) + "/" + str.tostring(zeroValue))
+    emit("all-skipped", str.tostring(skipCount) + "/" + str.tostring(skipValue))
+    emit("var", str.tostring(initCount) + "/" + str.tostring(initValue))
+    emit("varip", str.tostring(intraCount) + "/" + str.tostring(intraValue))
+    emit("final-continue", str.tostring(finalCount) + "/" + str.tostring(finalValue))
+plot(close, "PIT Close")

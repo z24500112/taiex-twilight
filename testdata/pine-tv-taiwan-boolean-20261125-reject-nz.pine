@@ -1,0 +1,4 @@
+//@version=6
+indicator("Pine Taiwan Bool Reject NZ")
+bool flag = close > open
+plot(nz(flag, false) ? 1 : 0)

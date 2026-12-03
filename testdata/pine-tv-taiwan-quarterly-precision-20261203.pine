@@ -1,0 +1,25 @@
+//@version=6
+indicator("TW v6 quarterly precision", precision=16, calc_bars_count=1700, max_bars_back=32)
+n(float x) => str.tostring(x, "0.################")
+parts(float x) => n(x) + "~" + n(x - math.round(x))
+history() =>
+    string rows = ""
+    for i = 0 to math.min(bar_index, 23)
+        if time[i] >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0)
+            rows += (str.length(rows) == 0 ? "" : ";") + n(time[i]) + "~" + parts(close[i])
+    rows
+read(string issuer, string id, string name) =>
+    source = "FUND:" + id + ";" + name + "_FQ"
+    raw = request.security(source, "1D", history(), ignore_invalid_symbol=true, calc_bars_count=24)
+    data = request.financial(issuer, name, "FQ", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+    if not na(data) and barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2021, 1, 1, 0, 0)
+        log.info("QPF|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + n(time_close) + "|" + n(open) + "|" + n(high) + "|" + n(low) + "|" + n(close) + "|" + n(volume) + "|" + issuer + "|" + name + "|" + parts(data))
+    if barstate.islastconfirmedhistory
+        log.info("QPR|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + source + "|" + raw)
+var fields = array.from("BASIC_SHARES_OUTSTANDING", "DILUTED_SHARES_OUTSTANDING", "GROSS_PROFIT", "EARNINGS_PER_SHARE_DILUTED")
+for field in fields
+    read("TWSE:2317", "TWSE;2317", field)
+    read("TPEX:6488", "TPEX;6488", field)
+if barstate.islastconfirmedhistory
+    log.info("QPC|" + syminfo.tickerid + "|" + timeframe.period + "|" + n(time) + "|" + parts(14105463857.014061) + "|" + parts(435891904.24395883) + "|" + parts(83577184000.00009) + "|" + parts(2.9954))
+plot(close, "Host close")

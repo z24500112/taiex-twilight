@@ -1,0 +1,56 @@
+[
+  {
+    "dataset": "TaiwanStockMonthRevenue",
+    "symbol": "",
+    "start_date": "2021-10-01",
+    "end_date": "2021-10-01"
+  },
+  {
+    "dataset": "TaiwanStockMonthRevenue",
+    "symbol": "",
+    "start_date": "2021-11-01",
+    "end_date": "2021-11-01"
+  },
+  {
+    "dataset": "TaiwanStockMonthPrice",
+    "symbol": "",
+    "start_date": "2021-10-01",
+    "end_date": "2021-10-01"
+  },
+  {
+    "dataset": "TaiwanStockMonthPrice",
+    "symbol": "",
+    "start_date": "2021-11-01",
+    "end_date": "2021-11-01"
+  },
+  {
+    "dataset": "TaiwanStockFinancialStatements",
+    "symbol": "",
+    "start_date": "2021-09-30",
+    "end_date": "2021-09-30"
+  },
+  {
+    "dataset": "TaiwanStockBalanceSheet",
+    "symbol": "",
+    "start_date": "2021-09-30",
+    "end_date": "2021-09-30"
+  },
+  {
+    "dataset": "TaiwanStockCashFlowsStatement",
+    "symbol": "",
+    "start_date": "2021-09-30",
+    "end_date": "2021-09-30"
+  },
+  {
+    "dataset": "TaiwanStockHoldingSharesPer",
+    "symbol": "",
+    "start_date": "2026-11-06",
+    "end_date": "2026-11-06"
+  },
+  {
+    "dataset": "TaiwanStockWeekPrice",
+    "symbol": "",
+    "start_date": "2026-11-02",
+    "end_date": "2026-11-02"
+  }
+]

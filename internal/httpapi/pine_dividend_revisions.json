@@ -1,0 +1,23 @@
+[
+  {
+    "symbol": "TWSE:2330",
+    "ex_date": "2025-09-16",
+    "published": "2025-09-01",
+    "earnings_cash": 5.00001754,
+    "source": "https://investor.tsmc.com/sites/ir/dividend/additional-detailed-announcement/Dividend%20adjustment_20250901_0.pdf"
+  },
+  {
+    "symbol": "TWSE:2330",
+    "ex_date": "2026-03-17",
+    "published": "2026-03-02",
+    "earnings_cash": 6.00003573,
+    "source": "https://investor.tsmc.com/sites/ir/dividend/additional-detailed-announcement/Dividend%20adjustment_20260302_0.pdf"
+  },
+  {
+    "symbol": "TWSE:2330",
+    "ex_date": "2026-06-11",
+    "published": "2026-05-27",
+    "earnings_cash": 6.00003573,
+    "source": "https://investor.tsmc.com/sites/ir/dividend/additional-detailed-announcement/Dividend%20adjustment_20260527.pdf"
+  }
+]

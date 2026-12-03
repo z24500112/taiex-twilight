@@ -1,0 +1,73 @@
+{
+  "site": "pine-site-taiwan-half-year-balances-20261202.json",
+  "source": {
+    "file": "pine-tv-taiwan-half-year-window-20261202.pine",
+    "sha256": "16ff75c684e1b8d1073439e32744a18067dc6805f5c7b88cc0482e280b090732"
+  },
+  "nativeChart": "TWSE_DLY:2330",
+  "siteChart": "TWSE:2330",
+  "through": "2026-12-02",
+  "api": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203-api.json.gz",
+    "sha256": "f05c0f50fd74cd5c505af38b0e04128faa49e88da2b3043fe0d57db3fd17a411",
+    "response_sha256": "936e3a21351c1d6bfdf89867042f347a1da4fc8de8b115080c651d902699b649"
+  },
+  "sourceCalendar": {
+    "file": "pine-site-taiwan-fh-source-calendar-20261203.json",
+    "sha256": "04f9c495d8574b91f40ab4192815fddc10baa80e8e4aee0a89873d936e9f2ed9"
+  },
+  "markets": {
+    "file": "pine-site-taiwan-half-year-balances-20261202-markets.json.gz",
+    "sha256": "b4b312ac75ebfabe7b30dbdf4a91aae480ae7954e17f6aa9036d53035e02c171",
+    "response_sha256": "3dadbfdd356b56550d70c82c9f56332cd9a3f400619658cb8f478f94cf6c46b2"
+  },
+  "charts": [
+    {
+      "timeframe": "1D",
+      "native_csv_sha256": "0dc4b9c10c10ed9649e4339c475f477e78507acfbce358741e3794e4b1346478",
+      "site_logs_sha256": "84090b9ea1e908dcf7c8e095f23219f23995f4186a96854accce84defa89b5d3",
+      "closed": 24,
+      "first": 1793322000000,
+      "last": 1796173200000,
+      "compared": 864,
+      "matched": 864,
+      "differences": {},
+      "plots": [
+        1.30633597395024,
+        1.74287748930731
+      ]
+    },
+    {
+      "timeframe": "1W",
+      "native_csv_sha256": "ef363b30ef2360e208ba062a2b60f30b4429268a2044675a834e64eb0edb88b7",
+      "site_logs_sha256": "1684a8ad9f11affaf9e9c9447889ec99def2a3bb3d8b0e3618cc78d2e978f473",
+      "closed": 23,
+      "first": 1782090000000,
+      "last": 1795395600000,
+      "compared": 828,
+      "matched": 828,
+      "differences": {},
+      "plots": [
+        1.30633597,
+        1.74287749
+      ]
+    },
+    {
+      "timeframe": "1M",
+      "native_csv_sha256": "f7b80ea04fe1025d1aca608a63489632c68e3df8e808e46237e27161493757e5",
+      "site_logs_sha256": "612c5a4e3993eb851146246b16ebd9109f9e46fc67c3b19117d03817b094c93f",
+      "closed": 23,
+      "first": 1735779600000,
+      "last": 1793581200000,
+      "compared": 828,
+      "matched": 828,
+      "differences": {},
+      "plots": [
+        1.30633597,
+        1.74287749
+      ]
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "renderer_sha256": "f00013af7ff6bc74c8424734608433a001690762e679e385ae1724083e462773"
+}

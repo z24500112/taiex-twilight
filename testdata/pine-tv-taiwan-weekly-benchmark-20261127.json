@@ -1,0 +1,154 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "captured": "2026-11-27",
+  "cutoff": "2026-11-26",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "peer": "TWSE_DLY:00981A",
+  "peerTimeframe": "1W",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "Candles",
+  "adjustForDividends": false,
+  "chartInputs": {
+    "file": "pine-tv-taiwan-stochastic-20261127.json",
+    "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
+  },
+  "captures": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v1.pine",
+      "source_sha256": "0000a373c4f21145fb620ae5797be16d13b3bdfd70c4fde182b1f61785c940de",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v1.csv.gz",
+      "packed_sha256": "fad203d8dea19039003b32ac82722103cbdf4987133fcc7d4c981f44936c8cd2",
+      "csv_sha256": "da5179b9f5ec9d71cbbd0a10cf1510d584cf96fb4d796cb4e9d9a7b48cb43d65",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v2.pine",
+      "source_sha256": "5a9e6b721a021b0991b9504ad540ccb5d74695fde2caf1cab67b846adc8305be",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v2.csv.gz",
+      "packed_sha256": "fad203d8dea19039003b32ac82722103cbdf4987133fcc7d4c981f44936c8cd2",
+      "csv_sha256": "da5179b9f5ec9d71cbbd0a10cf1510d584cf96fb4d796cb4e9d9a7b48cb43d65",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v3.pine",
+      "source_sha256": "649ed0cfac932a518e887edf39c0c273d5b3b22a5bcc3f49d2e0d2dd1869ecab",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v3.csv.gz",
+      "packed_sha256": "c30549d800a9224963224866f24a85d04927dd2000d2fa6f80e59857c22160fb",
+      "csv_sha256": "01263fb4339c3c5b7f80bb43ae178d4b7381dd635921e8f27553cbb453d83afd",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v4.pine",
+      "source_sha256": "03275480b98b7cc629487c57fe71752a78d0b922f83bdc1cd23bfd1975092abc",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v4.csv.gz",
+      "packed_sha256": "c30549d800a9224963224866f24a85d04927dd2000d2fa6f80e59857c22160fb",
+      "csv_sha256": "01263fb4339c3c5b7f80bb43ae178d4b7381dd635921e8f27553cbb453d83afd",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v5.pine",
+      "source_sha256": "760f224c65daaace9ea7ad6447b6dcefa13eef1c1b937fe22671fd0cde513675",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v5.csv.gz",
+      "packed_sha256": "c30549d800a9224963224866f24a85d04927dd2000d2fa6f80e59857c22160fb",
+      "csv_sha256": "01263fb4339c3c5b7f80bb43ae178d4b7381dd635921e8f27553cbb453d83afd",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-weekly-benchmark-20261127-v6.pine",
+      "source_sha256": "4f548e6db68090ba424a6144bcfbcc97f1670af780299d64ebf3a751b6f370c7",
+      "file": "pine-tv-taiwan-weekly-benchmark-20261127-v6.csv.gz",
+      "packed_sha256": "c30549d800a9224963224866f24a85d04927dd2000d2fa6f80e59857c22160fb",
+      "csv_sha256": "01263fb4339c3c5b7f80bb43ae178d4b7381dd635921e8f27553cbb453d83afd",
+      "columns": [
+        "Shares",
+        "Peer week",
+        "Peer prior close",
+        "Four peer weeks",
+        "Four chart bars",
+        "Excess return",
+        "Peer trend"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    }
+  ],
+  "weeklyInputs": {
+    "program": "pine-tv-taiwan-weekly-benchmark-20261127-etf-clock.pine",
+    "source_sha256": "1a63fad3b4ef6e63812710c3b5b5973dc776e41f17d1a193754ae329245df00a",
+    "file": "pine-tv-taiwan-weekly-benchmark-20261127-etf-clock.csv.gz",
+    "packed_sha256": "7cd9f08f9a0aa91d1605872eec0705e56a6ad1fe1be4efd90be82e6a37fa313c",
+    "csv_sha256": "e1163cdccf8a9e609cdc77702b91af9d1cc0c4d55d42d606c6892da8341e342a",
+    "columns": [
+      "Week end",
+      "Week shares"
+    ],
+    "rows": 78,
+    "first": 1748221200000,
+    "last": 1795395600000
+  }
+}

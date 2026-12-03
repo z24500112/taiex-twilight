@@ -1,0 +1,18 @@
+//@version=6
+indicator("Pine Taiwan Split Price Source 6", precision=10)
+n(x) => str.tostring(x, "#.################")
+b() => n(time) + "," + n(time_close) + "," + n(open) + "," + n(high) + "," + n(low) + "," + n(close) + "," + n(volume)
+m(ex, code, a) => ticker.new(ex, code, session.regular, a)
+raw0050 = request.security(m("TWSE_DLY", "0050", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+split0050 = request.security(m("TWSE_DLY", "0050", adjustment.splits), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+live0050 = request.security(m("TWSE", "0050", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+raw00662 = request.security(m("TWSE_DLY", "00662", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+split00662 = request.security(m("TWSE_DLY", "00662", adjustment.splits), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+raw5904 = request.security(m("TPEX", "5904", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+split5904 = request.security(m("TPEX", "5904", adjustment.splits), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+raw2330 = request.security(m("TWSE_DLY", "2330", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+raw00981A = request.security(m("TWSE_DLY", "00981A", adjustment.none), timeframe.period, b(), gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+if barstate.isconfirmed and time >= timestamp("Asia/Taipei", 2024, 6, 1, 0, 0)
+    log.info("TWPF~" + b() + "~" + raw0050 + "~" + split0050 + "~" + live0050 + "~" + raw00662 + "~" + split00662 + "~" + raw5904 + "~" + split5904 + "~" + raw2330 + "~" + raw00981A)
+if barstate.islast
+    log.info("TWPFMETA~" + syminfo.tickerid + "~" + timeframe.period + "~" + syminfo.session)

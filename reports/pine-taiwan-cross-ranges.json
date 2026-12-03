@@ -1,0 +1,2363 @@
+{
+  "fixture": "pine-tv-taiwan-cross-ranges-20261127.json",
+  "fixture_sha256": "6403d5b6f99c66dd9e42aa4c073a7acbb6a383fae428daf4d5bd955d27727621",
+  "site_fixture": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "bars": 300,
+  "first": 1756688400000,
+  "last": 1795654800000,
+  "cases": [
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v1.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 7200,
+        "missing": 236,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v2.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 7200,
+        "missing": 236,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v3.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        }
+      },
+      "totals": {
+        "compared": 7200,
+        "missing": 236,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v4.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Close 5": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Sparse 4": {
+          "compared": 300,
+          "missing": 44,
+          "differences": 0,
+          "firstValid": 1762390800000
+        },
+        "Sparse variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Integer variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Single": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Sparse 19": {
+          "compared": 300,
+          "missing": 61,
+          "differences": 0,
+          "firstValid": 1764550800000
+        }
+      },
+      "totals": {
+        "compared": 9300,
+        "missing": 517,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v5.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down na": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Close 5": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Sparse 4": {
+          "compared": 300,
+          "missing": 44,
+          "differences": 0,
+          "firstValid": 1762390800000
+        },
+        "Sparse variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Integer variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Single": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Sparse 19": {
+          "compared": 300,
+          "missing": 61,
+          "differences": 0,
+          "firstValid": 1764550800000
+        }
+      },
+      "totals": {
+        "compared": 9300,
+        "missing": 517,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-daily-v6.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Left": {
+          "compared": 300,
+          "missing": 66,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Right": {
+          "compared": 300,
+          "missing": 65,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Span": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Fast cents": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Slow cents": {
+          "compared": 300,
+          "missing": 60,
+          "differences": 0,
+          "firstValid": 1764291600000
+        },
+        "Sparse any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Sparse down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Market down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages any": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages up": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Averages down": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Close 5": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762477200000
+        },
+        "Sparse 4": {
+          "compared": 300,
+          "missing": 44,
+          "differences": 0,
+          "firstValid": 1762390800000
+        },
+        "Sparse variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Integer variable": {
+          "compared": 300,
+          "missing": 45,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "Single": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "Sparse 19": {
+          "compared": 300,
+          "missing": 61,
+          "differences": 0,
+          "firstValid": 1764550800000
+        }
+      },
+      "totals": {
+        "compared": 6600,
+        "missing": 517,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-weekly-v4.pine",
+      "status": "model",
+      "pairedDays": 248,
+      "weeks": 64,
+      "unpairedWeeks": [
+        {
+          "time": 1777251600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2252976586,
+              "native": 2252976589
+            }
+          ]
+        },
+        {
+          "time": 1777856400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2674332879,
+              "native": 2674332875
+            }
+          ]
+        },
+        {
+          "time": 1778461200000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1891411136,
+              "native": 1891411137
+            }
+          ]
+        },
+        {
+          "time": 1780275600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1325919979,
+              "native": 1325919975
+            }
+          ]
+        },
+        {
+          "time": 1780880400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1717091255,
+              "native": 1717091251
+            }
+          ]
+        },
+        {
+          "time": 1782090000000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1328441026,
+              "native": 1328441021
+            }
+          ]
+        },
+        {
+          "time": 1795395600000,
+          "forming": true,
+          "differences": [
+            {
+              "name": "volume",
+              "site": null,
+              "native": 4470000077
+            }
+          ]
+        }
+      ],
+      "excludedDays": 52,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "1W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00981A"
+        ]
+      ],
+      "checks": {
+        "End time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week end": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week open": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week high": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week low": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week close": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean1": {
+          "compared": 248,
+          "missing": 187,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width1": {
+          "compared": 248,
+          "missing": 192,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean2": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width2": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "up2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "down2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "mean3": {
+          "compared": 248,
+          "missing": 183,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width3": {
+          "compared": 248,
+          "missing": 188,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean4": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width4": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        }
+      },
+      "totals": {
+        "compared": 7192,
+        "missing": 2858,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-weekly-v5.pine",
+      "status": "model",
+      "pairedDays": 248,
+      "weeks": 64,
+      "unpairedWeeks": [
+        {
+          "time": 1777251600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2252976586,
+              "native": 2252976589
+            }
+          ]
+        },
+        {
+          "time": 1777856400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2674332879,
+              "native": 2674332875
+            }
+          ]
+        },
+        {
+          "time": 1778461200000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1891411136,
+              "native": 1891411137
+            }
+          ]
+        },
+        {
+          "time": 1780275600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1325919979,
+              "native": 1325919975
+            }
+          ]
+        },
+        {
+          "time": 1780880400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1717091255,
+              "native": 1717091251
+            }
+          ]
+        },
+        {
+          "time": 1782090000000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1328441026,
+              "native": 1328441021
+            }
+          ]
+        },
+        {
+          "time": 1795395600000,
+          "forming": true,
+          "differences": [
+            {
+              "name": "volume",
+              "site": null,
+              "native": 4470000077
+            }
+          ]
+        }
+      ],
+      "excludedDays": 52,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00981A"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ]
+      ],
+      "checks": {
+        "End time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week end": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week open": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week high": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week low": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week close": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean1": {
+          "compared": 248,
+          "missing": 187,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width1": {
+          "compared": 248,
+          "missing": 192,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean2": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width2": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "up2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "down2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "mean3": {
+          "compared": 248,
+          "missing": 183,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width3": {
+          "compared": 248,
+          "missing": 188,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean4": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width4": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        }
+      },
+      "totals": {
+        "compared": 7192,
+        "missing": 2858,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-weekly-v6.pine",
+      "status": "model",
+      "pairedDays": 248,
+      "weeks": 64,
+      "unpairedWeeks": [
+        {
+          "time": 1777251600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2252976586,
+              "native": 2252976589
+            }
+          ]
+        },
+        {
+          "time": 1777856400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 2674332879,
+              "native": 2674332875
+            }
+          ]
+        },
+        {
+          "time": 1778461200000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1891411136,
+              "native": 1891411137
+            }
+          ]
+        },
+        {
+          "time": 1780275600000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1325919979,
+              "native": 1325919975
+            }
+          ]
+        },
+        {
+          "time": 1780880400000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1717091255,
+              "native": 1717091251
+            }
+          ]
+        },
+        {
+          "time": 1782090000000,
+          "forming": false,
+          "differences": [
+            {
+              "name": "volume",
+              "site": 1328441026,
+              "native": 1328441021
+            }
+          ]
+        },
+        {
+          "time": 1795395600000,
+          "forming": true,
+          "differences": [
+            {
+              "name": "volume",
+              "site": null,
+              "native": 4470000077
+            }
+          ]
+        }
+      ],
+      "excludedDays": 52,
+      "reads": [
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "symbol",
+          "TWSE_DLY:00981A"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ],
+        [
+          "bars",
+          "TWSE_DLY:00981A",
+          "W"
+        ]
+      ],
+      "checks": {
+        "End time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week time": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week end": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week open": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week high": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week low": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week close": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "Week shares": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean1": {
+          "compared": 248,
+          "missing": 187,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width1": {
+          "compared": 248,
+          "missing": 192,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down1": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean2": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1787274000000
+        },
+        "width2": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787878800000
+        },
+        "both2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "up2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "down2": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757638800000
+        },
+        "mean3": {
+          "compared": 248,
+          "missing": 183,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width3": {
+          "compared": 248,
+          "missing": 188,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down3": {
+          "compared": 248,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "mean4": {
+          "compared": 248,
+          "missing": 234,
+          "differences": 0,
+          "firstValid": 1786928400000
+        },
+        "width4": {
+          "compared": 248,
+          "missing": 235,
+          "differences": 0,
+          "firstValid": 1787533200000
+        },
+        "both4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "up4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        },
+        "down4": {
+          "compared": 248,
+          "missing": 195,
+          "differences": 0,
+          "firstValid": 1757293200000
+        }
+      },
+      "totals": {
+        "compared": 7192,
+        "missing": 2858,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-typed-v4.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "nione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "nfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zione scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zithree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zidynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfone scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfthree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfdynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        }
+      },
+      "totals": {
+        "compared": 6000,
+        "missing": 756,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-typed-v5.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "nione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "nfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zione scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zithree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zidynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfone scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfthree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfdynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        }
+      },
+      "totals": {
+        "compared": 6000,
+        "missing": 756,
+        "differences": 0
+      }
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-typed-v6.pine",
+      "status": "model",
+      "pairedDays": 300,
+      "checks": {
+        "End time": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "Shares": {
+          "compared": 300,
+          "missing": 0,
+          "differences": 0,
+          "firstValid": 1756688400000
+        },
+        "nione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "nfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "nfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "nfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zione": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zione scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zithree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zithree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zidynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zidynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfone": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfone scaled": {
+          "compared": 300,
+          "missing": 41,
+          "differences": 0,
+          "firstValid": 1762131600000
+        },
+        "zfthree": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfthree scaled": {
+          "compared": 300,
+          "missing": 43,
+          "differences": 0,
+          "firstValid": 1762304400000
+        },
+        "zfdynamic": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        },
+        "zfdynamic scaled": {
+          "compared": 300,
+          "missing": 42,
+          "differences": 0,
+          "firstValid": 1762218000000
+        }
+      },
+      "totals": {
+        "compared": 6000,
+        "missing": 756,
+        "differences": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-zero-v4.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 5 行，第 6 欄：RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'range' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-missing-v4.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 5 行，第 6 欄：RE10003 · Error on bar 0: Invalid value of the 'length' argument in the 'range' function. It must not be na",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-negative-v4.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "第 5 行，第 6 欄：RE10001 · Error on bar 8: Invalid value of the 'length' argument (-2) in the 'range' function. It must be > 0.",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-zero-v5.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'range' function. It must be > 0.（第 5 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-missing-v5.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10003 · Error on bar 0: Invalid value of the 'length' argument in the 'range' function. It must not be na（第 5 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-negative-v5.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 8: Invalid value of the 'length' argument (-2) in the 'range' function. It must be > 0.（第 5 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-zero-v6.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 0: Invalid value of the 'length' argument (0) in the 'range' function. It must be > 0.（第 5 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-missing-v6.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10003 · Error on bar 0: Invalid value of the 'length' argument in the 'range' function. It must not be na（第 5 行）",
+      "matched": true
+    },
+    {
+      "program": "pine-tv-taiwan-cross-ranges-20261127-negative-v6.pine",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "RE10001 · Error on bar 8: Invalid value of the 'length' argument (-2) in the 'range' function. It must be > 0.（第 5 行）",
+      "matched": true
+    }
+  ],
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "summary": {
+    "compared": 86376,
+    "missing": 13101,
+    "differences": 0
+  },
+  "passed": true
+}

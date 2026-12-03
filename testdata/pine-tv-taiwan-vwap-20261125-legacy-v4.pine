@@ -1,0 +1,5 @@
+//@version=4
+study("Pine Taiwan VWAP Legacy 4", precision=10)
+plot(vwap, "Legacy VWAP bare")
+plot(vwap(close / 11.0), "Legacy VWAP source")
+plot(volume, "Legacy VWAP volume")

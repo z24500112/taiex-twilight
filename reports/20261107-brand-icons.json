@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-07",
+  "build": "passed",
+  "ico_sizes": [
+    16,
+    32,
+    48
+  ],
+  "apple_touch_size": [
+    180,
+    180
+  ],
+  "checks": [
+    {
+      "file": "favicon.ico",
+      "status": 200,
+      "mime": "image/vnd.microsoft.icon",
+      "bytes": 3486,
+      "sha256": "a2b14c7d84d7b2189475deb6ca6da3960e64c33021f3a4be116dadbc73f80423"
+    },
+    {
+      "file": "favicon.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "bytes": 718,
+      "sha256": "11957e4c4f171bc79f4ffb5554f1ef389a6f5b582ad97e1c2078a2b3f7596154"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 4217,
+      "sha256": "0433e2486c7cc42698bb22aa901e6d4421bcf93f1f88f72b76c2cf3b15e0be25"
+    }
+  ],
+  "sender_avatar": "not changed, per user request"
+}

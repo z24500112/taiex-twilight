@@ -1,0 +1,259 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "session": "regular",
+  "adjustForDividends": false,
+  "cutoff": "2026-11-26",
+  "captured": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "timeframe": "1D",
+  "clock": {
+    "capture": {
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.csv.gz",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    "columns": [
+      "Plot"
+    ],
+    "end": "End",
+    "volume": "Shares"
+  },
+  "captures": [
+    {
+      "version": 6,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v6.pine",
+      "source_sha256": "61253f365827f4641d00792ef92ce4d430a314cd66496ce2955409b14e11fbd8",
+      "original": "TWSE_DLY_2330, 1D (330).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v6.csv.gz",
+      "csv_sha256": "d3fe01307426615742c8c3876795efc784753d544e77ef1db31dbd9b5585fad6",
+      "packed_sha256": "a098954c2df91de0bd5de0743688a315cd54f84f84967d300d23e5050165e2b3",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero",
+        "CMOOne",
+        "CMOPrice",
+        "CMOGapped",
+        "CMOZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 5,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v5.pine",
+      "source_sha256": "0f37c03280c7455b87609eb98355dcdcfc1f9d3ca2cb0f1bac9f3fd76068b506",
+      "original": "TWSE_DLY_2330, 1D (331).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v5.csv.gz",
+      "csv_sha256": "d3fe01307426615742c8c3876795efc784753d544e77ef1db31dbd9b5585fad6",
+      "packed_sha256": "a098954c2df91de0bd5de0743688a315cd54f84f84967d300d23e5050165e2b3",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero",
+        "CMOOne",
+        "CMOPrice",
+        "CMOGapped",
+        "CMOZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 4,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v4.pine",
+      "source_sha256": "5c5e96b67f397fae54f33ee88703537e04307f31b9c5d49b74cfb630b7a373f8",
+      "original": "TWSE_DLY_2330, 1D (332).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v4.csv.gz",
+      "csv_sha256": "d3fe01307426615742c8c3876795efc784753d544e77ef1db31dbd9b5585fad6",
+      "packed_sha256": "a098954c2df91de0bd5de0743688a315cd54f84f84967d300d23e5050165e2b3",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero",
+        "CMOOne",
+        "CMOPrice",
+        "CMOGapped",
+        "CMOZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v3.pine",
+      "source_sha256": "e54cfb98f76fea8342bf536f29cd6e0b96d04d46dfb54f3be99a4c23dd3d3d2c",
+      "original": "TWSE_DLY_2330, 1D (333).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v3.csv.gz",
+      "csv_sha256": "2d356f9ff37db99ea605640611a4819d1fa98706094dd7b2efcd2d850a4a3ee6",
+      "packed_sha256": "d31a1d9da5a02e9fae144cf90acb363cc538504f97d401502d326930924d24c4",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v2.pine",
+      "source_sha256": "4b125b029c99d32a0dda1009ca77256e4c94af653019a82601920af9fd547d2d",
+      "original": "TWSE_DLY_2330, 1D (334).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v2.csv.gz",
+      "csv_sha256": "2d356f9ff37db99ea605640611a4819d1fa98706094dd7b2efcd2d850a4a3ee6",
+      "packed_sha256": "d31a1d9da5a02e9fae144cf90acb363cc538504f97d401502d326930924d24c4",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-v1.pine",
+      "source_sha256": "c6c20c14b24653dc476494934fff6e8ccaf27d382f8276bc2d62aa15dab015fe",
+      "original": "TWSE_DLY_2330, 1D (335).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-v1.csv.gz",
+      "csv_sha256": "2d356f9ff37db99ea605640611a4819d1fa98706094dd7b2efcd2d850a4a3ee6",
+      "packed_sha256": "d31a1d9da5a02e9fae144cf90acb363cc538504f97d401502d326930924d24c4",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-indicator-default.pine",
+      "source_sha256": "60b8fa5303ba790f53b56c143c92edc908835b4eba318a4e1699e648c8eb4bd0",
+      "original": "TWSE_DLY_2330, 1D (336).csv",
+      "file": "pine-tv-taiwan-window-momentum-20261127-default.csv.gz",
+      "csv_sha256": "2d356f9ff37db99ea605640611a4819d1fa98706094dd7b2efcd2d850a4a3ee6",
+      "packed_sha256": "d31a1d9da5a02e9fae144cf90acb363cc538504f97d401502d326930924d24c4",
+      "columns": [
+        "Shares",
+        "InputPrice",
+        "InputGapped",
+        "COGOne",
+        "COGPrice",
+        "COGGapped",
+        "COGZero"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "declaredVersion": false,
+      "repeat": {
+        "original": "TWSE_DLY_2330, 1D (337).csv",
+        "file": "pine-tv-taiwan-window-momentum-20261127-default-repeat.csv.gz",
+        "csv_sha256": "2d356f9ff37db99ea605640611a4819d1fa98706094dd7b2efcd2d850a4a3ee6",
+        "packed_sha256": "d31a1d9da5a02e9fae144cf90acb363cc538504f97d401502d326930924d24c4"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v1.pine",
+      "source_sha256": "00ccc5773fe640f3539b079d29897f6817aca4e4fcd9c9c8fe4277506b404804",
+      "message": "Could not find function or function reference 'cmo'."
+    },
+    {
+      "version": 2,
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v2.pine",
+      "source_sha256": "428bb5ad6cbd43eaae35c9ea2b4c57c1d289e9c74ce2951197d94be59dc77e16",
+      "message": "Could not find function or function reference 'cmo'.",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-v3.pine",
+      "source_sha256": "c1594af7067dfb4440da178b03e04dc32a0e85052e198bdd4200af405775a65d",
+      "message": "Could not find function or function reference 'cmo'.",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "version": 3,
+      "program": "pine-tv-taiwan-window-momentum-20261127-combined-v3.pine",
+      "source_sha256": "0141611fa5fd7d17915af93407f31977660deab64aeede69b997087d62aeaad0",
+      "message": "Could not find function or function reference 'cmo'.",
+      "line": 13,
+      "column": 1,
+      "firstOnly": true
+    },
+    {
+      "version": 1,
+      "program": "pine-tv-taiwan-window-momentum-20261127-cmo-default.pine",
+      "source_sha256": "e7d68de9092d0d706ad1f406a37c587c09b18bb251c37d3e3aa8c647dca01f4f",
+      "message": "Could not find function or function reference 'cmo'.",
+      "declaredVersion": false,
+      "line": 1,
+      "column": 1
+    }
+  ]
+}

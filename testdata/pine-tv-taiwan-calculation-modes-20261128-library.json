@@ -1,0 +1,65 @@
+{
+  "captured": "2026-11-28",
+  "through": "2026-11-27",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "chartType": "standard candles",
+  "adjustForDividends": false,
+  "marketClosed": true,
+  "timeFormat": "UNIX timestamp",
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "layoutName": "Pine 相容性驗證",
+  "chartNumber": 2,
+  "version": 6,
+  "sites": {
+    "2330": {
+      "file": "pine-site-taiwan-volume-indicators-20261128-prices.json.gz",
+      "sha256": "0b1380dccefde88928e1da454918a056d452e15738c11759ef526c49ea94625b"
+    },
+    "2317": {
+      "file": "pine-site-taiwan-calculation-modes-20261128-prices.json.gz",
+      "sha256": "6d404641c397b2acf66c08d221b620d54599fcf8d7b3990bd2acdf3f980c4f12"
+    }
+  },
+  "calendar": {
+    "file": "pine-site-calendar-multiples-20261124.json",
+    "sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "source": {
+    "file": "pine-tv-taiwan-calculation-modes-20261128-library.pine",
+    "sha256": "7390e06e1fbbc509a9c6a24f96ee5b11106c72e165047f809c11f5d5cedf8b22"
+  },
+  "captures": [
+    {
+      "chart": "TWSE_DLY:2330",
+      "timeframe": "1D",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "file": "pine-tv-taiwan-calculation-modes-20261128-library-2330.csv.gz",
+      "sha256": "6599e18c5d30f344b492deaa1c10e1aa8d5f43df980662e659322dbf64fc69dd",
+      "csv_sha256": "a73ccf597dda75d1ac7ee3963e83b9d5e14ccadc1eda50ac4a8bc6d3880ab1f8",
+      "original": "TWSE_DLY_2330, 1D (614).csv",
+      "downloaded_at": "2026-11-28T01:37:24.253952+00:00"
+    },
+    {
+      "chart": "TWSE_DLY:2317",
+      "timeframe": "1D",
+      "rows": 300,
+      "first": 1756774800000,
+      "last": 1795741200000,
+      "file": "pine-tv-taiwan-calculation-modes-20261128-library-2317.csv.gz",
+      "sha256": "fd1abc5b0ca031701036d490c759728d7d26b9d560f2654ed9ef0d7172ba7d70",
+      "csv_sha256": "1b01eac12cc7873d5776d90b215b65155ea7fe8ed2ebeed2cf42eb17a321acfa",
+      "original": "TWSE_DLY_2317, 1D (2).csv",
+      "downloaded_at": "2026-11-28T01:37:51.523609+00:00"
+    }
+  ],
+  "columns": [
+    "bar_close_time",
+    "volume_shares",
+    "Library chart close",
+    "Library alert close",
+    "Library matches chart"
+  ]
+}

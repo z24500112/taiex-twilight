@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW zero duration v6", precision=0, calc_bars_count=12)
+var periods = array.from("0D", "0", "0S", "0W", "0M", "2T", "01D", " 1D")
+int slot = bar_index % array.size(periods)
+string tf = array.get(periods, slot)
+plot(slot, "Slot")
+plot(timeframe.in_seconds(tf), "Seconds")
+plot(volume, "Shares")

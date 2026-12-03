@@ -1,0 +1,8 @@
+//@version=6
+indicator("TW v6 ratio period", precision=16, calc_bars_count=13)
+metric = input.string("CURRENT_RATIO", "Metric", options=["CURRENT_RATIO", "QUICK_RATIO", "EQUITY_TO_ASSET"])
+ignore = input.bool(false, "Ignore invalid symbols")
+plot(time_close, "Chart end")
+plot(volume, "Share volume")
+plot(bar_index, "Bar ordinal")
+plot(request.financial("TWSE:2330", metric, "TTM", ignore_invalid_symbol=ignore), "Invalid period")

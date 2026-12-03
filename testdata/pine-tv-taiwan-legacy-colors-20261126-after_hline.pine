@@ -1,0 +1,7 @@
+//@version=4
+study("Pine v4 color after_hline", precision=8)
+tone = color.red
+hline(2000, color=tone)
+plot(close, "PCR_after_hline")
+if close > open
+    tone := color.lime

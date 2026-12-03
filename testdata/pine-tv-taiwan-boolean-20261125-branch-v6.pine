@@ -1,0 +1,36 @@
+//@version=6
+indicator("Pine Taiwan Boolean Branch 6", calc_bars_count=72)
+bool gate = bar_index % 3 == 1
+bool left = close > open
+getFlag() => close > open
+bool asAlias = if gate
+    left
+inferredAlias = if gate
+    left
+bool asExpression = if gate
+    close > open
+bool asComparison = if gate
+    left != false
+bool asLiteral = if gate
+    true
+bool asFunction = if gate
+    getFlag()
+bool asExplicit = if gate
+    left
+else
+    false
+bool asTernary = gate ? left : false
+bool asSwitch = switch
+    gate => left
+plot(gate ? 1 : 0, "TVB_gate")
+plot(left ? 1 : 0, "TVB_left")
+plot(asAlias ? 1 : 0, "TVB_if_alias")
+plot(inferredAlias ? 1 : 0, "TVB_if_inferred")
+plot(asExpression ? 1 : 0, "TVB_if_expression")
+plot(asComparison ? 1 : 0, "TVB_if_comparison")
+plot(asLiteral ? 1 : 0, "TVB_if_literal")
+plot(asFunction ? 1 : 0, "TVB_if_function")
+plot(asExplicit ? 1 : 0, "TVB_if_explicit")
+plot(asTernary ? 1 : 0, "TVB_ternary")
+plot(asSwitch ? 1 : 0, "TVB_switch")
+plot(bar_index, "TB_index")

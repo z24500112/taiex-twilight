@@ -1,0 +1,61 @@
+{
+  "verified_on": "2026-11-05",
+  "site": "http://localhost:8080",
+  "deployment": {
+    "migrations": ["005_quality_indicators.sql", "006_quality_first_gap.sql"],
+    "backup": "backups/20261105-214209/",
+    "api": "healthy",
+    "worker": "running",
+    "realtime": "running",
+    "postgres": "healthy",
+    "redis": "healthy"
+  },
+  "original_325_at_2026_11_04": {
+    "resolved": 156,
+    "terminated": 135,
+    "new_listing": 16,
+    "suspended": 18
+  },
+  "latest_at_2026_11_05": {
+    "total": 328,
+    "resolved": 158,
+    "terminated": 136,
+    "new_listing": 14,
+    "suspended": 20,
+    "unresolved": 0,
+    "pending_recalculation": 0
+  },
+  "validation": {
+    "go": "go test ./... -count=1 passed; PostgreSQL integration tests use an isolated schema",
+    "frontend": "35 tests passed; TypeScript and Vite production build passed",
+    "official_sources": "10 source refreshes succeeded with no current source errors",
+    "browser": [
+      "Quality classification filters, pagination, search and historical date selection",
+      "Stock 1516 suspension evidence, resumption annotation and original audit record",
+      "Daily Bollinger, bandwidth/squeeze, KD and MACD with synchronized keyboard selection",
+      "Stock 2330 official minute intervals 1, 5, 10, 15, 30 and 60",
+      "Official closing-auction gaps preserve continuity without synthesizing missing candles",
+      "Foreign/trust five-day totals and historical issued shares stay on analysis date",
+      "Chart preferences survive reload; default values restored after verification",
+      "Main indicator accessible full-name help",
+      "390px narrow viewport and desktop layout"
+    ]
+  },
+  "background_jobs_observed_after_restart": [
+    {"id": 74, "state": "waiting", "done": 44196, "total": 101773},
+    {"id": 1454, "state": "running", "done": 2886, "total": 5730},
+    {"id": 1652, "state": "completed", "done": 328, "total": 328}
+  ],
+  "notes": [
+    "Counts concern the main10/main20 calculation window, not complete five-year coverage or all SOP inputs.",
+    "Historical healthy dates before the first actual gap are excluded from resolved counts.",
+    "Long minute intervals may have insufficient warm-up history; unavailable values remain null with an explanation.",
+    "Original five-year checkpoints are preserved; pending jobs follow the shared quota and priority scheduler.",
+    "Existing SOP decision formulas were not changed."
+  ],
+  "screenshots": [
+    "reports/quality-tracker-20261105.jpg",
+    "reports/quality-indicators-chart-20261105.jpg",
+    "reports/quality-indicators-mobile-20261105.jpg"
+  ]
+}

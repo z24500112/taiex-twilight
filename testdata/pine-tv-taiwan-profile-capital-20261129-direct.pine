@@ -1,0 +1,13 @@
+//@version=6
+indicator("TW directly reported share counts v6", precision=8, calc_bars_count=300)
+q = syminfo.shares_outstanding_total
+plot(bar_index, "QS index")
+plot(time, "QS time")
+plot(time_close, "QS end")
+plot(volume, "QS volume")
+plot(q, "QS total")
+plot((q - math.round(q)) * 1e8, "QS fraction")
+plot(close * q, "QS capitalization")
+plot(volume / q, "QS turnover")
+plot(syminfo.shares_outstanding_float, "QS float")
+plot(syminfo.shareholders, "QS holders")

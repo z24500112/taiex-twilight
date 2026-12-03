@@ -1,0 +1,2260 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "fixture": "pine-tv-taiwan-zigzag-20261125.json",
+  "inputs": {
+    "native": "c63d65f68ca4ea663d026ab1f42254d491117feaf54f428cfc5ddbe0cd5fa94b",
+    "minutes": "8f29a7ad78c7de11098075dbe0dc41fca7ad9423b0cfce1dfd7ed814b4d7ea39",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "periodDaily": "a2a8aa9b0d4c270da21719b0c51b621b6cee90f40000454c50137490533c7fd3",
+    "period_daily_api": "814d88ca5ac0db8eafd5d82d90fe79090b2941be3770f8c145ee11ba30ab427e",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "5bbe8f89a1a0ad0092f7b4fe5d99fff4255d7277f4dfccf71c270134a6c8e847",
+    "library": "21f16843d632bc0642a959e6e703780596e7f0ca2ce70f8f9e739d5f6f7c0d92",
+    "cross": "00317e5f8f6b34d22a838cb7fcdec47b18c2e5a67a8ca25f2759e4a9966c22b4"
+  },
+  "symbol": "TWSE_DLY:2330",
+  "summary": {
+    "rendered": 14,
+    "compared": 4224,
+    "differences": 0,
+    "drawnPivots": 26,
+    "drawingDifferences": 0,
+    "matchedDiagnostics": 8,
+    "crossBars": 16
+  },
+  "cases": [
+    {
+      "id": "v6-construct-1D",
+      "version": 6,
+      "variant": "construct",
+      "timeframe": "1D",
+      "source_sha256": "755c950e22f28a5e1c1bdb5ba9cbfa741fa1822d49749e92b67394f71459536e",
+      "csv_sha256": "8385c4096c81c070738570c0cd93a6690397bdc0556a2c4bf62bc4ad93f1e958",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 160,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Depth": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Initial": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Default": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Deviation": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Color": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Slots": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Empty": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ PivotMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Draw": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-trend-1D",
+      "version": 6,
+      "variant": "trend",
+      "timeframe": "1D",
+      "source_sha256": "20f96b733926ec9d76a6586f82f39c060c9ce5bac93b32cfcd8def7329a866b8",
+      "csv_sha256": "e2a8d4a01115a4e220304afa01946af683b08fb939aba718f536e4abef38853e",
+      "chartBars": 16,
+      "warmup": 6,
+      "status": "model",
+      "prepared": true,
+      "compared": 320,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      },
+      "drawings": {
+        "pivots": 5,
+        "lines": 5,
+        "labels": 5,
+        "differences": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "v5-construct-1D",
+      "version": 5,
+      "variant": "construct",
+      "timeframe": "1D",
+      "source_sha256": "23aa233e675fbd7886cdb9ca701d405a18020cf80199f59e507a749ba9ff4fea",
+      "csv_sha256": "60242b9c0c656703856c26807aca0e4cb4843621c6e1413e2ea2fd8fe6b82032",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 160,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Depth": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Initial": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Default": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Deviation": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Color": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Slots": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Empty": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ PivotMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Draw": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-trend-1D",
+      "version": 5,
+      "variant": "trend",
+      "timeframe": "1D",
+      "source_sha256": "e7204eb0cb9eb00e4a2da3c77d26bd84df15c25f61138fc6d5bed84d7e323ed0",
+      "csv_sha256": "5a15677ee61496af9908e53bffc26d53ceab9004fae78adaf6de2e1e9159f64b",
+      "chartBars": 16,
+      "warmup": 6,
+      "status": "model",
+      "prepared": true,
+      "compared": 320,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      },
+      "drawings": {
+        "pivots": 5,
+        "lines": 5,
+        "labels": 5,
+        "differences": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "v6-trend-30",
+      "version": 6,
+      "variant": "trend",
+      "timeframe": "30",
+      "source_sha256": "579da3f6f93a400054f9d08e7673a4739738f04d41a7149283493fc4b55444d8",
+      "csv_sha256": "0069de36fd0acdcee2d4b880dcc3cb1e3098cf6bd60d6a2f772ab7e312e5c121",
+      "chartBars": 18,
+      "warmup": 6,
+      "status": "inputs",
+      "inputs": [
+        {
+          "time": 1795141800000,
+          "field": "open",
+          "tradingView": 2015,
+          "site": 2010
+        },
+        {
+          "time": 1795141800000,
+          "field": "close",
+          "tradingView": 1995,
+          "site": 2000
+        },
+        {
+          "time": 1795143600000,
+          "field": "open",
+          "tradingView": 2000,
+          "site": 1995
+        },
+        {
+          "time": 1795143600000,
+          "field": "volume",
+          "tradingView": 4652000,
+          "site": 4651000
+        },
+        {
+          "time": 1795397400000,
+          "field": "close",
+          "tradingView": 2020,
+          "site": 2015
+        },
+        {
+          "time": 1795397400000,
+          "field": "volume",
+          "tradingView": 8497000,
+          "site": 8611000
+        },
+        {
+          "time": 1795399200000,
+          "field": "open",
+          "tradingView": 2015,
+          "site": 2020
+        },
+        {
+          "time": 1795399200000,
+          "field": "volume",
+          "tradingView": 4907000,
+          "site": 4902000
+        },
+        {
+          "time": 1795401000000,
+          "field": "close",
+          "tradingView": 1995,
+          "site": 2000
+        },
+        {
+          "time": 1795401000000,
+          "field": "volume",
+          "tradingView": 2867000,
+          "site": 3037000
+        },
+        {
+          "time": 1795404600000,
+          "field": "volume",
+          "tradingView": 2920000,
+          "site": 3050000
+        },
+        {
+          "time": 1795408200000,
+          "field": "close",
+          "tradingView": 2040,
+          "site": 2035
+        },
+        {
+          "time": 1795408200000,
+          "field": "volume",
+          "tradingView": 2001000,
+          "site": 2137000
+        },
+        {
+          "time": 1795483800000,
+          "field": "volume",
+          "tradingView": 1179000,
+          "site": 1180000
+        },
+        {
+          "time": 1795487400000,
+          "field": "volume",
+          "tradingView": 1163000,
+          "site": 1171000
+        },
+        {
+          "time": 1795491000000,
+          "field": "volume",
+          "tradingView": 120000,
+          "site": 125000
+        }
+      ]
+    },
+    {
+      "id": "v6-cross-type-1D",
+      "version": 6,
+      "variant": "cross-type",
+      "timeframe": "1D",
+      "source_sha256": "0d8f4b33c4f1cee474183f11a8ee0638687a3c91d3f391d13b144755b4b944b4",
+      "csv_sha256": "229ee4fa0bab2fb54e63cd077be69b6b830a44c8dae592cd4a6e78d41ec1a032",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 128,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Deviation": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Depth": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ PivotMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherClock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherClose": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherOpen": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-cross-type-1D",
+      "version": 5,
+      "variant": "cross-type",
+      "timeframe": "1D",
+      "source_sha256": "0a6cb76184ac30a6ff24337e76065ace10a2b3752396b753e2a2882b1d2d22b1",
+      "csv_sha256": "9ca6fd6a8a55bb171aa055122c8d075a1c9e65819311c5485afd7ab896b0afba",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 128,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Deviation": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Depth": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ PivotMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherClock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherClose": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWZZ OtherOpen": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-local-history-1D",
+      "version": 6,
+      "variant": "local-history",
+      "timeframe": "1D",
+      "source_sha256": "4fd381d6b49987b4d85b28c2a0d6e9a7a0594129fe548418f4ff87626b834523",
+      "csv_sha256": "702834e7c5843d2648d01bbd74f044d9c76be7c333651f6728f0879ea71d8b21",
+      "chartBars": 16,
+      "warmup": 1,
+      "status": "model",
+      "prepared": true,
+      "compared": 208,
+      "differences": 0,
+      "checks": {
+        "TWH Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Sample": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Now": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Before": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Older": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ChartBefore": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Shift": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ShiftBefore": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 7,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ShiftOlder": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 8,
+          "firstValid": 1794186000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Implicit": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Method": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH LoopFirst": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 1,
+          "firstValid": 1793754000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH LoopSecond": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 1,
+          "firstValid": 1793754000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-local-history-1D",
+      "version": 5,
+      "variant": "local-history",
+      "timeframe": "1D",
+      "source_sha256": "bdea782a86311de982bd041a0c03d8629e745f0f4f7bac39cb113e97512e9621",
+      "csv_sha256": "19e1b746ad3590153caaecf538558315dc0487a908982a6c9149a056dc6adb71",
+      "chartBars": 16,
+      "warmup": 1,
+      "status": "model",
+      "prepared": true,
+      "compared": 208,
+      "differences": 0,
+      "checks": {
+        "TWH Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Sample": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Now": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Before": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Older": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ChartBefore": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Shift": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ShiftBefore": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 7,
+          "firstValid": 1793926800000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH ShiftOlder": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 8,
+          "firstValid": 1794186000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Implicit": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH Method": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH LoopFirst": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 1,
+          "firstValid": 1793754000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWH LoopSecond": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 1,
+          "firstValid": 1793754000000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-argument-history-1D",
+      "version": 6,
+      "variant": "argument-history",
+      "timeframe": "1D",
+      "source_sha256": "476cf492ed669cce86919719b6a35070d89bbc5568f5cd434d92ec220f73eb91",
+      "csv_sha256": "e7f43ebd27d4ed4a4bc1f56e729d64ce47d3c3b1068b768e88587b1cb14661ef",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 128,
+      "differences": 0,
+      "checks": {
+        "TWA Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Number": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA String": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA SimpleString": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Bool": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA NamedDefault": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Object": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Array": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-argument-history-1D",
+      "version": 5,
+      "variant": "argument-history",
+      "timeframe": "1D",
+      "source_sha256": "9c5c681022b07e848aee7e29457413f4529d04cbe02a2e2074cb6e08856168f7",
+      "csv_sha256": "ee7f3f52ded135ccf2be2b42fc73572a8098b307c4e83d9b9a85d8377ab2d060",
+      "chartBars": 16,
+      "warmup": 0,
+      "status": "model",
+      "prepared": true,
+      "compared": 128,
+      "differences": 0,
+      "checks": {
+        "TWA Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Number": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA String": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA SimpleString": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Bool": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 5,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA NamedDefault": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Object": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWA Array": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 6,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-pivot-numeric-1D",
+      "version": 6,
+      "variant": "pivot-numeric",
+      "timeframe": "1D",
+      "source_sha256": "cc7e7543b9b21fb981d7a3d3a1c0cff0b3efc311346df1ae0c2c394e663041f0",
+      "csv_sha256": "ee6103604dd17e92dc1b5c58b7bf94e1f4101eebdcbc55b5dbe4232a28c0000a",
+      "chartBars": 16,
+      "warmup": 2,
+      "status": "model",
+      "prepared": true,
+      "compared": 208,
+      "differences": 0,
+      "checks": {
+        "TWP Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Index": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Time": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Close": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Volume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP UpMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP UpCompare": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP DownMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP DownCompare": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP FlatMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP NzFallback": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Ordered": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Equal": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v5-pivot-numeric-1D",
+      "version": 5,
+      "variant": "pivot-numeric",
+      "timeframe": "1D",
+      "source_sha256": "0c7244ff8bbfceab12c83ffa4f6e9dd26f7ee11e6ecb11e2d36f17762bc96664",
+      "csv_sha256": "c6a8607088d2d8d36f6d30e88843cfae5f83ab5fa1e46c365456bff14a8bc7c4",
+      "chartBars": 16,
+      "warmup": 2,
+      "status": "model",
+      "prepared": true,
+      "compared": 208,
+      "differences": 0,
+      "checks": {
+        "TWP Clock": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Index": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 2,
+          "firstValid": 1793840400000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Time": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Close": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Volume": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP UpMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP UpCompare": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP DownMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP DownCompare": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP FlatMissing": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP NzFallback": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Ordered": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        },
+        "TWP Equal": {
+          "compared": 16,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1793667600000,
+          "lastValid": 1795482000000,
+          "maxError": 0
+        }
+      }
+    },
+    {
+      "id": "v6-trend-same-bars-30",
+      "version": 6,
+      "variant": "trend-same-bars",
+      "timeframe": "30",
+      "source_sha256": "2e46744838a233cb3927999e5dd79a12e8a73bb9cfd4e9b816fe9104c0f8cabf",
+      "csv_sha256": "659136b257cd86d4156871d36fda606ebd4e8c5fb09bc0e6d4ec0823e05f5317",
+      "chartBars": 48,
+      "warmup": 6,
+      "status": "model",
+      "prepared": true,
+      "compared": 960,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1794535200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "drawings": {
+        "pivots": 8,
+        "lines": 8,
+        "labels": 8,
+        "differences": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "v5-trend-same-bars-30",
+      "version": 5,
+      "variant": "trend-same-bars",
+      "timeframe": "30",
+      "source_sha256": "6a2e4620fdc2be78e3897c2cff1d6725eb35887ce7dfd374f057f04ff2dabcb6",
+      "csv_sha256": "4957ffe1fdd4791ed5aec47e7417d0ae6aac8c5fdbd5496702a92c6ce68573cb",
+      "chartBars": 48,
+      "warmup": 6,
+      "status": "model",
+      "prepared": true,
+      "compared": 960,
+      "differences": 0,
+      "checks": {
+        "TWZZ Clock": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Changed": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Count": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Sum": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ High": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Volume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Start": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ End": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Before": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Price": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ Index": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 4,
+          "firstValid": 1794535200000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineStart": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LineEnd": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LinePrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelTime": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ LabelPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherChanged": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherCount": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherPrice": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        },
+        "TWZZ OtherVolume": {
+          "compared": 48,
+          "differences": 0,
+          "missing": 0,
+          "firstValid": 1794457800000,
+          "lastValid": 1795136400000,
+          "maxError": 0
+        }
+      },
+      "drawings": {
+        "pivots": 8,
+        "lines": 8,
+        "labels": 8,
+        "differences": 0,
+        "failures": []
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-cross-drawing-1D",
+      "version": 6,
+      "source_sha256": "d740d66a1803ba7e6982169856b39f20e328f7adf3475a553a638a5b3501231a",
+      "expected": {
+        "phase": "compile",
+        "line": 12,
+        "col": 89,
+        "code": "CE10061",
+        "message": "\"expression\" argument of request.security function should have no side effects (CE10061)"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "\"expression\" argument of request.security function should have no side effects (CE10061)"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-cross-drawing-1D",
+      "version": 5,
+      "source_sha256": "d7f4ff99a56096475b33df06c3a20519aba39e34e43ec0ba8f51382f434664b7",
+      "expected": {
+        "phase": "compile",
+        "line": 12,
+        "col": 89,
+        "code": null,
+        "message": "'expression' argument of request.security function should have no side effects"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "'expression' argument of request.security function should have no side effects"
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-unused-receiver-1D",
+      "version": 6,
+      "source_sha256": "aec83821163f064975ffe0d4f8f9af6cb3524efa85c12efc50d7901f6236f5f3",
+      "expected": {
+        "phase": "compile",
+        "line": 12,
+        "col": 15,
+        "code": "CE10236",
+        "message": "The \"holder\" argument is not used. The first method argument should be used. (CE10236)"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "The \"holder\" argument is not used. The first method argument should be used. (CE10236)"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-unused-receiver-1D",
+      "version": 5,
+      "source_sha256": "a6fe1f1050554eae329113e7f46fa2951ba9822525d14d0b6a4d7ab3c4b34e4b",
+      "expected": {
+        "phase": "compile",
+        "line": 12,
+        "col": 15,
+        "code": null,
+        "message": "The 'holder' argument is not used. The first method argument should be used."
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "The 'holder' argument is not used. The first method argument should be used."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-drawing-read-1D",
+      "version": 6,
+      "source_sha256": "4845be74fc61d6bd6a4ef3d0f7b29bdabba1eb9b1d451a97f8a31cacd3d8eef4",
+      "expected": {
+        "phase": "compile",
+        "line": 7,
+        "col": 45,
+        "code": "CE10057",
+        "message": "built-in \"line.get_y1\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "built-in \"line.get_y1\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-drawing-create-1D",
+      "version": 6,
+      "source_sha256": "4648f6a5bb8a7e69b67c74c7969edf21d716de81f65f831fccde2fdacb4680e8",
+      "expected": {
+        "phase": "compile",
+        "line": 7,
+        "col": 45,
+        "code": "CE10057",
+        "message": "built-in \"line.new\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "built-in \"line.new\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "matched": true
+    },
+    {
+      "id": "v5-drawing-read-1D",
+      "version": 5,
+      "source_sha256": "5ae1f0e68f8652030d161667c159eb8afd8dd6df8c4cac7d59decbd459561396",
+      "expected": {
+        "phase": "compile",
+        "line": 7,
+        "col": 45,
+        "code": null,
+        "message": "built-in 'line.get_y1' cannot be used with any parameter of the `security()` function."
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "built-in 'line.get_y1' cannot be used with any parameter of the `security()` function."
+      },
+      "matched": true
+    },
+    {
+      "id": "v6-minute-drawing-1D",
+      "version": 6,
+      "source_sha256": "297f24684265bdf719cf4cb61dc48c9c8c53282a5c41a7c2e63fd1b32319c82c",
+      "expected": {
+        "phase": "compile",
+        "line": 4,
+        "col": 1,
+        "code": "CE10057",
+        "message": "built-in \"line.new\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "site": {
+        "phase": "compile",
+        "status": "diagnostic",
+        "message": "built-in \"line.new\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+      },
+      "matched": true
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "a8ba8033ecd9a62e6b5d631bc7f30055295f638d4160b12df02175659ab4f6a5",
+    "summary": {
+      "rendered": 4,
+      "compared": 4224,
+      "differences": 684,
+      "drawnPivots": 26,
+      "drawingDifferences": 16,
+      "matchedDiagnostics": 0,
+      "crossBars": 16
+    },
+    "cases": [
+      {
+        "id": "v6-construct-1D",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-trend-1D",
+        "status": "model",
+        "differences": 126
+      },
+      {
+        "id": "v5-construct-1D",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-trend-1D",
+        "status": "model",
+        "differences": 126
+      },
+      {
+        "id": "v6-trend-30",
+        "status": "inputs",
+        "inputs": [
+          {
+            "time": 1795141800000,
+            "field": "open",
+            "tradingView": 2015,
+            "site": 2010
+          },
+          {
+            "time": 1795141800000,
+            "field": "close",
+            "tradingView": 1995,
+            "site": 2000
+          },
+          {
+            "time": 1795143600000,
+            "field": "open",
+            "tradingView": 2000,
+            "site": 1995
+          },
+          {
+            "time": 1795143600000,
+            "field": "volume",
+            "tradingView": 4652000,
+            "site": 4651000
+          },
+          {
+            "time": 1795397400000,
+            "field": "close",
+            "tradingView": 2020,
+            "site": 2015
+          },
+          {
+            "time": 1795397400000,
+            "field": "volume",
+            "tradingView": 8497000,
+            "site": 8611000
+          },
+          {
+            "time": 1795399200000,
+            "field": "open",
+            "tradingView": 2015,
+            "site": 2020
+          },
+          {
+            "time": 1795399200000,
+            "field": "volume",
+            "tradingView": 4907000,
+            "site": 4902000
+          },
+          {
+            "time": 1795401000000,
+            "field": "close",
+            "tradingView": 1995,
+            "site": 2000
+          },
+          {
+            "time": 1795401000000,
+            "field": "volume",
+            "tradingView": 2867000,
+            "site": 3037000
+          },
+          {
+            "time": 1795404600000,
+            "field": "volume",
+            "tradingView": 2920000,
+            "site": 3050000
+          },
+          {
+            "time": 1795408200000,
+            "field": "close",
+            "tradingView": 2040,
+            "site": 2035
+          },
+          {
+            "time": 1795408200000,
+            "field": "volume",
+            "tradingView": 2001000,
+            "site": 2137000
+          },
+          {
+            "time": 1795483800000,
+            "field": "volume",
+            "tradingView": 1179000,
+            "site": 1180000
+          },
+          {
+            "time": 1795487400000,
+            "field": "volume",
+            "tradingView": 1163000,
+            "site": 1171000
+          },
+          {
+            "time": 1795491000000,
+            "field": "volume",
+            "tradingView": 120000,
+            "site": 125000
+          }
+        ]
+      },
+      {
+        "id": "v6-cross-type-1D",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v5-cross-type-1D",
+        "status": "model",
+        "differences": 0
+      },
+      {
+        "id": "v6-local-history-1D",
+        "status": "model",
+        "differences": 47
+      },
+      {
+        "id": "v5-local-history-1D",
+        "status": "model",
+        "differences": 47
+      },
+      {
+        "id": "v6-argument-history-1D",
+        "status": "model",
+        "differences": 25
+      },
+      {
+        "id": "v5-argument-history-1D",
+        "status": "model",
+        "differences": 25
+      },
+      {
+        "id": "v6-pivot-numeric-1D",
+        "status": "model",
+        "differences": 50
+      },
+      {
+        "id": "v5-pivot-numeric-1D",
+        "status": "model",
+        "differences": 50
+      },
+      {
+        "id": "v6-trend-same-bars-30",
+        "status": "model",
+        "differences": 94
+      },
+      {
+        "id": "v5-trend-same-bars-30",
+        "status": "model",
+        "differences": 94
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "v6-cross-drawing-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v5-cross-drawing-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v6-unused-receiver-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v5-unused-receiver-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v6-drawing-read-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v6-drawing-create-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v5-drawing-read-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "model"
+        }
+      },
+      {
+        "id": "v6-minute-drawing-1D",
+        "matched": false,
+        "site": {
+          "phase": "runtime",
+          "status": "fixture-data",
+          "message": "測試行情未提供此外部資源 (bars)"
+        }
+      }
+    ]
+  }
+}

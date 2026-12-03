@@ -1,0 +1,4231 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "inputs": {
+    "native": "2f6259cd940eecb7ee193e59eec43929d721859fb005a24d2aa0e7d2a851704d",
+    "calendar": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
+    "site": "bbe6e98fd6486c1d993c61454be31eceb081baa5509de5ccf6df45cb1ab35cd5",
+    "daily": "57dc1f0f0d99172a434c470eeaae566258e07e94173ee77becf26055779f7b81",
+    "minute_api": "32c745ff42f6036720f5aef3d341901a795ef01586b5ec4d24dad68cbf0a1e6f"
+  },
+  "summary": {
+    "native": {
+      "compared": 11016,
+      "missing": 1332,
+      "differences": 0
+    },
+    "site": {
+      "compared": 8580,
+      "missing": 1143,
+      "differences": 0
+    },
+    "shortNative": {
+      "compared": 15,
+      "missing": 0,
+      "differences": 0
+    },
+    "shortSite": {
+      "compared": 15,
+      "missing": 0,
+      "differences": 0
+    },
+    "diagnostics": 6
+  },
+  "cases": [
+    {
+      "id": "2330-1D-v2",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 300,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      },
+      "site": {
+        "bars": 300,
+        "matching": 299,
+        "inputs": {
+          "time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "volume": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1756342800000,
+            "examples": [
+              {
+                "time": 1795482000000,
+                "expected": 11501344,
+                "actual": null,
+                "present": true
+              }
+            ]
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 299,
+            "missing": 299,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      }
+    },
+    {
+      "id": "2330-1D-v3",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 300,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      },
+      "site": {
+        "bars": 300,
+        "matching": 299,
+        "inputs": {
+          "time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "volume": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1756342800000,
+            "examples": [
+              {
+                "time": 1795482000000,
+                "expected": 11501344,
+                "actual": null,
+                "present": true
+              }
+            ]
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 299,
+            "missing": 299,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      }
+    },
+    {
+      "id": "2330-1D-v4",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 300,
+            "missing": 300,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      },
+      "site": {
+        "bars": 300,
+        "matching": 299,
+        "inputs": {
+          "time": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "open": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "high": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "low": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "close": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "volume": {
+            "compared": 300,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1756342800000,
+            "examples": [
+              {
+                "time": 1795482000000,
+                "expected": 11501344,
+                "actual": null,
+                "present": true
+              }
+            ]
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 0
+        },
+        "outputs": {
+          "plot.TWFor_count": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_sum": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_last": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downPath": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_downLast": {
+            "compared": 299,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1756342800000
+          },
+          "plot.TWFor_missingLast": {
+            "compared": 299,
+            "missing": 299,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "context": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {}
+      }
+    },
+    {
+      "id": "2330-1D-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "bars": 72,
+        "matching": 71,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1786323600000,
+            "examples": [
+              {
+                "time": 1795482000000,
+                "expected": 11501344,
+                "actual": null,
+                "present": true
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 923,
+          "missing": 71,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingSum": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downPath": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "missingLast": {
+            "compared": 71,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "seriesNaLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "nested": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "plot.growingSum": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "context": {
+          "compared": 569,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "bar_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "time": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      },
+      "site": {
+        "bars": 72,
+        "matching": 71,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1786323600000,
+            "examples": [
+              {
+                "time": 1795482000000,
+                "expected": 11501344,
+                "actual": null,
+                "present": true
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 923,
+          "missing": 71,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingSum": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "growingTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downPath": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "downLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "controlTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "missingLast": {
+            "compared": 71,
+            "missing": 71,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "seriesNaLast": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "nested": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "plot.growingSum": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        },
+        "context": {
+          "compared": 569,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "bar_index": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "time": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "closeTime": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "open": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "high": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "low": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "close": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          },
+          "volume": {
+            "compared": 71,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1786323600000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-60-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        }
+      },
+      "site": {
+        "bars": 60,
+        "matching": 0,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 1793764800000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1793768400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 1793840400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 1793844000000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 1793847600000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 1793851200000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 1793768400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1793769900000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 1793844000000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 1793847600000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 1793851200000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 1793854800000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 15,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2255,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2285,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2285,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2245,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2255,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 16,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 27,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 8434000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 5378000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 13544000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 4025000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 3099000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 6926000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 72,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 0,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 3,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 4,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 5,
+                "actual": null,
+                "present": false
+              }
+            ]
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "outputs": {},
+        "context": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-60-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        }
+      },
+      "site": {
+        "bars": 60,
+        "matching": 0,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 1793764800000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1793768400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 1793840400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 1793844000000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 1793847600000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 1793851200000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 1793768400000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1793769900000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 1793844000000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 1793847600000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 1793851200000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 1793854800000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 15,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2255,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2285,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2285,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 12,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2245,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2250,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2255,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 16,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 2275,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 2270,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 2260,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 2240,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 27,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 8434000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 5378000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 13544000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 4025000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 3099000,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 6926000,
+                "actual": null,
+                "present": false
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 72,
+            "firstValid": 1793764800000,
+            "examples": [
+              {
+                "time": 1793764800000,
+                "expected": 0,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793768400000,
+                "expected": 1,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793840400000,
+                "expected": 2,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793844000000,
+                "expected": 3,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793847600000,
+                "expected": 4,
+                "actual": null,
+                "present": false
+              },
+              {
+                "time": 1793851200000,
+                "expected": 5,
+                "actual": null,
+                "present": false
+              }
+            ]
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        },
+        "outputs": {},
+        "context": {
+          "compared": 1,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v5",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "bars": 72,
+        "matching": 52,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 5,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795140000000,
+                "expected": 2005,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795141800000,
+                "expected": 2015,
+                "actual": 2010,
+                "present": true
+              },
+              {
+                "time": 1795143600000,
+                "expected": 2000,
+                "actual": 1995,
+                "present": true
+              },
+              {
+                "time": 1795151700000,
+                "expected": 1980,
+                "actual": 1985,
+                "present": true
+              },
+              {
+                "time": 1795399200000,
+                "expected": 2015,
+                "actual": 2020,
+                "present": true
+              }
+            ]
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795401900000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              }
+            ]
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 6,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795140900000,
+                "expected": 2010,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795142700000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795145400000,
+                "expected": 2010,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795398300000,
+                "expected": 2020,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795401900000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795409100000,
+                "expected": 2040,
+                "actual": 2035,
+                "present": true
+              }
+            ]
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 20,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795139100000,
+                "expected": 3541000,
+                "actual": 3543000,
+                "present": true
+              },
+              {
+                "time": 1795140000000,
+                "expected": 2883000,
+                "actual": 2881000,
+                "present": true
+              },
+              {
+                "time": 1795140900000,
+                "expected": 2256000,
+                "actual": 2257000,
+                "present": true
+              },
+              {
+                "time": 1795141800000,
+                "expected": 4344000,
+                "actual": 4343000,
+                "present": true
+              },
+              {
+                "time": 1795142700000,
+                "expected": 3495000,
+                "actual": 3496000,
+                "present": true
+              },
+              {
+                "time": 1795143600000,
+                "expected": 2041000,
+                "actual": 2040000,
+                "present": true
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 676,
+          "missing": 52,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingSum": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downPath": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "missingLast": {
+            "compared": 52,
+            "missing": 52,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "seriesNaLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "nested": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "plot.growingSum": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "context": {
+          "compared": 417,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "bar_index": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "time": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "high": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "low": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "volume": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6",
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downPath": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "missingLast": {
+            "compared": 72,
+            "missing": 72,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "seriesNaLast": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "nested": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "plot.growingSum": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "context": {
+          "compared": 577,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      },
+      "site": {
+        "bars": 72,
+        "matching": 52,
+        "inputs": {
+          "time": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 5,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795140000000,
+                "expected": 2005,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795141800000,
+                "expected": 2015,
+                "actual": 2010,
+                "present": true
+              },
+              {
+                "time": 1795143600000,
+                "expected": 2000,
+                "actual": 1995,
+                "present": true
+              },
+              {
+                "time": 1795151700000,
+                "expected": 1980,
+                "actual": 1985,
+                "present": true
+              },
+              {
+                "time": 1795399200000,
+                "expected": 2015,
+                "actual": 2020,
+                "present": true
+              }
+            ]
+          },
+          "high": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 1,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795401900000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              }
+            ]
+          },
+          "low": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 6,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795140900000,
+                "expected": 2010,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795142700000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795145400000,
+                "expected": 2010,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795398300000,
+                "expected": 2020,
+                "actual": 2015,
+                "present": true
+              },
+              {
+                "time": 1795401900000,
+                "expected": 1995,
+                "actual": 2000,
+                "present": true
+              },
+              {
+                "time": 1795409100000,
+                "expected": 2040,
+                "actual": 2035,
+                "present": true
+              }
+            ]
+          },
+          "volume": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 20,
+            "firstValid": 1795050000000,
+            "examples": [
+              {
+                "time": 1795139100000,
+                "expected": 3541000,
+                "actual": 3543000,
+                "present": true
+              },
+              {
+                "time": 1795140000000,
+                "expected": 2883000,
+                "actual": 2881000,
+                "present": true
+              },
+              {
+                "time": 1795140900000,
+                "expected": 2256000,
+                "actual": 2257000,
+                "present": true
+              },
+              {
+                "time": 1795141800000,
+                "expected": 4344000,
+                "actual": 4343000,
+                "present": true
+              },
+              {
+                "time": 1795142700000,
+                "expected": 3495000,
+                "actual": 3496000,
+                "present": true
+              },
+              {
+                "time": 1795143600000,
+                "expected": 2041000,
+                "actual": 2040000,
+                "present": true
+              }
+            ]
+          },
+          "bar_index": {
+            "compared": 72,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "status": "model",
+        "totals": {
+          "compared": 676,
+          "missing": 52,
+          "differences": 0
+        },
+        "outputs": {
+          "growingCount": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingSum": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "growingTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downPath": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "downLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "controlTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "missingLast": {
+            "compared": 52,
+            "missing": 52,
+            "differences": 0,
+            "firstValid": null
+          },
+          "missingTrace": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "seriesNaLast": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "nested": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "plot.growingSum": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        },
+        "context": {
+          "compared": 417,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "metadata": {
+            "compared": 1,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "bar_index": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "time": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "closeTime": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "open": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "high": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "low": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "close": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          },
+          "volume": {
+            "compared": 52,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795050000000
+          }
+        }
+      }
+    }
+  ],
+  "shortCases": [
+    {
+      "id": "2330-15-v6-state",
+      "native": {
+        "status": "model",
+        "rows": 3,
+        "totals": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORSTATE": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      },
+      "site": {
+        "matching": 3,
+        "inputs": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "bar_index": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        },
+        "status": "model",
+        "rows": 3,
+        "totals": {
+          "compared": 3,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORSTATE": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6-stepna",
+      "native": {
+        "status": "model",
+        "rows": 6,
+        "totals": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORDIAG": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TWFORDIAGVAL": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      },
+      "site": {
+        "matching": 3,
+        "inputs": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "bar_index": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        },
+        "status": "model",
+        "rows": 6,
+        "totals": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORDIAG": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TWFORDIAGVAL": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6-fromna",
+      "native": {
+        "status": "model",
+        "rows": 6,
+        "totals": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORDIAG": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TWFORDIAGVAL": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      },
+      "site": {
+        "matching": 3,
+        "inputs": {
+          "time": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "closeTime": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "open": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "high": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "low": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "close": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "volume": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "bar_index": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        },
+        "status": "model",
+        "rows": 6,
+        "totals": {
+          "compared": 6,
+          "missing": 0,
+          "differences": 0
+        },
+        "checks": {
+          "TWFORDIAG": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          },
+          "TWFORDIAGVAL": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795495500000
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "2330-1D-v6-negative",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "expected": {
+        "id": "2330-1D-v6-negative",
+        "program": "v6-negative",
+        "type": "runtime",
+        "code": "RE10021",
+        "barIndex": 0,
+        "line": 5,
+        "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+        "location": "#main():5",
+        "inputs": {
+          "n": -1
+        }
+      },
+      "matched": true
+    },
+    {
+      "id": "2330-1D-v3-int",
+      "status": "diagnostic",
+      "prepared": false,
+      "message": "第 24 行，第 1 欄：Pine Script v3 Error at @L24:C0: Could not find function or function reference 'int'.",
+      "expected": {
+        "id": "2330-1D-v3-int",
+        "program": "v3-int",
+        "type": "compile",
+        "line": 24,
+        "column": 1,
+        "message": "Could not find function or function reference 'int'."
+      },
+      "matched": true
+    },
+    {
+      "id": "2330-15-v2-negative",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "expected": {
+        "id": "2330-15-v2-negative",
+        "program": "v2-negative",
+        "type": "runtime",
+        "code": "RE10021",
+        "barIndex": 0,
+        "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+        "reference": "2330-15-v6",
+        "inputs": {
+          "step": -1
+        }
+      },
+      "matched": true
+    },
+    {
+      "id": "2330-15-v3-negative",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "expected": {
+        "id": "2330-15-v3-negative",
+        "program": "v3-negative",
+        "type": "runtime",
+        "code": "RE10021",
+        "barIndex": 0,
+        "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+        "reference": "2330-15-v6",
+        "inputs": {
+          "step": -1
+        }
+      },
+      "matched": true
+    },
+    {
+      "id": "2330-15-v4-negative",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "expected": {
+        "id": "2330-15-v4-negative",
+        "program": "v4-negative",
+        "type": "runtime",
+        "code": "RE10021",
+        "barIndex": 0,
+        "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+        "reference": "2330-15-v6",
+        "inputs": {
+          "step": -1
+        }
+      },
+      "matched": true
+    },
+    {
+      "id": "2330-15-v5-zero",
+      "status": "diagnostic",
+      "prepared": true,
+      "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+      "expected": {
+        "id": "2330-15-v5-zero",
+        "program": "v5-zero",
+        "type": "runtime",
+        "code": "RE10021",
+        "barIndex": 0,
+        "line": 5,
+        "location": "#main():5",
+        "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+        "reference": "2330-15-v6",
+        "inputs": {
+          "step": 0
+        }
+      },
+      "matched": true
+    }
+  ],
+  "baseline": {
+    "runtime_sha256": "ae244896e90c03943c75d2fa91c03fca35b2e5081b1e0c1d4171e230635384ec",
+    "summary": {
+      "native": {
+        "compared": 11016,
+        "missing": 1332,
+        "differences": 8724
+      },
+      "site": {
+        "compared": 8580,
+        "missing": 1143,
+        "differences": 6891
+      },
+      "shortNative": {
+        "compared": 15,
+        "missing": 0,
+        "differences": 4
+      },
+      "shortSite": {
+        "compared": 15,
+        "missing": 0,
+        "differences": 4
+      },
+      "diagnostics": 0
+    },
+    "cases": [
+      {
+        "id": "2330-1D-v2",
+        "native": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 1500
+        },
+        "site": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 1495
+        }
+      },
+      {
+        "id": "2330-1D-v3",
+        "native": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 1500
+        },
+        "site": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 1495
+        }
+      },
+      {
+        "id": "2330-1D-v4",
+        "native": {
+          "compared": 1800,
+          "missing": 300,
+          "differences": 1500
+        },
+        "site": {
+          "compared": 1794,
+          "missing": 299,
+          "differences": 1495
+        }
+      },
+      {
+        "id": "2330-1D-v5",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 829
+        },
+        "site": {
+          "compared": 923,
+          "missing": 71,
+          "differences": 817
+        }
+      },
+      {
+        "id": "2330-1D-v6",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 576
+        },
+        "site": {
+          "compared": 923,
+          "missing": 71,
+          "differences": 568
+        }
+      },
+      {
+        "id": "2330-60-v5",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 829
+        },
+        "site": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-60-v6",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 576
+        },
+        "site": {
+          "compared": 0,
+          "missing": 0,
+          "differences": 0
+        }
+      },
+      {
+        "id": "2330-15-v5",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 838
+        },
+        "site": {
+          "compared": 676,
+          "missing": 52,
+          "differences": 605
+        }
+      },
+      {
+        "id": "2330-15-v6",
+        "native": {
+          "compared": 936,
+          "missing": 72,
+          "differences": 576
+        },
+        "site": {
+          "compared": 676,
+          "missing": 52,
+          "differences": 416
+        }
+      }
+    ],
+    "shortCases": [
+      {
+        "id": "2330-15-v6-state",
+        "native": {
+          "status": "model",
+          "rows": 3,
+          "totals": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 3
+          },
+          "checks": {
+            "TWFORSTATE": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 3,
+              "firstValid": 1795495500000,
+              "examples": [
+                {
+                  "time": 1795495500000,
+                  "expected": "TWFORSTATE~0~1,2,3,4,5~1,2,3,4,5",
+                  "actual": "TWFORSTATE~0~1,1,2,3,4~1,1,2,3,4",
+                  "present": true
+                },
+                {
+                  "time": 1795496400000,
+                  "expected": "TWFORSTATE~1~6,7,8,9,10~6,7,8,9,10",
+                  "actual": "TWFORSTATE~1~2,5,6,7,8~2,5,6,7,8",
+                  "present": true
+                },
+                {
+                  "time": 1795497300000,
+                  "expected": "TWFORSTATE~2~11,12,13,14,15~11,12,13,14,15",
+                  "actual": "TWFORSTATE~2~3,9,10,11,12~3,9,10,11,12",
+                  "present": true
+                }
+              ]
+            }
+          }
+        },
+        "site": {
+          "matching": 3,
+          "inputs": {
+            "time": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "closeTime": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "open": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "high": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "low": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "close": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "volume": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "bar_index": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            }
+          },
+          "status": "model",
+          "rows": 3,
+          "totals": {
+            "compared": 3,
+            "missing": 0,
+            "differences": 3
+          },
+          "checks": {
+            "TWFORSTATE": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 3,
+              "firstValid": 1795495500000,
+              "examples": [
+                {
+                  "time": 1795495500000,
+                  "expected": "TWFORSTATE~0~1,2,3,4,5~1,2,3,4,5",
+                  "actual": "TWFORSTATE~0~1,1,2,3,4~1,1,2,3,4",
+                  "present": true
+                },
+                {
+                  "time": 1795496400000,
+                  "expected": "TWFORSTATE~1~6,7,8,9,10~6,7,8,9,10",
+                  "actual": "TWFORSTATE~1~2,5,6,7,8~2,5,6,7,8",
+                  "present": true
+                },
+                {
+                  "time": 1795497300000,
+                  "expected": "TWFORSTATE~2~11,12,13,14,15~11,12,13,14,15",
+                  "actual": "TWFORSTATE~2~3,9,10,11,12~3,9,10,11,12",
+                  "present": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "2330-15-v6-stepna",
+        "native": {
+          "status": "model",
+          "rows": 6,
+          "totals": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0
+          },
+          "checks": {
+            "TWFORDIAG": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "TWFORDIAGVAL": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            }
+          }
+        },
+        "site": {
+          "matching": 3,
+          "inputs": {
+            "time": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "closeTime": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "open": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "high": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "low": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "close": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "volume": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "bar_index": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            }
+          },
+          "status": "model",
+          "rows": 6,
+          "totals": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 0
+          },
+          "checks": {
+            "TWFORDIAG": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "TWFORDIAGVAL": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            }
+          }
+        }
+      },
+      {
+        "id": "2330-15-v6-fromna",
+        "native": {
+          "status": "model",
+          "rows": 6,
+          "totals": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 1
+          },
+          "checks": {
+            "TWFORDIAG": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "TWFORDIAGVAL": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 1,
+              "firstValid": 1795495500000,
+              "examples": [
+                {
+                  "time": 1795495500000,
+                  "expected": "TWFORDIAGVAL~0~NaN",
+                  "actual": "TWFORDIAGVAL~0~undefined",
+                  "present": true
+                }
+              ]
+            }
+          }
+        },
+        "site": {
+          "matching": 3,
+          "inputs": {
+            "time": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "closeTime": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "open": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "high": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "low": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "close": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "volume": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "bar_index": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            }
+          },
+          "status": "model",
+          "rows": 6,
+          "totals": {
+            "compared": 6,
+            "missing": 0,
+            "differences": 1
+          },
+          "checks": {
+            "TWFORDIAG": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 0,
+              "firstValid": 1795495500000
+            },
+            "TWFORDIAGVAL": {
+              "compared": 3,
+              "missing": 0,
+              "differences": 1,
+              "firstValid": 1795495500000,
+              "examples": [
+                {
+                  "time": 1795495500000,
+                  "expected": "TWFORDIAGVAL~0~NaN",
+                  "actual": "TWFORDIAGVAL~0~undefined",
+                  "present": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "2330-1D-v6-negative",
+        "status": "timeout",
+        "prepared": true,
+        "message": null,
+        "expected": {
+          "id": "2330-1D-v6-negative",
+          "program": "v6-negative",
+          "type": "runtime",
+          "code": "RE10021",
+          "barIndex": 0,
+          "line": 5,
+          "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+          "location": "#main():5",
+          "inputs": {
+            "n": -1
+          }
+        },
+        "matched": false
+      },
+      {
+        "id": "2330-1D-v3-int",
+        "status": "diagnostic",
+        "prepared": false,
+        "message": "第 24 行，第 28 欄：Pine Script v3 Error at @L24:C27: 'int' is not available in Pine Script v3. It was added in a later version.",
+        "expected": {
+          "id": "2330-1D-v3-int",
+          "program": "v3-int",
+          "type": "compile",
+          "line": 24,
+          "column": 1,
+          "message": "Could not find function or function reference 'int'."
+        },
+        "matched": false
+      },
+      {
+        "id": "2330-15-v2-negative",
+        "status": "model",
+        "prepared": true,
+        "message": null,
+        "expected": {
+          "id": "2330-15-v2-negative",
+          "program": "v2-negative",
+          "type": "runtime",
+          "code": "RE10021",
+          "barIndex": 0,
+          "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+          "reference": "2330-15-v6",
+          "inputs": {
+            "step": -1
+          }
+        },
+        "matched": false
+      },
+      {
+        "id": "2330-15-v3-negative",
+        "status": "model",
+        "prepared": true,
+        "message": null,
+        "expected": {
+          "id": "2330-15-v3-negative",
+          "program": "v3-negative",
+          "type": "runtime",
+          "code": "RE10021",
+          "barIndex": 0,
+          "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+          "reference": "2330-15-v6",
+          "inputs": {
+            "step": -1
+          }
+        },
+        "matched": false
+      },
+      {
+        "id": "2330-15-v4-negative",
+        "status": "model",
+        "prepared": true,
+        "message": null,
+        "expected": {
+          "id": "2330-15-v4-negative",
+          "program": "v4-negative",
+          "type": "runtime",
+          "code": "RE10021",
+          "barIndex": 0,
+          "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+          "reference": "2330-15-v6",
+          "inputs": {
+            "step": -1
+          }
+        },
+        "matched": false
+      },
+      {
+        "id": "2330-15-v5-zero",
+        "status": "timeout",
+        "prepared": true,
+        "message": null,
+        "expected": {
+          "id": "2330-15-v5-zero",
+          "program": "v5-zero",
+          "type": "runtime",
+          "code": "RE10021",
+          "barIndex": 0,
+          "line": 5,
+          "location": "#main():5",
+          "message": "Error on bar 0: 'step' in loop must be greater than zero.",
+          "reference": "2330-15-v6",
+          "inputs": {
+            "step": 0
+          }
+        },
+        "matched": false
+      }
+    ]
+  }
+}

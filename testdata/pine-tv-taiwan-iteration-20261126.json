@@ -1,0 +1,317 @@
+{
+  "method": "TradingView in-app browser Pine Editor and Download logs",
+  "layout": "Pine 相容性驗證",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "chart_type": "Candles",
+  "dividendAdjustment": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-23"
+  ],
+  "inputs": {},
+  "captures": [
+    {
+      "id": "v5-while",
+      "version": 5,
+      "source": "v5-while",
+      "file": "pine-tv-taiwan-iteration-20261126-v5-while.csv.gz",
+      "packed_sha256": "b87fcc084fba21a3cfbc049a4556f8cb74b8bfda62bf81f052b8b9b80fe5aa24",
+      "csv_sha256": "033f8094cac3d90c16dd7ed2d9573669362772e2fd8123006be63543337809dd",
+      "exported_at": "2026-11-26T04:03:59.860Z",
+      "bars": 14,
+      "logs": 98,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "break-tuple",
+        "zero",
+        "all-skipped",
+        "var",
+        "varip",
+        "final-continue"
+      ]
+    },
+    {
+      "id": "v6-while",
+      "version": 6,
+      "source": "v6-while",
+      "file": "pine-tv-taiwan-iteration-20261126-v6-while.csv.gz",
+      "packed_sha256": "b87fcc084fba21a3cfbc049a4556f8cb74b8bfda62bf81f052b8b9b80fe5aa24",
+      "csv_sha256": "033f8094cac3d90c16dd7ed2d9573669362772e2fd8123006be63543337809dd",
+      "exported_at": "2026-11-26T04:05:15.540Z",
+      "bars": 14,
+      "logs": 98,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "break-tuple",
+        "zero",
+        "all-skipped",
+        "var",
+        "varip",
+        "final-continue"
+      ]
+    },
+    {
+      "id": "v5-collections",
+      "version": 5,
+      "source": "v5-collections",
+      "file": "pine-tv-taiwan-iteration-20261126-v5-collections.csv.gz",
+      "packed_sha256": "7b3dac3fa9a796207b0b734f6c65ab675a18be0733a8e447d9836e530a3fac41",
+      "csv_sha256": "0b99ec231d66f77f94484c99f84f5dfccbe8e037317e2cef9119f74deea45aba",
+      "exported_at": "2026-11-26T04:06:45.694Z",
+      "bars": 14,
+      "logs": 98,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "array",
+        "array-alias",
+        "array-empty",
+        "matrix",
+        "map",
+        "var"
+      ]
+    },
+    {
+      "id": "v6-collections",
+      "version": 6,
+      "source": "v6-collections",
+      "file": "pine-tv-taiwan-iteration-20261126-v6-collections.csv.gz",
+      "packed_sha256": "7b3dac3fa9a796207b0b734f6c65ab675a18be0733a8e447d9836e530a3fac41",
+      "csv_sha256": "0b99ec231d66f77f94484c99f84f5dfccbe8e037317e2cef9119f74deea45aba",
+      "exported_at": "2026-11-26T04:08:12.618Z",
+      "bars": 14,
+      "logs": 98,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "array",
+        "array-alias",
+        "array-empty",
+        "matrix",
+        "map",
+        "var"
+      ]
+    },
+    {
+      "id": "v5-reassign",
+      "version": 5,
+      "source": "v5-reassign",
+      "file": "pine-tv-taiwan-iteration-20261126-v5-reassign.csv.gz",
+      "packed_sha256": "c71c0fb0cf354e533c7378fa2a751944a10082a2e65840f7fa1ad218aee94bae",
+      "csv_sha256": "6f896cd76312967e42ab84a1aba3119996e39e8b040bd888fa3f1d16be6bce65",
+      "exported_at": "2026-11-26T04:09:02.826Z",
+      "bars": 14,
+      "logs": 28,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "assign"
+      ]
+    },
+    {
+      "id": "v6-reassign",
+      "version": 6,
+      "source": "v6-reassign",
+      "file": "pine-tv-taiwan-iteration-20261126-v6-reassign.csv.gz",
+      "packed_sha256": "c71c0fb0cf354e533c7378fa2a751944a10082a2e65840f7fa1ad218aee94bae",
+      "csv_sha256": "6f896cd76312967e42ab84a1aba3119996e39e8b040bd888fa3f1d16be6bce65",
+      "exported_at": "2026-11-26T04:09:57.270Z",
+      "bars": 14,
+      "logs": 28,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "assign"
+      ]
+    },
+    {
+      "id": "v6-initialization",
+      "version": 6,
+      "source": "v6-initialization",
+      "file": "pine-tv-taiwan-iteration-20261126-v6-initialization.csv.gz",
+      "packed_sha256": "89b51bd42e144172dcbe219938e2b9bd07836699ed7c0f9e61c012006353780b",
+      "csv_sha256": "cc7bfc9131e5ba1e6e67920278d191e75b034c0ce02b0099fe5cd60573e14b7d",
+      "exported_at": "2026-11-26T04:24:06.340Z",
+      "bars": 14,
+      "logs": 70,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "numeric",
+        "skipped",
+        "break",
+        "empty"
+      ]
+    },
+    {
+      "id": "v6-missing",
+      "version": 6,
+      "source": "v6-missing",
+      "file": "pine-tv-taiwan-iteration-20261126-v6-missing.csv.gz",
+      "packed_sha256": "65e79dde765c5a9e475c0c6c570de032f742318fa6115c8de4a162419538be3b",
+      "csv_sha256": "792e395935dc4e9b30cdf089b2dca51095e8da83795787f902ef8341fe226915",
+      "exported_at": "2026-11-26T04:25:19.202Z",
+      "bars": 14,
+      "logs": 56,
+      "first": 1793667600000,
+      "last": 1795136400000,
+      "fields": [
+        "missing",
+        "delayed",
+        "nested"
+      ]
+    }
+  ],
+  "sources": {
+    "v5-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v5-while.pine",
+      "version": 5,
+      "sha256": "5a832e18b15a1bd30f2e54736ec6ed3189eebb1ed5ea9457b5e480b3c7d88c23",
+      "editor_fingerprint": "0fee96a9"
+    },
+    "v6-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v6-while.pine",
+      "version": 6,
+      "sha256": "eca1d9c3b231f4379e06988dd7097313d645bec39489780d26591fa3979a2a7f",
+      "editor_fingerprint": "716b3823"
+    },
+    "v5-collections": {
+      "file": "pine-tv-taiwan-iteration-20261126-v5-collections.pine",
+      "version": 5,
+      "sha256": "5a180099fadae35c1d9da91be3563125be3fb302be089fa149948a0cd6ae9edb",
+      "editor_fingerprint": "e29d0257"
+    },
+    "v6-collections": {
+      "file": "pine-tv-taiwan-iteration-20261126-v6-collections.pine",
+      "version": 6,
+      "sha256": "ed5db80e963c60548dabec6b31a8be2cd3af49a6fc03fe936b36364442bb4069",
+      "editor_fingerprint": "74ce6c5f"
+    },
+    "v5-reassign": {
+      "file": "pine-tv-taiwan-iteration-20261126-v5-reassign.pine",
+      "version": 5,
+      "sha256": "3e46ce2efbbd5cf53759d0249f5c86b900e62c5aaddf397d233eed17045e3bb3",
+      "editor_fingerprint": "dbfe3a59"
+    },
+    "v6-reassign": {
+      "file": "pine-tv-taiwan-iteration-20261126-v6-reassign.pine",
+      "version": 6,
+      "sha256": "486372c17a4732e1639fc7aaf14caecdd210169a8b1118a6359dd28259b0dd97",
+      "editor_fingerprint": "21a8c8df"
+    },
+    "v6-initialization": {
+      "file": "pine-tv-taiwan-iteration-20261126-v6-initialization.pine",
+      "version": 6,
+      "sha256": "9b7fbb87f59fc66978313451470dadfe264d2b40a2bcd65024994f687ca70dd5",
+      "editor_fingerprint": "b4c0f416"
+    },
+    "v6-missing": {
+      "file": "pine-tv-taiwan-iteration-20261126-v6-missing.pine",
+      "version": 6,
+      "sha256": "7d5a4ede490c7ae7be8baffb89fa9a4b110352ea0974720bbca65ddb696c61d3",
+      "editor_fingerprint": "98d10cf0"
+    },
+    "v1-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v1-while.pine",
+      "version": 1,
+      "sha256": "97ba1cde345914e6bf484835981bb8ec0467e4f8d90fcbd19455b8cb5157fa3e",
+      "editor_fingerprint": "5daa7cff"
+    },
+    "v2-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v2-while.pine",
+      "version": 2,
+      "sha256": "02a570c5a44ff7f857364b54ba77c32b1dd5081d9298b82acf9da4af00e96898",
+      "editor_fingerprint": "11e665e7"
+    },
+    "v3-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v3-while.pine",
+      "version": 3,
+      "sha256": "4c0547c07d742b9930c7a31e8d4354194521b71d00d0e6bd00b618fe4b460ebc",
+      "editor_fingerprint": "33306d63"
+    },
+    "v4-while": {
+      "file": "pine-tv-taiwan-iteration-20261126-v4-while.pine",
+      "version": 4,
+      "sha256": "72cb606c7418200c7ea62fad9909a6e3162dd3d0c7e84828bcb7d96f6bcf57ad",
+      "editor_fingerprint": "00e799d3"
+    },
+    "v4-collections": {
+      "file": "pine-tv-taiwan-iteration-20261126-v4-collections.pine",
+      "version": 4,
+      "sha256": "30431849df096d47c9bf6793ebde0fbdabed1170462c54432db1645685160f60",
+      "editor_fingerprint": "d0b89a21"
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "v1-while",
+      "source": "v1-while",
+      "version": 1,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Script could not be translated from: |B|while counter < 3"
+        }
+      ]
+    },
+    {
+      "id": "v2-while",
+      "source": "v2-while",
+      "version": 2,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "no viable alternative at input 'counter'"
+        }
+      ]
+    },
+    {
+      "id": "v3-while",
+      "source": "v3-while",
+      "version": 3,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "syntax error at input 'counter'"
+        }
+      ]
+    },
+    {
+      "id": "v4-while",
+      "source": "v4-while",
+      "version": 4,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 4,
+          "column": 1,
+          "message": "'while' is not a valid type keyword in variable declaration"
+        }
+      ]
+    },
+    {
+      "id": "v4-collections",
+      "source": "v4-collections",
+      "version": 4,
+      "phase": "compile",
+      "entries": [
+        {
+          "line": 5,
+          "column": 1,
+          "message": "'item' is not a valid type keyword in variable declaration"
+        }
+      ]
+    }
+  ]
+}

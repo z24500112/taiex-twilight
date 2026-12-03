@@ -1,0 +1,29 @@
+[
+  {
+    "period": "2026-03-31",
+    "announcement_date": "2026-04-16",
+    "accepted_at": "2026-05-15T07:54:38-04:00",
+    "earnings_thousands_twd": 572479752,
+    "diluted_weighted_shares_thousands": 25931285,
+    "historical_intraday": "2026-04-16T09:00:00+08:00",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000278/a2026q1consolidatedreport-.htm"
+  },
+  {
+    "period": "2026-06-30",
+    "announcement_date": "2026-07-16",
+    "accepted_at": "2026-08-14T06:02:33-04:00",
+    "earnings_thousands_twd": 706561938,
+    "diluted_weighted_shares_thousands": 25931771,
+    "historical_intraday": "2026-07-16T13:30:00+08:00",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm"
+  },
+  {
+    "period": "2026-09-30",
+    "announcement_date": "2026-10-15",
+    "accepted_at": "2026-11-13T06:02:30-05:00",
+    "earnings_thousands_twd": 763064422,
+    "diluted_weighted_shares_thousands": 25931952,
+    "historical_intraday": "2026-10-15T13:35:00+08:00",
+    "statement": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm"
+  }
+]

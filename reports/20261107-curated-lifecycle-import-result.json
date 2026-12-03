@@ -1,0 +1,56 @@
+[
+    {
+        "key": "3073-resume",
+        "url": "https://www.tpex.org.tw/storage/eb_data/11206/11200051351.html",
+        "kind": "suspension",
+        "start": "2023-02-20",
+        "reason": "官方停止交易及恢復買賣公告",
+        "resume": "2023-06-21",
+        "symbol": "3073"
+    },
+    {
+        "key": "8080-resume",
+        "url": "https://www.tpex.org.tw/storage/eb_data/11301/11302001451.html",
+        "kind": "suspension",
+        "start": "2023-10-11",
+        "reason": "官方停止交易及恢復買賣公告",
+        "resume": "2024-01-24",
+        "symbol": "8080"
+    },
+    {
+        "key": "8080-resume-2022",
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTExMDAwMzkzMzEuaHRtbA%3D%3D&docId=MTExMDAwMzkzMzE%3D",
+        "kind": "suspension",
+        "start": "2022-04-07",
+        "reason": "官方停止交易及恢復買賣公告",
+        "resume": "2022-05-05",
+        "symbol": "8080"
+    },
+    {
+        "key": "00793B-termination",
+        "url": "https://www.tpex.org.tw/storage/eb_data/11508/11500053401.html",
+        "kind": "delisting",
+        "start": "2026-09-18",
+        "reason": "官方終止櫃檯買賣公告",
+        "resume": null,
+        "symbol": "00793B"
+    },
+    {
+        "key": "00847B-termination",
+        "url": "https://www.tpex.org.tw/storage/eb_data/11508/11500053691.html",
+        "kind": "delisting",
+        "start": "2026-10-05",
+        "reason": "官方終止櫃檯買賣公告",
+        "resume": null,
+        "symbol": "00847B"
+    },
+    {
+        "key": "5371-conversion-stop",
+        "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/annDetail?content_file=MTE1MDAwNTA1ODEuaHRtbA%3D%3D&docId=MTE1MDAwNTA1ODE%3D",
+        "kind": "suspension",
+        "start": "2026-08-24",
+        "reason": "股份轉換前停止交易；轉換基準日不當成復牌日",
+        "resume": null,
+        "symbol": "5371"
+    }
+]

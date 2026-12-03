@@ -1,0 +1,18 @@
+//@version=5
+indicator("TW conditional sessions 5", precision=0)
+prior() =>
+    [session.ismarket[1], session.isfirstbar[1], session.islastbar_regular[1]]
+start = timeframe.multiplier == 1 ? timestamp("Asia/Taipei", 2026, 11, 25, 13, 0) : timestamp("Asia/Taipei", 2026, 11, 20, 9, 0)
+selected = time >= start and (minute + hour) % 3 != 0
+plot(time_close, "End time")
+plot(volume, "Shares")
+[m, f, l] = if selected
+    prior()
+plot(selected ? 1 : 0, "Selected")
+plot(selected ? (m ? 1 : 0) : na, "m")
+plot(selected ? (na(m) ? 1 : 0) : na, "m na")
+plot(selected ? (f ? 1 : 0) : na, "f")
+plot(selected ? (na(f) ? 1 : 0) : na, "f na")
+plot(selected ? (l ? 1 : 0) : na, "l")
+plot(selected ? (na(l) ? 1 : 0) : na, "l na")
+plot(selected ? (session.islastbar_regular[1] ? 1 : 0) : na, "Chart last prev")

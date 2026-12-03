@@ -1,0 +1,793 @@
+{
+  "TWSE:2317": [
+    {
+      "date": "2022-03-31",
+      "available_at": "2022-05-16T15:25:13+08:00",
+      "document": "202201_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q1_consolidared_report(c).pdf",
+      "document_sha256": "198ea343012df7efb8d79802c550355265e5e2c74fefdbf9d742f8f1a94f94c4",
+      "pages": [
+        80
+      ],
+      "quarter": {
+        "basic_profit": 29450302,
+        "basic_shares": 13861508,
+        "basic_eps": "2.12",
+        "diluted_profit": 29500999,
+        "diluted_shares": 14155680,
+        "diluted_eps": "2.08"
+      }
+    },
+    {
+      "date": "2022-06-30",
+      "available_at": "2022-08-15T14:27:14+08:00",
+      "document": "202202_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q2_consolidared_report(c).pdf",
+      "document_sha256": "b3d9348fa3085a2d2cd47b52fba8207c39f1d87b7b57ba6165684f00a411efdc",
+      "pages": [
+        85,
+        86
+      ],
+      "quarter": {
+        "basic_profit": 33293979,
+        "basic_shares": 13861508,
+        "basic_eps": "2.40",
+        "diluted_profit": 33345438,
+        "diluted_shares": 14112868,
+        "diluted_eps": "2.36"
+      }
+    },
+    {
+      "date": "2022-09-30",
+      "available_at": "2022-11-30T14:29:52+08:00",
+      "document": "202203_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q3_consolidared_report(c)_1669703015.pdf",
+      "document_sha256": "415e0c65946cdf70cd181e386f5b52cb805c78cd173c5fcef28f2123da8ea46a",
+      "pages": [
+        86,
+        87
+      ],
+      "quarter": {
+        "basic_profit": 38759192,
+        "basic_shares": 13861508,
+        "basic_eps": "2.80",
+        "diluted_profit": 38811421,
+        "diluted_shares": 14135454,
+        "diluted_eps": "2.75"
+      },
+      "nine_month": {
+        "basic_profit": 101503473,
+        "basic_shares": 13861508,
+        "basic_eps": "7.32",
+        "diluted_profit": 101657858,
+        "diluted_shares": 14158913,
+        "diluted_eps": "7.18"
+      }
+    },
+    {
+      "date": "2022-12-31",
+      "available_at": "2023-03-16T17:42:10+08:00",
+      "document": "202204_2317_AI1-issuer.pdf",
+      "document_source": "https://image.honhai.com/financy_by_quarterly/2022Q4_consolidared_report(c).pdf",
+      "document_sha256": "a01ba3a09dd4bce80078df984bcf4046d23d149661940cf6fc85b2db5027402d",
+      "pages": [
+        81
+      ],
+      "annual": {
+        "basic_profit": 141482714,
+        "basic_shares": 13861508,
+        "basic_eps": "10.21",
+        "diluted_profit": 141658161,
+        "diluted_shares": 14086786,
+        "diluted_eps": "10.06"
+      }
+    },
+    {
+      "date": "2023-03-31",
+      "available_at": "2023-05-15T17:26:41+08:00",
+      "document": "202301_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "d48b1e4b1ae5597bb523f65ceee85411258d9ef0ae3991cacbefcf19355f7d8f",
+      "pages": [
+        75
+      ],
+      "quarter": {
+        "basic_profit": 12824695,
+        "basic_shares": 13861508,
+        "basic_eps": "0.93",
+        "diluted_profit": 12824695,
+        "diluted_shares": 14061104,
+        "diluted_eps": "0.91"
+      }
+    },
+    {
+      "date": "2023-06-30",
+      "available_at": "2023-08-14T18:20:35+08:00",
+      "document": "202302_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "28ec7f4a6c0b0582582a73ba5d6928ed9d97a5a0c1499361099d42c537653f44",
+      "pages": [
+        81,
+        82
+      ],
+      "quarter": {
+        "basic_profit": 33000547,
+        "basic_shares": 13861508,
+        "basic_eps": "2.38",
+        "diluted_profit": 33000547,
+        "diluted_shares": 14019370,
+        "diluted_eps": "2.35"
+      }
+    },
+    {
+      "date": "2023-09-30",
+      "available_at": "2023-11-14T18:36:17+08:00",
+      "document": "202303_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "eeaf8f323637a6e583e00fb28ba13da661c1fe5be2653d9d34065635a8f626d7",
+      "pages": [
+        81,
+        82
+      ],
+      "quarter": {
+        "basic_profit": 43127846,
+        "basic_shares": 13861508,
+        "basic_eps": "3.11",
+        "diluted_profit": 43127846,
+        "diluted_shares": 14044152,
+        "diluted_eps": "3.07"
+      },
+      "nine_month": {
+        "basic_profit": 88953088,
+        "basic_shares": 13861508,
+        "basic_eps": "6.42",
+        "diluted_profit": 88953088,
+        "diluted_shares": 14076725,
+        "diluted_eps": "6.32"
+      }
+    },
+    {
+      "date": "2023-12-31",
+      "available_at": "2024-03-15T19:14:37+08:00",
+      "document": "202304_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "cf7eed2bda33a1e9c276e3d8ca2f37c7ffc2a750622ada7528ca6e4ea81980d4",
+      "pages": [
+        80
+      ],
+      "annual": {
+        "basic_profit": 142098208,
+        "basic_shares": 13861508,
+        "basic_eps": "10.25",
+        "diluted_profit": 142098208,
+        "diluted_shares": 14105570,
+        "diluted_eps": "10.07"
+      }
+    },
+    {
+      "date": "2024-03-31",
+      "available_at": "2024-05-15T16:53:00+08:00",
+      "document": "202401_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "ce42afe1202a1bcfb204811cb6107048765f22136c6e3c991e4daf471f9e1ee7",
+      "pages": [
+        73
+      ],
+      "quarter": {
+        "basic_profit": 22008730,
+        "basic_shares": 13861508,
+        "basic_eps": "1.59",
+        "diluted_profit": 22008730,
+        "diluted_shares": 14057720,
+        "diluted_eps": "1.57"
+      }
+    },
+    {
+      "date": "2024-06-30",
+      "available_at": "2024-08-14T19:04:15+08:00",
+      "document": "202402_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "365c2d9cdf7c9708d4167fe9615c39cb72d030ed50e70bfed858e705e0992034",
+      "pages": [
+        81,
+        82
+      ],
+      "quarter": {
+        "basic_profit": 35045393,
+        "basic_shares": 13861508,
+        "basic_eps": "2.53",
+        "diluted_profit": 35045393,
+        "diluted_shares": 14012650,
+        "diluted_eps": "2.50"
+      }
+    },
+    {
+      "date": "2024-09-30",
+      "available_at": "2024-11-14T17:37:44+08:00",
+      "document": "202403_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "5e65fc52ba248ff2deabbab90d06933d000d7eabaa625c46ab0aa2091983cca3",
+      "pages": [
+        80,
+        81
+      ],
+      "quarter": {
+        "basic_profit": 49325069,
+        "basic_shares": 13882070,
+        "basic_eps": "3.55",
+        "diluted_profit": 49325069,
+        "diluted_shares": 14023775,
+        "diluted_eps": "3.52"
+      },
+      "nine_month": {
+        "basic_profit": 106379192,
+        "basic_shares": 13868412,
+        "basic_eps": "7.67",
+        "diluted_profit": 106379192,
+        "diluted_shares": 14065669,
+        "diluted_eps": "7.56"
+      }
+    },
+    {
+      "date": "2024-12-31",
+      "available_at": "2025-03-17T18:54:55+08:00",
+      "document": "202404_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "c93c08e05c6a458d1a05c47e5514844086ccb1e45f2990e586641a253e95daba",
+      "pages": [
+        81
+      ],
+      "annual": {
+        "basic_profit": 152705066,
+        "basic_shares": 13873779,
+        "basic_eps": "11.01",
+        "diluted_profit": 152705066,
+        "diluted_shares": 14146472,
+        "diluted_eps": "10.79"
+      }
+    },
+    {
+      "date": "2025-03-31",
+      "available_at": "2025-05-15T18:17:13+08:00",
+      "document": "202501_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6a9befcae52f2ec40b35e958f126aff1e2d77c401f6307f8a2e0e9c19b2355fe",
+      "pages": [
+        75
+      ],
+      "quarter": {
+        "basic_profit": 42108054,
+        "basic_shares": 13890219,
+        "basic_eps": "3.03",
+        "diluted_profit": 42108054,
+        "diluted_shares": 14132159,
+        "diluted_eps": "2.98"
+      }
+    },
+    {
+      "date": "2025-06-30",
+      "available_at": "2025-08-14T16:32:48+08:00",
+      "document": "202502_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "b93fcdab4258a78a600d737987c63b59fee74734276257e77fa45cde29142afb",
+      "pages": [
+        82,
+        83
+      ],
+      "quarter": {
+        "basic_profit": 44360558,
+        "basic_shares": 13890231,
+        "basic_eps": "3.19",
+        "diluted_profit": 44360558,
+        "diluted_shares": 14033686,
+        "diluted_eps": "3.16"
+      }
+    },
+    {
+      "date": "2025-09-30",
+      "available_at": "2025-11-14T15:35:05+08:00",
+      "document": "202503_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "381507eac36fdf688e8421011fb85e3bf391bca372405d61dd22e29115731ae2",
+      "pages": [
+        82,
+        83
+      ],
+      "quarter": {
+        "basic_profit": 57672785,
+        "basic_shares": 13894985,
+        "basic_eps": "4.15",
+        "diluted_profit": 57672785,
+        "diluted_shares": 14120835,
+        "diluted_eps": "4.08"
+      },
+      "nine_month": {
+        "basic_profit": 144141397,
+        "basic_shares": 13891829,
+        "basic_eps": "10.38",
+        "diluted_profit": 144141397,
+        "diluted_shares": 14138637,
+        "diluted_eps": "10.19"
+      }
+    },
+    {
+      "date": "2025-12-31",
+      "available_at": "2026-03-16T18:37:49+08:00",
+      "document": "202504_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e2c6a9e7b48014ab0139753e6e2f916c8f0129cf8b70c33fc1551d855154461d",
+      "pages": [
+        81
+      ],
+      "annual": {
+        "basic_profit": 189353852,
+        "basic_shares": 13917568,
+        "basic_eps": "13.61",
+        "diluted_profit": 189353852,
+        "diluted_shares": 14130702,
+        "diluted_eps": "13.40"
+      }
+    },
+    {
+      "date": "2026-03-31",
+      "available_at": "2026-05-15T17:36:43+08:00",
+      "document": "202601_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7d7f1df0d08257f49a1e112ab644665b586ab748609918335a57b4b664925d3d",
+      "pages": [
+        73
+      ],
+      "quarter": {
+        "basic_profit": 49919449,
+        "basic_shares": 14009135,
+        "basic_eps": "3.56",
+        "diluted_profit": 49919449,
+        "diluted_shares": 14196613,
+        "diluted_eps": "3.52"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "available_at": "2026-08-14T17:47:54+08:00",
+      "document": "202602_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "1eccbaff1bac424f7517931165da7809fb0c4a0b510bb8f416753c715e7378e8",
+      "pages": [
+        81,
+        82
+      ],
+      "quarter": {
+        "basic_profit": 59973771,
+        "basic_shares": 14039670,
+        "basic_eps": "4.27",
+        "diluted_profit": 59973771,
+        "diluted_shares": 14148816,
+        "diluted_eps": "4.24"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "available_at": "2026-11-16T16:52:24+08:00",
+      "document": "202603_2317_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7024ecf1b637771fa0218cd33cdf055d1079a6f8599635ceb6d3dd44fe37be67",
+      "pages": [
+        80,
+        81
+      ],
+      "quarter": {
+        "basic_profit": 77523689,
+        "basic_shares": 14074061,
+        "basic_eps": "5.51",
+        "diluted_profit": 77523689,
+        "diluted_shares": 14198610,
+        "diluted_eps": "5.46"
+      },
+      "nine_month": {
+        "basic_profit": 187416909,
+        "basic_shares": 14041193,
+        "basic_eps": "13.35",
+        "diluted_profit": 187416909,
+        "diluted_shares": 14188235,
+        "diluted_eps": "13.21"
+      }
+    }
+  ],
+  "TPEX:6488": [
+    {
+      "date": "2022-03-31",
+      "available_at": "2022-05-04T19:01:50+08:00",
+      "document": "202201_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "6884b5a8a001a2032ba30662d8761a84394de46ece86eedcc11d5f0ee9545c9e",
+      "pages": [
+        27
+      ],
+      "quarter": {
+        "basic_profit": 1745836,
+        "basic_shares": 435237,
+        "basic_eps": "4.01",
+        "diluted_profit": 1745836,
+        "diluted_shares": 435847,
+        "diluted_eps": "4.01"
+      }
+    },
+    {
+      "date": "2022-06-30",
+      "available_at": "2022-08-03T17:40:38+08:00",
+      "document": "202202_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "7de12b1d20dac9cf38183a754abb41fce5cf24c22ce9a1083cecb7824f66f34d",
+      "pages": [
+        27,
+        28
+      ],
+      "quarter": {
+        "basic_profit": 2716069,
+        "basic_shares": 435237,
+        "basic_eps": "6.24",
+        "diluted_profit": 2716069,
+        "diluted_shares": 435437,
+        "diluted_eps": "6.24"
+      }
+    },
+    {
+      "date": "2022-09-30",
+      "available_at": "2022-11-02T17:46:20+08:00",
+      "document": "202203_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "9deb7c2ef373413faabd6590498b867ca8600af3d9cdc17a5fcc0219b0e76a42",
+      "pages": [
+        28
+      ],
+      "quarter": {
+        "basic_profit": 5111138,
+        "basic_shares": 435237,
+        "basic_eps": "11.74",
+        "diluted_profit": 4772547,
+        "diluted_shares": 462737,
+        "diluted_eps": "10.31"
+      },
+      "nine_month": {
+        "basic_profit": 9573043,
+        "basic_shares": 435237,
+        "basic_eps": "22.00",
+        "diluted_profit": 10132620,
+        "diluted_shares": 463644,
+        "diluted_eps": "21.85"
+      }
+    },
+    {
+      "date": "2022-12-31",
+      "available_at": "2023-03-15T18:47:05+08:00",
+      "document": "202204_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e84b365c18517df74e3c4d873669ada6db8db6cb58c86139bb97fac055eea8d0",
+      "pages": [
+        52
+      ],
+      "annual": {
+        "basic_profit": 15367386,
+        "basic_shares": 435237,
+        "basic_eps": "35.31",
+        "diluted_profit": 15916557,
+        "diluted_shares": 463241,
+        "diluted_eps": "34.36"
+      }
+    },
+    {
+      "date": "2023-03-31",
+      "available_at": "2023-05-03T19:04:48+08:00",
+      "document": "202301_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "32e07445494d95f584c6c23d3d1d43349d6b16b6d983749cda0adc185a8bf7a5",
+      "pages": [
+        28
+      ],
+      "quarter": {
+        "basic_profit": 5000228,
+        "basic_shares": 435237,
+        "basic_eps": "11.49",
+        "diluted_profit": 4928928,
+        "diluted_shares": 460937,
+        "diluted_eps": "10.69"
+      }
+    },
+    {
+      "date": "2023-06-30",
+      "available_at": "2023-08-02T18:08:09+08:00",
+      "document": "202302_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "20a1a002a3465aaca8450f572d0b748800802e6a2422bd0e21ee876ca03d22a8",
+      "pages": [
+        31,
+        32
+      ],
+      "quarter": {
+        "basic_profit": 4789361,
+        "basic_shares": 435237,
+        "basic_eps": "11.00",
+        "diluted_profit": 4894897,
+        "diluted_shares": 456867,
+        "diluted_eps": "10.71"
+      }
+    },
+    {
+      "date": "2023-09-30",
+      "available_at": "2023-11-08T19:30:12+08:00",
+      "document": "202303_6488_AI1.pdf",
+      "document_source": "https://doc.twse.com.tw/server-java/t57sb01",
+      "document_sha256": "e50c97d83f1cc5d9b051118f9da6875626e8979a5cf8d02c76185a866e6904e4",
+      "pages": [
+        30,
+        31
+      ],
+      "quarter": {
+        "basic_profit": 5539242,
+        "basic_shares": 435237,
+        "basic_eps": "12.73",
+        "diluted_profit": 5600564,
+        "diluted_shares": 445324,
+        "diluted_eps": "12.58"
+      },
+      "nine_month": {
+        "basic_profit": 15328831,
+        "basic_shares": 435237,
+        "basic_eps": "35.22",
+        "diluted_profit": 15424389,
+        "diluted_shares": 454764,
+        "diluted_eps": "33.92"
+      }
+    },
+    {
+      "date": "2023-12-31",
+      "available_at": "2024-02-29T14:44:30+08:00",
+      "document": "202304_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_FY2023-Consolidated-Financial-Statements_CN.pdf",
+      "document_sha256": "c1ad293207f74c69838727dd56624545e8e009c9575fff2c2756edf768bd4050",
+      "pages": [
+        56
+      ],
+      "annual": {
+        "basic_profit": 19772048,
+        "basic_shares": 435384,
+        "basic_eps": "45.41",
+        "diluted_profit": 19851383,
+        "diluted_shares": 452100,
+        "diluted_eps": "43.91"
+      },
+      "q4_basic_difference": true
+    },
+    {
+      "date": "2024-03-31",
+      "available_at": "2024-05-08T19:13:16+08:00",
+      "document": "202401_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2023/05/GlobalWafers_2024Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abf1ef39a7d4e44e363b1180c07fdb9de2b5afa1e5dd52590f046402ac8ffabb",
+      "pages": [
+        30
+      ],
+      "quarter": {
+        "basic_profit": 3533833,
+        "basic_shares": 436114,
+        "basic_eps": "8.10",
+        "diluted_profit": 3556849,
+        "diluted_shares": 444054,
+        "diluted_eps": "8.01"
+      }
+    },
+    {
+      "date": "2024-06-30",
+      "available_at": "2024-08-07T19:18:28+08:00",
+      "document": "202402_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/GlobalWafers_2024Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "193cc47b856fe2da495e49d6218c87ade2e1bc4661de6bc13f59835397e1e07d",
+      "pages": [
+        31,
+        32
+      ],
+      "quarter": {
+        "basic_profit": 2879582,
+        "basic_shares": 478114,
+        "basic_eps": "6.02",
+        "diluted_profit": 2879582,
+        "diluted_shares": 478544,
+        "diluted_eps": "6.02"
+      }
+    },
+    {
+      "date": "2024-09-30",
+      "available_at": "2024-11-06T18:04:56+08:00",
+      "document": "202403_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/2024Q3_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "a2531f318a8ffcfbf9e103eb6a9b2e2e48a74d7af9b8b5237683d8f8e2e27b88",
+      "pages": [
+        32
+      ],
+      "quarter": {
+        "basic_profit": 2953918,
+        "basic_shares": 478113,
+        "basic_eps": "6.18",
+        "diluted_profit": 2953918,
+        "diluted_shares": 478871,
+        "diluted_eps": "6.17"
+      },
+      "nine_month": {
+        "basic_profit": 9367333,
+        "basic_shares": 464012,
+        "basic_eps": "20.19",
+        "diluted_profit": 9431286,
+        "diluted_shares": 476121,
+        "diluted_eps": "19.81"
+      }
+    },
+    {
+      "date": "2024-12-31",
+      "available_at": "2025-02-26T19:48:29+08:00",
+      "document": "202404_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2024/05/FY2024_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "3986818dedef48fe51ae279d963f40d7cc305b05f0208f5334d8b76c6ae702b3",
+      "pages": [
+        56
+      ],
+      "annual": {
+        "basic_profit": 9846070,
+        "basic_shares": 467527,
+        "basic_eps": "21.06",
+        "diluted_profit": 9910023,
+        "diluted_shares": 479759,
+        "diluted_eps": "20.66"
+      },
+      "q4_basic_issued_thousands": 478114,
+      "q4_basic_issued_page": 53
+    },
+    {
+      "date": "2025-03-31",
+      "available_at": "2025-05-07T18:47:29+08:00",
+      "document": "202501_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "cd489e25e92cd214f4bd12653e84444cdd121ca8fd4cbfeb37aacfbaaf914a8f",
+      "pages": [
+        29,
+        30
+      ],
+      "quarter": {
+        "basic_profit": 1456280,
+        "basic_shares": 478114,
+        "basic_eps": "3.05",
+        "diluted_profit": 1456280,
+        "diluted_shares": 478893,
+        "diluted_eps": "3.04"
+      }
+    },
+    {
+      "date": "2025-06-30",
+      "available_at": "2025-08-06T19:42:27+08:00",
+      "document": "202502_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/05/GlobalWafers_2025Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "f86eef8a50f2ea2466d3f27c7dbc2c932670e6bf506613e66858deb216825839",
+      "pages": [
+        29,
+        30
+      ],
+      "quarter": {
+        "basic_profit": 1681745,
+        "basic_shares": 478114,
+        "basic_eps": "3.52",
+        "diluted_profit": 1681745,
+        "diluted_shares": 478622,
+        "diluted_eps": "3.51"
+      }
+    },
+    {
+      "date": "2025-09-30",
+      "available_at": "2025-11-05T19:08:24+08:00",
+      "document": "202503_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/GlobalWafers_2025Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "85fe9a239051d415d169e3ea1bc7ed5bcdd8d4fddef34ea85bf4ce8f709331a0",
+      "pages": [
+        30
+      ],
+      "quarter": {
+        "basic_profit": 1969191,
+        "basic_shares": 478114,
+        "basic_eps": "4.12",
+        "diluted_profit": 1969191,
+        "diluted_shares": 478342,
+        "diluted_eps": "4.12"
+      },
+      "nine_month": {
+        "basic_profit": 5107216,
+        "basic_shares": 478114,
+        "basic_eps": "10.68",
+        "diluted_profit": 5107216,
+        "diluted_shares": 478930,
+        "diluted_eps": "10.66"
+      }
+    },
+    {
+      "date": "2025-12-31",
+      "available_at": "2026-03-10T15:58:39+08:00",
+      "document": "202504_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2025/11/FY2025_GlobalWafers-Financial-Statement_consolidated-CH.pdf",
+      "document_sha256": "4d2c363274b285512b661677e28a9afbca8a63f7cbf827af8d1ab0d3df278170",
+      "pages": [
+        53,
+        54
+      ],
+      "annual": {
+        "basic_profit": 7312028,
+        "basic_shares": 478114,
+        "basic_eps": "15.29",
+        "diluted_profit": 7312028,
+        "diluted_shares": 479278,
+        "diluted_eps": "15.26"
+      },
+      "q4_basic_issued_thousands": 478114,
+      "q4_basic_issued_page": 50
+    },
+    {
+      "date": "2026-03-31",
+      "available_at": "2026-05-11T16:07:12+08:00",
+      "document": "202601_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q1-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "30375d8441d746efdb292d41a9354b102bdbbd96a6495dcecf36f477218793ac",
+      "pages": [
+        28,
+        29
+      ],
+      "quarter": {
+        "basic_profit": 1895821,
+        "basic_shares": 478114,
+        "basic_eps": "3.97",
+        "diluted_profit": 1895821,
+        "diluted_shares": 478982,
+        "diluted_eps": "3.96"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "available_at": "2026-08-07T15:22:28+08:00",
+      "document": "202602_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q2-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "8b23bb27baa389809c0fb27c63fec020cf6af4cb30d302e30a7afae25c3b2819",
+      "pages": [
+        29
+      ],
+      "quarter": {
+        "basic_profit": 3779084,
+        "basic_shares": 478114,
+        "basic_eps": "7.90",
+        "diluted_profit": 3779084,
+        "diluted_shares": 478414,
+        "diluted_eps": "7.90"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "available_at": "2026-11-06T16:17:41+08:00",
+      "document": "202603_6488_AI1-issuer.pdf",
+      "document_source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/05/GlobalWafers_2026Q3-consolidated-financial-statement_CN.pdf",
+      "document_sha256": "abe8aa34ea65d7e2aa4ebc79e3d5d0f8c56ff55261ec212bd5160148b960acca",
+      "pages": [
+        30
+      ],
+      "quarter": {
+        "basic_profit": 1501354,
+        "basic_shares": 479201,
+        "basic_eps": "3.13",
+        "diluted_profit": 1501354,
+        "diluted_shares": 479533,
+        "diluted_eps": "3.13"
+      },
+      "nine_month": {
+        "basic_profit": 7176259,
+        "basic_shares": 478480,
+        "basic_eps": "15.00",
+        "diluted_profit": 7176259,
+        "diluted_shares": 479015,
+        "diluted_eps": "14.98"
+      }
+    }
+  ]
+}

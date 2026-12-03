@@ -1,0 +1,25 @@
+//@version=6
+indicator("Pine Taiwan Color Tint 6", precision=10)
+alphaOf(c) =>
+    (c == #12345600 or c == #12345600) ? 0 : (c == #12345601 or c == #12345601) ? 1 : (c == #12345619 or c == #12345619) ? 25 : (c == #1234561a or c == #1234561A) ? 26 : (c == #1234561b or c == #1234561B) ? 27 : (c == #1234561c or c == #1234561C) ? 28 : (c == #1234561d or c == #1234561D) ? 29 : (c == #1234561e or c == #1234561E) ? 30 : (c == #1234561f or c == #1234561F) ? 31 : (c == #12345620 or c == #12345620) ? 32 : (c == #12345621 or c == #12345621) ? 33 : (c == #12345622 or c == #12345622) ? 34 : (c == #12345623 or c == #12345623) ? 35 : (c == #12345624 or c == #12345624) ? 36 : (c == #12345625 or c == #12345625) ? 37 : (c == #12345626 or c == #12345626) ? 38 : (c == #123456fe or c == #123456FE) ? 254 : (c == #123456ff or c == #123456FF) ? 255 : -1
+slot = dayofmonth % 2
+chosen = slot == 0 ? 87.75 : 99.75
+shortConst = color.new(#123456, 87.75)
+longConst = color.new(#1234567B, 87.75)
+shortSeries = color.new(#123456, chosen)
+longSeries = color.new(#1234567B, chosen)
+outside = color.new(#1234567B, slot == 0 ? -1.25 : 101.25)
+outsideRgb = color.rgb(18, 52, 86, slot == 0 ? -1.25 : 101.25)
+plot(slot, "TWCN_slot")
+plot(alphaOf(shortConst), "TWCN_shortConstAlpha")
+plot(color.t(shortConst), "TWCN_shortConstT")
+plot(alphaOf(longConst), "TWCN_longConstAlpha")
+plot(color.t(longConst), "TWCN_longConstT")
+plot(alphaOf(shortSeries), "TWCN_shortSeriesAlpha")
+plot(color.t(shortSeries), "TWCN_shortSeriesT")
+plot(alphaOf(longSeries), "TWCN_longSeriesAlpha")
+plot(color.t(longSeries), "TWCN_longSeriesT")
+plot(alphaOf(outside), "TWCN_outsideAlpha")
+plot(color.t(outside), "TWCN_outsideT")
+plot(alphaOf(outsideRgb), "TWCN_outsideRgbAlpha")
+plot(color.t(outsideRgb), "TWCN_outsideRgbT")

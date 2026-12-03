@@ -1,0 +1,269 @@
+{
+  "captured": "2026-11-25",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 0.01,
+  "adjustDividends": false,
+  "cutoff": "2026-11-24",
+  "sources": {
+    "daily": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-daily.pine",
+      "version": 5,
+      "sha256": "1abd532763e31889171d84bee541eb112c46e8315991908d3e2be49182fe3f52",
+      "editorFingerprint": "70fbb16a"
+    },
+    "statement-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-statement-v5.pine",
+      "version": 5,
+      "sha256": "1af9d75e7f1d6b55e92c999e01281bff0d24cd8f4b0da0918a2ed9c69bc11e54",
+      "editorFingerprint": "9c0a36bb"
+    },
+    "statement-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-statement-v6.pine",
+      "version": 6,
+      "sha256": "1e0c19091d5d1dc5a32db3b8a8e4f9536641e64a784df2834f71b062629e02a8",
+      "editorFingerprint": "5ad39df9"
+    },
+    "numeric-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-numeric-v5.pine",
+      "version": 5,
+      "sha256": "5fa328fee6aaf38ead34410710d83c1f7a1316985b1d6333182a00d074266ec2",
+      "editorFingerprint": "c247ff54"
+    },
+    "numeric-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-numeric-v6.pine",
+      "version": 6,
+      "sha256": "0bc952c02cb35e1e2add18d1eeeb942a744b6217a0ccf6c33f56ba1e810ba5fd",
+      "editorFingerprint": "390992dc"
+    },
+    "ascii-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-ascii-v5.pine",
+      "version": 5,
+      "sha256": "d8122b0d2d24e6cea9e5faf4e17f1dd7a89ddb314fe3120d0aa8bfebb98aedcb",
+      "editorFingerprint": "1f46004f"
+    },
+    "ascii-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-ascii-v6.pine",
+      "version": 6,
+      "sha256": "641a9ebb5b762e3edc0ef3247ca2dd12c61346bfcb7df60b61d9f6add693de60",
+      "editorFingerprint": "744ac087"
+    },
+    "unicode-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-unicode-v5.pine",
+      "version": 5,
+      "sha256": "f27cc470a99f159a6d9a05e196cfc792b1877bcdcbe1de8b35d70c1fece80fdf",
+      "editorFingerprint": "de03dee8"
+    },
+    "branch-v5": {
+      "file": "pine-tv-taiwan-lower-timeframes-20261124-v5-branch.pine",
+      "version": 5,
+      "sha256": "5633680a204d81f973b29b3b469c9201c8124adc971061750e1ec7a0487ca9c7",
+      "editorFingerprint": "623a6211"
+    },
+    "branch-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-branch-v6.pine",
+      "version": 6,
+      "sha256": "b297c66216dfd38fb54b29f6d7ed1d9e68a78a42a21a2f3981e97e573cacba5d",
+      "editorFingerprint": "654018d5"
+    },
+    "long-v5": {
+      "file": "pine-tv-taiwan-lower-timeframes-20261124-v5-long.pine",
+      "version": 5,
+      "sha256": "bdef39d8542dc0dedd1b163f7c74aa63cb0edb80387032efbb40b7cbb627b3b5",
+      "editorFingerprint": "a20cb30c"
+    },
+    "switch-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-switch-v6.pine",
+      "version": 6,
+      "sha256": "8ccac03963e7749f8f6c3aa1442561ba799f6814b46a3d501615b7415d5432c2",
+      "editorFingerprint": "0eb4416c"
+    },
+    "overflow-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-overflow-v5.pine",
+      "version": 5,
+      "sha256": "be8a490cdec21377d9569cfa6007db890ec6910c5901ba064c71fd272f53afb3",
+      "editorFingerprint": "7f297655"
+    },
+    "overflow-v6": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-overflow-v6.pine",
+      "version": 6,
+      "sha256": "262e114122e1c32a6a37e677c5215b184155c21fa96d0ac446f796192060e8b8",
+      "editorFingerprint": "e14018bb"
+    },
+    "unicode-overflow-v5": {
+      "file": "pine-tv-taiwan-conditional-limits-20261125-unicode-overflow-v5.pine",
+      "version": 5,
+      "sha256": "6b2cbe4edef5203625715a027ba3d75fbdaede057d73d90159a7a427182982eb",
+      "editorFingerprint": "c6f47fa3"
+    }
+  },
+  "captures": [
+    {
+      "id": "daily",
+      "program": "daily",
+      "marker": "TWDAY",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-daily.csv.gz",
+      "rows": 7852,
+      "lines": 7853,
+      "first": 778726800000,
+      "last": 1795482000000,
+      "csv_sha256": "49da1f5e16ef5f740d49e8f306e16a90dcb067dc015eec4ec7deb08d8deaf34d",
+      "capturedAt": "2026-11-24T18:05:01.354Z"
+    },
+    {
+      "id": "statement-v5",
+      "program": "statement-v5",
+      "marker": "TWCOND",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-statement-v5.csv.gz",
+      "rows": 16,
+      "lines": 21,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "1a8aa9da1326e848039f47650e472e0fb937d11b4414411001fdadeefbff2794",
+      "capturedAt": "2026-11-24T18:03:24.375Z"
+    },
+    {
+      "id": "statement-v6",
+      "program": "statement-v6",
+      "marker": "TWCOND",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-statement-v6.csv.gz",
+      "rows": 16,
+      "lines": 21,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "1a8aa9da1326e848039f47650e472e0fb937d11b4414411001fdadeefbff2794",
+      "capturedAt": "2026-11-24T18:04:41.260Z"
+    },
+    {
+      "id": "numeric-v5",
+      "program": "numeric-v5",
+      "marker": "TWNUM",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-numeric-v5.csv.gz",
+      "rows": 16,
+      "lines": 16,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "eadc715d6fda1f6713683ae4ccb2954165ddd57dde53136e05b0415de90f3e7a",
+      "capturedAt": "2026-11-24T18:08:03.427Z"
+    },
+    {
+      "id": "numeric-v6",
+      "program": "numeric-v6",
+      "marker": "TWNUM",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-numeric-v6.csv.gz",
+      "rows": 16,
+      "lines": 16,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "eadc715d6fda1f6713683ae4ccb2954165ddd57dde53136e05b0415de90f3e7a",
+      "capturedAt": "2026-11-24T18:07:45.877Z"
+    },
+    {
+      "id": "ascii-v5",
+      "program": "ascii-v5",
+      "marker": "TWSTR",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-ascii-v5.csv.gz",
+      "rows": 16,
+      "lines": 16,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "dcafcab36e8d410ad0ac69f1ad6d4aa45b53c79a9c3c260fd4fb5970d7e1e9e4",
+      "capturedAt": "2026-11-24T18:05:45.515Z"
+    },
+    {
+      "id": "ascii-v6",
+      "program": "ascii-v6",
+      "marker": "TWSTR",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-ascii-v6.csv.gz",
+      "rows": 16,
+      "lines": 16,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "7311797878760615b01dcb7fcfbdba8f73384e43844e9bbda25b4465ed13e4d1",
+      "capturedAt": "2026-11-24T18:07:04.678Z"
+    },
+    {
+      "id": "unicode-v5",
+      "program": "unicode-v5",
+      "marker": "TWSTR",
+      "file": "pine-tv-taiwan-conditional-limits-20261125-unicode-v5.csv.gz",
+      "rows": 16,
+      "lines": 16,
+      "first": 1793667600000,
+      "last": 1795482000000,
+      "csv_sha256": "bf7c93924eab20ce04ffd3c2a3c7229ccf9ca4a611d84e8d7c05e0ab15781c35",
+      "capturedAt": "2026-11-24T18:07:26.764Z"
+    }
+  ],
+  "diagnostics": [
+    {
+      "program": "branch-v5",
+      "phase": "compile",
+      "line": 14,
+      "column": 5,
+      "message": "Return type of one of the 'if' or 'switch' blocks is not compatible with return type of other block(s) (void; series string)"
+    },
+    {
+      "program": "branch-v6",
+      "phase": "compile",
+      "line": 14,
+      "column": 5,
+      "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+    },
+    {
+      "program": "switch-v6",
+      "phase": "compile",
+      "line": 4,
+      "column": 5,
+      "message": "Return type of one of the \"if\" or \"switch\" blocks is not compatible with return type of other block(s) (void; series string) (CE10235)"
+    },
+    {
+      "program": "long-v5",
+      "phase": "runtime",
+      "bar": 7841,
+      "length": 4113,
+      "limit": 4096,
+      "message": "Error on bar 7841: String is too long 4113, max allowed length is 4096.",
+      "code": "RE10000",
+      "stack": [
+        "emitChild():15",
+        "#main():26"
+      ]
+    },
+    {
+      "program": "overflow-v5",
+      "phase": "runtime",
+      "bar": 3,
+      "length": 4097,
+      "limit": 4096,
+      "message": "Error on bar 3: String is too long 4097, max allowed length is 4096.",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "program": "overflow-v6",
+      "phase": "runtime",
+      "bar": 3,
+      "length": 40961,
+      "limit": 40960,
+      "message": "Error on bar 3: String is too long 40961, max allowed length is 40960.",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "program": "unicode-overflow-v5",
+      "phase": "runtime",
+      "bar": 0,
+      "length": 6144,
+      "limit": 4096,
+      "message": "Error on bar 0: String is too long 6144, max allowed length is 4096.",
+      "line": 7,
+      "column": 1
+    }
+  ]
+}

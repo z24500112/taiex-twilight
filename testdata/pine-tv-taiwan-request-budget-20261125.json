@@ -1,0 +1,1111 @@
+{
+  "source": "TradingView in-app browser, Pine Editor, chart CSV and native diagnostics",
+  "captured_through": "2026-11-25T02:04:42.674Z",
+  "layout": "Pine 相容性驗證",
+  "chart": "https://www.tradingview.com/chart/G09bibgs/",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "session": "regular",
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "mintick": 5,
+  "chartType": "Candles",
+  "adjustDividends": false,
+  "window": [
+    "2026-11-03",
+    "2026-11-24"
+  ],
+  "first": 1793667600000,
+  "last": 1795482000000,
+  "exactSource": true,
+  "nativeInputs": {
+    "cross": {
+      "file": "pine-tv-taiwan-self-actions-20261124-3321-1D-v6-history.csv.gz",
+      "packed_sha256": "00317e5f8f6b34d22a838cb7fcdec47b18c2e5a67a8ca25f2759e4a9966c22b4"
+    },
+    "splits": {
+      "file": "internal/httpapi/pine_split_notices.json",
+      "sha256": "621f8c258271502baaf1242e31162d514f82f1500f3c1c736e59fd6f88995f0e"
+    }
+  },
+  "sources": {
+    "v6-auto-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-40.pine",
+      "title": "Pine TW Request 6 auto 40",
+      "sha256": "c3a91901c2ada0215695630af90013955fea4293a6f9d97242fc5f8e805f22b4",
+      "editor_fingerprint": "b6bcce32"
+    },
+    "v6-auto-41": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-41.pine",
+      "title": "Pine TW Request 6 auto 41",
+      "sha256": "2078c7079ddd7c644cd2058386d57f2e3e0e253f084bd6840f6785badd4cd976",
+      "editor_fingerprint": "4a632321"
+    },
+    "v6-auto-duplicate": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-duplicate.pine",
+      "title": "Pine TW Request 6 auto duplicate",
+      "sha256": "8bd15433548a70f0f49b1c81a864595468367f0c547c70760add130daacfc0c7",
+      "editor_fingerprint": "af2a43d6"
+    },
+    "v6-auto-defaults": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-defaults.pine",
+      "title": "Pine TW Request 6 auto defaults",
+      "sha256": "69e6e525f25e3a93fcef6d98fedc3ee6094df502abc66e6a18d51c30f2be30d4",
+      "editor_fingerprint": "3e52e99a"
+    },
+    "v6-auto-frame": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-frame.pine",
+      "title": "Pine TW Request 6 auto frame",
+      "sha256": "4df45d8a412983160056ac6607153413cf43ce948be06b2754457f394a0151d5",
+      "editor_fingerprint": "05339c43"
+    },
+    "v6-auto-empty": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-empty.pine",
+      "title": "Pine TW Request 6 auto empty",
+      "sha256": "41c1f98f3854c3258dee37f4c058b2600dbda9b168fd406445aaa8f69abd0a95",
+      "editor_fingerprint": "4aa3f99b"
+    },
+    "v6-auto-symbol": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-symbol.pine",
+      "title": "Pine TW Request 6 auto symbol",
+      "sha256": "9584c27826f5f5f1be44d06251f6012fe0b81b011452e9b627ec728a707a8447",
+      "editor_fingerprint": "3cba23fd"
+    },
+    "v6-auto-money": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-money.pine",
+      "title": "Pine TW Request 6 auto money",
+      "sha256": "71b392d5056d541e511bbc9402ecfbe1bea8d0f6a61988d02651e2a65bbf3541",
+      "editor_fingerprint": "58512462"
+    },
+    "v6-auto-scope": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-scope.pine",
+      "title": "Pine TW Request 6 auto scope",
+      "sha256": "a6852cedd0546d2c645c0db28d7f1c8b97d33222a20e208b52ea63d6d78f1411",
+      "editor_fingerprint": "3be2c068"
+    },
+    "v6-auto-scope-twin": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-scope-twin.pine",
+      "title": "Pine TW Request 6 auto scope-twin",
+      "sha256": "5d899fb37722df5b12a710b09369d134090ae44f188fd78591d7535f4559f4b2",
+      "editor_fingerprint": "9569bd2f"
+    },
+    "v6-auto-gaps": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-gaps.pine",
+      "title": "Pine TW Request 6 auto gaps",
+      "sha256": "ed741ca5c5d869de07a765a57ca544d7e7f1e3d60d24114185f72dbe0e237e1a",
+      "editor_fingerprint": "a7a1248a"
+    },
+    "v6-auto-ahead": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-ahead.pine",
+      "title": "Pine TW Request 6 auto ahead",
+      "sha256": "e06e041b2f44f4851a7b7372459d4dd5fe921a5954f9dbc433535b3807abbdfb",
+      "editor_fingerprint": "4d867aa6"
+    },
+    "v6-auto-ignore": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-ignore.pine",
+      "title": "Pine TW Request 6 auto ignore",
+      "sha256": "d00a8e17f4f03c6477dc1fa2f8ea015b4b520a6e367fbe1228bb60a25cd009a4",
+      "editor_fingerprint": "4797950d"
+    },
+    "v6-auto-history": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-history.pine",
+      "title": "Pine TW Request 6 auto history",
+      "sha256": "2fa8041a9c35960545e712a180ee15a6bebc97eb467392a65a5da8aac68e5092",
+      "editor_fingerprint": "5aa0960b"
+    },
+    "v6-auto-mixed": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-mixed.pine",
+      "title": "Pine TW Request 6 auto mixed",
+      "sha256": "0c474c7b85bc05e8bd9f35896442c658bdff6a8fc169e434678ccbedcf7bc07a",
+      "editor_fingerprint": "cd821b39"
+    },
+    "v6-auto-mixed-over": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-mixed-over.pine",
+      "title": "Pine TW Request 6 auto mixed-over",
+      "sha256": "c798818a237176b6604f75da46f7e24feee519b0b1e66d399e5cd032b7401fe4",
+      "editor_fingerprint": "79285ea4"
+    },
+    "v5-auto-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-40.pine",
+      "title": "Pine TW Request 5 auto 40",
+      "sha256": "4f896adc256442a8be0039d0c46bc5da79436f5b0f982308c483f7466bc45f4a",
+      "editor_fingerprint": "50655244"
+    },
+    "v5-auto-41": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-41.pine",
+      "title": "Pine TW Request 5 auto 41",
+      "sha256": "220ea394cd5a9f55a082f50e19e522f8c17bd96b0ef3e0d4a8b87e94e1520a1b",
+      "editor_fingerprint": "805f66f3"
+    },
+    "v5-auto-duplicate": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-duplicate.pine",
+      "title": "Pine TW Request 5 auto duplicate",
+      "sha256": "a568c61ab6be3b66d09bbd4ef9393aacb01358d3971af917ac4b91aaaf467550",
+      "editor_fingerprint": "6762f628"
+    },
+    "v5-auto-defaults": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-defaults.pine",
+      "title": "Pine TW Request 5 auto defaults",
+      "sha256": "86c0a584ec9c86493639df51ceb9f88306c1cfe07a13eed0a587398e293ff7a7",
+      "editor_fingerprint": "f473159c"
+    },
+    "v5-auto-frame": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-frame.pine",
+      "title": "Pine TW Request 5 auto frame",
+      "sha256": "e09a640a18c333af9185b9eb5e7dc2e254f406a005676d6446c13e4b813e5a6a",
+      "editor_fingerprint": "4599acc5"
+    },
+    "v5-auto-symbol": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-symbol.pine",
+      "title": "Pine TW Request 5 auto symbol",
+      "sha256": "a489f04b8379b2ea62ac22567621aa2ae6523534f5835e98665df27f6ba51db4",
+      "editor_fingerprint": "92f62cd3"
+    },
+    "v6-static-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-static-40.pine",
+      "title": "Pine TW Request 6 static 40",
+      "sha256": "bba2565f259c50eb6f36d5972733b1690c5c601d61b3f22f2a40b5cc404d0ae2",
+      "editor_fingerprint": "d25ec911"
+    },
+    "v6-static-41": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-static-41.pine",
+      "title": "Pine TW Request 6 static 41",
+      "sha256": "2a893f7e5e6fea04c5581430cd5234907a9b12336a508eb0bf8a347afbce19ad",
+      "editor_fingerprint": "11f2e72e"
+    },
+    "v5-dynamic-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-40.pine",
+      "title": "Pine TW Request 5 dynamic 40",
+      "sha256": "7ebe93c310be2c95592ba32578c99e3001c9810e4632079d2b097441acad17c6",
+      "editor_fingerprint": "ff252503"
+    },
+    "v5-dynamic-41": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-41.pine",
+      "title": "Pine TW Request 5 dynamic 41",
+      "sha256": "139c77d4a4503f14ce9208b7b896a34a15050b590fcf66c7da5834c81362f8f8",
+      "editor_fingerprint": "7185dcba"
+    },
+    "v6-auto-currency": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-currency.pine",
+      "title": "Pine TW Request 6 auto currency",
+      "sha256": "13aeb8528aa1d22f26d479fa77d7ea1566b79b1f7030bc6440e2c9c8ef31eb88",
+      "editor_fingerprint": "bfc3fe6c"
+    },
+    "v6-auto-lower": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-lower.pine",
+      "title": "Pine TW Request 6 auto lower",
+      "sha256": "67ef375116b2d4d5b16a3453a3438e370a91cc41e810f1d9ff0a57f587105f33",
+      "editor_fingerprint": "49a80959"
+    },
+    "v6-auto-split": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-split.pine",
+      "title": "Pine TW Request 6 auto split",
+      "sha256": "648de3cd981dff80fec2f6db816722d2ab0f3d9890b07e2a0fc85b835e3f6be9",
+      "editor_fingerprint": "32257698"
+    },
+    "v6-auto-split-pair": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-split-pair.pine",
+      "title": "Pine TW Request 6 auto split-pair",
+      "sha256": "16d14496ed7459ed8e37fc51414ab75360f2c88100f57b124deb4fe833e05f92",
+      "editor_fingerprint": "72ce8653"
+    },
+    "v6-auto-lower-frame": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-lower-frame.pine",
+      "title": "Pine TW Request 6 auto lower-frame",
+      "sha256": "f337b2c78311e643bd48eb3c60525533c7b4a9e446e91767fd0dd04552244482",
+      "editor_fingerprint": "6a916b0b"
+    },
+    "v6-auto-lower-defaults": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-lower-defaults.pine",
+      "title": "Pine TW Request 6 auto lower-defaults",
+      "sha256": "7f80059b1e3d463a294a8aa897aa1e82147c3ca83118b4fb56620f20d7f0ad30",
+      "editor_fingerprint": "559dd8f3"
+    },
+    "v6-auto-resolved-symbol": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-resolved-symbol.pine",
+      "title": "Pine TW Request 6 auto resolved-symbol",
+      "sha256": "9b85e390d7e92e8eaf4c571ef62af3efdbdab2476207efd3ed4c704e1f8d8c5d",
+      "editor_fingerprint": "d9d90475"
+    },
+    "v6-auto-loop-limit": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-loop-limit.pine",
+      "title": "Pine TW Request 6 auto loop-limit",
+      "sha256": "0bdc838704057d5af61df746c559dd2cdb23cbc51bd862a446b3337c50b52fd0",
+      "editor_fingerprint": "2d887807"
+    },
+    "v6-auto-loop-repeat": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-loop-repeat.pine",
+      "title": "Pine TW Request 6 auto loop-repeat",
+      "sha256": "e9dc6e5f5c88f158ddb65b0683f5a8e0d0b187fc4b763172878289a441d04b11",
+      "editor_fingerprint": "b46ffb52"
+    },
+    "v6-auto-cross-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-cross-40.pine",
+      "title": "Pine TW Request 6 auto cross-40",
+      "sha256": "0beba9b42a37ab71bd444fb10f60d6098a3593eea5b2f239137155f21768f64e",
+      "editor_fingerprint": "4111b60a"
+    },
+    "v6-auto-cross-41": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-cross-41.pine",
+      "title": "Pine TW Request 6 auto cross-41",
+      "sha256": "39117b9b3d9505a15160ee2ba3dcc17550ee1f0d92054bc06f5bd5b2dcc39aa8",
+      "editor_fingerprint": "30144654"
+    },
+    "v5-dynamic-cross-40": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-cross-40.pine",
+      "title": "Pine TW Request 5 dynamic cross-40",
+      "sha256": "c3c161815b561cf101d45056b243527b85561b694baac06c4fd89b6fcff7de52",
+      "editor_fingerprint": "13e5cee1"
+    },
+    "v6-auto-currency-input": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-currency-input.pine",
+      "title": "Pine TW Request 6 auto currency input",
+      "sha256": "d255d65ffce4f35c905cea7912fd4a957f384dde4c180f4a97baebdb71c8db87",
+      "editor_fingerprint": "bc6cad3a"
+    },
+    "v6-auto-currency-different": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-currency-different.pine",
+      "title": "Pine TW Request 6 auto currency different",
+      "sha256": "d19a9ecf2b600dc5ae01025ab6745c092f7f7231a8cb5c26e7b3ea35b5b840f4",
+      "editor_fingerprint": "c30510de"
+    },
+    "v6-auto-symbol-identity": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-symbol-identity.pine",
+      "title": "Pine TW Request 6 auto symbol identity",
+      "sha256": "83a9f8224175e7a27c97bb1b6d88fdbb9eb7ec1f22278dc492bf5a994b57748c",
+      "editor_fingerprint": "66c2838a"
+    },
+    "v5-dynamic-frame": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-frame.pine",
+      "title": "Pine TW Request 5 dynamic frame",
+      "sha256": "96955e9438ef978c483f29794315e38c6a33a0d054a66424db9f056116a6a768",
+      "editor_fingerprint": "c96a6976"
+    },
+    "v5-auto-scope": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-scope.pine",
+      "title": "Pine TW Request 5 auto scope",
+      "sha256": "4907eb507fb3dd61d1bc1fbd4544a2afa3d513b63afcd7c3daba0ca48b212de8",
+      "editor_fingerprint": "0ec89af6"
+    },
+    "v5-auto-scope-twin": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-scope-twin.pine",
+      "title": "Pine TW Request 5 auto scope-twin",
+      "sha256": "80da25808531e0b238df1f21cbd5f7871fc5e8d7e0c7a1cde71daad5c9038f96",
+      "editor_fingerprint": "5576bd0d"
+    },
+    "v5-auto-currency": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-currency.pine",
+      "title": "Pine TW Request 5 auto currency",
+      "sha256": "bea558ec3d1d84a582db11b4b67d7ce865d0a78a0e4086c72a71c48fa8b22242",
+      "editor_fingerprint": "a01247ca"
+    },
+    "v5-auto-mixed-over": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-mixed-over.pine",
+      "title": "Pine TW Request 5 auto mixed-over",
+      "sha256": "5f8946824efa596a53ce9025f9e4a07ac90649ff90b2095a069517be7528360d",
+      "editor_fingerprint": "c39dec96"
+    },
+    "v5-dynamic-currency": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-currency.pine",
+      "title": "Pine TW Request 5 dynamic currency",
+      "sha256": "9c0202dd8dbd7235cd010df94c577b67e2ac2778c6d93e0c367380509d3506eb",
+      "editor_fingerprint": "2b6684eb"
+    },
+    "v5-auto-unused": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-unused.pine",
+      "title": "Pine TW Fixed unused 41",
+      "sha256": "425a1434ff2f5e3ca5a81c0350611c020289dfd40e6a74401221d345bdd5610f",
+      "editor_fingerprint": "93729c34"
+    },
+    "v5-auto-bound-over": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-bound-over.pine",
+      "title": "Pine TW Fixed bound 41",
+      "sha256": "3c29324c0d63e9ddc96352bf560e8b45f9f9a94b1e95c3e7cb0f8860603feeb7",
+      "editor_fingerprint": "8c0a0e3f"
+    },
+    "v5-auto-bound": {
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-bound.pine",
+      "title": "Pine TW Fixed bound 40",
+      "sha256": "54e8b22174fd8895965f6f704255a4c905a6100e85604cb0ee0b7730fea5c91d",
+      "editor_fingerprint": "535a927f"
+    }
+  },
+  "captures": [
+    {
+      "id": "v6-auto-40",
+      "version": 6,
+      "mode": "auto",
+      "kind": "40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (153).csv",
+      "csv_sha256": "fc0e1743cedc561857fa97e55e801dfdfa95058e4a17357b4f50276621ff0523",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-duplicate",
+      "version": 6,
+      "mode": "auto",
+      "kind": "duplicate",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-duplicate.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (154).csv",
+      "csv_sha256": "2890ab22fb197eda03ef223dd0c4840af5b8820b249fed4f82a5edab3d1a316f",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-defaults",
+      "version": 6,
+      "mode": "auto",
+      "kind": "defaults",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-defaults.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (155).csv",
+      "csv_sha256": "0a99f6935ba083f2d420a031d74cfe6f2579cddeae1c2b6e924069cacfe4d3db",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-scope",
+      "version": 6,
+      "mode": "auto",
+      "kind": "scope",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-scope.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (156).csv",
+      "csv_sha256": "d2076aa67cd1dd537435d02ab51d714abd0b974ffcaa439f5a53043b09e41083",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-scope-twin",
+      "version": 6,
+      "mode": "auto",
+      "kind": "scope-twin",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-scope-twin.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (157).csv",
+      "csv_sha256": "ad93089e028199be43a3d8f0a0caa0b4dc2fb8975beea85ae1bce05d41cac0bf",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-mixed",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mixed",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-mixed.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (158).csv",
+      "csv_sha256": "f251d94e975403418202478d53e3ddb91ada908bf187ade1058c3ba9ac60b26f",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-mixed-over",
+      "version": 6,
+      "mode": "auto",
+      "kind": "mixed-over",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-mixed-over.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (159).csv",
+      "csv_sha256": "f3e9c79bdad0c70ffdab7f8a0910105c39d86f86f079632dbb9becc9deb4eccc",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-40",
+      "version": 5,
+      "mode": "auto",
+      "kind": "40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (160).csv",
+      "csv_sha256": "f648bffda3be8b57fe264eab15e8a2729a5729ef28122cff6049ead4b884adf0",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-duplicate",
+      "version": 5,
+      "mode": "auto",
+      "kind": "duplicate",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-duplicate.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (161).csv",
+      "csv_sha256": "9a5375f66c3041647259e55bcedebe04e53d4665604e82c178d4433545f1021f",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-defaults",
+      "version": 5,
+      "mode": "auto",
+      "kind": "defaults",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-defaults.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (162).csv",
+      "csv_sha256": "a1b311377aff211114f2e76757237c1b2ac53f3b86bd8684ef1e73cf953c7f68",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-static-40",
+      "version": 6,
+      "mode": "static",
+      "kind": "40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-static-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (163).csv",
+      "csv_sha256": "58e50e5badb57a1d8168e3e4d98644361b025e40f46eeb5679a7c2edd33e6a8b",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-dynamic-40",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (164).csv",
+      "csv_sha256": "3f592eb1183e7ec3590f002aff5ed5ee0fc69de872189ce2710cabd3159a203b",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-currency",
+      "version": 6,
+      "mode": "auto",
+      "kind": "currency",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-currency.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (165).csv",
+      "csv_sha256": "ecc8db8444dbb08256ec1a0c2ae215d4946a51425b7ef5f0e44964ad4754922e",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-lower-defaults",
+      "version": 6,
+      "mode": "auto",
+      "kind": "lower-defaults",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra",
+        "TWBR Other"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-lower-defaults.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (166).csv",
+      "csv_sha256": "a8ae8b1c74717b37e7bb3d33763ddbdc887f23949e89d248f74338fe578fa8ec",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-loop-repeat",
+      "version": 6,
+      "mode": "auto",
+      "kind": "loop-repeat",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-loop-repeat.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (167).csv",
+      "csv_sha256": "d04e8fdf8f6d78f7b8b115f8367a6a406bfc3d0215feb7bd96f1f1a871a83f47",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-cross-40",
+      "version": 6,
+      "mode": "auto",
+      "kind": "cross-40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-cross-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (168).csv",
+      "csv_sha256": "defea77b449650320d4a40c484dcc396f40499c170956066d6f1347958a2ae54",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-dynamic-cross-40",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "cross-40",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-cross-40.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (169).csv",
+      "csv_sha256": "48460cf3a7f2b4e38bc258f4e70aff127f3b622ffac090213b0c10209a95c037",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-currency-input",
+      "version": 6,
+      "mode": "auto",
+      "kind": "currency-input",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-currency-input.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (170).csv",
+      "csv_sha256": "22b9567e6bf93ac74db58d6d6e00f927d0d322342124b8e1c13cf9db35d3229f",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v6-auto-symbol-identity",
+      "version": 6,
+      "mode": "auto",
+      "kind": "symbol-identity",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra",
+        "TWBR Other"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v6-auto-symbol-identity.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (171).csv",
+      "csv_sha256": "12d4161406b14684a805bb76c9258d35132714df6eac9edce055d878de6944ec",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-scope",
+      "version": 5,
+      "mode": "auto",
+      "kind": "scope",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-scope.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (172).csv",
+      "csv_sha256": "803abf3155fa82a4da81bd591690b6d7357e98ae9204377e695b9680ee49ea20",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-scope-twin",
+      "version": 5,
+      "mode": "auto",
+      "kind": "scope-twin",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-scope-twin.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (173).csv",
+      "csv_sha256": "5987ad0ba62afd8cf9224db7fc2c871460bc2de818e8acebff3cca1fb2109582",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-dynamic-currency",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "currency",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-dynamic-currency.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (174).csv",
+      "csv_sha256": "a5aa63c09f18d7bc22dc3692f036754723d7ad74b13017f0fc7519b02894921b",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-unused",
+      "version": 5,
+      "mode": "auto",
+      "kind": "unused",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-unused.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (175).csv",
+      "csv_sha256": "ec8514deaacb8167562a3c11075eeb26157e9af6c0f7e6cb19417f17b72f3a85",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    },
+    {
+      "id": "v5-auto-bound",
+      "version": 5,
+      "mode": "auto",
+      "kind": "bound",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "file": "pine-tv-taiwan-request-budget-20261125-v5-auto-bound.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (176).csv",
+      "csv_sha256": "8423ffc1353b1c30aa168817d398c7f1bb6771696b8a1b78192af78d9a8ef7af",
+      "exportRows": 454,
+      "exportFirst": 1736384400000,
+      "exportLast": 1795568400000
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v6-auto-41",
+      "version": 6,
+      "mode": "auto",
+      "kind": "41",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-frame",
+      "version": 6,
+      "mode": "auto",
+      "kind": "frame",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-empty",
+      "version": 6,
+      "mode": "auto",
+      "kind": "empty",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-symbol",
+      "version": 6,
+      "mode": "auto",
+      "kind": "symbol",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-money",
+      "version": 6,
+      "mode": "auto",
+      "kind": "money",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-gaps",
+      "version": 6,
+      "mode": "auto",
+      "kind": "gaps",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-ahead",
+      "version": 6,
+      "mode": "auto",
+      "kind": "ahead",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-ignore",
+      "version": 6,
+      "mode": "auto",
+      "kind": "ignore",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-history",
+      "version": 6,
+      "mode": "auto",
+      "kind": "history",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v5-auto-41",
+      "version": 5,
+      "mode": "auto",
+      "kind": "41",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v5-auto-frame",
+      "version": 5,
+      "mode": "auto",
+      "kind": "frame",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v5-auto-symbol",
+      "version": 5,
+      "mode": "auto",
+      "kind": "symbol",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v6-static-41",
+      "version": 6,
+      "mode": "static",
+      "kind": "41",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v5-dynamic-41",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "41",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "at": "#main () : 44",
+      "limit": 40,
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 44"
+    },
+    {
+      "id": "v6-auto-lower",
+      "version": 6,
+      "mode": "auto",
+      "kind": "lower",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-split",
+      "version": 6,
+      "mode": "auto",
+      "kind": "split",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-split-pair",
+      "version": 6,
+      "mode": "auto",
+      "kind": "split-pair",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra",
+        "TWBR Other"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-lower-frame",
+      "version": 6,
+      "mode": "auto",
+      "kind": "lower-frame",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra",
+        "TWBR Other"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-resolved-symbol",
+      "version": 6,
+      "mode": "auto",
+      "kind": "resolved-symbol",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra",
+        "TWBR Other"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v6-auto-loop-limit",
+      "version": 6,
+      "mode": "auto",
+      "kind": "loop-limit",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "at": "#main () : 46",
+      "limit": 40,
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 46"
+    },
+    {
+      "id": "v6-auto-cross-41",
+      "version": 6,
+      "mode": "auto",
+      "kind": "cross-41",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "at": "#main () : 45",
+      "limit": 40,
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 45"
+    },
+    {
+      "id": "v6-auto-currency-different",
+      "version": 6,
+      "mode": "auto",
+      "kind": "currency-different",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "limit": 40,
+      "message": "The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan."
+    },
+    {
+      "id": "v5-dynamic-frame",
+      "version": 5,
+      "mode": "dynamic",
+      "kind": "frame",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "runtime",
+      "code": "RE10137",
+      "at": "#main () : 44",
+      "limit": 40,
+      "message": "Error on bar 0: The script executes too many unique `request.*()` function calls. The limit is 40. You can increase the limit by upgrading your plan. at  #main () : 44"
+    },
+    {
+      "id": "v5-auto-currency",
+      "version": 5,
+      "mode": "auto",
+      "kind": "currency",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock",
+        "TWBR Extra"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v5-auto-mixed-over",
+      "version": 5,
+      "mode": "auto",
+      "kind": "mixed-over",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    },
+    {
+      "id": "v5-auto-bound-over",
+      "version": 5,
+      "mode": "auto",
+      "kind": "bound-over",
+      "plots": [
+        "TWBR Sum",
+        "TWBR Clock"
+      ],
+      "phase": "compile",
+      "at": "1:1",
+      "limit": 40,
+      "message": "Script requests too many securities: 41. The limit is 40"
+    }
+  ]
+}

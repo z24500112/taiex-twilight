@@ -1,0 +1,35 @@
+//@version=6
+indicator("Pine Taiwan Scope Datasets 6", precision=8)
+sourceLine = close - open
+readExternal(src, depth) => sourceLine[depth] * 16 + src
+readArgument(src, depth) => src[depth] * 16 + src
+readDirect(src, depth, enabled) => enabled ? sourceLine[depth] * 16 + src : na
+readWrapped(src, depth) => readExternal(src, depth)
+readConditional(src, depth, enabled) => enabled ? readExternal(src, depth) : na
+enabled = time >= 1754010000000 and dayofmonth % 3 != 0
+depth = 1 + dayofmonth % 3
+plot(request.security("TWSE_DLY:2330", "W", time), "SDSameWeekTime")
+plot(request.security("TWSE_DLY:2330", "W", open), "SDSameWeekOpen")
+plot(request.security("TWSE_DLY:2330", "W", close), "SDSameWeekClose")
+plot(request.security("TWSE_DLY:2330", "W", enabled ? readExternal(sourceLine, depth) : na), "SDSameWeekExternal")
+plot(request.security("TWSE_DLY:2330", "W", enabled ? readArgument(sourceLine, depth) : na), "SDSameWeekArgument")
+plot(request.security("TWSE_DLY:2330", "W", readDirect(sourceLine, depth, enabled)), "SDSameWeekDirect")
+plot(request.security("TWSE_DLY:2330", "W", readConditional(sourceLine, depth, enabled)), "SDSameWeekConditional")
+plot(request.security("TWSE_DLY:2330", "W", enabled ? readWrapped(sourceLine, depth) : na), "SDSameWeekWrapped")
+plot(request.security("TWSE_DLY:00662", "W", time), "SDPeerWeekTime")
+plot(request.security("TWSE_DLY:00662", "W", open), "SDPeerWeekOpen")
+plot(request.security("TWSE_DLY:00662", "W", close), "SDPeerWeekClose")
+plot(request.security("TWSE_DLY:00662", "W", enabled ? readExternal(sourceLine, depth) : na), "SDPeerWeekExternal")
+plot(request.security("TWSE_DLY:00662", "W", enabled ? readArgument(sourceLine, depth) : na), "SDPeerWeekArgument")
+plot(request.security("TWSE_DLY:00662", "W", readDirect(sourceLine, depth, enabled)), "SDPeerWeekDirect")
+plot(request.security("TWSE_DLY:00662", "W", readConditional(sourceLine, depth, enabled)), "SDPeerWeekConditional")
+plot(request.security("TWSE_DLY:00662", "W", enabled ? readWrapped(sourceLine, depth) : na), "SDPeerWeekWrapped")
+plot(request.security("TWSE_DLY:00662", "D", time), "SDPeerDayTime")
+plot(request.security("TWSE_DLY:00662", "D", open), "SDPeerDayOpen")
+plot(request.security("TWSE_DLY:00662", "D", close), "SDPeerDayClose")
+plot(request.security("TWSE_DLY:00662", "D", enabled ? readExternal(sourceLine, depth) : na), "SDPeerDayExternal")
+plot(request.security("TWSE_DLY:00662", "D", enabled ? readArgument(sourceLine, depth) : na), "SDPeerDayArgument")
+plot(request.security("TWSE_DLY:00662", "D", readDirect(sourceLine, depth, enabled)), "SDPeerDayDirect")
+plot(request.security("TWSE_DLY:00662", "D", readConditional(sourceLine, depth, enabled)), "SDPeerDayConditional")
+plot(request.security("TWSE_DLY:00662", "D", enabled ? readWrapped(sourceLine, depth) : na), "SDPeerDayWrapped")
+plot(request.security("TWSE_DLY:00662", "W", enabled ? readExternal(sourceLine, depth) : na, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_on), "SDSparseEarly")

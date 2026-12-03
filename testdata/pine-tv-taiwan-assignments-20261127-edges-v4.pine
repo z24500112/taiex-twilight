@@ -1,0 +1,31 @@
+//@version=4
+study("TW assignment edges 4", precision=10)
+spread = high - low + 0.5
+pos = spread
+pos %= -3.0
+neg = -spread
+neg %= 3.0
+zero = close - close
+q = close
+q /= zero
+rem = close
+rem %= zero
+flat = zero
+flat /= zero
+large = close * 1e150
+large *= 1e200
+missing = close > open ? float(na) : spread
+missing += 2.5
+plot(time_close, "End time")
+plot(volume, "Shares")
+plot(pos, "Positive by negative")
+plot(neg, "Negative by positive")
+plot(spread % -3.0, "Binary positive")
+plot(-spread % 3.0, "Binary negative")
+plot(na(q) ? 1 : 0, "Division NA")
+plot(q > close ? 1 : 0, "Division greater")
+plot(na(rem) ? 1 : 0, "Remainder NA")
+plot(na(flat) ? 1 : 0, "Zero over zero NA")
+plot(na(large) ? 1 : 0, "Product NA")
+plot(large > close ? 1 : 0, "Product greater")
+plot(missing, "Nullable add")

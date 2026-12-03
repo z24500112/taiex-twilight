@@ -1,0 +1,39 @@
+//@version=6
+indicator("Pine Taiwan Live Intrabars v6", precision=10)
+const int start = timestamp("25 Nov 2026 13:15 +0800")
+const int stop = timestamp("26 Nov 2026 09:16 +0800")
+const string peer = "TWSE_DLY:2317"
+type MinuteQuote
+    int opened
+    int closed
+    array<float> prices
+    float amount
+capture() =>
+    MinuteQuote.new(time, time_close, array.from(open, high, low, close), volume)
+q(int t, int e, float o, float h, float l, float c, float v) =>
+    str.tostring(t) + "," + str.tostring(e) + "," + str.tostring(o) + "," + str.tostring(h) + "," + str.tostring(l) + "," + str.tostring(c) + "," + str.tostring(v)
+encode(array<int> starts, array<int> ends, array<float> os, array<float> hs, array<float> ls, array<float> cs, array<float> vs) =>
+    string payload = ""
+    int n = array.size(starts)
+    if n > 0
+        for i = 0 to n - 1
+            payload += (i == 0 ? "" : ";") + q(array.get(starts,i), array.get(ends,i), array.get(os,i), array.get(hs,i), array.get(ls,i), array.get(cs,i), array.get(vs,i))
+    payload
+objects(array<MinuteQuote> items) =>
+    string payload = ""
+    if not na(items)
+        for item in items
+            payload += (str.length(payload) == 0 ? "" : ";") + str.tostring(item.opened) + "," + str.tostring(item.closed) + "," + str.tostring(array.avg(item.prices)) + "," + str.tostring(item.amount) + "," + str.tostring(array.size(item.prices))
+    payload
+[mt, me, mo, mh, ml, mc, mv] = request.security_lower_tf("", "1", [time, time_close, open, high, low, close, volume], calc_bars_count=800)
+[pt, pe, po, ph, pl, pc, pv] = request.security_lower_tf(peer, "1", [time, time_close, open, high, low, close, volume], calc_bars_count=800)
+array<MinuteQuote> mine = request.security_lower_tf("", "1", capture(), calc_bars_count=800)
+[rt, re, ro, rh, rl, rc, rv] = request.security("", "1", [time, time_close, open, high, low, close, volume], calc_bars_count=800)
+varip int updates = 0
+updates := barstate.isnew ? 1 : updates + 1
+if time >= start and time < stop
+    string states = str.tostring(barstate.ishistory) + "," + str.tostring(barstate.isrealtime) + "," + str.tostring(barstate.isnew) + "," + str.tostring(barstate.isconfirmed) + "," + str.tostring(barstate.islast) + "," + str.tostring(barstate.islastconfirmedhistory)
+    string meta = timeframe.period + "," + syminfo.tickerid + "," + syminfo.timezone + "," + syminfo.session
+    log.info("TWLIVE|" + str.tostring(timenow) + "|" + str.tostring(updates) + "|" + states + "|" + meta + "|" + q(time,time_close,open,high,low,close,volume) + "|" + encode(mt,me,mo,mh,ml,mc,mv) + "|" + encode(pt,pe,po,ph,pl,pc,pv) + "|" + objects(mine) + "|" + objects(mine[1]) + "|" + q(rt,re,ro,rh,rl,rc,rv))
+plot(array.size(mine), "TWLIVE own count")
+plot(array.size(pt), "TWLIVE peer count")

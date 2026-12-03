@@ -1,0 +1,3 @@
+//@version=3
+strategy("TW trade access 3 opentrades entry_price")
+plot(na(strategy.opentrades.entry_price(0)) ? 1 : 0)

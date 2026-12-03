@@ -1,0 +1,249 @@
+{
+  "tooltip": {
+    "height": 259,
+    "content": 259,
+    "text": "2026/09/22已固定開盤98.16元最高102.16元最低94.16元收盤100.16元成交量1,000.123張漲跌金額+2.00元漲跌幅+2.04%成交量 1,000.123 張\n均5 1,000.123 張\n均20 1,000.123 張\n五期均量百分比 100.00%\n量平"
+  },
+  "day": {
+    "initialLastBarTone": "down",
+    "visibleLastBarTone": "flat",
+    "labels": [
+      "68.5",
+      "85.3",
+      "102.0",
+      "118.7",
+      "135.4",
+      "2026/05/21",
+      "2026/08/18",
+      "2026/11/12"
+    ],
+    "brushed": {
+      "from": "2026-07-03",
+      "to": "2026-09-11"
+    },
+    "requests": 1
+  },
+  "minutes1440": [
+    {
+      "interval": 1,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    },
+    {
+      "interval": 5,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    },
+    {
+      "interval": 10,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    },
+    {
+      "interval": 15,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    },
+    {
+      "interval": 30,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    },
+    {
+      "interval": 60,
+      "geometry": {
+        "width": 896,
+        "scroll": 896,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 454,
+        "plotTop": 468,
+        "height": 648
+      },
+      "bounds": {
+        "document": 1440,
+        "width": 1440,
+        "center": 928,
+        "scroll": 928
+      }
+    }
+  ],
+  "minutes390": [
+    {
+      "interval": 1,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "interval": 5,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "interval": 10,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "interval": 15,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "interval": 30,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "interval": 60,
+      "geometry": {
+        "width": 370,
+        "scroll": 370,
+        "navBottom": 350,
+        "infoTop": 366,
+        "infoBottom": 542,
+        "plotTop": 556,
+        "height": 736
+      },
+      "bounds": {
+        "document": 390,
+        "width": 390,
+        "center": 390,
+        "scroll": 390
+      }
+    }
+  ],
+  "errors": [],
+  "priceCalls": 2,
+  "minuteCalls": 18
+}

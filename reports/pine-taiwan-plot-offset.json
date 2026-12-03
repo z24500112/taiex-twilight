@@ -1,0 +1,2116 @@
+{
+  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "hashes": {
+    "native": "abc23c903f588e1fb0fe4f2b0bd2f8d255c0c2031fbb6b0f5474e7a0dca4d797",
+    "clocks": "3dd0fbbc3b6b25606346d4db920cb8d65d419b6cc225e124f7e12ebde2bba1a8",
+    "site": "c677e3d2c223b0850e39718960c5088d9d093c81875ac281539e2627883b2d70",
+    "daily": "71f177c832e2880893ac26a20b22ea5c9f48af10cbac5dd6e01dcadcae62826e",
+    "image": "b05b4151da30c5df405939ba32f222774d1ca71183a6485985ca330f7fa2af20"
+  },
+  "fixture": "pine-tv-taiwan-plot-offset-20261125.json",
+  "cases": [
+    {
+      "id": "2330-1D-v6",
+      "version": 6,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1W-v6",
+      "version": 6,
+      "timeframe": "1W",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 174,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1601859600000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1603674000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1601859600000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1603674000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 166,
+            "differences": 0,
+            "firstValid": 1604278800000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1291,
+          "missing": 138,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 260,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PTO_FWD": {
+            "compared": 257,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638147600000
+          },
+          "PTO_BACK": {
+            "compared": 260,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1636333200000
+          },
+          "PTO_EDGE": {
+            "compared": 257,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638147600000
+          },
+          "PTO_CHAR": {
+            "compared": 257,
+            "missing": 136,
+            "differences": 0,
+            "firstValid": 1638147600000
+          }
+        },
+        "ignored": {
+          "differentTarget": 280,
+          "unavailableSource": 0,
+          "differentSource": 9,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1M-v6",
+      "version": 6,
+      "timeframe": "1M",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 261,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 965091600000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 973040400000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 965091600000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 973040400000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 253,
+            "differences": 0,
+            "firstValid": 978310800000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 291,
+          "missing": 45,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 60,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PTO_FWD": {
+            "compared": 57,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1646096400000
+          },
+          "PTO_BACK": {
+            "compared": 60,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1638320400000
+          },
+          "PTO_EDGE": {
+            "compared": 57,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1646096400000
+          },
+          "PTO_CHAR": {
+            "compared": 57,
+            "missing": 43,
+            "differences": 0,
+            "firstValid": 1688346000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 1280,
+          "unavailableSource": 0,
+          "differentSource": 9,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-60-v6",
+      "version": 6,
+      "timeframe": "60",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 166,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1787202000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1787281200000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1787202000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1787281200000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 158,
+            "differences": 0,
+            "firstValid": 1787281200000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 231,
+          "missing": 22,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 58,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_FWD": {
+            "compared": 43,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793678400000
+          },
+          "PTO_BACK": {
+            "compared": 44,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_EDGE": {
+            "compared": 43,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793678400000
+          },
+          "PTO_CHAR": {
+            "compared": 43,
+            "missing": 22,
+            "differences": 0,
+            "firstValid": 1793764800000
+          }
+        },
+        "ignored": {
+          "differentTarget": 1290,
+          "unavailableSource": 10,
+          "differentSource": 49,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-30-v6",
+      "version": 6,
+      "timeframe": "30",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 156,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1790830800000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1790906400000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1790830800000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1790906400000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 148,
+            "differences": 0,
+            "firstValid": 1790908200000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 479,
+          "missing": 50,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 112,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_FWD": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793673000000
+          },
+          "PTO_BACK": {
+            "compared": 97,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_EDGE": {
+            "compared": 90,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793673000000
+          },
+          "PTO_CHAR": {
+            "compared": 90,
+            "missing": 50,
+            "differences": 0,
+            "firstValid": 1793761200000
+          }
+        },
+        "ignored": {
+          "differentTarget": 1020,
+          "unavailableSource": 10,
+          "differentSource": 71,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-15-v6",
+      "version": 6,
+      "timeframe": "15",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 155,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793329200000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1793331900000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1793329200000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1793331900000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 147,
+            "differences": 0,
+            "firstValid": 1793331900000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 999,
+          "missing": 113,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 226,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_FWD": {
+            "compared": 193,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793670300000
+          },
+          "PTO_BACK": {
+            "compared": 194,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793667600000
+          },
+          "PTO_EDGE": {
+            "compared": 193,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1793670300000
+          },
+          "PTO_CHAR": {
+            "compared": 193,
+            "missing": 113,
+            "differences": 0,
+            "firstValid": 1793756700000
+          }
+        },
+        "ignored": {
+          "differentTarget": 450,
+          "unavailableSource": 11,
+          "differentSource": 120,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-10-v6",
+      "version": 6,
+      "timeframe": "10",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 165,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794190800000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794192600000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1794190800000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794192600000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 157,
+            "differences": 0,
+            "firstValid": 1794274200000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1153,
+          "missing": 132,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 253,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794190800000
+          },
+          "PTO_FWD": {
+            "compared": 226,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794192600000
+          },
+          "PTO_BACK": {
+            "compared": 222,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794190800000
+          },
+          "PTO_EDGE": {
+            "compared": 226,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794192600000
+          },
+          "PTO_CHAR": {
+            "compared": 226,
+            "missing": 126,
+            "differences": 0,
+            "firstValid": 1794274800000
+          }
+        },
+        "ignored": {
+          "differentTarget": 315,
+          "unavailableSource": 0,
+          "differentSource": 112,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-5-v6",
+      "version": 6,
+      "timeframe": "5",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 168,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794877800000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794878700000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1794877800000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794878700000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 160,
+            "differences": 0,
+            "firstValid": 1794964500000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 986,
+          "missing": 137,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 221,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794877800000
+          },
+          "PTO_FWD": {
+            "compared": 191,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794878700000
+          },
+          "PTO_BACK": {
+            "compared": 192,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1794877800000
+          },
+          "PTO_EDGE": {
+            "compared": 191,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1794878700000
+          },
+          "PTO_CHAR": {
+            "compared": 191,
+            "missing": 131,
+            "differences": 0,
+            "firstValid": 1794964500000
+          }
+        },
+        "ignored": {
+          "differentTarget": 475,
+          "unavailableSource": 0,
+          "differentSource": 119,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1-v6",
+      "version": 6,
+      "timeframe": "1",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 66,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795408080000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1795408260000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1795408080000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1795408260000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 58,
+            "differences": 0,
+            "firstValid": 1795482180000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 190,
+          "missing": 42,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 46,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795408080000
+          },
+          "PTO_FWD": {
+            "compared": 36,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1795408260000
+          },
+          "PTO_BACK": {
+            "compared": 36,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1795408080000
+          },
+          "PTO_EDGE": {
+            "compared": 36,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1795408260000
+          },
+          "PTO_CHAR": {
+            "compared": 36,
+            "missing": 36,
+            "differences": 0,
+            "firstValid": null
+          }
+        },
+        "ignored": {
+          "differentTarget": 1350,
+          "unavailableSource": 2,
+          "differentSource": 38,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v1",
+      "version": 1,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v2",
+      "version": 2,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v3",
+      "version": 3,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1264,
+          "missing": 8,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v5",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "fixed",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v5-series",
+      "version": 5,
+      "timeframe": "1D",
+      "kind": "series",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_SERIES": {
+            "compared": 316,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_SERIES": {
+            "compared": 316,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4-series",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "series",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_SERIES": {
+            "compared": 316,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 0,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 2,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 3,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 161,
+            "differences": 0,
+            "firstValid": 1754874000000
+          },
+          "PTO_SERIES": {
+            "compared": 316,
+            "missing": 1,
+            "differences": 0,
+            "firstValid": 1754528400000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    },
+    {
+      "id": "2330-1D-v4-weekly",
+      "version": 4,
+      "timeframe": "1D",
+      "kind": "weekly",
+      "rows": 316,
+      "native": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 1286,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 249,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 250,
+            "differences": 0,
+            "firstValid": 1755046800000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 249,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 250,
+            "differences": 0,
+            "firstValid": 1755046800000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 288,
+            "differences": 0,
+            "firstValid": 1755046800000
+          }
+        }
+      },
+      "site": {
+        "status": "model",
+        "totals": {
+          "compared": 1580,
+          "missing": 1286,
+          "differences": 0
+        },
+        "checks": {
+          "PTO_RAW": {
+            "compared": 316,
+            "missing": 249,
+            "differences": 0,
+            "firstValid": 1754614800000
+          },
+          "PTO_FWD": {
+            "compared": 316,
+            "missing": 250,
+            "differences": 0,
+            "firstValid": 1755046800000
+          },
+          "PTO_BACK": {
+            "compared": 316,
+            "missing": 249,
+            "differences": 0,
+            "firstValid": 1754442000000
+          },
+          "PTO_EDGE": {
+            "compared": 316,
+            "missing": 250,
+            "differences": 0,
+            "firstValid": 1755046800000
+          },
+          "PTO_CHAR": {
+            "compared": 316,
+            "missing": 288,
+            "differences": 0,
+            "firstValid": 1755046800000
+          }
+        },
+        "ignored": {
+          "differentTarget": 0,
+          "unavailableSource": 0,
+          "differentSource": 0,
+          "differentEnd": 0
+        }
+      }
+    }
+  ],
+  "future": {
+    "native": {
+      "status": "model",
+      "days": [
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "projected": [
+        {
+          "time": 1795568400000,
+          "value": 2025.2,
+          "color": "#2962FFFF"
+        },
+        {
+          "time": 1795654800000,
+          "value": 2055.23,
+          "color": "#2962FFFF"
+        },
+        {
+          "time": 1795741200000,
+          "value": 2255.24,
+          "color": "#2962FFFF"
+        }
+      ],
+      "marker": {
+        "xloc": "bar_index",
+        "x": 318,
+        "y": 2295.24
+      },
+      "fill": "#089981FF",
+      "matched": true
+    },
+    "site": {
+      "status": "model",
+      "days": [
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "projected": [
+        {
+          "time": 1795568400000,
+          "value": 2025.2,
+          "color": "#2962FFFF"
+        },
+        {
+          "time": 1795654800000,
+          "value": 2055.23,
+          "color": "#2962FFFF"
+        },
+        {
+          "time": 1795741200000,
+          "value": 2255.24,
+          "color": "#2962FFFF"
+        }
+      ],
+      "marker": {
+        "xloc": "bar_index",
+        "x": 1293,
+        "y": 2295.24
+      },
+      "fill": "#089981FF",
+      "matched": true
+    }
+  },
+  "diagnostics": [
+    {
+      "expected": {
+        "program": "v1-series-blank",
+        "version": 1,
+        "line": 1,
+        "column": 1,
+        "message": "Error: Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 12 行，第 47 欄：Pine Script v1 Error at @L12:C46: plot() requires a simple int offset in Pine Script v1"
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "v2-series",
+        "version": 2,
+        "line": 11,
+        "column": 0,
+        "message": "Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 11 行，第 47 欄：Pine Script v2 Error at @L11:C46: plot() requires a simple int offset in Pine Script v2"
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "v3-series",
+        "version": 3,
+        "line": 11,
+        "column": 0,
+        "message": "Cannot call `plot` with arguments (series, literal string, color=literal color, offset=series); available overloads: plot(series, const string, series[color], integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot; plot(fun_arg__<arg_series_type>, const string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 11 行，第 47 欄：Pine Script v3 Error at @L11:C46: plot() requires a simple int offset in Pine Script v3"
+      },
+      "matched": true
+    },
+    {
+      "expected": {
+        "program": "v6-series",
+        "version": 6,
+        "line": 13,
+        "column": 54,
+        "code": "CE10123",
+        "message": "Cannot call \"plot\" with argument \"offset\"=\"sh\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
+      },
+      "actual": {
+        "status": "diagnostic",
+        "phase": "compile",
+        "message": "第 13 行，第 54 欄：Cannot call \"plot\" with argument \"offset\"=\"sh\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
+      },
+      "matched": true
+    }
+  ],
+  "summary": {
+    "native": {
+      "compared": 26544,
+      "missing": 3468,
+      "differences": 0
+    },
+    "site": {
+      "compared": 19524,
+      "missing": 2836,
+      "differences": 0
+    },
+    "diagnostics": 4
+  },
+  "baseline": {
+    "runtime_sha256": "bb0f0fee3a5120dd38dc87783566b8484d2ca7605cf8f75cf25b2202db27aaa1",
+    "summary": {
+      "native": {
+        "compared": 17696,
+        "missing": 1819,
+        "differences": 3791
+      },
+      "site": {
+        "compared": 10676,
+        "missing": 1187,
+        "differences": 2356
+      },
+      "diagnostics": 0
+    },
+    "future": {
+      "native": {
+        "status": "model",
+        "days": [
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27"
+        ],
+        "projected": [
+          {
+            "time": 1795568400000,
+            "value": 2025.2,
+            "color": "#2962FF"
+          },
+          {
+            "time": 1795654800000,
+            "value": 2055.23,
+            "color": "#2962FF"
+          },
+          {
+            "time": 1795741200000,
+            "value": 2255.24,
+            "color": "#2962FF"
+          }
+        ],
+        "marker": {
+          "xloc": "bar_time",
+          "x": 1795741200000,
+          "y": 2295.24
+        },
+        "fill": "#089981",
+        "matched": true
+      },
+      "site": {
+        "status": "model",
+        "days": [
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27"
+        ],
+        "projected": [
+          {
+            "time": 1795568400000,
+            "value": 2025.2,
+            "color": "#2962FF"
+          },
+          {
+            "time": 1795654800000,
+            "value": 2055.23,
+            "color": "#2962FF"
+          },
+          {
+            "time": 1795741200000,
+            "value": 2255.24,
+            "color": "#2962FF"
+          }
+        ],
+        "marker": {
+          "xloc": "bar_time",
+          "x": 1795741200000,
+          "y": 2295.24
+        },
+        "fill": "#089981",
+        "matched": true
+      }
+    },
+    "diagnostics": [
+      {
+        "expected": {
+          "program": "v1-series-blank",
+          "version": 1,
+          "line": 1,
+          "column": 1,
+          "message": "Error: Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+        },
+        "actual": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "v2-series",
+          "version": 2,
+          "line": 11,
+          "column": 0,
+          "message": "Cannot call `plot` with arguments (series, literal__string, literal__color, series); available overloads: plot(series, string, series__color, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot; plot(fun_arg__<arg_series_type>, string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, integer, bool, series, literal__bool, string) => plot"
+        },
+        "actual": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "v3-series",
+          "version": 3,
+          "line": 11,
+          "column": 0,
+          "message": "Cannot call `plot` with arguments (series, literal string, color=literal color, offset=series); available overloads: plot(series, const string, series[color], integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot; plot(fun_arg__<arg_series_type>, const string, fun_arg__<arg_color_type>, integer, integer, bool, integer, float, series[integer], bool, series, const bool, const integer, string) => plot"
+        },
+        "actual": {
+          "status": "diagnostic",
+          "phase": "runtime",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "matched": false
+      },
+      {
+        "expected": {
+          "program": "v6-series",
+          "version": 6,
+          "line": 13,
+          "column": 54,
+          "code": "CE10123",
+          "message": "Cannot call \"plot\" with argument \"offset\"=\"sh\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
+        },
+        "actual": {
+          "status": "model",
+          "phase": "runtime",
+          "message": null
+        },
+        "matched": false
+      }
+    ],
+    "cases": [
+      {
+        "id": "2330-1D-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 316
+        },
+        "site": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 316
+        }
+      },
+      {
+        "id": "2330-1W-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 174,
+          "differences": 316
+        },
+        "site": {
+          "compared": 1291,
+          "missing": 138,
+          "differences": 257
+        }
+      },
+      {
+        "id": "2330-1M-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 261,
+          "differences": 316
+        },
+        "site": {
+          "compared": 291,
+          "missing": 45,
+          "differences": 57
+        }
+      },
+      {
+        "id": "2330-60-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 166,
+          "differences": 316
+        },
+        "site": {
+          "compared": 231,
+          "missing": 22,
+          "differences": 43
+        }
+      },
+      {
+        "id": "2330-30-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 156,
+          "differences": 316
+        },
+        "site": {
+          "compared": 479,
+          "missing": 50,
+          "differences": 90
+        }
+      },
+      {
+        "id": "2330-15-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 155,
+          "differences": 316
+        },
+        "site": {
+          "compared": 999,
+          "missing": 113,
+          "differences": 193
+        }
+      },
+      {
+        "id": "2330-10-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 165,
+          "differences": 316
+        },
+        "site": {
+          "compared": 1153,
+          "missing": 132,
+          "differences": 226
+        }
+      },
+      {
+        "id": "2330-5-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 168,
+          "differences": 316
+        },
+        "site": {
+          "compared": 986,
+          "missing": 137,
+          "differences": 191
+        }
+      },
+      {
+        "id": "2330-1-v6",
+        "native": {
+          "compared": 1580,
+          "missing": 66,
+          "differences": 316
+        },
+        "site": {
+          "compared": 190,
+          "missing": 42,
+          "differences": 36
+        }
+      },
+      {
+        "id": "2330-1D-v1",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      },
+      {
+        "id": "2330-1D-v2",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      },
+      {
+        "id": "2330-1D-v3",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      },
+      {
+        "id": "2330-1D-v4",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      },
+      {
+        "id": "2330-1D-v5",
+        "native": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 316
+        },
+        "site": {
+          "compared": 1580,
+          "missing": 169,
+          "differences": 316
+        }
+      },
+      {
+        "id": "2330-1D-v5-series",
+        "native": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 631
+        },
+        "site": {
+          "compared": 1896,
+          "missing": 170,
+          "differences": 631
+        }
+      },
+      {
+        "id": "2330-1D-v4-series",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      },
+      {
+        "id": "2330-1D-v4-weekly",
+        "native": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖"
+        },
+        "site": {
+          "status": "diagnostic",
+          "message": "相容性缺口：舊版未來 K 棒位移繪圖",
+          "ignored": {
+            "differentTarget": 0,
+            "unavailableSource": 0,
+            "differentSource": 0,
+            "differentEnd": 0
+          }
+        }
+      }
+    ]
+  }
+}

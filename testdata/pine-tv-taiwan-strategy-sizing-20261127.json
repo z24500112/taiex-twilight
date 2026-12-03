@@ -1,0 +1,1151 @@
+{
+  "layout": "Pine 相容性驗證",
+  "observed": "2026-11-27",
+  "symbol": "TWSE_DLY:2330",
+  "timeframe": "1D",
+  "timezone": "Asia/Taipei",
+  "session": "regular",
+  "currency": "TWD",
+  "chartType": "Candles",
+  "dividend_adjustment": false,
+  "cutoff": "2026-11-26",
+  "site": {
+    "file": "pine-tv-taiwan-true-range-20261126.json",
+    "sha256": "eeed26afb13ccda47abf34f9ba7a70d01cc7213f3df2503d9b926cacaf508b05"
+  },
+  "captures": [
+    {
+      "kind": "fixed",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.pine",
+      "source_sha256": "c1d7452cc1f7d483825f84bde300a1b5f619a6139c7c1fef8a4acc7e59f775d6",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (175).csv",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v6-trades.csv.gz",
+        "original": "TW_size_fixed_quote_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v6.pine",
+      "source_sha256": "8984c2946d75db8fe87a4657308dcca3d5f8f705d7c901b56337d32d604f3a35",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (176).csv",
+      "packed_sha256": "e2b4b4cfcb85daf0e2a50495f3a2e45082f4b61a2aebcfc69a094c4273e47037",
+      "csv_sha256": "2b7e45a3e9a1d7a930d90cd02ae7d98bd27243a8033225a12de64fc2396c88e8",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v6-trades.csv.gz",
+        "original": "TW_size_cash_quote_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 6,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v6.pine",
+      "source_sha256": "f03e541d8484de41f650c0a500c77b8768138ab43b88f59c43a3e276bb149bfb",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v6.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (174).csv",
+      "packed_sha256": "cdb5d2ffcec4b219bf46a57668047c245026cc9785ec30006772369cab4dab5a",
+      "csv_sha256": "a25660756573c497f2a2a07eb84eafdeb9ef9051d243d38f2cd575dc89d77f76",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v6-trades.csv.gz",
+        "original": "TW_size_equity_quote_6_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    },
+    {
+      "kind": "fixed",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v5.pine",
+      "source_sha256": "f22c165d77c0b644a842f473ca53859e447483ed7be55af89cea1eb428477168",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (177).csv",
+      "packed_sha256": "cab08822e8ff6afa8f291af23a4208e68e6a8fbc405a26a47746b48cae5fc3cf",
+      "csv_sha256": "c5ed6dbd58c2dd5e3926e096a1e42ea74dcc242370645624a81a1ce9b2261428",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v5-trades.csv.gz",
+        "original": "TW_size_fixed_quote_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v5.pine",
+      "source_sha256": "a948c82ea31241c110641264c228d57fd4caf08b56d79e4699cd9abe4b0b79fe",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (178).csv",
+      "packed_sha256": "e2b4b4cfcb85daf0e2a50495f3a2e45082f4b61a2aebcfc69a094c4273e47037",
+      "csv_sha256": "2b7e45a3e9a1d7a930d90cd02ae7d98bd27243a8033225a12de64fc2396c88e8",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v5-trades.csv.gz",
+        "original": "TW_size_cash_quote_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 5,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v5.pine",
+      "source_sha256": "88c222a38e78b7d1f0d0a2bf7c586f951744d873d4f46589fd877933f0f2ab39",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v5.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (179).csv",
+      "packed_sha256": "cdb5d2ffcec4b219bf46a57668047c245026cc9785ec30006772369cab4dab5a",
+      "csv_sha256": "a25660756573c497f2a2a07eb84eafdeb9ef9051d243d38f2cd575dc89d77f76",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent",
+        "AtOpen",
+        "AtClose",
+        "At2500"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v5-trades.csv.gz",
+        "original": "TW_size_equity_quote_5_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    },
+    {
+      "kind": "fixed",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v4.pine",
+      "source_sha256": "82d702a78040f0b6f2a2530ef71e59b294650afa34fce223ee08192d73f60b5a",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (180).csv",
+      "packed_sha256": "5ad596271d676cd02464bfb4e2ff772c766b8da557fef3b878f1fb345237f81e",
+      "csv_sha256": "47eb6ed7d756b3a4c8a047917ecbbd4dff3225ef740f8f6633295cb3b1f1b5e8",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v4-trades.csv.gz",
+        "original": "TW_size_fixed_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v4.pine",
+      "source_sha256": "bec7cbfbd4c50543775e3d394c5732cd3594f6d1726e369fd274b2578ea1e2e0",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (181).csv",
+      "packed_sha256": "5d8de3e7168860b6eb4bee2eda8001c572c0adf02d8a8e6d68423990ea19fb74",
+      "csv_sha256": "ba59acf9d66b8edf3abcc6f2d019745ca7787590df856a419c5357cba1cf13a5",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v4-trades.csv.gz",
+        "original": "TW_size_cash_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 4,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v4.pine",
+      "source_sha256": "0954d636df59b7c4accb86ba30bad6a457f00cfd1ed7e28d0ddf16d755d2c38a",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v4.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (182).csv",
+      "packed_sha256": "58bbc4fc28db0beadb80bb475e2c46ff6a4675420ce525abb3437db6d8da6492",
+      "csv_sha256": "dbafc01027961232fab62037e223bcf0eabc4a1c576cf4c30a31f1857d252581",
+      "columns": [
+        "End",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v4-trades.csv.gz",
+        "original": "TW_size_equity_4_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    },
+    {
+      "kind": "fixed",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v3.pine",
+      "source_sha256": "9db87adb3e4a928cdb108359285e4a9f2ea1116b2951fdb3e487988c99d902e0",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (183).csv",
+      "packed_sha256": "9ac975c1c5e1da22b6a80bd8b3710c74b505b4909ea71625258559265cd460cd",
+      "csv_sha256": "6d4abf03cceb45389671ceedc3b5844f4de8bfbdd05b2b72562630ed72c79563",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v3-trades.csv.gz",
+        "original": "TW_size_fixed_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v3.pine",
+      "source_sha256": "d68480b17bdb50ed4c294262741f35a2c3c36e557202ff407a34492293b6e88d",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (184).csv",
+      "packed_sha256": "d8a0a54a402da6cc50fa1552dd58ea720da42643a0e1fa07d01631ac35425764",
+      "csv_sha256": "c560129095f984324d8398437fe246316b9d3627c04fb4d3c5605f3e291526c4",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v3-trades.csv.gz",
+        "original": "TW_size_cash_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 3,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v3.pine",
+      "source_sha256": "ccea4958ac0e61ce608f7eaef887f324d2cc06b3b884fec34302e2f060b3d066",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v3.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (185).csv",
+      "packed_sha256": "8feb43c3fbf3d6b7c72b2fea933071557b44b8dbf83a7bde8892bb6b2b9310e7",
+      "csv_sha256": "ad626c43859b51afd862b6fa395d2dacc23b964c82e667a38af77c6ab8d4553e",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v3-trades.csv.gz",
+        "original": "TW_size_equity_3_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    },
+    {
+      "kind": "fixed",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v2.pine",
+      "source_sha256": "04bb15a8b629ab324009896ef6551d23b9dfbc0cb260271634dd09d28f9d0710",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (186).csv",
+      "packed_sha256": "9ac975c1c5e1da22b6a80bd8b3710c74b505b4909ea71625258559265cd460cd",
+      "csv_sha256": "6d4abf03cceb45389671ceedc3b5844f4de8bfbdd05b2b72562630ed72c79563",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v2-trades.csv.gz",
+        "original": "TW_size_fixed_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v2.pine",
+      "source_sha256": "6e6f5653ec04a732ecc18e6c729e919c9f7dbbfc1e8ff269e620f732d5eeaec3",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (187).csv",
+      "packed_sha256": "d8a0a54a402da6cc50fa1552dd58ea720da42643a0e1fa07d01631ac35425764",
+      "csv_sha256": "c560129095f984324d8398437fe246316b9d3627c04fb4d3c5605f3e291526c4",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v2-trades.csv.gz",
+        "original": "TW_size_cash_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 2,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v2.pine",
+      "source_sha256": "870d4859601727c671c726fa7c04cab390f44a8b4ddecda152f18d0ea85f42c8",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v2.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (188).csv",
+      "packed_sha256": "8feb43c3fbf3d6b7c72b2fea933071557b44b8dbf83a7bde8892bb6b2b9310e7",
+      "csv_sha256": "ad626c43859b51afd862b6fa395d2dacc23b964c82e667a38af77c6ab8d4553e",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v2-trades.csv.gz",
+        "original": "TW_size_equity_2_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    },
+    {
+      "kind": "fixed",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v1.pine",
+      "source_sha256": "103fb1c127a0cc4da8e811ed4b6a10d9ee79044e70896c1eda34ee76d291261b",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (189).csv",
+      "packed_sha256": "9ac975c1c5e1da22b6a80bd8b3710c74b505b4909ea71625258559265cd460cd",
+      "csv_sha256": "6d4abf03cceb45389671ceedc3b5844f4de8bfbdd05b2b72562630ed72c79563",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-fixed-v1-trades.csv.gz",
+        "original": "TW_size_fixed_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "6a5d362cf5a1361285f76a1e7f5216ed190c90ea80f69e892ab397739557e2cb",
+        "csv_sha256": "0223789663cd7ef1dbe26683762e0f8a72f726897183975dca0f4ebf31170633"
+      }
+    },
+    {
+      "kind": "cash",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-cash-v1.pine",
+      "source_sha256": "775a39587617f9eca529df9eb54419710c8e580e49c62892d0c7ff5937544bf3",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (190).csv",
+      "packed_sha256": "d8a0a54a402da6cc50fa1552dd58ea720da42643a0e1fa07d01631ac35425764",
+      "csv_sha256": "c560129095f984324d8398437fe246316b9d3627c04fb4d3c5605f3e291526c4",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-cash-v1-trades.csv.gz",
+        "original": "TW_size_cash_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "e06381dba5fa30d9c778f44b2b4276b29315570cae2923aac57febc543ba2c08",
+        "csv_sha256": "415b27fb975acfba57369b21782bcbcce280a84bf37a5f70d3e82af12ae23668"
+      }
+    },
+    {
+      "kind": "equity",
+      "version": 1,
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-equity-v1.pine",
+      "source_sha256": "b5114509aa3dcce683e9c2d494b24be9cf78176b11cc4ff3cd8f572991e9e260",
+      "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v1.csv.gz",
+      "original": "TWSE_DLY_2330, 1D (191).csv",
+      "packed_sha256": "8feb43c3fbf3d6b7c72b2fea933071557b44b8dbf83a7bde8892bb6b2b9310e7",
+      "csv_sha256": "ad626c43859b51afd862b6fa395d2dacc23b964c82e667a38af77c6ab8d4553e",
+      "columns": [
+        "Start",
+        "Shares",
+        "S_position_size",
+        "S_position_avg_price",
+        "S_equity",
+        "S_netprofit",
+        "S_openprofit",
+        "S_closedtrades",
+        "fixed",
+        "cash_per_order",
+        "percent_of_equity",
+        "cash_per_order",
+        "cash_per_contract",
+        "percent"
+      ],
+      "rows": 300,
+      "first": 1756688400000,
+      "last": 1795654800000,
+      "trades": {
+        "file": "pine-tv-taiwan-strategy-sizing-20261127-equity-v1-trades.csv.gz",
+        "original": "TW_size_equity_1_TWSE_2330_2026-11-27.csv",
+        "packed_sha256": "334efa7a1b99144d75ab277af8eafbd9297f5910e7fdcfb19b8d61d987ec6a61",
+        "csv_sha256": "297f67766ec7912e0a9a1b189f9a7063d857cacb003edbdec5008a851c088cd3"
+      }
+    }
+  ],
+  "field_diagnostics": [
+    {
+      "version": 4,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-lookup-v4.pine",
+      "source_sha256": "3fd173dae8bfbe1b77631d93aea7ca743042aa5c32d3e43c18ac2979452d2ae8",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Could not find function or function reference 'strategy.default_entry_qty'."
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-lookup-v3.pine",
+      "source_sha256": "c233f4c3448038d07688f916cf29031fd4a78ce20a1caa9f0d2d490de2bdf01f",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Could not find function or function reference 'strategy.default_entry_qty'."
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-lookup-v2.pine",
+      "source_sha256": "ebc37f78c1c5af737b357630fa46c16aae1b42088350ce3fddf2fc3cfa368884",
+      "errors": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "Could not find function or function reference 'strategy.default_entry_qty'."
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "timeframe": "1D",
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-lookup-v1.pine",
+      "source_sha256": "661cd2832e020bc9a787ed8648ef1ca121cd0a34e7a9565cc010d62b9ca2c725",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Could not find function or function reference 'strategy.default_entry_qty'."
+        }
+      ]
+    }
+  ],
+  "literal_probes": [
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v1.pine",
+      "source_sha256": "80570687cba19472e8d88550991038bbfa0948f33dc360fc4dd549a80c69cd88",
+      "version": 1,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        12,
+        22,
+        32,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v2.pine",
+      "source_sha256": "05e399b16856bb19f02b7ba65ec9d2372fc7175f160dbc6f9869c98a755da9f5",
+      "version": 2,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        12,
+        22,
+        32,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v3.pine",
+      "source_sha256": "ae02e34bfa2bf63e434973fc3ea9c2c1bf3b5cb98389c8c258567d4b9d93c733",
+      "version": 3,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        12,
+        22,
+        32,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v4.pine",
+      "source_sha256": "61ccbc02d0117d7f0b4063daa3bad22c6a907122174df32c84fd2125d0f35c64",
+      "version": 4,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        11,
+        22,
+        31,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v5.pine",
+      "source_sha256": "983abca5f7be374d84b12449d8df8887cf7c07f89871d82fe4714bd9816504b1",
+      "version": 5,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        11,
+        22,
+        31,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-literal-v6.pine",
+      "source_sha256": "a08ea84ccaa5343106dd86bb112db6688d7161d3feedcc3aa73f506788821ff6",
+      "version": 6,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Cash value",
+        "Cash short name",
+        "Same value",
+        "cash_per_order",
+        "cash_per_order"
+      ],
+      "values": [
+        11,
+        22,
+        31,
+        2,
+        4
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-aliases-v1.pine",
+      "source_sha256": "095e74e28afc930a4154d4ca41e41f8e278f91b64689927ee40dba60ee6acee2",
+      "version": 1,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Self",
+        "Commission name",
+        "Cash single",
+        "Cash source",
+        "Qty word",
+        "With suffix",
+        "Constant alias",
+        "Fixed single",
+        "Fixed double",
+        "Self commission"
+      ],
+      "values": [
+        1,
+        12,
+        21,
+        32,
+        42,
+        51,
+        62,
+        71,
+        82,
+        91
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-aliases-v2.pine",
+      "source_sha256": "d9a9df8f3368fcee7ff1745b943dece32ece52dc4cb27bc794e2501ef6a44377",
+      "version": 2,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Self",
+        "Commission name",
+        "Cash single",
+        "Cash source",
+        "Qty word",
+        "With suffix",
+        "Constant alias",
+        "Fixed single",
+        "Fixed double",
+        "Self commission"
+      ],
+      "values": [
+        1,
+        12,
+        21,
+        32,
+        42,
+        51,
+        62,
+        71,
+        82,
+        91
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-aliases-v3.pine",
+      "source_sha256": "927dbb1bb50f33c2693f1b0e11db3dc63d7a95043aaaa19953ab6ef4955035e7",
+      "version": 3,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "Self",
+        "Commission name",
+        "Cash single",
+        "Cash source",
+        "Qty word",
+        "With suffix",
+        "Constant alias",
+        "Fixed single",
+        "Fixed double",
+        "Self commission"
+      ],
+      "values": [
+        1,
+        12,
+        21,
+        32,
+        42,
+        51,
+        62,
+        71,
+        82,
+        91
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v1.pine",
+      "source_sha256": "76b51cd5713bcae926aed4a199995b529dd1c70a64449cfa1d4d60c857b234cb",
+      "version": 1,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v2.pine",
+      "source_sha256": "ca14d1d1f293bf4f20c7aacec96a961d4920624f1701123147612ff2d1bfab7d",
+      "version": 2,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v3.pine",
+      "source_sha256": "9098c2eff6fc636a450bc23c4cd5fc8c3777813eda38bb8a0dce0344febd825d",
+      "version": 3,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v4.pine",
+      "source_sha256": "e75fe4ea0b440921f900fbdeda38c13cafab0d8f9be1de5c9b218ac36825e356",
+      "version": 4,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v5.pine",
+      "source_sha256": "1cb08cc8e5f4115aa7379969d810e48b04a6f9db13b522441679fc376dfc34dd",
+      "version": 5,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "program": "pine-tv-taiwan-strategy-sizing-20261127-delimiters-v6.pine",
+      "source_sha256": "3bad39769e0207269ceb0989d341b2d5b641fdc32bebde2f80fcb04047f0b11d",
+      "version": 6,
+      "source": "TradingView chart legend",
+      "time": 1795654800000,
+      "columns": [
+        "0_single",
+        "0_double",
+        "1_single",
+        "1_double",
+        "2_single",
+        "2_double",
+        "3_single",
+        "3_double",
+        "4_single",
+        "4_double",
+        "5_single",
+        "5_double"
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

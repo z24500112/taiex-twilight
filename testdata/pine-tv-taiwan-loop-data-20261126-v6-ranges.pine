@@ -1,0 +1,42 @@
+//@version=6
+indicator("Pine Taiwan loop requests 6", dynamic_requests=true, precision=10)
+n(v) => str.tostring(v, "#.################")
+quote(t, e, o, h, l, c, v) => n(t) + "," + n(e) + "," + n(o) + "," + n(h) + "," + n(l) + "," + n(c) + "," + n(v)
+emit(string field, string value) =>
+    log.info("PLDV~" + n(time) + "~" + field + "~|" + value + "|")
+active = time >= timestamp("Asia/Taipei", 2026, 11, 10, 0, 0) and time < timestamp("Asia/Taipei", 2026, 11, 21, 0, 0)
+peer = ticker.new("TWSE", "3321", session.regular, adjustment.none)
+peerEnd(string symbol, array<int> meter) =>
+    meter.set(0, meter.get(0) + 1)
+    int(request.security(symbol, "1D", math.round(close * 10) % 4 + 1))
+if active
+    log.info("PLDQ~" + quote(time, time_close, open, high, low, close, volume))
+    [dT, dE, dO, dH, dL, dC, dV] = request.security(peer, "1D", [time, time_close, open, high, low, close, volume])
+    [wT, wE, wO, wH, wL, wC, wV] = request.security(peer, "1W", [time, time_close, open, high, low, close, volume], lookahead=barmerge.lookahead_on)
+    emit("daily-input", quote(dT, dE, dO, dH, dL, dC, dV))
+    emit("weekly-input", quote(wT, wE, wO, wH, wL, wC, wV))
+    int directValue = for i = 0 to int(request.security(peer, "1D", math.round(close * 10) % 4 + 1))
+        i
+    array<int> meter = array.from(0)
+    int wrappedValue = for i = 0 to peerEnd(peer, meter)
+        i
+    int whileCount = 0
+    int whileValue = while whileCount < int(request.security(peer, "1D", math.round(close * 10) % 4 + 1))
+        whileCount += 1
+        whileCount * 10
+    float running = 0.0
+    float switchedValue = for frame in array.from("1D", "1W")
+        running += request.security(peer, frame, close, lookahead=barmerge.lookahead_on)
+        running
+    int initCount = 0
+    var float firstValue = while initCount < 3
+        initCount += 1
+        if time < timestamp("Asia/Taipei", 2026, 11, 11, 0, 0)
+            break
+        request.security(peer, "1W", close, lookahead=barmerge.lookahead_on) + initCount
+    emit("for-direct", n(directValue))
+    emit("for-call", n(wrappedValue) + "/" + n(meter.get(0)))
+    emit("while", n(whileCount) + "/" + n(whileValue))
+    emit("switch-frame", n(switchedValue))
+    emit("persistent", n(initCount) + "/" + n(firstValue))
+plot(close, "PLD Close")

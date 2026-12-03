@@ -1,0 +1,3 @@
+//@version=4
+study("TW weekly merge series v4")
+plot(security("TWSE_DLY:00981A", "W", close, close > open, barmerge.lookahead_on))

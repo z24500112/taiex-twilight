@@ -1,0 +1,22 @@
+[
+  {"name":"warmup, consecutive signals, confirmed zero trades and gap restart","steps":[
+    {"close":100,"count":20},
+    {"close":100.001,"horn":"bull"},
+    {"skip":true},
+    {"close":110,"horn":"bull"},
+    {"close":80,"horn":"bear"},
+    {"reset":true},
+    {"close":100,"count":20},
+    {"close":90,"horn":"bear"},
+    {"close":140,"forming":true}
+  ]},
+  {"name":"upper rises with lower fixed at 85","steps":[
+    {"close":70},{"close":100,"count":10},{"close":110,"count":9},{"close":150,"horn":"none"}
+  ]},
+  {"name":"lower falls with upper fixed at 115","steps":[
+    {"close":130},{"close":100,"count":10},{"close":90,"count":9},{"close":50,"horn":"none"}
+  ]},
+  {"name":"flat channel and close on the middle band","steps":[
+    {"close":100,"count":20},{"close":100,"horn":"none"}
+  ]}
+]

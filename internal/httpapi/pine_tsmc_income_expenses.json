@@ -1,0 +1,13 @@
+[
+  {"period":"2024-03-31","months":3,"operating_expenses":65357281,"operating_depreciation":8026174,"other_operating_depreciation":8288,"operating_amortization":697386},
+  {"period":"2024-06-30","months":3,"operating_expenses":70295310,"operating_depreciation":8963535,"other_operating_depreciation":8288,"operating_amortization":698884},
+  {"period":"2024-09-30","months":3,"operating_expenses":79078904,"operating_depreciation":9730876,"other_operating_depreciation":7624,"operating_amortization":728482},
+  {"period":"2024-12-31","months":12,"operating_expenses":301070315,"operating_depreciation":37190415,"other_operating_depreciation":29663,"operating_amortization":2843839},
+  {"period":"2025-03-31","months":3,"operating_depreciation":11351218,"other_operating_depreciation":5464,"operating_amortization":723423},
+  {"period":"2025-06-30","months":3,"operating_depreciation":10190757,"other_operating_depreciation":10452,"operating_amortization":729398},
+  {"period":"2025-09-30","months":3,"operating_depreciation":9874777,"other_operating_depreciation":20227,"operating_amortization":778702},
+  {"period":"2025-12-31","months":12,"operating_depreciation":41614044,"other_operating_depreciation":56374,"operating_amortization":3050435},
+  {"period":"2026-03-31","months":3,"operating_depreciation":11921571,"other_operating_depreciation":20232,"operating_amortization":874456},
+  {"period":"2026-06-30","months":3,"operating_depreciation":12353434,"other_operating_depreciation":26978,"operating_amortization":979037},
+  {"period":"2026-09-30","months":3,"operating_depreciation":13993370,"other_operating_depreciation":23210,"operating_amortization":1015391}
+]

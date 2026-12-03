@@ -1,0 +1,9 @@
+//@version=6
+indicator("Pine TW Request Drawing create", precision=10)
+active = time >= 1793667600000 and time <= 1795482000000
+probe() =>
+    line.new(bar_index, low, bar_index, high)
+    close
+value = request.security("TWSE:3321", "1D", probe())
+plot(active ? time_close : na, "TWH Clock")
+plot(active ? value : na, "TWH Cross")

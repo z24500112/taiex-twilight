@@ -1,0 +1,3 @@
+//@version=4
+study("TW session check 4")
+plot(session.isfirstbar ? 1 : 0)
